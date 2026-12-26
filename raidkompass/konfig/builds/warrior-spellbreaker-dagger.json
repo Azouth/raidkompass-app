@@ -1,0 +1,272 @@
+{
+ "id": "warrior-spellbreaker-dagger",
+ "klasse": "Warrior",
+ "spezialisierung": "Spellbreaker",
+ "anzeige_name": "Dagger Spellbreaker",
+ "rolle": "power_dps",
+ "nur_bosse": [],
+ "einsteiger": false,
+ "empfohlen": false,
+ "schwierigkeit": 1,
+ "leicht": "wenig_tasten",
+ "chatcode": "[&DQIEHyQ2PT1wAAAArwAAALMAAACpAAAAnAAAAAAAAAAAAAAAAAAAAAAAAAACLwA1AAA=]",
+ "build": {
+  "spez": [
+   {
+    "id": 4,
+    "wahl": [
+     3,
+     3,
+     1
+    ],
+    "traits": [
+     1444,
+     1449,
+     1437
+    ]
+   },
+   {
+    "id": 36,
+    "wahl": [
+     2,
+     1,
+     3
+    ],
+    "traits": [
+     1344,
+     1315,
+     1707
+    ]
+   },
+   {
+    "id": 61,
+    "wahl": [
+     1,
+     3,
+     3
+    ],
+    "traits": [
+     2107,
+     2095,
+     2060
+    ]
+   }
+  ],
+  "heal": 14389,
+  "utilities": [
+   14410,
+   14413,
+   14404
+  ],
+  "elite": 14355,
+  "legenden": [],
+  "tiere": [],
+  "waffen": [
+   {
+    "satz": 1,
+    "haupt": "Dagger",
+    "neben": "Mace"
+   }
+  ]
+ },
+ "pflicht": {
+  "traits": [],
+  "skills": [],
+  "waffen": []
+ },
+ "alternativen": {},
+ "ausruestung": {
+  "werte": [
+   {
+    "plaetze": [
+     "Helm",
+     "Shoulders",
+     "Coat",
+     "Gloves",
+     "Leggings",
+     "Boots",
+     "Backpack",
+     "Amulet",
+     "Accessory1",
+     "Accessory2",
+     "Ring1",
+     "Ring2",
+     "WeaponA1",
+     "WeaponA2",
+     "WeaponB1",
+     "WeaponB2"
+    ],
+    "erlaubt": [
+     1077
+    ]
+   }
+  ],
+  "rune": [
+   24836
+  ],
+  "sigille": [
+   {
+    "satz": 1,
+    "erlaubt": [
+     24615,
+     24554
+    ]
+   }
+  ],
+  "relikt": [
+   104241
+  ],
+  "infusionen": [
+   39620,
+   39621
+  ],
+  "essen": [
+   41569
+  ],
+  "verbrauch": [
+   43451
+  ]
+ },
+ "anzeige": {
+  "item:104241": {
+   "name": "Relikt des Adlers",
+   "icon": "https://render.guildwars2.com/file/DFF4EB43AD0803F60D105658052321A0BE1AF02C/3592832.png"
+  },
+  "item:24554": {
+   "name": "Überlegenes Sigill der Luft",
+   "icon": "https://render.guildwars2.com/file/C337CC61DF2F5EE44B7D053EFF33059111024444/220676.png"
+  },
+  "item:24615": {
+   "name": "Überlegenes Sigill der Heftigkeit",
+   "icon": "https://render.guildwars2.com/file/D7420E430D002E07382035EF0D0F77370C4EE6B8/220662.png"
+  },
+  "item:24836": {
+   "name": "Überlegene Rune des Gelehrten",
+   "icon": "https://render.guildwars2.com/file/4378ABC0415950DAC6A05C76920392D72E242EC2/220736.png"
+  },
+  "item:39620": {
+   "name": "Mächtige +5 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/1B18A669E1900107755B12ABAA7DD2071E974C53/511835.png"
+  },
+  "item:39621": {
+   "name": "Präzise +5 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/57F96C19D8380892B754F776322F30A6EB4EF2B4/511848.png"
+  },
+  "item:41569": {
+   "name": "Schüssel mit süßer scharfer Butternusskürbissuppe",
+   "icon": "https://render.guildwars2.com/file/FD0A2497B8C711A73AE9A6020118A895091E68E5/561719.png"
+  },
+  "item:43451": {
+   "name": "Wirkungsvoller überlegener Wetzstein",
+   "icon": "https://render.guildwars2.com/file/91AC9F70D30C5E3E22635DF4F30CAFA1F6F803A0/219361.png"
+  },
+  "skill:14355": {
+   "name": "Siegel der Rage",
+   "icon": "https://render.guildwars2.com/file/7A530D5434F9E9E80ED14DBE48EEE90427E33A2B/104113.png"
+  },
+  "skill:14389": {
+   "name": "Siegel der Heilung",
+   "icon": "https://render.guildwars2.com/file/BFED9DC9065E01B726E6CF629A5642164B382BA6/102866.png"
+  },
+  "skill:14404": {
+   "name": "Siegel der Macht",
+   "icon": "https://render.guildwars2.com/file/450973A6DE4D0BEE580256F5759F632B7EBC7ADD/103798.png"
+  },
+  "skill:14410": {
+   "name": "Siegel der Wut",
+   "icon": "https://render.guildwars2.com/file/2F34F119A12F4608685DF0B76106F7B6EABCCBF8/104119.png"
+  },
+  "skill:14413": {
+   "name": "Dolyak-Siegel",
+   "icon": "https://render.guildwars2.com/file/456FAF783E6E99056F490F6BC105DEAE5958412F/104121.png"
+  },
+  "spez:36": {
+   "name": "Waffen",
+   "icon": "https://render.guildwars2.com/file/03754E10970D0C68D76A1955245D7CB39AA21E59/1012029.png"
+  },
+  "spez:4": {
+   "name": "Stärke",
+   "icon": "https://render.guildwars2.com/file/0D48C40A1C042B0BC6DAA4B91AB272E5E90C934C/1012032.png"
+  },
+  "spez:61": {
+   "name": "Bannbrecher",
+   "icon": "https://render.guildwars2.com/file/06DFB7E3F267ADD0BB43C7383251343858371D02/1769896.png"
+  },
+  "trait:1315": {
+   "name": "Ahnungsloser Gegner",
+   "icon": "https://render.guildwars2.com/file/04C5EA49603A3BBF09040FD2129848AD163E5523/1012784.png"
+  },
+  "trait:1344": {
+   "name": "Siegelbeherrschung",
+   "icon": "https://render.guildwars2.com/file/3D117C0158CD7A55BE740D6B072807A3121C90A1/1012775.png"
+  },
+  "trait:1437": {
+   "name": "Kraft des Berserkers",
+   "icon": "https://render.guildwars2.com/file/A795EE78B8DAA836F3C0650CFC037BB71D3517BA/1012816.png"
+  },
+  "trait:1444": {
+   "name": "Spitzenleistung",
+   "icon": "https://render.guildwars2.com/file/08F60C11F460F3236DE65A445337290B7AAED96F/1012812.png"
+  },
+  "trait:1449": {
+   "name": "Große Tapferkeit",
+   "icon": "https://render.guildwars2.com/file/424B39CE4BFF056F3B2ED25F186A7FC5E69538E5/1012815.png"
+  },
+  "trait:1707": {
+   "name": "Zwei-Waffen-Kampf",
+   "icon": "https://render.guildwars2.com/file/43EA44D70D07DA34373536D607AF79AD09FA1713/1012782.png"
+  },
+  "trait:2060": {
+   "name": "Bannbrecher-Fessel",
+   "icon": "https://render.guildwars2.com/file/040FEAA53CC4AE3273E753D16A585EA3C9452F6E/1770020.png"
+  },
+  "trait:2095": {
+   "name": "Sonne und Mond",
+   "icon": "https://render.guildwars2.com/file/6FF450563C661EB718CF167C9CE20D667F4B519E/1770017.png"
+  },
+  "trait:2107": {
+   "name": "Reiner Schlag",
+   "icon": "https://render.guildwars2.com/file/11D652C0A03EBE2C50D7C804E30BD66862025F69/1770012.png"
+  },
+  "werte:1077": {
+   "name": "Berserkerhafter",
+   "attribute": [
+    "Power",
+    "Precision",
+    "CritDamage"
+   ]
+  }
+ },
+ "texte": {
+  "kurz": "Du machst Power-Schaden mit Dolch und Streitkolben, die Siegel wirken von allein.",
+  "so_spielst_du": [
+   "Steh dicht am Boss, deine Waffen treffen nur aus der Nähe.",
+   "Lass den Auto-Angriff laufen und drück F1, sobald deine Adrenalinleiste voll ist.",
+   "Setz Siegel der Rage ein, danach geht F1 sofort wieder.",
+   "Mechaniken gehen vor: Weich aus und mach danach einfach weiter.",
+   "Den genauen Ablauf siehst du im Video."
+  ],
+  "ueben": "Üb am Golem, bis du die Tasten nicht mehr suchen musst. Achte dann auf den Boss statt auf deine Leiste."
+ },
+ "links": {
+  "rotation": "https://www.youtube.com/watch?v=9IzNXg2vA2s",
+  "weitere": [
+   "https://en.gw2skills.net/editor/?PKwAgmjlZwoYWsJWJO+K2veA-DSIYR08XGtlAVUU2enIIiRxPpGYJizIA-e"
+  ]
+ },
+ "quelle": {
+  "art": "video",
+  "ersteller": "MrMystic",
+  "url": "https://www.youtube.com/watch?v=9IzNXg2vA2s",
+  "abgerufen": "2026-12-23",
+  "stand_quelle": "Video vom 2025-03-20, Build-Link der Videobeschreibung",
+  "lizenz": null
+ },
+ "balance_stand": "2025-10-28",
+ "pruefung": {
+  "datum": "2026-12-23",
+  "status": "quelle_alt",
+  "faktencheck": "faktencheck-builds-li.md#warrior-spellbreaker-dagger"
+ },
+ "richtwert": null
+}

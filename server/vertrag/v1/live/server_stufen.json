@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "typ": "stufen",
+  "stufen": {
+    "betreiber_anzeige": true,
+    "fehler": true,
+    "freiwillig": false
+  }
+}

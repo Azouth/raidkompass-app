@@ -1,0 +1,168 @@
+/* Bild der Arena-Karte (Szene, Rollen-Ansicht, Legende): Materialfarben der Zeichnung. Feste Farben nur hier und
+   nur innerhalb der SVG-Karte; muss direkt nach grafik.css geladen werden. */
+
+/* Szenenkarte und Proben stehen in beiden Themen auf dunklem Grund. */
+:is(.arena-svg, .legende-bild) .boss-koerper { fill: #37121c; stroke: #ffc18d; stroke-width: .8; }
+:is(.arena-svg, .legende-bild) .boss-kern { fill: #ffefd5; stroke: #431223; stroke-width: .16; }
+:is(.arena-svg, .legende-bild) .boss-krone-band { fill: none; stroke: #431223; stroke-width: .55; }
+:is(.arena-svg, .legende-bild) .verbuendet-hof { fill: #e9fff0; fill-opacity: .16; stroke: #b9f5c9; stroke-width: .3; }
+:is(.arena-svg, .legende-bild) .verbuendet-abzeichen { fill: #effff3; stroke: #0c2a18; stroke-width: .3; }
+:is(.arena-svg, .legende-bild) .verbuendet-plus { stroke: #0f5a2c; stroke-width: .7; }
+:is(.arena-svg, .legende-bild) .spieler-punkt { fill: #abfff5; stroke: #061827; stroke-width: .28; }
+:is(.arena-svg, .legende-bild) .gruppe-punkt { fill: #42e5d9; stroke: #051e28; stroke-width: .23; }
+:is(.arena-svg, .legende-bild) .du-ring { fill: none; stroke: #fff3ff; stroke-opacity: 1; stroke-width: .26; }
+:is(.arena-svg, .legende-bild) path.du-punkt { fill: #efb6ff; stroke: #fff; stroke-width: .19; }
+:is(.arena-svg, .legende-bild) .marker-grund { fill: #102931; stroke: #65e4d7; stroke-width: .29; }
+:is(.arena-svg, .legende-bild) .marker-form:not(.marker-x, .marker-spirale) { fill: #fff1c8; }
+.arena-svg .teil-marker .marker-form { stroke-width: .16; }
+.arena-svg .nord-kreis { fill: #091422; stroke: #ecce92; stroke-width: .12; }
+:is(.arena-svg, .legende-bild) .eingang-tor { fill: #171721; fill-opacity: 1; stroke: #edbe77; stroke-width: .8; }
+:is(.arena-svg, .legende-bild) .eingang-pfeil { stroke: #fff3c6; stroke-width: .52; }
+.arena-svg.mit-gelaende [data-ebene="boden"] .steinringe .boden-platten { display: inline; stroke: #b6aaa0; stroke-width: .12; opacity: .43; }
+.arena-svg .stoff-oel ~ .telegraph-rand { stroke: #ffaba1; }
+.sz-svg .teil-marker[data-rang="neben"] { opacity: 1; }
+.arena-svg .nord-text { fill: #ffe2af; font-weight: 700; }
+.arena-svg .ziel-ring { stroke: #ffdf97; stroke-width: .5; }
+.arena-svg .ziel-ring-grund { stroke: #1c101d; stroke-width: .97; }
+.arena-svg .abzeichen-klein { fill: #fff8e6; stroke: #0a1119; font-weight: 800; }
+.arena-svg .abzeichen.f-blau { fill: #0d293e; stroke: #92ecff; stroke-width: .28; }
+.arena-svg .abzeichen-zahl { fill: #fff; }
+.arena-svg .beschriftung { --schild-ton: #fff0d6; }
+.arena-svg .beschriftung-du { --schild-ton: #f0baff; }
+.arena-svg [data-figur="boss"] { --schild-ton: #ffbb97; }
+.arena-svg [data-figur="gruppe"] { --schild-ton: #82fff3; }
+.arena-svg .beschriftung :is(.namensschild, .du-pille, .anzahl-pille, .schild) {
+  fill: #0c111b; fill-opacity: 1; stroke: var(--schild-ton); stroke-width: .067em;
+}
+.arena-svg .beschriftung :is(.arena-text, .du-text, .anzahl-text, .schild-text) {
+  fill: var(--schild-ton); stroke: none; font-weight: 650;
+}
+.arena-svg .leitlinie { stroke: var(--schild-ton, #ffe5c5); stroke-width: .17; fill: none; opacity: .97; }
+.arena-svg .weg-unterlage { stroke: #18111d; stroke-width: .82; stroke-linejoin: round; fill: none; }
+.arena-svg .weg-vorschau-linie { stroke: #fff0af; stroke-width: .42; opacity: 1; }
+.arena-svg .weg-vorschau-spitze { fill: #ffecab; stroke: #211327; stroke-width: .2; opacity: 1; }
+.arena-svg .form-rand { stroke: #cfdfd8; stroke-width: .2; }
+.arena-svg .rand-wand { stroke: #243237; stroke-width: 1.14; }
+.arena-svg .rand-abgrund, .arena-svg .rand-kante { stroke: #0c121b; stroke-width: 1.45; }
+.arena-svg .fuge { stroke: #ebe2c7; stroke-width: .15; opacity: .72; }
+/* Sektoren ungetoent, ihre Farbe steht am Randbogen und im Namen: gleich starke Toenung sah auf blaugrauem Boden
+   (Vale Guardian) nur bei Rot wie Toenung aus, und Rot las sich wie eine Gefahrenzone. */
+.arena-svg .sektor-flaeche { fill: none; }
+.arena-svg .sektor-bogen { stroke-width: .48; opacity: .95; }
+.arena-svg.mit-gelaende [data-ebene="boden"] .arena-form .boden-ringe { display: inline; stroke: #e8dbbd; stroke-width: .13; opacity: .21; }
+.arena-svg .telegraph-flaeche { fill-opacity: .51; }
+.arena-svg .telegraph-rand { stroke: color-mix(in srgb, var(--f) 62%, white); stroke-width: .39; }
+.arena-svg .material-feld { opacity: .4; }
+.arena-svg .stoff-feuer { opacity: .53; }
+.arena-svg .feuerkern { fill: #fff8a9; }
+.arena-svg .green .telegraph-flaeche { fill: #0a352f; fill-opacity: .95; }
+.arena-svg .green .stoff-magie { opacity: .46; }
+.arena-svg .green-kante, .arena-svg .green-winkel {
+  fill: none; stroke: #dbffe2; stroke-width: .32; stroke-linejoin: round;
+}
+.arena-svg .green .telegraph-kern { fill-opacity: 1; stroke: #ceffac; stroke-width: .25; }
+.arena-svg .green-saum { fill: none; stroke: #020d0a; stroke-opacity: .9; stroke-width: 1.5; }
+:is(.arena-svg, .legende-bild) .portal-grund { fill: #101222; }
+:is(.arena-svg, .legende-bild) .portal-stern { fill: #cfcfff; }
+.arena-svg .randpfeil-spitze { fill: #ffbb97; stroke: #0c111b; stroke-width: .3; stroke-linejoin: round; }
+.arena-svg .vl-teilen-0 { stop-color: #e0ffcc; stop-opacity: .98; }
+.arena-svg .vl-teilen-1 { stop-color: #24af74; stop-opacity: .89; }
+.arena-svg .vl-teilen-2 { stop-color: #138f58; stop-opacity: .95; }
+.sz-svg :is(.dreh-pfeil, .lauf-pfeil, .blick-linie, .arena-form.geschaetzt) { filter: none; }
+.sz-svg :is(.dreh-pfeil, .lauf-pfeil) { stroke: #fff1b9; stroke-width: .49; }
+.arena-svg .boden-spieler { fill: #e5ffe9; stroke: #0a1926; stroke-width: .24; }
+
+/* Spielfarben auf der dunklen Karte und ihren Legendenbildern. */
+:is(.arena-svg, .legende-bild) .f-rot { --f: #ff3830; }
+:is(.arena-svg, .legende-bild) .f-orange { --f: #ff821a; }
+:is(.arena-svg, .legende-bild) .f-braun { --f: #d69957; }
+:is(.arena-svg, .legende-bild) .f-schwarz { --f: #080915; }
+.arena-svg .stoss-impuls { fill: none; stroke: var(--gelb); stroke-width: 1.1; stroke-linejoin: round; pointer-events: none; }
+.arena-svg .anzeige.f-silber { --f: color-mix(in srgb, var(--label) 75%, var(--cyan)); }
+.arena-svg .anzeige.f-gold { --f: color-mix(in srgb, var(--gelb) 85%, var(--rot)); }
+.arena-svg .anzeige:is(.f-silber, .f-gold, .f-rot) rect { stroke-width: 2; }
+:is(.arena-svg, .legende-bild) .f-weiss { --f: #fff; }
+/* Grundton von Zeichen ohne eigene Farbe (ArenaTeile symbolKlasse). */
+:is(.arena-svg, .legende-bild) .ton-wasser { --f: #63dcff; }
+:is(.arena-svg, .legende-bild) .ton-mine { --f: #ff9a3c; }
+/* Folge-Zeichen: je Folge eine feste Farbe; heller Rand, dunkler Saum und weisses Bild, damit es auf jedem Boden
+   absetzt. Gruppen: Kontrollverlust lila, Bewegung tuerkis. */
+:is(.arena-svg, .legende-bild) .folge-saum { fill: #0b0d16; }
+:is(.arena-svg, .legende-bild) .folge-grund { fill: var(--folge); stroke: #fff4e2; stroke-width: .5; }
+:is(.arena-svg, .legende-bild) .folge-bild { fill: none; stroke: #fff; stroke-width: .78; stroke-linecap: round; stroke-linejoin: round; }
+:is(.arena-svg, .legende-bild) .folge-bild.voll { fill: #fff; stroke-width: .25; }
+:is(.arena-svg, .legende-bild) .folge-ring { fill: none; stroke: var(--folge); stroke-width: .55; }
+:is(.arena-svg, .legende-bild) .folge-getroffen { --folge: #d3302a; }
+:is(.arena-svg, .legende-bild) .folge-tot { --folge: #1a0c12; }
+:is(.arena-svg, .legende-bild) .folge-erledigt { --folge: #23863f; }
+:is(.arena-svg, .legende-bild) :is(.folge-niedergeschlagen, .folge-gestuerzt) { --folge: #c4541a; }
+:is(.arena-svg, .legende-bild) :is(.folge-betaeubt, .folge-festgehalten, .folge-furcht) { --folge: #7a3cc6; }
+:is(.arena-svg, .legende-bild) .folge-eingefroren { --folge: #2a63c9; }
+:is(.arena-svg, .legende-bild) .folge-gebrochen { --folge: #0a7f99; }
+:is(.arena-svg, .legende-bild) :is(.folge-teleport, .folge-springen, .folge-ausweichen, .folge-aufwind) { --folge: #12806f; }
+:is(.arena-svg, .legende-bild) .folge-gestaerkt { --folge: #a8770a; }
+:is(.arena-svg, .legende-bild) .folge-geschuetzt { --folge: #4d5f86; }
+/* Spur von Sprung und Ausweichen an der Figur (ArenaTeile bewegungsSpur), im Ton der Bewegungs-Folgen. */
+:is(.arena-svg, .legende-bild) .spur-unterzug { fill: none; stroke: #0b0d16; stroke-width: 1.35; stroke-linecap: round; opacity: .85; }
+:is(.arena-svg, .legende-bild) .spur { fill: none; stroke: #8ff7e2; stroke-width: .62; stroke-linecap: round; }
+:is(.arena-svg, .legende-bild) .spur-springen { stroke-dasharray: 1.2 .75; }
+:is(.arena-svg, .legende-bild) .eisbrocken-koerper { fill: #dff7ff; stroke: #143758; stroke-width: .34; stroke-linejoin: round; }
+:is(.arena-svg, .legende-bild) .eisbrocken-kante { fill: none; stroke: #5fa9d6; stroke-width: .3; stroke-linecap: round; }
+:is(.arena-svg, .legende-bild) .plakette-grund { fill: #101421; }
+/* Anzeigen ueber Koepfen (szene_player.js): Aura heller Hof, Kasten dunkel mit weisser Zahl. */
+:is(.arena-svg, .legende-bild) .aura-hof { fill: #7ce6ff22; stroke: #b1faff; }
+:is(.arena-svg, .legende-bild) .aura-zeichen { fill: #b3f5ff; }
+.arena-svg .anzeige-kasten { fill: #121320; }
+.arena-svg .anzeige-zahl { fill: #fff; }
+:is(.arena-svg, .legende-bild) .f-lila { --f: #c681ff; }
+:is(.arena-svg, .legende-bild) .add-koerper { fill-opacity: .32; }
+/* Weiss und Schwarz liegen nah an der hellen bzw. dunklen Verbuendeten: duenner gefuellt, die Kontur traegt die
+   Farbe (test_verbuendete_heben_sich_von_gegnern_ab, mindestens 3:1). */
+:is(.arena-svg, .legende-bild) .add-koerper:is(.f-weiss, .f-schwarz) { fill-opacity: .16; }
+.arena-svg .plattform-relief > .farb-muster { opacity: .075; }
+.arena-svg .form-farbe.f-braun { fill-opacity: .55; }
+.arena-svg .form-farbe.f-rot { fill-opacity: .73; }
+.arena-svg .form-farbe.f-blau { fill-opacity: .32; }
+.arena-svg .form-farbe.f-grau { fill-opacity: .09; }
+/* Welle (Player welleBauen): kraeftiges Band in jeder Farbe, dunkler Saum an beiden Kanten, auch Grau auf Grau. */
+.arena-svg .teil.welle .telegraph-flaeche:not(.f-schwarz) { fill-opacity: .74; }
+.arena-svg .welle-saum { fill: none; stroke: #0b0d16; stroke-opacity: .85; stroke-width: .9; }
+.arena-svg .telegraph-rand.f-rot { stroke: #ff4433; }
+.arena-svg .telegraph-rand.f-orange { stroke: #ff962f; }
+.arena-svg .telegraph-flaeche.f-schwarz { fill-opacity: .94; }
+.arena-svg .telegraph-rand.f-schwarz { stroke: #d6c3e8; }
+.arena-svg .telegraph-rand.dick { stroke-width: .65; }
+/* Flaeche an Du (Player: am-du): heller, dicker Rand, damit der eigene Kreis unter gleichen auffaellt. Den dicken
+   Rand eines Warnkreises setzt der Player je Bild (Inline-Breite), dort wechselt nur die Farbe. */
+.arena-svg .teil.am-du .telegraph-rand { stroke: #fff4e2; stroke-width: .8; }
+.arena-svg .teil.am-du :is(.boden-rand-dick, .boden-innenring-voll) { stroke: #fff4e2; }
+/* Stoff faerbt die Flaeche um; das Legendenbild (form-farbe vor material-feld) gleich, sonst stand Gift gelb in der
+   Legende und gruen im Bild (Eater "Kotze"). */
+:is(.arena-svg .telegraph-flaeche, .legende-bild .form-farbe).f-gelb:has(+ .stoff-gift) { fill: #adff2f; }
+:is(.arena-svg .telegraph-flaeche, .legende-bild .form-farbe).f-blau:has(+ .stoff-eis) { fill: #2351bc; }
+.arena-svg .teil-strahl .telegraph-flaeche:has(+ .stoff-sand) { fill: #ffc673; }
+.arena-svg .teil-strahl .telegraph-flaeche:has(+ .stoff-feuer) { fill: #ff751e; }
+.arena-svg .stoff-magie + .farb-muster { opacity: .1; }
+.arena-svg .warnschild { pointer-events: none; }
+.arena-svg .gefahr-spitze { fill: #ffe599; stroke: #43150c; stroke-width: .22; }
+:is(.arena-svg, .legende-bild) .faden.unterzug { stroke: #101320; stroke-width: 1.1; }
+:is(.arena-svg, .legende-bild) .bahn-gefahr { stroke: #ffb054; stroke-width: .46; stroke-dasharray: .3 .55; }
+:is(.arena-svg, .legende-bild) .bahn-gefahr.unterzug { stroke: #d32220; stroke-width: 1.65; stroke-dasharray: none; }
+:is(.arena-svg, .legende-bild) .bahn-ley { stroke: white; stroke-width: .33; }
+:is(.arena-svg, .legende-bild) .bahn-ley.unterzug { stroke: #58deff; stroke-width: 1.65; opacity: .64; }
+:is(.arena-svg, .legende-bild) .bahn-flug:not(.unterzug) { stroke-dasharray: .9 .45; stroke-width: .42; }
+.arena-svg .sprung-spitze { fill: var(--f); stroke: #1a0c12; stroke-width: .15; }
+:is(.arena-svg, .legende-bild) .bahn-wand { stroke: #b6afa0; stroke-width: .75; }
+:is(.arena-svg, .legende-bild) .bahn-wand.unterzug { stroke: #080914; stroke-width: 1.5; }
+:is(.arena-svg, .legende-bild) .bahn-strom { stroke: #fff; stroke-width: .27; }
+.arena-svg .decke-gift { opacity: .82; }
+/* Rote Masse pulsiert nur, wo Bewegung erlaubt ist: nicht bei reduzierter Bewegung (Windows oder App, body.ruhig)
+   und in einer Szene nur, solange sie laeuft. */
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.ruhig) :is(.arena-svg:not(.sz-svg), .sz-szene[data-laeuft="1"] .arena-svg) .form-ring .form-farbe.f-rot {
+    animation: masse-puls 2.4s ease-in-out infinite alternate;
+  }
+}
+@keyframes masse-puls { to { fill-opacity: .43; } }
+/* Sichtkegel eines Dings mit Blick (Statue): gestrichelt, ohne Schadensfarbe. */
+.arena-svg .blick-kegel { fill: #ffffff14; stroke: #f4ecff; stroke-width: .3; stroke-dasharray: .8 .5; }

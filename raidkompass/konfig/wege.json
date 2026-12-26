@@ -1,0 +1,1287 @@
+{
+  "_zweck": "Wege 'Wo bekomme ich das?' mit Schritt-fuer-Schritt-Anleitung. Kosten je Stueck als Richtwert mit Stand; bezugswege setzt Live-Preise (preis_items), Kontostand (Brieftasche) und das Gewoelbe-Angebot der Saison ein. Astraler Ruhm und andere Waehrungen werden nie in Gold umgerechnet. rang = billigster Weg zuerst; Regeln prueft werkzeuge/wege_pruefen.py. fuer nennt Befund-Arten (ausruestung.json arten), gruppen die Gruppen der Plaetze (ausruestung.json plaetze); Planer-Schritte holen ihren Weg ueber die id aus qualwiderstand.json, ein Weg nur dafuer hat fuer []. Namen in waehrungen/items sind Anzeigenamen (Mehrzahl), deutsche Namen per API lang=de am 2026-12-14. kosten.offen nennt Zutaten ohne Preis (die Kostenliste zeigt sie als 'Preis unbekannt' und die Summe als Teilsumme). Der Ort steht in 'Wo:', die Schritte wiederholen ihn nicht und beginnen nicht mit 'geh dorthin'.",
+  "stand": "2026-12-15",
+  "quellen_max_tage": 180,
+  "zeit_sofort_bei": ["gilde", "stufe"],
+  "werte_arten": {
+    "_hinweis": "kraft = Kraft-Werte (z. B. Berserker); andere = Zustand, Heilung oder Segen. Ein Teil gilt als 'andere', wenn seine Werte (Attributnamen aus /v2/itemstats) eines dieser Attribute enthalten.",
+    "arten": ["kraft", "andere"],
+    "andere_wenn": ["ConditionDamage", "ConditionDuration", "Healing", "BoonDuration"]
+  },
+  "waehrungen": {
+    "3": "Lorbeeren",
+    "7": "Fraktal-Relikte",
+    "15": "Ehrenabzeichen",
+    "16": "Gilden-Belobigungen",
+    "23": "Geister-Scherben",
+    "24": "Makellose Fraktal-Relikte",
+    "28": "Magnetitscherben",
+    "32": "Entfesselte Magie",
+    "45": "Flüchtige Magie",
+    "61": "Forschungsnotizen",
+    "63": "Astraler Ruhm",
+    "72": "Statische Ladungen"
+  },
+  "items": {
+    "19721": "Ektoplasmakugeln",
+    "49424": "+1 Qual-Infusion",
+    "79280": "Blutrubine",
+    "79469": "Versteinertes Holz",
+    "86977": "Difluoritkristalle"
+  },
+  "wege": [
+    {
+      "id": "vault_aufgestiegene_ruestung",
+      "fuer": ["platz_leer", "seltenheit_niedrig", "seltenheit_exotisch", "werte_anders"],
+      "gruppen": ["ruestung"],
+      "rang": 1,
+      "teuer": false,
+      "titel": "Aufgestiegene Rüstung aus dem Gewölbe des Zauberers",
+      "kosten": {"gold": 0, "relikte": 0, "waehrung": {"id": 63, "menge": 400}, "richtwert_stand": "2026-12-14"},
+      "preis_items": [],
+      "vault_angebot": {"id": 20, "preis": 400, "grenze": 3, "saison": "Winter of Monuments", "saison_ende": "2027-04-13", "stand": "2026-12-14"},
+      "werte": "frei",
+      "passt_zu": ["kraft", "andere"],
+      "voraussetzungen": [{"art": "stufe", "text": "Ein Charakter auf Stufe 80."}],
+      "ort": "Gewölbe des Zauberers (Umschalt+H), Reiter „Astrale Belohnungen“",
+      "schritte": [
+        "Kauf die „Aufgestiegene Rüstungstruhe des Zauberers“.",
+        "Öffne die Truhe im Inventar per Doppelklick.",
+        "Wähl zuerst das Rüstungsteil, dann die Werte.",
+        "Leg das Teil an und setz eine Rune ein."
+      ],
+      "warnungen": [
+        "Die gewählten Werte bleiben danach fest."
+      ],
+      "zerstoert": false,
+      "quellen": [
+        {"titel": "GW2-API Gewölbe-Angebot 20", "url": "https://api.guildwars2.com/v2/wizardsvault/listings?ids=20", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: Gewölbe des Zauberers", "url": "https://wiki-de.guildwars2.com/wiki/Gew%C3%B6lbe_des_Zauberers", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: Natural armor", "url": "https://wiki.guildwars2.com/wiki/Natural_armor", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "sicher",
+      "zeit": "tage",
+      "zeit_text": "400 Astraler Ruhm sind etwa 2 bis 3 Tage volle Gewölbe-Aufgaben. Mehr als 3 Truhen gibt es je Saison nicht."
+    },
+    {
+      "id": "ruestung_exotisch_handelsposten",
+      "fuer": ["platz_leer", "seltenheit_niedrig"],
+      "gruppen": ["ruestung"],
+      "rang": 2,
+      "teuer": false,
+      "titel": "Exotisches Rüstungsteil im Handelsposten",
+      "kosten": {"gold": 0.3, "gold_bis": 0.55, "relikte": 0, "waehrung": null, "richtwert_stand": "2026-12-14"},
+      "preis_items": [],
+      "werte": "fest",
+      "passt_zu": ["kraft", "andere"],
+      "voraussetzungen": [{"art": "stufe", "text": "Ein Charakter auf Stufe 80."}],
+      "ort": "Handelsposten",
+      "schritte": [
+        "Filter nach Stufe 80, Seltenheit Exotisch und deinem Rüstungsteil.",
+        "Such ein Teil mit deinen Werten, zum Beispiel Berserker.",
+        "Kauf es sofort und leg es an."
+      ],
+      "warnungen": [
+        "Exotisch ist eine Stufe unter Aufgestiegen.",
+        "Die Preise schwanken je Teil und Werte."
+      ],
+      "zerstoert": false,
+      "quellen": [
+        {"titel": "GW2BLTC: Berserker-Rüstung exotisch", "url": "https://www.gw2bltc.com/en/tp/search?ipg=25&level-min=80&name=zhed&page=1&prefix=berserker&rarity=Exotic&sort=sell&type=Armor", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "wahrscheinlich",
+      "zeit": "sofort",
+      "zeit_text": "Du kaufst es sofort im Handelsposten."
+    },
+    {
+      "id": "ruestung_magnetit",
+      "fuer": ["platz_leer", "seltenheit_niedrig", "seltenheit_exotisch", "werte_anders"],
+      "gruppen": ["ruestung"],
+      "rang": 3,
+      "teuer": false,
+      "titel": "Aufgestiegene Rüstung für Magnetitscherben",
+      "kosten": {"gold": 5, "gold_bis": 15, "relikte": 0, "waehrung": {"id": 28, "menge": 150, "bis": 400}, "richtwert_stand": "2026-12-14"},
+      "preis_items": [],
+      "werte": "gruppe",
+      "passt_zu": ["kraft", "andere"],
+      "voraussetzungen": [],
+      "ort": "Standard-Agent der Magnetit-Börse, Flugplatz von Löwenstein",
+      "schritte": [
+        "Sprich den Agenten an.",
+        "Wähl Gewicht und Variante, dann die Werte.",
+        "Kauf das Teil und leg es an."
+      ],
+      "warnungen": [
+        "Brust kostet am meisten: 400 Scherben und 15 Gold.",
+        "Die Werte gibt es nur innerhalb der gewählten Variante."
+      ],
+      "zerstoert": false,
+      "quellen": [
+        {"titel": "Wiki: Standard-Agent der Magnetit-Börse", "url": "https://wiki-de.guildwars2.com/wiki/Standard-Agent_der_Magnetit-B%C3%B6rse", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: Magnetite Shard", "url": "https://wiki.guildwars2.com/wiki/Magnetite_Shard", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "sicher",
+      "zeit": "wochen",
+      "zeit_text": "Magnetitscherben gibt es nur aus Raid-Begegnungen, höchstens 800 je Woche."
+    },
+    {
+      "id": "ruestung_handwerk",
+      "fuer": ["platz_leer", "seltenheit_niedrig", "seltenheit_exotisch", "werte_anders"],
+      "gruppen": ["ruestung"],
+      "rang": 4,
+      "teuer": false,
+      "titel": "Aufgestiegene Rüstung selbst herstellen",
+      "kosten": {"gold": 20, "gold_bis": 35, "relikte": 0, "waehrung": null, "richtwert_stand": "2026-12-14"},
+      "preis_items": [],
+      "werte": "frei",
+      "passt_zu": ["kraft", "andere"],
+      "voraussetzungen": [{"art": "handwerk", "schluessel": "ruestung_500", "text": "Rüstungsschmied, Lederer oder Schneider auf Stufe 500."}],
+      "ort": "Handwerkstisch in einer Hauptstadt",
+      "schritte": [
+        "Bring den passenden Beruf auf Stufe 500.",
+        "Kauf das Rezept und die Materialien.",
+        "Stell das Teil am Handwerkstisch her und leg es an."
+      ],
+      "warnungen": [
+        "Manche Materialien brauchen Tage, weil du sie nur einmal täglich herstellen kannst.",
+        "Vergleich vorher die Preise der Materialien."
+      ],
+      "zerstoert": false,
+      "quellen": [
+        {"titel": "Wiki: Ascended armor", "url": "https://wiki.guildwars2.com/wiki/Ascended_armor", "abgerufen": "2026-12-14"},
+        {"titel": "Snow Crows: Ascended armour and weapons", "url": "https://snowcrows.com/guides/ascended-equipment/beginners-guide-to-ascended-armour-and-weapons", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "wahrscheinlich",
+      "zeit": "tage",
+      "zeit_text": "Manche Materialien kannst du nur einmal täglich herstellen. Der Beruf muss auf Stufe 500 sein, falls er noch fehlt."
+    },
+    {
+      "id": "werte_gemischt_lassen",
+      "fuer": ["werte_gemischt"],
+      "rang": 1,
+      "teuer": false,
+      "titel": "Gemischte Werte prüfen, oft sind sie Absicht",
+      "kosten": {"gold": 0, "relikte": 0, "waehrung": null, "richtwert_stand": "2026-12-14"},
+      "preis_items": [],
+      "werte": "keine",
+      "passt_zu": ["kraft", "andere"],
+      "voraussetzungen": [],
+      "ort": "Heldenfenster",
+      "schritte": [
+        "Öffne eine Build-Seite für deine Klasse und Rolle.",
+        "Vergleich die Werte dort mit deiner Ausrüstung.",
+        "Ändere nur Teile, die nicht zum Build passen."
+      ],
+      "warnungen": [],
+      "zerstoert": false,
+      "quellen": [
+        {"titel": "Wiki: Stat changing", "url": "https://wiki.guildwars2.com/wiki/Stat_changing", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "sicher",
+      "zeit": "sofort",
+      "zeit_text": "Du musst nichts tun."
+    },
+    {
+      "id": "ruestung_werte_tauschen",
+      "fuer": ["werte_gemischt", "werte_anders"],
+      "gruppen": ["ruestung", "waffe"],
+      "rang": 2,
+      "teuer": false,
+      "titel": "Werte an aufgestiegener Rüstung oder Waffe tauschen",
+      "kosten": {"gold": 0, "relikte": 0, "waehrung": {"id": 23, "menge": 10}, "richtwert_stand": "2026-12-14", "offen": ["Insignie"]},
+      "preis_items": [{"id": 19721, "menge": 5, "richtwert": 0.19}],
+      "werte": "fest",
+      "passt_zu": ["kraft", "andere"],
+      "voraussetzungen": [],
+      "ort": "Mystische Schmiede in Löwenstein",
+      "schritte": [
+        "Nimm vorher Rune, Sigill und Infusionen mit einem Extraktor heraus.",
+        "Kauf eine exotische Insignie oder Inschrift mit deinen Wunschwerten.",
+        "Kauf die Anthologie der Helden bei Miyani für 10 Geister-Scherben.",
+        "Leg Teil, Insignie, 5 Ektoplasmakugeln und Anthologie in die Mystische Schmiede.",
+        "Schmiede und leg das neue Teil an."
+      ],
+      "warnungen": [
+        "Eingesetzte Runen, Sigille und Infusionen gehen verloren.",
+        "Das neue Teil hat das Standardaussehen.",
+        "Prüf den Preis der Insignie im Spiel, er steht hier nicht.",
+        "Leg nie eine Vorstufe für Legendäres in die Schmiede."
+      ],
+      "zerstoert": true,
+      "quellen": [
+        {"titel": "Wiki: Stat changing", "url": "https://wiki.guildwars2.com/wiki/Stat_changing", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: Anthology of Heroes", "url": "https://wiki.guildwars2.com/wiki/Anthology_of_Heroes", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "unklar",
+      "zeit": "tage",
+      "zeit_text": "Insignie und Ektoplasma kaufst du im Handelsposten. Die 10 Geister-Scherben sammelst du im Spiel, das kann Tage dauern."
+    },
+    {
+      "id": "vault_aufgestiegene_waffe",
+      "fuer": ["platz_leer", "seltenheit_niedrig", "seltenheit_exotisch", "werte_anders", "waffe_fehlt"],
+      "gruppen": ["waffe"],
+      "rang": 1,
+      "teuer": false,
+      "titel": "Aufgestiegene Waffe aus dem Gewölbe des Zauberers",
+      "kosten": {"gold": 0, "relikte": 0, "waehrung": {"id": 63, "menge": 600}, "richtwert_stand": "2026-12-14"},
+      "preis_items": [],
+      "vault_angebot": {"id": 21, "preis": 600, "grenze": 1, "saison": "Winter of Monuments", "saison_ende": "2027-04-13", "stand": "2026-12-14"},
+      "werte": "frei",
+      "passt_zu": ["kraft", "andere"],
+      "voraussetzungen": [{"art": "stufe", "text": "Ein Charakter auf Stufe 80."}],
+      "ort": "Gewölbe des Zauberers (Umschalt+H), Reiter „Astrale Belohnungen“",
+      "schritte": [
+        "Kauf die „Aufgestiegene Waffentruhe des Zauberers“.",
+        "Öffne die Truhe und wähl zuerst die Waffe, dann die Werte.",
+        "Leg die Waffe an und setz ein Sigill ein."
+      ],
+      "warnungen": [
+        "Wähl die Waffe gut, eine Zweihandwaffe hat 2 Sigillplätze."
+      ],
+      "zerstoert": false,
+      "quellen": [
+        {"titel": "GW2-API Gewölbe-Angebot 21", "url": "https://api.guildwars2.com/v2/wizardsvault/listings?ids=21", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: Wizard's Ascended Weapon Chest", "url": "https://wiki.guildwars2.com/wiki/Wizard%27s_Ascended_Weapon_Chest", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "sicher",
+      "zeit": "tage",
+      "zeit_text": "600 Astraler Ruhm sind etwa 3 bis 4 Tage volle Gewölbe-Aufgaben. Die Waffentruhe gibt es nur einmal je Saison."
+    },
+    {
+      "id": "waffe_magnetit",
+      "fuer": ["platz_leer", "seltenheit_niedrig", "seltenheit_exotisch", "werte_anders", "waffe_fehlt"],
+      "gruppen": ["waffe"],
+      "rang": 2,
+      "teuer": false,
+      "titel": "Aufgestiegene Waffe für Magnetitscherben",
+      "kosten": {"gold": 15, "gold_bis": 30, "relikte": 0, "waehrung": {"id": 28, "menge": 250, "bis": 500}, "richtwert_stand": "2026-12-14"},
+      "preis_items": [],
+      "werte": "gruppe",
+      "passt_zu": ["kraft", "andere"],
+      "voraussetzungen": [],
+      "ort": "Standard-Agent der Magnetit-Börse, Flugplatz von Löwenstein",
+      "schritte": [
+        "Sprich den Agenten an.",
+        "Wähl Waffe und Variante, dann die Werte.",
+        "Kauf die Waffe und leg sie an."
+      ],
+      "warnungen": [
+        "Einhand kostet 250 Scherben und 15 Gold.",
+        "Zweihand kostet 500 Scherben und 15 bis 30 Gold, prüf den Preis im Spiel."
+      ],
+      "zerstoert": false,
+      "quellen": [
+        {"titel": "Wiki: Basic Magnetite Exchange Operative", "url": "https://wiki.guildwars2.com/wiki/Basic_Magnetite_Exchange_Operative", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: Standard-Agent der Magnetit-Börse", "url": "https://wiki-de.guildwars2.com/wiki/Standard-Agent_der_Magnetit-B%C3%B6rse", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: Magnetite Shard", "url": "https://wiki.guildwars2.com/wiki/Magnetite_Shard", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "wahrscheinlich",
+      "zeit": "wochen",
+      "zeit_text": "Magnetitscherben gibt es nur aus Raid-Begegnungen, höchstens 800 je Woche."
+    },
+    {
+      "id": "waffe_handwerk",
+      "fuer": ["platz_leer", "seltenheit_niedrig", "seltenheit_exotisch", "werte_anders", "waffe_fehlt"],
+      "gruppen": ["waffe"],
+      "rang": 3,
+      "teuer": false,
+      "titel": "Aufgestiegene Waffe selbst herstellen",
+      "kosten": {"gold": 20, "gold_bis": 35, "relikte": 0, "waehrung": null, "richtwert_stand": "2026-12-14"},
+      "preis_items": [],
+      "werte": "frei",
+      "passt_zu": ["kraft", "andere"],
+      "voraussetzungen": [{"art": "handwerk", "schluessel": "waffe_500", "text": "Waffenschmied, Waidmann oder Konstrukteur auf Stufe 500."}],
+      "ort": "Handwerkstisch in einer Hauptstadt",
+      "schritte": [
+        "Bring den Beruf für deine Waffe auf Stufe 500.",
+        "Kauf das Rezept und die Materialien.",
+        "Stell die Waffe her und leg sie an."
+      ],
+      "warnungen": ["Vergleich vorher die Preise der Materialien."],
+      "zerstoert": false,
+      "quellen": [
+        {"titel": "Wiki: Ascended weapon", "url": "https://wiki.guildwars2.com/wiki/Ascended_weapon", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "wahrscheinlich",
+      "zeit": "tage",
+      "zeit_text": "Der Beruf muss auf Stufe 500 sein, falls er noch fehlt."
+    },
+    {
+      "id": "amulett_lorbeer",
+      "fuer": ["platz_leer", "seltenheit_niedrig", "seltenheit_exotisch"],
+      "gruppen": ["amulett"],
+      "rang": 1,
+      "teuer": false,
+      "titel": "Amulett für Lorbeeren",
+      "kosten": {"gold": 0, "relikte": 0, "waehrung": {"id": 3, "menge": 30}, "richtwert_stand": "2026-12-14"},
+      "preis_items": [],
+      "werte": "fest",
+      "passt_zu": ["kraft"],
+      "voraussetzungen": [],
+      "ort": "Lorbeer-Kaufmann in einer Hauptstadt oder der Fraktal-Lobby",
+      "schritte": [
+        "Fehlen dir Lorbeeren, kauf Beutel mit Lorbeeren im Gewölbe des Zauberers.",
+        "Sprich mit dem Lorbeer-Kaufmann.",
+        "Kauf ein Amulett mit deinen Werten und leg es an."
+      ],
+      "warnungen": ["Die Werte stehen fest, nicht jede Kombination ist dabei."],
+      "zerstoert": false,
+      "quellen": [
+        {"titel": "Wiki: Lorbeer-Kaufmann", "url": "https://wiki-de.guildwars2.com/wiki/Lorbeer-Kaufmann", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: Ascended trinket", "url": "https://wiki.guildwars2.com/wiki/Ascended_trinket", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: Wizard's Vault", "url": "https://wiki.guildwars2.com/wiki/Wizard%27s_Vault", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "sicher",
+      "zeit": "tage",
+      "zeit_text": "30 Lorbeeren sind etwa 300 Astraler Ruhm im Gewölbe, das sind rund 2 Tage Aufgaben."
+    },
+    {
+      "id": "amulett_eod_meister",
+      "fuer": ["platz_leer", "seltenheit_niedrig", "seltenheit_exotisch", "werte_anders"],
+      "gruppen": ["amulett"],
+      "rang": 2,
+      "teuer": false,
+      "titel": "Meister-Amulett der Spezialisierung (End of Dragons)",
+      "kosten": {"gold": 2, "relikte": 0, "waehrung": {"id": 28, "menge": 50}, "richtwert_stand": "2026-12-14"},
+      "preis_items": [],
+      "werte": "frei",
+      "passt_zu": ["kraft", "andere"],
+      "voraussetzungen": [
+        {"art": "erweiterung", "schluessel": "eod", "text": "Erweiterung End of Dragons."},
+        {"art": "freischaltung", "text": "Waffensammlung der Elite-Spezialisierung und zweimal Erntetempel mit dieser Klasse."}
+      ],
+      "ort": "Archäologin Vorri in Löwenstein oder Zazzl in Arborstein",
+      "schritte": [
+        "Schließ die Waffensammlung deiner End-of-Dragons-Spezialisierung ab.",
+        "Schließ den Erntetempel zweimal mit dieser Klasse ab.",
+        "Kauf das Amulett mit dieser Klasse und wähl die Werte."
+      ],
+      "warnungen": ["Jedes Stück kannst du nur einmal je Konto kaufen."],
+      "zerstoert": false,
+      "quellen": [
+        {"titel": "Wiki: Zazzl", "url": "https://wiki.guildwars2.com/wiki/Zazzl", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: Archäologin Vorri", "url": "https://wiki-de.guildwars2.com/wiki/Arch%C3%A4ologin_Vorri", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: Magnetite Shard", "url": "https://wiki.guildwars2.com/wiki/Magnetite_Shard", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "wahrscheinlich",
+      "zeit": "wochen",
+      "zeit_text": "Erst die Waffensammlung, dann zweimal der Erntetempel, dazu 50 Magnetitscherben."
+    },
+    {
+      "id": "amulett_lebendige_welt",
+      "fuer": ["platz_leer", "seltenheit_niedrig", "seltenheit_exotisch", "werte_anders"],
+      "gruppen": ["amulett"],
+      "rang": 3,
+      "teuer": false,
+      "titel": "Blutrubin-Anhänger aus dem Blutsteinsumpf",
+      "kosten": {"gold": 0, "relikte": 0, "waehrung": {"id": 32, "menge": 3000}, "dazu": [{"item": 79280, "menge": 125}], "richtwert_stand": "2026-12-14"},
+      "preis_items": [],
+      "werte": "frei",
+      "passt_zu": ["kraft", "andere"],
+      "voraussetzungen": [{"art": "erweiterung", "schluessel": "lw3", "text": "Lebendige Welt Staffel 3, Episode 1 (bei Heart of Thorns dabei)."}],
+      "ort": "Gelehrter Rakka, Verwunschene Schluchten im Blutsteinsumpf",
+      "schritte": [
+        "Schließ in Staffel 3 die Geschichte „Wer Magie sät …“ ab.",
+        "Bau Blutsteinkristalle mit einer Spitzhacke ab und sammel Entfesselte Magie.",
+        "Kauf den Anhänger bei Rakka und wähl die Werte."
+      ],
+      "warnungen": ["Einen Fehlgriff setzt ein Blutstein-Kondensator für 100 Entfesselte Magie zurück."],
+      "zerstoert": false,
+      "quellen": [
+        {"titel": "Wiki: Ascended trinket", "url": "https://wiki.guildwars2.com/wiki/Ascended_trinket", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: Blutrubin", "url": "https://wiki-de.guildwars2.com/wiki/Blutrubin", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: Bloodstone Capacitor", "url": "https://wiki.guildwars2.com/wiki/Bloodstone_Capacitor", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "sicher",
+      "zeit": "wochen",
+      "zeit_text": "Erst die Geschichte abschließen, dann 3000 Entfesselte Magie sammeln."
+    },
+    {
+      "id": "amulett_magnetit",
+      "fuer": ["platz_leer", "seltenheit_niedrig", "seltenheit_exotisch"],
+      "gruppen": ["amulett"],
+      "rang": 4,
+      "teuer": false,
+      "titel": "Amulett für Magnetitscherben",
+      "kosten": {"gold": 10, "relikte": 0, "waehrung": {"id": 28, "menge": 150}, "richtwert_stand": "2026-12-14"},
+      "preis_items": [],
+      "werte": "fest",
+      "passt_zu": ["kraft"],
+      "voraussetzungen": [],
+      "ort": "Standard-Agent der Magnetit-Börse, Flugplatz von Löwenstein",
+      "schritte": [
+        "Sprich den Agenten an.",
+        "Kauf ein Amulett mit deinen Werten und leg es an."
+      ],
+      "warnungen": ["Die Werte stehen fest, nicht jede Kombination ist dabei."],
+      "zerstoert": false,
+      "quellen": [
+        {"titel": "Wiki: Ascended trinket", "url": "https://wiki.guildwars2.com/wiki/Ascended_trinket", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: Magnetite Shard", "url": "https://wiki.guildwars2.com/wiki/Magnetite_Shard", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "sicher",
+      "zeit": "wochen",
+      "zeit_text": "Magnetitscherben gibt es nur aus Raid-Begegnungen, höchstens 800 je Woche."
+    },
+    {
+      "id": "accessoire_gilde",
+      "fuer": ["platz_leer", "seltenheit_niedrig", "seltenheit_exotisch"],
+      "gruppen": ["accessoire"],
+      "rang": 1,
+      "teuer": false,
+      "titel": "Accessoire für Gilden-Belobigungen",
+      "kosten": {"gold": 5, "relikte": 0, "waehrung": {"id": 16, "menge": 12}, "richtwert_stand": "2026-12-14"},
+      "preis_items": [],
+      "werte": "fest",
+      "passt_zu": ["kraft"],
+      "voraussetzungen": [{"art": "gilde", "text": "Du bist in einer Gilde und repräsentierst sie."}],
+      "ort": "Gilden-Offizierin, Dienststube der Gilden-Initiative in Löwenstein",
+      "schritte": [
+        "Mach jede Woche Gildenmissionen, dafür gibt es Belobigungen.",
+        "Geh zur Gilden-Offizierin in Löwenstein.",
+        "Kauf das Accessoire mit deinen Werten, zum Beispiel Berserker."
+      ],
+      "warnungen": [
+        "Für Zustand oder Heilung gibt es dort nur wenige Werte.",
+        "Zwei gleiche Accessoires darfst du nicht zusammen tragen."
+      ],
+      "zerstoert": false,
+      "quellen": [
+        {"titel": "Wiki: Gilden-Offizierin", "url": "https://wiki-de.guildwars2.com/wiki/Gilden-Offizierin", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: Guild Commendation Trader", "url": "https://wiki.guildwars2.com/wiki/Guild_Commendation_Trader", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "sicher",
+      "zeit": "wochen",
+      "zeit_text": "Belobigungen gibt es nur aus Gildenmissionen, die einmal je Woche laufen."
+    },
+    {
+      "id": "accessoire_eod_meister",
+      "fuer": ["platz_leer", "seltenheit_niedrig", "seltenheit_exotisch", "werte_anders"],
+      "gruppen": ["accessoire"],
+      "rang": 2,
+      "teuer": false,
+      "titel": "Meister-Accessoire der Spezialisierung (End of Dragons)",
+      "kosten": {"gold": 1, "relikte": 0, "waehrung": {"id": 28, "menge": 30}, "richtwert_stand": "2026-12-14"},
+      "preis_items": [],
+      "werte": "frei",
+      "passt_zu": ["kraft", "andere"],
+      "voraussetzungen": [
+        {"art": "erweiterung", "schluessel": "eod", "text": "Erweiterung End of Dragons."},
+        {"art": "freischaltung", "text": "Waffensammlung der Elite-Spezialisierung und einmal Erntetempel mit dieser Klasse."}
+      ],
+      "ort": "Archäologin Vorri in Löwenstein oder Zazzl in Arborstein",
+      "schritte": [
+        "Schließ die Waffensammlung deiner End-of-Dragons-Spezialisierung ab.",
+        "Schließ den Erntetempel einmal mit dieser Klasse ab.",
+        "Kauf das Accessoire mit dieser Klasse und wähl die Werte."
+      ],
+      "warnungen": ["Jedes Stück kannst du nur einmal je Konto kaufen."],
+      "zerstoert": false,
+      "quellen": [
+        {"titel": "Wiki: Archäologin Vorri", "url": "https://wiki-de.guildwars2.com/wiki/Arch%C3%A4ologin_Vorri", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: Raid Encounters Magnetite Exchange Operative", "url": "https://wiki.guildwars2.com/wiki/Raid_Encounters_Magnetite_Exchange_Operative", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: Magnetite Shard", "url": "https://wiki.guildwars2.com/wiki/Magnetite_Shard", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "wahrscheinlich",
+      "zeit": "wochen",
+      "zeit_text": "Erst die Waffensammlung, dann der Erntetempel, dazu 30 Magnetitscherben."
+    },
+    {
+      "id": "accessoire_lebendige_welt",
+      "fuer": ["platz_leer", "seltenheit_niedrig", "seltenheit_exotisch", "werte_anders"],
+      "gruppen": ["accessoire"],
+      "rang": 3,
+      "teuer": false,
+      "titel": "Accessoire aus der Glutbucht",
+      "kosten": {"gold": 0, "relikte": 0, "waehrung": {"id": 32, "menge": 4000}, "dazu": [{"item": 79469, "menge": 150}], "richtwert_stand": "2026-12-14"},
+      "preis_items": [],
+      "werte": "frei",
+      "passt_zu": ["kraft", "andere"],
+      "voraussetzungen": [{"art": "erweiterung", "schluessel": "lw3", "text": "Lebendige Welt Staffel 3, Episode 2 (bei Heart of Thorns dabei)."}],
+      "ort": "Gelehrte Surra, Infernalisches Kap in der Glutbucht",
+      "schritte": [
+        "Schließ in Staffel 3 die Geschichte „Taimis Spiel“ ab.",
+        "Fäll versteinerte Stümpfe mit einer Axt für Versteinertes Holz.",
+        "Kauf bei Surra das Accessoire und wähl die Werte."
+      ],
+      "warnungen": [],
+      "zerstoert": false,
+      "quellen": [
+        {"titel": "Wiki: Funken sprühendes versteinertes Holz", "url": "https://wiki-de.guildwars2.com/wiki/Funken_spr%C3%BChendes_versteinertes_Holz", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: Ascended trinket", "url": "https://wiki.guildwars2.com/wiki/Ascended_trinket", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "sicher",
+      "zeit": "wochen",
+      "zeit_text": "Erst die Geschichte abschließen, dann 4000 Entfesselte Magie sammeln."
+    },
+    {
+      "id": "accessoire_lebendige_welt_s4",
+      "fuer": ["platz_leer", "seltenheit_niedrig", "seltenheit_exotisch", "werte_anders"],
+      "gruppen": ["accessoire"],
+      "rang": 4,
+      "teuer": false,
+      "titel": "Accessoire von den Sandgepeitschten Inseln",
+      "kosten": {"gold": 0, "relikte": 0, "waehrung": {"id": 45, "menge": 4000}, "dazu": [{"item": 86977, "menge": 150}], "richtwert_stand": "2026-12-14"},
+      "preis_items": [],
+      "werte": "frei",
+      "passt_zu": ["kraft", "andere"],
+      "voraussetzungen": [{"art": "erweiterung", "schluessel": "lw4", "text": "Lebendige Welt Staffel 4, Episode 2 (bei Path of Fire dabei)."}],
+      "ort": "Ethall in Atholma, Sandgepeitschte Inseln",
+      "schritte": [
+        "Schließ in Staffel 4 die Geschichte „Vergoltene Güte“ ab.",
+        "Bau Difluoritkristalle ab und sammel Flüchtige Magie.",
+        "Kauf bei Ethall die Ohrringe und wähl die Werte."
+      ],
+      "warnungen": ["Flüchtige Magie sammelst du erst mit der Beherrschung „Resonanz Flüchtiger Magie“."],
+      "zerstoert": false,
+      "quellen": [
+        {"titel": "Wiki: Ethall", "url": "https://wiki-de.guildwars2.com/wiki/Ethall", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: Volatile Magic", "url": "https://wiki.guildwars2.com/wiki/Volatile_Magic", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "sicher",
+      "zeit": "wochen",
+      "zeit_text": "Erst die Geschichte abschließen, dann 4000 Flüchtige Magie sammeln."
+    },
+    {
+      "id": "accessoire_magnetit",
+      "fuer": ["platz_leer", "seltenheit_niedrig", "seltenheit_exotisch", "werte_anders"],
+      "gruppen": ["accessoire"],
+      "rang": 5,
+      "teuer": false,
+      "titel": "Accessoire bei der Gelehrten Glenna im Raid",
+      "kosten": {"gold": 4, "relikte": 0, "waehrung": {"id": 28, "menge": 250}, "richtwert_stand": "2026-12-14"},
+      "preis_items": [],
+      "werte": "gruppe",
+      "passt_zu": ["kraft", "andere"],
+      "voraussetzungen": [{"art": "freischaltung", "text": "Den passenden Raid-Boss einmal besiegt."}],
+      "ort": "Gelehrte Glenna im Raid",
+      "schritte": [
+        "Besieg den passenden Raid-Boss einmal.",
+        "Sprich mit der Gelehrten Glenna im Raid.",
+        "Kauf das Accessoire und wähl die Werte aus der Liste."
+      ],
+      "warnungen": ["Die Werte gibt es nur innerhalb der Rolle des Stücks."],
+      "zerstoert": false,
+      "quellen": [
+        {"titel": "Wiki: Ascended trinket", "url": "https://wiki.guildwars2.com/wiki/Ascended_trinket", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: Magnetite Shard", "url": "https://wiki.guildwars2.com/wiki/Magnetite_Shard", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "sicher",
+      "zeit": "wochen",
+      "zeit_text": "Magnetitscherben gibt es nur aus Raid-Begegnungen, höchstens 800 je Woche."
+    },
+    {
+      "id": "accessoire_lorbeer",
+      "fuer": ["platz_leer", "seltenheit_niedrig", "seltenheit_exotisch"],
+      "gruppen": ["accessoire"],
+      "rang": 6,
+      "teuer": false,
+      "titel": "Accessoire für Lorbeeren und Ektoplasma",
+      "kosten": {"gold": 0, "relikte": 0, "waehrung": {"id": 3, "menge": 40}, "richtwert_stand": "2026-12-14"},
+      "preis_items": [{"id": 19721, "menge": 50, "richtwert": 0.19}],
+      "werte": "fest",
+      "passt_zu": ["kraft"],
+      "voraussetzungen": [],
+      "ort": "Lorbeer-Kaufmann in einer Hauptstadt oder der Fraktal-Lobby",
+      "schritte": [
+        "Kauf 50 Ektoplasmakugeln im Handelsposten.",
+        "Sprich mit dem Lorbeer-Kaufmann.",
+        "Kauf das Accessoire mit deinen Werten."
+      ],
+      "warnungen": ["Mit Gilde sparst du die 50 Ektoplasmakugeln."],
+      "zerstoert": false,
+      "quellen": [
+        {"titel": "Wiki: Ascended trinket", "url": "https://wiki.guildwars2.com/wiki/Ascended_trinket", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: Lorbeer-Kaufmann", "url": "https://wiki-de.guildwars2.com/wiki/Lorbeer-Kaufmann", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: Wizard's Vault", "url": "https://wiki.guildwars2.com/wiki/Wizard%27s_Vault", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "sicher",
+      "zeit": "tage",
+      "zeit_text": "40 Lorbeeren sind etwa 400 Astraler Ruhm im Gewölbe. Das sind 2 bis 3 Tage Aufgaben."
+    },
+    {
+      "id": "ring_fraktal_relikte",
+      "fuer": ["platz_leer", "seltenheit_niedrig", "seltenheit_exotisch"],
+      "gruppen": ["ring"],
+      "rang": 1,
+      "teuer": false,
+      "titel": "Ring für Makellose Fraktal-Relikte",
+      "kosten": {"gold": 0, "relikte": 0, "waehrung": {"id": 24, "menge": 10}, "richtwert_stand": "2026-12-14"},
+      "preis_items": [],
+      "werte": "fest",
+      "passt_zu": ["kraft"],
+      "voraussetzungen": [],
+      "ort": "KAUF-2046 MFR im Nebelsperren-Observatorium",
+      "schritte": [
+        "Mach Fraktale, dafür gibt es Makellose Fraktal-Relikte.",
+        "Geh zu KAUF-2046 MFR im Nebelsperren-Observatorium.",
+        "Kauf zwei verschiedene Ringe, für Berserker Kristallinband und Ring des roten Todes."
+      ],
+      "warnungen": ["Zwei gleiche Ringe darfst du nicht zusammen tragen."],
+      "zerstoert": false,
+      "quellen": [
+        {"titel": "Wiki: BUY-2046 PFR", "url": "https://wiki.guildwars2.com/wiki/BUY-2046_PFR", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: Aufgestiegener Schmuck", "url": "https://wiki-de.guildwars2.com/wiki/Aufgestiegener_Schmuck", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "sicher",
+      "zeit": "wochen",
+      "zeit_text": "Makellose Fraktal-Relikte bekommst du nur in Fraktalen. Ohne feste Fraktal-Routine dauert das Wochen."
+    },
+    {
+      "id": "ring_lorbeer",
+      "fuer": ["platz_leer", "seltenheit_niedrig", "seltenheit_exotisch"],
+      "gruppen": ["ring"],
+      "rang": 2,
+      "teuer": false,
+      "titel": "Ring für Lorbeeren",
+      "kosten": {"gold": 0, "relikte": 0, "waehrung": {"id": 3, "menge": 35}, "richtwert_stand": "2026-12-14"},
+      "preis_items": [],
+      "werte": "fest",
+      "passt_zu": ["kraft"],
+      "voraussetzungen": [],
+      "ort": "Lorbeer-Kaufmann in einer Hauptstadt oder der Fraktal-Lobby",
+      "schritte": [
+        "Fehlen dir Lorbeeren, kauf Beutel mit Lorbeeren im Gewölbe des Zauberers.",
+        "Sprich mit dem Lorbeer-Kaufmann.",
+        "Kauf einen Ring mit deinen Werten und leg ihn an."
+      ],
+      "warnungen": ["Zwei gleiche Ringe darfst du nicht zusammen tragen."],
+      "zerstoert": false,
+      "quellen": [
+        {"titel": "Wiki: Ascended trinket", "url": "https://wiki.guildwars2.com/wiki/Ascended_trinket", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: Bag of Laurels", "url": "https://wiki.guildwars2.com/wiki/Bag_of_Laurels_%28fine%29", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: Wizard's Vault", "url": "https://wiki.guildwars2.com/wiki/Wizard%27s_Vault", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "sicher",
+      "zeit": "tage",
+      "zeit_text": "35 Lorbeeren sind etwa 350 Astraler Ruhm im Gewölbe, das sind rund 2 Tage Aufgaben."
+    },
+    {
+      "id": "ring_eod_meister",
+      "fuer": ["platz_leer", "seltenheit_niedrig", "seltenheit_exotisch", "werte_anders"],
+      "gruppen": ["ring"],
+      "rang": 3,
+      "teuer": false,
+      "titel": "Meister-Ring der Spezialisierung (End of Dragons)",
+      "kosten": {"gold": 1, "relikte": 0, "waehrung": {"id": 28, "menge": 30}, "richtwert_stand": "2026-12-14"},
+      "preis_items": [],
+      "werte": "frei",
+      "passt_zu": ["kraft", "andere"],
+      "voraussetzungen": [
+        {"art": "erweiterung", "schluessel": "eod", "text": "Erweiterung End of Dragons."},
+        {"art": "freischaltung", "text": "Waffensammlung der Elite-Spezialisierung und einmal Erntetempel mit dieser Klasse."}
+      ],
+      "ort": "Archäologin Vorri in Löwenstein oder Zazzl in Arborstein",
+      "schritte": [
+        "Schließ die Waffensammlung deiner End-of-Dragons-Spezialisierung ab.",
+        "Schließ den Erntetempel einmal mit dieser Klasse ab.",
+        "Kauf den Ring mit dieser Klasse und wähl die Werte."
+      ],
+      "warnungen": ["Diesen Ring kannst du erst nach dem Infundieren einstimmen."],
+      "zerstoert": false,
+      "quellen": [
+        {"titel": "Wiki: Archäologin Vorri", "url": "https://wiki-de.guildwars2.com/wiki/Arch%C3%A4ologin_Vorri", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: Attuned equipment", "url": "https://wiki.guildwars2.com/wiki/Attuned_equipment", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: Magnetite Shard", "url": "https://wiki.guildwars2.com/wiki/Magnetite_Shard", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "wahrscheinlich",
+      "zeit": "wochen",
+      "zeit_text": "Erst die Waffensammlung, dann der Erntetempel, dazu 30 Magnetitscherben."
+    },
+    {
+      "id": "ring_lebendige_welt",
+      "fuer": ["platz_leer", "seltenheit_niedrig", "seltenheit_exotisch", "werte_anders"],
+      "gruppen": ["ring"],
+      "rang": 4,
+      "teuer": false,
+      "titel": "Blutrubin-Band aus dem Blutsteinsumpf",
+      "kosten": {"gold": 0, "relikte": 0, "waehrung": {"id": 32, "menge": 2000}, "dazu": [{"item": 79280, "menge": 100}], "richtwert_stand": "2026-12-14"},
+      "preis_items": [],
+      "werte": "frei",
+      "passt_zu": ["kraft", "andere"],
+      "voraussetzungen": [{"art": "erweiterung", "schluessel": "lw3", "text": "Lebendige Welt Staffel 3, Episode 1 (bei Heart of Thorns dabei)."}],
+      "ort": "Gelehrter Rakka, Verwunschene Schluchten im Blutsteinsumpf",
+      "schritte": [
+        "Schließ in Staffel 3 die Geschichte „Wer Magie sät …“ ab.",
+        "Bau Blutsteinkristalle ab und sammel Entfesselte Magie.",
+        "Kauf das Band bei Rakka und wähl die Werte."
+      ],
+      "warnungen": ["Einen Fehlgriff setzt ein Blutstein-Kondensator für 100 Entfesselte Magie zurück."],
+      "zerstoert": false,
+      "quellen": [
+        {"titel": "Wiki: Ascended trinket", "url": "https://wiki.guildwars2.com/wiki/Ascended_trinket", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: Blutrubin", "url": "https://wiki-de.guildwars2.com/wiki/Blutrubin", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "sicher",
+      "zeit": "wochen",
+      "zeit_text": "Erst die Geschichte abschließen, dann 2000 Entfesselte Magie sammeln."
+    },
+    {
+      "id": "ring_magnetit",
+      "fuer": ["platz_leer", "seltenheit_niedrig", "seltenheit_exotisch", "werte_anders"],
+      "gruppen": ["ring"],
+      "rang": 5,
+      "teuer": false,
+      "titel": "Ring bei der Gelehrten Glenna im Raid",
+      "kosten": {"gold": 4, "relikte": 0, "waehrung": {"id": 28, "menge": 250}, "richtwert_stand": "2026-12-14"},
+      "preis_items": [],
+      "werte": "gruppe",
+      "passt_zu": ["kraft", "andere"],
+      "voraussetzungen": [{"art": "freischaltung", "text": "Den passenden Raid-Boss einmal besiegt."}],
+      "ort": "Gelehrte Glenna im Raid",
+      "schritte": [
+        "Besieg den passenden Raid-Boss einmal.",
+        "Sprich mit der Gelehrten Glenna im Raid.",
+        "Kauf den Ring und wähl die Werte aus der Liste."
+      ],
+      "warnungen": ["Die Werte gibt es nur innerhalb der Rolle des Stücks."],
+      "zerstoert": false,
+      "quellen": [
+        {"titel": "Wiki: Ascended trinket", "url": "https://wiki.guildwars2.com/wiki/Ascended_trinket", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: Magnetite Shard", "url": "https://wiki.guildwars2.com/wiki/Magnetite_Shard", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "sicher",
+      "zeit": "wochen",
+      "zeit_text": "Magnetitscherben gibt es nur aus Raid-Begegnungen, höchstens 800 je Woche."
+    },
+    {
+      "id": "ruecken_lebendige_welt",
+      "fuer": ["platz_leer", "seltenheit_niedrig", "seltenheit_exotisch", "werte_anders"],
+      "gruppen": ["ruecken"],
+      "rang": 1,
+      "teuer": false,
+      "titel": "Blutrubin-Rückenteil aus dem Blutsteinsumpf",
+      "kosten": {"gold": 0, "relikte": 0, "waehrung": {"id": 32, "menge": 5000}, "dazu": [{"item": 79280, "menge": 200}], "richtwert_stand": "2026-12-14"},
+      "preis_items": [],
+      "werte": "frei",
+      "passt_zu": ["kraft", "andere"],
+      "voraussetzungen": [{"art": "erweiterung", "schluessel": "lw3", "text": "Lebendige Welt Staffel 3, Episode 1 (bei Heart of Thorns dabei)."}],
+      "ort": "Gelehrter Rakka, Verwunschene Schluchten im Blutsteinsumpf",
+      "schritte": [
+        "Schließ in Staffel 3 die Geschichte „Wer Magie sät …“ ab.",
+        "Bau Blutsteinkristalle ab und sammel Entfesselte Magie.",
+        "Kauf das Rückenteil bei Rakka und wähl die Werte."
+      ],
+      "warnungen": [],
+      "zerstoert": false,
+      "quellen": [
+        {"titel": "Wiki: Ascended back item", "url": "https://wiki.guildwars2.com/wiki/Ascended_back_item", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: Equipment acquisition by stats", "url": "https://wiki.guildwars2.com/wiki/Equipment_acquisition_by_stats", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "sicher",
+      "zeit": "wochen",
+      "zeit_text": "Erst die Geschichte abschließen, dann 5000 Entfesselte Magie sammeln."
+    },
+    {
+      "id": "ruecken_wvw_exotisch",
+      "fuer": ["platz_leer", "seltenheit_niedrig"],
+      "gruppen": ["ruecken"],
+      "rang": 2,
+      "teuer": false,
+      "titel": "Exotisches Rückenteil im WvW",
+      "kosten": {"gold": 0.6, "relikte": 0, "waehrung": {"id": 15, "menge": 50}, "richtwert_stand": "2026-12-14"},
+      "preis_items": [],
+      "werte": "frei",
+      "passt_zu": ["kraft", "andere"],
+      "voraussetzungen": [],
+      "ort": "TEID-07 im Welt-gegen-Welt",
+      "schritte": [
+        "Sammel Ehrenabzeichen im Welt-gegen-Welt.",
+        "Sprich mit TEID-07 in deinem WvW-Lager.",
+        "Kauf das Rückenteil und wähl die Werte."
+      ],
+      "warnungen": ["Exotisch ist eine Stufe unter Aufgestiegen."],
+      "zerstoert": false,
+      "quellen": [
+        {"titel": "Wiki: TEID-07 Unified Vendor System", "url": "https://wiki.guildwars2.com/wiki/TEID-07_Unified_Vendor_System", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "wahrscheinlich",
+      "zeit": "tage",
+      "zeit_text": "50 Ehrenabzeichen bekommst du im WvW. Die Dauer hängt davon ab, wie oft du spielst."
+    },
+    {
+      "id": "ruecken_gilde",
+      "fuer": ["platz_leer", "seltenheit_niedrig"],
+      "gruppen": ["ruecken"],
+      "rang": 3,
+      "teuer": false,
+      "titel": "Exotischer Gilden-Rucksack",
+      "kosten": {"gold": 5, "relikte": 0, "waehrung": {"id": 16, "menge": 5}, "richtwert_stand": "2026-12-14"},
+      "preis_items": [],
+      "werte": "fest",
+      "passt_zu": ["kraft"],
+      "voraussetzungen": [{"art": "gilde", "text": "Du bist in einer Gilde und repräsentierst sie."}],
+      "ort": "Gilden-Offizierin, Dienststube der Gilden-Initiative in Löwenstein",
+      "schritte": [
+        "Mach Gildenmissionen, dafür gibt es Belobigungen.",
+        "Geh zur Gilden-Offizierin in Löwenstein.",
+        "Kauf den Rucksack mit deinen Werten."
+      ],
+      "warnungen": ["Exotisch ist eine Stufe unter Aufgestiegen."],
+      "zerstoert": false,
+      "quellen": [
+        {"titel": "Wiki: Guild Commendation Trader", "url": "https://wiki.guildwars2.com/wiki/Guild_Commendation_Trader", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "sicher",
+      "zeit": "wochen",
+      "zeit_text": "Belobigungen gibt es nur aus Gildenmissionen, die einmal je Woche laufen."
+    },
+    {
+      "id": "ruecken_kapazitor",
+      "fuer": ["platz_leer", "seltenheit_niedrig", "seltenheit_exotisch"],
+      "gruppen": ["ruecken"],
+      "rang": 4,
+      "teuer": false,
+      "titel": "Fraktal-Kapazitor (aufgestiegen)",
+      "kosten": {"gold": 0.79, "relikte": 1880, "waehrung": {"id": 23, "menge": 24}, "richtwert_stand": "2026-12-14"},
+      "preis_items": [],
+      "werte": "fest",
+      "passt_zu": ["kraft"],
+      "voraussetzungen": [],
+      "ort": "KAUF-4373 und INFUZ-5959 in der Fraktal-Lobby, dann Mystische Schmiede",
+      "schritte": [
+        "Kauf bei KAUF-4373 den Prototyp-Fraktal-Kapazitor und die Gabe des Aufstiegs.",
+        "Kauf bei INFUZ-5959 eine Phiole kondensierter Nebelessenz.",
+        "Kauf 240 Steine der Weisen für 24 Geister-Scherben.",
+        "Leg alles in die Mystische Schmiede und schmiede."
+      ],
+      "warnungen": ["Es gibt nur 4 feste Werte, darunter Berserker."],
+      "zerstoert": false,
+      "quellen": [
+        {"titel": "Wiki: Prototype Fractal Capacitor", "url": "https://wiki.guildwars2.com/wiki/Prototype_Fractal_Capacitor", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: BUY-4373", "url": "https://wiki.guildwars2.com/wiki/BUY-4373", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "wahrscheinlich",
+      "zeit": "wochen",
+      "zeit_text": "1880 Fraktal-Relikte bekommst du nur in Fraktalen, das dauert Wochen."
+    },
+    {
+      "id": "ruecken_magnetit",
+      "fuer": ["platz_leer", "seltenheit_niedrig", "seltenheit_exotisch", "werte_anders"],
+      "gruppen": ["ruecken"],
+      "rang": 5,
+      "teuer": false,
+      "titel": "Rückenteil bei der Gelehrten Glenna im Raid",
+      "kosten": {"gold": 20, "relikte": 0, "waehrung": {"id": 28, "menge": 600}, "richtwert_stand": "2026-12-14"},
+      "preis_items": [],
+      "werte": "gruppe",
+      "passt_zu": ["kraft", "andere"],
+      "voraussetzungen": [{"art": "freischaltung", "text": "Den passenden Raid-Boss einmal besiegt."}],
+      "ort": "Gelehrte Glenna im Raid",
+      "schritte": [
+        "Besieg den passenden Raid-Boss einmal, zum Beispiel Xera.",
+        "Sprich mit der Gelehrten Glenna im Raid.",
+        "Kauf das Rückenteil und wähl die Werte aus der Liste."
+      ],
+      "warnungen": ["Die Werte gibt es nur innerhalb der Rolle des Stücks."],
+      "zerstoert": false,
+      "quellen": [
+        {"titel": "Wiki: Ascended back item", "url": "https://wiki.guildwars2.com/wiki/Ascended_back_item", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: Magnetite Shard", "url": "https://wiki.guildwars2.com/wiki/Magnetite_Shard", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "sicher",
+      "zeit": "wochen",
+      "zeit_text": "Magnetitscherben gibt es nur aus Raid-Begegnungen, höchstens 800 je Woche."
+    },
+    {
+      "id": "relikt_haendler",
+      "fuer": ["relikt_fehlt", "platz_leer", "relikt_anders"],
+      "gruppen": ["relikt"],
+      "rang": 1,
+      "teuer": false,
+      "titel": "Relikt beim Händler in Secrets of the Obscure",
+      "kosten": {"gold": 0, "relikte": 0, "waehrung": {"id": 72, "menge": 250}, "dazu": [{"waehrung": 61, "menge": 200}], "richtwert_stand": "2026-12-14"},
+      "preis_items": [],
+      "werte": "keine",
+      "passt_zu": ["kraft", "andere"],
+      "voraussetzungen": [{"art": "erweiterung", "schluessel": "soto", "text": "Erweiterung Secrets of the Obscure."}],
+      "ort": "Archivar Ikur oder Junior-Archivar",
+      "schritte": [
+        "Sammel Statische Ladungen und Forschungsnotizen.",
+        "Sprich mit Archivar Ikur oder einem Junior-Archivar.",
+        "Kauf das Relikt und zieh es im Heldenfenster in den Relikt-Platz."
+      ],
+      "warnungen": ["Welches Relikt passt, hängt von deinem Build ab."],
+      "zerstoert": false,
+      "quellen": [
+        {"titel": "Wiki: Relic of the Fractal", "url": "https://wiki.guildwars2.com/wiki/Relic_of_the_Fractal", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: Relic", "url": "https://wiki.guildwars2.com/wiki/Relic", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "wahrscheinlich",
+      "zeit": "tage",
+      "zeit_text": "Statische Ladungen und Forschungsnotizen sammelst du in Secrets of the Obscure."
+    },
+    {
+      "id": "relikt_handelsposten",
+      "fuer": ["relikt_fehlt", "platz_leer", "relikt_anders"],
+      "gruppen": ["relikt"],
+      "rang": 2,
+      "teuer": false,
+      "titel": "Relikt im Handelsposten",
+      "kosten": {"gold": 6, "gold_bis": 14, "relikte": 0, "waehrung": null, "richtwert_stand": "2026-12-14"},
+      "preis_items": [],
+      "werte": "keine",
+      "passt_zu": ["kraft", "andere"],
+      "voraussetzungen": [{"art": "stufe", "text": "Ein Charakter ab Stufe 60."}],
+      "ort": "Handelsposten",
+      "schritte": [
+        "Such nach „Relikt“.",
+        "Kauf das Relikt, das zu deinem Build passt.",
+        "Zieh es im Heldenfenster in den Relikt-Platz."
+      ],
+      "warnungen": ["Die Preise schwanken stark je Relikt."],
+      "zerstoert": false,
+      "quellen": [
+        {"titel": "Wiki: Relic", "url": "https://wiki.guildwars2.com/wiki/Relic", "abgerufen": "2026-12-14"},
+        {"titel": "GW2Trader: Relic of the Thief", "url": "https://gw2trader.gg/item/relic-of-the-thief-100916", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "wahrscheinlich",
+      "zeit": "sofort",
+      "zeit_text": "Du kaufst es sofort im Handelsposten."
+    },
+    {
+      "id": "rune_handelsposten",
+      "fuer": ["rune_fehlt", "rune_anders"],
+      "rang": 1,
+      "teuer": false,
+      "titel": "Überlegene Rune im Handelsposten",
+      "kosten": {"gold": 0.04, "gold_bis": 4, "relikte": 0, "waehrung": null, "richtwert_stand": "2026-12-14"},
+      "preis_items": [],
+      "werte": "keine",
+      "passt_zu": ["kraft", "andere"],
+      "voraussetzungen": [],
+      "ort": "Handelsposten",
+      "schritte": [
+        "Such die Rune deines Builds.",
+        "Kauf so viele, wie dir zu 6 gleichen fehlen.",
+        "Doppelklick die Rune und klick dann das Rüstungsteil an."
+      ],
+      "warnungen": [
+        "Eine neue Rune auf einem belegten Platz zerstört die alte.",
+        "Erst 6 gleiche Runen geben den ganzen Bonus."
+      ],
+      "zerstoert": true,
+      "quellen": [
+        {"titel": "Wiki: Rune", "url": "https://wiki.guildwars2.com/wiki/Rune", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: Equipment", "url": "https://wiki.guildwars2.com/wiki/Equipment", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "sicher",
+      "zeit": "sofort",
+      "zeit_text": "Du kaufst sie sofort im Handelsposten."
+    },
+    {
+      "id": "sigill_handelsposten",
+      "fuer": ["sigill_fehlt", "sigill_anders"],
+      "rang": 1,
+      "teuer": false,
+      "titel": "Überlegenes Sigill im Handelsposten",
+      "kosten": {"gold": 0.1, "gold_bis": 4.4, "relikte": 0, "waehrung": null, "richtwert_stand": "2026-12-14"},
+      "preis_items": [],
+      "werte": "keine",
+      "passt_zu": ["kraft", "andere"],
+      "voraussetzungen": [],
+      "ort": "Handelsposten",
+      "schritte": [
+        "Such das Sigill deines Builds.",
+        "Kauf eins je freiem Platz, eine Zweihandwaffe hat zwei.",
+        "Doppelklick das Sigill und klick dann die Waffe an."
+      ],
+      "warnungen": ["Ein neues Sigill auf einem belegten Platz zerstört das alte."],
+      "zerstoert": true,
+      "quellen": [
+        {"titel": "Wiki: Sigil", "url": "https://wiki.guildwars2.com/wiki/Sigil", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: Equipment", "url": "https://wiki.guildwars2.com/wiki/Equipment", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "sicher",
+      "zeit": "sofort",
+      "zeit_text": "Du kaufst es sofort im Handelsposten."
+    },
+    {
+      "id": "aufwertung_extraktor",
+      "fuer": ["rune_fehlt", "sigill_fehlt", "rune_anders", "sigill_anders"],
+      "rang": 2,
+      "teuer": false,
+      "titel": "Alte Rune oder altes Sigill mit dem Aufwertungsextraktor holen",
+      "kosten": {"gold": 0, "relikte": 0, "waehrung": {"id": 63, "menge": 35}, "richtwert_stand": "2026-12-14"},
+      "preis_items": [],
+      "vault_angebot": {"id": 29, "preis": 35, "grenze": 12, "saison": "Winter of Monuments", "saison_ende": "2027-04-13", "stand": "2026-12-14"},
+      "werte": "keine",
+      "passt_zu": ["kraft", "andere"],
+      "voraussetzungen": [],
+      "ort": "Gewölbe des Zauberers (Umschalt+H), Reiter „Astrale Belohnungen“",
+      "schritte": [
+        "Kauf einen Aufwertungsextraktor.",
+        "Doppelklick den Extraktor und wähl das alte Teil mit der Aufwertung.",
+        "Setz die Aufwertung danach in das neue Teil ein."
+      ],
+      "warnungen": [
+        "Lohnt nur bei teuren Runen oder Sigillen.",
+        "Das alte Teil ist danach an dein Konto gebunden."
+      ],
+      "zerstoert": false,
+      "quellen": [
+        {"titel": "GW2-API Gewölbe-Angebot 29", "url": "https://api.guildwars2.com/v2/wizardsvault/listings?ids=29", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: Upgrade Extractor", "url": "https://wiki.guildwars2.com/wiki/Upgrade_Extractor", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "sicher",
+      "zeit": "tage",
+      "zeit_text": "35 Astraler Ruhm sind etwa ein Tag Gewölbe-Aufgaben. Je Saison gibt es 12 Extraktoren."
+    },
+    {
+      "id": "werte_waehlen",
+      "fuer": ["werte_fehlen"],
+      "rang": 1,
+      "teuer": false,
+      "titel": "Werte am Teil wählen",
+      "kosten": {"gold": 0, "relikte": 0, "waehrung": null, "richtwert_stand": "2026-12-14"},
+      "preis_items": [],
+      "werte": "frei",
+      "passt_zu": ["kraft", "andere"],
+      "voraussetzungen": [],
+      "ort": "Inventar oder Heldenfenster",
+      "schritte": [
+        "Rechtsklick das Teil und wähl „Anpassen“.",
+        "Such die Werte für deinen Build aus der Liste.",
+        "Bestätig die Wahl."
+      ],
+      "warnungen": [
+        "Danach stehen die Werte fest, nur Legendäres kannst du frei ändern.",
+        "Welche Werte es gibt, hängt von deinen Erweiterungen ab."
+      ],
+      "zerstoert": false,
+      "quellen": [
+        {"titel": "Hardstuck: Equipment basics", "url": "https://hardstuck.gg/gw2/guides/general/equipment-basics/", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: Stat changing", "url": "https://wiki.guildwars2.com/wiki/Stat_changing", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "wahrscheinlich",
+      "zeit": "sofort",
+      "zeit_text": "Du wählst die Werte sofort am Teil."
+    },
+    {
+      "id": "infusion_kaufen",
+      "fuer": ["infusion_leer"],
+      "rang": 1,
+      "teuer": false,
+      "titel": "Qual-Infusion im Handelsposten kaufen",
+      "kosten": {"gold": 0.002, "gold_bis": 4.9, "relikte": 0, "waehrung": null, "richtwert_stand": "2026-12-14"},
+      "preis_items": [],
+      "werte": "keine",
+      "passt_zu": ["kraft", "andere"],
+      "voraussetzungen": [],
+      "ort": "Handelsposten",
+      "schritte": [
+        "Zähl im Heldenfenster deine freien Infusionsplätze.",
+        "Such genau „+9 Qual-Infusion“, mit deiner Stufe statt der 9.",
+        "Kauf so viele, wie der Plan unter Fraktale nennt.",
+        "Doppelklick die Infusion und klick ein Teil mit freiem Platz an."
+      ],
+      "warnungen": [
+        "Eine neue Infusion auf einem belegten Platz zerstört die alte.",
+        "Ab +10 wird jeder Punkt teuer, kauf nie +13 oder höher.",
+        "Kauf nur so viel, wie deine Fraktalstufe braucht.",
+        "Infusionen mit Vorsatz im Namen sind teurer und bringen keinen Extra-Widerstand."
+      ],
+      "zerstoert": true,
+      "quellen": [
+        {"titel": "qual-widerstand-kosten.md 2 und 8.4", "url": "https://wiki.guildwars2.com/wiki/Agony_Infusion", "abgerufen": "2026-12-14"},
+        {"titel": "GW2-API Handelspreise +1 bis +24", "url": "https://api.guildwars2.com/v2/commerce/prices?ids=49424,49432", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "sicher",
+      "zeit": "sofort",
+      "zeit_text": "Du kaufst sie sofort im Handelsposten."
+    },
+    {
+      "id": "infusion_herstellen",
+      "fuer": ["infusion_leer"],
+      "rang": 2,
+      "teuer": false,
+      "titel": "Qual-Infusion als Konstrukteur aufwerten",
+      "kosten": {"gold": 0.015, "relikte": 0, "waehrung": null, "richtwert_stand": "2026-12-14"},
+      "preis_items": [],
+      "werte": "keine",
+      "passt_zu": ["kraft", "andere"],
+      "voraussetzungen": [{"art": "handwerk", "schluessel": "konstrukteur_100", "text": "Konstrukteur auf Stufe 100."}],
+      "ort": "Handwerkstisch des Konstrukteurs in einer Hauptstadt",
+      "schritte": [
+        "Lern den Beruf Konstrukteur und bring ihn auf Stufe 100.",
+        "Kauf ein Thermokatalytisches Reagens beim Handwerks-Händler.",
+        "Leg zwei gleiche Infusionen und das Reagens bereit.",
+        "Stell am Handwerkstisch die Infusion eine Stufe höher her."
+      ],
+      "warnungen": [
+        "Vergleich vorher mit dem Preis der fertigen Infusion.",
+        "Oft ist Kaufen billiger, zum Beispiel bei +9."
+      ],
+      "zerstoert": false,
+      "quellen": [
+        {"titel": "Wiki: Agony Infusion", "url": "https://wiki.guildwars2.com/wiki/Agony_Infusion", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: Thermocatalytic Reagent", "url": "https://wiki.guildwars2.com/wiki/Thermocatalytic_Reagent", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "sicher",
+      "zeit": "tage",
+      "zeit_text": "Der Konstrukteur muss auf Stufe 100 sein, falls er noch fehlt."
+    },
+    {
+      "id": "statinfusion_magnetit",
+      "fuer": ["infusion_leer"],
+      "rang": 3,
+      "teuer": true,
+      "titel": "+5-Infusion mit Werten für Magnetitscherben",
+      "kosten": {"gold": 15, "relikte": 0, "waehrung": {"id": 28, "menge": 75}, "richtwert_stand": "2026-12-14"},
+      "preis_items": [],
+      "werte": "frei",
+      "passt_zu": ["kraft", "andere"],
+      "voraussetzungen": [],
+      "ort": "Standard-Agent der Magnetit-Börse, Flugplatz von Löwenstein",
+      "schritte": [
+        "Sprich den Agenten an.",
+        "Kauf die +5-Infusion mit dem Wert für deinen Build.",
+        "Doppelklick sie und klick ein Teil mit freiem Platz an."
+      ],
+      "warnungen": [
+        "Sie gibt nur +5 Qual-Widerstand, wie die billige +5.",
+        "Eine neue Infusion auf einem belegten Platz zerstört die alte."
+      ],
+      "zerstoert": true,
+      "quellen": [
+        {"titel": "Wiki: Basic Magnetite Exchange Operative", "url": "https://wiki.guildwars2.com/wiki/Basic_Magnetite_Exchange_Operative", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: Mighty +5 Agony Infusion", "url": "https://wiki.guildwars2.com/wiki/Mighty_5_Agony_Infusion", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: Magnetite Shard", "url": "https://wiki.guildwars2.com/wiki/Magnetite_Shard", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "sicher",
+      "zeit": "wochen",
+      "zeit_text": "Magnetitscherben gibt es nur aus Raid-Begegnungen, höchstens 800 je Woche."
+    },
+    {
+      "id": "infusionen_entfernen",
+      "fuer": [],
+      "rang": 1,
+      "teuer": false,
+      "titel": "Infusionen mit dem Infusionsextraktionsgerät herausnehmen",
+      "kosten": {"gold": 0.24, "relikte": 0, "waehrung": null, "richtwert_stand": "2026-12-14"},
+      "preis_items": [],
+      "werte": "keine",
+      "passt_zu": ["kraft", "andere"],
+      "voraussetzungen": [{"art": "meisterschaft", "schluessel": "rat_befolgen", "text": "Meisterschaft „Rat befolgen“ (Fraktal-Einstimmung, Stufe 1)."}],
+      "ort": "INFUZ-5959 in der Fraktal-Lobby",
+      "schritte": [
+        "Kauf dort ein Infusionsextraktionsgerät für 24 Silber.",
+        "Doppelklick das Gerät und klick das Teil an.",
+        "Bestätig, die Infusionen liegen danach im Inventar."
+      ],
+      "warnungen": [
+        "Das Gerät nimmt alle Infusionen eines Teils auf einmal heraus.",
+        "Ein Gerät reicht nur für ein Teil."
+      ],
+      "zerstoert": false,
+      "quellen": [
+        {"titel": "Wiki: Infusionsextraktionsgerät", "url": "https://wiki-de.guildwars2.com/wiki/Infusionsextraktionsger%C3%A4t", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: INFUZ-5959", "url": "https://wiki.guildwars2.com/wiki/INFUZ-5959", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "wahrscheinlich",
+      "zeit": "tage",
+      "zeit_text": "Du brauchst erst die Meisterschaft „Rat befolgen“."
+    },
+    {
+      "id": "ruecken_infundieren",
+      "fuer": ["infusion_leer"],
+      "gruppen": ["ruecken"],
+      "rang": 3,
+      "teuer": true,
+      "titel": "Rücken infundieren: ein Infusionsplatz mehr",
+      "kosten": {"gold": 1.21, "relikte": 600, "waehrung": null, "richtwert_stand": "2026-12-14"},
+      "preis_items": [{"id": 19721, "menge": 250, "richtwert": 0.1999}],
+      "werte": "keine",
+      "passt_zu": ["kraft", "andere"],
+      "voraussetzungen": [{"art": "meisterschaft", "schluessel": "rat_befolgen", "text": "Meisterschaft „Rat befolgen“ (Fraktal-Einstimmung, Stufe 1)."}],
+      "ort": "KAUF-4373 in der Fraktal-Lobby, dann Mystische Schmiede",
+      "schritte": [
+        "Hol zuerst alle Infusionen aus dem Rücken.",
+        "Kauf die Gabe des Aufstiegs bei KAUF-4373.",
+        "Leg Rücken, Gabe, 250 Ektoplasmakugeln und 1 Batzen Nebelessenz in die Mystische Schmiede."
+      ],
+      "warnungen": [
+        "Eingesetzte Infusionen sind nach dem Schmieden weg.",
+        "Lohnt sich nur, wenn alle anderen Plätze schon voll sind."
+      ],
+      "zerstoert": true,
+      "quellen": [
+        {"titel": "Wiki: Infused equipment", "url": "https://wiki.guildwars2.com/wiki/Infused_equipment", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: BUY-4373", "url": "https://wiki.guildwars2.com/wiki/BUY-4373", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "wahrscheinlich",
+      "zeit": "wochen",
+      "zeit_text": "600 Fraktal-Relikte bekommst du nur in Fraktalen, das dauert Wochen."
+    },
+    {
+      "id": "ring_einstimmen",
+      "fuer": ["ring_einstimmbar"],
+      "rang": 1,
+      "teuer": false,
+      "titel": "Ring einstimmen: ein Infusionsplatz mehr",
+      "kosten": {"gold": 0.24, "relikte": 0, "waehrung": {"id": 23, "menge": 1}, "richtwert_stand": "2026-12-14"},
+      "preis_items": [{"id": 49424, "menge": 1, "richtwert": 0.0018}],
+      "werte": "frei",
+      "passt_zu": ["kraft", "andere"],
+      "voraussetzungen": [{"art": "meisterschaft", "schluessel": "qual_kanalisierer", "text": "Meisterschaft „Qual-Kanalisierer“ (Fraktal-Einstimmung, Stufe 2)."}],
+      "ort": "Mystische Schmiede in Löwenstein oder Götterfels",
+      "schritte": [
+        "Nimm vorher alle Infusionen mit dem Extraktionsgerät aus dem Ring.",
+        "Kauf eine Gequälte Essenz bei INFUZ-5959 für 24 Silber.",
+        "Kauf eine +1 Qual-Infusion im Handelsposten.",
+        "Kauf 10 Steine der Weisen für 1 Geister-Scherbe an der Schmiede.",
+        "Leg Ring, Essenz, +1-Infusion und einen Stein in die Mystische Schmiede.",
+        "Schmiede, leg den neuen Ring an und setz die Infusionen wieder ein."
+      ],
+      "warnungen": [
+        "Infusionen im Ring gehen beim Schmieden verloren.",
+        "Gewählte Werte und Aussehen des Rings sind danach weg, du wählst neu.",
+        "Nur aufgestiegene Ringe gehen, Meister-Ringe erst nach dem Infundieren.",
+        "Essenz und Steine gibt es nicht im Handelsposten."
+      ],
+      "zerstoert": true,
+      "quellen": [
+        {"titel": "Wiki: Attuned equipment", "url": "https://wiki.guildwars2.com/wiki/Attuned_equipment", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: INFUZ-5959", "url": "https://wiki.guildwars2.com/wiki/INFUZ-5959", "abgerufen": "2026-12-14"},
+        {"titel": "GW2-API Meisterschaften", "url": "https://api.guildwars2.com/v2/masteries?ids=all&lang=de", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "sicher",
+      "zeit": "tage",
+      "zeit_text": "Du brauchst erst die Meisterschaft „Qual-Kanalisierer“."
+    },
+    {
+      "id": "ring_infundieren",
+      "fuer": ["ring_infundierbar"],
+      "rang": 1,
+      "teuer": false,
+      "titel": "Ring infundieren: ein Infusionsplatz mehr",
+      "kosten": {"gold": 7.36, "relikte": 750, "waehrung": null, "richtwert_stand": "2026-12-14"},
+      "preis_items": [],
+      "werte": "frei",
+      "passt_zu": ["kraft", "andere"],
+      "voraussetzungen": [{"art": "meisterschaft", "schluessel": "rat_befolgen", "text": "Meisterschaft „Rat befolgen“ (Fraktal-Einstimmung, Stufe 1)."}],
+      "ort": "INFUZ-5959 in der Fraktal-Lobby, dann Mystische Schmiede",
+      "schritte": [
+        "Nimm vorher alle Infusionen mit dem Extraktionsgerät aus dem Ring.",
+        "Kauf bei INFUZ-5959 5 Phiolen, 3 Batzen und 1 Scherbe Nebelessenz.",
+        "Leg Ring und alle 9 Essenzen in die Mystische Schmiede.",
+        "Schmiede, leg den neuen Ring an und setz die Infusionen wieder ein."
+      ],
+      "warnungen": [
+        "Infusionen im Ring gehen beim Schmieden verloren.",
+        "Gewählte Werte des Rings sind danach weg, du wählst neu.",
+        "Ohne genug Fraktal-Relikte verkauft INFUZ-5959 dir die Essenzen nicht.",
+        "Die Essenzen gibt es nicht im Handelsposten."
+      ],
+      "zerstoert": true,
+      "quellen": [
+        {"titel": "Wiki: Infused equipment", "url": "https://wiki.guildwars2.com/wiki/Infused_equipment", "abgerufen": "2026-12-14"},
+        {"titel": "Wiki: INFUZ-5959", "url": "https://wiki.guildwars2.com/wiki/INFUZ-5959", "abgerufen": "2026-12-14"},
+        {"titel": "mein-mmo: Ringe infundieren", "url": "https://mein-mmo.de/guild-wars-2-ringe-infundieren/", "abgerufen": "2026-12-14"}
+      ],
+      "sicherheit": "sicher",
+      "zeit": "wochen",
+      "zeit_text": "750 Fraktal-Relikte bekommst du nur in Fraktalen, das dauert Wochen."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "server_zeit": "2026-12-11T20:00:00Z",
+  "termine": [
+    {
+      "id": 1,
+      "titel": "Alpha Abend",
+      "hinweis": "",
+      "beginn": "2026-12-14T19:00:00Z",
+      "zeitzone": "Europe/Berlin",
+      "ortszeit": {
+        "datum": "2026-12-14",
+        "uhrzeit": "20:00"
+      },
+      "anmeldeschluss": "2026-12-14T21:00:00Z",
+      "status": "offen",
+      "anmelden_offen": true,
+      "version": 2,
+      "ersteller_name": "Lars",
+      "ich_ersteller": true,
+      "darf_verwalten": true,
+      "bedarf": {
+        "heal": 2,
+        "boon": 2,
+        "dps": 6
+      },
+      "belegt": {
+        "heal": 0,
+        "boon": 0,
+        "dps": 1
+      },
+      "warteliste_zahl": 0,
+      "ersatz_zahl": 0,
+      "ich": null,
+      "discord": {
+        "kanal_id": null,
+        "kanal_name": null,
+        "link": null,
+        "gepostet": false,
+        "aktuell": false,
+        "fehler": null,
+        "ohne_bot": true
+      },
+      "abend_id": null,
+      "laeuft_seit": null,
+      "rueckblick": null
+    }
+  ],
+  "ort": {
+    "ohne_bot": true,
+    "kanal": false,
+    "kanal_name": null,
+    "rueckblick_kanal": false,
+    "rueckblick_kanal_name": null
+  }
+}

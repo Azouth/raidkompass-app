@@ -1,0 +1,1005 @@
+{
+ "stand": "2026-12-10",
+ "hinweis": "Geeicht mit rollen_eichung.py auf Raidterminen bis 2026-05-09, geprueft auf spaeteren. Keine Spielernamen. treffer_skills aus Logs der 17 Tank-Bosse (Auszug mit erl_skills).",
+ "referenz": {
+  "boon_ja": 60.0,
+  "boon_nein": 10.0,
+  "heil_ja": 900.0,
+  "heil_nein": 700.0,
+  "necrosis_ja": 3,
+  "blick_ja": 0.4,
+  "blick_abstand": 2.0
+ },
+ "schwellen": {
+  "support_dmg_rel": 0.3,
+  "dps_dmg_rel": 0.6,
+  "boon_p_ja": 0.9,
+  "min_n": 5,
+  "heil_regen": 20.0,
+  "boon_schluessel": "spez_konz_heil",
+  "boon_p_kand": 0.4,
+  "tank_bosse": {
+   "Vale Guardian": "aggro",
+   "Gorseval": "aggro",
+   "Sabetha": "ohne",
+   "Slothasor": "ohne",
+   "Matthias": "mechanik",
+   "Keep Construct": "aggro",
+   "Xera": "aggro",
+   "Cairn": "ohne",
+   "Mursaat Overseer": "mechanik",
+   "Samarog": "ohne",
+   "Deimos": "gemischt",
+   "Soulless Horror": "mechanik",
+   "River of Souls (Desmina)": "ohne",
+   "Statue Gebrochener Koenig": "aggro",
+   "Seelenfresser": "aggro",
+   "Statue Augen": "ohne",
+   "Dhuum": "aggro",
+   "Conjured Amalgamate": "ohne",
+   "Twin Largos": "aggro",
+   "Qadim": "gemischt",
+   "Cardinal Adina": "aggro",
+   "Cardinal Sabir": "aggro",
+   "Qadim the Peerless": "mechanik",
+   "Greer": "ohne",
+   "Decima": "ohne",
+   "Ura": "gemischt",
+   "Icebrood Construct": "ohne",
+   "Shiverpeaks Pass": "ohne",
+   "Voice": "ohne",
+   "Claw": "ohne",
+   "Voice and Claw": "ohne",
+   "Fraenir": "ohne",
+   "Fraenir of Jormag": "ohne",
+   "Boneskinner": "ohne",
+   "Whisper": "ohne",
+   "Whisper of Jormag": "ohne",
+   "Mai Trin": "ohne",
+   "Scarlet Briar": "ohne",
+   "Aetherblade Hideout": "ohne",
+   "Ankka": "ohne",
+   "Xunlai Jade Junkyard": "ohne",
+   "Enforcer": "ohne",
+   "Mindblade": "ohne",
+   "Kaineng Overlook": "ohne",
+   "Mech Rider": "ohne",
+   "Minister Li": "ohne",
+   "Ritualist": "ohne",
+   "Sniper": "ohne",
+   "Void Amalgamate": "ohne",
+   "Soo-Won": "ohne",
+   "Harvest Temple": "ohne",
+   "Watchknights": "ohne",
+   "Old Lion's Court": "ohne",
+   "Dagda": "ohne",
+   "Cosmic Observatory": "ohne",
+   "Cerus (und Verkoerperungen)": "ohne",
+   "Temple of Febe": "ohne",
+   "Kela": "mechanik",
+   "Guardian's Glade": "mechanik",
+   "Vloxx": "ohne",
+   "Nexus of Eternity": "ohne"
+  },
+  "treffer_skills": {
+   "Deimos": [
+    "37660"
+   ],
+   "Gorseval the Multifarious": [
+    "31396"
+   ],
+   "Mursaat Overseer": [
+    "37788"
+   ],
+   "Vale Guardian": [
+    "31442"
+   ],
+   "Xera": [
+    "34922",
+    "35009"
+   ]
+  }
+ },
+ "boon_tabelle": {
+  "Mechanist|k0|h0": {
+   "q": [
+    0,
+    603
+   ],
+   "a": [
+    1,
+    594
+   ]
+  },
+  "Renegade|k0|h0": {
+   "q": [
+    0,
+    13
+   ],
+   "a": [
+    4,
+    12
+   ]
+  },
+  "Troubadour|k0|h10": {
+   "q": [
+    9,
+    11
+   ],
+   "a": [
+    0,
+    21
+   ]
+  },
+  "Virtuoso|k0|h0": {
+   "q": [
+    0,
+    351
+   ],
+   "a": [
+    0,
+    351
+   ]
+  },
+  "Firebrand|k10|h10": {
+   "q": [
+    26,
+    28
+   ],
+   "a": [
+    0,
+    75
+   ]
+  },
+  "Mechanist|k10|h0": {
+   "q": [
+    0,
+    27
+   ],
+   "a": [
+    15,
+    18
+   ]
+  },
+  "Berserker|k0|h0": {
+   "q": [
+    0,
+    119
+   ],
+   "a": [
+    0,
+    138
+   ]
+  },
+  "Druid|k0|h0": {
+   "q": [
+    0,
+    24
+   ],
+   "a": [
+    0,
+    24
+   ]
+  },
+  "Ritualist|k0|h0": {
+   "q": [
+    18,
+    328
+   ],
+   "a": [
+    0,
+    415
+   ]
+  },
+  "Herald|k0|h0": {
+   "q": [
+    141,
+    151
+   ],
+   "a": [
+    0,
+    197
+   ]
+  },
+  "Scourge|k10|h10": {
+   "q": [
+    0,
+    228
+   ],
+   "a": [
+    130,
+    139
+   ]
+  },
+  "Dragonhunter|k0|h0": {
+   "q": [
+    0,
+    100
+   ],
+   "a": [
+    0,
+    100
+   ]
+  },
+  "Deadeye|k0|h0": {
+   "q": [
+    12,
+    85
+   ],
+   "a": [
+    0,
+    126
+   ]
+  },
+  "Reaper|k0|h0": {
+   "q": [
+    0,
+    305
+   ],
+   "a": [
+    0,
+    305
+   ]
+  },
+  "Harbinger|k0|h0": {
+   "q": [
+    5,
+    31
+   ],
+   "a": [
+    0,
+    64
+   ]
+  },
+  "Holosmith|k0|h0": {
+   "q": [
+    0,
+    25
+   ],
+   "a": [
+    0,
+    25
+   ]
+  },
+  "Soulbeast|k0|h0": {
+   "q": [
+    0,
+    64
+   ],
+   "a": [
+    0,
+    64
+   ]
+  },
+  "Tempest|k0|h0": {
+   "q": [
+    0,
+    303
+   ],
+   "a": [
+    36,
+    224
+   ]
+  },
+  "Mechanist|k10|h10": {
+   "q": [
+    0,
+    27
+   ],
+   "a": [
+    5,
+    7
+   ]
+  },
+  "Willbender|k0|h0": {
+   "q": [
+    0,
+    53
+   ],
+   "a": [
+    0,
+    53
+   ]
+  },
+  "Bladesworn|k0|h0": {
+   "q": [
+    0,
+    37
+   ],
+   "a": [
+    0,
+    33
+   ]
+  },
+  "Chronomancer|k0|h0": {
+   "q": [
+    16,
+    55
+   ],
+   "a": [
+    4,
+    83
+   ]
+  },
+  "Scourge|k0|h0": {
+   "q": [
+    0,
+    86
+   ],
+   "a": [
+    4,
+    74
+   ]
+  },
+  "Chronomancer|k10|h10": {
+   "q": [
+    27,
+    182
+   ],
+   "a": [
+    61,
+    177
+   ]
+  },
+  "Scrapper|k0|h0": {
+   "q": [
+    21,
+    59
+   ],
+   "a": [
+    0,
+    86
+   ]
+  },
+  "Chronomancer|k10|h0": {
+   "q": [
+    0,
+    5
+   ],
+   "a": [
+    0,
+    9
+   ]
+  },
+  "Firebrand|k0|h0": {
+   "q": [
+    7,
+    19
+   ],
+   "a": [
+    0,
+    29
+   ]
+  },
+  "Specter|k10|h10": {
+   "q": [
+    0,
+    7
+   ],
+   "a": [
+    1,
+    2
+   ]
+  },
+  "Vindicator|k0|h0": {
+   "q": [
+    0,
+    65
+   ],
+   "a": [
+    0,
+    65
+   ]
+  },
+  "Druid|k10|h10": {
+   "q": [
+    0,
+    58
+   ],
+   "a": [
+    20,
+    26
+   ]
+  },
+  "Warrior|k0|h0": {
+   "q": [
+    0,
+    10
+   ],
+   "a": [
+    0,
+    12
+   ]
+  },
+  "Amalgam|k0|h0": {
+   "q": [
+    0,
+    136
+   ],
+   "a": [
+    21,
+    90
+   ]
+  },
+  "Evoker|k0|h0": {
+   "q": [
+    15,
+    68
+   ],
+   "a": [
+    0,
+    129
+   ]
+  },
+  "Galeshot|k0|h0": {
+   "q": [
+    1,
+    12
+   ],
+   "a": [
+    0,
+    15
+   ]
+  },
+  "Conduit|k0|h0": {
+   "q": [
+    8,
+    156
+   ],
+   "a": [
+    0,
+    215
+   ]
+  },
+  "Luminary|k10|h10": {
+   "q": [
+    0,
+    72
+   ],
+   "a": [
+    55,
+    56
+   ]
+  },
+  "Firebrand|k10|h0": {
+   "q": [
+    24,
+    25
+   ],
+   "a": [
+    0,
+    49
+   ]
+  },
+  "Mirage|k0|h0": {
+   "q": [
+    0,
+    11
+   ],
+   "a": [
+    0,
+    9
+   ]
+  },
+  "Untamed|k0|h0": {
+   "q": [
+    4,
+    5
+   ],
+   "a": [
+    0,
+    13
+   ]
+  },
+  "Spellbreaker|k0|h0": {
+   "q": [
+    0,
+    21
+   ],
+   "a": [
+    0,
+    21
+   ]
+  },
+  "Paragon|k10|h10": {
+   "q": [
+    0,
+    46
+   ],
+   "a": [
+    29,
+    37
+   ]
+  },
+  "Tempest|k10|h10": {
+   "q": [
+    0,
+    134
+   ],
+   "a": [
+    61,
+    72
+   ]
+  },
+  "Antiquary|k0|h0": {
+   "q": [
+    0,
+    24
+   ],
+   "a": [
+    2,
+    21
+   ]
+  },
+  "Reaper|k10|h0": {
+   "q": [
+    0,
+    9
+   ],
+   "a": [
+    0,
+    9
+   ]
+  },
+  "Catalyst|k0|h0": {
+   "q": [
+    16,
+    17
+   ],
+   "a": [
+    0,
+    36
+   ]
+  },
+  "Troubadour|k10|h10": {
+   "q": [
+    31,
+    35
+   ],
+   "a": [
+    0,
+    69
+   ]
+  },
+  "Necromancer|k0|h0": {
+   "q": [
+    0,
+    17
+   ],
+   "a": [
+    0,
+    14
+   ]
+  },
+  "Mesmer|k10|h10": {
+   "q": [
+    0,
+    0
+   ],
+   "a": [
+    0,
+    3
+   ]
+  },
+  "Revenant|k0|h0": {
+   "q": [
+    6,
+    19
+   ],
+   "a": [
+    0,
+    26
+   ]
+  },
+  "Engineer|k0|h0": {
+   "q": [
+    0,
+    7
+   ],
+   "a": [
+    0,
+    7
+   ]
+  },
+  "Necromancer|k10|h10": {
+   "q": [
+    0,
+    9
+   ],
+   "a": [
+    5,
+    5
+   ]
+  },
+  "Thief|k0|h0": {
+   "q": [
+    0,
+    16
+   ],
+   "a": [
+    0,
+    16
+   ]
+  },
+  "Specter|k0|h0": {
+   "q": [
+    0,
+    8
+   ],
+   "a": [
+    0,
+    8
+   ]
+  },
+  "Daredevil|k0|h0": {
+   "q": [
+    0,
+    45
+   ],
+   "a": [
+    0,
+    45
+   ]
+  },
+  "Herald|k10|h0": {
+   "q": [
+    8,
+    8
+   ],
+   "a": [
+    0,
+    9
+   ]
+  },
+  "Weaver|k0|h0": {
+   "q": [
+    0,
+    16
+   ],
+   "a": [
+    0,
+    16
+   ]
+  },
+  "Antiquary|k10|h0": {
+   "q": [
+    0,
+    1
+   ],
+   "a": [
+    0,
+    0
+   ]
+  },
+  "Mesmer|k0|h0": {
+   "q": [
+    0,
+    12
+   ],
+   "a": [
+    0,
+    13
+   ]
+  },
+  "Elementalist|k0|h10": {
+   "q": [
+    0,
+    1
+   ],
+   "a": [
+    0,
+    0
+   ]
+  },
+  "Elementalist|k10|h10": {
+   "q": [
+    0,
+    1
+   ],
+   "a": [
+    0,
+    0
+   ]
+  },
+  "Scourge|k10|h0": {
+   "q": [
+    0,
+    22
+   ],
+   "a": [
+    4,
+    5
+   ]
+  },
+  "Thief|k10|h0": {
+   "q": [
+    0,
+    1
+   ],
+   "a": [
+    0,
+    0
+   ]
+  },
+  "Scourge|k0|h10": {
+   "q": [
+    0,
+    6
+   ],
+   "a": [
+    1,
+    1
+   ]
+  },
+  "Herald|k10|h10": {
+   "q": [
+    2,
+    23
+   ],
+   "a": [
+    0,
+    26
+   ]
+  },
+  "Spellbreaker|k10|h10": {
+   "q": [
+    0,
+    1
+   ],
+   "a": [
+    0,
+    1
+   ]
+  },
+  "Chronomancer|k0|h10": {
+   "q": [
+    0,
+    10
+   ],
+   "a": [
+    4,
+    8
+   ]
+  },
+  "Guardian|k0|h0": {
+   "q": [
+    0,
+    7
+   ],
+   "a": [
+    0,
+    7
+   ]
+  },
+  "Ranger|k0|h0": {
+   "q": [
+    0,
+    6
+   ],
+   "a": [
+    0,
+    6
+   ]
+  },
+  "Ranger|k10|h10": {
+   "q": [
+    0,
+    4
+   ],
+   "a": [
+    0,
+    0
+   ]
+  },
+  "Troubadour|k0|h0": {
+   "q": [
+    4,
+    4
+   ],
+   "a": [
+    0,
+    8
+   ]
+  },
+  "Virtuoso|k10|h10": {
+   "q": [
+    0,
+    2
+   ],
+   "a": [
+    0,
+    2
+   ]
+  },
+  "Dragonhunter|k10|h10": {
+   "q": [
+    0,
+    1
+   ],
+   "a": [
+    0,
+    1
+   ]
+  },
+  "Catalyst|k10|h10": {
+   "q": [
+    1,
+    1
+   ],
+   "a": [
+    0,
+    1
+   ]
+  },
+  "Scrapper|k10|h0": {
+   "q": [
+    6,
+    6
+   ],
+   "a": [
+    0,
+    7
+   ]
+  },
+  "Paragon|k0|h10": {
+   "q": [
+    0,
+    5
+   ],
+   "a": [
+    5,
+    5
+   ]
+  },
+  "Willbender|k0|h10": {
+   "q": [
+    0,
+    5
+   ],
+   "a": [
+    5,
+    5
+   ]
+  },
+  "Evoker|k10|h10": {
+   "q": [
+    0,
+    3
+   ],
+   "a": [
+    3,
+    3
+   ]
+  },
+  "Paragon|k0|h0": {
+   "q": [
+    0,
+    9
+   ],
+   "a": [
+    0,
+    9
+   ]
+  },
+  "Druid|k0|h10": {
+   "q": [
+    0,
+    9
+   ],
+   "a": [
+    1,
+    2
+   ]
+  },
+  "Luminary|k0|h0": {
+   "q": [
+    0,
+    12
+   ],
+   "a": [
+    0,
+    12
+   ]
+  },
+  "Luminary|k0|h10": {
+   "q": [
+    0,
+    6
+   ],
+   "a": [
+    4,
+    5
+   ]
+  },
+  "Tempest|k0|h10": {
+   "q": [
+    0,
+    6
+   ],
+   "a": [
+    1,
+    1
+   ]
+  },
+  "Soulbeast|k10|h10": {
+   "q": [
+    0,
+    8
+   ],
+   "a": [
+    0,
+    8
+   ]
+  },
+  "Mirage|k10|h10": {
+   "q": [
+    0,
+    3
+   ],
+   "a": [
+    0,
+    3
+   ]
+  },
+  "Troubadour|k10|h0": {
+   "q": [
+    1,
+    1
+   ],
+   "a": [
+    0,
+    1
+   ]
+  },
+  "Conduit|k0|h10": {
+   "q": [
+    0,
+    1
+   ],
+   "a": [
+    0,
+    1
+   ]
+  },
+  "Luminary|k10|h0": {
+   "q": [
+    0,
+    1
+   ],
+   "a": [
+    0,
+    0
+   ]
+  },
+  "Virtuoso|k10|h0": {
+   "q": [
+    0,
+    1
+   ],
+   "a": [
+    0,
+    1
+   ]
+  },
+  "Specter|k10|h0": {
+   "q": [
+    0,
+    2
+   ],
+   "a": [
+    0,
+    1
+   ]
+  },
+  "Willbender|k10|h10": {
+   "q": [
+    0,
+    1
+   ],
+   "a": [
+    0,
+    0
+   ]
+  }
+ }
+}

@@ -1,0 +1,3815 @@
+{
+ "stand": 10,
+ "slug": "mursaat-overseer",
+ "trigger_ids": [
+  17172
+ ],
+ "nr": 2,
+ "sicherheit": "entwurf",
+ "pruefung": {
+  "mess": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "sicht": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "fakten": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  }
+ },
+ "einleitung": "Du kämpfst auf einem Schachbrett aus 16 Kacheln, drei Spieler haben Sonderaktionen.",
+ "spielbuild": {
+  "build": 211544,
+  "datum": "2026-12-10",
+  "quelle": "L1",
+  "hinweis": "Positionen aus 10 eigenen Logs der Spielstände 205780 bis 211544, CM aus einem Top-Log (210914)."
+ },
+ "quellen": {
+  "Q1": {
+   "titel": "Hardstuck: Mursaat Overseer",
+   "url": "https://hardstuck.gg/gw2/guides/w4-bastion-of-the-penitent/mursaat-overseer/",
+   "abruf": "2026-12-13"
+  },
+  "Q2": {
+   "titel": "GuildJen: Bastion of the Penitent (Wing 4) Raid Guide",
+   "url": "https://guildjen.com/bastion-of-the-penitent-wing-4-raid-guide/",
+   "datum": "2025-08-24",
+   "abruf": "2026-12-13"
+  },
+  "Q3": {
+   "titel": "Snow Crows: Mursaat Overseer",
+   "url": "https://snowcrows.com/guides/raids/bastion-penitent/mursaat-overseer",
+   "datum": "2023-04-23",
+   "abruf": "2026-12-13"
+  },
+  "Q4": {
+   "titel": "Elite Insights: MursaatOverseer.cs (Kacheln 630, Mitte)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidWings/W4/Bosses/MursaatOverseer.cs",
+   "abruf": "2026-12-12"
+  },
+  "Q5": {
+   "titel": "Guild Wars 2 Wiki: Mursaat Overseer",
+   "url": "https://wiki.guildwars2.com/wiki/Mursaat_Overseer",
+   "abruf": "2026-12-12"
+  },
+  "Q6": {
+   "titel": "dps.report: MO-Log Normal 1:07, Dispel bei 16, 40, 65 s",
+   "url": "https://dps.report (Log ohne Link)",
+   "datum": "2026-12-05",
+   "abruf": "2026-12-12"
+  },
+  "L1": {
+   "titel": "Messung MO Normal: 10 eigene, 1 Top-Log (Median)",
+   "log": "guide-messung/mursaat-overseer.json",
+   "modus": "normal",
+   "abruf": "2026-12-13"
+  },
+  "L2": {
+   "titel": "Top-Log CM (1:46), nach Top-Gruppen gemessen",
+   "log": "dps.report (Log ohne Link)",
+   "modus": "cm",
+   "datum": "2026-12-08",
+   "abruf": "2026-12-13"
+  },
+  "Q7": {
+   "titel": "Guild Wars 2 Wiki: Bastion of the Penitent (Mursaat)",
+   "url": "https://wiki.guildwars2.com/wiki/Bastion_of_the_Penitent#Mursaat_Overseer",
+   "abruf": "2026-12-18"
+  },
+  "L3": {
+   "titel": "Messung Szenen: 2 Replays und 10 eigene Logs",
+   "log": "guide-messung/mursaat-overseer-szenen.json",
+   "modus": "normal",
+   "abruf": "2026-12-20"
+  },
+  "L4": {
+   "titel": "Messung Szenen: CM-Replay PEsW (Jade Soldiers, Protect)",
+   "log": "guide-messung/mursaat-overseer-szenen.json",
+   "modus": "cm",
+   "abruf": "2026-12-20"
+  },
+  "Q8": {
+   "titel": "Guild Wars 2 Wiki: Jade Scout",
+   "url": "https://wiki.guildwars2.com/wiki/Jade_Scout",
+   "abruf": "2026-12-21"
+  },
+  "Q9": {
+   "titel": "Guild Wars 2 Wiki: Dispel",
+   "url": "https://wiki.guildwars2.com/wiki/Dispel",
+   "abruf": "2026-12-21"
+  }
+ },
+ "begriffe": [
+  {
+   "wort": "Kachel",
+   "erklaerung": "Eines der 16 quadratischen Bodenfelder. Stacheln treffen immer eine ganze Kachel."
+  },
+  {
+   "wort": "Mittelkachel",
+   "erklaerung": "Eine der vier Kacheln in der Mitte. Dort steht die Gruppe."
+  },
+  {
+   "wort": "Sonderaktion",
+   "erklaerung": "Eine Fähigkeit auf eigener Taste, die nur ein Spieler nehmen kann: Claim, Dispel oder Protect."
+  },
+  {
+   "wort": "Claim",
+   "erklaerung": "Sonderaktion: macht eine Kachel sicher. Der Aufseher folgt dem Spieler mit Claim."
+  },
+  {
+   "wort": "Dispel",
+   "erklaerung": "Sonderaktion: nimmt einem Jade-Gegner sein Schild."
+  },
+  {
+   "wort": "Protect",
+   "erklaerung": "Sonderaktion: eine hellblaue Blase, in der alle 5 Sekunden lang unverwundbar sind, auch gegen Stacheln."
+  },
+  {
+   "wort": "Jade Scout",
+   "erklaerung": "Vier jadegrüne Konstrukte, je eines pro Zeile am linken Rand. Sie laufen langsam über das Feld. Wo sie gehen, wird der Boden orange und macht Schaden."
+  },
+  {
+   "wort": "Jade Soldier",
+   "erklaerung": "Große jadegrüne Konstrukte, die von rechts kommen und dem Spieler mit Protect folgen. Stirbt einer, explodiert er weit: ausweichen oder blocken."
+  },
+  {
+   "wort": "Stacheln",
+   "erklaerung": "Auf einer Kachel wachsen kleine Stacheln. Nach fünf Sekunden schießen Speere heraus: wer dann noch darauf steht, stirbt, auch auf einer geclaimten Kachel."
+  },
+  {
+   "wort": "leuchtende Kachel",
+   "erklaerung": "Nur im CM: Eine Kachel mit blauem Leuchten. Wer nicht darauf steht, stirbt."
+  },
+  {
+   "wort": "Gruppe am Aufseher",
+   "erklaerung": "Alle ohne Sonderaktion, dicht beisammen auf einer Mittelkachel."
+  }
+ ],
+ "arena": {
+  "gelaende": {"art": "prozedural", "stil": "saal", "umgebung": "halle"},
+  "rechteck": [
+   1360,
+   2711,
+   3911,
+   5248
+  ],
+  "drehung": 0,
+  "r": 1260,
+  "r_quelle": "Q4",
+  "legende": "Norden ist oben, das Feld hat 4 mal 4 Kacheln. Die Gruppe steht in der Mitte oben rechts. Jade Scouts kommen von links, Jade Soldiers von rechts.",
+  "formen": [
+   {
+    "art": "rechteck",
+    "mitte": "mitte",
+    "breite": 2520,
+    "hoehe": 2520,
+    "ebene": "boden",
+    "muster": "keins",
+    "rand": "kante",
+    "quelle": "Q4",
+    "material": "stein"
+   },
+   {
+    "art": "rechteck",
+    "mitte": {
+     "x": 1691,
+     "y": 3038
+    },
+    "breite": 620,
+    "hoehe": 620,
+    "ebene": "boden",
+    "muster": "platten",
+    "quelle": "Q4",
+    "legende": "Kachel",
+    "material": "stein"
+   },
+   {
+    "art": "rechteck",
+    "mitte": {
+     "x": 1691,
+     "y": 3668
+    },
+    "breite": 620,
+    "hoehe": 620,
+    "ebene": "boden",
+    "muster": "platten",
+    "quelle": "Q4",
+    "legende": "Kachel",
+    "material": "stein"
+   },
+   {
+    "art": "rechteck",
+    "mitte": {
+     "x": 1691,
+     "y": 4298
+    },
+    "breite": 620,
+    "hoehe": 620,
+    "ebene": "boden",
+    "muster": "platten",
+    "quelle": "Q4",
+    "legende": "Kachel",
+    "material": "stein"
+   },
+   {
+    "art": "rechteck",
+    "mitte": {
+     "x": 1691,
+     "y": 4928
+    },
+    "breite": 620,
+    "hoehe": 620,
+    "ebene": "boden",
+    "muster": "platten",
+    "quelle": "Q4",
+    "legende": "Kachel",
+    "material": "stein"
+   },
+   {
+    "art": "rechteck",
+    "mitte": {
+     "x": 2321,
+     "y": 3038
+    },
+    "breite": 620,
+    "hoehe": 620,
+    "ebene": "boden",
+    "muster": "platten",
+    "quelle": "Q4",
+    "legende": "Kachel",
+    "material": "stein"
+   },
+   {
+    "art": "rechteck",
+    "mitte": {
+     "x": 2321,
+     "y": 3668
+    },
+    "breite": 620,
+    "hoehe": 620,
+    "ebene": "boden",
+    "muster": "platten",
+    "quelle": "Q4",
+    "legende": "Kachel",
+    "material": "stein"
+   },
+   {
+    "art": "rechteck",
+    "mitte": {
+     "x": 2321,
+     "y": 4298
+    },
+    "breite": 620,
+    "hoehe": 620,
+    "ebene": "boden",
+    "muster": "platten",
+    "quelle": "Q4",
+    "legende": "Kachel",
+    "material": "stein"
+   },
+   {
+    "art": "rechteck",
+    "mitte": {
+     "x": 2321,
+     "y": 4928
+    },
+    "breite": 620,
+    "hoehe": 620,
+    "ebene": "boden",
+    "muster": "platten",
+    "quelle": "Q4",
+    "legende": "Kachel",
+    "material": "stein"
+   },
+   {
+    "art": "rechteck",
+    "mitte": {
+     "x": 2951,
+     "y": 3038
+    },
+    "breite": 620,
+    "hoehe": 620,
+    "ebene": "boden",
+    "muster": "platten",
+    "quelle": "Q4",
+    "legende": "Kachel",
+    "material": "stein"
+   },
+   {
+    "art": "rechteck",
+    "mitte": {
+     "x": 2951,
+     "y": 3668
+    },
+    "breite": 620,
+    "hoehe": 620,
+    "ebene": "boden",
+    "muster": "platten",
+    "quelle": "Q4",
+    "legende": "Kachel",
+    "material": "stein"
+   },
+   {
+    "art": "rechteck",
+    "mitte": {
+     "x": 2951,
+     "y": 4298
+    },
+    "breite": 620,
+    "hoehe": 620,
+    "ebene": "boden",
+    "muster": "platten",
+    "quelle": "Q4",
+    "legende": "Kachel",
+    "material": "stein"
+   },
+   {
+    "art": "rechteck",
+    "mitte": {
+     "x": 2951,
+     "y": 4928
+    },
+    "breite": 620,
+    "hoehe": 620,
+    "ebene": "boden",
+    "muster": "platten",
+    "quelle": "Q4",
+    "legende": "Kachel",
+    "material": "stein"
+   },
+   {
+    "art": "rechteck",
+    "mitte": {
+     "x": 3581,
+     "y": 3038
+    },
+    "breite": 620,
+    "hoehe": 620,
+    "ebene": "boden",
+    "muster": "platten",
+    "quelle": "Q4",
+    "legende": "Kachel",
+    "material": "stein"
+   },
+   {
+    "art": "rechteck",
+    "mitte": {
+     "x": 3581,
+     "y": 3668
+    },
+    "breite": 620,
+    "hoehe": 620,
+    "ebene": "boden",
+    "muster": "platten",
+    "quelle": "Q4",
+    "legende": "Kachel",
+    "material": "stein"
+   },
+   {
+    "art": "rechteck",
+    "mitte": {
+     "x": 3581,
+     "y": 4298
+    },
+    "breite": 620,
+    "hoehe": 620,
+    "ebene": "boden",
+    "muster": "platten",
+    "quelle": "Q4",
+    "legende": "Kachel",
+    "material": "stein"
+   },
+   {
+    "art": "rechteck",
+    "mitte": {
+     "x": 3581,
+     "y": 4928
+    },
+    "breite": 620,
+    "hoehe": 620,
+    "ebene": "boden",
+    "muster": "platten",
+    "quelle": "Q4",
+    "legende": "Kachel",
+    "material": "stein"
+   }
+  ],
+  "orte": {
+   "mitte": {
+    "x": 2636,
+    "y": 3983,
+    "quelle": "Q4"
+   },
+   "boss_a": {
+    "x": 2675,
+    "y": 4066,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 75 %/boss/Mursaat Overseer"
+   },
+   "gruppe_a": {
+    "x": 2830,
+    "y": 4150,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 75 %/gruppe"
+   },
+   "tank_a": {
+    "x": 2640,
+    "y": 4190,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 75 %/rollen/tank"
+   },
+   "boss_b": {
+    "x": 2683,
+    "y": 4076,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 75 bis 50 %/boss/Mursaat Overseer"
+   },
+   "gruppe_b": {
+    "x": 2830,
+    "y": 4150,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 75 bis 50 %/gruppe"
+   },
+   "boss_c": {
+    "x": 2634,
+    "y": 4046,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 25 bis 0 %/boss/Mursaat Overseer"
+   },
+   "gruppe_c": {
+    "x": 2740,
+    "y": 4150,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 25 bis 0 %/gruppe"
+   },
+   "tank_c": {
+    "x": 2520,
+    "y": 4000,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 25 bis 0 %/rollen/tank"
+   },
+   "boss_a_cm": {
+    "x": 2680,
+    "y": 4049,
+    "quelle": "L2",
+    "messung": "cm/top/phasen/Leben 100 bis 75 %/boss/Mursaat Overseer"
+   },
+   "gruppe_a_cm": {
+    "x": 2830,
+    "y": 4150,
+    "quelle": "L2",
+    "messung": "cm/top/phasen/Leben 100 bis 75 %/gruppe"
+   },
+   "tank_a_cm": {
+    "x": 2640,
+    "y": 4190,
+    "quelle": "L2",
+    "messung": "cm/top/phasen/Leben 100 bis 75 %/rollen/tank"
+   },
+   "boss_b_cm": {
+    "x": 2700,
+    "y": 4072,
+    "quelle": "L2",
+    "messung": "cm/top/phasen/Leben 75 bis 50 %/boss/Mursaat Overseer"
+   },
+   "gruppe_b_cm": {
+    "x": 2830,
+    "y": 4150,
+    "quelle": "L2",
+    "messung": "cm/top/phasen/Leben 75 bis 50 %/gruppe"
+   },
+   "boss_c_cm": {
+    "x": 2697,
+    "y": 4045,
+    "quelle": "L2",
+    "messung": "cm/top/phasen/Leben 25 bis 0 %/boss/Mursaat Overseer"
+   },
+   "gruppe_c_cm": {
+    "x": 2720,
+    "y": 4180,
+    "quelle": "L2",
+    "messung": "cm/top/phasen/Leben 25 bis 0 %/gruppe"
+   },
+   "tank_c_cm": {
+    "x": 2665,
+    "y": 3990,
+    "quelle": "L2",
+    "messung": "cm/top/phasen/Leben 25 bis 0 %/rollen/tank"
+   },
+   "spaeher_oben": {
+    "x": 1560,
+    "y": 4928,
+    "quelle": "Q3"
+   },
+   "spaeher_unten": {
+    "x": 1560,
+    "y": 3038,
+    "quelle": "Q3"
+   },
+   "soldat": {
+    "x": 3640,
+    "y": 4298,
+    "quelle": "Q3"
+   },
+   "schutz": {
+    "x": 2880,
+    "y": 4140,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "spaeher_mitte_1": {
+    "x": 1560,
+    "y": 3668,
+    "quelle": "Q3"
+   },
+   "spaeher_mitte_2": {
+    "x": 1560,
+    "y": 4298,
+    "quelle": "Q3"
+   },
+   "kachel_11": {
+    "x": 1699,
+    "y": 4930,
+    "quelle": "L3",
+    "messung": "kacheln/orte/K11"
+   },
+   "kachel_12": {
+    "x": 1699,
+    "y": 4299,
+    "quelle": "L3",
+    "messung": "kacheln/orte/K12"
+   },
+   "kachel_13": {
+    "x": 1701,
+    "y": 3673,
+    "quelle": "L3",
+    "messung": "kacheln/orte/K13"
+   },
+   "kachel_14": {
+    "x": 1705,
+    "y": 3044,
+    "quelle": "L3",
+    "messung": "kacheln/orte/K14"
+   },
+   "kachel_21": {
+    "x": 2327,
+    "y": 4931,
+    "quelle": "L3",
+    "messung": "kacheln/orte/K21"
+   },
+   "kachel_22": {
+    "x": 2327,
+    "y": 4303,
+    "quelle": "L3",
+    "messung": "kacheln/orte/K22"
+   },
+   "kachel_23": {
+    "x": 2330,
+    "y": 3674,
+    "quelle": "L3",
+    "messung": "kacheln/orte/K23"
+   },
+   "kachel_24": {
+    "x": 2331,
+    "y": 3047,
+    "quelle": "L3",
+    "messung": "kacheln/orte/K24"
+   },
+   "kachel_31": {
+    "x": 2957,
+    "y": 4932,
+    "quelle": "L3",
+    "messung": "kacheln/orte/K31"
+   },
+   "kachel_32": {
+    "x": 2957,
+    "y": 4305,
+    "quelle": "L3",
+    "messung": "kacheln/orte/K32"
+   },
+   "kachel_33": {
+    "x": 2957,
+    "y": 3675,
+    "quelle": "L3",
+    "messung": "kacheln/orte/K33"
+   },
+   "kachel_34": {
+    "x": 2962,
+    "y": 3045,
+    "quelle": "L3",
+    "messung": "kacheln/orte/K34"
+   },
+   "kachel_41": {
+    "x": 3587,
+    "y": 4932,
+    "quelle": "L3",
+    "messung": "kacheln/orte/K41"
+   },
+   "kachel_42": {
+    "x": 3585,
+    "y": 4302,
+    "quelle": "L3",
+    "messung": "kacheln/orte/K42"
+   },
+   "kachel_43": {
+    "x": 3588,
+    "y": 3674,
+    "quelle": "L3",
+    "messung": "kacheln/orte/K43"
+   },
+   "kachel_44": {
+    "x": 3589,
+    "y": 3044,
+    "quelle": "L3",
+    "messung": "kacheln/orte/K44"
+   },
+   "st_gruppe_g0": {
+    "x": 2789,
+    "y": 4120,
+    "quelle": "L3",
+    "messung": "stacheln/beispiel/gruppe/G0"
+   },
+   "st_gruppe_g2": {
+    "x": 2758,
+    "y": 4109,
+    "quelle": "L3",
+    "messung": "stacheln/beispiel/gruppe/G2"
+   },
+   "st_gruppe_g3": {
+    "x": 2654,
+    "y": 4102,
+    "quelle": "L3",
+    "messung": "stacheln/beispiel/gruppe/G3"
+   },
+   "st_gruppe_g4": {
+    "x": 2549,
+    "y": 4099,
+    "quelle": "L3",
+    "messung": "stacheln/beispiel/gruppe/G4"
+   },
+   "st_gruppe_g5": {
+    "x": 2512,
+    "y": 4114,
+    "quelle": "L3",
+    "messung": "stacheln/beispiel/gruppe/G5"
+   },
+   "st_gruppe_g6": {
+    "x": 2499,
+    "y": 4118,
+    "quelle": "L3",
+    "messung": "stacheln/beispiel/gruppe/G6"
+   },
+   "st_boss_b0": {
+    "x": 2799,
+    "y": 4116,
+    "quelle": "L3",
+    "messung": "stacheln/beispiel/boss/B0"
+   },
+   "st_boss_b30": {
+    "x": 2799,
+    "y": 4116,
+    "quelle": "L3",
+    "messung": "stacheln/beispiel/boss/B30"
+   },
+   "st_boss_b35": {
+    "x": 2758,
+    "y": 4138,
+    "quelle": "L3",
+    "messung": "stacheln/beispiel/boss/B35"
+   },
+   "st_boss_b40": {
+    "x": 2694,
+    "y": 4139,
+    "quelle": "L3",
+    "messung": "stacheln/beispiel/boss/B40"
+   },
+   "st_boss_b50": {
+    "x": 2593,
+    "y": 4133,
+    "quelle": "L3",
+    "messung": "stacheln/beispiel/boss/B50"
+   },
+   "st_boss_b60": {
+    "x": 2551,
+    "y": 4141,
+    "quelle": "L3",
+    "messung": "stacheln/beispiel/boss/B60"
+   },
+   "spaeher_s1": {
+    "x": 1709,
+    "y": 4921,
+    "quelle": "L3",
+    "messung": "spaeher/orte/S1"
+   },
+   "spaeher_s1_20s": {
+    "x": 1820,
+    "y": 4926,
+    "quelle": "L3",
+    "messung": "spaeher/orte/S1/bei_20s"
+   },
+   "spaeher_s2": {
+    "x": 1688,
+    "y": 4289,
+    "quelle": "L3",
+    "messung": "spaeher/orte/S2"
+   },
+   "spaeher_s2_20s": {
+    "x": 1800,
+    "y": 4297,
+    "quelle": "L3",
+    "messung": "spaeher/orte/S2/bei_20s"
+   },
+   "spaeher_s3": {
+    "x": 1694,
+    "y": 3671,
+    "quelle": "L3",
+    "messung": "spaeher/orte/S3"
+   },
+   "spaeher_s3_20s": {
+    "x": 1806,
+    "y": 3663,
+    "quelle": "L3",
+    "messung": "spaeher/orte/S3/bei_20s"
+   },
+   "spaeher_s4": {
+    "x": 1695,
+    "y": 3043,
+    "quelle": "L3",
+    "messung": "spaeher/orte/S4"
+   },
+   "spaeher_s4_20s": {
+    "x": 1807,
+    "y": 3042,
+    "quelle": "L3",
+    "messung": "spaeher/orte/S4/bei_20s"
+   },
+   "ex_soldat_a_a0": {
+    "x": 3446,
+    "y": 4921,
+    "quelle": "L4",
+    "messung": "explosion/beispiel/soldat_a/A0"
+   },
+   "ex_soldat_a_a30": {
+    "x": 3507,
+    "y": 4831,
+    "quelle": "L4",
+    "messung": "explosion/beispiel/soldat_a/A30"
+   },
+   "ex_soldat_a_a60": {
+    "x": 3044,
+    "y": 4294,
+    "quelle": "L4",
+    "messung": "explosion/beispiel/soldat_a/A60"
+   },
+   "ex_soldat_a_a90": {
+    "x": 2715,
+    "y": 4037,
+    "quelle": "L4",
+    "messung": "explosion/beispiel/soldat_a/A90"
+   },
+   "ex_soldat_a_a110": {
+    "x": 2619,
+    "y": 3962,
+    "quelle": "L4",
+    "messung": "explosion/beispiel/soldat_a/A110"
+   },
+   "ex_soldat_a_a129": {
+    "x": 2587,
+    "y": 4010,
+    "quelle": "L4",
+    "messung": "explosion/beispiel/soldat_a/A129"
+   },
+   "ex_soldat_b_b0": {
+    "x": 3435,
+    "y": 3034,
+    "quelle": "L4",
+    "messung": "explosion/beispiel/soldat_b/B0"
+   },
+   "ex_soldat_b_b30": {
+    "x": 3532,
+    "y": 3033,
+    "quelle": "L4",
+    "messung": "explosion/beispiel/soldat_b/B30"
+   },
+   "ex_soldat_b_b60": {
+    "x": 3204,
+    "y": 3685,
+    "quelle": "L4",
+    "messung": "explosion/beispiel/soldat_b/B60"
+   },
+   "ex_soldat_b_b90": {
+    "x": 2846,
+    "y": 4054,
+    "quelle": "L4",
+    "messung": "explosion/beispiel/soldat_b/B90"
+   },
+   "ex_soldat_b_b120": {
+    "x": 2582,
+    "y": 4093,
+    "quelle": "L4",
+    "messung": "explosion/beispiel/soldat_b/B120"
+   },
+   "ex_soldat_b_b181": {
+    "x": 2582,
+    "y": 4093,
+    "quelle": "L4",
+    "messung": "explosion/beispiel/soldat_b/B181"
+   },
+   "ex_gruppe_g0": {
+    "x": 2745,
+    "y": 3899,
+    "quelle": "L4",
+    "messung": "explosion/beispiel/gruppe/G0"
+   },
+   "ex_gruppe_g30": {
+    "x": 2767,
+    "y": 4007,
+    "quelle": "L4",
+    "messung": "explosion/beispiel/gruppe/G30"
+   },
+   "ex_gruppe_g60": {
+    "x": 2528,
+    "y": 3935,
+    "quelle": "L4",
+    "messung": "explosion/beispiel/gruppe/G60"
+   },
+   "ex_gruppe_g90": {
+    "x": 2533,
+    "y": 3950,
+    "quelle": "L4",
+    "messung": "explosion/beispiel/gruppe/G90"
+   },
+   "ex_gruppe_g110": {
+    "x": 2525,
+    "y": 3929,
+    "quelle": "L4",
+    "messung": "explosion/beispiel/gruppe/G110"
+   },
+   "ex_gruppe_g120": {
+    "x": 2524,
+    "y": 4036,
+    "quelle": "L4",
+    "messung": "explosion/beispiel/gruppe/G120"
+   },
+   "ex_gruppe_g129": {
+    "x": 2524,
+    "y": 4052,
+    "quelle": "L4",
+    "messung": "explosion/beispiel/gruppe/G129"
+   },
+   "ex_gruppe_g140": {
+    "x": 2533,
+    "y": 4083,
+    "quelle": "L4",
+    "messung": "explosion/beispiel/gruppe/G140"
+   },
+   "ex_gruppe_g145": {
+    "x": 2634,
+    "y": 4075,
+    "quelle": "L4",
+    "messung": "explosion/beispiel/gruppe/G145"
+   },
+   "ex_gruppe_g150": {
+    "x": 2717,
+    "y": 4114,
+    "quelle": "L4",
+    "messung": "explosion/beispiel/gruppe/G150"
+   },
+   "ex_gruppe_g167": {
+    "x": 2759,
+    "y": 4119,
+    "quelle": "L4",
+    "messung": "explosion/beispiel/gruppe/G167"
+   },
+   "ex_gruppe_g181": {
+    "x": 2750,
+    "y": 4126,
+    "quelle": "L4",
+    "messung": "explosion/beispiel/gruppe/G181"
+   },
+   "ex_boss_b0": {
+    "x": 2698,
+    "y": 4058,
+    "quelle": "L4",
+    "messung": "explosion/beispiel/boss/B0"
+   },
+   "ex_boss_b60": {
+    "x": 2599,
+    "y": 3978,
+    "quelle": "L4",
+    "messung": "explosion/beispiel/boss/B60"
+   },
+   "ex_boss_b140": {
+    "x": 2599,
+    "y": 3978,
+    "quelle": "L4",
+    "messung": "explosion/beispiel/boss/B140"
+   },
+   "ex_boss_b145": {
+    "x": 2617,
+    "y": 4044,
+    "quelle": "L4",
+    "messung": "explosion/beispiel/boss/B145"
+   },
+   "ex_boss_b181": {
+    "x": 2696,
+    "y": 4055,
+    "quelle": "L4",
+    "messung": "explosion/beispiel/boss/B181"
+   },
+   "ex_protect": {
+    "x": 2580.0,
+    "y": 4070.0,
+    "quelle": "L4",
+    "messung": "explosion/beispiel/protect"
+   },
+   "st_claim_c0": {
+    "x": 2677,
+    "y": 4138,
+    "quelle": "L3",
+    "messung": "stacheln/beispiel/claim/C0"
+   },
+   "st_claim_c15": {
+    "x": 2647,
+    "y": 4141,
+    "quelle": "L3",
+    "messung": "stacheln/beispiel/claim/C15"
+   },
+   "st_claim_c20": {
+    "x": 2588,
+    "y": 4146,
+    "quelle": "L3",
+    "messung": "stacheln/beispiel/claim/C20"
+   },
+   "st_claim_c25": {
+    "x": 2563,
+    "y": 4148,
+    "quelle": "L3",
+    "messung": "stacheln/beispiel/claim/C25"
+   },
+   "st_claim_c28": {
+    "x": 2557,
+    "y": 4148,
+    "quelle": "L3",
+    "messung": "stacheln/beispiel/claim/C28"
+   },
+   "st_claim_c60": {
+    "x": 2512,
+    "y": 4215,
+    "quelle": "L3",
+    "messung": "stacheln/beispiel/claim/C60"
+   },
+   "dp_gruppe_g9": {
+    "x": 2764,
+    "y": 4123,
+    "quelle": "L3",
+    "messung": "schild/beispiel/gruppe/G9"
+   },
+   "dp_gruppe_g15": {
+    "x": 2798,
+    "y": 4117,
+    "quelle": "L3",
+    "messung": "schild/beispiel/gruppe/G15"
+   },
+   "dp_gruppe_g20": {
+    "x": 2799,
+    "y": 4114,
+    "quelle": "L3",
+    "messung": "schild/beispiel/gruppe/G20"
+   },
+   "dp_boss_b9": {
+    "x": 2726,
+    "y": 4104,
+    "quelle": "L3",
+    "messung": "schild/beispiel/boss/B9"
+   },
+   "dp_boss_b15": {
+    "x": 2772,
+    "y": 4161,
+    "quelle": "L3",
+    "messung": "schild/beispiel/boss/B15"
+   },
+   "dp_boss_b20": {
+    "x": 2775,
+    "y": 4117,
+    "quelle": "L3",
+    "messung": "schild/beispiel/boss/B20"
+   }
+  }
+ },
+ "rollen": [
+  {
+   "id": "dps",
+   "name": "DPS",
+   "kurz": "Mach Schaden."
+  },
+  {
+   "id": "tank",
+   "name": "Claim",
+   "kurz": "Sichere Kacheln, führ den Boss.",
+   "aufgabe": "claim_sak"
+  },
+  {
+   "id": "heiler",
+   "name": "Heiler",
+   "kurz": "Halt die Gruppe am Leben."
+  },
+  {
+   "id": "dispel",
+   "name": "Dispel",
+   "kurz": "Entferne die Schilde.",
+   "aufgabe": "dispel_sak",
+   "ueber": "dps"
+  },
+  {
+   "id": "protect",
+   "name": "Protect",
+   "kurz": "Setz die Blase bei Stacheln.",
+   "aufgabe": "protect_sak",
+   "ueber": "heiler"
+  }
+ ],
+ "modi": {
+  "normal": {
+   "enrage_s": 360,
+   "quelle": "Q5"
+  },
+  "cm": {
+   "enrage_s": 360,
+   "quelle": "Q5",
+   "unterschiede": [
+    "Alle 30 Sekunden leuchten vier Kacheln: Steh darauf, auch in der Blase.",
+    "Jeder sieht ein eigenes Muster, die Mitte ist meist dabei.",
+    "Jade Soldiers haben fast doppelt so viel Leben."
+   ]
+  }
+ },
+ "sonderaufgaben": "Sprich vorher ab, wer Claim, Dispel und Protect nimmt.",
+ "schritte": [
+  {
+   "id": "anfang",
+   "titel": "Start: Rollen nehmen, Mitte sichern",
+   "hp": "100 bis 75 %",
+   "hp_bereich": [
+    100,
+    75
+   ],
+   "ei_phasen": [
+    "100% - 75%"
+   ],
+   "mechaniken": [
+    "Claim (SAK)",
+    "Dispel (SAK)",
+    "Protect (SAK)",
+    "Shield",
+    "Dispel",
+    "Jade"
+   ],
+   "was": "Drei Spieler nehmen Claim, Dispel und Protect, der Aufseher greift nicht an.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh mit der Gruppe auf der Mittelkachel oben rechts, dicht am Aufseher. Töte zuerst den obersten, dann den untersten Jade Scout.",
+     "kurz": "Steh dicht am Aufseher, töte die Jade Scouts nacheinander.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "spaeher_oben",
+       "text": "Jade Scout oben: zuerst",
+       "silhouette": "konstrukt",
+       "farbe": "gruen",
+       "nach": {
+        "x": 2250,
+        "y": 4928
+       },
+       "verhalten": {
+        "art": "bewegt",
+        "beleg": "Die vier Jade Scouts laufen langsam über ihre Zeile nach rechts, der Boden hinter ihnen wird orange.",
+        "quelle": "Q3"
+       }
+      },
+      {
+       "art": "add",
+       "ort": "spaeher_unten",
+       "text": "Jade Scout unten: danach",
+       "silhouette": "konstrukt",
+       "farbe": "gruen",
+       "nach": {
+        "x": 2250,
+        "y": 3038
+       },
+       "verhalten": {
+        "art": "bewegt",
+        "beleg": "Die vier Jade Scouts laufen langsam über ihre Zeile nach rechts, der Boden hinter ihnen wird orange.",
+        "quelle": "Q3"
+       }
+      },
+      {
+       "art": "add",
+       "ort": "spaeher_mitte_1",
+       "text": "Jade Scout",
+       "silhouette": "konstrukt",
+       "farbe": "gruen",
+       "rang": "neben"
+      },
+      {
+       "art": "add",
+       "ort": "spaeher_mitte_2",
+       "text": "Jade Scout",
+       "silhouette": "konstrukt",
+       "farbe": "gruen",
+       "rang": "neben"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_a"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_a"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Nimm in Sekunde 0 Claim und sichere die vier Mittelkacheln. Bleib bei der Gruppe und lauf wenig herum, der Aufseher folgt dir.",
+     "kurz": "Nimm Claim und sichere die vier Mittelkacheln.",
+     "objekte": [
+      {
+       "art": "bodenfeld",
+       "mechanik": "geclaimt",
+       "punkte": [
+        {
+         "x": 2006,
+         "y": 3353
+        },
+        {
+         "x": 2636,
+         "y": 3353
+        },
+        {
+         "x": 2636,
+         "y": 3983
+        },
+        {
+         "x": 2006,
+         "y": 3983
+        }
+       ]
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "geclaimt",
+       "punkte": [
+        {
+         "x": 2006,
+         "y": 3983
+        },
+        {
+         "x": 2636,
+         "y": 3983
+        },
+        {
+         "x": 2636,
+         "y": 4613
+        },
+        {
+         "x": 2006,
+         "y": 4613
+        }
+       ]
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "geclaimt",
+       "punkte": [
+        {
+         "x": 2636,
+         "y": 3353
+        },
+        {
+         "x": 3266,
+         "y": 3353
+        },
+        {
+         "x": 3266,
+         "y": 3983
+        },
+        {
+         "x": 2636,
+         "y": 3983
+        }
+       ]
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "geclaimt",
+       "punkte": [
+        {
+         "x": 2636,
+         "y": 3983
+        },
+        {
+         "x": 3266,
+         "y": 3983
+        },
+        {
+         "x": 3266,
+         "y": 4613
+        },
+        {
+         "x": 2636,
+         "y": 4613
+        }
+       ]
+      },
+      {
+       "art": "boss",
+       "ort": "boss_a"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_a",
+       "text": "Gruppe",
+       "begriff": "Gruppe am Aufseher"
+      },
+      {
+       "art": "du",
+       "ort": "tank_a"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib mit der Gruppe in der Mitte und heil sie. Hast du Protect, heb die Blase für das Stachelmuster unter 25 % auf.",
+     "kurz": "Heil in der Mitte, heb Protect für den Notfall auf."
+    },
+    "protect": {
+     "satz": "Nimm in Sekunde 0 Protect. Die Jade Soldiers laufen dir nach: Steh still am Rand der Gruppenkachel. Du hast die Blase nur einmal.",
+     "kurz": "Nimm Protect und heb die Blase auf."
+    },
+    "dispel": {
+     "satz": "Nimm in Sekunde 0 Dispel. Entferne damit das Schild jedes Jade-Gegners, sobald es bereit ist.",
+     "kurz": "Nimm Dispel und entferne die Schilde der Jade-Gegner.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "soldat",
+       "text": "Jade Soldier",
+       "silhouette": "konstrukt",
+       "farbe": "gruen"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Shield",
+       "ort": "soldat",
+       "text": "Schild: Dispel"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_a"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_a"
+      },
+      {
+       "art": "pfeil",
+       "von": "du",
+       "nach": "soldat",
+       "text": "Dispel"
+      }
+     ]
+    }
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "was": "Im CM leuchten alle 30 Sekunden vier Kacheln: Steh darauf.",
+     "szenen": {
+      "dps": {
+       "satz": "Steh mit der Gruppe auf der Mittelkachel oben rechts, dicht am Aufseher. Töte zuerst den obersten, dann den untersten Jade Scout.",
+       "kurz": "Steh dicht am Aufseher, töte die Jade Scouts nacheinander.",
+       "objekte": [
+        {
+         "art": "add",
+         "ort": "spaeher_oben",
+         "text": "Jade Scout oben: zuerst",
+         "silhouette": "konstrukt",
+         "farbe": "gruen",
+         "nach": {
+          "x": 2250,
+          "y": 4928
+         },
+         "verhalten": {
+          "art": "bewegt",
+          "beleg": "Die vier Jade Scouts laufen langsam über ihre Zeile nach rechts, der Boden hinter ihnen wird orange.",
+          "quelle": "Q3"
+         }
+        },
+        {
+         "art": "add",
+         "ort": "spaeher_unten",
+         "text": "Jade Scout unten: danach",
+         "silhouette": "konstrukt",
+         "farbe": "gruen",
+         "nach": {
+          "x": 2250,
+          "y": 3038
+         },
+         "verhalten": {
+          "art": "bewegt",
+          "beleg": "Die vier Jade Scouts laufen langsam über ihre Zeile nach rechts, der Boden hinter ihnen wird orange.",
+          "quelle": "Q3"
+         }
+        },
+        {
+         "art": "add",
+         "ort": "spaeher_mitte_1",
+         "text": "Jade Scout",
+         "silhouette": "konstrukt",
+         "farbe": "gruen",
+         "rang": "neben"
+        },
+        {
+         "art": "add",
+         "ort": "spaeher_mitte_2",
+         "text": "Jade Scout",
+         "silhouette": "konstrukt",
+         "farbe": "gruen",
+         "rang": "neben"
+        },
+        {
+         "art": "boss",
+         "ort": "boss_a_cm"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_a_cm"
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Nimm in Sekunde 0 Claim und sichere die vier Mittelkacheln. Bleib bei der Gruppe und lauf wenig herum, der Aufseher folgt dir.",
+       "kurz": "Nimm Claim und sichere die vier Mittelkacheln.",
+       "objekte": [
+        {
+         "art": "bodenfeld",
+         "mechanik": "geclaimt",
+         "punkte": [
+          {
+           "x": 2006,
+           "y": 3353
+          },
+          {
+           "x": 2636,
+           "y": 3353
+          },
+          {
+           "x": 2636,
+           "y": 3983
+          },
+          {
+           "x": 2006,
+           "y": 3983
+          }
+         ]
+        },
+        {
+         "art": "bodenfeld",
+         "mechanik": "geclaimt",
+         "punkte": [
+          {
+           "x": 2006,
+           "y": 3983
+          },
+          {
+           "x": 2636,
+           "y": 3983
+          },
+          {
+           "x": 2636,
+           "y": 4613
+          },
+          {
+           "x": 2006,
+           "y": 4613
+          }
+         ]
+        },
+        {
+         "art": "bodenfeld",
+         "mechanik": "geclaimt",
+         "punkte": [
+          {
+           "x": 2636,
+           "y": 3353
+          },
+          {
+           "x": 3266,
+           "y": 3353
+          },
+          {
+           "x": 3266,
+           "y": 3983
+          },
+          {
+           "x": 2636,
+           "y": 3983
+          }
+         ]
+        },
+        {
+         "art": "bodenfeld",
+         "mechanik": "geclaimt",
+         "punkte": [
+          {
+           "x": 2636,
+           "y": 3983
+          },
+          {
+           "x": 3266,
+           "y": 3983
+          },
+          {
+           "x": 3266,
+           "y": 4613
+          },
+          {
+           "x": 2636,
+           "y": 4613
+          }
+         ]
+        },
+        {
+         "art": "boss",
+         "ort": "boss_a_cm"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_a_cm",
+         "text": "Gruppe",
+         "begriff": "Gruppe am Aufseher"
+        },
+        {
+         "art": "du",
+         "ort": "tank_a_cm"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Bleib mit der Gruppe in der Mitte und heil sie. Hast du Protect, heb die Blase für das Stachelmuster unter 25 % auf.",
+       "kurz": "Heil in der Mitte, heb Protect für den Notfall auf."
+      },
+      "protect": {
+       "satz": "Nimm in Sekunde 0 Protect. Die Jade Soldiers laufen dir nach: Steh still am Rand der Gruppenkachel. Du hast die Blase nur einmal.",
+       "kurz": "Nimm Protect und heb die Blase auf."
+      },
+      "dispel": {
+       "satz": "Nimm in Sekunde 0 Dispel. Entferne damit das Schild jedes Jade-Gegners, sobald es bereit ist.",
+       "kurz": "Nimm Dispel und entferne die Schilde der Jade-Gegner.",
+       "objekte": [
+        {
+         "art": "add",
+         "ort": "soldat",
+         "text": "Jade Soldier",
+         "silhouette": "konstrukt",
+         "farbe": "gruen"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "Shield",
+         "ort": "soldat",
+         "text": "Schild: Dispel"
+        },
+        {
+         "art": "boss",
+         "ort": "boss_a_cm"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_a_cm"
+        },
+        {
+         "art": "pfeil",
+         "von": "du",
+         "nach": "soldat",
+         "text": "Dispel"
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "mitte",
+   "titel": "Bis 25 %: Stacheln und Jade Soldiers",
+   "hp": "75 bis 25 %",
+   "hp_bereich": [
+    75,
+    25
+   ],
+   "ei_phasen": [
+    "75% - 50%",
+    "50% - 25%"
+   ],
+   "mechaniken": [
+    "stacheln",
+    "Jade",
+    "Jade Expl",
+    "Shield",
+    "Shield.L",
+    "Dispel"
+   ],
+   "was": "Etwa alle 10 Sekunden wachsen auf Kacheln Stacheln, die fünf Sekunden später töten.",
+   "szenen": {
+    "dps": {
+     "satz": "Bleib auf der sicheren Mittelkachel. Wechsle nur, wenn dort Stacheln wachsen. Weich der Explosion eines sterbenden Jade Soldiers aus.",
+     "kurz": "Bleib auf der sicheren Kachel, weich sterbenden Jade Soldiers aus.",
+     "objekte": [
+      {
+       "art": "bodenfeld",
+       "mechanik": "stacheln",
+       "punkte": [
+        {
+         "x": 1376,
+         "y": 3983
+        },
+        {
+         "x": 2006,
+         "y": 3983
+        },
+        {
+         "x": 2006,
+         "y": 4613
+        },
+        {
+         "x": 1376,
+         "y": 4613
+        }
+       ],
+       "boden": "warnung",
+       "text": "Stacheln: sofort runter"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "stacheln",
+       "punkte": [
+        {
+         "x": 3266,
+         "y": 3353
+        },
+        {
+         "x": 3896,
+         "y": 3353
+        },
+        {
+         "x": 3896,
+         "y": 3983
+        },
+        {
+         "x": 3266,
+         "y": 3983
+        }
+       ],
+       "boden": "warnung"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "stacheln",
+       "punkte": [
+        {
+         "x": 2006,
+         "y": 2723
+        },
+        {
+         "x": 2636,
+         "y": 2723
+        },
+        {
+         "x": 2636,
+         "y": 3353
+        },
+        {
+         "x": 2006,
+         "y": 3353
+        }
+       ],
+       "boden": "warnung"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Jade Expl",
+       "ort": "soldat",
+       "fuellung": "umriss",
+       "boden": "warnung"
+      },
+      {
+       "art": "add",
+       "ort": "soldat",
+       "text": "Jade Soldier explodiert",
+       "silhouette": "konstrukt",
+       "farbe": "gruen",
+       "nach": {
+        "x": 3300,
+        "y": 4298
+       },
+       "verhalten": {
+        "art": "bewegt",
+        "beleg": "Die Jade Soldiers laufen von rechts langsam auf den Spieler mit Protect zu.",
+        "quelle": "Q3"
+       }
+      },
+      {
+       "art": "boss",
+       "ort": "boss_b"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_b"
+      }
+     ]
+    },
+    "dispel": {
+     "satz": "Entferne jedes Schild, sobald Dispel bereit ist. Wähl zuerst Gegner direkt an der Gruppe als Ziel. Dispel kommt nach 18 Sekunden wieder.",
+     "kurz": "Entferne Schilde, zuerst bei Gegnern an der Gruppe."
+    },
+    "tank": {
+     "satz": "Sichere mit Claim jede Kachel neu, die ein Jade Scout gefährdet. Starte mit der Mitte und halt den Aufseher bei der Gruppe.",
+     "kurz": "Sichere die Mittelkacheln neu, halt den Aufseher bei der Gruppe."
+    },
+    "heiler": {
+     "satz": "Heil den Schaden von Aura und Explosion der Jade Soldiers. Wechsle mit der Gruppe die Kachel, wenn dort Stacheln wachsen.",
+     "kurz": "Heil Aura und Explosionen, wechsle mit der Gruppe die Kachel."
+    },
+    "protect": {
+     "satz": "Steh still am Rand der Gruppenkachel. Die Jade Soldiers laufen dir nach, nicht der Gruppe. Setz die Blase nur im Notfall.",
+     "kurz": "Setz die Blase nur im Notfall, sie kommt erst nach 180 s wieder."
+    }
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "was": "Im CM leuchten alle 30 Sekunden vier Kacheln, Jade Soldiers haben mehr Leben.",
+     "szenen": {
+      "dps": {
+       "satz": "Bleib auf der sicheren Mittelkachel. Wechsle nur, wenn dort Stacheln wachsen. Weich der Explosion eines sterbenden Jade Soldiers aus.",
+       "kurz": "Bleib auf der sicheren Kachel, weich sterbenden Jade Soldiers aus.",
+       "objekte": [
+        {
+         "art": "bodenfeld",
+         "mechanik": "CM Blue (Zeit)",
+         "punkte": [
+          {
+           "x": 2636,
+           "y": 3983
+          },
+          {
+           "x": 3266,
+           "y": 3983
+          },
+          {
+           "x": 3266,
+           "y": 4613
+          },
+          {
+           "x": 2636,
+           "y": 4613
+          }
+         ],
+         "text": "Leuchtet: draufstellen"
+        },
+        {
+         "art": "bodenfeld",
+         "mechanik": "CM Blue (Zeit)",
+         "punkte": [
+          {
+           "x": 2636,
+           "y": 4613
+          },
+          {
+           "x": 3266,
+           "y": 4613
+          },
+          {
+           "x": 3266,
+           "y": 5243
+          },
+          {
+           "x": 2636,
+           "y": 5243
+          }
+         ]
+        },
+        {
+         "art": "bodenfeld",
+         "mechanik": "stacheln",
+         "punkte": [
+          {
+           "x": 1376,
+           "y": 3983
+          },
+          {
+           "x": 2006,
+           "y": 3983
+          },
+          {
+           "x": 2006,
+           "y": 4613
+          },
+          {
+           "x": 1376,
+           "y": 4613
+          }
+         ],
+         "boden": "warnung",
+         "text": "Stacheln: sofort runter"
+        },
+        {
+         "art": "bodenfeld",
+         "mechanik": "stacheln",
+         "punkte": [
+          {
+           "x": 3266,
+           "y": 3353
+          },
+          {
+           "x": 3896,
+           "y": 3353
+          },
+          {
+           "x": 3896,
+           "y": 3983
+          },
+          {
+           "x": 3266,
+           "y": 3983
+          }
+         ],
+         "boden": "warnung"
+        },
+        {
+         "art": "bodenfeld",
+         "mechanik": "stacheln",
+         "punkte": [
+          {
+           "x": 2006,
+           "y": 2723
+          },
+          {
+           "x": 2636,
+           "y": 2723
+          },
+          {
+           "x": 2636,
+           "y": 3353
+          },
+          {
+           "x": 2006,
+           "y": 3353
+          }
+         ],
+         "boden": "warnung"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "Jade Expl",
+         "ort": "soldat",
+         "fuellung": "umriss",
+         "boden": "warnung"
+        },
+        {
+         "art": "add",
+         "ort": "soldat",
+         "text": "Jade Soldier explodiert",
+         "silhouette": "konstrukt",
+         "farbe": "gruen",
+         "nach": {
+          "x": 3300,
+          "y": 4298
+         },
+         "verhalten": {
+          "art": "bewegt",
+          "beleg": "Die Jade Soldiers laufen von rechts langsam auf den Spieler mit Protect zu.",
+          "quelle": "Q3"
+         }
+        },
+        {
+         "art": "boss",
+         "ort": "boss_b_cm"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_b_cm"
+        }
+       ]
+      },
+      "dispel": {
+       "satz": "Entferne jedes Schild, sobald Dispel bereit ist. Wähl zuerst Gegner direkt an der Gruppe als Ziel. Dispel kommt nach 18 Sekunden wieder.",
+       "kurz": "Entferne Schilde, zuerst bei Gegnern an der Gruppe."
+      },
+      "tank": {
+       "satz": "Sichere mit Claim jede Kachel neu, die ein Jade Scout gefährdet. Starte mit der Mitte und halt den Aufseher bei der Gruppe.",
+       "kurz": "Sichere die Mittelkacheln neu, halt den Aufseher bei der Gruppe."
+      },
+      "heiler": {
+       "satz": "Heil den Schaden von Aura und Explosion der Jade Soldiers. Wechsle mit der Gruppe die Kachel, wenn dort Stacheln wachsen.",
+       "kurz": "Heil Aura und Explosionen, wechsle mit der Gruppe die Kachel."
+      },
+      "protect": {
+       "satz": "Steh still am Rand der Gruppenkachel. Die Jade Soldiers laufen dir nach, nicht der Gruppe. Setz die Blase nur im Notfall.",
+       "kurz": "Setz die Blase nur im Notfall, sie kommt erst nach 180 s wieder."
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "ende",
+   "titel": "Unter 25 %: Protect-Blase",
+   "hp": "25 bis 0 %",
+   "hp_bereich": [
+    25,
+    0
+   ],
+   "ei_phasen": [
+    "25% - 0%"
+   ],
+   "mechaniken": [
+    "stacheln",
+    "Protect",
+    "Protect (SAK)",
+    "Jade",
+    "Jade Expl",
+    "CM Blue (Zeit)"
+   ],
+   "was": "Unter 25 % treffen die Stacheln zwölf Kacheln, die Protect-Blase schützt alle darin.",
+   "szenen": {
+    "dps": {
+     "satz": "Geh mit der Gruppe in die Protect-Blase, bevor die Speere kommen. Mach dort weiter Schaden.",
+     "kurz": "Geh bei den Stacheln in die Protect-Blase.",
+     "objekte": [
+      {
+       "art": "bodenfeld",
+       "mechanik": "stacheln",
+       "punkte": [
+        {
+         "x": 2006,
+         "y": 3353
+        },
+        {
+         "x": 2636,
+         "y": 3353
+        },
+        {
+         "x": 2636,
+         "y": 3983
+        },
+        {
+         "x": 2006,
+         "y": 3983
+        }
+       ],
+       "boden": "warnung"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "stacheln",
+       "punkte": [
+        {
+         "x": 2006,
+         "y": 3983
+        },
+        {
+         "x": 2636,
+         "y": 3983
+        },
+        {
+         "x": 2636,
+         "y": 4613
+        },
+        {
+         "x": 2006,
+         "y": 4613
+        }
+       ],
+       "boden": "warnung"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "stacheln",
+       "punkte": [
+        {
+         "x": 2636,
+         "y": 3353
+        },
+        {
+         "x": 3266,
+         "y": 3353
+        },
+        {
+         "x": 3266,
+         "y": 3983
+        },
+        {
+         "x": 2636,
+         "y": 3983
+        }
+       ],
+       "boden": "warnung"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "stacheln",
+       "punkte": [
+        {
+         "x": 2636,
+         "y": 3983
+        },
+        {
+         "x": 3266,
+         "y": 3983
+        },
+        {
+         "x": 3266,
+         "y": 4613
+        },
+        {
+         "x": 2636,
+         "y": 4613
+        }
+       ],
+       "boden": "warnung",
+       "text": "Stacheln Mitte: in die Blase"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Protect",
+       "ort": "schutz",
+       "fuellung": "umriss",
+       "text": "Protect-Blase: hinein"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_c"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_c"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Zieh den Aufseher ein Stück nach links in die Mitte. Dann bleibt die Gruppe in der Blase.",
+     "kurz": "Zieh den Aufseher etwas nach links, die Gruppe bleibt in der Blase.",
+     "objekte": [
+      {
+       "art": "kreis",
+       "mechanik": "Protect",
+       "ort": "schutz",
+       "fuellung": "umriss"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_c"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_c",
+       "text": "Gruppe",
+       "begriff": "Gruppe am Aufseher"
+      },
+      {
+       "art": "du",
+       "ort": "tank_c"
+      }
+     ]
+    },
+    "protect": {
+     "satz": "Setz die Blase, kurz bevor die Speere aus den Mittelkacheln schießen. Setz sie nicht schon beim Erscheinen der Stacheln. Sie hält nur 5 Sekunden.",
+     "kurz": "Setz die Blase kurz vor den Speeren, nur einmal.",
+     "objekte": [
+      {
+       "art": "bodenfeld",
+       "mechanik": "stacheln",
+       "punkte": [
+        {
+         "x": 2006,
+         "y": 3353
+        },
+        {
+         "x": 2636,
+         "y": 3353
+        },
+        {
+         "x": 2636,
+         "y": 3983
+        },
+        {
+         "x": 2006,
+         "y": 3983
+        }
+       ],
+       "boden": "warnung"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "stacheln",
+       "punkte": [
+        {
+         "x": 2006,
+         "y": 3983
+        },
+        {
+         "x": 2636,
+         "y": 3983
+        },
+        {
+         "x": 2636,
+         "y": 4613
+        },
+        {
+         "x": 2006,
+         "y": 4613
+        }
+       ],
+       "boden": "warnung"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "stacheln",
+       "punkte": [
+        {
+         "x": 2636,
+         "y": 3353
+        },
+        {
+         "x": 3266,
+         "y": 3353
+        },
+        {
+         "x": 3266,
+         "y": 3983
+        },
+        {
+         "x": 2636,
+         "y": 3983
+        }
+       ],
+       "boden": "warnung"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "stacheln",
+       "punkte": [
+        {
+         "x": 2636,
+         "y": 3983
+        },
+        {
+         "x": 3266,
+         "y": 3983
+        },
+        {
+         "x": 3266,
+         "y": 4613
+        },
+        {
+         "x": 2636,
+         "y": 4613
+        }
+       ],
+       "boden": "warnung",
+       "text": "Stacheln Mitte: in die Blase"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Protect",
+       "ort": "schutz",
+       "fuellung": "umriss"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_c"
+      },
+      {
+       "art": "du",
+       "ort": "schutz"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Geh mit der Gruppe in die Protect-Blase. Heil danach sofort, die letzten Jade Soldiers explodieren dicht bei euch.",
+     "kurz": "Geh in die Blase, heil danach die Explosionen."
+    },
+    "dispel": {
+     "satz": "Entferne weiter jedes Schild, sobald Dispel bereit ist. Geh bei den Stacheln mit in die Blase.",
+     "kurz": "Entferne Schilde weiter, geh bei Stacheln in die Blase."
+    }
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "was": "Im CM hilft die Blase nicht gegen leuchtende Kacheln: Steh darauf.",
+     "szenen": {
+      "dps": {
+       "satz": "Geh mit der Gruppe in die Protect-Blase, bevor die Speere kommen. Mach dort weiter Schaden.",
+       "kurz": "Geh bei den Stacheln in die Protect-Blase.",
+       "objekte": [
+        {
+         "art": "bodenfeld",
+         "mechanik": "CM Blue (Zeit)",
+         "punkte": [
+          {
+           "x": 2636,
+           "y": 3983
+          },
+          {
+           "x": 3266,
+           "y": 3983
+          },
+          {
+           "x": 3266,
+           "y": 4613
+          },
+          {
+           "x": 2636,
+           "y": 4613
+          }
+         ],
+         "text": "Leuchtet: draufstellen"
+        },
+        {
+         "art": "bodenfeld",
+         "mechanik": "CM Blue (Zeit)",
+         "punkte": [
+          {
+           "x": 2636,
+           "y": 4613
+          },
+          {
+           "x": 3266,
+           "y": 4613
+          },
+          {
+           "x": 3266,
+           "y": 5243
+          },
+          {
+           "x": 2636,
+           "y": 5243
+          }
+         ]
+        },
+        {
+         "art": "bodenfeld",
+         "mechanik": "stacheln",
+         "punkte": [
+          {
+           "x": 2006,
+           "y": 3353
+          },
+          {
+           "x": 2636,
+           "y": 3353
+          },
+          {
+           "x": 2636,
+           "y": 3983
+          },
+          {
+           "x": 2006,
+           "y": 3983
+          }
+         ],
+         "boden": "warnung"
+        },
+        {
+         "art": "bodenfeld",
+         "mechanik": "stacheln",
+         "punkte": [
+          {
+           "x": 2006,
+           "y": 3983
+          },
+          {
+           "x": 2636,
+           "y": 3983
+          },
+          {
+           "x": 2636,
+           "y": 4613
+          },
+          {
+           "x": 2006,
+           "y": 4613
+          }
+         ],
+         "boden": "warnung"
+        },
+        {
+         "art": "bodenfeld",
+         "mechanik": "stacheln",
+         "punkte": [
+          {
+           "x": 2636,
+           "y": 3353
+          },
+          {
+           "x": 3266,
+           "y": 3353
+          },
+          {
+           "x": 3266,
+           "y": 3983
+          },
+          {
+           "x": 2636,
+           "y": 3983
+          }
+         ],
+         "boden": "warnung"
+        },
+        {
+         "art": "bodenfeld",
+         "mechanik": "stacheln",
+         "punkte": [
+          {
+           "x": 2636,
+           "y": 3983
+          },
+          {
+           "x": 3266,
+           "y": 3983
+          },
+          {
+           "x": 3266,
+           "y": 4613
+          },
+          {
+           "x": 2636,
+           "y": 4613
+          }
+         ],
+         "boden": "warnung",
+         "text": "Stacheln Mitte: in die Blase"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "Protect",
+         "ort": "schutz",
+         "fuellung": "umriss",
+         "text": "Protect-Blase: hinein"
+        },
+        {
+         "art": "boss",
+         "ort": "boss_c_cm"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_c_cm"
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Zieh den Aufseher ein Stück nach links in die Mitte. Dann bleibt die Gruppe in der Blase.",
+       "kurz": "Zieh den Aufseher etwas nach links, die Gruppe bleibt in der Blase.",
+       "objekte": [
+        {
+         "art": "kreis",
+         "mechanik": "Protect",
+         "ort": "schutz",
+         "fuellung": "umriss"
+        },
+        {
+         "art": "boss",
+         "ort": "boss_c_cm"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_c_cm",
+         "text": "Gruppe",
+         "begriff": "Gruppe am Aufseher"
+        },
+        {
+         "art": "du",
+         "ort": "tank_c_cm"
+        }
+       ]
+      },
+      "protect": {
+       "satz": "Setz die Blase, kurz bevor die Speere schießen. Leuchten Kacheln und Stacheln zugleich, setz die Blase in die Feldmitte. Wer darin auf einer leuchtenden Kachel steht, ist geschützt.",
+       "kurz": "Setz die Blase kurz vor den Speeren, nur einmal.",
+       "objekte": [
+        {
+         "art": "bodenfeld",
+         "mechanik": "stacheln",
+         "punkte": [
+          {
+           "x": 2006,
+           "y": 3353
+          },
+          {
+           "x": 2636,
+           "y": 3353
+          },
+          {
+           "x": 2636,
+           "y": 3983
+          },
+          {
+           "x": 2006,
+           "y": 3983
+          }
+         ],
+         "boden": "warnung"
+        },
+        {
+         "art": "bodenfeld",
+         "mechanik": "stacheln",
+         "punkte": [
+          {
+           "x": 2006,
+           "y": 3983
+          },
+          {
+           "x": 2636,
+           "y": 3983
+          },
+          {
+           "x": 2636,
+           "y": 4613
+          },
+          {
+           "x": 2006,
+           "y": 4613
+          }
+         ],
+         "boden": "warnung"
+        },
+        {
+         "art": "bodenfeld",
+         "mechanik": "stacheln",
+         "punkte": [
+          {
+           "x": 2636,
+           "y": 3353
+          },
+          {
+           "x": 3266,
+           "y": 3353
+          },
+          {
+           "x": 3266,
+           "y": 3983
+          },
+          {
+           "x": 2636,
+           "y": 3983
+          }
+         ],
+         "boden": "warnung"
+        },
+        {
+         "art": "bodenfeld",
+         "mechanik": "stacheln",
+         "punkte": [
+          {
+           "x": 2636,
+           "y": 3983
+          },
+          {
+           "x": 3266,
+           "y": 3983
+          },
+          {
+           "x": 3266,
+           "y": 4613
+          },
+          {
+           "x": 2636,
+           "y": 4613
+          }
+         ],
+         "boden": "warnung",
+         "text": "Stacheln Mitte: in die Blase"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "Protect",
+         "ort": "schutz",
+         "fuellung": "umriss"
+        },
+        {
+         "art": "boss",
+         "ort": "boss_c_cm"
+        },
+        {
+         "art": "du",
+         "ort": "schutz"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Geh mit der Gruppe in die Protect-Blase. Heil danach sofort, die letzten Jade Soldiers explodieren dicht bei euch.",
+       "kurz": "Geh in die Blase, heil danach die Explosionen."
+      },
+      "dispel": {
+       "satz": "Entferne weiter jedes Schild, sobald Dispel bereit ist. Geh bei den Stacheln mit in die Blase.",
+       "kurz": "Entferne Schilde weiter, geh bei Stacheln in die Blase."
+      }
+     }
+    }
+   }
+  }
+ ],
+ "mechaniken": [
+  {
+   "id": "aufseher",
+   "form": "boss",
+   "text": {
+    "name": "Aufseher",
+    "was": "Mursaat in dunkler Rüstung. Er greift nicht selbst an und folgt dem Spieler mit Claim."
+   },
+   "art": "wissen",
+   "info": "Der Aufseher greift nicht an und folgt dem Spieler mit Claim.",
+   "tun": "Lass den Claim-Spieler den Aufseher führen."
+  },
+  {
+   "id": "stacheln",
+   "form": "rechteck",
+   "farbe": "gruen",
+   "text": {
+    "name": "Stacheln",
+    "was": "Stacheln wachsen auf einer ganzen Kachel. Fünf Sekunden später töten sie jeden darauf.",
+    "ausweichen": "Geh auf eine Kachel ohne Stacheln oder in die Protect-Blase."
+   },
+   "art": "ausweichen",
+   "info": "Auf Kacheln wachsen Stacheln und töten fünf Sekunden später.",
+   "tun": "Geh auf eine Kachel ohne Stacheln oder in die Protect-Blase.",
+   "verhalten": {
+    "art": "waechst",
+    "beleg": "Auf der Kachel wächst fünf Sekunden lang ein Rechteck, dann schießen die Speere heraus.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "erstes": 15600,
+    "takt": 10000,
+    "lebt": 6000,
+    "quelle": "L3",
+    "beleg": "3 Replays: erste Warnung bei 15,5 bis 16,0 s, dann alle 10 s und nach jeder Grenze 75/50/25 % neu; 5 s Warnung, 1 s Speere."
+   },
+   "rechteck": [
+    630,
+    630
+   ],
+   "quelle": "Q4"
+  },
+  {
+   "id": "geclaimt",
+   "form": "rechteck",
+   "farbe": "braun",
+   "text": {
+    "name": "Geclaimte Kachel",
+    "was": "Kachel, die der Claim-Spieler gesichert hat. Hier steht die Gruppe."
+   },
+   "art": "sicher",
+   "info": "Der Claim-Spieler sichert Kacheln, auf denen die Gruppe steht.",
+   "tun": "Steh mit der Gruppe auf gesicherten Kacheln.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Eine gesicherte Kachel bleibt braun, solange der Claim-Spieler sie hält.",
+    "quelle": "Q3"
+   },
+   "rechteck": [
+    630,
+    630
+   ]
+  },
+  {
+   "ei_name": "Claim (SAK)",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Claim sichert Kacheln, und der Aufseher folgt dem Claim-Spieler.",
+   "tun": "Sichere die Mittelkacheln und führ den Aufseher ruhig."
+  },
+  {
+   "ei_name": "Dispel (SAK)",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Dispel entfernt das Schild von Jade Scouts und Jade Soldiers.",
+   "tun": "Nutz Dispel, sobald es bereit ist."
+  },
+  {
+   "ei_name": "Protect (SAK)",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Die Protect-Blase macht alle darin 5 Sekunden unverwundbar.",
+   "tun": "Setz die Blase nur, wenn Ausweichen nicht geht."
+  },
+  {
+   "ei_name": "Protect",
+   "form": "kreis",
+   "r": 180,
+   "farbe": "blau",
+   "quelle": "Q4",
+   "art": "sicher",
+   "info": "Wer in der Blase steht, ist 5 Sekunden unverwundbar.",
+   "tun": "Geh bei Stacheln in die Blase.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die hellblaue Blase bleibt fünf Sekunden an der Stelle stehen, an der sie gesetzt wird.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "lebt": 5000,
+    "quelle": "Q4",
+    "beleg": "Elite Insights: Blase r 180, 5000 ms; im CM-Replay PEsW 4,3 s zu sehen."
+   }
+  },
+  {
+   "ei_name": "Dispel",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Dispel nimmt Jade-Gegnern das Schild.",
+   "tun": "Nutz Dispel jedes Mal, sobald es bereit ist."
+  },
+  {
+   "ei_name": "Shield",
+   "form": "kreis",
+   "r": 100,
+   "farbe": "gelb",
+   "quelle": "Q4",
+   "art": "wissen",
+   "info": "Jade-Gegner mit Schild sind unverwundbar.",
+   "tun": "Greif andere Ziele an, bis das Schild weg ist.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Das gelbe Schild liegt als Kreis um den Jade-Gegner, bis Dispel es entfernt.",
+    "quelle": "Q3"
+   },
+   "zeit": {
+    "erstes": 10500,
+    "takt": 25500,
+    "quelle": "L3",
+    "beleg": "3 Replays und 10 eigene Logs: erstes Schild bei 10,0 bis 11,0 s, dann alle 25,5 s, bis zum Dispel."
+   }
+  },
+  {
+   "ei_name": "Shield.L",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Ohne Schild nimmt der Jade-Gegner wieder Schaden.",
+   "tun": "Greif ihn jetzt an."
+  },
+  {
+   "ei_name": "Jade",
+   "form": "zone",
+   "farbe": "orange",
+   "art": "ausweichen",
+   "info": "Jade Soldiers haben eine Schadensaura um sich.",
+   "tun": "Steh nicht dauerhaft am Jade Soldier."
+  },
+  {
+   "ei_name": "Jade Expl",
+   "form": "kreis",
+   "r": 1200,
+   "farbe": "rot",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Ein sterbender Jade Soldier explodiert weit um sich und trifft fast alle.",
+   "tun": "Weich aus oder blocke, wenn sich der rote Kreis gefüllt hat.",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Beim Tod eines Jade Soldiers füllt sich ein roter Kreis in gut einer Sekunde, dann explodiert er.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "laedt": 1350,
+    "lebt": 1450,
+    "quelle": "Q4",
+    "beleg": "Elite Insights: Kreis r 1200 füllt sich 1350 ms, dann trifft er 100 ms lang."
+   }
+  },
+  {
+   "ei_name": "CM Blue (Zeit)",
+   "form": "bodenfeld",
+   "farbe": "blau",
+   "art": "ausweichen",
+   "info": "Im CM leuchten alle 30 Sekunden vier Kacheln für 4 Sekunden.",
+   "tun": "Steh auf den leuchtenden Kacheln, sonst stirbst du.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Vier Kacheln leuchten vier Sekunden lang blau und bleiben dabei an ihrem Platz.",
+    "quelle": "Q7"
+   }
+  }
+ ],
+ "geplant_gespielt": {
+  "geplant": "Claim sichert Kacheln, Dispel nimmt Schilde, Protect rettet vor Stacheln.",
+  "quelle": "Q1",
+  "punkte": [
+   {
+    "thema": "Aufstellung",
+    "heute": "Alle stehen dicht auf einer sicheren Mittelkachel, niemand läuft über das Feld.",
+    "quelle": "L1",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Protect",
+    "heute": "Im Normalmodus bleibt Protect oft ungenutzt, unter 25 % ist es nützlich.",
+    "quelle": "Q1",
+    "sicherheit": "wahrscheinlich"
+   },
+   {
+    "thema": "Jade Scout",
+    "heute": "Töte erst den obersten, dann den untersten Jade Scout. So kommen nie viele Jade Soldiers.",
+    "quelle": "Q2",
+    "sicherheit": "sicher"
+   }
+  ]
+ },
+ "cheese": [
+  {
+   "titel": "Ohne Protect durch den Normalmodus",
+   "text": "Die Gruppe kennt die Muster und geht rechtzeitig auf die freie Kachel. Die Blase bleibt ungenutzt.",
+   "wer": "Stammgruppen und schnelle Gruppen, nur im Normalmodus",
+   "risiko": "Ein Fehler auf der falschen Kachel ist sofort tödlich.",
+   "voraussetzungen": [
+    "Alle kennen die Muster je Abschnitt",
+    "Nur im Normalmodus"
+   ],
+   "ausloeser": "Ein Stachelmuster erscheint und die Gruppe sieht die freie Kachel.",
+   "abbruch": "Die Gruppe steht unsicher oder das Muster lässt keine Kachel frei.",
+   "rueckfall": "Setzt die Protect-Blase wie gewohnt.",
+   "quelle": "Q3",
+   "modus": "normal"
+  }
+ ],
+ "videos": [
+  {
+   "titel": "[LN] Mursaat Overseer 0:52 Quick Ritualist PoV",
+   "kanal": "Toilet Gw2",
+   "datum": "2026-07-03",
+   "url": "https://www.youtube.com/watch?v=jlOhh3KKXVE",
+   "art": "rekord",
+   "modus": "normal",
+   "zeitmarke_s": 21
+  },
+  {
+   "titel": "[GW2] Cairn CM & MO CM | Celestial Troubadour",
+   "kanal": "Luthi",
+   "datum": "2026-05-25",
+   "url": "https://www.youtube.com/watch?v=6H2SjIhl5kU",
+   "art": "pov",
+   "modus": "cm",
+   "zeitmarke_s": 78
+  }
+ ],
+ "unklar": [
+  {
+   "id": "g_a571_schildfarbe",
+   "thema": "Farbe des Jade-Schilds",
+   "text": "Hardstuck nennt es orange. Snow Crows und Elite Insights nennen es gelb. Die Skizze zeigt gelb.",
+   "quellen": [
+    "Q1",
+    "Q3",
+    "Q4"
+   ],
+   "bezug": [
+    "mechanik:Shield"
+   ]
+  },
+  {
+   "id": "kachelnamen",
+   "thema": "Namen der Mittelkacheln",
+   "text": "Welches Zeichen (Pfeil, Herz, Kreis) auf welcher Mittelkachel liegt, ist unklar.",
+   "quellen": [
+    "Q3"
+   ],
+   "bezug": [
+    "ort:gruppe_a"
+   ]
+  }
+ ],
+ "geklaert": [
+  {
+   "id": "spike-takt",
+   "text": "Stacheln kommen alle 10 Sekunden, nach jeder Grenze 75/50/25 % beginnt die Reihe neu (3 Replays). Die 15 Sekunden bei GuildJen passen nicht dazu.",
+   "quellen": [
+    "L3",
+    "Q5",
+    "Q2"
+   ]
+  },
+  {
+   "id": "spike-muster",
+   "text": "Bis 75 % trifft jede Welle eine Linie aus vier Kacheln, dann zwei, drei Linien und unter 25 % zwölf Kacheln. Die Gruppe wechselt nur, wenn ihre Kachel dran ist (3 Replays).",
+   "quellen": [
+    "L3",
+    "Q3"
+   ]
+  }
+ ],
+ "mechanik_liste": [
+  {
+   "id": "stacheln",
+   "name": "Stacheln ausweichen",
+   "karten": [
+    "stacheln",
+    "geclaimt",
+    "Claim (SAK)"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "tank": {
+      "variante": "claim"
+     }
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 6600,
+    "ausschnitt": [
+     1360,
+     2711,
+     3911,
+     5248
+    ],
+    "zeitachse": {
+     "start": 44518
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Aufseher",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "st_boss_b0"
+       },
+       {
+        "t": 3000,
+        "ort": "st_boss_b30"
+       },
+       {
+        "t": 3500,
+        "ort": "st_boss_b35"
+       },
+       {
+        "t": 4000,
+        "ort": "st_boss_b40"
+       },
+       {
+        "t": 5000,
+        "ort": "st_boss_b50"
+       },
+       {
+        "t": 6000,
+        "ort": "st_boss_b60"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "text": "Gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "st_gruppe_g0"
+       },
+       {
+        "t": 2000,
+        "ort": "st_gruppe_g2"
+       },
+       {
+        "t": 3000,
+        "ort": "st_gruppe_g3"
+       },
+       {
+        "t": 4000,
+        "ort": "st_gruppe_g4"
+       },
+       {
+        "t": 5000,
+        "ort": "st_gruppe_g5"
+       },
+       {
+        "t": 6000,
+        "ort": "st_gruppe_g6"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "weg"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "st_gruppe_g0"
+       },
+       {
+        "t": 2000,
+        "ort": "st_gruppe_g2"
+       },
+       {
+        "t": 3000,
+        "ort": "st_gruppe_g3"
+       },
+       {
+        "t": 4500,
+        "ort": "kachel_22"
+       },
+       {
+        "t": 6000,
+        "ort": "kachel_22"
+       }
+      ]
+     },
+     {
+      "id": "du_stehen",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "stehen"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "st_gruppe_g0"
+       }
+      ]
+     },
+     {
+      "id": "du_claim",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "claim"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "st_claim_c0"
+       },
+       {
+        "t": 1500,
+        "ort": "st_claim_c15"
+       },
+       {
+        "t": 2000,
+        "ort": "st_claim_c20"
+       },
+       {
+        "t": 2500,
+        "ort": "st_claim_c25"
+       },
+       {
+        "t": 2850,
+        "ort": "st_claim_c28"
+       },
+       {
+        "t": 4000,
+        "ort": "kachel_22"
+       },
+       {
+        "t": 6000,
+        "ort": "kachel_22"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "claim_fertig",
+      "art": "rechteck",
+      "mechanik": "geclaimt",
+      "ort": "kachel_22",
+      "von": 0,
+      "legende": "Geclaimt",
+      "beispiel": true,
+      "nur_in": [
+       "weg"
+      ]
+     },
+     {
+      "id": "claim_neu",
+      "art": "rechteck",
+      "mechanik": "geclaimt",
+      "ort": "kachel_22",
+      "von": 2850,
+      "legende": "Geclaimt",
+      "beispiel": true,
+      "nur_in": [
+       "claim"
+      ]
+     },
+     {
+      "id": "stachel_11",
+      "art": "rechteck",
+      "mechanik": "stacheln",
+      "ort": "kachel_11",
+      "von": 0,
+      "legende": "Stacheln",
+      "effekt": "stacheln", "farbfolge": [{"t": 0, "farbe": "orange"}, {"t": 5000, "farbe": "rot"}]
+     },
+     {
+      "id": "stachel_12",
+      "art": "rechteck",
+      "mechanik": "stacheln",
+      "ort": "kachel_12",
+      "von": 0,
+      "legende": "Stacheln",
+      "effekt": "stacheln", "farbfolge": [{"t": 0, "farbe": "orange"}, {"t": 5000, "farbe": "rot"}]
+     },
+     {
+      "id": "stachel_13",
+      "art": "rechteck",
+      "mechanik": "stacheln",
+      "ort": "kachel_13",
+      "von": 0,
+      "legende": "Stacheln",
+      "effekt": "stacheln", "farbfolge": [{"t": 0, "farbe": "orange"}, {"t": 5000, "farbe": "rot"}]
+     },
+     {
+      "id": "stachel_14",
+      "art": "rechteck",
+      "mechanik": "stacheln",
+      "ort": "kachel_14",
+      "von": 0,
+      "legende": "Stacheln",
+      "effekt": "stacheln", "farbfolge": [{"t": 0, "farbe": "orange"}, {"t": 5000, "farbe": "rot"}]
+     },
+     {
+      "id": "stachel_24",
+      "art": "rechteck",
+      "mechanik": "stacheln",
+      "ort": "kachel_24",
+      "von": 0,
+      "legende": "Stacheln",
+      "effekt": "stacheln", "farbfolge": [{"t": 0, "farbe": "orange"}, {"t": 5000, "farbe": "rot"}]
+     },
+     {
+      "id": "stachel_31",
+      "art": "rechteck",
+      "mechanik": "stacheln",
+      "ort": "kachel_31",
+      "von": 0,
+      "legende": "Stacheln",
+      "effekt": "stacheln", "farbfolge": [{"t": 0, "farbe": "orange"}, {"t": 5000, "farbe": "rot"}]
+     },
+     {
+      "id": "stachel_32",
+      "art": "rechteck",
+      "mechanik": "stacheln",
+      "ort": "kachel_32",
+      "von": 0,
+      "legende": "Stacheln",
+      "effekt": "stacheln", "farbfolge": [{"t": 0, "farbe": "orange"}, {"t": 5000, "farbe": "rot"}]
+     },
+     {
+      "id": "stachel_33",
+      "art": "rechteck",
+      "mechanik": "stacheln",
+      "ort": "kachel_33",
+      "von": 0,
+      "legende": "Stacheln",
+      "effekt": "stacheln", "farbfolge": [{"t": 0, "farbe": "orange"}, {"t": 5000, "farbe": "rot"}]
+     },
+     {
+      "id": "stachel_34",
+      "art": "rechteck",
+      "mechanik": "stacheln",
+      "ort": "kachel_34",
+      "von": 0,
+      "legende": "Stacheln",
+      "effekt": "stacheln", "farbfolge": [{"t": 0, "farbe": "orange"}, {"t": 5000, "farbe": "rot"}]
+     },
+     {
+      "id": "stachel_44",
+      "art": "rechteck",
+      "mechanik": "stacheln",
+      "ort": "kachel_44",
+      "von": 0,
+      "legende": "Stacheln",
+      "effekt": "stacheln", "farbfolge": [{"t": 0, "farbe": "orange"}, {"t": 5000, "farbe": "rot"}]
+     },
+     {
+      "id": "ziel_kachel",
+      "art": "ziel",
+      "ort": "kachel_22",
+      "von": 0,
+      "nur_in": [
+       "weg"
+      ]
+     },
+     {
+      "id": "ziel_claim",
+      "art": "ziel",
+      "ort": "kachel_22",
+      "von": 0,
+      "nur_in": [
+       "claim"
+      ]
+     },
+     {
+      "id": "speer_tot",
+      "art": "marke",
+      "symbol": "tot",
+      "legende": "Tot",
+      "mechanik": "stacheln",
+      "an": "du_stehen",
+      "von": 5000,
+      "beispiel": true,
+      "nur_in": [
+       "stehen"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "wachsen",
+      "t": 0,
+      "ansage": "Stacheln wachsen",
+      "text": "Merk dir: Wo Stacheln wachsen, kommen in fünf Sekunden Speere.",
+      "bild": 1000,
+      "nur_in": [
+       "weg",
+       "stehen"
+      ],
+      "befehl": "Lauf von den Kacheln mit Stacheln weg."
+     },
+     {
+      "id": "claimen",
+      "t": 0,
+      "ansage": "Nachbarkachel sichern",
+      "text": "Lauf als Erster rüber und sichere die Kachel mit Claim.",
+      "bild": 2950,
+      "nur_in": [
+       "claim"
+      ],
+      "befehl": "Claim die freie Nachbarkachel."
+     },
+     {
+      "id": "rueber",
+      "t": 3200,
+      "ansage": "Auf die Nachbarkachel",
+      "text": "Geh mit der Gruppe rüber auf die geclaimte Kachel.",
+      "bild": 4500,
+      "nur_in": [
+       "weg"
+      ],
+      "befehl": "Geh auf die geclaimte Kachel."
+     },
+     {
+      "id": "fuehren",
+      "t": 3200,
+      "ansage": "Aufseher mitnehmen",
+      "text": "Bleib dort, der Aufseher und die Gruppe kommen dir nach.",
+      "bild": 4500,
+      "nur_in": [
+       "claim"
+      ],
+      "befehl": "Bleib auf der geclaimten Kachel."
+     },
+     {
+      "id": "stehen",
+      "t": 3200,
+      "ansage": "Stehen geblieben",
+      "text": "Bleib nie auf einer Kachel mit Stacheln stehen.",
+      "bild": 4500,
+      "nur_in": [
+       "stehen"
+      ],
+      "befehl": "Lauf sofort von den Stacheln weg."
+     },
+     {
+      "id": "speere",
+      "t": 5000,
+      "ansage": "Speere schießen hoch",
+      "text": "Bleib auf der neuen Kachel, bis die Speere vorbei sind.",
+      "bild": 5500,
+      "nur_in": [
+       "weg",
+       "claim"
+      ],
+      "befehl": "Bleib auf der neuen Kachel."
+     },
+     {
+      "id": "tot",
+      "t": 5000,
+      "ansage": "Speere schießen hoch",
+      "text": "Merk dir: Wer jetzt noch dort steht, stirbt sofort.",
+      "bild": 5500,
+      "nur_in": [
+       "stehen"
+      ],
+      "befehl": "Verlass die Kachel, bevor die Speere kommen."
+     }
+    ],
+    "varianten": [
+     {
+      "id": "weg",
+      "art": "richtig",
+      "name": "Auf die Nachbarkachel"
+     },
+     {
+      "id": "stehen",
+      "art": "falsch",
+      "name": "Stehen bleiben"
+     },
+     {
+      "id": "claim",
+      "art": "wahl",
+      "name": "Mit Claim"
+     }
+    ]
+   }
+  },
+  {
+   "id": "dispel",
+   "name": "Schilde dispellen",
+   "karten": [
+    "Dispel (SAK)",
+    "Dispel",
+    "Shield",
+    "Shield.L"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dispel": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 11000,
+    "ausschnitt": [
+     1360,
+     2711,
+     3911,
+     5248
+    ],
+    "zeitachse": {
+     "start": 9000
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Aufseher",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "dp_boss_b9"
+       },
+       {
+        "t": 6000,
+        "ort": "dp_boss_b15"
+       },
+       {
+        "t": 11000,
+        "ort": "dp_boss_b20"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "text": "Gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "dp_gruppe_g9"
+       },
+       {
+        "t": 6000,
+        "ort": "dp_gruppe_g15"
+       },
+       {
+        "t": 11000,
+        "ort": "dp_gruppe_g20"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "dp_gruppe_g9"
+       },
+       {
+        "t": 6000,
+        "ort": "dp_gruppe_g15"
+       },
+       {
+        "t": 11000,
+        "ort": "dp_gruppe_g20"
+       }
+      ]
+     },
+     {
+      "id": "spaeher_s1",
+      "art": "add",
+      "text": "Jade Scout",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "spaeher_s1"
+       },
+       {
+        "t": 8700,
+        "ort": "spaeher_s1"
+       },
+       {
+        "t": 11000,
+        "ort": "spaeher_s1_20s"
+       }
+      ],
+      "legende": "Jade Scout",
+      "silhouette": "pawn"
+     },
+     {
+      "id": "spaeher_s2",
+      "art": "add",
+      "text": "Jade Scout",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "spaeher_s2"
+       },
+       {
+        "t": 8700,
+        "ort": "spaeher_s2"
+       },
+       {
+        "t": 11000,
+        "ort": "spaeher_s2_20s"
+       }
+      ],
+      "legende": "Jade Scout",
+      "silhouette": "pawn"
+     },
+     {
+      "id": "spaeher_s3",
+      "art": "add",
+      "text": "Jade Scout",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "spaeher_s3"
+       },
+       {
+        "t": 8700,
+        "ort": "spaeher_s3"
+       },
+       {
+        "t": 11000,
+        "ort": "spaeher_s3_20s"
+       }
+      ],
+      "legende": "Jade Scout",
+      "silhouette": "pawn"
+     },
+     {
+      "id": "spaeher_s4",
+      "art": "add",
+      "text": "Jade Scout",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "spaeher_s4"
+       },
+       {
+        "t": 8700,
+        "ort": "spaeher_s4"
+       },
+       {
+        "t": 11000,
+        "ort": "spaeher_s4_20s"
+       }
+      ],
+      "legende": "Jade Scout",
+      "silhouette": "pawn"
+     },
+     {
+      "id": "dispel_kugel",
+      "art": "objekt",
+      "symbol": "kugel",
+      "groesse": "klein",
+      "farbe": "blau",
+      "legende": "Dispel",
+      "beispiel": true,
+      "quelle": "Q9",
+      "flugbahn": true,
+      "von": 6900,
+      "bis": 7400,
+      "weg": [
+       {
+        "t": 6900,
+        "an": "du"
+       },
+       {
+        "t": 7364,
+        "ort": "spaeher_s2",
+        "art": "flug"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "schild",
+      "art": "kreis",
+      "mechanik": "Shield",
+      "an": "spaeher_s2",
+      "von": 2000,
+      "bis": 7364,
+      "legende": "Schild",
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replay pRSJ: Schild von 11,0 bis 16,4 s, dann Dispel."
+      }
+     },
+     {
+      "id": "lauf_s1",
+      "art": "pfeil",
+      "bewegung": "gegner",
+      "ort": "spaeher_s1",
+      "nach": "kachel_41",
+      "von": 8700,
+      "beleg": {
+       "quelle": "Q8",
+       "satz": "Jade Scouts laufen langsam zur anderen Seite des Felds."
+      }
+     },
+     {
+      "id": "lauf_s2",
+      "art": "pfeil",
+      "bewegung": "gegner",
+      "ort": "spaeher_s2",
+      "nach": "kachel_42",
+      "von": 8700,
+      "beleg": {
+       "quelle": "Q8",
+       "satz": "Jade Scouts laufen langsam zur anderen Seite des Felds."
+      }
+     },
+     {
+      "id": "lauf_s3",
+      "art": "pfeil",
+      "bewegung": "gegner",
+      "ort": "spaeher_s3",
+      "nach": "kachel_43",
+      "von": 8700,
+      "beleg": {
+       "quelle": "Q8",
+       "satz": "Jade Scouts laufen langsam zur anderen Seite des Felds."
+      }
+     },
+     {
+      "id": "lauf_s4",
+      "art": "pfeil",
+      "bewegung": "gegner",
+      "ort": "spaeher_s4",
+      "nach": "kachel_44",
+      "von": 8700,
+      "beleg": {
+       "quelle": "Q8",
+       "satz": "Jade Scouts laufen langsam zur anderen Seite des Felds."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "rand",
+      "t": 0,
+      "ansage": "Vier Jade Scouts am Rand",
+      "text": "Merk dir: Links steht in jeder Reihe ein Jade Scout.",
+      "bild": 500,
+      "befehl": "Behalte die Jade Scouts links im Blick."
+     },
+     {
+      "id": "schild",
+      "t": 2000,
+      "ansage": "Schild auf einem Jade Scout",
+      "text": "Merk dir: Am Jade Scout mit gelbem Schild prallt Schaden ab.",
+      "bild": 3000,
+      "befehl": "Such den Jade Scout mit gelbem Schild."
+     },
+     {
+      "id": "dispel",
+      "t": 5500,
+      "ansage": "Dispel drauf",
+      "text": "Nutz Dispel auf den Jade Scout mit Schild, sobald es bereit ist.",
+      "bild": 7250,
+      "befehl": "Nutz Dispel auf diesen Jade Scout."
+     },
+     {
+      "id": "los",
+      "t": 8700,
+      "ansage": "Jade Scouts laufen los",
+      "text": "Merk dir: Danach laufen alle Jade Scouts langsam nach rechts.",
+      "bild": 10800,
+      "befehl": "Halt die Jade Scouts im Blick."
+     }
+    ]
+   }
+  },
+  {
+   "id": "explosion",
+   "name": "Explosionen überstehen",
+   "karten": [
+    "Jade Expl",
+    "Protect",
+    "Protect (SAK)"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": {
+      "variante": "gruppe"
+     },
+     "heiler": {
+      "variante": "gruppe"
+     },
+     "tank": {
+      "variante": "gruppe"
+     },
+     "protect": {
+      "variante": "protect"
+     }
+    },
+    "schritte": [
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 12500,
+    "ausschnitt": [
+     1360,
+     2711,
+     3911,
+     5248
+    ],
+    "zeitachse": {
+     "start": 66000
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Aufseher",
+      "beispiel": true,
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ex_boss_b60"
+       },
+       {
+        "t": 8030,
+        "ort": "ex_boss_b140"
+       },
+       {
+        "t": 8500,
+        "ort": "ex_boss_b145"
+       },
+       {
+        "t": 12100,
+        "ort": "ex_boss_b181"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "text": "Gruppe",
+      "beispiel": true,
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ex_gruppe_g60"
+       },
+       {
+        "t": 3000,
+        "ort": "ex_gruppe_g90"
+       },
+       {
+        "t": 5000,
+        "ort": "ex_gruppe_g110"
+       },
+       {
+        "t": 6000,
+        "ort": "ex_gruppe_g120"
+       },
+       {
+        "t": 6960,
+        "ort": "ex_gruppe_g129"
+       },
+       {
+        "t": 8030,
+        "ort": "ex_gruppe_g140"
+       },
+       {
+        "t": 8500,
+        "ort": "ex_gruppe_g145"
+       },
+       {
+        "t": 9000,
+        "ort": "ex_gruppe_g150"
+       },
+       {
+        "t": 10750,
+        "ort": "ex_gruppe_g167"
+       },
+       {
+        "t": 12100,
+        "ort": "ex_gruppe_g181"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ex_gruppe_g60"
+       },
+       {
+        "t": 3000,
+        "ort": "ex_gruppe_g90"
+       },
+       {
+        "t": 5000,
+        "ort": "ex_gruppe_g110"
+       },
+       {
+        "t": 6000,
+        "ort": "ex_gruppe_g120"
+       },
+       {
+        "t": 6960,
+        "ort": "ex_gruppe_g129"
+       },
+       {
+        "t": 8030,
+        "ort": "ex_gruppe_g140"
+       },
+       {
+        "t": 8500,
+        "ort": "ex_gruppe_g145"
+       },
+       {
+        "t": 9000,
+        "ort": "ex_gruppe_g150"
+       },
+       {
+        "t": 10750,
+        "ort": "ex_gruppe_g167"
+       },
+       {
+        "t": 12100,
+        "ort": "ex_gruppe_g181"
+       }
+      ],
+      "anzeige": [
+       {
+        "art": "ausweichen",
+        "von": 11800,
+        "bis": 12500,
+        "legende": "Ausweichrolle"
+       }
+      ]
+     },
+     {
+      "id": "soldat_a",
+      "art": "add",
+      "text": "Jade Soldier",
+      "beispiel": true,
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ex_soldat_a_a60"
+       },
+       {
+        "t": 3000,
+        "ort": "ex_soldat_a_a90"
+       },
+       {
+        "t": 5000,
+        "ort": "ex_soldat_a_a110"
+       },
+       {
+        "t": 6960,
+        "ort": "ex_soldat_a_a129"
+       }
+      ],
+      "bis": 8682,
+      "legende": "Jade Soldier",
+      "silhouette": "pawn"
+     },
+     {
+      "id": "soldat_b",
+      "art": "add",
+      "text": "Jade Soldier",
+      "beispiel": true,
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ex_soldat_b_b60"
+       },
+       {
+        "t": 3000,
+        "ort": "ex_soldat_b_b90"
+       },
+       {
+        "t": 6000,
+        "ort": "ex_soldat_b_b120"
+       },
+       {
+        "t": 12100,
+        "ort": "ex_soldat_b_b181"
+       }
+      ],
+      "legende": "Jade Soldier",
+      "silhouette": "pawn"
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "explosion_a",
+      "art": "kreis",
+      "mechanik": "Jade Expl",
+      "an": "soldat_a",
+      "von": 6678,
+      "legende": "Explosion"
+     },
+     {
+      "id": "blase",
+      "art": "kreis",
+      "mechanik": "Protect",
+      "ort": "ex_protect",
+      "von": 6960,
+      "legende": "Blase",
+      "bis": 11960,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Die Blase steht 5000 ms."
+      }
+     },
+     {
+      "id": "geschuetzt",
+      "art": "marke",
+      "symbol": "geschuetzt",
+      "legende": "Geschützt",
+      "text": "Protect",
+      "mechanik": "Protect",
+      "an": "du",
+      "von": 6960,
+      "bis": 10500,
+      "beispiel": true
+     },
+     {
+      "id": "explosion_b",
+      "art": "kreis",
+      "mechanik": "Jade Expl",
+      "an": "soldat_b",
+      "von": 10748,
+      "legende": "Explosion"
+     },
+     {
+      "id": "ziel_blase",
+      "art": "ziel",
+      "ort": "ex_protect",
+      "von": 6600,
+      "bis": 10700
+     }
+    ],
+    "schritte": [
+     {
+      "id": "soldaten",
+      "t": 0,
+      "ansage": "Jade Soldiers von rechts",
+      "text": "Merk dir: Erreicht ein Jade Scout den rechten Rand, wird er zum Jade Soldier.",
+      "bild": 300,
+      "befehl": "Halt Abstand zu den Jade Soldiers."
+     },
+     {
+      "id": "kommen",
+      "t": 2500,
+      "ansage": "Jade Soldiers kommen zu euch",
+      "text": "Merk dir: Jade Soldiers laufen zum Protect-Spieler, also zur Gruppe.",
+      "bild": 4500,
+      "befehl": "Bleib bei der Gruppe."
+     },
+     {
+      "id": "blase",
+      "t": 6600,
+      "ansage": "In der Blase bleiben",
+      "text": "Bleib in der blauen Blase, bis der rote Kreis explodiert.",
+      "bild": 8000,
+      "nur_in": [
+       "gruppe"
+      ],
+      "befehl": "Bleib in der Blase."
+     },
+     {
+      "id": "setzen",
+      "t": 6600,
+      "ansage": "Blase in die Gruppe setzen",
+      "text": "Setz die Blase mitten in die Gruppe, bevor der Kreis voll ist.",
+      "bild": 8000,
+      "nur_in": [
+       "protect"
+      ],
+      "befehl": "Setz die Blase mitten in die Gruppe."
+     },
+     {
+      "id": "ausweichen",
+      "t": 10700,
+      "ansage": "Zweite Explosion",
+      "text": "Weich aus, wenn sich der zweite Kreis gefüllt hat.",
+      "bild": 11900,
+      "befehl": "Weich mit einer Ausweichrolle aus."
+     }
+    ],
+    "varianten": [
+     {
+      "id": "gruppe",
+      "art": "wahl",
+      "name": "In der Gruppe"
+     },
+     {
+      "id": "protect",
+      "art": "wahl",
+      "name": "Mit Protect"
+     }
+    ]
+   }
+  }
+ ],
+ "ohne_szene": [
+  {
+   "karte": "Jade",
+   "grund": "Radius der Jade-Soldier-Aura ist nicht belegt; Elite Insights zeichnet sie nicht."
+  },
+  {
+   "karte": "CM Blue (Zeit)",
+   "grund": "Jeder sieht eigene leuchtende Kacheln, das Log enthält sie nicht; Szenen zeichnen keine Kacheln."
+  }
+ ]
+}

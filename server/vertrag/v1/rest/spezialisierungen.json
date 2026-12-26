@@ -1,0 +1,284 @@
+{
+  "stand": "2026-12-18",
+  "klassen": [
+    {
+      "id": "Elementalist",
+      "name_de": "Elementarmagier",
+      "spez": [
+        {
+          "id": 0,
+          "name": "Elementalist",
+          "name_de": "Elementarmagier"
+        },
+        {
+          "id": 48,
+          "name": "Tempest",
+          "name_de": "Sturmbote"
+        },
+        {
+          "id": 56,
+          "name": "Weaver",
+          "name_de": "Weber"
+        },
+        {
+          "id": 67,
+          "name": "Catalyst",
+          "name_de": "Katalysierer"
+        },
+        {
+          "id": 80,
+          "name": "Evoker",
+          "name_de": "Beschwörer"
+        }
+      ]
+    },
+    {
+      "id": "Engineer",
+      "name_de": "Ingenieur",
+      "spez": [
+        {
+          "id": 0,
+          "name": "Engineer",
+          "name_de": "Ingenieur"
+        },
+        {
+          "id": 43,
+          "name": "Scrapper",
+          "name_de": "Schrotter"
+        },
+        {
+          "id": 57,
+          "name": "Holosmith",
+          "name_de": "Holoschmied"
+        },
+        {
+          "id": 70,
+          "name": "Mechanist",
+          "name_de": "Mech-Lenker"
+        },
+        {
+          "id": 75,
+          "name": "Amalgam",
+          "name_de": "Amalgam"
+        }
+      ]
+    },
+    {
+      "id": "Guardian",
+      "name_de": "Wächter",
+      "spez": [
+        {
+          "id": 0,
+          "name": "Guardian",
+          "name_de": "Wächter"
+        },
+        {
+          "id": 27,
+          "name": "Dragonhunter",
+          "name_de": "Drachenjäger"
+        },
+        {
+          "id": 62,
+          "name": "Firebrand",
+          "name_de": "Aufwiegler"
+        },
+        {
+          "id": 65,
+          "name": "Willbender",
+          "name_de": "Willensverdreher"
+        },
+        {
+          "id": 81,
+          "name": "Luminary",
+          "name_de": "Lichtgestalt"
+        }
+      ]
+    },
+    {
+      "id": "Mesmer",
+      "name_de": "Mesmer",
+      "spez": [
+        {
+          "id": 0,
+          "name": "Mesmer",
+          "name_de": "Mesmer"
+        },
+        {
+          "id": 40,
+          "name": "Chronomancer",
+          "name_de": "Chronomant"
+        },
+        {
+          "id": 59,
+          "name": "Mirage",
+          "name_de": "Illusionist"
+        },
+        {
+          "id": 66,
+          "name": "Virtuoso",
+          "name_de": "Virtuose"
+        },
+        {
+          "id": 73,
+          "name": "Troubadour",
+          "name_de": "Troubadour"
+        }
+      ]
+    },
+    {
+      "id": "Necromancer",
+      "name_de": "Nekromant",
+      "spez": [
+        {
+          "id": 0,
+          "name": "Necromancer",
+          "name_de": "Nekromant"
+        },
+        {
+          "id": 34,
+          "name": "Reaper",
+          "name_de": "Schnitter"
+        },
+        {
+          "id": 60,
+          "name": "Scourge",
+          "name_de": "Pestbringer"
+        },
+        {
+          "id": 64,
+          "name": "Harbinger",
+          "name_de": "Vorbote"
+        },
+        {
+          "id": 76,
+          "name": "Ritualist",
+          "name_de": "Ritualist"
+        }
+      ]
+    },
+    {
+      "id": "Ranger",
+      "name_de": "Waldläufer",
+      "spez": [
+        {
+          "id": 0,
+          "name": "Ranger",
+          "name_de": "Waldläufer"
+        },
+        {
+          "id": 5,
+          "name": "Druid",
+          "name_de": "Druide"
+        },
+        {
+          "id": 55,
+          "name": "Soulbeast",
+          "name_de": "Seelenwandler"
+        },
+        {
+          "id": 72,
+          "name": "Untamed",
+          "name_de": "Ungezähmter"
+        },
+        {
+          "id": 78,
+          "name": "Galeshot",
+          "name_de": "Orkanschütze"
+        }
+      ]
+    },
+    {
+      "id": "Revenant",
+      "name_de": "Wiedergänger",
+      "spez": [
+        {
+          "id": 0,
+          "name": "Revenant",
+          "name_de": "Wiedergänger"
+        },
+        {
+          "id": 52,
+          "name": "Herald",
+          "name_de": "Herold"
+        },
+        {
+          "id": 63,
+          "name": "Renegade",
+          "name_de": "Abtrünniger"
+        },
+        {
+          "id": 69,
+          "name": "Vindicator",
+          "name_de": "Rechtssuchender"
+        },
+        {
+          "id": 79,
+          "name": "Conduit",
+          "name_de": "Medium"
+        }
+      ]
+    },
+    {
+      "id": "Thief",
+      "name_de": "Dieb",
+      "spez": [
+        {
+          "id": 0,
+          "name": "Thief",
+          "name_de": "Dieb"
+        },
+        {
+          "id": 7,
+          "name": "Daredevil",
+          "name_de": "Draufgänger"
+        },
+        {
+          "id": 58,
+          "name": "Deadeye",
+          "name_de": "Scharfschütze"
+        },
+        {
+          "id": 71,
+          "name": "Specter",
+          "name_de": "Phantom"
+        },
+        {
+          "id": 77,
+          "name": "Antiquary",
+          "name_de": "Antiquar"
+        }
+      ]
+    },
+    {
+      "id": "Warrior",
+      "name_de": "Krieger",
+      "spez": [
+        {
+          "id": 0,
+          "name": "Warrior",
+          "name_de": "Krieger"
+        },
+        {
+          "id": 18,
+          "name": "Berserker",
+          "name_de": "Berserker"
+        },
+        {
+          "id": 61,
+          "name": "Spellbreaker",
+          "name_de": "Bannbrecher"
+        },
+        {
+          "id": 68,
+          "name": "Bladesworn",
+          "name_de": "Klingengeschworener"
+        },
+        {
+          "id": 74,
+          "name": "Paragon",
+          "name_de": "Paragon"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "typ": "hilfe",
+  "id": 1,
+  "status": "angefragt",
+  "gestartet_von": "mitglied",
+  "mitglied_id": 2,
+  "mitglied": "Anna",
+  "admin_id": null,
+  "partner": null,
+  "laeuft_ab": "2026-12-11T20:10:00Z",
+  "begonnen_um": null,
+  "grund": ""
+}

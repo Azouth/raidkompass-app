@@ -1,0 +1,99 @@
+{
+ "schema": 1,
+ "hinweis": "Ein-Klick-Einrichtung arcdps. Quellen, erlaubte Hosts und Grenzen der Downloads. Jede Download-Adresse ist Basis plus Pfad; der Testhaken GW2COACH_QUELLEN ersetzt alle Basen durch einen Server an 127.0.0.1. Ziele relativ zum Spielordner (\"\" ist der Hauptordner); nexus_arcdps_ablegen bleibt aus, bis der Weg bestaetigt ist. Geschrieben wird nur, solange keiner der spiel_prozesse laeuft; sicherungen_behalten gilt fuer die Sicherungen im Datenordner. Erkennung (Dateinamen, Muster) und die Orte der ini-Dateien stehen allein in einrichtung.json und app.json.",
+ "basis": {
+  "deltaconnected": "https://www.deltaconnected.com",
+  "github_api": "https://api.github.com",
+  "github": "https://github.com"
+ },
+ "quellen": {
+  "arcdps": {
+   "dll": "/arcdps/x64/d3d11.dll",
+   "md5sum": "/arcdps/x64/d3d11.dll.md5sum",
+   "version": "/arcdps/x64/d3d11.dll.version",
+   "datei": "d3d11.dll",
+   "beschreibung": "arcdps",
+   "max_mb": 8
+  },
+  "healing": {
+   "repo": "Krappa322/arcdps_healing_stats",
+   "asset": "arcdps_healing_stats.dll",
+   "beschreibung": "arcdps_healing_stats",
+   "max_mb": 40
+  },
+  "boon_table": {
+   "repo": "knoxfighter/GW2-ArcDPS-Boon-Table",
+   "asset": "d3d9_arcdps_table.dll",
+   "beschreibung": "Arcdps Boon table plugin",
+   "max_mb": 40
+  }
+ },
+ "github": {
+  "latest": "/repos/{repo}/releases/latest",
+  "download": "/{repo}/releases/download/"
+ },
+ "erlaubte_hosts": [
+  "www.deltaconnected.com",
+  "api.github.com",
+  "github.com",
+  "release-assets.githubusercontent.com",
+  "objects.githubusercontent.com"
+ ],
+ "ziele": {
+  "standalone": "d3d11.dll",
+  "nexus": "addons\\arcdps.dll",
+  "ersetzen_in": ["", "bin64"]
+ },
+ "nexus_arcdps_ablegen": false,
+ "spiel_prozesse": ["Gw2-64.exe", "Gw2.exe"],
+ "sicherungen_behalten": 10,
+ "ini": {
+  "tabelle": "tables][0",
+  "nur_auf_wunsch_hinweis": "Schluessel der arcdps.ini, die die Vorlage nie schreibt; nur nach einer ausdruecklichen Aktion im Reiter Addons (Log-Ordner, Farben), mit Sicherung und Rueckgaengig (Plan Addons 7.2 und 8). Vorher hiess die Liste nie_schreiben (Entscheidung 2026-12-12, geaendert 2026-12-17).",
+  "nur_auf_wunsch": ["boss_encounter_path", "appearance_imgui_colours192", "appearance_imgui_colours180"]
+ },
+ "anzeige_hinweis": "Boon-Table-Varianten. vorlage_aus_ini liest aus einer Tabelle der arcdps_table.ini nur die Schluessel aus anzeige_schluessel (Variante gruppe); gruppe bekommt danach gruppe_ueberschreiben (Gilden-Vorgaben, Kopfzeile sichtbar), eigene ist gruppe plus eigene_ueberschreiben. Bewusst nicht in der Liste: Positionen und Fensterbezuege (position, corner_*, anchor_*, self_panel_*, from_window_id, window_padding), die Taste (shortcut), Freitexte (title_bar, appear_as_in_option). Jeder Wert muss zum anzeige_wertmuster passen (true/false, Zahl oder ein Wort aus Buchstaben), damit kein Pfad und kein Kontoname in die Vorlage gelangt.",
+ "anzeige_schluessel": [
+  "show",
+  "show_players",
+  "show_npcs",
+  "show_subgroups",
+  "show_only_subgroup",
+  "show_total",
+  "show_self_on_top",
+  "max_displayed",
+  "hide_header",
+  "show_label",
+  "show_uptime_as_progress_bar",
+  "show_colored",
+  "default_bg_coloring",
+  "alternating_row_bg",
+  "show_background",
+  "alignment",
+  "sizing_policy",
+  "boon_column_width",
+  "max_player_length",
+  "scrollbar",
+  "table_padding_x"
+ ],
+ "gruppe_ueberschreiben": {
+  "hide_header": "false"
+ },
+ "eigene_ueberschreiben": {
+  "show_self_on_top": "true",
+  "max_displayed": "1",
+  "show_total": "false",
+  "show_subgroups": "false",
+  "hide_header": "true"
+ },
+ "anzeige_wertmuster": "true|false|-?[0-9]+(\\.[0-9]+)?|[A-Za-z]+",
+ "grenzen": {
+  "text_kb": 1,
+  "api_kb": 512,
+  "weiterleitungen": 3,
+  "verbinden_s": 10,
+  "lesen_s": 30,
+  "datei_s": 300,
+  "api_merken_s": 600
+ }
+}

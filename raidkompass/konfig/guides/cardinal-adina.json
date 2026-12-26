@@ -1,0 +1,8154 @@
+{
+ "stand": 7,
+ "slug": "cardinal-adina",
+ "trigger_ids": [
+  22006
+ ],
+ "nr": 1,
+ "sicherheit": "entwurf",
+ "pruefung": {
+  "mess": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "sicht": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "fakten": {
+   "datum": "2026-12-14",
+   "beleg": "eigene Auswertung"
+  }
+ },
+ "einleitung": "Eine Kardinalin auf einer Insel aus Sechsecken im Treibsand: ihr setzt Säulen als Deckung und lauft vor drehenden Sandwänden her.",
+ "spielbuild": {
+  "build": 209026,
+  "datum": "2026-10-22",
+  "quelle": "L1",
+  "hinweis": "Positionen aus 9 eigenen Logs der Spielstände 199694 bis 209026; das ist der neueste."
+ },
+ "quellen": {
+  "Q1": {
+   "titel": "Elite Insights: Adina.cs (Hände, Sandwand)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidWings/W7/Bosses/Adina.cs",
+   "abruf": "2026-12-12"
+  },
+  "Q2": {
+   "titel": "Snow Crows: Cardinal Adina",
+   "url": "https://snowcrows.com/guides/raids/the-key-of-ahdashim/cardinal-adina",
+   "abruf": "2026-12-13"
+  },
+  "Q3": {
+   "titel": "GuildJen: The Key of Ahdashim (Wing 7) Raid Guide",
+   "url": "https://guildjen.com/the-key-of-ahdashim-wing-7-raid-guide/",
+   "datum": "2025-08-24",
+   "abruf": "2026-12-13"
+  },
+  "Q5": {
+   "titel": "Guild Wars 2 Wiki: The Key of Ahdashim",
+   "url": "https://wiki.guildwars2.com/wiki/The_Key_of_Ahdashim",
+   "abruf": "2026-12-12"
+  },
+  "Q6": {
+   "titel": "MetaBattle: Raid Wing 7",
+   "url": "https://metabattle.com/wiki/Guide:Raid_Wing_7_-_The_Key_of_Ahdashim",
+   "datum": "2025-09-04",
+   "abruf": "2026-12-13"
+  },
+  "Q7": {
+   "titel": "Elite Insights: Kartenbild Adina (Säulenplätze)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/ParserHelpers/Images/LogImages.cs",
+   "abruf": "2026-12-12"
+  },
+  "Q8": {
+   "titel": "Top-Log Normal (1:58), Arenamitte und Säulen",
+   "url": "https://dps.report (Log ohne Link)",
+   "datum": "2025-10-21",
+   "abruf": "2026-12-12"
+  },
+  "Q9": {
+   "titel": "Video: Easy Portal Trick for Cardinal Sabir",
+   "url": "https://www.youtube.com/watch?v=AQ2ajLMJhbg",
+   "datum": "2025-08-30",
+   "abruf": "2026-12-13"
+  },
+  "L1": {
+   "titel": "NORMAL: 9 eigene und 1 Top-Log, je Abschnitt",
+   "log": "guide-messung/cardinal-adina.json",
+   "modus": "normal",
+   "abruf": "2026-12-13"
+  },
+  "L2": {
+   "titel": "Messung Szenen: 10 eigene Logs und 1 Top-Replay",
+   "log": "guide-messung/cardinal-adina-szenen.json",
+   "modus": "normal",
+   "abruf": "2026-12-20"
+  }
+ },
+ "begriffe": [
+  {
+   "wort": "Säule",
+   "erklaerung": "Felssäule unter einem der fünf Spieler, die am weitesten von Adina weg stehen (nie der Tank). Wer beim Auftauchen darauf steht, stirbt. Hinter ihr seid ihr vor Felsbrocken sicher."
+  },
+  {
+   "wort": "Säulenplatz",
+   "erklaerung": "Einer der fünf festen Plätze um Adina, an denen eure Säulen stehen sollen."
+  },
+  {
+   "wort": "Auge",
+   "erklaerung": "Ein großes leuchtendes Auge über Adina. Wer sie dann ansieht, wird geblendet und verfehlt alles."
+  },
+  {
+   "wort": "Sandwand",
+   "erklaerung": "Zwei Sandstrahlen von Adina zum Rand, die sich einmal ganz herumdrehen. Wer sie berührt, stirbt."
+  },
+  {
+   "wort": "Mine",
+   "erklaerung": "Spitzer Steinzapfen vor Adina. Wer darauf tritt, löst ihn aus; bei 75, 50 und 25 % explodieren alle. Eine Explosion nimmt das Feld darunter weg, dort ist Treibsand."
+  },
+  {
+   "wort": "Kegel",
+   "erklaerung": "Fächer vor Adina, mit dem sie zuschlägt und Spieler ohne Stability wegstößt."
+  },
+  {
+   "wort": "Felsbrocken",
+   "erklaerung": "Ein großer Kreis wächst um Adina, dann wirft sie Steine auf jeden Spieler. Steht genau zu zweit hinter einer Säule; bei mehr als zwei geht ein zufälliger Spieler down."
+  },
+  {
+   "wort": "Hand of Erosion",
+   "erklaerung": "Eine Hand in einer Ecke. Sie gibt einen Fluch, durch den ihr mehr Schaden nehmt."
+  },
+  {
+   "wort": "Hand of Eruption",
+   "erklaerung": "Eine Hand in einer Ecke, die Geschosse wirft und Spieler in den Sand stößt."
+  },
+  {
+   "wort": "Treibsand",
+   "erklaerung": "Der Sand um die Insel. Wer hineinfällt, versinkt."
+  },
+  {
+   "wort": "Stability",
+   "erklaerung": "Ein Boon (im deutschen Spiel: Stabilität), der vor Wegstoßen und Umwerfen schützt."
+  },
+  {
+   "wort": "Boon",
+   "erklaerung": "Eine Verstärkung, zum Beispiel Stability."
+  },
+  {
+   "wort": "Adina",
+   "erklaerung": "Die Kardinalin der Erde. Sie bleibt in der Mitte und wirft Felsbrocken."
+  }
+ ],
+ "arena": {
+  "gelaende": {
+   "art": "prozedural",
+   "stil": "basalt",
+   "umgebung": "treibsand",
+   "umgebung_legende": "Treibsand"
+  },
+  "rechteck": [
+   13860,
+   -2678,
+   15951,
+   -268
+  ],
+  "drehung": 0,
+  "r": 1200,
+  "r_quelle": "Q7",
+  "legende": "Norden ist oben, fünf Säulenplätze um Adina, in den Ecken die Hände. Eine Insel aus Sechseck-Feldern im Treibsand. Treibsand schadet, im CM tötet er sofort.",
+  "formen": [
+   {
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": 15945,
+      "y": -871
+     },
+     {
+      "x": 14906,
+      "y": -271
+     },
+     {
+      "x": 13867,
+      "y": -871
+     },
+     {
+      "x": 13867,
+      "y": -2071
+     },
+     {
+      "x": 14906,
+      "y": -2671
+     },
+     {
+      "x": 15945,
+      "y": -2071
+     }
+    ],
+    "ebene": "boden",
+    "muster": "sechseck",
+    "rand": "kante",
+    "quelle": "Q7",
+    "material": "stein",
+    "feldbreite": 120
+   },
+   {
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": 15071,
+      "y": -1376
+     },
+     {
+      "x": 14906,
+      "y": -1281
+     },
+     {
+      "x": 14741,
+      "y": -1376
+     },
+     {
+      "x": 14741,
+      "y": -1566
+     },
+     {
+      "x": 14906,
+      "y": -1661
+     },
+     {
+      "x": 15071,
+      "y": -1566
+     }
+    ],
+    "ebene": "boden",
+    "farbe": "gruen",
+    "rand": "kante",
+    "quelle": "Q7",
+    "legende": "Mittelfeld"
+   }
+  ],
+  "orte": {
+   "mitte": {
+    "x": 14906,
+    "y": -1471,
+    "quelle": "Q8"
+   },
+   "adina": {
+    "x": 14906,
+    "y": -1471,
+    "quelle": "L1",
+    "messung": "normal/alle/boss_start/Cardinal Adina"
+   },
+   "s_n": {
+    "x": 14906,
+    "y": -1027,
+    "quelle": "Q7"
+   },
+   "s_wnw": {
+    "x": 14423,
+    "y": -1415,
+    "quelle": "Q7"
+   },
+   "s_ono": {
+    "x": 15389,
+    "y": -1415,
+    "quelle": "Q7"
+   },
+   "s_ssw": {
+    "x": 14616,
+    "y": -1861,
+    "quelle": "Q7"
+   },
+   "s_sso": {
+    "x": 15195,
+    "y": -1861,
+    "quelle": "Q7"
+   },
+   "h_nw": {
+    "x": 14304,
+    "y": -721,
+    "quelle": "Q1"
+   },
+   "h_no": {
+    "x": 15570,
+    "y": -693,
+    "quelle": "Q1"
+   },
+   "h_sw": {
+    "x": 14277,
+    "y": -2203,
+    "quelle": "Q1"
+   },
+   "h_so": {
+    "x": 15542,
+    "y": -2227,
+    "quelle": "Q1"
+   },
+   "saeule_du": {
+    "x": 14423,
+    "y": -1300,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "gruppe_1": {
+    "x": 14907,
+    "y": -1343,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 75 %/gruppe"
+   },
+   "tank_1": {
+    "x": 14918,
+    "y": -1766,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 75 %/rollen/tank"
+   },
+   "gruppe_2": {
+    "x": 14904,
+    "y": -1286,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 75 bis 50 %/gruppe"
+   },
+   "tank_2": {
+    "x": 14929,
+    "y": -1693,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 75 bis 50 %/rollen/tank"
+   },
+   "gruppe_3": {
+    "x": 14900,
+    "y": -1300,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 50 bis 25 %/gruppe"
+   },
+   "tank_3": {
+    "x": 14907,
+    "y": -1700,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 50 bis 25 %/rollen/tank"
+   },
+   "gruppe_4": {
+    "x": 14908,
+    "y": -1298,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 25 bis 0 %/gruppe"
+   },
+   "tank_4": {
+    "x": 14906,
+    "y": -1709,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 25 bis 0 %/rollen/tank"
+   },
+   "gruppe_s1": {
+    "x": 14811,
+    "y": -927,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Pause nach 75 %/gruppe",
+    "beispiel": true
+   },
+   "gruppe_s2": {
+    "x": 14964,
+    "y": -1588,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Pause nach 50 %/gruppe",
+    "beispiel": true
+   },
+   "gruppe_s3": {
+    "x": 14979,
+    "y": -1622,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Pause nach 25 %/gruppe",
+    "beispiel": true
+   },
+   "adina_cm": {
+    "x": 14906,
+    "y": -1471,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "gruppe_1_cm": {
+    "x": 14907,
+    "y": -1343,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "tank_1_cm": {
+    "x": 14918,
+    "y": -1766,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "gruppe_2_cm": {
+    "x": 14904,
+    "y": -1286,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "tank_2_cm": {
+    "x": 14929,
+    "y": -1693,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "gruppe_3_cm": {
+    "x": 14900,
+    "y": -1300,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "tank_3_cm": {
+    "x": 14907,
+    "y": -1700,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "gruppe_4_cm": {
+    "x": 14908,
+    "y": -1298,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "tank_4_cm": {
+    "x": 14906,
+    "y": -1709,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "gruppe_s1_cm": {
+    "x": 14811,
+    "y": -927,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "gruppe_s2_cm": {
+    "x": 14964,
+    "y": -1588,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "gruppe_s3_cm": {
+    "x": 14979,
+    "y": -1622,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "saeule_n": {
+    "x": 14904,
+    "y": -966,
+    "quelle": "L2",
+    "messung": "saeulen/plaetze/N/ablage"
+   },
+   "auswahl_n": {
+    "x": 14907,
+    "y": -1253,
+    "quelle": "L2",
+    "messung": "saeulen/plaetze/N/auswahl",
+    "beispiel": true
+   },
+   "hinter_n": {
+    "x": 14903,
+    "y": -875,
+    "quelle": "L2",
+    "messung": "saeulen/plaetze/N/hinter",
+    "beispiel": true
+   },
+   "saeule_ono": {
+    "x": 15409,
+    "y": -1369,
+    "quelle": "L2",
+    "messung": "saeulen/plaetze/ONO/ablage"
+   },
+   "auswahl_ono": {
+    "x": 15144,
+    "y": -1445,
+    "quelle": "L2",
+    "messung": "saeulen/plaetze/ONO/auswahl",
+    "beispiel": true
+   },
+   "hinter_ono": {
+    "x": 15498,
+    "y": -1351,
+    "quelle": "L2",
+    "messung": "saeulen/plaetze/ONO/hinter",
+    "beispiel": true
+   },
+   "saeule_sso": {
+    "x": 15303,
+    "y": -1925,
+    "quelle": "L2",
+    "messung": "saeulen/plaetze/SSO/ablage"
+   },
+   "auswahl_sso": {
+    "x": 15089,
+    "y": -1602,
+    "quelle": "L2",
+    "messung": "saeulen/plaetze/SSO/auswahl",
+    "beispiel": true
+   },
+   "hinter_sso": {
+    "x": 15363,
+    "y": -1994,
+    "quelle": "L2",
+    "messung": "saeulen/plaetze/SSO/hinter",
+    "beispiel": true
+   },
+   "saeule_ssw": {
+    "x": 14564,
+    "y": -1883,
+    "quelle": "L2",
+    "messung": "saeulen/plaetze/SSW/ablage"
+   },
+   "auswahl_ssw": {
+    "x": 14707,
+    "y": -1728,
+    "quelle": "L2",
+    "messung": "saeulen/plaetze/SSW/auswahl",
+    "beispiel": true
+   },
+   "hinter_ssw": {
+    "x": 14506,
+    "y": -1953,
+    "quelle": "L2",
+    "messung": "saeulen/plaetze/SSW/hinter",
+    "beispiel": true
+   },
+   "saeule_wnw": {
+    "x": 14436,
+    "y": -1374,
+    "quelle": "L2",
+    "messung": "saeulen/plaetze/WNW/ablage"
+   },
+   "auswahl_wnw": {
+    "x": 14668,
+    "y": -1395,
+    "quelle": "L2",
+    "messung": "saeulen/plaetze/WNW/auswahl",
+    "beispiel": true
+   },
+   "hinter_wnw": {
+    "x": 14347,
+    "y": -1355,
+    "quelle": "L2",
+    "messung": "saeulen/plaetze/WNW/hinter",
+    "beispiel": true
+   },
+   "tank_minen": {
+    "x": 14933,
+    "y": -1546,
+    "quelle": "L2",
+    "messung": "minen/tank",
+    "beispiel": true
+   },
+   "gruppe_minen": {
+    "x": 14891,
+    "y": -1351,
+    "quelle": "L2",
+    "messung": "minen/gruppe",
+    "beispiel": true
+   },
+   "mine_1": {
+    "x": 15010,
+    "y": -1640,
+    "quelle": "L2",
+    "messung": "minen/orte/M1"
+   },
+   "mine_2": {
+    "x": 15010,
+    "y": -1750,
+    "quelle": "L2",
+    "messung": "minen/orte/M2"
+   },
+   "mine_3": {
+    "x": 15010,
+    "y": -1860,
+    "quelle": "L2",
+    "messung": "minen/orte/M3"
+   },
+   "mine_4": {
+    "x": 15100,
+    "y": -1810,
+    "quelle": "L2",
+    "messung": "minen/orte/M4"
+   },
+   "mine_5": {
+    "x": 15010,
+    "y": -1970,
+    "quelle": "L2",
+    "messung": "minen/orte/M5"
+   },
+   "mine_6": {
+    "x": 15100,
+    "y": -1920,
+    "quelle": "L2",
+    "messung": "minen/orte/M6"
+   },
+   "mine_7": {
+    "x": 15010,
+    "y": -2090,
+    "quelle": "L2",
+    "messung": "minen/orte/M7"
+   },
+   "mine_8": {
+    "x": 15100,
+    "y": -2030,
+    "quelle": "L2",
+    "messung": "minen/orte/M8"
+   },
+   "mine_9": {
+    "x": 15200,
+    "y": -1970,
+    "quelle": "L2",
+    "messung": "minen/orte/M9"
+   },
+   "mine_10": {
+    "x": 15100,
+    "y": -2140,
+    "quelle": "L2",
+    "messung": "minen/orte/M10"
+   },
+   "mine_11": {
+    "x": 15200,
+    "y": -2080,
+    "quelle": "L2",
+    "messung": "minen/orte/M11"
+   },
+   "mine_12": {
+    "x": 15300,
+    "y": -2030,
+    "quelle": "L2",
+    "messung": "minen/orte/M12"
+   },
+   "mine_13": {
+    "x": 15010,
+    "y": -2200,
+    "quelle": "L2",
+    "messung": "minen/orte/M13"
+   },
+   "mine_14": {
+    "x": 15200,
+    "y": -2190,
+    "quelle": "L2",
+    "messung": "minen/orte/M14"
+   },
+   "mine_15": {
+    "x": 15300,
+    "y": -2140,
+    "quelle": "L2",
+    "messung": "minen/orte/M15"
+   },
+   "mine_16": {
+    "x": 15100,
+    "y": -2250,
+    "quelle": "L2",
+    "messung": "minen/orte/M16"
+   },
+   "mine_17": {
+    "x": 15010,
+    "y": -2310,
+    "quelle": "L2",
+    "messung": "minen/orte/M17"
+   },
+   "mine_18": {
+    "x": 15200,
+    "y": -2310,
+    "quelle": "L2",
+    "messung": "minen/orte/M18"
+   },
+   "mine_19": {
+    "x": 15300,
+    "y": -2250,
+    "quelle": "L2",
+    "messung": "minen/orte/M19"
+   },
+   "mine_20": {
+    "x": 15390,
+    "y": -2190,
+    "quelle": "L2",
+    "messung": "minen/orte/M20"
+   },
+   "mine_21": {
+    "x": 15100,
+    "y": -2360,
+    "quelle": "L2",
+    "messung": "minen/orte/M21"
+   },
+   "mine_22": {
+    "x": 15010,
+    "y": -2420,
+    "quelle": "L2",
+    "messung": "minen/orte/M22"
+   },
+   "mine_23": {
+    "x": 15200,
+    "y": -2420,
+    "quelle": "L2",
+    "messung": "minen/orte/M23"
+   },
+   "mine_24": {
+    "x": 15300,
+    "y": -2360,
+    "quelle": "L2",
+    "messung": "minen/orte/M24"
+   },
+   "mine_25": {
+    "x": 15390,
+    "y": -2300,
+    "quelle": "L2",
+    "messung": "minen/orte/M25"
+   },
+   "mine_26": {
+    "x": 15100,
+    "y": -2470,
+    "quelle": "L2",
+    "messung": "minen/orte/M26"
+   },
+   "mine_27": {
+    "x": 15010,
+    "y": -2530,
+    "quelle": "L2",
+    "messung": "minen/orte/M27"
+   },
+   "h4_ne": {
+    "x": 15150,
+    "y": -786,
+    "quelle": "L2",
+    "messung": "haende/orte/vier_NE/gruppe",
+    "beispiel": true
+   },
+   "h4_nw": {
+    "x": 14604,
+    "y": -817,
+    "quelle": "L2",
+    "messung": "haende/orte/vier_NW/gruppe",
+    "beispiel": true
+   },
+   "h4_se": {
+    "x": 15218,
+    "y": -2153,
+    "quelle": "L2",
+    "messung": "haende/orte/vier_SE/gruppe",
+    "beispiel": true
+   },
+   "h4_sw": {
+    "x": 14612,
+    "y": -2142,
+    "quelle": "L2",
+    "messung": "haende/orte/vier_SW/gruppe",
+    "beispiel": true
+   },
+   "h2_ne": {
+    "x": 15172,
+    "y": -774,
+    "quelle": "L2",
+    "messung": "haende/orte/zwei_NE/gruppe",
+    "beispiel": true
+   },
+   "h2_nw": {
+    "x": 14613,
+    "y": -779,
+    "quelle": "L2",
+    "messung": "haende/orte/zwei_NW/gruppe",
+    "beispiel": true
+   },
+   "hand_nw": {
+    "x": 14360,
+    "y": -789,
+    "quelle": "L2",
+    "messung": "haende/hand_orte/NW/ort"
+   },
+   "hand_no": {
+    "x": 15502,
+    "y": -842,
+    "quelle": "L2",
+    "messung": "haende/hand_orte/NE/ort"
+   },
+   "hand_sw": {
+    "x": 14317,
+    "y": -2080,
+    "quelle": "L2",
+    "messung": "haende/hand_orte/SW/ort"
+   },
+   "hand_so": {
+    "x": 15478,
+    "y": -2157,
+    "quelle": "L2",
+    "messung": "haende/hand_orte/SE/ort"
+   },
+   "sw_du_0": {
+    "x": 14700,
+    "y": -1556,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_du_0",
+    "beispiel": true
+   },
+   "sw_eigen_0": {
+    "x": 14815,
+    "y": -1341,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_eigen_0",
+    "beispiel": true
+   },
+   "sw_andere_0": {
+    "x": 14902,
+    "y": -1445,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_andere_0",
+    "beispiel": true
+   },
+   "sw_du_1": {
+    "x": 14664,
+    "y": -1575,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_du_1",
+    "beispiel": true
+   },
+   "sw_eigen_1": {
+    "x": 14804,
+    "y": -1342,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_eigen_1",
+    "beispiel": true
+   },
+   "sw_andere_1": {
+    "x": 14915,
+    "y": -1431,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_andere_1",
+    "beispiel": true
+   },
+   "sw_du_2": {
+    "x": 14638,
+    "y": -1669,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_du_2",
+    "beispiel": true
+   },
+   "sw_eigen_2": {
+    "x": 14716,
+    "y": -1340,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_eigen_2",
+    "beispiel": true
+   },
+   "sw_andere_2": {
+    "x": 15038,
+    "y": -1388,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_andere_2",
+    "beispiel": true
+   },
+   "sw_du_3": {
+    "x": 14638,
+    "y": -1669,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_du_3",
+    "beispiel": true
+   },
+   "sw_eigen_3": {
+    "x": 14627,
+    "y": -1519,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_eigen_3",
+    "beispiel": true
+   },
+   "sw_andere_3": {
+    "x": 15062,
+    "y": -1376,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_andere_3",
+    "beispiel": true
+   },
+   "sw_du_4": {
+    "x": 14728,
+    "y": -1751,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_du_4",
+    "beispiel": true
+   },
+   "sw_eigen_4": {
+    "x": 14690,
+    "y": -1669,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_eigen_4",
+    "beispiel": true
+   },
+   "sw_andere_4": {
+    "x": 15032,
+    "y": -1210,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_andere_4",
+    "beispiel": true
+   },
+   "sw_du_5": {
+    "x": 14938,
+    "y": -1819,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_du_5",
+    "beispiel": true
+   },
+   "sw_eigen_5": {
+    "x": 14874,
+    "y": -1702,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_eigen_5",
+    "beispiel": true
+   },
+   "sw_andere_5": {
+    "x": 14912,
+    "y": -1199,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_andere_5",
+    "beispiel": true
+   },
+   "sw_du_6": {
+    "x": 15236,
+    "y": -1705,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_du_6",
+    "beispiel": true
+   },
+   "sw_eigen_6": {
+    "x": 15084,
+    "y": -1700,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_eigen_6",
+    "beispiel": true
+   },
+   "sw_andere_6": {
+    "x": 14805,
+    "y": -1161,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_andere_6",
+    "beispiel": true
+   },
+   "sw_du_7": {
+    "x": 15390,
+    "y": -1426,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_du_7",
+    "beispiel": true
+   },
+   "sw_eigen_7": {
+    "x": 15181,
+    "y": -1478,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_eigen_7",
+    "beispiel": true
+   },
+   "sw_andere_7": {
+    "x": 14612,
+    "y": -1390,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_andere_7",
+    "beispiel": true
+   },
+   "sw_du_8": {
+    "x": 15348,
+    "y": -1209,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_du_8",
+    "beispiel": true
+   },
+   "sw_eigen_8": {
+    "x": 15220,
+    "y": -1312,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_eigen_8",
+    "beispiel": true
+   },
+   "sw_andere_8": {
+    "x": 14664,
+    "y": -1449,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_andere_8",
+    "beispiel": true
+   },
+   "sw_du_9": {
+    "x": 15200,
+    "y": -1011,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_du_9",
+    "beispiel": true
+   },
+   "sw_eigen_9": {
+    "x": 15061,
+    "y": -1188,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_eigen_9",
+    "beispiel": true
+   },
+   "sw_andere_9": {
+    "x": 14678,
+    "y": -1614,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_andere_9",
+    "beispiel": true
+   },
+   "sw_du_10": {
+    "x": 14950,
+    "y": -947,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_du_10",
+    "beispiel": true
+   },
+   "sw_eigen_10": {
+    "x": 14903,
+    "y": -1084,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_eigen_10",
+    "beispiel": true
+   },
+   "sw_andere_10": {
+    "x": 14910,
+    "y": -1781,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_andere_10",
+    "beispiel": true
+   },
+   "sw_du_11": {
+    "x": 14726,
+    "y": -1071,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_du_11",
+    "beispiel": true
+   },
+   "sw_eigen_11": {
+    "x": 14741,
+    "y": -1109,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_eigen_11",
+    "beispiel": true
+   },
+   "sw_andere_11": {
+    "x": 15167,
+    "y": -1645,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_andere_11",
+    "beispiel": true
+   },
+   "sw_du_12": {
+    "x": 14442,
+    "y": -1264,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_du_12",
+    "beispiel": true
+   },
+   "sw_eigen_12": {
+    "x": 14627,
+    "y": -1263,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_eigen_12",
+    "beispiel": true
+   },
+   "sw_andere_12": {
+    "x": 15221,
+    "y": -1439,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_andere_12",
+    "beispiel": true
+   },
+   "sw_du_13": {
+    "x": 14469,
+    "y": -1572,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_du_13",
+    "beispiel": true
+   },
+   "sw_eigen_13": {
+    "x": 14621,
+    "y": -1510,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_eigen_13",
+    "beispiel": true
+   },
+   "sw_andere_13": {
+    "x": 15162,
+    "y": -1294,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_andere_13",
+    "beispiel": true
+   },
+   "sw_du_14": {
+    "x": 14469,
+    "y": -1518,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_du_14",
+    "beispiel": true
+   },
+   "sw_eigen_14": {
+    "x": 14618,
+    "y": -1542,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_eigen_14",
+    "beispiel": true
+   },
+   "sw_andere_14": {
+    "x": 15011,
+    "y": -1110,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sw_andere_14",
+    "beispiel": true
+   },
+   "sandwand_n": {
+    "x": 14906,
+    "y": -371,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sandwand_n"
+   },
+   "sandwand_s": {
+    "x": 14906,
+    "y": -2571,
+    "quelle": "L2",
+    "messung": "sandwand/orte/sandwand_s"
+   },
+   "partner_n": {
+    "x": 14833,
+    "y": -875,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "partner_ono": {
+    "x": 15484,
+    "y": -1282,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "partner_sso": {
+    "x": 15416,
+    "y": -1948,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "partner_ssw": {
+    "x": 14560,
+    "y": -1998,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "partner_wnw": {
+    "x": 14333,
+    "y": -1424,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   }
+  }
+ },
+ "rollen": [
+  {
+   "id": "dps",
+   "name": "DPS",
+   "kurz": "Mach Schaden."
+  },
+  {
+   "id": "tank",
+   "name": "Tank",
+   "kurz": "Halt Adina in der Mitte."
+  },
+  {
+   "id": "heiler",
+   "name": "Heiler",
+   "kurz": "Halt die Gruppe am Leben."
+  },
+  {
+   "id": "saeule",
+   "name": "Säulen-Träger",
+   "kurz": "Bring deine Säule an ihren Platz.",
+   "aufgabe": "selected_for_pillar",
+   "ueber": "dps"
+  }
+ ],
+ "modi": {
+  "normal": {
+   "enrage_s": 480,
+   "quelle": "Q5"
+  },
+  "cm": {
+   "enrage_s": 480,
+   "quelle": "Q5",
+   "unterschiede": [
+    "Drei statt zwei Sandwände.",
+    "Wer den Sand berührt, stirbt sofort.",
+    "Zerstörte Säulen nehmen ihr Feld mit; die Insel wird kleiner."
+   ]
+  }
+ },
+ "sonderaufgaben": "Teilt euch in fünf Paare, je eines pro Säule.",
+ "mechaniken": [
+  {
+   "id": "adina",
+   "form": "boss",
+   "text": {
+    "name": "Cardinal Adina",
+    "was": "Die Kardinalin der Erde. Sie bleibt in der Mitte und wirft Felsbrocken."
+   },
+   "art": "wissen",
+   "info": "Adina bleibt in der Mitte und wirft Felsbrocken.",
+   "tun": "Steh hinter ihr im Norden, der Tank hält sie im Süden."
+  },
+  {
+   "ei_name": "Slctd.Pillar",
+   "form": "kreis",
+   "r": 60,
+   "farbe": "orange",
+   "quelle": "Q1",
+   "art": "aufgabe",
+   "info": "Unter dir erscheint ein Säulen-Kreis, dort entsteht gleich eine Säule.",
+   "tun": "Lauf zu deinem Säulenplatz, geh dann vom Säulen-Kreis herunter.",
+   "zeit": {
+    "lebt": 6000,
+    "quelle": "L2",
+    "beleg": "Top-Replay: Der Kreis r 60 folgt dem Spieler 6,0 s, dann liegt 2,0 s ein Warnkreis r 80, nach 8,0 s steht die Säule (wie Adina.cs). Eigene Logs: neue Säulen alle 30 s (24 Fälle)."
+   }
+  },
+  {
+   "ei_name": "Eye",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Über Adina erscheint ein Auge.",
+   "tun": "Dreh dich sofort von Adina weg.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Das Auge erscheint einmal über Adina und bleibt dort stehen.",
+    "quelle": "Q3"
+   }
+  },
+  {
+   "ei_name": "R.Blind",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Wer Adina beim Auge ansieht, ist geblendet und verfehlt alles.",
+   "tun": "Dreh dich beim Auge von Adina weg."
+  },
+  {
+   "ei_name": "Perilous Pulse",
+   "form": "kegel",
+   "farbe": "orange",
+   "art": "ausweichen",
+   "info": "Adina schlägt mit einem Kegel und stößt dich ohne Stability weg.",
+   "tun": "Steh nicht im Kegel, nutz Stability oder block.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Der Kegel liegt kurz vor Adina und stößt zurück, bis in die Minen. Er folgt niemandem.",
+    "quelle": "Q3"
+   },
+   "zeit": {
+    "laedt": 3250,
+    "quelle": "Q5",
+    "beleg": "Wiki: Der orange Kegel lädt 3,25 s und zielt auf den Tank; gleichzeitig werden die Säulen-Träger gewählt."
+   }
+  },
+  {
+   "ei_name": "Mines",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Die Minen vor Adina explodieren bei 75, 50 und 25 %.",
+   "tun": "Lauf an den Minen vorbei.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Mine liegt als orangenes Sechseck an einer festen Stelle, bis sie explodiert.",
+    "quelle": "Q1"
+   },
+   "zeit": {
+    "quelle": "L2",
+    "beleg": "Eigene Logs: Die Minen kommen 12,8 s nach dem Kegel (36 Fälle). Top-Replay: 27 Minen in 0,7 s, vom Tank aus nach außen; sie bleiben bis zur nächsten Pause."
+   }
+  },
+  {
+   "ei_name": "Boulder",
+   "form": "kreis",
+   "r": 1100,
+   "farbe": "orange",
+   "quelle": "Q1",
+   "art": "sicher",
+   "info": "Adina wirft Felsbrocken auf jeden Spieler.",
+   "tun": "Geh zu zweit hinter eine Säule.",
+   "verhalten": {
+    "art": "waechst",
+    "beleg": "Der Kreis wächst um Adina von innen nach außen bis 1100, während Felsbrocken fliegen.",
+    "quelle": "Q1"
+   },
+   "zeit": {
+    "waechst": 4600,
+    "lebt": 4600,
+    "quelle": "Q1",
+    "beleg": "Elite Insights zeichnet den Kreis um Adina 4,6 s lang wachsend bis 1100 (Adina.cs). Eigene Logs: der Felsbrocken kommt 3,8 s nach dem Auge (33 Fälle)."
+   }
+  },
+  {
+   "ei_name": "S.Thrower",
+   "form": "strahl",
+   "farbe": "rot",
+   "art": "ausweichen",
+   "info": "Zwei Sandwände drehen sich einmal um Adina.",
+   "tun": "Lauf vor der Sandwand her, spring nicht darüber.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Sandstrahlen sitzen an Adina und drehen sich um sie. Die Drehung zeigt der Pfeil im Bogen.",
+    "quelle": "Q1"
+   },
+   "breite": 60,
+   "quelle": "Q1"
+  },
+  {
+   "ei_name": "Curse",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Die Hand of Erosion gibt dir einen Fluch: Du nimmst mehr Schaden.",
+   "tun": "Zerstör die Hände schnell."
+  }
+ ],
+ "geplant_gespielt": {
+  "geplant": "Hinter Säulen seid ihr vor Felsbrocken sicher. Bei 75, 50 und 25 % zerstört ihr die Hände.",
+  "quelle": "Q6",
+  "punkte": [
+   {
+    "thema": "Vor der Mechanik",
+    "heute": "Gruppen mit viel Schaden beenden den Abschnitt vor den Felsbrocken.",
+    "quelle": "Q3",
+    "sicherheit": "wahrscheinlich"
+   },
+   {
+    "thema": "Sandwand",
+    "heute": "Manche springen über die Sandwand. Mit Neulingen ist gemeinsames Laufen sicherer.",
+    "quelle": "Q6",
+    "sicherheit": "wahrscheinlich"
+   },
+   {
+    "thema": "Eure Logs",
+    "heute": "In euren Kämpfen steht die Gruppe dicht an Adina. Der Tank steht knapp darunter.",
+    "quelle": "L1",
+    "sicherheit": "sicher"
+   }
+  ]
+ },
+ "cheese": [
+  {
+   "titel": "Über die Sandwand springen",
+   "text": "Die Gruppe springt im richtigen Moment über die Sandwand und spart Zeit.",
+   "wer": "Eingespielte Gruppen",
+   "risiko": "Wer den Sprung verpasst, stirbt; im CM tötet der Sand sofort.",
+   "voraussetzungen": [
+    "Alle kennen den Zeitpunkt des Sprungs",
+    "Ausweichen oder Sprung bereit"
+   ],
+   "ausloeser": "Die Sandwand kommt direkt auf euch zu.",
+   "abbruch": "Jemand ist zu weit von der Gruppe entfernt.",
+   "rueckfall": "Lauft wie im Standard gemeinsam vor der Sandwand her.",
+   "quelle": "Q6"
+  }
+ ],
+ "videos": [
+  {
+   "titel": "CARL guides cardinal Adina wing 7",
+   "kanal": "CARL",
+   "datum": "2026-02-10",
+   "url": "https://www.youtube.com/watch?v=_yHFAQL_NUc",
+   "art": "erklaerung",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  },
+  {
+   "titel": "GW2 Cardinal Adina Raid Training! #gw2",
+   "kanal": "Vokun",
+   "datum": "2026-02-06",
+   "url": "https://www.youtube.com/watch?v=xb20CPpWjeA",
+   "art": "pov",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  },
+  {
+   "titel": "[MCA] Cardinal Adina 1:58 | Bladesworn",
+   "kanal": "Andy GW2",
+   "datum": "2025-10-25",
+   "url": "https://www.youtube.com/watch?v=P-bKe2ovABc",
+   "art": "rekord",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  }
+ ],
+ "unklar": [
+  {
+   "id": "g_saeulen-cm",
+   "thema": "Aufstellung im CM",
+   "text": "Für den CM gibt es keine Logs. Die Orte im CM sind Beispiele.",
+   "quellen": [
+    "L1"
+   ],
+   "bezug": [
+    "modus:cm"
+   ]
+  },
+  {
+   "id": "g_a586-blendung",
+   "thema": "Was die Blendung auslöst",
+   "text": "MetaBattle nennt das Auge. GuildJen nennt die Säulenwelle, wenn du nah bei Adina stehst.",
+   "quellen": [
+    "Q6",
+    "Q3"
+   ],
+   "bezug": [
+    "mechanik:R.Blind",
+    "mechanik:Eye"
+   ]
+  }
+ ],
+ "geklaert": [
+  {
+   "id": "portal-video",
+   "text": "Das Portal-Video gehört zu Cardinal Sabir (Titel des Videos), nicht zu Adina.",
+   "quellen": [
+    "Q9"
+   ]
+  }
+ ],
+ "schritte": [
+  {
+   "id": "p1",
+   "titel": "Bis 75 %: Säulen setzen",
+   "hp": "100 bis 75 %",
+   "hp_bereich": [
+    100,
+    75
+   ],
+   "ei_phasen": [
+    "Phase 1"
+   ],
+   "mechaniken": [
+    "Slctd.Pillar",
+    "Perilous Pulse",
+    "Mines",
+    "Eye",
+    "R.Blind",
+    "Boulder"
+   ],
+   "was": "Ausgewählte Spieler setzen fünf Säulen um Adina herum.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh oberhalb von Adina, der Tank hält sie unten. Erscheint das Auge über ihr, dreh dich sofort von ihr weg.",
+     "kurz": "Steh oberhalb von Adina, dreh dich beim Auge weg.",
+     "objekte": [
+      {
+       "art": "objekt",
+       "ort": "s_n",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_wnw",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_ono",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_ssw",
+       "symbol": "saeule",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_sso",
+       "symbol": "saeule",
+       "rang": "neben"
+      },
+      {
+       "art": "kegel",
+       "ort": "adina",
+       "richtung": 270,
+       "breite": 60,
+       "r": 500,
+       "mechanik": "Perilous Pulse",
+       "rang": "neben"
+      },
+      {
+       "art": "beschriftung",
+       "ort": {
+        "x": 15450,
+        "y": -1650
+       },
+       "text": "Kegel: zum Tank",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "ort": {
+        "x": 14906,
+        "y": -2150
+       },
+       "symbol": "mine",
+       "mechanik": "Mines",
+       "text": "Mine: nicht betreten",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "ort": {
+        "x": 15080,
+        "y": -2250
+       },
+       "symbol": "mine",
+       "mechanik": "Mines",
+       "rang": "neben"
+      },
+      {
+       "art": "warnung",
+       "ort": {
+        "x": 15300,
+        "y": -1100
+       },
+       "mechanik": "Eye",
+       "text": "Auge: wegdrehen"
+      },
+      {
+       "art": "kreis",
+       "ort": "adina",
+       "mechanik": "Boulder",
+       "text": "Felsbrocken: hinter Säule",
+       "boden": "warnung",
+       "r": 250,
+       "r_ende": 1100
+      },
+      {
+       "art": "boss",
+       "ort": "adina",
+       "text": "Adina"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_1"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Halt Adina in der Mitte. Dreh ihren Kegel nach unten, weg von der Gruppe.",
+     "kurz": "Halt Adina mittig, dreh den Kegel nach unten.",
+     "objekte": [
+      {
+       "art": "objekt",
+       "ort": "s_n",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_wnw",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_ono",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_ssw",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_sso",
+       "symbol": "saeule"
+      },
+      {
+       "art": "boss",
+       "ort": "adina",
+       "text": "Adina"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_1",
+       "text": "Gruppe"
+      },
+      {
+       "art": "du",
+       "ort": "tank_1"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Gib Stability vor Adinas Kegel. Bevor Felsbrocken fallen, geh mit deinem Partner hinter eure Säule: genau zwei je Säule.",
+     "kurz": "Gib Stability, geh bei Felsbrocken zu zweit hinter eure Säule.",
+     "objekte": [
+      {
+       "art": "objekt",
+       "ort": "s_n",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_wnw",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_ono",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_ssw",
+       "symbol": "saeule",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_sso",
+       "symbol": "saeule",
+       "rang": "neben"
+      },
+      {
+       "art": "kegel",
+       "ort": "adina",
+       "richtung": 270,
+       "breite": 60,
+       "r": 500,
+       "mechanik": "Perilous Pulse"
+      },
+      {
+       "art": "beschriftung",
+       "ort": {
+        "x": 15450,
+        "y": -1650
+       },
+       "text": "Kegel: zum Tank",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "ort": {
+        "x": 14906,
+        "y": -2150
+       },
+       "symbol": "mine",
+       "mechanik": "Mines",
+       "text": "Mine: nicht betreten",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "ort": {
+        "x": 15080,
+        "y": -2250
+       },
+       "symbol": "mine",
+       "mechanik": "Mines",
+       "rang": "neben"
+      },
+      {
+       "art": "warnung",
+       "ort": {
+        "x": 15300,
+        "y": -1100
+       },
+       "mechanik": "Eye",
+       "text": "Auge: wegdrehen"
+      },
+      {
+       "art": "kreis",
+       "ort": "adina",
+       "mechanik": "Boulder",
+       "text": "Felsbrocken: hinter Säule",
+       "boden": "warnung",
+       "r": 250,
+       "r_ende": 1100
+      },
+      {
+       "art": "boss",
+       "ort": "adina",
+       "text": "Adina"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_1"
+      }
+     ]
+    },
+    "saeule": {
+     "satz": "Bist du ausgewählt (Säulen-Kreis unter dir), lauf zu deinem Säulenplatz. Liegt der Säulen-Kreis fest am Boden, geh sofort herunter. Wer beim Auftauchen der Säule darauf steht, stirbt.",
+     "kurz": "Lauf zu deinem Säulenplatz, geh dann vom Säulen-Kreis herunter.",
+     "objekte": [
+      {
+       "art": "objekt",
+       "ort": "s_n",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_wnw",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_ono",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_ssw",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_sso",
+       "symbol": "saeule"
+      },
+      {
+       "art": "boss",
+       "ort": "adina",
+       "text": "Adina"
+      },
+      {
+       "art": "du",
+       "ort": "saeule_du"
+      },
+      {
+       "art": "pfeil",
+       "von": "gruppe_1",
+       "nach": "saeule_du"
+      }
+     ]
+    }
+   },
+   "alles": {
+    "satz": "Gesamtansicht: Gruppe oberhalb von Adina, Tank unterhalb, fünf Säulen ringsum.",
+    "objekte": [
+     {
+      "art": "objekt",
+      "ort": "s_n",
+      "symbol": "saeule"
+     },
+     {
+      "art": "objekt",
+      "ort": "s_wnw",
+      "symbol": "saeule",
+      "rang": "neben"
+     },
+     {
+      "art": "objekt",
+      "ort": "s_ono",
+      "symbol": "saeule",
+      "rang": "neben"
+     },
+     {
+      "art": "objekt",
+      "ort": "s_ssw",
+      "symbol": "saeule",
+      "rang": "neben"
+     },
+     {
+      "art": "objekt",
+      "ort": "s_sso",
+      "symbol": "saeule",
+      "rang": "neben"
+     },
+     {
+      "art": "kegel",
+      "ort": "adina",
+      "richtung": 270,
+      "breite": 60,
+      "r": 500,
+      "mechanik": "Perilous Pulse"
+     },
+     {
+      "art": "beschriftung",
+      "ort": {
+       "x": 15450,
+       "y": -1650
+      },
+      "text": "Kegel: zum Tank",
+      "rang": "neben"
+     },
+     {
+      "art": "objekt",
+      "ort": {
+       "x": 14906,
+       "y": -2150
+      },
+      "symbol": "mine",
+      "mechanik": "Mines",
+      "text": "Mine: nicht betreten",
+      "rang": "neben"
+     },
+     {
+      "art": "objekt",
+      "ort": {
+       "x": 15080,
+       "y": -2250
+      },
+      "symbol": "mine",
+      "mechanik": "Mines",
+      "rang": "neben"
+     },
+     {
+      "art": "warnung",
+      "ort": {
+       "x": 15300,
+       "y": -1100
+      },
+      "mechanik": "Eye",
+      "text": "Auge: wegdrehen"
+     },
+     {
+      "art": "kreis",
+      "ort": "adina",
+      "mechanik": "Boulder",
+      "text": "Felsbrocken: hinter Säule",
+      "boden": "warnung",
+      "r": 250,
+      "r_ende": 1100
+     },
+     {
+      "art": "boss",
+      "ort": "adina",
+      "text": "Adina"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_1",
+      "text": "DPS, Heiler"
+     },
+     {
+      "art": "spieler",
+      "ort": "tank_1",
+      "text": "Tank"
+     },
+     {
+      "art": "spieler",
+      "ort": "saeule_du",
+      "text": "Säulen-Träger"
+     }
+    ]
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "szenen": {
+      "dps": {
+       "satz": "Steh oberhalb von Adina, der Tank hält sie unten. Erscheint das Auge über ihr, dreh dich sofort von ihr weg.",
+       "kurz": "Steh oberhalb von Adina, dreh dich beim Auge weg.",
+       "objekte": [
+        {
+         "art": "objekt",
+         "ort": "s_n",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_wnw",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_ono",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_ssw",
+         "symbol": "saeule",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_sso",
+         "symbol": "saeule",
+         "rang": "neben"
+        },
+        {
+         "art": "kegel",
+         "ort": "adina_cm",
+         "richtung": 270,
+         "breite": 60,
+         "r": 500,
+         "mechanik": "Perilous Pulse",
+         "rang": "neben"
+        },
+        {
+         "art": "beschriftung",
+         "ort": {
+          "x": 15450,
+          "y": -1650
+         },
+         "text": "Kegel: zum Tank",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "ort": {
+          "x": 14906,
+          "y": -2150
+         },
+         "symbol": "mine",
+         "mechanik": "Mines",
+         "text": "Mine: nicht betreten",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "ort": {
+          "x": 15080,
+          "y": -2250
+         },
+         "symbol": "mine",
+         "mechanik": "Mines",
+         "rang": "neben"
+        },
+        {
+         "art": "warnung",
+         "ort": {
+          "x": 15300,
+          "y": -1100
+         },
+         "mechanik": "Eye",
+         "text": "Auge: wegdrehen"
+        },
+        {
+         "art": "kreis",
+         "ort": "adina_cm",
+         "mechanik": "Boulder",
+         "text": "Felsbrocken: hinter Säule",
+         "boden": "warnung",
+         "r": 250,
+         "r_ende": 1100
+        },
+        {
+         "art": "boss",
+         "ort": "adina_cm",
+         "text": "Adina"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_1_cm"
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Halt Adina in der Mitte. Dreh ihren Kegel nach unten, weg von der Gruppe.",
+       "kurz": "Halt Adina mittig, dreh den Kegel nach unten.",
+       "objekte": [
+        {
+         "art": "objekt",
+         "ort": "s_n",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_wnw",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_ono",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_ssw",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_sso",
+         "symbol": "saeule"
+        },
+        {
+         "art": "boss",
+         "ort": "adina_cm",
+         "text": "Adina"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_1_cm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "du",
+         "ort": "tank_1_cm"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Gib Stability vor Adinas Kegel. Bevor Felsbrocken fallen, geh mit deinem Partner hinter eure Säule: genau zwei je Säule.",
+       "kurz": "Gib Stability, geh bei Felsbrocken zu zweit hinter eure Säule.",
+       "objekte": [
+        {
+         "art": "objekt",
+         "ort": "s_n",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_wnw",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_ono",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_ssw",
+         "symbol": "saeule",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_sso",
+         "symbol": "saeule",
+         "rang": "neben"
+        },
+        {
+         "art": "kegel",
+         "ort": "adina_cm",
+         "richtung": 270,
+         "breite": 60,
+         "r": 500,
+         "mechanik": "Perilous Pulse"
+        },
+        {
+         "art": "beschriftung",
+         "ort": {
+          "x": 15450,
+          "y": -1650
+         },
+         "text": "Kegel: zum Tank",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "ort": {
+          "x": 14906,
+          "y": -2150
+         },
+         "symbol": "mine",
+         "mechanik": "Mines",
+         "text": "Mine: nicht betreten",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "ort": {
+          "x": 15080,
+          "y": -2250
+         },
+         "symbol": "mine",
+         "mechanik": "Mines",
+         "rang": "neben"
+        },
+        {
+         "art": "warnung",
+         "ort": {
+          "x": 15300,
+          "y": -1100
+         },
+         "mechanik": "Eye",
+         "text": "Auge: wegdrehen"
+        },
+        {
+         "art": "kreis",
+         "ort": "adina_cm",
+         "mechanik": "Boulder",
+         "text": "Felsbrocken: hinter Säule",
+         "boden": "warnung",
+         "r": 250,
+         "r_ende": 1100
+        },
+        {
+         "art": "boss",
+         "ort": "adina_cm",
+         "text": "Adina"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_1_cm"
+        }
+       ]
+      },
+      "saeule": {
+       "satz": "Bist du ausgewählt (Säulen-Kreis unter dir), lauf zu deinem Säulenplatz. Liegt der Säulen-Kreis fest am Boden, geh sofort herunter. Wer beim Auftauchen der Säule darauf steht, stirbt.",
+       "kurz": "Lauf zu deinem Säulenplatz, geh dann vom Säulen-Kreis herunter.",
+       "objekte": [
+        {
+         "art": "objekt",
+         "ort": "s_n",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_wnw",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_ono",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_ssw",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_sso",
+         "symbol": "saeule"
+        },
+        {
+         "art": "boss",
+         "ort": "adina_cm",
+         "text": "Adina"
+        },
+        {
+         "art": "du",
+         "ort": "saeule_du"
+        },
+        {
+         "art": "pfeil",
+         "von": "gruppe_1_cm",
+         "nach": "saeule_du"
+        }
+       ]
+      }
+     },
+     "alles": {
+      "satz": "Gesamtansicht: Gruppe oberhalb von Adina, Tank unterhalb, fünf Säulen ringsum.",
+      "objekte": [
+       {
+        "art": "objekt",
+        "ort": "s_n",
+        "symbol": "saeule"
+       },
+       {
+        "art": "objekt",
+        "ort": "s_wnw",
+        "symbol": "saeule",
+        "rang": "neben"
+       },
+       {
+        "art": "objekt",
+        "ort": "s_ono",
+        "symbol": "saeule",
+        "rang": "neben"
+       },
+       {
+        "art": "objekt",
+        "ort": "s_ssw",
+        "symbol": "saeule",
+        "rang": "neben"
+       },
+       {
+        "art": "objekt",
+        "ort": "s_sso",
+        "symbol": "saeule",
+        "rang": "neben"
+       },
+       {
+        "art": "kegel",
+        "ort": "adina_cm",
+        "richtung": 270,
+        "breite": 60,
+        "r": 500,
+        "mechanik": "Perilous Pulse"
+       },
+       {
+        "art": "beschriftung",
+        "ort": {
+         "x": 15450,
+         "y": -1650
+        },
+        "text": "Kegel: zum Tank",
+        "rang": "neben"
+       },
+       {
+        "art": "objekt",
+        "ort": {
+         "x": 14906,
+         "y": -2150
+        },
+        "symbol": "mine",
+        "mechanik": "Mines",
+        "text": "Mine: nicht betreten",
+        "rang": "neben"
+       },
+       {
+        "art": "objekt",
+        "ort": {
+         "x": 15080,
+         "y": -2250
+        },
+        "symbol": "mine",
+        "mechanik": "Mines",
+        "rang": "neben"
+       },
+       {
+        "art": "warnung",
+        "ort": {
+         "x": 15300,
+         "y": -1100
+        },
+        "mechanik": "Eye",
+        "text": "Auge: wegdrehen"
+       },
+       {
+        "art": "kreis",
+        "ort": "adina_cm",
+        "mechanik": "Boulder",
+        "text": "Felsbrocken: hinter Säule",
+        "boden": "warnung",
+        "r": 250,
+        "r_ende": 1100
+       },
+       {
+        "art": "boss",
+        "ort": "adina_cm",
+        "text": "Adina"
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_1_cm",
+        "text": "DPS, Heiler"
+       },
+       {
+        "art": "spieler",
+        "ort": "tank_1_cm",
+        "text": "Tank"
+       },
+       {
+        "art": "spieler",
+        "ort": "saeule_du",
+        "text": "Säulen-Träger"
+       }
+      ]
+     },
+     "was": "Zerstörte Säulen nehmen ihr Feld mit, die Insel wird kleiner."
+    }
+   }
+  },
+  {
+   "id": "split1",
+   "titel": "Bei 75 %: Sandwand und zwei Hände",
+   "hp": "bei 75 %",
+   "hp_bereich": [
+    75,
+    75
+   ],
+   "ei_phasen": [],
+   "abschnitte": [
+    "Pause nach 75 %"
+   ],
+   "mechaniken": [
+    "S.Thrower",
+    "Curse",
+    "Boulder"
+   ],
+   "was": "Zwei Sandwände drehen sich um Adina, dann erscheinen oben zwei Hände.",
+   "szenen": {
+    "dps": {
+     "satz": "Lauf mit allen vor der Sandwand her, spring nicht darüber. Geh dann zuerst zur Hand of Erosion oben links, danach oben rechts.",
+     "kurz": "Lauf vor der Sandwand her, dann zur Hand oben links.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "h_nw",
+       "text": "Hand of Erosion",
+       "silhouette": "klein"
+      },
+      {
+       "art": "add",
+       "ort": "h_no",
+       "text": "Hand of Eruption",
+       "silhouette": "klein"
+      },
+      {
+       "art": "strahl",
+       "von": "adina",
+       "nach": {
+        "x": 15906,
+        "y": -1471
+       },
+       "breite": 60,
+       "mechanik": "S.Thrower"
+      },
+      {
+       "art": "strahl",
+       "von": "adina",
+       "nach": {
+        "x": 13906,
+        "y": -1471
+       },
+       "breite": 60,
+       "mechanik": "S.Thrower"
+      },
+      {
+       "art": "bogen",
+       "von": 100,
+       "nach": 150,
+       "anteil": 0.75,
+       "bewegung": "gegner",
+       "text": "Dreht sich"
+      },
+      {
+       "art": "beschriftung",
+       "ort": {
+        "x": 15506,
+        "y": -1311
+       },
+       "text": "Sandwand: davor laufen"
+      },
+      {
+       "art": "boss",
+       "ort": "adina",
+       "text": "Adina"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_s1"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Lauf mit der Gruppe vor der Sandwand her. Hilf an den Händen. Hol Adina danach wieder in die Mitte.",
+     "kurz": "Lauf mit der Gruppe zu den Händen."
+    },
+    "heiler": {
+     "satz": "Lauf mit der Gruppe. Reflektiere oder zerstör die Geschosse der Hand of Eruption.",
+     "kurz": "Lauf mit, reflektiere die Geschosse."
+    },
+    "saeule": {
+     "satz": "Lauf mit der Gruppe zu den Händen. Säulen gibt es erst im nächsten Abschnitt wieder.",
+     "kurz": "Lauf mit der Gruppe zu den Händen."
+    }
+   },
+   "alles": {
+    "satz": "Gesamtansicht: alle laufen zusammen vor der Sandwand her zu den Händen.",
+    "objekte": [
+     {
+      "art": "add",
+      "ort": "h_nw",
+      "text": "Hand of Erosion",
+      "silhouette": "klein"
+     },
+     {
+      "art": "add",
+      "ort": "h_no",
+      "text": "Hand of Eruption",
+      "silhouette": "klein"
+     },
+     {
+      "art": "strahl",
+      "von": "adina",
+      "nach": {
+       "x": 15906,
+       "y": -1471
+      },
+      "breite": 60,
+      "mechanik": "S.Thrower"
+     },
+     {
+      "art": "strahl",
+      "von": "adina",
+      "nach": {
+       "x": 13906,
+       "y": -1471
+      },
+      "breite": 60,
+      "mechanik": "S.Thrower"
+     },
+     {
+      "art": "bogen",
+      "von": 100,
+      "nach": 150,
+      "anteil": 0.75,
+      "bewegung": "gegner",
+      "text": "Dreht sich"
+     },
+     {
+      "art": "beschriftung",
+      "ort": {
+       "x": 15506,
+       "y": -1311
+      },
+      "text": "Sandwand: davor laufen"
+     },
+     {
+      "art": "boss",
+      "ort": "adina",
+      "text": "Adina"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_s1",
+      "text": "Alle Rollen zusammen"
+     }
+    ]
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "szenen": {
+      "dps": {
+       "satz": "Lauf mit allen vor der Sandwand her, spring nicht darüber. Geh dann zuerst zur Hand of Erosion oben links, danach oben rechts.",
+       "kurz": "Lauf vor der Sandwand her, dann zur Hand oben links.",
+       "objekte": [
+        {
+         "art": "add",
+         "ort": "h_nw",
+         "text": "Hand of Erosion",
+         "silhouette": "klein"
+        },
+        {
+         "art": "add",
+         "ort": "h_no",
+         "text": "Hand of Eruption",
+         "silhouette": "klein"
+        },
+        {
+         "art": "boss",
+         "ort": "adina_cm",
+         "text": "Adina"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_s1_cm"
+        },
+        {
+         "art": "strahl",
+         "von": "adina_cm",
+         "nach": {
+          "x": 15906,
+          "y": -1471
+         },
+         "breite": 60,
+         "mechanik": "S.Thrower"
+        },
+        {
+         "art": "strahl",
+         "von": "adina_cm",
+         "nach": {
+          "x": 14406,
+          "y": -605
+         },
+         "breite": 60,
+         "mechanik": "S.Thrower"
+        },
+        {
+         "art": "strahl",
+         "von": "adina_cm",
+         "nach": {
+          "x": 14406,
+          "y": -2337
+         },
+         "breite": 60,
+         "mechanik": "S.Thrower"
+        },
+        {
+         "art": "bogen",
+         "von": 100,
+         "nach": 150,
+         "anteil": 0.75,
+         "bewegung": "gegner",
+         "text": "Dreht sich"
+        },
+        {
+         "art": "beschriftung",
+         "ort": {
+          "x": 15506,
+          "y": -1311
+         },
+         "text": "Sandwand: davor laufen",
+         "rang": "neben"
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Lauf mit der Gruppe vor der Sandwand her. Hilf an den Händen. Hol Adina danach wieder in die Mitte.",
+       "kurz": "Lauf mit der Gruppe zu den Händen."
+      },
+      "heiler": {
+       "satz": "Lauf mit der Gruppe. Reflektiere oder zerstör die Geschosse der Hand of Eruption.",
+       "kurz": "Lauf mit, reflektiere die Geschosse."
+      },
+      "saeule": {
+       "satz": "Lauf mit der Gruppe zu den Händen. Säulen gibt es erst im nächsten Abschnitt wieder.",
+       "kurz": "Lauf mit der Gruppe zu den Händen."
+      }
+     },
+     "alles": {
+      "satz": "Gesamtansicht: alle laufen zusammen vor der Sandwand her zu den Händen.",
+      "objekte": [
+       {
+        "art": "add",
+        "ort": "h_nw",
+        "text": "Hand of Erosion",
+        "silhouette": "klein"
+       },
+       {
+        "art": "add",
+        "ort": "h_no",
+        "text": "Hand of Eruption",
+        "silhouette": "klein"
+       },
+       {
+        "art": "boss",
+        "ort": "adina_cm",
+        "text": "Adina"
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_s1_cm",
+        "text": "Alle Rollen zusammen"
+       },
+       {
+        "art": "strahl",
+        "von": "adina_cm",
+        "nach": {
+         "x": 15906,
+         "y": -1471
+        },
+        "breite": 60,
+        "mechanik": "S.Thrower"
+       },
+       {
+        "art": "strahl",
+        "von": "adina_cm",
+        "nach": {
+         "x": 14406,
+         "y": -605
+        },
+        "breite": 60,
+        "mechanik": "S.Thrower"
+       },
+       {
+        "art": "strahl",
+        "von": "adina_cm",
+        "nach": {
+         "x": 14406,
+         "y": -2337
+        },
+        "breite": 60,
+        "mechanik": "S.Thrower"
+       },
+       {
+        "art": "bogen",
+        "von": 100,
+        "nach": 150,
+        "anteil": 0.75,
+        "bewegung": "gegner",
+        "text": "Dreht sich"
+       },
+       {
+        "art": "beschriftung",
+        "ort": {
+         "x": 15506,
+         "y": -1311
+        },
+        "text": "Sandwand: davor laufen",
+        "rang": "neben"
+       }
+      ]
+     },
+     "was": "Drei Sandwände drehen sich um Adina, Berührung tötet sofort."
+    }
+   }
+  },
+  {
+   "id": "p2",
+   "titel": "Bis 50 %: Säulen neu setzen",
+   "hp": "75 bis 50 %",
+   "hp_bereich": [
+    75,
+    50
+   ],
+   "ei_phasen": [
+    "Phase 2"
+   ],
+   "mechaniken": [
+    "Slctd.Pillar",
+    "Perilous Pulse",
+    "Mines",
+    "Eye",
+    "R.Blind",
+    "Boulder"
+   ],
+   "was": "Wie im ersten Abschnitt: neue Säulen setzen, Adina in der Mitte, Gruppe oberhalb.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh oberhalb von Adina, der Tank hält sie unten. Erscheint das Auge über ihr, dreh dich sofort von ihr weg.",
+     "kurz": "Steh oberhalb von Adina, dreh dich beim Auge weg.",
+     "objekte": [
+      {
+       "art": "objekt",
+       "ort": "s_n",
+       "symbol": "saeule",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_wnw",
+       "symbol": "saeule",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_ono",
+       "symbol": "saeule",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_ssw",
+       "symbol": "saeule",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_sso",
+       "symbol": "saeule",
+       "rang": "neben"
+      },
+      {
+       "art": "kegel",
+       "ort": "adina",
+       "richtung": 270,
+       "breite": 60,
+       "r": 500,
+       "mechanik": "Perilous Pulse",
+       "rang": "neben"
+      },
+      {
+       "art": "beschriftung",
+       "ort": {
+        "x": 15450,
+        "y": -1650
+       },
+       "text": "Kegel: zum Tank",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "ort": {
+        "x": 14906,
+        "y": -2150
+       },
+       "symbol": "mine",
+       "mechanik": "Mines",
+       "text": "Mine: nicht betreten",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "ort": {
+        "x": 15080,
+        "y": -2250
+       },
+       "symbol": "mine",
+       "mechanik": "Mines",
+       "rang": "neben"
+      },
+      {
+       "art": "warnung",
+       "ort": {
+        "x": 15300,
+        "y": -1100
+       },
+       "mechanik": "Eye",
+       "text": "Auge: wegdrehen"
+      },
+      {
+       "art": "boss",
+       "ort": "adina",
+       "text": "Adina"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_2"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Halt Adina in der Mitte. Dreh ihren Kegel nach unten, weg von der Gruppe.",
+     "kurz": "Halt Adina mittig, dreh den Kegel nach unten.",
+     "objekte": [
+      {
+       "art": "objekt",
+       "ort": "s_n",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_wnw",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_ono",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_ssw",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_sso",
+       "symbol": "saeule"
+      },
+      {
+       "art": "boss",
+       "ort": "adina",
+       "text": "Adina"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_2",
+       "text": "Gruppe"
+      },
+      {
+       "art": "du",
+       "ort": "tank_2"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Gib Stability vor Adinas Kegel. Bevor Felsbrocken fallen, geh mit deinem Partner hinter eure Säule: genau zwei je Säule.",
+     "kurz": "Gib Stability, geh bei Felsbrocken zu zweit hinter eure Säule.",
+     "objekte": [
+      {
+       "art": "objekt",
+       "ort": "s_n",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_wnw",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_ono",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_ssw",
+       "symbol": "saeule",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_sso",
+       "symbol": "saeule",
+       "rang": "neben"
+      },
+      {
+       "art": "kegel",
+       "ort": "adina",
+       "richtung": 270,
+       "breite": 60,
+       "r": 500,
+       "mechanik": "Perilous Pulse"
+      },
+      {
+       "art": "beschriftung",
+       "ort": {
+        "x": 15450,
+        "y": -1650
+       },
+       "text": "Kegel: zum Tank"
+      },
+      {
+       "art": "objekt",
+       "ort": {
+        "x": 14906,
+        "y": -2150
+       },
+       "symbol": "mine",
+       "mechanik": "Mines",
+       "text": "Mine: nicht betreten",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "ort": {
+        "x": 15080,
+        "y": -2250
+       },
+       "symbol": "mine",
+       "mechanik": "Mines",
+       "rang": "neben"
+      },
+      {
+       "art": "warnung",
+       "ort": {
+        "x": 15300,
+        "y": -1100
+       },
+       "mechanik": "Eye",
+       "text": "Auge: wegdrehen"
+      },
+      {
+       "art": "boss",
+       "ort": "adina",
+       "text": "Adina"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_2"
+      }
+     ]
+    },
+    "saeule": {
+     "satz": "Bist du ausgewählt (Säulen-Kreis unter dir), lauf zu deinem Säulenplatz. Liegt der Säulen-Kreis fest am Boden, geh sofort herunter. Wer beim Auftauchen der Säule darauf steht, stirbt.",
+     "kurz": "Lauf zu deinem Säulenplatz, geh dann vom Säulen-Kreis herunter.",
+     "objekte": [
+      {
+       "art": "objekt",
+       "ort": "s_n",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_wnw",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_ono",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_ssw",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_sso",
+       "symbol": "saeule"
+      },
+      {
+       "art": "boss",
+       "ort": "adina",
+       "text": "Adina"
+      },
+      {
+       "art": "du",
+       "ort": "saeule_du"
+      },
+      {
+       "art": "pfeil",
+       "von": "gruppe_2",
+       "nach": "saeule_du"
+      }
+     ]
+    }
+   },
+   "alles": {
+    "satz": "Gesamtansicht: Gruppe oberhalb von Adina, Tank unterhalb, fünf Säulen ringsum.",
+    "objekte": [
+     {
+      "art": "objekt",
+      "ort": "s_n",
+      "symbol": "saeule"
+     },
+     {
+      "art": "objekt",
+      "ort": "s_wnw",
+      "symbol": "saeule"
+     },
+     {
+      "art": "objekt",
+      "ort": "s_ono",
+      "symbol": "saeule",
+      "rang": "neben"
+     },
+     {
+      "art": "objekt",
+      "ort": "s_ssw",
+      "symbol": "saeule",
+      "rang": "neben"
+     },
+     {
+      "art": "objekt",
+      "ort": "s_sso",
+      "symbol": "saeule",
+      "rang": "neben"
+     },
+     {
+      "art": "kegel",
+      "ort": "adina",
+      "richtung": 270,
+      "breite": 60,
+      "r": 500,
+      "mechanik": "Perilous Pulse"
+     },
+     {
+      "art": "beschriftung",
+      "ort": {
+       "x": 15450,
+       "y": -1650
+      },
+      "text": "Kegel: zum Tank",
+      "rang": "neben"
+     },
+     {
+      "art": "objekt",
+      "ort": {
+       "x": 14906,
+       "y": -2150
+      },
+      "symbol": "mine",
+      "mechanik": "Mines",
+      "text": "Mine: nicht betreten",
+      "rang": "neben"
+     },
+     {
+      "art": "objekt",
+      "ort": {
+       "x": 15080,
+       "y": -2250
+      },
+      "symbol": "mine",
+      "mechanik": "Mines",
+      "rang": "neben"
+     },
+     {
+      "art": "warnung",
+      "ort": {
+       "x": 15300,
+       "y": -1100
+      },
+      "mechanik": "Eye",
+      "text": "Auge: wegdrehen"
+     },
+     {
+      "art": "boss",
+      "ort": "adina",
+      "text": "Adina"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_2",
+      "text": "DPS, Heiler"
+     },
+     {
+      "art": "spieler",
+      "ort": "tank_2",
+      "text": "Tank"
+     },
+     {
+      "art": "spieler",
+      "ort": "saeule_du",
+      "text": "Säulen-Träger"
+     }
+    ]
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "szenen": {
+      "dps": {
+       "satz": "Steh oberhalb von Adina, der Tank hält sie unten. Erscheint das Auge über ihr, dreh dich sofort von ihr weg.",
+       "kurz": "Steh oberhalb von Adina, dreh dich beim Auge weg.",
+       "objekte": [
+        {
+         "art": "objekt",
+         "ort": "s_n",
+         "symbol": "saeule",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_wnw",
+         "symbol": "saeule",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_ono",
+         "symbol": "saeule",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_ssw",
+         "symbol": "saeule",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_sso",
+         "symbol": "saeule",
+         "rang": "neben"
+        },
+        {
+         "art": "kegel",
+         "ort": "adina_cm",
+         "richtung": 270,
+         "breite": 60,
+         "r": 500,
+         "mechanik": "Perilous Pulse",
+         "rang": "neben"
+        },
+        {
+         "art": "beschriftung",
+         "ort": {
+          "x": 15450,
+          "y": -1650
+         },
+         "text": "Kegel: zum Tank",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "ort": {
+          "x": 14906,
+          "y": -2150
+         },
+         "symbol": "mine",
+         "mechanik": "Mines",
+         "text": "Mine: nicht betreten",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "ort": {
+          "x": 15080,
+          "y": -2250
+         },
+         "symbol": "mine",
+         "mechanik": "Mines",
+         "rang": "neben"
+        },
+        {
+         "art": "warnung",
+         "ort": {
+          "x": 15300,
+          "y": -1100
+         },
+         "mechanik": "Eye",
+         "text": "Auge: wegdrehen"
+        },
+        {
+         "art": "boss",
+         "ort": "adina_cm",
+         "text": "Adina"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_2_cm"
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Halt Adina in der Mitte. Dreh ihren Kegel nach unten, weg von der Gruppe.",
+       "kurz": "Halt Adina mittig, dreh den Kegel nach unten.",
+       "objekte": [
+        {
+         "art": "objekt",
+         "ort": "s_n",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_wnw",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_ono",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_ssw",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_sso",
+         "symbol": "saeule"
+        },
+        {
+         "art": "boss",
+         "ort": "adina_cm",
+         "text": "Adina"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_2_cm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "du",
+         "ort": "tank_2_cm"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Gib Stability vor Adinas Kegel. Bevor Felsbrocken fallen, geh mit deinem Partner hinter eure Säule: genau zwei je Säule.",
+       "kurz": "Gib Stability, geh bei Felsbrocken zu zweit hinter eure Säule.",
+       "objekte": [
+        {
+         "art": "objekt",
+         "ort": "s_n",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_wnw",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_ono",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_ssw",
+         "symbol": "saeule",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_sso",
+         "symbol": "saeule",
+         "rang": "neben"
+        },
+        {
+         "art": "kegel",
+         "ort": "adina_cm",
+         "richtung": 270,
+         "breite": 60,
+         "r": 500,
+         "mechanik": "Perilous Pulse"
+        },
+        {
+         "art": "beschriftung",
+         "ort": {
+          "x": 15450,
+          "y": -1650
+         },
+         "text": "Kegel: zum Tank"
+        },
+        {
+         "art": "objekt",
+         "ort": {
+          "x": 14906,
+          "y": -2150
+         },
+         "symbol": "mine",
+         "mechanik": "Mines",
+         "text": "Mine: nicht betreten",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "ort": {
+          "x": 15080,
+          "y": -2250
+         },
+         "symbol": "mine",
+         "mechanik": "Mines",
+         "rang": "neben"
+        },
+        {
+         "art": "warnung",
+         "ort": {
+          "x": 15300,
+          "y": -1100
+         },
+         "mechanik": "Eye",
+         "text": "Auge: wegdrehen"
+        },
+        {
+         "art": "boss",
+         "ort": "adina_cm",
+         "text": "Adina"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_2_cm"
+        }
+       ]
+      },
+      "saeule": {
+       "satz": "Bist du ausgewählt (Säulen-Kreis unter dir), lauf zu deinem Säulenplatz. Liegt der Säulen-Kreis fest am Boden, geh sofort herunter. Wer beim Auftauchen der Säule darauf steht, stirbt.",
+       "kurz": "Lauf zu deinem Säulenplatz, geh dann vom Säulen-Kreis herunter.",
+       "objekte": [
+        {
+         "art": "objekt",
+         "ort": "s_n",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_wnw",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_ono",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_ssw",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_sso",
+         "symbol": "saeule"
+        },
+        {
+         "art": "boss",
+         "ort": "adina_cm",
+         "text": "Adina"
+        },
+        {
+         "art": "du",
+         "ort": "saeule_du"
+        },
+        {
+         "art": "pfeil",
+         "von": "gruppe_2_cm",
+         "nach": "saeule_du"
+        }
+       ]
+      }
+     },
+     "alles": {
+      "satz": "Gesamtansicht: Gruppe oberhalb von Adina, Tank unterhalb, fünf Säulen ringsum.",
+      "objekte": [
+       {
+        "art": "objekt",
+        "ort": "s_n",
+        "symbol": "saeule"
+       },
+       {
+        "art": "objekt",
+        "ort": "s_wnw",
+        "symbol": "saeule"
+       },
+       {
+        "art": "objekt",
+        "ort": "s_ono",
+        "symbol": "saeule",
+        "rang": "neben"
+       },
+       {
+        "art": "objekt",
+        "ort": "s_ssw",
+        "symbol": "saeule",
+        "rang": "neben"
+       },
+       {
+        "art": "objekt",
+        "ort": "s_sso",
+        "symbol": "saeule",
+        "rang": "neben"
+       },
+       {
+        "art": "kegel",
+        "ort": "adina_cm",
+        "richtung": 270,
+        "breite": 60,
+        "r": 500,
+        "mechanik": "Perilous Pulse"
+       },
+       {
+        "art": "beschriftung",
+        "ort": {
+         "x": 15450,
+         "y": -1650
+        },
+        "text": "Kegel: zum Tank",
+        "rang": "neben"
+       },
+       {
+        "art": "objekt",
+        "ort": {
+         "x": 14906,
+         "y": -2150
+        },
+        "symbol": "mine",
+        "mechanik": "Mines",
+        "text": "Mine: nicht betreten",
+        "rang": "neben"
+       },
+       {
+        "art": "objekt",
+        "ort": {
+         "x": 15080,
+         "y": -2250
+        },
+        "symbol": "mine",
+        "mechanik": "Mines",
+        "rang": "neben"
+       },
+       {
+        "art": "warnung",
+        "ort": {
+         "x": 15300,
+         "y": -1100
+        },
+        "mechanik": "Eye",
+        "text": "Auge: wegdrehen"
+       },
+       {
+        "art": "boss",
+        "ort": "adina_cm",
+        "text": "Adina"
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_2_cm",
+        "text": "DPS, Heiler"
+       },
+       {
+        "art": "spieler",
+        "ort": "tank_2_cm",
+        "text": "Tank"
+       },
+       {
+        "art": "spieler",
+        "ort": "saeule_du",
+        "text": "Säulen-Träger"
+       }
+      ]
+     },
+     "was": "Zerstörte Säulen nehmen ihr Feld mit, die Insel wird kleiner."
+    }
+   }
+  },
+  {
+   "id": "split2",
+   "titel": "Bei 50 %: Sandwand und vier Hände",
+   "hp": "bei 50 %",
+   "hp_bereich": [
+    50,
+    50
+   ],
+   "ei_phasen": [],
+   "abschnitte": [
+    "Pause nach 50 %"
+   ],
+   "mechaniken": [
+    "S.Thrower",
+    "Curse",
+    "Boulder"
+   ],
+   "was": "Zwei Sandwände drehen sich, dann stehen Hände in allen vier Ecken.",
+   "szenen": {
+    "dps": {
+     "satz": "Lauf mit allen vor der Sandwand her. Geh dann zuerst zur Hand of Erosion unten rechts, weiter im Uhrzeigersinn.",
+     "kurz": "Lauf vor der Sandwand her, dann zur Hand unten rechts.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "h_nw",
+       "text": "Hand of Erosion",
+       "silhouette": "klein"
+      },
+      {
+       "art": "add",
+       "ort": "h_no",
+       "text": "Hand of Eruption",
+       "silhouette": "klein"
+      },
+      {
+       "art": "add",
+       "ort": "h_sw",
+       "text": "Hand of Eruption",
+       "silhouette": "klein"
+      },
+      {
+       "art": "add",
+       "ort": "h_so",
+       "text": "Hand of Erosion",
+       "silhouette": "klein",
+       "rang": "neben"
+      },
+      {
+       "art": "strahl",
+       "von": "adina",
+       "nach": {
+        "x": 15906,
+        "y": -1471
+       },
+       "breite": 60,
+       "mechanik": "S.Thrower"
+      },
+      {
+       "art": "strahl",
+       "von": "adina",
+       "nach": {
+        "x": 13906,
+        "y": -1471
+       },
+       "breite": 60,
+       "mechanik": "S.Thrower"
+      },
+      {
+       "art": "bogen",
+       "von": 100,
+       "nach": 150,
+       "anteil": 0.75,
+       "bewegung": "gegner",
+       "text": "Dreht sich"
+      },
+      {
+       "art": "beschriftung",
+       "ort": {
+        "x": 15506,
+        "y": -1311
+       },
+       "text": "Sandwand: davor laufen",
+       "rang": "neben"
+      },
+      {
+       "art": "boss",
+       "ort": "adina",
+       "text": "Adina"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_s2"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Lauf mit der Gruppe vor der Sandwand her. Hilf an den Händen. Hol Adina danach wieder in die Mitte.",
+     "kurz": "Lauf mit der Gruppe zu den Händen."
+    },
+    "heiler": {
+     "satz": "Lauf mit der Gruppe. Reflektiere oder zerstör die Geschosse der Hand of Eruption.",
+     "kurz": "Lauf mit, reflektiere die Geschosse."
+    },
+    "saeule": {
+     "satz": "Lauf mit der Gruppe zu den Händen. Säulen gibt es erst im nächsten Abschnitt wieder.",
+     "kurz": "Lauf mit der Gruppe zu den Händen."
+    }
+   },
+   "alles": {
+    "satz": "Gesamtansicht: alle laufen zusammen vor der Sandwand her zu den Händen.",
+    "objekte": [
+     {
+      "art": "add",
+      "ort": "h_nw",
+      "text": "Hand of Erosion",
+      "silhouette": "klein"
+     },
+     {
+      "art": "add",
+      "ort": "h_no",
+      "text": "Hand of Eruption",
+      "silhouette": "klein"
+     },
+     {
+      "art": "add",
+      "ort": "h_sw",
+      "text": "Hand of Eruption",
+      "silhouette": "klein"
+     },
+     {
+      "art": "add",
+      "ort": "h_so",
+      "text": "Hand of Erosion",
+      "silhouette": "klein",
+      "rang": "neben"
+     },
+     {
+      "art": "strahl",
+      "von": "adina",
+      "nach": {
+       "x": 15906,
+       "y": -1471
+      },
+      "breite": 60,
+      "mechanik": "S.Thrower"
+     },
+     {
+      "art": "strahl",
+      "von": "adina",
+      "nach": {
+       "x": 13906,
+       "y": -1471
+      },
+      "breite": 60,
+      "mechanik": "S.Thrower"
+     },
+     {
+      "art": "bogen",
+      "von": 100,
+      "nach": 150,
+      "anteil": 0.75,
+      "bewegung": "gegner",
+      "text": "Dreht sich"
+     },
+     {
+      "art": "beschriftung",
+      "ort": {
+       "x": 15506,
+       "y": -1311
+      },
+      "text": "Sandwand: davor laufen",
+      "rang": "neben"
+     },
+     {
+      "art": "boss",
+      "ort": "adina",
+      "text": "Adina"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_s2",
+      "text": "Alle Rollen zusammen"
+     }
+    ]
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "szenen": {
+      "dps": {
+       "satz": "Lauf mit allen vor der Sandwand her. Geh dann zuerst zur Hand of Erosion unten rechts, weiter im Uhrzeigersinn.",
+       "kurz": "Lauf vor der Sandwand her, dann zur Hand unten rechts.",
+       "objekte": [
+        {
+         "art": "add",
+         "ort": "h_nw",
+         "text": "Hand of Erosion",
+         "silhouette": "klein"
+        },
+        {
+         "art": "add",
+         "ort": "h_no",
+         "text": "Hand of Eruption",
+         "silhouette": "klein"
+        },
+        {
+         "art": "add",
+         "ort": "h_sw",
+         "text": "Hand of Eruption",
+         "silhouette": "klein",
+         "rang": "neben"
+        },
+        {
+         "art": "add",
+         "ort": "h_so",
+         "text": "Hand of Erosion",
+         "silhouette": "klein",
+         "rang": "neben"
+        },
+        {
+         "art": "boss",
+         "ort": "adina_cm",
+         "text": "Adina"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_s2_cm"
+        },
+        {
+         "art": "strahl",
+         "von": "adina_cm",
+         "nach": {
+          "x": 15906,
+          "y": -1471
+         },
+         "breite": 60,
+         "mechanik": "S.Thrower"
+        },
+        {
+         "art": "strahl",
+         "von": "adina_cm",
+         "nach": {
+          "x": 14406,
+          "y": -605
+         },
+         "breite": 60,
+         "mechanik": "S.Thrower"
+        },
+        {
+         "art": "strahl",
+         "von": "adina_cm",
+         "nach": {
+          "x": 14406,
+          "y": -2337
+         },
+         "breite": 60,
+         "mechanik": "S.Thrower"
+        },
+        {
+         "art": "bogen",
+         "von": 100,
+         "nach": 150,
+         "anteil": 0.75,
+         "bewegung": "gegner",
+         "text": "Dreht sich"
+        },
+        {
+         "art": "beschriftung",
+         "ort": {
+          "x": 15506,
+          "y": -1311
+         },
+         "text": "Sandwand: davor laufen",
+         "rang": "neben"
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Lauf mit der Gruppe vor der Sandwand her. Hilf an den Händen. Hol Adina danach wieder in die Mitte.",
+       "kurz": "Lauf mit der Gruppe zu den Händen."
+      },
+      "heiler": {
+       "satz": "Lauf mit der Gruppe. Reflektiere oder zerstör die Geschosse der Hand of Eruption.",
+       "kurz": "Lauf mit, reflektiere die Geschosse."
+      },
+      "saeule": {
+       "satz": "Lauf mit der Gruppe zu den Händen. Säulen gibt es erst im nächsten Abschnitt wieder.",
+       "kurz": "Lauf mit der Gruppe zu den Händen."
+      }
+     },
+     "alles": {
+      "satz": "Gesamtansicht: alle laufen zusammen vor der Sandwand her zu den Händen.",
+      "objekte": [
+       {
+        "art": "add",
+        "ort": "h_nw",
+        "text": "Hand of Erosion",
+        "silhouette": "klein"
+       },
+       {
+        "art": "add",
+        "ort": "h_no",
+        "text": "Hand of Eruption",
+        "silhouette": "klein"
+       },
+       {
+        "art": "add",
+        "ort": "h_sw",
+        "text": "Hand of Eruption",
+        "silhouette": "klein",
+        "rang": "neben"
+       },
+       {
+        "art": "add",
+        "ort": "h_so",
+        "text": "Hand of Erosion",
+        "silhouette": "klein",
+        "rang": "neben"
+       },
+       {
+        "art": "boss",
+        "ort": "adina_cm",
+        "text": "Adina"
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_s2_cm",
+        "text": "Alle Rollen zusammen"
+       },
+       {
+        "art": "strahl",
+        "von": "adina_cm",
+        "nach": {
+         "x": 15906,
+         "y": -1471
+        },
+        "breite": 60,
+        "mechanik": "S.Thrower"
+       },
+       {
+        "art": "strahl",
+        "von": "adina_cm",
+        "nach": {
+         "x": 14406,
+         "y": -605
+        },
+        "breite": 60,
+        "mechanik": "S.Thrower"
+       },
+       {
+        "art": "strahl",
+        "von": "adina_cm",
+        "nach": {
+         "x": 14406,
+         "y": -2337
+        },
+        "breite": 60,
+        "mechanik": "S.Thrower"
+       },
+       {
+        "art": "bogen",
+        "von": 100,
+        "nach": 150,
+        "anteil": 0.75,
+        "bewegung": "gegner",
+        "text": "Dreht sich"
+       },
+       {
+        "art": "beschriftung",
+        "ort": {
+         "x": 15506,
+         "y": -1311
+        },
+        "text": "Sandwand: davor laufen",
+        "rang": "neben"
+       }
+      ]
+     },
+     "was": "Drei Sandwände drehen sich um Adina, Berührung tötet sofort."
+    }
+   }
+  },
+  {
+   "id": "p3",
+   "titel": "Bis 25 %: Säulen neu setzen",
+   "hp": "50 bis 25 %",
+   "hp_bereich": [
+    50,
+    25
+   ],
+   "ei_phasen": [
+    "Phase 3"
+   ],
+   "mechaniken": [
+    "Slctd.Pillar",
+    "Perilous Pulse",
+    "Mines",
+    "Eye",
+    "R.Blind",
+    "Boulder"
+   ],
+   "was": "Wie vorher: Säulen setzen, Adina in der Mitte, Gruppe oberhalb.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh oberhalb von Adina, der Tank hält sie unten. Erscheint das Auge über ihr, dreh dich sofort von ihr weg.",
+     "kurz": "Steh oberhalb von Adina, dreh dich beim Auge weg.",
+     "objekte": [
+      {
+       "art": "objekt",
+       "ort": "s_n",
+       "symbol": "saeule",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_wnw",
+       "symbol": "saeule",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_ono",
+       "symbol": "saeule",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_ssw",
+       "symbol": "saeule",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_sso",
+       "symbol": "saeule",
+       "rang": "neben"
+      },
+      {
+       "art": "kegel",
+       "ort": "adina",
+       "richtung": 270,
+       "breite": 60,
+       "r": 500,
+       "mechanik": "Perilous Pulse",
+       "rang": "neben"
+      },
+      {
+       "art": "beschriftung",
+       "ort": {
+        "x": 15450,
+        "y": -1650
+       },
+       "text": "Kegel: zum Tank",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "ort": {
+        "x": 14906,
+        "y": -2150
+       },
+       "symbol": "mine",
+       "mechanik": "Mines",
+       "text": "Mine: nicht betreten",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "ort": {
+        "x": 15080,
+        "y": -2250
+       },
+       "symbol": "mine",
+       "mechanik": "Mines",
+       "rang": "neben"
+      },
+      {
+       "art": "warnung",
+       "ort": {
+        "x": 15300,
+        "y": -1100
+       },
+       "mechanik": "Eye",
+       "text": "Auge: wegdrehen"
+      },
+      {
+       "art": "boss",
+       "ort": "adina",
+       "text": "Adina"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_3"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Halt Adina in der Mitte. Dreh ihren Kegel nach unten, weg von der Gruppe.",
+     "kurz": "Halt Adina mittig, dreh den Kegel nach unten.",
+     "objekte": [
+      {
+       "art": "objekt",
+       "ort": "s_n",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_wnw",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_ono",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_ssw",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_sso",
+       "symbol": "saeule"
+      },
+      {
+       "art": "boss",
+       "ort": "adina",
+       "text": "Adina"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_3",
+       "text": "Gruppe"
+      },
+      {
+       "art": "du",
+       "ort": "tank_3"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Gib Stability vor Adinas Kegel. Bevor Felsbrocken fallen, geh mit deinem Partner hinter eure Säule: genau zwei je Säule.",
+     "kurz": "Gib Stability, geh bei Felsbrocken zu zweit hinter eure Säule.",
+     "objekte": [
+      {
+       "art": "objekt",
+       "ort": "s_n",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_wnw",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_ono",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_ssw",
+       "symbol": "saeule",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_sso",
+       "symbol": "saeule",
+       "rang": "neben"
+      },
+      {
+       "art": "kegel",
+       "ort": "adina",
+       "richtung": 270,
+       "breite": 60,
+       "r": 500,
+       "mechanik": "Perilous Pulse"
+      },
+      {
+       "art": "beschriftung",
+       "ort": {
+        "x": 15450,
+        "y": -1650
+       },
+       "text": "Kegel: zum Tank"
+      },
+      {
+       "art": "objekt",
+       "ort": {
+        "x": 14906,
+        "y": -2150
+       },
+       "symbol": "mine",
+       "mechanik": "Mines",
+       "text": "Mine: nicht betreten",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "ort": {
+        "x": 15080,
+        "y": -2250
+       },
+       "symbol": "mine",
+       "mechanik": "Mines",
+       "rang": "neben"
+      },
+      {
+       "art": "warnung",
+       "ort": {
+        "x": 15300,
+        "y": -1100
+       },
+       "mechanik": "Eye",
+       "text": "Auge: wegdrehen"
+      },
+      {
+       "art": "boss",
+       "ort": "adina",
+       "text": "Adina"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_3"
+      }
+     ]
+    },
+    "saeule": {
+     "satz": "Bist du ausgewählt (Säulen-Kreis unter dir), lauf zu deinem Säulenplatz. Liegt der Säulen-Kreis fest am Boden, geh sofort herunter. Wer beim Auftauchen der Säule darauf steht, stirbt.",
+     "kurz": "Lauf zu deinem Säulenplatz, geh dann vom Säulen-Kreis herunter.",
+     "objekte": [
+      {
+       "art": "objekt",
+       "ort": "s_n",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_wnw",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_ono",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_ssw",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_sso",
+       "symbol": "saeule"
+      },
+      {
+       "art": "boss",
+       "ort": "adina",
+       "text": "Adina"
+      },
+      {
+       "art": "du",
+       "ort": "saeule_du"
+      },
+      {
+       "art": "pfeil",
+       "von": "gruppe_3",
+       "nach": "saeule_du"
+      }
+     ]
+    }
+   },
+   "alles": {
+    "satz": "Gesamtansicht: Gruppe oberhalb von Adina, Tank unterhalb, fünf Säulen ringsum.",
+    "objekte": [
+     {
+      "art": "objekt",
+      "ort": "s_n",
+      "symbol": "saeule"
+     },
+     {
+      "art": "objekt",
+      "ort": "s_wnw",
+      "symbol": "saeule"
+     },
+     {
+      "art": "objekt",
+      "ort": "s_ono",
+      "symbol": "saeule",
+      "rang": "neben"
+     },
+     {
+      "art": "objekt",
+      "ort": "s_ssw",
+      "symbol": "saeule",
+      "rang": "neben"
+     },
+     {
+      "art": "objekt",
+      "ort": "s_sso",
+      "symbol": "saeule",
+      "rang": "neben"
+     },
+     {
+      "art": "kegel",
+      "ort": "adina",
+      "richtung": 270,
+      "breite": 60,
+      "r": 500,
+      "mechanik": "Perilous Pulse"
+     },
+     {
+      "art": "beschriftung",
+      "ort": {
+       "x": 15450,
+       "y": -1650
+      },
+      "text": "Kegel: zum Tank",
+      "rang": "neben"
+     },
+     {
+      "art": "objekt",
+      "ort": {
+       "x": 14906,
+       "y": -2150
+      },
+      "symbol": "mine",
+      "mechanik": "Mines",
+      "text": "Mine: nicht betreten",
+      "rang": "neben"
+     },
+     {
+      "art": "objekt",
+      "ort": {
+       "x": 15080,
+       "y": -2250
+      },
+      "symbol": "mine",
+      "mechanik": "Mines",
+      "rang": "neben"
+     },
+     {
+      "art": "warnung",
+      "ort": {
+       "x": 15300,
+       "y": -1100
+      },
+      "mechanik": "Eye",
+      "text": "Auge: wegdrehen"
+     },
+     {
+      "art": "boss",
+      "ort": "adina",
+      "text": "Adina"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_3",
+      "text": "DPS, Heiler"
+     },
+     {
+      "art": "spieler",
+      "ort": "tank_3",
+      "text": "Tank"
+     },
+     {
+      "art": "spieler",
+      "ort": "saeule_du",
+      "text": "Säulen-Träger"
+     }
+    ]
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "szenen": {
+      "dps": {
+       "satz": "Steh oberhalb von Adina, der Tank hält sie unten. Erscheint das Auge über ihr, dreh dich sofort von ihr weg.",
+       "kurz": "Steh oberhalb von Adina, dreh dich beim Auge weg.",
+       "objekte": [
+        {
+         "art": "objekt",
+         "ort": "s_n",
+         "symbol": "saeule",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_wnw",
+         "symbol": "saeule",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_ono",
+         "symbol": "saeule",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_ssw",
+         "symbol": "saeule",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_sso",
+         "symbol": "saeule",
+         "rang": "neben"
+        },
+        {
+         "art": "kegel",
+         "ort": "adina_cm",
+         "richtung": 270,
+         "breite": 60,
+         "r": 500,
+         "mechanik": "Perilous Pulse",
+         "rang": "neben"
+        },
+        {
+         "art": "beschriftung",
+         "ort": {
+          "x": 15450,
+          "y": -1650
+         },
+         "text": "Kegel: zum Tank",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "ort": {
+          "x": 14906,
+          "y": -2150
+         },
+         "symbol": "mine",
+         "mechanik": "Mines",
+         "text": "Mine: nicht betreten",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "ort": {
+          "x": 15080,
+          "y": -2250
+         },
+         "symbol": "mine",
+         "mechanik": "Mines",
+         "rang": "neben"
+        },
+        {
+         "art": "warnung",
+         "ort": {
+          "x": 15300,
+          "y": -1100
+         },
+         "mechanik": "Eye",
+         "text": "Auge: wegdrehen"
+        },
+        {
+         "art": "boss",
+         "ort": "adina_cm",
+         "text": "Adina"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_3_cm"
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Halt Adina in der Mitte. Dreh ihren Kegel nach unten, weg von der Gruppe.",
+       "kurz": "Halt Adina mittig, dreh den Kegel nach unten.",
+       "objekte": [
+        {
+         "art": "objekt",
+         "ort": "s_n",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_wnw",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_ono",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_ssw",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_sso",
+         "symbol": "saeule"
+        },
+        {
+         "art": "boss",
+         "ort": "adina_cm",
+         "text": "Adina"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_3_cm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "du",
+         "ort": "tank_3_cm"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Gib Stability vor Adinas Kegel. Bevor Felsbrocken fallen, geh mit deinem Partner hinter eure Säule: genau zwei je Säule.",
+       "kurz": "Gib Stability, geh bei Felsbrocken zu zweit hinter eure Säule.",
+       "objekte": [
+        {
+         "art": "objekt",
+         "ort": "s_n",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_wnw",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_ono",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_ssw",
+         "symbol": "saeule",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_sso",
+         "symbol": "saeule",
+         "rang": "neben"
+        },
+        {
+         "art": "kegel",
+         "ort": "adina_cm",
+         "richtung": 270,
+         "breite": 60,
+         "r": 500,
+         "mechanik": "Perilous Pulse"
+        },
+        {
+         "art": "beschriftung",
+         "ort": {
+          "x": 15450,
+          "y": -1650
+         },
+         "text": "Kegel: zum Tank"
+        },
+        {
+         "art": "objekt",
+         "ort": {
+          "x": 14906,
+          "y": -2150
+         },
+         "symbol": "mine",
+         "mechanik": "Mines",
+         "text": "Mine: nicht betreten",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "ort": {
+          "x": 15080,
+          "y": -2250
+         },
+         "symbol": "mine",
+         "mechanik": "Mines",
+         "rang": "neben"
+        },
+        {
+         "art": "warnung",
+         "ort": {
+          "x": 15300,
+          "y": -1100
+         },
+         "mechanik": "Eye",
+         "text": "Auge: wegdrehen"
+        },
+        {
+         "art": "boss",
+         "ort": "adina_cm",
+         "text": "Adina"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_3_cm"
+        }
+       ]
+      },
+      "saeule": {
+       "satz": "Bist du ausgewählt (Säulen-Kreis unter dir), lauf zu deinem Säulenplatz. Liegt der Säulen-Kreis fest am Boden, geh sofort herunter. Wer beim Auftauchen der Säule darauf steht, stirbt.",
+       "kurz": "Lauf zu deinem Säulenplatz, geh dann vom Säulen-Kreis herunter.",
+       "objekte": [
+        {
+         "art": "objekt",
+         "ort": "s_n",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_wnw",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_ono",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_ssw",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_sso",
+         "symbol": "saeule"
+        },
+        {
+         "art": "boss",
+         "ort": "adina_cm",
+         "text": "Adina"
+        },
+        {
+         "art": "du",
+         "ort": "saeule_du"
+        },
+        {
+         "art": "pfeil",
+         "von": "gruppe_3_cm",
+         "nach": "saeule_du"
+        }
+       ]
+      }
+     },
+     "alles": {
+      "satz": "Gesamtansicht: Gruppe oberhalb von Adina, Tank unterhalb, fünf Säulen ringsum.",
+      "objekte": [
+       {
+        "art": "objekt",
+        "ort": "s_n",
+        "symbol": "saeule"
+       },
+       {
+        "art": "objekt",
+        "ort": "s_wnw",
+        "symbol": "saeule"
+       },
+       {
+        "art": "objekt",
+        "ort": "s_ono",
+        "symbol": "saeule",
+        "rang": "neben"
+       },
+       {
+        "art": "objekt",
+        "ort": "s_ssw",
+        "symbol": "saeule",
+        "rang": "neben"
+       },
+       {
+        "art": "objekt",
+        "ort": "s_sso",
+        "symbol": "saeule",
+        "rang": "neben"
+       },
+       {
+        "art": "kegel",
+        "ort": "adina_cm",
+        "richtung": 270,
+        "breite": 60,
+        "r": 500,
+        "mechanik": "Perilous Pulse"
+       },
+       {
+        "art": "beschriftung",
+        "ort": {
+         "x": 15450,
+         "y": -1650
+        },
+        "text": "Kegel: zum Tank",
+        "rang": "neben"
+       },
+       {
+        "art": "objekt",
+        "ort": {
+         "x": 14906,
+         "y": -2150
+        },
+        "symbol": "mine",
+        "mechanik": "Mines",
+        "text": "Mine: nicht betreten",
+        "rang": "neben"
+       },
+       {
+        "art": "objekt",
+        "ort": {
+         "x": 15080,
+         "y": -2250
+        },
+        "symbol": "mine",
+        "mechanik": "Mines",
+        "rang": "neben"
+       },
+       {
+        "art": "warnung",
+        "ort": {
+         "x": 15300,
+         "y": -1100
+        },
+        "mechanik": "Eye",
+        "text": "Auge: wegdrehen"
+       },
+       {
+        "art": "boss",
+        "ort": "adina_cm",
+        "text": "Adina"
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_3_cm",
+        "text": "DPS, Heiler"
+       },
+       {
+        "art": "spieler",
+        "ort": "tank_3_cm",
+        "text": "Tank"
+       },
+       {
+        "art": "spieler",
+        "ort": "saeule_du",
+        "text": "Säulen-Träger"
+       }
+      ]
+     },
+     "was": "Zerstörte Säulen nehmen ihr Feld mit, die Insel wird kleiner."
+    }
+   }
+  },
+  {
+   "id": "split3",
+   "titel": "Bei 25 %: Sandwand und vier Hände",
+   "hp": "bei 25 %",
+   "hp_bereich": [
+    25,
+    25
+   ],
+   "ei_phasen": [],
+   "abschnitte": [
+    "Pause nach 25 %"
+   ],
+   "mechaniken": [
+    "S.Thrower",
+    "Curse",
+    "Boulder"
+   ],
+   "was": "Wie bei 50 %: Sandwände, dann vier Hände, beginnend unten rechts im Uhrzeigersinn.",
+   "szenen": {
+    "dps": {
+     "satz": "Lauf mit allen vor der Sandwand her. Geh dann zuerst zur Hand of Erosion unten rechts, weiter im Uhrzeigersinn.",
+     "kurz": "Lauf vor der Sandwand her, dann zur Hand unten rechts.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "h_nw",
+       "text": "Hand of Erosion",
+       "silhouette": "klein"
+      },
+      {
+       "art": "add",
+       "ort": "h_no",
+       "text": "Hand of Eruption",
+       "silhouette": "klein"
+      },
+      {
+       "art": "add",
+       "ort": "h_sw",
+       "text": "Hand of Eruption",
+       "silhouette": "klein"
+      },
+      {
+       "art": "add",
+       "ort": "h_so",
+       "text": "Hand of Erosion",
+       "silhouette": "klein",
+       "rang": "neben"
+      },
+      {
+       "art": "strahl",
+       "von": "adina",
+       "nach": {
+        "x": 15906,
+        "y": -1471
+       },
+       "breite": 60,
+       "mechanik": "S.Thrower"
+      },
+      {
+       "art": "strahl",
+       "von": "adina",
+       "nach": {
+        "x": 13906,
+        "y": -1471
+       },
+       "breite": 60,
+       "mechanik": "S.Thrower"
+      },
+      {
+       "art": "bogen",
+       "von": 100,
+       "nach": 150,
+       "anteil": 0.75,
+       "bewegung": "gegner",
+       "text": "Dreht sich"
+      },
+      {
+       "art": "beschriftung",
+       "ort": {
+        "x": 15506,
+        "y": -1311
+       },
+       "text": "Sandwand: davor laufen",
+       "rang": "neben"
+      },
+      {
+       "art": "boss",
+       "ort": "adina",
+       "text": "Adina"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_s3"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Lauf mit der Gruppe vor der Sandwand her. Hilf an den Händen. Hol Adina danach wieder in die Mitte.",
+     "kurz": "Lauf mit der Gruppe zu den Händen."
+    },
+    "heiler": {
+     "satz": "Lauf mit der Gruppe. Reflektiere oder zerstör die Geschosse der Hand of Eruption.",
+     "kurz": "Lauf mit, reflektiere die Geschosse."
+    },
+    "saeule": {
+     "satz": "Lauf mit der Gruppe zu den Händen. Säulen gibt es erst im nächsten Abschnitt wieder.",
+     "kurz": "Lauf mit der Gruppe zu den Händen."
+    }
+   },
+   "alles": {
+    "satz": "Gesamtansicht: alle laufen zusammen vor der Sandwand her zu den Händen.",
+    "objekte": [
+     {
+      "art": "add",
+      "ort": "h_nw",
+      "text": "Hand of Erosion",
+      "silhouette": "klein"
+     },
+     {
+      "art": "add",
+      "ort": "h_no",
+      "text": "Hand of Eruption",
+      "silhouette": "klein"
+     },
+     {
+      "art": "add",
+      "ort": "h_sw",
+      "text": "Hand of Eruption",
+      "silhouette": "klein"
+     },
+     {
+      "art": "add",
+      "ort": "h_so",
+      "text": "Hand of Erosion",
+      "silhouette": "klein",
+      "rang": "neben"
+     },
+     {
+      "art": "strahl",
+      "von": "adina",
+      "nach": {
+       "x": 15906,
+       "y": -1471
+      },
+      "breite": 60,
+      "mechanik": "S.Thrower"
+     },
+     {
+      "art": "strahl",
+      "von": "adina",
+      "nach": {
+       "x": 13906,
+       "y": -1471
+      },
+      "breite": 60,
+      "mechanik": "S.Thrower"
+     },
+     {
+      "art": "bogen",
+      "von": 100,
+      "nach": 150,
+      "anteil": 0.75,
+      "bewegung": "gegner",
+      "text": "Dreht sich"
+     },
+     {
+      "art": "beschriftung",
+      "ort": {
+       "x": 15506,
+       "y": -1311
+      },
+      "text": "Sandwand: davor laufen",
+      "rang": "neben"
+     },
+     {
+      "art": "boss",
+      "ort": "adina",
+      "text": "Adina"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_s3",
+      "text": "Alle Rollen zusammen"
+     }
+    ]
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "szenen": {
+      "dps": {
+       "satz": "Lauf mit allen vor der Sandwand her. Geh dann zuerst zur Hand of Erosion unten rechts, weiter im Uhrzeigersinn.",
+       "kurz": "Lauf vor der Sandwand her, dann zur Hand unten rechts.",
+       "objekte": [
+        {
+         "art": "add",
+         "ort": "h_nw",
+         "text": "Hand of Erosion",
+         "silhouette": "klein"
+        },
+        {
+         "art": "add",
+         "ort": "h_no",
+         "text": "Hand of Eruption",
+         "silhouette": "klein"
+        },
+        {
+         "art": "add",
+         "ort": "h_sw",
+         "text": "Hand of Eruption",
+         "silhouette": "klein",
+         "rang": "neben"
+        },
+        {
+         "art": "add",
+         "ort": "h_so",
+         "text": "Hand of Erosion",
+         "silhouette": "klein",
+         "rang": "neben"
+        },
+        {
+         "art": "boss",
+         "ort": "adina_cm",
+         "text": "Adina"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_s3_cm"
+        },
+        {
+         "art": "strahl",
+         "von": "adina_cm",
+         "nach": {
+          "x": 15906,
+          "y": -1471
+         },
+         "breite": 60,
+         "mechanik": "S.Thrower"
+        },
+        {
+         "art": "strahl",
+         "von": "adina_cm",
+         "nach": {
+          "x": 14406,
+          "y": -605
+         },
+         "breite": 60,
+         "mechanik": "S.Thrower"
+        },
+        {
+         "art": "strahl",
+         "von": "adina_cm",
+         "nach": {
+          "x": 14406,
+          "y": -2337
+         },
+         "breite": 60,
+         "mechanik": "S.Thrower"
+        },
+        {
+         "art": "bogen",
+         "von": 100,
+         "nach": 150,
+         "anteil": 0.75,
+         "bewegung": "gegner",
+         "text": "Dreht sich"
+        },
+        {
+         "art": "beschriftung",
+         "ort": {
+          "x": 15506,
+          "y": -1311
+         },
+         "text": "Sandwand: davor laufen",
+         "rang": "neben"
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Lauf mit der Gruppe vor der Sandwand her. Hilf an den Händen. Hol Adina danach wieder in die Mitte.",
+       "kurz": "Lauf mit der Gruppe zu den Händen."
+      },
+      "heiler": {
+       "satz": "Lauf mit der Gruppe. Reflektiere oder zerstör die Geschosse der Hand of Eruption.",
+       "kurz": "Lauf mit, reflektiere die Geschosse."
+      },
+      "saeule": {
+       "satz": "Lauf mit der Gruppe zu den Händen. Säulen gibt es erst im nächsten Abschnitt wieder.",
+       "kurz": "Lauf mit der Gruppe zu den Händen."
+      }
+     },
+     "alles": {
+      "satz": "Gesamtansicht: alle laufen zusammen vor der Sandwand her zu den Händen.",
+      "objekte": [
+       {
+        "art": "add",
+        "ort": "h_nw",
+        "text": "Hand of Erosion",
+        "silhouette": "klein"
+       },
+       {
+        "art": "add",
+        "ort": "h_no",
+        "text": "Hand of Eruption",
+        "silhouette": "klein"
+       },
+       {
+        "art": "add",
+        "ort": "h_sw",
+        "text": "Hand of Eruption",
+        "silhouette": "klein",
+        "rang": "neben"
+       },
+       {
+        "art": "add",
+        "ort": "h_so",
+        "text": "Hand of Erosion",
+        "silhouette": "klein",
+        "rang": "neben"
+       },
+       {
+        "art": "boss",
+        "ort": "adina_cm",
+        "text": "Adina"
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_s3_cm",
+        "text": "Alle Rollen zusammen"
+       },
+       {
+        "art": "strahl",
+        "von": "adina_cm",
+        "nach": {
+         "x": 15906,
+         "y": -1471
+        },
+        "breite": 60,
+        "mechanik": "S.Thrower"
+       },
+       {
+        "art": "strahl",
+        "von": "adina_cm",
+        "nach": {
+         "x": 14406,
+         "y": -605
+        },
+        "breite": 60,
+        "mechanik": "S.Thrower"
+       },
+       {
+        "art": "strahl",
+        "von": "adina_cm",
+        "nach": {
+         "x": 14406,
+         "y": -2337
+        },
+        "breite": 60,
+        "mechanik": "S.Thrower"
+       },
+       {
+        "art": "bogen",
+        "von": 100,
+        "nach": 150,
+        "anteil": 0.75,
+        "bewegung": "gegner",
+        "text": "Dreht sich"
+       },
+       {
+        "art": "beschriftung",
+        "ort": {
+         "x": 15506,
+         "y": -1311
+        },
+        "text": "Sandwand: davor laufen",
+        "rang": "neben"
+       }
+      ]
+     },
+     "was": "Drei Sandwände drehen sich um Adina, Berührung tötet sofort."
+    }
+   }
+  },
+  {
+   "id": "p4",
+   "titel": "Unter 25 %: letzter Abschnitt",
+   "hp": "25 bis 0 %",
+   "hp_bereich": [
+    25,
+    0
+   ],
+   "ei_phasen": [
+    "Phase 4"
+   ],
+   "mechaniken": [
+    "Slctd.Pillar",
+    "Perilous Pulse",
+    "Mines",
+    "Eye",
+    "R.Blind",
+    "Boulder"
+   ],
+   "was": "Bei 20 und 10 % kommt je eine Hand of Erosion.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh oberhalb von Adina, der Tank hält sie unten. Erscheint das Auge über ihr, dreh dich sofort von ihr weg.",
+     "kurz": "Steh oberhalb von Adina, dreh dich beim Auge weg.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "h_nw",
+       "text": "Hand of Erosion ab 20 %",
+       "silhouette": "klein"
+      },
+      {
+       "art": "add",
+       "ort": "h_so",
+       "text": "Hand of Erosion ab 10 %",
+       "silhouette": "klein",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_n",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_wnw",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_ono",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_ssw",
+       "symbol": "saeule",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_sso",
+       "symbol": "saeule",
+       "rang": "neben"
+      },
+      {
+       "art": "kegel",
+       "ort": "adina",
+       "richtung": 270,
+       "breite": 60,
+       "r": 500,
+       "mechanik": "Perilous Pulse",
+       "rang": "neben"
+      },
+      {
+       "art": "beschriftung",
+       "ort": {
+        "x": 15450,
+        "y": -1650
+       },
+       "text": "Kegel: zum Tank",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "ort": {
+        "x": 14906,
+        "y": -2150
+       },
+       "symbol": "mine",
+       "mechanik": "Mines",
+       "text": "Mine: nicht betreten",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "ort": {
+        "x": 15080,
+        "y": -2250
+       },
+       "symbol": "mine",
+       "mechanik": "Mines",
+       "rang": "neben"
+      },
+      {
+       "art": "warnung",
+       "ort": {
+        "x": 15300,
+        "y": -1100
+       },
+       "mechanik": "Eye",
+       "text": "Auge: wegdrehen"
+      },
+      {
+       "art": "kreis",
+       "ort": "adina",
+       "mechanik": "Boulder",
+       "text": "Felsbrocken: hinter Säule",
+       "boden": "warnung",
+       "r": 250,
+       "r_ende": 1100
+      },
+      {
+       "art": "boss",
+       "ort": "adina",
+       "text": "Adina"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_4"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Halt Adina in der Mitte. Dreh ihren Kegel nach unten, weg von der Gruppe.",
+     "kurz": "Halt Adina mittig, dreh den Kegel nach unten.",
+     "objekte": [
+      {
+       "art": "objekt",
+       "ort": "s_n",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_wnw",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_ono",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_ssw",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_sso",
+       "symbol": "saeule"
+      },
+      {
+       "art": "boss",
+       "ort": "adina",
+       "text": "Adina"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_4",
+       "text": "Gruppe"
+      },
+      {
+       "art": "du",
+       "ort": "tank_4"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Gib Stability vor Adinas Kegel. Bevor Felsbrocken fallen, geh mit deinem Partner hinter eure Säule: genau zwei je Säule.",
+     "kurz": "Gib Stability, geh bei Felsbrocken zu zweit hinter eure Säule.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "h_nw",
+       "text": "Hand of Erosion ab 20 %",
+       "silhouette": "klein",
+       "rang": "neben"
+      },
+      {
+       "art": "add",
+       "ort": "h_so",
+       "text": "Hand of Erosion ab 10 %",
+       "silhouette": "klein",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_n",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_wnw",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_ono",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_ssw",
+       "symbol": "saeule",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_sso",
+       "symbol": "saeule",
+       "rang": "neben"
+      },
+      {
+       "art": "kegel",
+       "ort": "adina",
+       "richtung": 270,
+       "breite": 60,
+       "r": 500,
+       "mechanik": "Perilous Pulse"
+      },
+      {
+       "art": "beschriftung",
+       "ort": {
+        "x": 15450,
+        "y": -1650
+       },
+       "text": "Kegel: zum Tank",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "ort": {
+        "x": 14906,
+        "y": -2150
+       },
+       "symbol": "mine",
+       "mechanik": "Mines",
+       "text": "Mine: nicht betreten",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "ort": {
+        "x": 15080,
+        "y": -2250
+       },
+       "symbol": "mine",
+       "mechanik": "Mines",
+       "rang": "neben"
+      },
+      {
+       "art": "warnung",
+       "ort": {
+        "x": 15300,
+        "y": -1100
+       },
+       "mechanik": "Eye",
+       "text": "Auge: wegdrehen"
+      },
+      {
+       "art": "kreis",
+       "ort": "adina",
+       "mechanik": "Boulder",
+       "text": "Felsbrocken: hinter Säule",
+       "boden": "warnung",
+       "r": 250,
+       "r_ende": 1100
+      },
+      {
+       "art": "boss",
+       "ort": "adina",
+       "text": "Adina"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_4"
+      }
+     ]
+    },
+    "saeule": {
+     "satz": "Bist du ausgewählt (Säulen-Kreis unter dir), lauf zu deinem Säulenplatz. Liegt der Säulen-Kreis fest am Boden, geh sofort herunter. Wer beim Auftauchen der Säule darauf steht, stirbt.",
+     "kurz": "Lauf zu deinem Säulenplatz, geh dann vom Säulen-Kreis herunter.",
+     "objekte": [
+      {
+       "art": "objekt",
+       "ort": "s_n",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_wnw",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_ono",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_ssw",
+       "symbol": "saeule"
+      },
+      {
+       "art": "objekt",
+       "ort": "s_sso",
+       "symbol": "saeule"
+      },
+      {
+       "art": "boss",
+       "ort": "adina",
+       "text": "Adina"
+      },
+      {
+       "art": "du",
+       "ort": "saeule_du"
+      },
+      {
+       "art": "pfeil",
+       "von": "gruppe_4",
+       "nach": "saeule_du"
+      }
+     ]
+    }
+   },
+   "alles": {
+    "satz": "Gesamtansicht: Gruppe oberhalb von Adina, Tank unterhalb, fünf Säulen ringsum.",
+    "objekte": [
+     {
+      "art": "objekt",
+      "ort": "s_n",
+      "symbol": "saeule"
+     },
+     {
+      "art": "objekt",
+      "ort": "s_wnw",
+      "symbol": "saeule",
+      "rang": "neben"
+     },
+     {
+      "art": "objekt",
+      "ort": "s_ono",
+      "symbol": "saeule",
+      "rang": "neben"
+     },
+     {
+      "art": "objekt",
+      "ort": "s_ssw",
+      "symbol": "saeule",
+      "rang": "neben"
+     },
+     {
+      "art": "objekt",
+      "ort": "s_sso",
+      "symbol": "saeule",
+      "rang": "neben"
+     },
+     {
+      "art": "kegel",
+      "ort": "adina",
+      "richtung": 270,
+      "breite": 60,
+      "r": 500,
+      "mechanik": "Perilous Pulse"
+     },
+     {
+      "art": "beschriftung",
+      "ort": {
+       "x": 15450,
+       "y": -1650
+      },
+      "text": "Kegel: zum Tank",
+      "rang": "neben"
+     },
+     {
+      "art": "objekt",
+      "ort": {
+       "x": 14906,
+       "y": -2150
+      },
+      "symbol": "mine",
+      "mechanik": "Mines",
+      "text": "Mine: nicht betreten",
+      "rang": "neben"
+     },
+     {
+      "art": "objekt",
+      "ort": {
+       "x": 15080,
+       "y": -2250
+      },
+      "symbol": "mine",
+      "mechanik": "Mines",
+      "rang": "neben"
+     },
+     {
+      "art": "warnung",
+      "ort": {
+       "x": 15300,
+       "y": -1100
+      },
+      "mechanik": "Eye",
+      "text": "Auge: wegdrehen"
+     },
+     {
+      "art": "kreis",
+      "ort": "adina",
+      "mechanik": "Boulder",
+      "text": "Felsbrocken: hinter Säule",
+      "boden": "warnung",
+      "r": 250,
+      "r_ende": 1100
+     },
+     {
+      "art": "boss",
+      "ort": "adina",
+      "text": "Adina"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_4",
+      "text": "DPS, Heiler"
+     },
+     {
+      "art": "spieler",
+      "ort": "tank_4",
+      "text": "Tank"
+     },
+     {
+      "art": "spieler",
+      "ort": "saeule_du",
+      "text": "Säulen-Träger"
+     }
+    ]
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "szenen": {
+      "dps": {
+       "satz": "Steh oberhalb von Adina, der Tank hält sie unten. Erscheint das Auge über ihr, dreh dich sofort von ihr weg.",
+       "kurz": "Steh oberhalb von Adina, dreh dich beim Auge weg.",
+       "objekte": [
+        {
+         "art": "add",
+         "ort": "h_nw",
+         "text": "Hand of Erosion ab 20 %",
+         "silhouette": "klein"
+        },
+        {
+         "art": "add",
+         "ort": "h_so",
+         "text": "Hand of Erosion ab 10 %",
+         "silhouette": "klein",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_n",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_wnw",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_ono",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_ssw",
+         "symbol": "saeule",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_sso",
+         "symbol": "saeule",
+         "rang": "neben"
+        },
+        {
+         "art": "kegel",
+         "ort": "adina_cm",
+         "richtung": 270,
+         "breite": 60,
+         "r": 500,
+         "mechanik": "Perilous Pulse",
+         "rang": "neben"
+        },
+        {
+         "art": "beschriftung",
+         "ort": {
+          "x": 15450,
+          "y": -1650
+         },
+         "text": "Kegel: zum Tank",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "ort": {
+          "x": 14906,
+          "y": -2150
+         },
+         "symbol": "mine",
+         "mechanik": "Mines",
+         "text": "Mine: nicht betreten",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "ort": {
+          "x": 15080,
+          "y": -2250
+         },
+         "symbol": "mine",
+         "mechanik": "Mines",
+         "rang": "neben"
+        },
+        {
+         "art": "warnung",
+         "ort": {
+          "x": 15300,
+          "y": -1100
+         },
+         "mechanik": "Eye",
+         "text": "Auge: wegdrehen"
+        },
+        {
+         "art": "kreis",
+         "ort": "adina_cm",
+         "mechanik": "Boulder",
+         "text": "Felsbrocken: hinter Säule",
+         "boden": "warnung",
+         "r": 250,
+         "r_ende": 1100
+        },
+        {
+         "art": "boss",
+         "ort": "adina_cm",
+         "text": "Adina"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_4_cm"
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Halt Adina in der Mitte. Dreh ihren Kegel nach unten, weg von der Gruppe.",
+       "kurz": "Halt Adina mittig, dreh den Kegel nach unten.",
+       "objekte": [
+        {
+         "art": "objekt",
+         "ort": "s_n",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_wnw",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_ono",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_ssw",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_sso",
+         "symbol": "saeule"
+        },
+        {
+         "art": "boss",
+         "ort": "adina_cm",
+         "text": "Adina"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_4_cm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "du",
+         "ort": "tank_4_cm"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Gib Stability vor Adinas Kegel. Bevor Felsbrocken fallen, geh mit deinem Partner hinter eure Säule: genau zwei je Säule.",
+       "kurz": "Gib Stability, geh bei Felsbrocken zu zweit hinter eure Säule.",
+       "objekte": [
+        {
+         "art": "add",
+         "ort": "h_nw",
+         "text": "Hand of Erosion ab 20 %",
+         "silhouette": "klein",
+         "rang": "neben"
+        },
+        {
+         "art": "add",
+         "ort": "h_so",
+         "text": "Hand of Erosion ab 10 %",
+         "silhouette": "klein",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_n",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_wnw",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_ono",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_ssw",
+         "symbol": "saeule",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_sso",
+         "symbol": "saeule",
+         "rang": "neben"
+        },
+        {
+         "art": "kegel",
+         "ort": "adina_cm",
+         "richtung": 270,
+         "breite": 60,
+         "r": 500,
+         "mechanik": "Perilous Pulse"
+        },
+        {
+         "art": "beschriftung",
+         "ort": {
+          "x": 15450,
+          "y": -1650
+         },
+         "text": "Kegel: zum Tank",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "ort": {
+          "x": 14906,
+          "y": -2150
+         },
+         "symbol": "mine",
+         "mechanik": "Mines",
+         "text": "Mine: nicht betreten",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "ort": {
+          "x": 15080,
+          "y": -2250
+         },
+         "symbol": "mine",
+         "mechanik": "Mines",
+         "rang": "neben"
+        },
+        {
+         "art": "warnung",
+         "ort": {
+          "x": 15300,
+          "y": -1100
+         },
+         "mechanik": "Eye",
+         "text": "Auge: wegdrehen"
+        },
+        {
+         "art": "kreis",
+         "ort": "adina_cm",
+         "mechanik": "Boulder",
+         "text": "Felsbrocken: hinter Säule",
+         "boden": "warnung",
+         "r": 250,
+         "r_ende": 1100
+        },
+        {
+         "art": "boss",
+         "ort": "adina_cm",
+         "text": "Adina"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_4_cm"
+        }
+       ]
+      },
+      "saeule": {
+       "satz": "Bist du ausgewählt (Säulen-Kreis unter dir), lauf zu deinem Säulenplatz. Liegt der Säulen-Kreis fest am Boden, geh sofort herunter. Wer beim Auftauchen der Säule darauf steht, stirbt.",
+       "kurz": "Lauf zu deinem Säulenplatz, geh dann vom Säulen-Kreis herunter.",
+       "objekte": [
+        {
+         "art": "objekt",
+         "ort": "s_n",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_wnw",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_ono",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_ssw",
+         "symbol": "saeule"
+        },
+        {
+         "art": "objekt",
+         "ort": "s_sso",
+         "symbol": "saeule"
+        },
+        {
+         "art": "boss",
+         "ort": "adina_cm",
+         "text": "Adina"
+        },
+        {
+         "art": "du",
+         "ort": "saeule_du"
+        },
+        {
+         "art": "pfeil",
+         "von": "gruppe_4_cm",
+         "nach": "saeule_du"
+        }
+       ]
+      }
+     },
+     "alles": {
+      "satz": "Gesamtansicht: Gruppe oberhalb von Adina, Tank unterhalb, fünf Säulen ringsum.",
+      "objekte": [
+       {
+        "art": "objekt",
+        "ort": "s_n",
+        "symbol": "saeule"
+       },
+       {
+        "art": "objekt",
+        "ort": "s_wnw",
+        "symbol": "saeule",
+        "rang": "neben"
+       },
+       {
+        "art": "objekt",
+        "ort": "s_ono",
+        "symbol": "saeule",
+        "rang": "neben"
+       },
+       {
+        "art": "objekt",
+        "ort": "s_ssw",
+        "symbol": "saeule",
+        "rang": "neben"
+       },
+       {
+        "art": "objekt",
+        "ort": "s_sso",
+        "symbol": "saeule",
+        "rang": "neben"
+       },
+       {
+        "art": "kegel",
+        "ort": "adina_cm",
+        "richtung": 270,
+        "breite": 60,
+        "r": 500,
+        "mechanik": "Perilous Pulse"
+       },
+       {
+        "art": "beschriftung",
+        "ort": {
+         "x": 15450,
+         "y": -1650
+        },
+        "text": "Kegel: zum Tank",
+        "rang": "neben"
+       },
+       {
+        "art": "objekt",
+        "ort": {
+         "x": 14906,
+         "y": -2150
+        },
+        "symbol": "mine",
+        "mechanik": "Mines",
+        "text": "Mine: nicht betreten",
+        "rang": "neben"
+       },
+       {
+        "art": "objekt",
+        "ort": {
+         "x": 15080,
+         "y": -2250
+        },
+        "symbol": "mine",
+        "mechanik": "Mines",
+        "rang": "neben"
+       },
+       {
+        "art": "warnung",
+        "ort": {
+         "x": 15300,
+         "y": -1100
+        },
+        "mechanik": "Eye",
+        "text": "Auge: wegdrehen"
+       },
+       {
+        "art": "kreis",
+        "ort": "adina_cm",
+        "mechanik": "Boulder",
+        "text": "Felsbrocken: hinter Säule",
+        "boden": "warnung",
+        "r": 250,
+        "r_ende": 1100
+       },
+       {
+        "art": "boss",
+        "ort": "adina_cm",
+        "text": "Adina"
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_4_cm",
+        "text": "DPS, Heiler"
+       },
+       {
+        "art": "spieler",
+        "ort": "tank_4_cm",
+        "text": "Tank"
+       },
+       {
+        "art": "spieler",
+        "ort": "saeule_du",
+        "text": "Säulen-Träger"
+       }
+      ]
+     },
+     "was": "Zerstörte Säulen nehmen ihr Feld mit, die Insel wird kleiner."
+    }
+   }
+  }
+ ],
+ "mechanik_liste": [
+  {
+   "id": "saeule",
+   "name": "Säule setzen",
+   "karten": [
+    "Slctd.Pillar"
+   ],
+   "symbol": "saeule",
+   "zuordnung": {
+    "rollen": {
+     "saeule": null,
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "p1",
+     "p2",
+     "p3",
+     "p4"
+    ]
+   },
+   "szene": {
+    "dauer": 11000,
+    "zeitachse": {
+     "start": 11958
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "cardinal-adina",
+      "groesse": "klein",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "adina"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "zeige_weg": true,
+      "nur_in": [
+       "richtig"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "auswahl_n"
+       },
+       {
+        "t": 3000,
+        "ort": "saeule_n"
+       },
+       {
+        "t": 5800,
+        "ort": "saeule_n"
+       },
+       {
+        "t": 7600,
+        "ort": "gruppe_1"
+       }
+      ]
+     },
+     {
+      "id": "du_bleibt",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "zeige_weg": true,
+      "nur_in": [
+       "falsch"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "auswahl_n"
+       },
+       {
+        "t": 3000,
+        "ort": "saeule_n"
+       }
+      ]
+     },
+     {
+      "id": "traeger_ono",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "auswahl_ono"
+       },
+       {
+        "t": 3000,
+        "ort": "saeule_ono"
+       },
+       {
+        "t": 5800,
+        "ort": "saeule_ono"
+       },
+       {
+        "t": 7600,
+        "ort": "auswahl_ono"
+       }
+      ]
+     },
+     {
+      "id": "traeger_sso",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "auswahl_sso"
+       },
+       {
+        "t": 3000,
+        "ort": "saeule_sso"
+       },
+       {
+        "t": 5800,
+        "ort": "saeule_sso"
+       },
+       {
+        "t": 7600,
+        "ort": "auswahl_sso"
+       }
+      ]
+     },
+     {
+      "id": "traeger_ssw",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "auswahl_ssw"
+       },
+       {
+        "t": 3000,
+        "ort": "saeule_ssw"
+       },
+       {
+        "t": 5800,
+        "ort": "saeule_ssw"
+       },
+       {
+        "t": 7600,
+        "ort": "auswahl_ssw"
+       }
+      ]
+     },
+     {
+      "id": "traeger_wnw",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "auswahl_wnw"
+       },
+       {
+        "t": 3000,
+        "ort": "saeule_wnw"
+       },
+       {
+        "t": 5800,
+        "ort": "saeule_wnw"
+       },
+       {
+        "t": 7600,
+        "ort": "auswahl_wnw"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "kreis_du",
+      "art": "kreis",
+      "mechanik": "Slctd.Pillar",
+      "an": "du",
+      "von": 0,
+      "legende": "Säulen-Kreis",
+      "nur_in": [
+       "richtig"
+      ]
+     },
+     {
+      "id": "kreis_bleibt",
+      "art": "kreis",
+      "mechanik": "Slctd.Pillar",
+      "an": "du_bleibt",
+      "von": 0,
+      "legende": "Säulen-Kreis",
+      "nur_in": [
+       "falsch"
+      ]
+     },
+     {
+      "id": "kreis_ono",
+      "art": "kreis",
+      "mechanik": "Slctd.Pillar",
+      "an": "traeger_ono",
+      "von": 0,
+      "legende": "Säulen-Kreis"
+     },
+     {
+      "id": "kreis_sso",
+      "art": "kreis",
+      "mechanik": "Slctd.Pillar",
+      "an": "traeger_sso",
+      "von": 0,
+      "legende": "Säulen-Kreis"
+     },
+     {
+      "id": "kreis_ssw",
+      "art": "kreis",
+      "mechanik": "Slctd.Pillar",
+      "an": "traeger_ssw",
+      "von": 0,
+      "legende": "Säulen-Kreis"
+     },
+     {
+      "id": "kreis_wnw",
+      "art": "kreis",
+      "mechanik": "Slctd.Pillar",
+      "an": "traeger_wnw",
+      "von": 0,
+      "legende": "Säulen-Kreis"
+     },
+     {
+      "id": "warnung_n",
+      "art": "kreis",
+      "mechanik": "Slctd.Pillar",
+      "ort": "saeule_n",
+      "von": 6000,
+      "bis": 8000,
+      "r": 80,
+      "boden": "warnung",
+      "legende": "Säule kommt",
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Top-Replay: 2,0 s Warnkreis r 80 (wie Adina.cs). Er liegt, wo der Kreis liegen blieb."
+      }
+     },
+     {
+      "id": "warnung_ono",
+      "art": "kreis",
+      "mechanik": "Slctd.Pillar",
+      "ort": "saeule_ono",
+      "von": 6000,
+      "bis": 8000,
+      "r": 80,
+      "boden": "warnung",
+      "legende": "Säule kommt",
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Top-Replay: 2,0 s Warnkreis r 80 (wie Adina.cs). Er liegt, wo der Kreis liegen blieb."
+      }
+     },
+     {
+      "id": "warnung_sso",
+      "art": "kreis",
+      "mechanik": "Slctd.Pillar",
+      "ort": "saeule_sso",
+      "von": 6000,
+      "bis": 8000,
+      "r": 80,
+      "boden": "warnung",
+      "legende": "Säule kommt",
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Top-Replay: 2,0 s Warnkreis r 80 (wie Adina.cs). Er liegt, wo der Kreis liegen blieb."
+      }
+     },
+     {
+      "id": "warnung_ssw",
+      "art": "kreis",
+      "mechanik": "Slctd.Pillar",
+      "ort": "saeule_ssw",
+      "von": 6000,
+      "bis": 8000,
+      "r": 80,
+      "boden": "warnung",
+      "legende": "Säule kommt",
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Top-Replay: 2,0 s Warnkreis r 80 (wie Adina.cs). Er liegt, wo der Kreis liegen blieb."
+      }
+     },
+     {
+      "id": "warnung_wnw",
+      "art": "kreis",
+      "mechanik": "Slctd.Pillar",
+      "ort": "saeule_wnw",
+      "von": 6000,
+      "bis": 8000,
+      "r": 80,
+      "boden": "warnung",
+      "legende": "Säule kommt",
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Top-Replay: 2,0 s Warnkreis r 80 (wie Adina.cs). Er liegt, wo der Kreis liegen blieb."
+      }
+     },
+     {
+      "id": "welle_n",
+      "art": "welle",
+      "mechanik": "Slctd.Pillar",
+      "ort": "saeule_n",
+      "von": 8000,
+      "bis": 9333,
+      "r": 220,
+      "legende": "Schockwelle",
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Elite Insights: Beim Auftauchen der Säule läuft 1,33 s eine Schockwelle bis Radius 220 (Adina.cs)."
+      },
+      "material": "stein"
+     },
+     {
+      "id": "saeule_n",
+      "art": "marke",
+      "symbol": "saeule",
+      "mechanik": "Slctd.Pillar",
+      "ort": "saeule_n",
+      "von": 8000,
+      "legende": "Säule"
+     },
+     {
+      "id": "welle_ono",
+      "art": "welle",
+      "mechanik": "Slctd.Pillar",
+      "ort": "saeule_ono",
+      "von": 8000,
+      "bis": 9333,
+      "r": 220,
+      "legende": "Schockwelle",
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Elite Insights: Beim Auftauchen der Säule läuft 1,33 s eine Schockwelle bis Radius 220 (Adina.cs)."
+      },
+      "material": "stein"
+     },
+     {
+      "id": "saeule_ono",
+      "art": "marke",
+      "symbol": "saeule",
+      "mechanik": "Slctd.Pillar",
+      "ort": "saeule_ono",
+      "von": 8000,
+      "legende": "Säule"
+     },
+     {
+      "id": "welle_sso",
+      "art": "welle",
+      "mechanik": "Slctd.Pillar",
+      "ort": "saeule_sso",
+      "von": 8000,
+      "bis": 9333,
+      "r": 220,
+      "legende": "Schockwelle",
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Elite Insights: Beim Auftauchen der Säule läuft 1,33 s eine Schockwelle bis Radius 220 (Adina.cs)."
+      },
+      "material": "stein"
+     },
+     {
+      "id": "saeule_sso",
+      "art": "marke",
+      "symbol": "saeule",
+      "mechanik": "Slctd.Pillar",
+      "ort": "saeule_sso",
+      "von": 8000,
+      "legende": "Säule"
+     },
+     {
+      "id": "welle_ssw",
+      "art": "welle",
+      "mechanik": "Slctd.Pillar",
+      "ort": "saeule_ssw",
+      "von": 8000,
+      "bis": 9333,
+      "r": 220,
+      "legende": "Schockwelle",
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Elite Insights: Beim Auftauchen der Säule läuft 1,33 s eine Schockwelle bis Radius 220 (Adina.cs)."
+      },
+      "material": "stein"
+     },
+     {
+      "id": "saeule_ssw",
+      "art": "marke",
+      "symbol": "saeule",
+      "mechanik": "Slctd.Pillar",
+      "ort": "saeule_ssw",
+      "von": 8000,
+      "legende": "Säule"
+     },
+     {
+      "id": "welle_wnw",
+      "art": "welle",
+      "mechanik": "Slctd.Pillar",
+      "ort": "saeule_wnw",
+      "von": 8000,
+      "bis": 9333,
+      "r": 220,
+      "legende": "Schockwelle",
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Elite Insights: Beim Auftauchen der Säule läuft 1,33 s eine Schockwelle bis Radius 220 (Adina.cs)."
+      },
+      "material": "stein"
+     },
+     {
+      "id": "saeule_wnw",
+      "art": "marke",
+      "symbol": "saeule",
+      "mechanik": "Slctd.Pillar",
+      "ort": "saeule_wnw",
+      "von": 8000,
+      "legende": "Säule"
+     },
+     {
+      "art": "ziel",
+      "id": "ziel_saeulenplatz",
+      "ort": "saeule_n",
+      "von": 0,
+      "bis": 3000,
+      "beispiel": true
+     },
+     {
+      "id": "tot",
+      "art": "marke",
+      "symbol": "tot",
+      "legende": "Tot",
+      "mechanik": "Slctd.Pillar",
+      "an": "du_bleibt",
+      "von": 8000,
+      "beispiel": true,
+      "nur_in": [
+       "falsch"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "kreis",
+      "t": 0,
+      "bild": 2000,
+      "ansage": "Kreis unter dir",
+      "text": "Lauf mit dem Kreis zu deinem Säulenplatz.",
+      "befehl": "Lauf zu deinem Säulenplatz."
+     },
+     {
+      "id": "warten",
+      "t": 3000,
+      "ansage": "Am Platz stehen bleiben",
+      "text": "Bleib stehen, bis der Kreis gleich liegen bleibt.",
+      "nur_in": [
+       "richtig"
+      ],
+      "befehl": "Bleib auf dem Platz stehen."
+     },
+     {
+      "id": "runter",
+      "t": 6000,
+      "bild": 7000,
+      "ansage": "Runter vom Kreis",
+      "text": "Geh sofort zur Gruppe zurück, die Säule kommt.",
+      "nur_in": [
+       "richtig"
+      ],
+      "befehl": "Geh vom Kreis herunter."
+     },
+     {
+      "id": "steht",
+      "t": 8000,
+      "bild": 8700,
+      "ansage": "Säule steht",
+      "text": "Merk dir den Platz: Dahinter stehst du beim Felsbrocken.",
+      "nur_in": [
+       "richtig"
+      ],
+      "befehl": "Merk dir deinen Säulenplatz."
+     },
+     {
+      "id": "bleiben",
+      "t": 6000,
+      "bild": 7000,
+      "ansage": "Auf dem Kreis bleiben",
+      "text": "Bleib nicht auf dem Kreis, wenn er liegen bleibt.",
+      "nur_in": [
+       "falsch"
+      ],
+      "befehl": "Geh vom Kreis herunter."
+     },
+     {
+      "id": "getroffen",
+      "t": 8000,
+      "bild": 8700,
+      "ansage": "Säule trifft dich",
+      "text": "Merk dir: Wer beim Auftauchen darauf steht, stirbt.",
+      "nur_in": [
+       "falsch"
+      ],
+      "befehl": "Geh vor dem Auftauchen vom Kreis."
+     }
+    ],
+    "varianten": [
+     {
+      "id": "richtig",
+      "art": "richtig",
+      "name": "Platz, dann runter"
+     },
+     {
+      "id": "falsch",
+      "art": "falsch",
+      "name": "Auf dem Kreis bleiben"
+     }
+    ]
+   }
+  },
+  {
+   "id": "felsbrocken",
+   "name": "Auge und Felsbrocken",
+   "karten": [
+    "Eye",
+    "R.Blind",
+    "Boulder"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "tank": null,
+     "heiler": null
+    },
+    "schritte": [
+     "p1",
+     "p2",
+     "p3",
+     "p4"
+    ]
+   },
+   "szene": {
+    "dauer": 10100,
+    "zeitachse": {
+     "start": 26799
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "cardinal-adina",
+      "groesse": "klein",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "adina"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "zeige_weg": true,
+      "nur_in": [
+       "richtig"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_1",
+        "blick": "hinter_n"
+       },
+       {
+        "t": 1500,
+        "ort": "gruppe_1"
+       },
+       {
+        "t": 3500,
+        "ort": "hinter_n"
+       }
+      ]
+     },
+     {
+      "id": "du_frei",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L1",
+      "nur_in": [
+       "falsch"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_1"
+       }
+      ]
+     },
+     {
+      "id": "paar_ono",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_1"
+       },
+       {
+        "t": 1000,
+        "ort": "gruppe_1"
+       },
+       {
+        "t": 4000,
+        "ort": "hinter_ono"
+       }
+      ]
+     },
+     {
+      "id": "paar_sso",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_1"
+       },
+       {
+        "t": 1000,
+        "ort": "gruppe_1"
+       },
+       {
+        "t": 4000,
+        "ort": "hinter_sso"
+       }
+      ]
+     },
+     {
+      "id": "paar_ssw",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_1"
+       },
+       {
+        "t": 1000,
+        "ort": "gruppe_1"
+       },
+       {
+        "t": 4000,
+        "ort": "hinter_ssw"
+       }
+      ]
+     },
+     {
+      "id": "paar_wnw",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_1"
+       },
+       {
+        "t": 1000,
+        "ort": "gruppe_1"
+       },
+       {
+        "t": 4000,
+        "ort": "hinter_wnw"
+       }
+      ]
+     },
+     {
+      "id": "saeule_n",
+      "art": "objekt",
+      "symbol": "saeule",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "saeule_n"
+       }
+      ],
+      "legende": "Säule"
+     },
+     {
+      "id": "saeule_ono",
+      "art": "objekt",
+      "symbol": "saeule",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "saeule_ono"
+       }
+      ],
+      "legende": "Säule"
+     },
+     {
+      "id": "saeule_sso",
+      "art": "objekt",
+      "symbol": "saeule",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "saeule_sso"
+       }
+      ],
+      "legende": "Säule"
+     },
+     {
+      "id": "saeule_ssw",
+      "art": "objekt",
+      "symbol": "saeule",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "saeule_ssw"
+       }
+      ],
+      "legende": "Säule"
+     },
+     {
+      "id": "saeule_wnw",
+      "art": "objekt",
+      "symbol": "saeule",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "saeule_wnw"
+       }
+      ],
+      "legende": "Säule"
+     },
+     {
+      "id": "partner_n",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_1"
+       },
+       {
+        "t": 1000,
+        "ort": "gruppe_1"
+       },
+       {
+        "t": 4000,
+        "ort": "partner_n"
+       }
+      ]
+     },
+     {
+      "id": "partner_ono",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_1"
+       },
+       {
+        "t": 1000,
+        "ort": "gruppe_1"
+       },
+       {
+        "t": 4000,
+        "ort": "partner_ono"
+       }
+      ]
+     },
+     {
+      "id": "partner_sso",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_1"
+       },
+       {
+        "t": 1000,
+        "ort": "gruppe_1"
+       },
+       {
+        "t": 4000,
+        "ort": "partner_sso"
+       }
+      ]
+     },
+     {
+      "id": "partner_ssw",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_1"
+       },
+       {
+        "t": 1000,
+        "ort": "gruppe_1"
+       },
+       {
+        "t": 4000,
+        "ort": "partner_ssw"
+       }
+      ]
+     },
+     {
+      "id": "partner_wnw",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_1"
+       },
+       {
+        "t": 1000,
+        "ort": "gruppe_1"
+       },
+       {
+        "t": 4000,
+        "ort": "partner_wnw"
+       }
+      ]
+     },
+     {
+      "id": "brocken_du",
+      "art": "objekt",
+      "symbol": "kugel",
+      "groesse": "klein",
+      "legende": "Felsbrocken",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 8247,
+        "ort": "adina"
+       },
+       {
+        "t": 8573,
+        "ort": "saeule_n",
+        "art": "flug"
+       }
+      ],
+      "von": 8247,
+      "bis": 8573,
+      "flugbahn": true,
+      "nur_in": [
+       "richtig"
+      ]
+     },
+     {
+      "id": "brocken_partner_n",
+      "art": "objekt",
+      "symbol": "kugel",
+      "groesse": "klein",
+      "legende": "Felsbrocken",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 8339,
+        "ort": "adina"
+       },
+       {
+        "t": 8573,
+        "ort": "saeule_n",
+        "art": "flug"
+       }
+      ],
+      "von": 8339,
+      "bis": 8573,
+      "flugbahn": true
+     },
+     {
+      "id": "brocken_paar_ono",
+      "art": "objekt",
+      "symbol": "kugel",
+      "groesse": "klein",
+      "legende": "Felsbrocken",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 8405,
+        "ort": "adina"
+       },
+       {
+        "t": 8691,
+        "ort": "saeule_ono",
+        "art": "flug"
+       }
+      ],
+      "von": 8405,
+      "bis": 8691,
+      "flugbahn": true
+     },
+     {
+      "id": "brocken_partner_ono",
+      "art": "objekt",
+      "symbol": "kugel",
+      "groesse": "klein",
+      "legende": "Felsbrocken",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 8499,
+        "ort": "adina"
+       },
+       {
+        "t": 8777,
+        "ort": "saeule_ono",
+        "art": "flug"
+       }
+      ],
+      "von": 8499,
+      "bis": 8777,
+      "flugbahn": true
+     },
+     {
+      "id": "brocken_paar_sso",
+      "art": "objekt",
+      "symbol": "kugel",
+      "groesse": "klein",
+      "legende": "Felsbrocken",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 8573,
+        "ort": "adina"
+       },
+       {
+        "t": 8845,
+        "ort": "saeule_sso",
+        "art": "flug"
+       }
+      ],
+      "von": 8573,
+      "bis": 8845,
+      "flugbahn": true
+     },
+     {
+      "id": "brocken_partner_sso",
+      "art": "objekt",
+      "symbol": "kugel",
+      "groesse": "klein",
+      "legende": "Felsbrocken",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 8651,
+        "ort": "adina"
+       },
+       {
+        "t": 8905,
+        "ort": "saeule_sso",
+        "art": "flug"
+       }
+      ],
+      "von": 8651,
+      "bis": 8905,
+      "flugbahn": true
+     },
+     {
+      "id": "brocken_paar_ssw",
+      "art": "objekt",
+      "symbol": "kugel",
+      "groesse": "klein",
+      "legende": "Felsbrocken",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 8737,
+        "ort": "adina"
+       },
+       {
+        "t": 9029,
+        "ort": "saeule_ssw",
+        "art": "flug"
+       }
+      ],
+      "von": 8737,
+      "bis": 9029,
+      "flugbahn": true
+     },
+     {
+      "id": "brocken_partner_ssw",
+      "art": "objekt",
+      "symbol": "kugel",
+      "groesse": "klein",
+      "legende": "Felsbrocken",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 8811,
+        "ort": "adina"
+       },
+       {
+        "t": 9091,
+        "ort": "saeule_ssw",
+        "art": "flug"
+       }
+      ],
+      "von": 8811,
+      "bis": 9091,
+      "flugbahn": true
+     },
+     {
+      "id": "brocken_paar_wnw",
+      "art": "objekt",
+      "symbol": "kugel",
+      "groesse": "klein",
+      "legende": "Felsbrocken",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 8905,
+        "ort": "adina"
+       },
+       {
+        "t": 9185,
+        "ort": "saeule_wnw",
+        "art": "flug"
+       }
+      ],
+      "von": 8905,
+      "bis": 9185,
+      "flugbahn": true
+     },
+     {
+      "id": "brocken_partner_wnw",
+      "art": "objekt",
+      "symbol": "kugel",
+      "groesse": "klein",
+      "legende": "Felsbrocken",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 8961,
+        "ort": "adina"
+       },
+       {
+        "t": 9185,
+        "ort": "saeule_wnw",
+        "art": "flug"
+       }
+      ],
+      "von": 8961,
+      "bis": 9185,
+      "flugbahn": true
+     },
+     {
+      "id": "brocken_frei",
+      "art": "objekt",
+      "symbol": "kugel",
+      "groesse": "klein",
+      "legende": "Felsbrocken",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 8247,
+        "ort": "adina"
+       },
+       {
+        "t": 8573,
+        "ort": "gruppe_1",
+        "art": "flug"
+       }
+      ],
+      "von": 8247,
+      "bis": 8573,
+      "flugbahn": true,
+      "flugziel": "du_frei",
+      "nur_in": [
+       "falsch"
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "auge",
+      "art": "marke",
+      "symbol": "auge",
+      "mechanik": "Eye",
+      "an": "boss",
+      "von": 0,
+      "bis": 2000,
+      "legende": "Auge: dreh dich weg",
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Eigene Logs: Diamond Palisade liegt 2,0 s auf Adina (Median, 34 Fälle)."
+      }
+     },
+     {
+      "id": "brocken",
+      "art": "kreis",
+      "mechanik": "Boulder",
+      "ort": "adina",
+      "von": 3815,
+      "r": 50,
+      "r_ende": 1100,
+      "boden": "warnung",
+      "legende": "Felsbrocken",
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Elite Insights: Der Kreis um Adina wächst in 4,6 s bis Radius 1100 (Adina.cs)."
+      }
+     },
+     {
+      "art": "ziel",
+      "id": "ziel_hinter",
+      "ort": "hinter_n",
+      "von": 2000,
+      "bis": 3815,
+      "beispiel": true,
+      "nur_in": [
+       "richtig"
+      ]
+     },
+     {
+      "id": "down",
+      "art": "marke",
+      "symbol": "niedergeschlagen",
+      "legende": "Niedergeschlagen",
+      "mechanik": "Boulder",
+      "an": "du_frei",
+      "von": 8573,
+      "beispiel": true,
+      "nur_in": [
+       "falsch"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "auge",
+      "t": 0,
+      "bild": 1000,
+      "ansage": "Auge über Adina",
+      "text": "Dreh dich sofort von Adina weg.",
+      "befehl": "Dreh dich von Adina weg."
+     },
+     {
+      "id": "hinter",
+      "t": 2000,
+      "bild": 3500,
+      "ansage": "Hinter deine Säule",
+      "text": "Lauf mit einem Partner hinter deine Säule.",
+      "nur_in": [
+       "richtig"
+      ],
+      "befehl": "Geh hinter deine Säule."
+     },
+     {
+      "id": "fliegen",
+      "t": 3815,
+      "bild": 8400,
+      "ansage": "Felsbrocken fliegen",
+      "text": "Bleib hinter der Säule, bis alle Brocken gelandet sind.",
+      "nur_in": [
+       "richtig"
+      ],
+      "befehl": "Bleib hinter der Säule."
+     },
+     {
+      "id": "frei",
+      "t": 2000,
+      "bild": 3500,
+      "ansage": "Neben Adina bleiben",
+      "text": "Bleib nicht ohne Säule neben Adina stehen.",
+      "nur_in": [
+       "falsch"
+      ],
+      "befehl": "Geh hinter eine Säule."
+     },
+     {
+      "id": "trifft",
+      "t": 3815,
+      "bild": 8400,
+      "ansage": "Brocken fliegt auf dich",
+      "text": "Steh nie ohne Säule, der Brocken fliegt direkt auf dich.",
+      "nur_in": [
+       "falsch"
+      ],
+      "befehl": "Stell dich hinter deine Säule."
+     },
+     {
+      "id": "down",
+      "t": 8573,
+      "bild": 8700,
+      "ansage": "Brocken trifft dich",
+      "text": "Merk dir: Ohne Säule vor dir gehst du down.",
+      "nur_in": [
+       "falsch"
+      ],
+      "befehl": "Stell dich hinter deine Säule."
+     }
+    ],
+    "varianten": [
+     {
+      "id": "richtig",
+      "art": "richtig",
+      "name": "Hinter der Säule"
+     },
+     {
+      "id": "falsch",
+      "art": "falsch",
+      "name": "Ohne Säule"
+     }
+    ]
+   }
+  },
+  {
+   "id": "minen",
+   "name": "Hinter Adina bleiben",
+   "karten": [
+    "Perilous Pulse",
+    "Mines"
+   ],
+   "symbol": "mine",
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "tank": null,
+     "heiler": null
+    },
+    "schritte": [
+     "p1",
+     "p2",
+     "p3",
+     "p4"
+    ]
+   },
+   "szene": {
+    "dauer": 9000,
+    "zeitachse": {
+     "start": 12334,
+     "raffung": [
+      {
+       "von": 4000,
+       "bis": 6000,
+       "faktor": 4.396
+      }
+     ]
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "cardinal-adina",
+      "groesse": "klein",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "adina"
+       }
+      ]
+     },
+     {
+      "id": "tank",
+      "art": "spieler",
+      "text": "Tank",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "tank_minen"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "nur_in": [
+       "richtig"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_minen"
+       }
+      ]
+     },
+     {
+      "id": "du_unten",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "nur_in": [
+       "falsch"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mine_6"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "mine_1",
+      "art": "marke",
+      "symbol": "mine",
+      "mechanik": "Mines",
+      "ort": "mine_1",
+      "von": 6184,
+      "legende": "Mine"
+     },
+     {
+      "id": "mine_2",
+      "art": "marke",
+      "symbol": "mine",
+      "mechanik": "Mines",
+      "ort": "mine_2",
+      "von": 6254,
+      "legende": "Mine"
+     },
+     {
+      "id": "mine_3",
+      "art": "marke",
+      "symbol": "mine",
+      "mechanik": "Mines",
+      "ort": "mine_3",
+      "von": 6322,
+      "legende": "Mine"
+     },
+     {
+      "id": "mine_4",
+      "art": "marke",
+      "symbol": "mine",
+      "mechanik": "Mines",
+      "ort": "mine_4",
+      "von": 6322,
+      "legende": "Mine"
+     },
+     {
+      "id": "mine_5",
+      "art": "marke",
+      "symbol": "mine",
+      "mechanik": "Mines",
+      "ort": "mine_5",
+      "von": 6420,
+      "legende": "Mine"
+     },
+     {
+      "id": "mine_6",
+      "art": "marke",
+      "symbol": "mine",
+      "mechanik": "Mines",
+      "ort": "mine_6",
+      "von": 6420,
+      "legende": "Mine"
+     },
+     {
+      "id": "mine_7",
+      "art": "marke",
+      "symbol": "mine",
+      "mechanik": "Mines",
+      "ort": "mine_7",
+      "von": 6486,
+      "legende": "Mine"
+     },
+     {
+      "id": "mine_8",
+      "art": "marke",
+      "symbol": "mine",
+      "mechanik": "Mines",
+      "ort": "mine_8",
+      "von": 6486,
+      "legende": "Mine"
+     },
+     {
+      "id": "mine_9",
+      "art": "marke",
+      "symbol": "mine",
+      "mechanik": "Mines",
+      "ort": "mine_9",
+      "von": 6486,
+      "legende": "Mine"
+     },
+     {
+      "id": "mine_10",
+      "art": "marke",
+      "symbol": "mine",
+      "mechanik": "Mines",
+      "ort": "mine_10",
+      "von": 6556,
+      "legende": "Mine"
+     },
+     {
+      "id": "mine_11",
+      "art": "marke",
+      "symbol": "mine",
+      "mechanik": "Mines",
+      "ort": "mine_11",
+      "von": 6556,
+      "legende": "Mine"
+     },
+     {
+      "id": "mine_12",
+      "art": "marke",
+      "symbol": "mine",
+      "mechanik": "Mines",
+      "ort": "mine_12",
+      "von": 6556,
+      "legende": "Mine"
+     },
+     {
+      "id": "mine_13",
+      "art": "marke",
+      "symbol": "mine",
+      "mechanik": "Mines",
+      "ort": "mine_13",
+      "von": 6624,
+      "legende": "Mine"
+     },
+     {
+      "id": "mine_14",
+      "art": "marke",
+      "symbol": "mine",
+      "mechanik": "Mines",
+      "ort": "mine_14",
+      "von": 6624,
+      "legende": "Mine"
+     },
+     {
+      "id": "mine_15",
+      "art": "marke",
+      "symbol": "mine",
+      "mechanik": "Mines",
+      "ort": "mine_15",
+      "von": 6624,
+      "legende": "Mine"
+     },
+     {
+      "id": "mine_16",
+      "art": "marke",
+      "symbol": "mine",
+      "mechanik": "Mines",
+      "ort": "mine_16",
+      "von": 6658,
+      "legende": "Mine"
+     },
+     {
+      "id": "mine_17",
+      "art": "marke",
+      "symbol": "mine",
+      "mechanik": "Mines",
+      "ort": "mine_17",
+      "von": 6692,
+      "legende": "Mine"
+     },
+     {
+      "id": "mine_18",
+      "art": "marke",
+      "symbol": "mine",
+      "mechanik": "Mines",
+      "ort": "mine_18",
+      "von": 6692,
+      "legende": "Mine"
+     },
+     {
+      "id": "mine_19",
+      "art": "marke",
+      "symbol": "mine",
+      "mechanik": "Mines",
+      "ort": "mine_19",
+      "von": 6692,
+      "legende": "Mine"
+     },
+     {
+      "id": "mine_20",
+      "art": "marke",
+      "symbol": "mine",
+      "mechanik": "Mines",
+      "ort": "mine_20",
+      "von": 6692,
+      "legende": "Mine"
+     },
+     {
+      "id": "mine_21",
+      "art": "marke",
+      "symbol": "mine",
+      "mechanik": "Mines",
+      "ort": "mine_21",
+      "von": 6724,
+      "legende": "Mine"
+     },
+     {
+      "id": "mine_22",
+      "art": "marke",
+      "symbol": "mine",
+      "mechanik": "Mines",
+      "ort": "mine_22",
+      "von": 6756,
+      "legende": "Mine"
+     },
+     {
+      "id": "mine_23",
+      "art": "marke",
+      "symbol": "mine",
+      "mechanik": "Mines",
+      "ort": "mine_23",
+      "von": 6756,
+      "legende": "Mine"
+     },
+     {
+      "id": "mine_24",
+      "art": "marke",
+      "symbol": "mine",
+      "mechanik": "Mines",
+      "ort": "mine_24",
+      "von": 6756,
+      "legende": "Mine"
+     },
+     {
+      "id": "mine_25",
+      "art": "marke",
+      "symbol": "mine",
+      "mechanik": "Mines",
+      "ort": "mine_25",
+      "von": 6756,
+      "legende": "Mine"
+     },
+     {
+      "id": "mine_26",
+      "art": "marke",
+      "symbol": "mine",
+      "mechanik": "Mines",
+      "ort": "mine_26",
+      "von": 6822,
+      "legende": "Mine"
+     },
+     {
+      "id": "mine_27",
+      "art": "marke",
+      "symbol": "mine",
+      "mechanik": "Mines",
+      "ort": "mine_27",
+      "von": 6854,
+      "legende": "Mine"
+     },
+     {
+      "id": "getroffen",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "Mines",
+      "an": "du_unten",
+      "von": 6420,
+      "nur_in": [
+       "falsch"
+      ],
+      "beleg": {
+       "quelle": "Q5",
+       "satz": "Wiki: Minen explodieren, sobald man sie berührt."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "kegel",
+      "t": 0,
+      "bild": 2000,
+      "ansage": "Nur der Tank vorn",
+      "text": "Bleib hinter Adina im Norden, nur der Tank steht vor ihr.",
+      "nur_in": [
+       "richtig"
+      ],
+      "befehl": "Bleib hinter Adina im Norden."
+     },
+     {
+      "id": "minen",
+      "t": 4000,
+      "bild": 8000,
+      "ansage": "Minen hinter dem Tank",
+      "text": "Merk dir: Die Minen entstehen nur südlich von Adina.",
+      "nur_in": [
+       "richtig"
+      ],
+      "befehl": "Bleib im Norden, weg von den Minen."
+     },
+     {
+      "id": "unten",
+      "t": 0,
+      "bild": 2000,
+      "ansage": "Südlich von Adina stehen",
+      "text": "Stell dich nie südlich von Adina neben den Tank.",
+      "nur_in": [
+       "falsch"
+      ],
+      "befehl": "Geh hinter Adina in den Norden."
+     },
+     {
+      "id": "minen_unten",
+      "t": 4000,
+      "bild": 8000,
+      "ansage": "Minen um dich herum",
+      "text": "Merk dir: Die Mine unter dir explodiert sofort.",
+      "nur_in": [
+       "falsch"
+      ],
+      "befehl": "Stell dich hinter Adina im Norden auf."
+     }
+    ],
+    "varianten": [
+     {
+      "id": "richtig",
+      "art": "richtig",
+      "name": "Oberhalb von Adina"
+     },
+     {
+      "id": "falsch",
+      "art": "falsch",
+      "name": "Unter Adina"
+     }
+    ],
+    "ausschnitt": [
+     14155,
+     -2690,
+     16125,
+     -1190
+    ]
+   }
+  },
+  {
+   "id": "sandwand",
+   "name": "Sandwand",
+   "karten": [
+    "S.Thrower"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "tank": null,
+     "heiler": null
+    },
+    "schritte": [
+     "split1",
+     "split2",
+     "split3"
+    ]
+   },
+   "szene": {
+    "dauer": 14000,
+    "zeitachse": {
+     "start": 42586
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "cardinal-adina",
+      "groesse": "klein",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "adina"
+       }
+      ]
+     },
+     {
+      "id": "gruppe_eigen",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sw_eigen_0"
+       },
+       {
+        "t": 1000,
+        "ort": "sw_eigen_1"
+       },
+       {
+        "t": 2000,
+        "ort": "sw_eigen_2"
+       },
+       {
+        "t": 3000,
+        "ort": "sw_eigen_3"
+       },
+       {
+        "t": 4000,
+        "ort": "sw_eigen_4"
+       },
+       {
+        "t": 5000,
+        "ort": "sw_eigen_5"
+       },
+       {
+        "t": 6000,
+        "ort": "sw_eigen_6"
+       },
+       {
+        "t": 7000,
+        "ort": "sw_eigen_7"
+       },
+       {
+        "t": 8000,
+        "ort": "sw_eigen_8"
+       },
+       {
+        "t": 9000,
+        "ort": "sw_eigen_9"
+       },
+       {
+        "t": 10000,
+        "ort": "sw_eigen_10"
+       },
+       {
+        "t": 11000,
+        "ort": "sw_eigen_11"
+       },
+       {
+        "t": 12000,
+        "ort": "sw_eigen_12"
+       },
+       {
+        "t": 13000,
+        "ort": "sw_eigen_13"
+       },
+       {
+        "t": 14000,
+        "ort": "sw_eigen_14"
+       }
+      ]
+     },
+     {
+      "id": "gruppe_andere",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sw_andere_0"
+       },
+       {
+        "t": 1000,
+        "ort": "sw_andere_1"
+       },
+       {
+        "t": 2000,
+        "ort": "sw_andere_2"
+       },
+       {
+        "t": 3000,
+        "ort": "sw_andere_3"
+       },
+       {
+        "t": 4000,
+        "ort": "sw_andere_4"
+       },
+       {
+        "t": 5000,
+        "ort": "sw_andere_5"
+       },
+       {
+        "t": 6000,
+        "ort": "sw_andere_6"
+       },
+       {
+        "t": 7000,
+        "ort": "sw_andere_7"
+       },
+       {
+        "t": 8000,
+        "ort": "sw_andere_8"
+       },
+       {
+        "t": 9000,
+        "ort": "sw_andere_9"
+       },
+       {
+        "t": 10000,
+        "ort": "sw_andere_10"
+       },
+       {
+        "t": 11000,
+        "ort": "sw_andere_11"
+       },
+       {
+        "t": 12000,
+        "ort": "sw_andere_12"
+       },
+       {
+        "t": 13000,
+        "ort": "sw_andere_13"
+       },
+       {
+        "t": 14000,
+        "ort": "sw_andere_14"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sw_du_0"
+       },
+       {
+        "t": 1000,
+        "ort": "sw_du_1"
+       },
+       {
+        "t": 2000,
+        "ort": "sw_du_2"
+       },
+       {
+        "t": 3000,
+        "ort": "sw_du_3"
+       },
+       {
+        "t": 4000,
+        "ort": "sw_du_4"
+       },
+       {
+        "t": 5000,
+        "ort": "sw_du_5"
+       },
+       {
+        "t": 6000,
+        "ort": "sw_du_6"
+       },
+       {
+        "t": 7000,
+        "ort": "sw_du_7"
+       },
+       {
+        "t": 8000,
+        "ort": "sw_du_8"
+       },
+       {
+        "t": 9000,
+        "ort": "sw_du_9"
+       },
+       {
+        "t": 10000,
+        "ort": "sw_du_10"
+       },
+       {
+        "t": 11000,
+        "ort": "sw_du_11"
+       },
+       {
+        "t": 12000,
+        "ort": "sw_du_12"
+       },
+       {
+        "t": 13000,
+        "ort": "sw_du_13"
+       },
+       {
+        "t": 14000,
+        "ort": "sw_du_14"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "warnung_n",
+      "art": "strahl",
+      "mechanik": "S.Thrower",
+      "ort": "adina",
+      "nach": "sandwand_n",
+      "von": 0,
+      "bis": 2990,
+      "boden": "warnung",
+      "legende": "Sandwand kommt",
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Adina.cs: Die Arme liegen 2,99 s still bei 90 und 270 Grad als Warnung."
+      }
+     },
+     {
+      "id": "warnung_s",
+      "art": "strahl",
+      "mechanik": "S.Thrower",
+      "ort": "adina",
+      "nach": "sandwand_s",
+      "von": 0,
+      "bis": 2990,
+      "boden": "warnung",
+      "legende": "Sandwand kommt",
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Adina.cs: Die Arme liegen 2,99 s still bei 90 und 270 Grad als Warnung."
+      }
+     },
+     {
+      "id": "wand_n",
+      "art": "strahl",
+      "mechanik": "S.Thrower",
+      "ort": "adina",
+      "nach": "sandwand_n",
+      "von": 2990,
+      "bis": 13400,
+      "dreht": 34.58,
+      "legende": "Sandwand: tödlich",
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Adina.cs: Zwei Arme 1100 x 60 sitzen an Adina. Nach 2,99 s drehen sie bis 13,4 s eine Runde gegen den Uhrzeigersinn. Eigene Logs bestätigen Lage und Richtung."
+      },
+      "material": "sand"
+     },
+     {
+      "id": "wand_s",
+      "art": "strahl",
+      "mechanik": "S.Thrower",
+      "ort": "adina",
+      "nach": "sandwand_s",
+      "von": 2990,
+      "bis": 13400,
+      "dreht": 34.58,
+      "legende": "Sandwand: tödlich",
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Adina.cs: Zwei Arme 1100 x 60 sitzen an Adina. Nach 2,99 s drehen sie bis 13,4 s eine Runde gegen den Uhrzeigersinn. Eigene Logs bestätigen Lage und Richtung."
+      },
+      "material": "sand"
+     }
+    ],
+    "schritte": [
+     {
+      "id": "kommt",
+      "t": 0,
+      "ansage": "Zwei Sandwände",
+      "text": "Verteil dich mit deiner Hälfte zwischen die beiden Wände.",
+      "befehl": "Stell dich zwischen die Wände."
+     },
+     {
+      "id": "drehen",
+      "t": 2990,
+      "ansage": "Die Wände drehen sich",
+      "text": "Geh gegen den Uhrzeigersinn mit, die Wand bleibt hinter dir.",
+      "bild": 6000,
+      "befehl": "Lauf mit der Drehung mit."
+     },
+     {
+      "id": "runde",
+      "t": 9000,
+      "ansage": "Eine volle Runde",
+      "text": "Bleib in Bewegung, bis die Wände weg sind.",
+      "bild": 12000,
+      "befehl": "Bleib in Bewegung."
+     }
+    ]
+   }
+  },
+  {
+   "id": "haende",
+   "name": "Hände zerstören",
+   "karten": [
+    "Curse"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "tank": null,
+     "heiler": null
+    },
+    "schritte": [
+     "split1",
+     "split2",
+     "split3"
+    ]
+   },
+   "szene": {
+    "dauer": 22763,
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "cardinal-adina",
+      "groesse": "klein",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "adina"
+       }
+      ]
+     },
+     {
+      "id": "hand_nw",
+      "art": "add",
+      "text": "Hand of Erosion",
+      "groesse": "klein",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "hand_nw"
+       }
+      ],
+      "quelle": "L2",
+      "nur_in": [
+       "vier"
+      ],
+      "bis": 16504,
+      "legende": "Hand of Erosion",
+      "symbol": "hand",
+      "farbe": "lila"
+     },
+     {
+      "id": "hand_nw_zwei",
+      "art": "add",
+      "text": "Hand of Erosion",
+      "groesse": "klein",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "hand_nw"
+       }
+      ],
+      "quelle": "L2",
+      "nur_in": [
+       "zwei"
+      ],
+      "bis": 2701,
+      "legende": "Hand of Erosion",
+      "symbol": "hand",
+      "farbe": "lila"
+     },
+     {
+      "id": "hand_no",
+      "art": "add",
+      "text": "Hand of Eruption",
+      "groesse": "klein",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "hand_no"
+       }
+      ],
+      "quelle": "L2",
+      "nur_in": [
+       "vier"
+      ],
+      "bis": 21263,
+      "legende": "Hand of Eruption",
+      "symbol": "hand"
+     },
+     {
+      "id": "hand_no_zwei",
+      "art": "add",
+      "text": "Hand of Eruption",
+      "groesse": "klein",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "hand_no"
+       }
+      ],
+      "quelle": "L2",
+      "nur_in": [
+       "zwei"
+      ],
+      "bis": 8001,
+      "legende": "Hand of Eruption",
+      "symbol": "hand"
+     },
+     {
+      "id": "hand_sw",
+      "art": "add",
+      "text": "Hand of Eruption",
+      "groesse": "klein",
+      "nur_in": [
+       "vier"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "hand_sw"
+       }
+      ],
+      "quelle": "L2",
+      "bis": 8824,
+      "legende": "Hand of Eruption",
+      "symbol": "hand"
+     },
+     {
+      "id": "hand_so",
+      "art": "add",
+      "text": "Hand of Erosion",
+      "groesse": "klein",
+      "nur_in": [
+       "vier"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "hand_so"
+       }
+      ],
+      "quelle": "L2",
+      "bis": 4024,
+      "legende": "Hand of Erosion",
+      "symbol": "hand",
+      "farbe": "lila"
+     },
+     {
+      "id": "gruppe_vier",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "nur_in": [
+       "vier"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "h4_se"
+       },
+       {
+        "t": 4024,
+        "ort": "h4_se"
+       },
+       {
+        "t": 6524,
+        "ort": "h4_sw"
+       },
+       {
+        "t": 8824,
+        "ort": "h4_sw"
+       },
+       {
+        "t": 14024,
+        "ort": "h4_nw"
+       },
+       {
+        "t": 16504,
+        "ort": "h4_nw"
+       },
+       {
+        "t": 18804,
+        "ort": "h4_ne"
+       }
+      ]
+     },
+     {
+      "id": "du_vier",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "zeige_weg": true,
+      "nur_in": [
+       "vier"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "h4_se"
+       },
+       {
+        "t": 4024,
+        "ort": "h4_se"
+       },
+       {
+        "t": 6524,
+        "ort": "h4_sw"
+       },
+       {
+        "t": 8824,
+        "ort": "h4_sw"
+       },
+       {
+        "t": 14024,
+        "ort": "h4_nw"
+       },
+       {
+        "t": 16504,
+        "ort": "h4_nw"
+       },
+       {
+        "t": 18804,
+        "ort": "h4_ne"
+       }
+      ]
+     },
+     {
+      "id": "gruppe_zwei",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "nur_in": [
+       "zwei"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "h2_nw"
+       },
+       {
+        "t": 2701,
+        "ort": "h2_nw"
+       },
+       {
+        "t": 5001,
+        "ort": "h2_ne"
+       }
+      ]
+     },
+     {
+      "id": "du_zwei",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "zeige_weg": true,
+      "nur_in": [
+       "zwei"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "h2_nw"
+       },
+       {
+        "t": 2701,
+        "ort": "h2_nw"
+       },
+       {
+        "t": 5001,
+        "ort": "h2_ne"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "art": "ziel",
+      "id": "ziel_zwei_ne",
+      "ort": "h2_ne",
+      "von": 2701,
+      "nur_in": [
+       "zwei"
+      ],
+      "bis": 5001
+     },
+     {
+      "art": "ziel",
+      "id": "ziel_vier_sw",
+      "ort": "h4_sw",
+      "von": 4024,
+      "bis": 6524,
+      "nur_in": [
+       "vier"
+      ],
+      "beispiel": true
+     },
+     {
+      "art": "ziel",
+      "id": "ziel_vier_nw",
+      "ort": "h4_nw",
+      "von": 8824,
+      "bis": 14024,
+      "nur_in": [
+       "vier"
+      ],
+      "beispiel": true
+     },
+     {
+      "art": "ziel",
+      "id": "ziel_vier_ne",
+      "ort": "h4_ne",
+      "von": 16504,
+      "nur_in": [
+       "vier"
+      ],
+      "bis": 18804
+     }
+    ],
+    "schritte": [
+     {
+      "id": "erosion_oben",
+      "t": 0,
+      "ansage": "Erosion oben links",
+      "text": "Zerstör zuerst die Hand of Erosion oben links.",
+      "nur_in": [
+       "zwei"
+      ],
+      "befehl": "Zerstör die Hand oben links."
+     },
+     {
+      "id": "eruption_oben",
+      "t": 2701,
+      "ansage": "Eruption oben rechts",
+      "text": "Lauf mit der Gruppe zur Hand of Eruption oben rechts.",
+      "nur_in": [
+       "zwei"
+      ],
+      "befehl": "Lauf zur Hand oben rechts."
+     },
+     {
+      "id": "erosion_unten",
+      "t": 0,
+      "ansage": "Erosion unten rechts",
+      "text": "Zerstör zuerst die Hand of Erosion unten rechts.",
+      "nur_in": [
+       "vier"
+      ],
+      "befehl": "Zerstör die Hand unten rechts."
+     },
+     {
+      "id": "unten_links",
+      "t": 4024,
+      "ansage": "Eruption unten links",
+      "text": "Lauf mit der Gruppe zur Hand of Eruption unten links.",
+      "nur_in": [
+       "vier"
+      ],
+      "befehl": "Lauf zur Hand unten links."
+     },
+     {
+      "id": "oben_links",
+      "t": 8824,
+      "ansage": "Erosion oben links",
+      "text": "Lauf hoch zur zweiten Hand of Erosion oben links.",
+      "nur_in": [
+       "vier"
+      ],
+      "befehl": "Lauf zur Hand oben links."
+     },
+     {
+      "id": "oben_rechts",
+      "t": 16504,
+      "ansage": "Eruption oben rechts",
+      "text": "Zerstör zum Schluss die Hand of Eruption oben rechts.",
+      "nur_in": [
+       "vier"
+      ],
+      "befehl": "Lauf zur Hand oben rechts."
+     }
+    ],
+    "varianten": [
+     {
+      "id": "zwei",
+      "art": "wahl",
+      "name": "Adina bei 75 %: zwei Hände"
+     },
+     {
+      "id": "vier",
+      "art": "wahl",
+      "name": "Adina bei 50 und 25 %: vier Hände"
+     }
+    ]
+   }
+  }
+ ],
+ "ohne_szene": []
+}

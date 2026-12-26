@@ -1,0 +1,278 @@
+{
+ "id": "revenant-herald-sword",
+ "klasse": "Revenant",
+ "spezialisierung": "Herald",
+ "anzeige_name": "Sword Herald",
+ "rolle": "power_dps",
+ "nur_bosse": [],
+ "einsteiger": false,
+ "empfohlen": false,
+ "schwierigkeit": 1,
+ "leicht": "wenig_tasten",
+ "chatcode": "[&DQkDNg8qNDcAAAAAAAAAAAAAAAAAAAAAAAAAAAMCAAAAAAAAAAAAAAAAAAABWgAA]",
+ "build": {
+  "spez": [
+   {
+    "id": 3,
+    "wahl": [
+     2,
+     1,
+     3
+    ],
+    "traits": [
+     1761,
+     1774,
+     1719
+    ]
+   },
+   {
+    "id": 15,
+    "wahl": [
+     2,
+     2,
+     2
+    ],
+    "traits": [
+     1767,
+     1765,
+     1800
+    ]
+   },
+   {
+    "id": 52,
+    "wahl": [
+     3,
+     1,
+     3
+    ],
+    "traits": [
+     1716,
+     1738,
+     1803
+    ]
+   }
+  ],
+  "heal": 27372,
+  "utilities": [
+   28516,
+   26679,
+   26557
+  ],
+  "elite": 27975,
+  "legenden": [
+   "Legend3",
+   "Legend2"
+  ],
+  "tiere": [],
+  "waffen": [
+   {
+    "satz": 1,
+    "haupt": "Sword",
+    "neben": "Sword"
+   }
+  ]
+ },
+ "pflicht": {
+  "traits": [],
+  "skills": [],
+  "waffen": []
+ },
+ "alternativen": {},
+ "ausruestung": {
+  "werte": [
+   {
+    "plaetze": [
+     "Helm",
+     "Shoulders",
+     "Coat",
+     "Gloves",
+     "Leggings",
+     "Boots",
+     "Backpack",
+     "Amulet",
+     "Accessory1",
+     "Accessory2",
+     "Ring1",
+     "Ring2",
+     "WeaponA1",
+     "WeaponA2",
+     "WeaponB1",
+     "WeaponB2"
+    ],
+    "erlaubt": [
+     1077
+    ]
+   }
+  ],
+  "rune": [
+   74978
+  ],
+  "sigille": [
+   {
+    "satz": 1,
+    "erlaubt": [
+     24615,
+     24868
+    ]
+   }
+  ],
+  "relikt": [
+   104241
+  ],
+  "infusionen": [
+   39620
+  ],
+  "essen": [
+   41569
+  ],
+  "verbrauch": [
+   9443
+  ]
+ },
+ "anzeige": {
+  "item:104241": {
+   "name": "Relikt des Adlers",
+   "icon": "https://render.guildwars2.com/file/DFF4EB43AD0803F60D105658052321A0BE1AF02C/3592832.png"
+  },
+  "item:24615": {
+   "name": "Überlegenes Sigill der Heftigkeit",
+   "icon": "https://render.guildwars2.com/file/D7420E430D002E07382035EF0D0F77370C4EE6B8/220662.png"
+  },
+  "item:24868": {
+   "name": "Überlegenes Sigill des Einschlags",
+   "icon": "https://render.guildwars2.com/file/D9ACA0C94D90A76B1C500D5DE6D62B6820FEDAE2/221170.png"
+  },
+  "item:39620": {
+   "name": "Mächtige +5 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/1B18A669E1900107755B12ABAA7DD2071E974C53/511835.png"
+  },
+  "item:41569": {
+   "name": "Schüssel mit süßer scharfer Butternusskürbissuppe",
+   "icon": "https://render.guildwars2.com/file/FD0A2497B8C711A73AE9A6020118A895091E68E5/561719.png"
+  },
+  "item:74978": {
+   "name": "Überlegene Rune des Drachenjägers",
+   "icon": "https://render.guildwars2.com/file/E698E699D9A75AC90CA47A3FBA0259216C29041D/1201528.png"
+  },
+  "item:9443": {
+   "name": "Überlegener Wetzstein",
+   "icon": "https://render.guildwars2.com/file/91AC9F70D30C5E3E22635DF4F30CAFA1F6F803A0/219361.png"
+  },
+  "legende:Legend2": {
+   "name": "Legendäre Assassinenform",
+   "icon": "https://render.guildwars2.com/file/67CDD35F6BC3072E0837715A5E0A90646529BAA2/1030005.png"
+  },
+  "legende:Legend3": {
+   "name": "Legendäre Zwergenform",
+   "icon": "https://render.guildwars2.com/file/03C66FA8A89697A0C4D309484172080E3A1141EF/961410.png"
+  },
+  "skill:26557": {
+   "name": "Rachsüchtige Hämmer",
+   "icon": "https://render.guildwars2.com/file/04E220E8A8B4BD682B6A7D780D98B80FEDF5B410/961436.png"
+  },
+  "skill:26679": {
+   "name": "Erzwungene Bindung",
+   "icon": "https://render.guildwars2.com/file/B244F19EA9F09D96D175BC0C2BC402A23D0EEFA5/961439.png"
+  },
+  "skill:27372": {
+   "name": "Beruhigender Stein",
+   "icon": "https://render.guildwars2.com/file/6B0331B3BBEB4603BA7780911C950401E498B294/961448.png"
+  },
+  "skill:27975": {
+   "name": "Ritus des Großen Zwergs",
+   "icon": "https://render.guildwars2.com/file/D8AEB219F1A057F3F4E47E5E54A12BBABFC8474F/961437.png"
+  },
+  "skill:28516": {
+   "name": "Inspirierende Verstärkung",
+   "icon": "https://render.guildwars2.com/file/6405B93907AE1B1EEBB752AE52BE4280246ED3C4/961457.png"
+  },
+  "spez:15": {
+   "name": "Verwüstung",
+   "icon": "https://render.guildwars2.com/file/C95CAFC4DC0D2AF5DB0C66CB0E0B0FA699E45D6C/1029932.png"
+  },
+  "spez:3": {
+   "name": "Beschwörung",
+   "icon": "https://render.guildwars2.com/file/2C4DCE5C0C255F32B51DCF9E4360106823EAF926/1012018.png"
+  },
+  "spez:52": {
+   "name": "Herold",
+   "icon": "https://render.guildwars2.com/file/78496E9E95C46527F8E0B974530A07A017DC9B79/1058520.png"
+  },
+  "trait:1716": {
+   "name": "Aufkommendes Momentum",
+   "icon": "https://render.guildwars2.com/file/BADE3878F6F5EE4247D501CE5ACDFB7BC24BA1AE/1058535.png"
+  },
+  "trait:1719": {
+   "name": "Aufgewühlte Nebel",
+   "icon": "https://render.guildwars2.com/file/EAEF09AF62A04394DB04BD555D2FEAAEA9E608E5/1012685.png"
+  },
+  "trait:1738": {
+   "name": "Geteilte Ermächtigung",
+   "icon": "https://render.guildwars2.com/file/1F09ADF696D0DC9C900DB8040F98A0BD57D303CB/1058539.png"
+  },
+  "trait:1761": {
+   "name": "Steigende Flut",
+   "icon": "https://render.guildwars2.com/file/9003FBF9A0ED253A97A5DD1599D74F9305135363/1058538.png"
+  },
+  "trait:1765": {
+   "name": "Schlechter Ruf",
+   "icon": "https://render.guildwars2.com/file/1A720EC19CEDF654EDECB4616512F6CDF6A4BF06/1029959.png"
+  },
+  "trait:1767": {
+   "name": "Ahnungslose Schläge",
+   "icon": "https://render.guildwars2.com/file/5896E49C6509BCADF1484C693ACBE2F82239AF40/1029956.png"
+  },
+  "trait:1774": {
+   "name": "Geistersegen",
+   "icon": "https://render.guildwars2.com/file/62279406A52F47A00CE7BFFB43D405907A67A60F/1012681.png"
+  },
+  "trait:1800": {
+   "name": "Schnelle Ausschaltung",
+   "icon": "https://render.guildwars2.com/file/B0A7D5466C0E20764CB5CA305BD21F35BEE96303/1029961.png"
+  },
+  "trait:1803": {
+   "name": "Heftige Beharrlichkeit",
+   "icon": "https://render.guildwars2.com/file/A079965EF4C4DC29C0C1EA115E403FD0DE0A07F3/1012680.png"
+  },
+  "werte:1077": {
+   "name": "Berserkerhafter",
+   "attribute": [
+    "Power",
+    "Precision",
+    "CritDamage"
+   ]
+  }
+ },
+ "texte": {
+  "kurz": "Du machst Power-Schaden mit zwei Schwertern, vieles läuft dabei nebenher.",
+  "so_spielst_du": [
+   "Steh dicht am Boss, deine Waffen treffen nur aus der Nähe.",
+   "Schalt in Jalis' Legende Rachsüchtige Hämmer an, sie kreisen um dich.",
+   "Lass den Auto-Angriff laufen und nutz deine Waffenfertigkeiten, wenn sie bereit sind.",
+   "Mechaniken gehen vor: Weich aus und mach danach einfach weiter.",
+   "Den genauen Ablauf siehst du im Video."
+  ],
+  "ueben": "Üb am Golem, bis du die Tasten nicht mehr suchen musst. Achte dann auf den Boss statt auf deine Leiste."
+ },
+ "links": {
+  "rotation": "https://www.youtube.com/watch?v=9IzNXg2vA2s",
+  "weitere": [
+   "https://en.gw2skills.net/editor/?PmgAwyldQMMHyj1QdsHij9RksAigJ7la7G-DSIYR0wfG1KBqQBIz7EBJMaWiYGAqA-e"
+  ]
+ },
+ "quelle": {
+  "art": "video",
+  "ersteller": "MrMystic",
+  "url": "https://www.youtube.com/watch?v=9IzNXg2vA2s",
+  "abgerufen": "2026-12-23",
+  "stand_quelle": "Video vom 2025-03-20, Build-Link der Videobeschreibung",
+  "lizenz": null
+ },
+ "balance_stand": "2025-10-28",
+ "pruefung": {
+  "datum": "2026-12-23",
+  "status": "quelle_alt",
+  "faktencheck": "faktencheck-builds-li.md#revenant-herald-sword"
+ },
+ "richtwert": null
+}

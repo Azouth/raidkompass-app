@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "typ": "willkommen",
+  "server_zeit": "2026-12-11T20:00:00Z",
+  "einrichtung_hash": null,
+  "stufen": {
+    "betreiber_anzeige": true,
+    "fehler": true,
+    "freiwillig": true
+  },
+  "hilfe": null,
+  "tickets_ungelesen": 0,
+  "hilfe_team": [],
+  "abende": [],
+  "funktionen": [
+    "mitschauen_mechanik"
+  ]
+}

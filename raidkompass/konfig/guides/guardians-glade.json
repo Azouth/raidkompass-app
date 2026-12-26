@@ -1,0 +1,2570 @@
+{
+ "stand": 2,
+ "slug": "guardians-glade",
+ "trigger_ids": [27124],
+ "nr": 1,
+ "sicherheit": "entwurf",
+ "einleitung": "Eine runde Lichtung am Meer. Das riesige Krustentier Kela jagt einen von euch, dazu rollen Wellen herein.",
+ "pruefung": {
+  "mess": {"datum": "2026-12-22", "beleg": "eigene Auswertung"},
+  "sicht": {"datum": "2026-12-22", "beleg": "eigene Auswertung"},
+  "fakten": {"datum": "2026-12-20", "beleg": "eigene Auswertung"}
+ },
+ "spielbuild": {"build": 211604, "datum": "2026-12-14", "quelle": "L1", "hinweis": "Positionen aus öffentlichen Top-Logs der Spielstände 207318 bis 211934."},
+ "quellen": {
+  "Q1": {"titel": "Guild Wars 2 Wiki: Guardian's Glade", "url": "https://wiki.guildwars2.com/wiki/Guardian%27s_Glade", "abruf": "2026-12-20"},
+  "Q2": {"titel": "GuildJen: Guardian's Glade Raid Guide", "url": "https://guildjen.com/guardians-glade-raid-guide/", "datum": "2026-04-07", "abruf": "2026-12-20"},
+  "Q3": {
+   "titel": "Elite Insights: GuardiansGlade.cs (Karte, Radien)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidEncounters/VisionsOfEternity/Bosses/GuardiansGlade.cs",
+   "abruf": "2026-12-20"
+  },
+  "Q4": {"titel": "GW2 Wingman: Kela, Zeitraum 26-11", "url": "https://gw2wingman.nevermindcreations.de/api/boss?era=26-11&bossID=27124", "abruf": "2026-12-20"},
+  "Q5": {"titel": "GW2-API: Fertigkeiten und Erfolge", "url": "https://api.guildwars2.com/v2/achievements?ids=9214&lang=de", "abruf": "2026-12-20"},
+  "L1": {"titel": "Messung Normal: 3 Top-Logs (Median)", "log": "guide-messung/guardians-glade.json", "modus": "normal", "abruf": "2026-12-22"},
+  "L2": {"titel": "Messung Szenen: 14 Replays (10 Normal, 4 CM)", "log": "guide-messung/guardians-glade-szenen.json", "abruf": "2026-12-22"},
+  "L3": {"titel": "Messung CM: 3 Top-Logs (Median)", "log": "guide-messung/guardians-glade.json", "modus": "cm", "abruf": "2026-12-22"}
+ },
+ "begriffe": [
+  {"wort": "Artefakt", "erklaerung": "Das Cursed Artifact. Ein Spieler trägt es, Kela verfolgt ihn. Mit der Sonderaktion wirft er es einem anderen zu."},
+  {"wort": "Sonderaktion", "erklaerung": "Eine eigene Taste für Kampf-Aktionen (Special Action Key), hier: Artefakt werfen."},
+  {"wort": "Mittelstreifen", "erklaerung": "Der Streifen zwischen den beiden Wellenbahnen, von oben rechts nach unten links."},
+  {"wort": "Bienen", "erklaerung": "Biting Swarm (im deutschen Spiel: Beißender Schwarm). Sie sitzen auf dir und springen auf nahe Spieler über."},
+  {"wort": "Krabbe", "erklaerung": "Executor of Waves. Die große Krabbe steht fest an ihrem Platz und verteilt losen Sand."},
+  {"wort": "Krabben", "erklaerung": "Executor of Waves. Große Krabben, die fest an ihrem Platz stehen und losen Sand verteilen."},
+  {"wort": "Krokodil", "erklaerung": "Crocodilian Razortooth (im deutschen Spiel: Scharfzahn-Panzerechse). Es jagt einen Spieler und springt ihn an."},
+  {"wort": "Krokodile", "erklaerung": "Crocodilian Razortooth (im deutschen Spiel: Scharfzahn-Panzerechse). Im Sturm kommen Elite-Krokodile zu dritt."},
+  {"wort": "Sturm", "erklaerung": "Kela gräbt sich 55 Sekunden ein. Jede lebende Krabbe bringt den Sturm früher."},
+  {"wort": "Claw Slam", "erklaerung": "Ein breiter Schlag nach vorn (im deutschen Spiel: Scherenschlag). Er zielt immer auf den Tank."},
+  {"wort": "Stomp", "erklaerung": "Kela stampft neben sich (im deutschen Spiel: Stampfen), erst auf einer Seite, dann auf der anderen."},
+  {"wort": "Tantrum", "erklaerung": "Kelas Tobsuchtsanfall nach dem Sturm. Er trifft alle, bis die Breakbar gebrochen ist."},
+  {"wort": "Rend Asunder", "erklaerung": "Kela reißt nach vorn. Wer getroffen wird, nimmt danach mehr Schaden (Shredded Armor)."},
+  {"wort": "Portal", "erklaerung": "Ein Mesmer stellt zwei Tore auf. Wer hineingeht, kommt am anderen heraus."},
+  {"wort": "Tank", "erklaerung": "Hier der Spieler mit dem Artefakt. Kela verfolgt ihn, er bestimmt, wo sie steht."},
+  {"wort": "Breakbar", "erklaerung": "Leiste unter dem Lebensbalken. Leert ihr sie mit CC, hört Kela auf zu toben."},
+  {"wort": "CC", "erklaerung": "Crowd Control: Fähigkeiten wie Betäuben, Wegstoßen oder Umwerfen. Sie leeren die Breakbar."}
+ ],
+ "arena": {
+  "gelaende": {"art": "prozedural", "stil": "wasser", "umgebung": "wasser", "umgebung_legende": "Wasser"},
+  "rechteck": [-23041.8, 10960, -18941.8, 15060],
+  "drehung": 0,
+  "r": 1985,
+  "r_quelle": "L2",
+  "legende": "Norden ist oben. Alle Wellen kommen von oben rechts. Zwischen den beiden Bahnen liegt der Mittelstreifen ohne Wellen.",
+  "formen": [
+   {"art": "kreis", "mitte": "mitte", "r": 1985, "ebene": "boden", "material": "sand", "rand": "kante", "quelle": "L2"},
+   {
+    "art": "vieleck",
+    "punkte": [
+     {"x": -19314, "y": 14071},
+     {"x": -19353, "y": 14129},
+     {"x": -19393, "y": 14186},
+     {"x": -19435, "y": 14241},
+     {"x": -19479, "y": 14294},
+     {"x": -19524, "y": 14346},
+     {"x": -22644, "y": 11909},
+     {"x": -22546, "y": 11776},
+     {"x": -22438, "y": 11651},
+     {"x": -22320, "y": 11535},
+     {"x": -22193, "y": 11429},
+     {"x": -22057, "y": 11335}
+    ],
+    "ebene": "zonen",
+    "farbe": "tuerkis",
+    "muster": "keins",
+    "legende": "Mittelstreifen ohne Wellen",
+    "quelle": "L2"
+   }
+  ],
+  "objekte": [],
+  "orientierung": {"merkpunkte": [{"ort": "meer", "text": "Wellen kommen von hier", "quelle": "L2"}]},
+  "orte": {
+   "mitte": {"x": -20992, "y": 13010, "quelle": "Q3"},
+   "boss_anfang": {"x": -20285, "y": 13541, "quelle": "L1", "messung": "normal/alle/phasen/Phase 1/boss/Kela, Seneschal of Waves"},
+   "gruppe_anfang": {"x": -20239, "y": 13391, "quelle": "L1", "messung": "normal/alle/phasen/Phase 1/gruppe", "beispiel": true},
+   "boss_sturm": {"x": -20549, "y": 12949, "quelle": "L1", "messung": "normal/alle/phasen/Storm Phase 1/boss/Kela, Seneschal of Waves"},
+   "gruppe_sturm": {"x": -21098, "y": 12714, "quelle": "L1", "messung": "normal/alle/phasen/Storm Phase 1/gruppe", "beispiel": true},
+   "boss_danach": {"x": -20516, "y": 12979, "quelle": "L1", "messung": "normal/alle/phasen/Phase 2/boss/Kela, Seneschal of Waves"},
+   "gruppe_danach": {"x": -20552, "y": 13033, "quelle": "L1", "messung": "normal/alle/phasen/Phase 2/gruppe", "beispiel": true},
+   "boss_anfang_cm": {"x": -20335, "y": 13907, "quelle": "L3", "messung": "cm/alle/phasen/Phase 1/boss/Kela, Seneschal of Waves"},
+   "gruppe_anfang_cm": {"x": -20061, "y": 13694, "quelle": "L3", "messung": "cm/alle/phasen/Phase 1/gruppe", "beispiel": true},
+   "tank_anfang_cm": {"x": -19977, "y": 13901, "quelle": "L3", "messung": "cm/alle/phasen/Phase 1/rollen/tank", "beispiel": true},
+   "boss_sturm_cm": {"x": -19760, "y": 14053, "quelle": "L3", "messung": "cm/alle/phasen/Storm Phase 1/boss/Kela, Seneschal of Waves"},
+   "gruppe_sturm_cm": {"x": -22103, "y": 11804, "quelle": "L3", "messung": "cm/alle/phasen/Storm Phase 1/gruppe", "beispiel": true},
+   "tank_sturm_cm": {"x": -22195, "y": 11728, "quelle": "L3", "messung": "cm/alle/phasen/Storm Phase 1/rollen/tank", "beispiel": true},
+   "boss_danach_cm": {"x": -19757, "y": 14055, "quelle": "L3", "messung": "cm/alle/phasen/Phase 2/boss/Kela, Seneschal of Waves"},
+   "gruppe_danach_cm": {"x": -19540, "y": 14212, "quelle": "L3", "messung": "cm/alle/phasen/Phase 2/gruppe", "beispiel": true},
+   "tank_danach_cm": {"x": -19520, "y": 14223, "quelle": "L3", "messung": "cm/alle/phasen/Phase 2/rollen/tank", "beispiel": true},
+   "tank_anfang": {"x": -19990, "y": 13850, "quelle": "geschaetzt", "beispiel": true},
+   "tank_danach": {"x": -20230, "y": 13270, "quelle": "geschaetzt", "beispiel": true},
+   "gruppe_hinten_2": {"x": -20880, "y": 12800, "quelle": "geschaetzt", "beispiel": true},
+   "kela_oben_cm": {"x": -19757, "y": 14055, "quelle": "geschaetzt", "beispiel": true},
+   "tank_oben_cm": {"x": -19520, "y": 14223, "quelle": "geschaetzt", "beispiel": true},
+   "gruppe_hinten": {"x": -20560, "y": 13250, "quelle": "geschaetzt", "beispiel": true},
+   "gruppe_hinten_cm2": {"x": -20040, "y": 13790, "quelle": "geschaetzt", "beispiel": true},
+   "tank_sturm": {"x": -19750, "y": 13500, "quelle": "geschaetzt", "beispiel": true},
+   "gruppe_krok": {"x": -21560, "y": 12020, "quelle": "geschaetzt", "beispiel": true},
+   "welle_rechts_mitte": {"x": -19790, "y": 12184, "quelle": "L2", "messung": "wellen/orte/welle_rechts_mitte"},
+   "welle_rechts_start": {"x": -18988, "y": 13301, "quelle": "L2", "messung": "wellen/orte/welle_rechts_start"},
+   "welle_rechts_ende": {"x": -21288, "y": 11007, "quelle": "L2", "messung": "wellen/orte/welle_rechts_ende"},
+   "welle_links_mitte": {"x": -21450, "y": 14111, "quelle": "L2", "messung": "wellen/orte/welle_links_mitte"},
+   "welle_links_start": {"x": -20291, "y": 14912, "quelle": "L2", "messung": "wellen/orte/welle_links_start"},
+   "welle_links_ende": {"x": -23007, "y": 12790, "quelle": "L2", "messung": "wellen/orte/welle_links_ende"},
+   "we_du_1": {"x": -20447, "y": 12697, "quelle": "L2", "messung": "welle_zkyg/orte/we_du_1"},
+   "we_du_2": {"x": -20385, "y": 12569, "quelle": "L2", "messung": "welle_zkyg/orte/we_du_2"},
+   "we_du_3": {"x": -20507, "y": 12520, "quelle": "L2", "messung": "welle_zkyg/orte/we_du_3"},
+   "we_du_4": {"x": -20624, "y": 12749, "quelle": "L2", "messung": "welle_zkyg/orte/we_du_4"},
+   "we_du_5": {"x": -20635, "y": 12936, "quelle": "L2", "messung": "welle_zkyg/orte/we_du_5"},
+   "we_du_6": {"x": -20675, "y": 13210, "quelle": "L2", "messung": "welle_zkyg/orte/we_du_6"},
+   "we_kela_1": {"x": -20351, "y": 12791, "quelle": "L2", "messung": "welle_zkyg/orte/we_kela_1"},
+   "we_kela_3": {"x": -20342, "y": 13374, "quelle": "L2", "messung": "welle_zkyg/orte/we_kela_3"},
+   "we_kela_4": {"x": -20497, "y": 13552, "quelle": "L2", "messung": "welle_zkyg/orte/we_kela_4"},
+   "we_kela_5": {"x": -20349, "y": 13340, "quelle": "L2", "messung": "welle_zkyg/orte/we_kela_5"},
+   "fu_kela_1": {"x": -20478, "y": 13238, "quelle": "L2", "messung": "fuehren_dw41/orte/fu_kela_1"},
+   "fu_kela_3": {"x": -20305, "y": 13350, "quelle": "L2", "messung": "fuehren_dw41/orte/fu_kela_3"},
+   "fu_kela_4": {"x": -20139, "y": 13457, "quelle": "L2", "messung": "fuehren_dw41/orte/fu_kela_4"},
+   "fu_kela_6": {"x": -20264, "y": 13376, "quelle": "L2", "messung": "fuehren_dw41/orte/fu_kela_6"},
+   "fu_kela_7": {"x": -20129, "y": 13538, "quelle": "L2", "messung": "fuehren_dw41/orte/fu_kela_7"},
+   "fu_gruppe_1": {"x": -20320, "y": 12957, "quelle": "L2", "messung": "fuehren_dw41/orte/fu_gruppe_1"},
+   "fu_gruppe_2": {"x": -20294, "y": 13097, "quelle": "L2", "messung": "fuehren_dw41/orte/fu_gruppe_2"},
+   "fu_gruppe_3": {"x": -20241, "y": 13182, "quelle": "L2", "messung": "fuehren_dw41/orte/fu_gruppe_3"},
+   "fu_gruppe_4": {"x": -20258, "y": 13203, "quelle": "L2", "messung": "fuehren_dw41/orte/fu_gruppe_4"},
+   "fu_du_1": {"x": -21248, "y": 12646, "quelle": "L2", "messung": "fuehren_dw41/orte/fu_du_1"},
+   "fu_du_2": {"x": -20036, "y": 13570, "quelle": "L2", "messung": "fuehren_dw41/orte/fu_du_2"},
+   "fu_du_3": {"x": -19947, "y": 13518, "quelle": "L2", "messung": "fuehren_dw41/orte/fu_du_3"},
+   "fu_du_4": {"x": -20011, "y": 13618, "quelle": "L2", "messung": "fuehren_dw41/orte/fu_du_4"},
+   "fu_du_5": {"x": -19879, "y": 13495, "quelle": "L2", "messung": "fuehren_dw41/orte/fu_du_5"},
+   "sl_du_vorn": {"x": -19698, "y": 13621, "quelle": "Q2", "beispiel": true},
+   "sl_du_hinten": {"x": -20472, "y": 13128, "quelle": "Q2", "beispiel": true},
+   "sl_du_seite": {"x": -19822, "y": 13142, "quelle": "Q2", "beispiel": true},
+   "sl_kela_1": {"x": -20140, "y": 13460, "quelle": "L2", "messung": "schlaege_dw41/orte/sl_kela_1"},
+   "sl_tank_1": {"x": -20043, "y": 13564, "quelle": "L2", "messung": "schlaege_dw41/orte/sl_tank_1"},
+   "sl_tank_2": {"x": -20007, "y": 13594, "quelle": "L2", "messung": "schlaege_dw41/orte/sl_tank_2"},
+   "sl_gruppe": {"x": -20244, "y": 13144, "quelle": "L2", "messung": "schlaege_dw41/orte/sl_gruppe"},
+   "st_du_1": {"x": -20053, "y": 12915, "quelle": "Q2", "beispiel": true},
+   "st_du_2": {"x": -20657, "y": 13115, "quelle": "Q2", "beispiel": true},
+   "st_du_3": {"x": -20664, "y": 13479, "quelle": "Q2", "beispiel": true},
+   "st_du_falsch": {"x": -20369, "y": 12914, "quelle": "Q2", "beispiel": true},
+   "sl_kela_2": {"x": -20460, "y": 13150, "quelle": "L2", "messung": "schlaege_dw41/orte/sl_kela_2"},
+   "sl_kela_3": {"x": -20222, "y": 13318, "quelle": "L2", "messung": "schlaege_dw41/orte/sl_kela_3"},
+   "st_tank_1": {"x": -20139, "y": 13456, "quelle": "L2", "messung": "schlaege_dw41/orte/st_tank_1"},
+   "st_tank_2": {"x": -20196, "y": 13432, "quelle": "L2", "messung": "schlaege_dw41/orte/st_tank_2"},
+   "st_tank_3": {"x": -20199, "y": 13320, "quelle": "L2", "messung": "schlaege_dw41/orte/st_tank_3"},
+   "st_tank_4": {"x": -20114, "y": 13415, "quelle": "L2", "messung": "schlaege_dw41/orte/st_tank_4"},
+   "bi_gruppe_1": {"x": -20310, "y": 12996, "quelle": "L2", "messung": "bienen_dw41/orte/bi_gruppe_1"},
+   "bi_gruppe_2": {"x": -20244, "y": 13144, "quelle": "L2", "messung": "bienen_dw41/orte/bi_gruppe_2"},
+   "bi_gruppe_5": {"x": -20331, "y": 13240, "quelle": "L2", "messung": "bienen_dw41/orte/bi_gruppe_5"},
+   "bi_gruppe_6": {"x": -20332, "y": 13158, "quelle": "L2", "messung": "bienen_dw41/orte/bi_gruppe_6"},
+   "bi_gruppe_7": {"x": -20341, "y": 13081, "quelle": "L2", "messung": "bienen_dw41/orte/bi_gruppe_7"},
+   "bi_gruppe_8": {"x": -20311, "y": 13080, "quelle": "L2", "messung": "bienen_dw41/orte/bi_gruppe_8"},
+   "bi_du_1": {"x": -20370, "y": 12956, "quelle": "Q2", "beispiel": true},
+   "bi_weg_2": {"x": -20444, "y": 13344, "quelle": "Q2", "beispiel": true},
+   "bi_weg_3": {"x": -20455, "y": 13348, "quelle": "Q2", "beispiel": true},
+   "bi_weg_4": {"x": -20440, "y": 13362, "quelle": "Q2", "beispiel": true},
+   "bi_weg_5": {"x": -20531, "y": 13440, "quelle": "Q2", "beispiel": true},
+   "bi_weg_6": {"x": -20532, "y": 13358, "quelle": "Q2", "beispiel": true},
+   "bi_weg_7": {"x": -20541, "y": 13281, "quelle": "Q2", "beispiel": true},
+   "bi_weg_8": {"x": -20511, "y": 13280, "quelle": "Q2", "beispiel": true},
+   "bi_kela_1": {"x": -20478, "y": 13238, "quelle": "L2", "messung": "bienen_dw41/orte/bi_kela_1"},
+   "bi_kela_2": {"x": -20139, "y": 13457, "quelle": "L2", "messung": "bienen_dw41/orte/bi_kela_2"},
+   "bi_kela_4": {"x": -20399, "y": 13294, "quelle": "L2", "messung": "bienen_dw41/orte/bi_kela_4"},
+   "bi_kela_5": {"x": -20460, "y": 13147, "quelle": "L2", "messung": "bienen_dw41/orte/bi_kela_5"},
+   "bi_kela_6": {"x": -20364, "y": 13228, "quelle": "L2", "messung": "bienen_dw41/orte/bi_kela_6"},
+   "bi_kela_7": {"x": -20267, "y": 13299, "quelle": "L2", "messung": "bienen_dw41/orte/bi_kela_7"},
+   "bi_kela_8": {"x": -20247, "y": 13268, "quelle": "L2", "messung": "bienen_dw41/orte/bi_kela_8"},
+   "bi_drin_2": {"x": -20304, "y": 13104, "quelle": "Q2", "beispiel": true},
+   "bi_drin_3": {"x": -20315, "y": 13108, "quelle": "Q2", "beispiel": true},
+   "bi_drin_4": {"x": -20300, "y": 13122, "quelle": "Q2", "beispiel": true},
+   "bi_drin_5": {"x": -20391, "y": 13200, "quelle": "Q2", "beispiel": true},
+   "bi_drin_6": {"x": -20392, "y": 13118, "quelle": "Q2", "beispiel": true},
+   "bi_drin_7": {"x": -20401, "y": 13041, "quelle": "Q2", "beispiel": true},
+   "bi_drin_8": {"x": -20371, "y": 13040, "quelle": "Q2", "beispiel": true},
+   "krabbe_1": {"x": -22316, "y": 12327, "quelle": "L2", "messung": "krabben/orte/krabbe_1"},
+   "krabbe_2": {"x": -22248, "y": 13156, "quelle": "L2", "messung": "krabben/orte/krabbe_2"},
+   "krabbe_3": {"x": -21875, "y": 14135, "quelle": "L2", "messung": "krabben/orte/krabbe_3"},
+   "krabbe_4": {"x": -21623, "y": 12329, "quelle": "L2", "messung": "krabben/orte/krabbe_4"},
+   "krabbe_5": {"x": -21547, "y": 11519, "quelle": "L2", "messung": "krabben/orte/krabbe_5"},
+   "krabbe_6": {"x": -21231, "y": 13505, "quelle": "L2", "messung": "krabben/orte/krabbe_6"},
+   "krabbe_7": {"x": -20905, "y": 11421, "quelle": "L2", "messung": "krabben/orte/krabbe_7"},
+   "krabbe_8": {"x": -20661, "y": 12345, "quelle": "L2", "messung": "krabben/orte/krabbe_8"},
+   "krabbe_9": {"x": -20131, "y": 13035, "quelle": "L2", "messung": "krabben/orte/krabbe_9"},
+   "krabbe_10": {"x": -19845, "y": 12052, "quelle": "L2", "messung": "krabben/orte/krabbe_10"},
+   "kr_kela_1": {"x": -20139, "y": 13457, "quelle": "L2", "messung": "krabben/orte/kr_kela_1"},
+   "kr_kela_2": {"x": -20309, "y": 13378, "quelle": "L2", "messung": "krabben/orte/kr_kela_2"},
+   "kr_kela_3": {"x": -20129, "y": 13538, "quelle": "L2", "messung": "krabben/orte/kr_kela_3"},
+   "kr_kela_4": {"x": -20304, "y": 13382, "quelle": "L2", "messung": "krabben/orte/kr_kela_4"},
+   "kr_kela_5": {"x": -20355, "y": 13160, "quelle": "L2", "messung": "krabben/orte/kr_kela_5"},
+   "kr_gruppe_1": {"x": -20255, "y": 13145, "quelle": "L2", "messung": "krabben/orte/kr_gruppe_1"},
+   "kr_gruppe_2": {"x": -20225, "y": 13193, "quelle": "L2", "messung": "krabben/orte/kr_gruppe_2"},
+   "kr_gruppe_3": {"x": -20277, "y": 13278, "quelle": "L2", "messung": "krabben/orte/kr_gruppe_3"},
+   "kr_du_1": {"x": -20330, "y": 13180, "quelle": "Q1", "beispiel": true},
+   "kr_du_2": {"x": -20210, "y": 12960, "quelle": "Q1", "beispiel": true},
+   "kr_du_3": {"x": -20680, "y": 13290, "quelle": "Q1", "beispiel": true},
+   "kr_du_falsch": {"x": -20400, "y": 13310, "quelle": "Q1", "beispiel": true},
+   "su_krok1_1": {"x": -21188, "y": 12086, "quelle": "L2", "messung": "sturm_dw41/orte/su_krok1_1"},
+   "su_krok1_2": {"x": -21207, "y": 12146, "quelle": "L2", "messung": "sturm_dw41/orte/su_krok1_2"},
+   "su_krok1_3": {"x": -21251, "y": 12285, "quelle": "L2", "messung": "sturm_dw41/orte/su_krok1_3"},
+   "su_krok1_4": {"x": -21448, "y": 12225, "quelle": "L2", "messung": "sturm_dw41/orte/su_krok1_4"},
+   "su_krok2_1": {"x": -20800, "y": 12000, "quelle": "L2", "messung": "sturm_dw41/orte/su_krok2_1"},
+   "su_krok2_3": {"x": -21129, "y": 12266, "quelle": "L2", "messung": "sturm_dw41/orte/su_krok2_3"},
+   "su_krok2_4": {"x": -21315, "y": 12281, "quelle": "L2", "messung": "sturm_dw41/orte/su_krok2_4"},
+   "su_krok3_1": {"x": -20259, "y": 12624, "quelle": "L2", "messung": "sturm_dw41/orte/su_krok3_1"},
+   "su_krok3_2": {"x": -20745, "y": 12541, "quelle": "L2", "messung": "sturm_dw41/orte/su_krok3_2"},
+   "su_krok3_3": {"x": -21207, "y": 12300, "quelle": "L2", "messung": "sturm_dw41/orte/su_krok3_3"},
+   "su_krok3_4": {"x": -21316, "y": 12303, "quelle": "L2", "messung": "sturm_dw41/orte/su_krok3_4"},
+   "su_tank_1": {"x": -20256, "y": 13401, "quelle": "L2", "messung": "sturm_dw41/orte/su_tank_1"},
+   "su_tank_2": {"x": -20083, "y": 13596, "quelle": "L2", "messung": "sturm_dw41/orte/su_tank_2"},
+   "su_tank_3": {"x": -19833, "y": 13862, "quelle": "L2", "messung": "sturm_dw41/orte/su_tank_3"},
+   "su_tank_4": {"x": -19738, "y": 14187, "quelle": "L2", "messung": "sturm_dw41/orte/su_tank_4"},
+   "su_tank_5": {"x": -20256, "y": 14367, "quelle": "L2", "messung": "sturm_dw41/orte/su_tank_5"},
+   "su_tank_6": {"x": -20733, "y": 13431, "quelle": "L2", "messung": "sturm_dw41/orte/su_tank_6"},
+   "su_tank_7": {"x": -21497, "y": 12495, "quelle": "L2", "messung": "sturm_dw41/orte/su_tank_7"},
+   "su_tank_8": {"x": -21294, "y": 11849, "quelle": "L2", "messung": "sturm_dw41/orte/su_tank_8"},
+   "su_tank_9": {"x": -21549, "y": 11665, "quelle": "L2", "messung": "sturm_dw41/orte/su_tank_9"},
+   "su_tank_10": {"x": -21723, "y": 11834, "quelle": "L2", "messung": "sturm_dw41/orte/su_tank_10"},
+   "su_kela_1": {"x": -20645, "y": 13206, "quelle": "L2", "messung": "sturm_dw41/orte/su_kela_1"},
+   "su_kela_3": {"x": -20466, "y": 13341, "quelle": "L2", "messung": "sturm_dw41/orte/su_kela_3"},
+   "su_kela_4": {"x": -20080, "y": 13633, "quelle": "L2", "messung": "sturm_dw41/orte/su_kela_4"},
+   "su_kela_5": {"x": -20054, "y": 13956, "quelle": "L2", "messung": "sturm_dw41/orte/su_kela_5"},
+   "su_kela_6": {"x": -20329, "y": 13825, "quelle": "L2", "messung": "sturm_dw41/orte/su_kela_6"},
+   "su_kela_7": {"x": -20541, "y": 13662, "quelle": "L2", "messung": "sturm_dw41/orte/su_kela_7"},
+   "su_kela_8": {"x": -20938, "y": 13100, "quelle": "L2", "messung": "sturm_dw41/orte/su_kela_8"},
+   "su_kela_9": {"x": -21122, "y": 12472, "quelle": "L2", "messung": "sturm_dw41/orte/su_kela_9"},
+   "su_gruppe_1": {"x": -20649, "y": 12912, "quelle": "L2", "messung": "sturm_dw41/orte/su_gruppe_1"},
+   "su_gruppe_2": {"x": -21087, "y": 12665, "quelle": "L2", "messung": "sturm_dw41/orte/su_gruppe_2"},
+   "su_gruppe_3": {"x": -21249, "y": 12253, "quelle": "L2", "messung": "sturm_dw41/orte/su_gruppe_3"},
+   "su_gruppe_4": {"x": -21479, "y": 12119, "quelle": "L2", "messung": "sturm_dw41/orte/su_gruppe_4"},
+   "su_gruppe_5": {"x": -21582, "y": 12152, "quelle": "L2", "messung": "sturm_dw41/orte/su_gruppe_5"},
+   "su_gruppe_6": {"x": -21757, "y": 12265, "quelle": "L2", "messung": "sturm_dw41/orte/su_gruppe_6"},
+   "su_gruppe_7": {"x": -21821, "y": 12781, "quelle": "L2", "messung": "sturm_dw41/orte/su_gruppe_7"},
+   "su_gruppe_8": {"x": -21794, "y": 13225, "quelle": "L2", "messung": "sturm_dw41/orte/su_gruppe_8"},
+   "su_du_1": {"x": -20472, "y": 12863, "quelle": "L2", "messung": "sturm_dw41/orte/su_du_1"},
+   "su_du_2": {"x": -21111, "y": 12670, "quelle": "L2", "messung": "sturm_dw41/orte/su_du_2"},
+   "su_du_3": {"x": -21219, "y": 12464, "quelle": "L2", "messung": "sturm_dw41/orte/su_du_3"},
+   "su_du_4": {"x": -21591, "y": 12119, "quelle": "L2", "messung": "sturm_dw41/orte/su_du_4"},
+   "su_du_5": {"x": -21567, "y": 12174, "quelle": "L2", "messung": "sturm_dw41/orte/su_du_5"},
+   "su_du_6": {"x": -21735, "y": 12267, "quelle": "L2", "messung": "sturm_dw41/orte/su_du_6"},
+   "su_du_7": {"x": -21982, "y": 12770, "quelle": "L2", "messung": "sturm_dw41/orte/su_du_7"},
+   "su_du_8": {"x": -21913, "y": 13308, "quelle": "L2", "messung": "sturm_dw41/orte/su_du_8"},
+   "su_du_9": {"x": -21712, "y": 13478, "quelle": "L2", "messung": "sturm_dw41/orte/su_du_9"},
+   "cm_oben": {"x": -19461, "y": 14235, "quelle": "L2", "messung": "sturm_vsrx/orte/cm_oben"},
+   "cm_unten": {"x": -22051, "y": 11827, "quelle": "L2", "messung": "sturm_vsrx/orte/cm_unten"},
+   "cm_kela_1": {"x": -19749, "y": 14316, "quelle": "L2", "messung": "sturm_vsrx/orte/cm_kela_1"},
+   "cm_kela_2": {"x": -19831, "y": 14118, "quelle": "L2", "messung": "sturm_vsrx/orte/cm_kela_2"},
+   "cm_gruppe_oben": {"x": -19475, "y": 14175, "quelle": "L2", "messung": "sturm_vsrx/orte/cm_gruppe_oben"},
+   "cm_gruppe_unten": {"x": -22109, "y": 11955, "quelle": "L2", "messung": "sturm_vsrx/orte/cm_gruppe_unten"},
+   "cm_gruppe_zurueck": {"x": -19566, "y": 14201, "quelle": "L2", "messung": "sturm_vsrx/orte/cm_gruppe_zurueck"},
+   "cm_du_oben": {"x": -19447, "y": 14214, "quelle": "L2", "messung": "sturm_vsrx/orte/cm_du_oben"},
+   "cm_du_unten": {"x": -22055, "y": 11986, "quelle": "L2", "messung": "sturm_vsrx/orte/cm_du_unten"},
+   "cm_du_zurueck": {"x": -19670, "y": 14201, "quelle": "L2", "messung": "sturm_vsrx/orte/cm_du_zurueck"},
+   "bl_kreis_1": {"x": -20770, "y": 12990, "quelle": "L2", "messung": "blitze_zkyg/orte/bl_kreis_1"},
+   "bl_kreis_2": {"x": -21000, "y": 12790, "quelle": "L2", "messung": "blitze_zkyg/orte/bl_kreis_2"},
+   "bl_kreis_3": {"x": -21200, "y": 13210, "quelle": "L2", "messung": "blitze_zkyg/orte/bl_kreis_3"},
+   "bl_kreis_4": {"x": -20730, "y": 12600, "quelle": "L2", "messung": "blitze_zkyg/orte/bl_kreis_4"},
+   "bl_kreis_5": {"x": -21000, "y": 12840, "quelle": "L2", "messung": "blitze_zkyg/orte/bl_kreis_5"},
+   "bl_kreis_6": {"x": -20630, "y": 12780, "quelle": "L2", "messung": "blitze_zkyg/orte/bl_kreis_6"},
+   "bl_kreis_7": {"x": -20910, "y": 12410, "quelle": "L2", "messung": "blitze_zkyg/orte/bl_kreis_7"},
+   "bl_tornado_1": {"x": -21401, "y": 12995, "quelle": "L2", "messung": "blitze_zkyg/orte/bl_tornado_1"},
+   "bl_tornado_2": {"x": -21272, "y": 12993, "quelle": "L2", "messung": "blitze_zkyg/orte/bl_tornado_2"},
+   "bl_tornado_3": {"x": -20863, "y": 12989, "quelle": "L2", "messung": "blitze_zkyg/orte/bl_tornado_3"},
+   "bl_tornado_4": {"x": -20372, "y": 12984, "quelle": "L2", "messung": "blitze_zkyg/orte/bl_tornado_4"},
+   "bl_gruppe_1": {"x": -21589, "y": 12704, "quelle": "L2", "messung": "blitze_zkyg/orte/bl_gruppe_1"},
+   "bl_gruppe_2": {"x": -21548, "y": 12719, "quelle": "L2", "messung": "blitze_zkyg/orte/bl_gruppe_2"},
+   "bl_gruppe_3": {"x": -21385, "y": 12840, "quelle": "L2", "messung": "blitze_zkyg/orte/bl_gruppe_3"},
+   "bl_gruppe_4": {"x": -21257, "y": 12825, "quelle": "L2", "messung": "blitze_zkyg/orte/bl_gruppe_4"},
+   "bl_du_1": {"x": -20925, "y": 12776, "quelle": "L2", "messung": "blitze_zkyg/orte/bl_du_1"},
+   "bl_du_2": {"x": -20998, "y": 12791, "quelle": "L2", "messung": "blitze_zkyg/orte/bl_du_2"},
+   "bl_du_3": {"x": -21139, "y": 12843, "quelle": "L2", "messung": "blitze_zkyg/orte/bl_du_3"},
+   "bl_du_4": {"x": -21306, "y": 12904, "quelle": "L2", "messung": "blitze_zkyg/orte/bl_du_4"},
+   "le_kela_1": {"x": -20535, "y": 13081, "quelle": "L2", "messung": "leiste_dw41/orte/le_kela_1"},
+   "le_kela_2": {"x": -20465, "y": 13123, "quelle": "L2", "messung": "leiste_dw41/orte/le_kela_2"},
+   "le_gruppe_1": {"x": -19827, "y": 13380, "quelle": "L2", "messung": "leiste_dw41/orte/le_gruppe_1"},
+   "le_gruppe_2": {"x": -19853, "y": 13374, "quelle": "L2", "messung": "leiste_dw41/orte/le_gruppe_2"},
+   "le_gruppe_3": {"x": -19972, "y": 13359, "quelle": "L2", "messung": "leiste_dw41/orte/le_gruppe_3"},
+   "le_gruppe_4": {"x": -20091, "y": 13265, "quelle": "L2", "messung": "leiste_dw41/orte/le_gruppe_4"},
+   "le_du_1": {"x": -19814, "y": 13328, "quelle": "L2", "messung": "leiste_dw41/orte/le_du_1"},
+   "le_du_2": {"x": -19808, "y": 13380, "quelle": "L2", "messung": "leiste_dw41/orte/le_du_2"},
+   "le_du_3": {"x": -20062, "y": 13100, "quelle": "L2", "messung": "leiste_dw41/orte/le_du_3"},
+   "le_du_4": {"x": -20323, "y": 12950, "quelle": "L2", "messung": "leiste_dw41/orte/le_du_4"},
+   "le_du_5": {"x": -20424, "y": 13272, "quelle": "L2", "messung": "leiste_dw41/orte/le_du_5"},
+   "ar_boden": {"x": -19962, "y": 12082, "quelle": "L2", "messung": "artefakt_ygc9/orte/ar_boden"},
+   "ar_kela_1": {"x": -20049, "y": 13854, "quelle": "L2", "messung": "artefakt_ygc9/orte/ar_kela_1"},
+   "ar_kela_2": {"x": -20050, "y": 13612, "quelle": "L2", "messung": "artefakt_ygc9/orte/ar_kela_2"},
+   "ar_kela_3": {"x": -20055, "y": 13168, "quelle": "L2", "messung": "artefakt_ygc9/orte/ar_kela_3"},
+   "ar_kela_4": {"x": -20058, "y": 12939, "quelle": "L2", "messung": "artefakt_ygc9/orte/ar_kela_4"},
+   "ar_kela_5": {"x": -20060, "y": 12737, "quelle": "L2", "messung": "artefakt_ygc9/orte/ar_kela_5"},
+   "ar_alt_1": {"x": -19971, "y": 12149, "quelle": "L2", "messung": "artefakt_ygc9/orte/ar_alt_1"},
+   "ar_alt_2": {"x": -19979, "y": 12046, "quelle": "L2", "messung": "artefakt_ygc9/orte/ar_alt_2"},
+   "ar_alt_3": {"x": -20259, "y": 11764, "quelle": "L2", "messung": "artefakt_ygc9/orte/ar_alt_3"},
+   "ar_alt_4": {"x": -20188, "y": 11841, "quelle": "L2", "messung": "artefakt_ygc9/orte/ar_alt_4"},
+   "ar_alt_5": {"x": -20044, "y": 11997, "quelle": "L2", "messung": "artefakt_ygc9/orte/ar_alt_5"},
+   "ar_du_1": {"x": -21484, "y": 13013, "quelle": "L2", "messung": "artefakt_ygc9/orte/ar_du_1"},
+   "ar_du_2": {"x": -21153, "y": 12818, "quelle": "L2", "messung": "artefakt_ygc9/orte/ar_du_2"},
+   "ar_du_3": {"x": -21000, "y": 12613, "quelle": "L2", "messung": "artefakt_ygc9/orte/ar_du_3"},
+   "ar_du_4": {"x": -20690, "y": 12359, "quelle": "L2", "messung": "artefakt_ygc9/orte/ar_du_4"},
+   "ar_du_5": {"x": -20190, "y": 12180, "quelle": "L2", "messung": "artefakt_ygc9/orte/ar_du_5"},
+   "ar_du_6": {"x": -19890, "y": 12038, "quelle": "L2", "messung": "artefakt_ygc9/orte/ar_du_6"},
+   "ar_du_7": {"x": -19908, "y": 12001, "quelle": "L2", "messung": "artefakt_ygc9/orte/ar_du_7"},
+   "meer": {"x": -19196, "y": 14571, "quelle": "L2", "messung": "arena/orte/meer"}
+  }
+ },
+ "rollen": [
+  {"id": "dps", "name": "DPS", "kurz": "Mach Schaden, töte Krabben und Krokodile."},
+  {"id": "tank", "name": "Tank", "kurz": "Trag das Artefakt und führ Kela."},
+  {"id": "heiler", "name": "Heiler", "kurz": "Halt die Gruppe am Leben."}
+ ],
+ "modi": {
+  "normal": {"enrage_s": 600, "quelle": "Q1"},
+  "cm": {
+   "enrage_s": 600,
+   "quelle": "Q1",
+   "unterschiede": [
+    "Eine Welle tötet dich sofort. Im Sturm kommt alle 10 statt alle 15 Sekunden eine.",
+    "Kela bleibt den ganzen Kampf oben rechts am Wasser. Im Sturm nehmen alle ein Portal nach unten links.",
+    "Die Breakbar nach dem Sturm hält rund 31 Sekunden.",
+    "Loser Sand zieht dich zur Krabbe hin."
+   ],
+   "legende": "Norden ist oben. Im CM steht Kela oben rechts am Wasser. Den Sturm wartet ihr unten links ab."
+  }
+ },
+ "schritte": [
+  {
+   "id": "anfang",
+   "titel": "Anfang: Kela in den Mittelstreifen",
+   "hp": "0:00 bis etwa 0:50",
+   "ei_phasen": ["Phase 1"],
+   "mechaniken": [
+    "kela",
+    "Fixated",
+    "Ate Artifact",
+    "ScalWave.H",
+    "ClawSlam.H",
+    "ClawSlam.CC",
+    "Stomp.H",
+    "Stomp.CC",
+    "ShredArmor.A",
+    "Bee",
+    "Bee.First",
+    "Bee.Cntmntd",
+    "krabbe",
+    "LooSand.A"
+   ],
+   "was": "Alle 15 Sekunden kommt eine Welle, ab 0:15 kommen Krabben.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh hinter Kela im Mittelstreifen. Töte Krabben sofort. Leuchtet eine Bahn orange, bleib im Streifen.",
+     "kurz": "Steh hinter Kela im Mittelstreifen, töte Krabben.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_anfang",
+       "text": "Kela",
+       "mechanik": "kela",
+       "verhalten": {"art": "folgt", "beleg": "Kela läuft dem Spieler mit dem Artefakt nach.", "quelle": "L2"}
+      },
+      {"art": "kegel", "ort": "boss_anfang", "mechanik": "ClawSlam.H", "richtung": 46, "breite": 135, "text": "Claw Slam: nie davor"},
+      {"art": "add", "ort": {"x": -20131, "y": 13035}, "mechanik": "krabbe", "symbol": "krabbe", "groesse": "klein", "text": "Krabbe: töten", "beispiel": true},
+      {"art": "beschriftung", "ort": {"x": -21650, "y": 12250}, "text": "Mittelstreifen: sicher", "beispiel": true},
+      {"art": "spieler", "ort": "tank_anfang", "text": "Tank", "beispiel": true, "begriff": "Tank"},
+      {"art": "du", "ort": "gruppe_hinten", "beispiel": true}
+     ]
+    },
+    "tank": {
+     "satz": "Trag das Artefakt und halt Kela im Mittelstreifen. Dreh sie von der Gruppe weg. Läuft eine Welle, bleib im Streifen.",
+     "kurz": "Halt Kela im Mittelstreifen, weg von der Gruppe.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_anfang",
+       "text": "Kela",
+       "mechanik": "kela",
+       "verhalten": {"art": "folgt", "beleg": "Kela läuft dem Spieler mit dem Artefakt nach.", "quelle": "L2"}
+      },
+      {"art": "kegel", "ort": "boss_anfang", "mechanik": "ClawSlam.H", "richtung": 46, "breite": 135, "text": "Claw Slam: nie davor"},
+      {"art": "add", "ort": {"x": -20131, "y": 13035}, "mechanik": "krabbe", "symbol": "krabbe", "groesse": "klein", "text": "Krabbe: töten", "beispiel": true},
+      {"art": "beschriftung", "ort": {"x": -21650, "y": 12250}, "text": "Mittelstreifen: sicher", "beispiel": true},
+      {"art": "gruppe", "ort": "gruppe_hinten", "text": "Gruppe", "beispiel": true},
+      {"art": "du", "ort": "tank_anfang", "beispiel": true}
+     ]
+    },
+    "heiler": {
+     "satz": "Steh bei der Gruppe hinter Kela. Gib Stability, wenn sie stampft. Heil Spieler mit Bienen besonders stark.",
+     "kurz": "Heil die Gruppe, gib Stability, achte auf Bienen."
+    }
+   },
+   "alles": {
+    "satz": "So stehen alle: Kela im Mittelstreifen, Tank vor ihr, Gruppe hinter ihr.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "boss_anfang",
+      "text": "Kela",
+      "mechanik": "kela",
+      "verhalten": {"art": "folgt", "beleg": "Kela läuft dem Spieler mit dem Artefakt nach.", "quelle": "L2"}
+     },
+     {"art": "kegel", "ort": "boss_anfang", "mechanik": "ClawSlam.H", "richtung": 46, "breite": 135, "text": "Claw Slam: nie davor"},
+     {"art": "add", "ort": {"x": -20131, "y": 13035}, "mechanik": "krabbe", "symbol": "krabbe", "groesse": "klein", "text": "Krabbe: töten", "beispiel": true},
+     {"art": "beschriftung", "ort": {"x": -21650, "y": 12250}, "text": "Mittelstreifen: sicher", "beispiel": true},
+     {"art": "gruppe", "ort": "gruppe_hinten", "text": "Gruppe", "beispiel": true},
+     {"art": "spieler", "ort": "tank_anfang", "text": "Tank", "beispiel": true, "begriff": "Tank"}
+    ]
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "was": "Der Tank zieht Kela ganz nach oben rechts, dort bleibt sie.",
+     "szenen": {
+      "dps": {
+       "satz": "Steh hinter Kela im Mittelstreifen. Eine Welle tötet dich im CM sofort. Töte Krabben sofort.",
+       "kurz": "Bleib im Mittelstreifen, töte Krabben.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "kela_oben_cm",
+         "text": "Kela",
+         "mechanik": "kela",
+         "verhalten": {"art": "folgt", "beleg": "Kela läuft dem Spieler mit dem Artefakt nach.", "quelle": "L2"}
+        },
+        {"art": "kegel", "ort": "kela_oben_cm", "mechanik": "ClawSlam.H", "richtung": 35, "breite": 135, "text": "Claw Slam: nie davor"},
+        {"art": "add", "ort": {"x": -20131, "y": 13035}, "mechanik": "krabbe", "symbol": "krabbe", "groesse": "klein", "text": "Krabbe: töten", "beispiel": true},
+        {"art": "beschriftung", "ort": {"x": -21650, "y": 12250}, "text": "Mittelstreifen: sicher", "beispiel": true},
+        {"art": "spieler", "ort": "tank_oben_cm", "text": "Tank", "beispiel": true, "begriff": "Tank"},
+        {"art": "du", "ort": "gruppe_hinten_cm2", "beispiel": true}
+       ]
+      },
+      "tank": {
+       "satz": "Zieh Kela im Mittelstreifen ganz nach oben rechts ans Wasser. Halt sie dort bis zum Sturm.",
+       "kurz": "Zieh Kela nach oben rechts.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "kela_oben_cm",
+         "text": "Kela",
+         "mechanik": "kela",
+         "verhalten": {"art": "folgt", "beleg": "Kela läuft dem Spieler mit dem Artefakt nach.", "quelle": "L2"}
+        },
+        {"art": "kegel", "ort": "kela_oben_cm", "mechanik": "ClawSlam.H", "richtung": 35, "breite": 135, "text": "Claw Slam: nie davor"},
+        {"art": "add", "ort": {"x": -20131, "y": 13035}, "mechanik": "krabbe", "symbol": "krabbe", "groesse": "klein", "text": "Krabbe: töten", "beispiel": true},
+        {"art": "beschriftung", "ort": {"x": -21650, "y": 12250}, "text": "Mittelstreifen: sicher", "beispiel": true},
+        {"art": "gruppe", "ort": "gruppe_hinten_cm2", "text": "Gruppe", "beispiel": true},
+        {"art": "du", "ort": "tank_oben_cm", "beispiel": true}
+       ]
+      },
+      "heiler": {
+       "satz": "Steh bei der Gruppe hinter Kela. Gib Stability, wenn sie stampft. Heil Spieler mit Bienen besonders stark.",
+       "kurz": "Heil die Gruppe, gib Stability, achte auf Bienen."
+      }
+     },
+     "alles": {
+      "satz": "So stehen alle im CM: Kela oben rechts am Wasser.",
+      "objekte": [
+       {
+        "art": "boss",
+        "ort": "kela_oben_cm",
+        "text": "Kela",
+        "mechanik": "kela",
+        "verhalten": {"art": "folgt", "beleg": "Kela läuft dem Spieler mit dem Artefakt nach.", "quelle": "L2"}
+       },
+       {"art": "kegel", "ort": "kela_oben_cm", "mechanik": "ClawSlam.H", "richtung": 35, "breite": 135, "text": "Claw Slam: nie davor"},
+       {"art": "add", "ort": {"x": -20131, "y": 13035}, "mechanik": "krabbe", "symbol": "krabbe", "groesse": "klein", "text": "Krabbe: töten", "beispiel": true},
+       {"art": "beschriftung", "ort": {"x": -21650, "y": 12250}, "text": "Mittelstreifen: sicher", "beispiel": true},
+       {"art": "gruppe", "ort": "gruppe_hinten_cm2", "text": "Gruppe", "beispiel": true},
+       {"art": "spieler", "ort": "tank_oben_cm", "text": "Tank", "beispiel": true, "begriff": "Tank"}
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "sturm",
+   "titel": "Sturm: eine Minute überleben",
+   "hp": "etwa jede zweite Minute",
+   "ei_phasen": ["Storm Phase 1", "Storm Phase 2", "Storm Phase 3", "Storm Phase 4", "Storm Phase 5"],
+   "mechaniken": [
+    "kela",
+    "Fixated",
+    "Ate Artifact",
+    "ScalWave.H",
+    "Croc.Fix",
+    "CrocTackle.H",
+    "CrocTackle.CC",
+    "Speed",
+    "Ate Croc",
+    "Ambush.H",
+    "Player Eaten",
+    "Tank Eaten",
+    "portal",
+    "LightStk.H",
+    "LightStk.CC",
+    "Tornado.H",
+    "Tornado.CC"
+   ],
+   "was": "Kela gräbt sich ein, dazu kommen Krokodile, Blitze und ein Tornado.",
+   "szenen": {
+    "dps": {
+     "satz": "Lauf von Kela weg. Töte die drei Krokodile an einer Stelle. Mach dann Platz, damit der Tank Kela darüber führt.",
+     "kurz": "Töte die Krokodile an einer Stelle, dann mach Platz.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_sturm",
+       "text": "Kela",
+       "mechanik": "kela",
+       "verhalten": {"art": "folgt", "beleg": "Kela läuft dem Spieler mit dem Artefakt nach.", "quelle": "L2"}
+      },
+      {"art": "kreis", "ort": "boss_sturm", "mechanik": "Ambush.H", "text": "Kela: weg hier"},
+      {
+       "art": "add",
+       "ort": {"x": -21448, "y": 12225},
+       "mechanik": "Croc.Fix",
+       "symbol": "krokodil",
+       "groesse": "klein",
+       "text": "Krokodil: töten",
+       "beispiel": true,
+       "verhalten": {"art": "fest", "beleg": "Tote Krokodile bleiben liegen, bis Kela sie frisst.", "quelle": "L2"}
+      },
+      {
+       "art": "add",
+       "ort": {"x": -21260, "y": 12330},
+       "mechanik": "Croc.Fix",
+       "symbol": "krokodil",
+       "groesse": "klein",
+       "text": "Krokodil",
+       "beispiel": true,
+       "verhalten": {"art": "fest", "beleg": "Tote Krokodile bleiben liegen, bis Kela sie frisst.", "quelle": "L2"}
+      },
+      {
+       "art": "add",
+       "ort": {"x": -21240, "y": 12120},
+       "mechanik": "Croc.Fix",
+       "symbol": "krokodil",
+       "groesse": "klein",
+       "text": "Krokodil",
+       "beispiel": true,
+       "verhalten": {"art": "fest", "beleg": "Tote Krokodile bleiben liegen, bis Kela sie frisst.", "quelle": "L2"}
+      },
+      {"art": "kreis", "ort": {"x": -21150, "y": 12950}, "mechanik": "LightStk.H", "text": "Blitz: ausweichen"},
+      {"art": "du", "ort": "gruppe_krok", "beispiel": true}
+     ]
+    },
+    "tank": {
+     "satz": "Lauf im Bogen vor Kela her. Führ sie über die toten Krokodile, dann wird sie wieder langsam.",
+     "kurz": "Führ Kela im Bogen über tote Krokodile.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_sturm",
+       "text": "Kela",
+       "mechanik": "kela",
+       "verhalten": {"art": "folgt", "beleg": "Kela läuft dem Spieler mit dem Artefakt nach.", "quelle": "L2"}
+      },
+      {"art": "kreis", "ort": "boss_sturm", "mechanik": "Ambush.H", "text": "Kela: weg hier"},
+      {
+       "art": "add",
+       "ort": {"x": -21448, "y": 12225},
+       "mechanik": "Croc.Fix",
+       "symbol": "krokodil",
+       "groesse": "klein",
+       "text": "Krokodil: töten",
+       "beispiel": true,
+       "verhalten": {"art": "fest", "beleg": "Tote Krokodile bleiben liegen, bis Kela sie frisst.", "quelle": "L2"}
+      },
+      {
+       "art": "add",
+       "ort": {"x": -21260, "y": 12330},
+       "mechanik": "Croc.Fix",
+       "symbol": "krokodil",
+       "groesse": "klein",
+       "text": "Krokodil",
+       "beispiel": true,
+       "verhalten": {"art": "fest", "beleg": "Tote Krokodile bleiben liegen, bis Kela sie frisst.", "quelle": "L2"}
+      },
+      {
+       "art": "add",
+       "ort": {"x": -21240, "y": 12120},
+       "mechanik": "Croc.Fix",
+       "symbol": "krokodil",
+       "groesse": "klein",
+       "text": "Krokodil",
+       "beispiel": true,
+       "verhalten": {"art": "fest", "beleg": "Tote Krokodile bleiben liegen, bis Kela sie frisst.", "quelle": "L2"}
+      },
+      {"art": "gruppe", "ort": "gruppe_krok", "text": "Gruppe", "beispiel": true},
+      {"art": "du", "ort": "tank_sturm", "beispiel": true},
+      {"art": "pfeil", "von": "du", "nach": {"x": -20250, "y": 12350}, "text": "Bogen laufen"}
+     ]
+    },
+    "heiler": {"satz": "Lauf mit der Gruppe zu den Krokodilen. Gib Stability gegen Blitze und Sprünge.", "kurz": "Bleib bei der Gruppe, gib Stability."}
+   },
+   "alles": {
+    "satz": "So laufen alle: Gruppe an den Krokodilen, Tank zieht Kela im Bogen.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "boss_sturm",
+      "text": "Kela",
+      "mechanik": "kela",
+      "verhalten": {"art": "folgt", "beleg": "Kela läuft dem Spieler mit dem Artefakt nach.", "quelle": "L2"}
+     },
+     {"art": "kreis", "ort": "boss_sturm", "mechanik": "Ambush.H", "text": "Kela: weg hier"},
+     {
+      "art": "add",
+      "ort": {"x": -21448, "y": 12225},
+      "mechanik": "Croc.Fix",
+      "symbol": "krokodil",
+      "groesse": "klein",
+      "text": "Krokodil: töten",
+      "beispiel": true,
+      "verhalten": {"art": "fest", "beleg": "Tote Krokodile bleiben liegen, bis Kela sie frisst.", "quelle": "L2"}
+     },
+     {
+      "art": "add",
+      "ort": {"x": -21260, "y": 12330},
+      "mechanik": "Croc.Fix",
+      "symbol": "krokodil",
+      "groesse": "klein",
+      "text": "Krokodil",
+      "beispiel": true,
+      "verhalten": {"art": "fest", "beleg": "Tote Krokodile bleiben liegen, bis Kela sie frisst.", "quelle": "L2"}
+     },
+     {
+      "art": "add",
+      "ort": {"x": -21240, "y": 12120},
+      "mechanik": "Croc.Fix",
+      "symbol": "krokodil",
+      "groesse": "klein",
+      "text": "Krokodil",
+      "beispiel": true,
+      "verhalten": {"art": "fest", "beleg": "Tote Krokodile bleiben liegen, bis Kela sie frisst.", "quelle": "L2"}
+     },
+     {"art": "kreis", "ort": {"x": -21150, "y": 12950}, "mechanik": "LightStk.H", "text": "Blitz: ausweichen"},
+     {"art": "gruppe", "ort": "gruppe_krok", "text": "Gruppe", "beispiel": true},
+     {"art": "spieler", "ort": "tank_sturm", "text": "Tank", "beispiel": true}
+    ]
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "was": "Alle nehmen das Portal ans andere Ende, Kela bleibt oben rechts liegen.",
+     "szenen": {
+      "dps": {
+       "satz": "Nimm das Portal nach unten links. Warte dort im Mittelstreifen, bis Kela auftaucht. Nimm dann das Portal zurück.",
+       "kurz": "Portal nach unten links, warten, Portal zurück.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_sturm_cm",
+         "text": "Kela",
+         "mechanik": "kela",
+         "verhalten": {"art": "fest", "beleg": "Kela bleibt liegen, solange alle weit weg sind.", "quelle": "L2"}
+        },
+        {"art": "kreis", "ort": "boss_sturm_cm", "mechanik": "Ambush.H", "text": "Kela: weg hier"},
+        {"art": "beschriftung", "ort": {"x": -21400, "y": 12480}, "text": "Mittelstreifen: sicher", "beispiel": true},
+        {"art": "du", "ort": "gruppe_sturm_cm", "beispiel": true}
+       ]
+      },
+      "tank": {
+       "satz": "Nimm das Portal mit allen anderen. Bleib unten links, dann läuft Kela nicht los.",
+       "kurz": "Bleib unten links bei der Gruppe.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_sturm_cm",
+         "text": "Kela",
+         "mechanik": "kela",
+         "verhalten": {"art": "fest", "beleg": "Kela bleibt liegen, solange alle weit weg sind.", "quelle": "L2"}
+        },
+        {"art": "kreis", "ort": "boss_sturm_cm", "mechanik": "Ambush.H", "text": "Kela: weg hier"},
+        {"art": "gruppe", "ort": "gruppe_sturm_cm", "text": "Gruppe", "beispiel": true},
+        {"art": "du", "ort": {"x": -21800, "y": 11960}, "beispiel": true}
+       ]
+      },
+      "heiler": {"satz": "Nimm das Portal mit allen. Heil die Gruppe unten links hoch.", "kurz": "Heil die Gruppe unten links."}
+     },
+     "alles": {
+      "satz": "So warten alle im CM: unten links im Mittelstreifen.",
+      "objekte": [
+       {
+        "art": "boss",
+        "ort": "boss_sturm_cm",
+        "text": "Kela",
+        "mechanik": "kela",
+        "verhalten": {"art": "fest", "beleg": "Kela bleibt liegen, solange alle weit weg sind.", "quelle": "L2"}
+       },
+       {"art": "kreis", "ort": "boss_sturm_cm", "mechanik": "Ambush.H", "text": "Kela: weg hier"},
+       {"art": "gruppe", "ort": "gruppe_sturm_cm", "text": "Gruppe", "beispiel": true}
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "danach",
+   "titel": "Nach dem Sturm: Breakbar",
+   "hp": "nach jedem Sturm",
+   "ei_phasen": ["Phase 2", "Phase 3", "Phase 4", "Phase 5", "Phase 6"],
+   "mechaniken": [
+    "kela",
+    "Tantrum.H",
+    "Ambush.H",
+    "Player Eaten",
+    "Tank Eaten",
+    "Fixated",
+    "Ate Artifact",
+    "ScalWave.H",
+    "ClawSlam.H",
+    "ClawSlam.CC",
+    "Stomp.H",
+    "Stomp.CC",
+    "ShredArmor.A",
+    "Bee",
+    "Bee.First",
+    "Bee.Cntmntd",
+    "krabbe",
+    "LooSand.A",
+    "Tornado.H",
+    "Tornado.CC"
+   ],
+   "was": "Kela taucht auf und tobt, bis die Breakbar gebrochen ist.",
+   "szenen": {
+    "dps": {
+     "satz": "Brich sofort die Breakbar mit CC. Steh danach wieder hinter Kela und töte Krabben.",
+     "kurz": "CC auf die Breakbar, dann Schaden und Krabben.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_danach",
+       "text": "Kela: Breakbar",
+       "mechanik": "kela",
+       "verhalten": {"art": "folgt", "beleg": "Kela läuft dem Spieler mit dem Artefakt nach.", "quelle": "L2"}
+      },
+      {"art": "kegel", "ort": "boss_danach", "mechanik": "ClawSlam.H", "richtung": 46, "breite": 135, "text": "Claw Slam: nie davor"},
+      {"art": "add", "ort": {"x": -20661, "y": 12345}, "mechanik": "krabbe", "symbol": "krabbe", "groesse": "klein", "text": "Krabbe: töten", "beispiel": true},
+      {"art": "beschriftung", "ort": {"x": -21250, "y": 12480}, "text": "Mittelstreifen: sicher", "beispiel": true},
+      {"art": "spieler", "ort": "tank_danach", "text": "Tank", "beispiel": true, "begriff": "Tank"},
+      {"art": "du", "ort": "gruppe_hinten_2", "beispiel": true}
+     ]
+    },
+    "tank": {
+     "satz": "Trag das Artefakt und halt Kela im Mittelstreifen. Dreh sie von der Gruppe weg. Läuft eine Welle, bleib im Streifen.",
+     "kurz": "Halt Kela im Mittelstreifen, weg von der Gruppe.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_danach",
+       "text": "Kela: Breakbar",
+       "mechanik": "kela",
+       "verhalten": {"art": "folgt", "beleg": "Kela läuft dem Spieler mit dem Artefakt nach.", "quelle": "L2"}
+      },
+      {"art": "kegel", "ort": "boss_danach", "mechanik": "ClawSlam.H", "richtung": 46, "breite": 135, "text": "Claw Slam: nie davor"},
+      {"art": "add", "ort": {"x": -20661, "y": 12345}, "mechanik": "krabbe", "symbol": "krabbe", "groesse": "klein", "text": "Krabbe: töten", "beispiel": true},
+      {"art": "beschriftung", "ort": {"x": -21250, "y": 12480}, "text": "Mittelstreifen: sicher", "beispiel": true},
+      {"art": "gruppe", "ort": "gruppe_hinten_2", "text": "Gruppe", "beispiel": true},
+      {"art": "du", "ort": "tank_danach", "beispiel": true}
+     ]
+    },
+    "heiler": {"satz": "Heil die Gruppe hoch, solange Kela tobt. Achte danach auf Bienen.", "kurz": "Heil stark, bis die Breakbar gebrochen ist."}
+   },
+   "alles": {
+    "satz": "So stehen alle nach dem Sturm: CC auf Kela, Tank vor ihr.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "boss_danach",
+      "text": "Kela: Breakbar",
+      "mechanik": "kela",
+      "verhalten": {"art": "folgt", "beleg": "Kela läuft dem Spieler mit dem Artefakt nach.", "quelle": "L2"}
+     },
+     {"art": "kegel", "ort": "boss_danach", "mechanik": "ClawSlam.H", "richtung": 46, "breite": 135, "text": "Claw Slam: nie davor"},
+     {"art": "add", "ort": {"x": -20661, "y": 12345}, "mechanik": "krabbe", "symbol": "krabbe", "groesse": "klein", "text": "Krabbe: töten", "beispiel": true},
+     {"art": "beschriftung", "ort": {"x": -21250, "y": 12480}, "text": "Mittelstreifen: sicher", "beispiel": true},
+     {"art": "gruppe", "ort": "gruppe_hinten_2", "text": "Gruppe", "beispiel": true},
+     {"art": "spieler", "ort": "tank_danach", "text": "Tank", "beispiel": true, "begriff": "Tank"}
+    ]
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "was": "Die Breakbar hält im CM rund 31 Sekunden.",
+     "szenen": {
+      "dps": {
+       "satz": "Nimm das Portal zurück und gib durchgehend CC. Mach nebenbei Schaden, die Breakbar hält rund 31 Sekunden.",
+       "kurz": "CC und Schaden zugleich, 31 Sekunden lang.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_danach_cm",
+         "text": "Kela: Breakbar",
+         "mechanik": "kela",
+         "verhalten": {"art": "folgt", "beleg": "Kela läuft dem Spieler mit dem Artefakt nach.", "quelle": "L2"}
+        },
+        {"art": "kegel", "ort": "boss_danach_cm", "mechanik": "ClawSlam.H", "richtung": 35, "breite": 135, "text": "Claw Slam: nie davor"},
+        {"art": "add", "ort": {"x": -20131, "y": 13035}, "mechanik": "krabbe", "symbol": "krabbe", "groesse": "klein", "text": "Krabbe: töten", "beispiel": true},
+        {"art": "beschriftung", "ort": {"x": -21650, "y": 12250}, "text": "Mittelstreifen: sicher", "beispiel": true},
+        {"art": "spieler", "ort": "tank_danach_cm", "text": "Tank", "beispiel": true, "begriff": "Tank"},
+        {"art": "du", "ort": "gruppe_hinten_cm2", "beispiel": true}
+       ]
+      },
+      "tank": {
+       "satz": "Trag das Artefakt und halt Kela im Mittelstreifen. Dreh sie von der Gruppe weg. Läuft eine Welle, bleib im Streifen.",
+       "kurz": "Halt Kela im Mittelstreifen, weg von der Gruppe.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_danach_cm",
+         "text": "Kela: Breakbar",
+         "mechanik": "kela",
+         "verhalten": {"art": "folgt", "beleg": "Kela läuft dem Spieler mit dem Artefakt nach.", "quelle": "L2"}
+        },
+        {"art": "kegel", "ort": "boss_danach_cm", "mechanik": "ClawSlam.H", "richtung": 35, "breite": 135, "text": "Claw Slam: nie davor"},
+        {"art": "add", "ort": {"x": -20131, "y": 13035}, "mechanik": "krabbe", "symbol": "krabbe", "groesse": "klein", "text": "Krabbe: töten", "beispiel": true},
+        {"art": "beschriftung", "ort": {"x": -21650, "y": 12250}, "text": "Mittelstreifen: sicher", "beispiel": true},
+        {"art": "gruppe", "ort": "gruppe_hinten_cm2", "text": "Gruppe", "beispiel": true},
+        {"art": "du", "ort": "tank_danach_cm", "beispiel": true}
+       ]
+      },
+      "heiler": {"satz": "Heil durchgehend: Kela trifft im CM rund 31 Sekunden lang alle.", "kurz": "Heil die Gruppe 31 Sekunden durch."}
+     },
+     "alles": {
+      "satz": "So stehen alle im CM nach dem Sturm: oben rechts an Kela.",
+      "objekte": [
+       {
+        "art": "boss",
+        "ort": "boss_danach_cm",
+        "text": "Kela: Breakbar",
+        "mechanik": "kela",
+        "verhalten": {"art": "folgt", "beleg": "Kela läuft dem Spieler mit dem Artefakt nach.", "quelle": "L2"}
+       },
+       {"art": "kegel", "ort": "boss_danach_cm", "mechanik": "ClawSlam.H", "richtung": 35, "breite": 135, "text": "Claw Slam: nie davor"},
+       {"art": "add", "ort": {"x": -20131, "y": 13035}, "mechanik": "krabbe", "symbol": "krabbe", "groesse": "klein", "text": "Krabbe: töten", "beispiel": true},
+       {"art": "beschriftung", "ort": {"x": -21650, "y": 12250}, "text": "Mittelstreifen: sicher", "beispiel": true},
+       {"art": "gruppe", "ort": "gruppe_hinten_cm2", "text": "Gruppe", "beispiel": true},
+       {"art": "spieler", "ort": "tank_danach_cm", "text": "Tank", "beispiel": true, "begriff": "Tank"}
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "mechaniken": [
+  {
+   "id": "kela",
+   "form": "boss",
+   "text": {"name": "Kela", "was": "Riesiges Krustentier am Strand. Es verfolgt den Spieler mit dem Artefakt."},
+   "art": "wissen",
+   "info": "Kela folgt immer dem Spieler mit dem Artefakt.",
+   "tun": "Steh hinter ihr und mach Schaden."
+  },
+  {
+   "ei_name": "ScalWave.H",
+   "form": "rechteck",
+   "art": "ausweichen",
+   "info": "Von oben rechts rollt eine Welle über die linke oder rechte Bahn.",
+   "tun": "Lauf quer in den Mittelstreifen.",
+   "rechteck": [5000, 2000],
+   "farbe": "orange",
+   "quelle": "Q3",
+   "legende": "Wellenbahn",
+   "verhalten": {"art": "fest", "beleg": "Die Bahn leuchtet 2 s auf, dann läuft die Welle hindurch.", "quelle": "Q3"},
+   "folge": "Ausweichen und Unverwundbarkeit helfen nicht. Du verlierst alle Boons, brennst und fliegst weg. Im CM stirbst du sofort.",
+   "zeit": {"erstes": 20400, "takt": 15000, "quelle": "L2", "beleg": "405 Wellen in 14 Logs: erste bei 20 s, dann alle 15 s, im Sturm des CM alle 10 s."}
+  },
+  {
+   "ei_name": "Fixated",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Wer das Artefakt trägt, wird von Kela verfolgt.",
+   "tun": "Halt Kela im Mittelstreifen.",
+   "farbe": "lila",
+   "quelle": "Q1",
+   "legende": "Trägt das Artefakt",
+   "zeit": {"erstes": 0, "quelle": "L2", "beleg": "In 6 von 9 Normal-Logs trug ein Spieler das Artefakt den ganzen Kampf."}
+  },
+  {
+   "ei_name": "Ate Artifact",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Frisst Kela das liegende Artefakt, sterben alle.",
+   "tun": "Heb das Artefakt sofort auf.",
+   "quelle": "Q1"
+  },
+  {
+   "ei_name": "ClawSlam.H",
+   "form": "kegel",
+   "art": "ausweichen",
+   "info": "Kela schlägt breit vor sich, immer auf den Tank.",
+   "tun": "Steh hinter Kela.",
+   "r": 600,
+   "breite": 135,
+   "farbe": "orange",
+   "quelle": "Q3",
+   "legende": "Claw Slam",
+   "verhalten": {"art": "fest", "beleg": "Die Fläche bleibt vor Kela liegen, bis der Schlag kommt.", "quelle": "Q3"},
+   "zeit": {"laedt": 2520, "lebt": 2520, "quelle": "L2", "beleg": "19 Fälle: Anzeige 2,5 s, dann der Schlag."}
+  },
+  {
+   "ei_name": "ClawSlam.CC",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Ohne Stability wirft dich der Claw Slam um.",
+   "tun": "Nutz Stability oder steh hinter Kela.",
+   "quelle": "Q3"
+  },
+  {
+   "ei_name": "Stomp.H",
+   "form": "kegel",
+   "art": "ausweichen",
+   "info": "Kela stampft erst auf einer Seite, dann auf der anderen.",
+   "tun": "Wechsle nach dem ersten Stomp die Seite.",
+   "r": 600,
+   "breite": 180,
+   "farbe": "orange",
+   "quelle": "Q3",
+   "legende": "Stomp",
+   "verhalten": {"art": "fest", "beleg": "Ein Halbkreis neben Kela, der Stampfer kommt nach 1,5 s.", "quelle": "Q3"},
+   "zeit": {"laedt": 1520, "lebt": 1520, "quelle": "L2", "beleg": "13 Fälle: Anzeige 1,5 s, die zweite Seite folgt nach rund 4 s."}
+  },
+  {
+   "ei_name": "Stomp.CC",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Ohne Stability wirft dich der Stomp um.",
+   "tun": "Nutz Stability oder wechsle die Seite.",
+   "quelle": "Q3"
+  },
+  {
+   "ei_name": "Bee",
+   "form": "kreis",
+   "art": "raus",
+   "info": "Bienen sitzen 30 Sekunden auf dir und stechen immer stärker.",
+   "tun": "Geh neben die Gruppe, bleib in Heilreichweite.",
+   "r": 100,
+   "farbe": "orange",
+   "quelle": "Q3",
+   "anzahl": "jeder",
+   "zuweisung": "zufall",
+   "legende": "Bienen",
+   "verhalten": {"art": "folgt", "beleg": "Der Kreis bleibt am Spieler, bis die Bienen weg sind.", "quelle": "Q3"},
+   "zeit": {"erstes": 10600, "lebt": 30000, "quelle": "L2", "beleg": "Erster Schwarm bei 10 bis 15 s, nach 30,0 s sind alle Bienen weg."}
+  },
+  {
+   "ei_name": "Bee.First",
+   "form": "symbol",
+   "art": "raus",
+   "info": "Du bist der Erste mit Bienen.",
+   "tun": "Lauf ein paar Schritte aus der Gruppe.",
+   "quelle": "Q3",
+   "anzahl": {"min": 1, "max": 1},
+   "zuweisung": "zufall"
+  },
+  {
+   "ei_name": "Bee.Cntmntd",
+   "form": "symbol",
+   "art": "raus",
+   "info": "Ein Mitspieler hat dich mit Bienen angesteckt.",
+   "tun": "Bleib weg von Spielern mit Bienen.",
+   "quelle": "Q3",
+   "legende": "Angesteckt"
+  },
+  {
+   "id": "krabbe",
+   "form": "add",
+   "text": {
+    "name": "Krabbe",
+    "was": "Executor of Waves: Eine große Krabbe, die an einem festen Platz steht und Sand verteilt.",
+    "ausweichen": "Töte sie sofort mit Flächenschaden."
+   },
+   "art": "aufgabe",
+   "info": "Alle 15 Sekunden kommt eine Krabbe und verteilt Sand.",
+   "tun": "Töte sie sofort.",
+   "verhalten": {"art": "fest", "beleg": "Die Krabbe bleibt an ihrem Platz stehen, zehn Plätze sind gemessen.", "quelle": "L2"},
+   "zeit": {"erstes": 15400, "takt": 15000, "quelle": "L2", "beleg": "In 14 Logs bei 15 und 30 s, später 20 und 35 s nach dem Sturm."}
+  },
+  {
+   "ei_name": "LooSand.A",
+   "form": "kreis",
+   "art": "ausweichen",
+   "info": "Um lebende Krabben wächst Sand, er bremst dich und stärkt Kela.",
+   "tun": "Lauf aus dem Sand und halt Kela heraus.",
+   "r": 240,
+   "farbe": "gelb",
+   "r_ende": 600,
+   "quelle": "Q3",
+   "legende": "Loser Sand",
+   "verhalten": {"art": "waechst", "beleg": "Der Sand wächst alle 2 s, solange die Krabbe lebt.", "quelle": "Q3"},
+   "zeit": {"erstes": 19300, "waechst": 30000, "quelle": "L2", "beleg": "Erster Sand 3,9 s nach der Krabbe, dann alle 2 s 24 Einheiten mehr."}
+  },
+  {
+   "ei_name": "Croc.Fix",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Rote Marke und Linie: Ein Krokodil jagt dich.",
+   "tun": "Lauf zur Gruppe, damit alle es treffen.",
+   "farbe": "rot",
+   "quelle": "Q3",
+   "zuweisung": "zufall",
+   "anzahl": {"min": 1, "max": 1}
+  },
+  {"ei_name": "CrocTackle.H", "form": "symbol", "art": "ausweichen", "info": "Krokodile springen dich an.", "tun": "Weich dem Sprung aus.", "quelle": "Q3"},
+  {
+   "ei_name": "CrocTackle.CC",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Ohne Stability wirft dich der Sprung um.",
+   "tun": "Nutz Stability oder weich aus.",
+   "quelle": "Q3"
+  },
+  {
+   "ei_name": "Speed",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Kela wird im Sturm alle 3 Sekunden schneller.",
+   "tun": "Lass sie ein totes Krokodil fressen.",
+   "quelle": "Q1",
+   "zeit": {"takt": 3000, "quelle": "L2", "beleg": "Ein Stapel alle 3 s im Sturm, nach dem Fressen beginnt es von vorn."}
+  },
+  {
+   "ei_name": "Ate Croc",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Frisst Kela tote Krokodile, wird sie wieder langsam.",
+   "tun": "Führ sie über die toten Krokodile.",
+   "quelle": "Q1",
+   "legende": "Totes Krokodil"
+  },
+  {
+   "ei_name": "Ambush.H",
+   "form": "kreis",
+   "art": "ausweichen",
+   "info": "Kela gräbt sich ein und tötet beim Auftauchen alle nahen Spieler.",
+   "tun": "Bleib weit weg vom orangen Kreis.",
+   "r": 320,
+   "farbe": "orange",
+   "quelle": "Q3",
+   "legende": "Kela eingegraben",
+   "verhalten": {"art": "folgt", "beleg": "Der Kreis folgt der eingegrabenen Kela.", "quelle": "Q3"},
+   "zeit": {"erstes": 48100, "quelle": "L2", "beleg": "Ein Sturm dauert 55 s. Im Normalmodus taucht sie dazwischen meist zweimal auf."}
+  },
+  {
+   "id": "portal",
+   "form": "symbol",
+   "nur_cm": true,
+   "text": {"name": "Portal im Sturm", "was": "Im CM springt die ganze Gruppe durch ein Portal ans andere Ende. Kela bleibt dann liegen."},
+   "art": "aufgabe",
+   "info": "Sind alle weit weg, bleibt Kela im Sturm liegen.",
+   "tun": "Nimm das Portal ans andere Ende.",
+   "zeit": {"takt": 108000, "lebt": 55200, "quelle": "L2", "beleg": "In 4 CM-Logs bei allen 20 Stürmen: Portal beim Abtauchen, zurück beim Auftauchen."}
+  },
+  {
+   "ei_name": "Player Eaten",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Kela frisst Spieler, die beim Auftauchen neben ihr stehen.",
+   "tun": "Halt viel Abstand, wenn sie auftaucht.",
+   "quelle": "Q1"
+  },
+  {
+   "ei_name": "Tank Eaten",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Erwischt Kela den Tank, fehlt der Gruppe der Träger.",
+   "tun": "Lauf mit viel Abstand vor ihr her.",
+   "quelle": "Q1"
+  },
+  {
+   "ei_name": "LightStk.H",
+   "form": "kreis",
+   "art": "ausweichen",
+   "info": "Im Sturm schlagen Blitze in orange Kreise ein.",
+   "tun": "Lauf aus dem Kreis.",
+   "r": 190,
+   "farbe": "orange",
+   "quelle": "Q3",
+   "legende": "Blitz",
+   "verhalten": {"art": "laedt", "beleg": "Der Kreis füllt sich 1,2 s, dann schlägt der Blitz ein.", "quelle": "Q3"},
+   "zeit": {"takt": 6500, "laedt": 1200, "lebt": 1300, "quelle": "L2", "beleg": "Vier bis acht Kreise alle 6 bis 7 s, Warnzeit 1,2 s."}
+  },
+  {
+   "ei_name": "LightStk.CC",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Ohne Stability betäubt dich der Blitz.",
+   "tun": "Nutz Stability oder lauf hinaus.",
+   "quelle": "Q3"
+  },
+  {
+   "ei_name": "Tornado.H",
+   "form": "kreis",
+   "art": "ausweichen",
+   "info": "Je Sturm kommt ein Tornado dazu und bleibt bis zum Ende.",
+   "tun": "Halt Abstand zu jedem Tornado.",
+   "r": 235,
+   "farbe": "blau",
+   "quelle": "Q3",
+   "legende": "Tornado-Bereich",
+   "verhalten": {"art": "bewegt", "beleg": "Er steht einige Sekunden, dann zieht er weiter.", "quelle": "L2"},
+   "zeit": {"erstes": 48300, "quelle": "L2", "beleg": "Ein neuer Tornado mit jedem Sturm, Tempo rund 300 Einheiten je Sekunde."}
+  },
+  {"ei_name": "Tornado.CC", "form": "symbol", "art": "ausweichen", "info": "Ohne Stability schleudert dich der Tornado weg.", "tun": "Lauf um ihn herum.", "quelle": "Q3"},
+  {
+   "ei_name": "Tantrum.H",
+   "form": "ring",
+   "art": "cc",
+   "info": "Nach dem Sturm tobt Kela, bis die Breakbar gebrochen ist.",
+   "tun": "Brich die Breakbar mit CC.",
+   "r": 1800,
+   "r_innen": 1770,
+   "farbe": "rot",
+   "quelle": "Q3",
+   "legende": "Reichweite Tantrum",
+   "verhalten": {"art": "folgt", "beleg": "Der Ring zeigt die Reichweite um Kela.", "quelle": "Q3"},
+   "zeit": {"takt": 1600, "quelle": "L2", "beleg": "Etwa alle 1,6 s ein Treffer auf alle. Breakbar im Normalmodus meist 5 bis 8 s, im CM rund 31 s."}
+  },
+  {
+   "ei_name": "ShredArmor.A",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Rend Asunder zerreißt deine Rüstung, du nimmst mehr Schaden.",
+   "tun": "Bleib hinter Kela.",
+   "quelle": "Q3"
+  }
+ ],
+ "geplant_gespielt": {
+  "geplant": "Gedacht ist ein ständiger Lauf. Der Tank führt Kela, die anderen töten Krabben und Krokodile. Im Sturm rennen alle.",
+  "quelle": "Q1",
+  "punkte": [
+   {
+    "thema": "Sturm im CM",
+    "heute": "In allen vier CM-Logs nimmt die Gruppe ein Portal ans andere Ende. Kela blieb in allen 20 Stürmen liegen.",
+    "quelle": "L2",
+    "sicherheit": "sicher"
+   },
+   {"thema": "Tank", "heute": "Meist trägt ein Heiler oder Support das Artefakt, seltener ein DPS.", "quelle": "L2", "sicherheit": "wahrscheinlich"},
+   {
+    "thema": "Krabben",
+    "heute": "Ohne Tempo raten Guides, Krabben nur nebenbei zu töten. Stirbt die erste sofort, kommt der Sturm 13 Sekunden später.",
+    "quelle": "L2",
+    "sicherheit": "wahrscheinlich"
+   },
+   {"thema": "Tempo", "heute": "Im Normalmodus dauert der Kampf im Mittel 6:01 (Bestzeit 4:01), im CM 9:29 (Bestzeit 7:22).", "quelle": "Q4", "sicherheit": "sicher"}
+  ]
+ },
+ "cheese": [],
+ "videos": [],
+ "unklar": [
+  {
+   "id": "mittlere-bahn",
+   "thema": "Dritte Wellenbahn",
+   "text": "Wiki und GuildJen nennen drei Bahnen, eine Welle soll Kelas Bahn meiden. In 14 Logs mit 405 Wellen kam nie eine durch die Mitte. Halt Kela trotzdem immer in der Mitte.",
+   "quellen": ["Q1", "Q2", "L2"],
+   "bezug": ["mechanik:ScalWave.H"]
+  },
+  {
+   "id": "bienen-weitergabe",
+   "thema": "Bienen weitergeben",
+   "text": "Das Wiki sagt, Weitergeben setzt den Schaden zurück. In den Logs behält der erste Träger seine Bienen trotzdem. Nach 30 Sekunden verschwinden alle zugleich.",
+   "quellen": ["Q1", "L2"],
+   "bezug": ["mechanik:Bee"]
+  },
+  {
+   "id": "krabben-vorrang",
+   "thema": "Krabben oder Kela zuerst",
+   "text": "Das Wiki rät, Krabben sofort zu töten. GuildJen rät, in der Ruhephase auf Kela zu bleiben.",
+   "quellen": ["Q1", "Q2"],
+   "bezug": ["mechanik:krabbe"]
+  },
+  {
+   "id": "ambush-radius",
+   "thema": "Größe des Auftauch-Angriffs",
+   "text": "Elite Insights zeichnet einen Kreis von 320 und hält auch 450 für möglich. Bleib deutlich weiter weg.",
+   "quellen": ["Q3"],
+   "bezug": ["mechanik:Ambush.H"]
+  },
+  {
+   "id": "kela-bleibt-liegen",
+   "thema": "Warum Kela im CM liegen bleibt",
+   "text": "In 20 von 20 Stürmen lief Kela nicht los. Dabei waren alle mehr als 3000 entfernt. Ob das auch im Normalmodus klappt, zeigt kein Log.",
+   "quellen": ["L2"],
+   "bezug": ["schritt:sturm"]
+  }
+ ],
+ "geklaert": [
+  {
+   "id": "umriss",
+   "text": "Runde Lichtung mit Radius 1985 um (-20992, 13010), aus 92709 Spielerorten in 14 Logs. In 31 von 72 Richtungen stehen Spieler nah am Rand, nie dahinter. Elite Insights zeichnet ebenfalls einen Kreis.",
+   "quellen": ["L2", "Q3"]
+  },
+  {
+   "id": "strand",
+   "text": "Die Wellen kommen von oben rechts (Nordost) und laufen nach unten links. Zwei feste Bahnen, je 2000 breit, in allen 14 Logs gleich.",
+   "quellen": ["L2"]
+  }
+ ],
+ "mechanik_liste": [
+  {
+   "id": "wellen",
+   "name": "Wellen ausweichen",
+   "karten": ["ScalWave.H"],
+   "zuordnung": {"rollen": {"dps": null, "tank": null, "heiler": null}, "schritte": ["anfang", "sturm", "danach"]},
+   "szene": {
+    "dauer": 9000,
+    "zeitachse": {"start": 19400},
+    "akteure": [
+     {
+      "id": "kela",
+      "art": "boss",
+      "text": "Kela",
+      "weg": [{"t": 0, "ort": "we_kela_1"}, {"t": 2100, "ort": "we_kela_1"}, {"t": 4100, "ort": "we_kela_3"}, {"t": 6100, "ort": "we_kela_4"}, {"t": 9000, "ort": "we_kela_5"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "nur_in": ["streifen"],
+      "weg": [
+       {"t": 0, "ort": "we_du_1"},
+       {"t": 1200, "ort": "we_du_2"},
+       {"t": 2600, "ort": "we_du_3"},
+       {"t": 4100, "ort": "we_du_4"},
+       {"t": 5600, "ort": "we_du_5"},
+       {"t": 9000, "ort": "we_du_6"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {"id": "du_bahn", "art": "du", "text": "Du", "nur_in": ["bahn"], "beispiel": true, "quelle": "L2", "weg": [{"t": 0, "ort": "we_du_1"}]}
+    ],
+    "flaechen": [
+     {
+      "id": "bahn",
+      "art": "rechteck",
+      "mechanik": "ScalWave.H",
+      "ort": "welle_rechts_mitte",
+      "richtung": 224.9,
+      "von": 960,
+      "bis": 7622,
+      "bis_wand": true,
+      "legende": "Wellenbahn",
+      "beleg": {"quelle": "L2", "satz": "Anzeige 2,0 s, danach läuft die Welle 4,7 s durch."}
+     },
+     {
+      "id": "welle",
+      "art": "rechteck",
+      "mechanik": "ScalWave.H",
+      "rechteck": [300, 1552],
+      "ort": "welle_rechts_start",
+      "nach": "welle_rechts_ende",
+      "richtung": 224.9,
+      "von": 3950,
+      "bis": 7198,
+      "farbe": "blau",
+      "bis_wand": true,
+      "legende": "Welle",
+      "beleg": {"quelle": "Q3", "satz": "Die Front ist 300 tief und läuft 1000 je Sekunde."}
+     },
+     {"id": "ziel_streifen", "art": "ziel", "ort": "we_du_6", "von": 960, "bis": 5200, "nur_in": ["streifen"]},
+     {
+      "id": "weg",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "ScalWave.H",
+      "an": "du_bahn",
+      "von": 6050,
+      "nur_in": ["bahn"],
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "anzeige",
+      "t": 0,
+      "ansage": "Orange Bahn mit Pfeilen",
+      "text": "Lauf quer aus der Bahn in den Mittelstreifen.",
+      "befehl": "Lauf in den Mittelstreifen.",
+      "nur_in": ["streifen"],
+      "bild": 4500
+     },
+     {
+      "id": "front",
+      "t": 5200,
+      "ansage": "Welle rollt vorbei",
+      "text": "Bleib im Mittelstreifen, bis die Welle vorbei ist.",
+      "befehl": "Bleib im Mittelstreifen.",
+      "nur_in": ["streifen"],
+      "bild": 5600
+     },
+     {
+      "id": "stehen",
+      "t": 0,
+      "ansage": "Du bleibst in der Bahn",
+      "text": "Warte nicht: Die Welle kommt zwei Sekunden später.",
+      "befehl": "Lauf sofort quer hinaus.",
+      "nur_in": ["bahn"],
+      "bild": 1600
+     },
+     {
+      "id": "treffer",
+      "t": 2956,
+      "ansage": "Welle trifft dich",
+      "text": "Merk dir: Ausweichen hilft nicht, im CM stirbst du sofort.",
+      "befehl": "Lauf beim nächsten Mal aus der Bahn.",
+      "nur_in": ["bahn"],
+      "bild": 6200
+     }
+    ],
+    "varianten": [{"id": "streifen", "art": "richtig", "name": "In den Mittelstreifen"}, {"id": "bahn", "art": "falsch", "name": "In der Bahn bleiben"}]
+   }
+  },
+  {
+   "id": "fuehren",
+   "name": "Kela führen",
+   "karten": ["Fixated"],
+   "zuordnung": {"rollen": {"tank": null}, "schritte": ["anfang", "sturm", "danach"]},
+   "szene": {
+    "dauer": 13000,
+    "zeitachse": {"start": 7000},
+    "akteure": [
+     {
+      "id": "kela",
+      "art": "boss",
+      "text": "Kela",
+      "weg": [
+       {"t": 0, "ort": "fu_kela_1"},
+       {"t": 1600, "ort": "fu_kela_1"},
+       {"t": 3000, "ort": "fu_kela_3"},
+       {"t": 5000, "ort": "fu_kela_4"},
+       {"t": 7500, "ort": "fu_kela_4"},
+       {"t": 9000, "ort": "fu_kela_6"},
+       {"t": 11000, "ort": "fu_kela_7"},
+       {"t": 13000, "ort": "fu_kela_7"}
+      ],
+      "blick": "du",
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "weg": [{"t": 0, "ort": "fu_gruppe_1"}, {"t": 4000, "ort": "fu_gruppe_2"}, {"t": 7000, "ort": "fu_gruppe_3"}, {"t": 13000, "ort": "fu_gruppe_4"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "weg": [{"t": 0, "ort": "fu_du_1"}, {"t": 4500, "ort": "fu_du_2"}, {"t": 7000, "ort": "fu_du_3"}, {"t": 9000, "ort": "fu_du_4"}, {"t": 13000, "ort": "fu_du_5"}],
+      "quelle": "L2",
+      "beispiel": true
+     }
+    ],
+    "flaechen": [{"id": "stern", "art": "marke", "symbol": "stern", "farbe": "lila", "legende": "Du trägst das Artefakt", "mechanik": "Fixated", "an": "du", "von": 0}],
+    "schritte": [
+     {"id": "holen", "t": 0, "ansage": "Lila Marke auf dir", "text": "Lauf mit dem Artefakt an Kela vorbei nach oben rechts.", "befehl": "Führ Kela nach oben rechts."},
+     {
+      "id": "halten",
+      "t": 5000,
+      "ansage": "Vor Kela bleiben",
+      "text": "Halt sie im Mittelstreifen und dreh sie von der Gruppe weg.",
+      "befehl": "Bleib vor Kela.",
+      "bild": 6000
+     }
+    ]
+   }
+  },
+  {
+   "id": "claw_slam",
+   "name": "Claw Slam ausweichen",
+   "karten": ["ClawSlam.H", "ClawSlam.CC"],
+   "zuordnung": {"rollen": {"dps": null, "tank": null, "heiler": null}, "schritte": ["anfang", "danach"]},
+   "szene": {
+    "dauer": 5000,
+    "zeitachse": {"start": 11000},
+    "ausschnitt": [-21050, 12650, -19250, 14250],
+    "akteure": [
+     {"id": "kela", "art": "boss", "text": "Kela", "weg": [{"t": 0, "ort": "sl_kela_1"}], "blick": "tank"},
+     {
+      "id": "tank",
+      "art": "spieler",
+      "text": "Tank",
+      "weg": [{"t": 0, "ort": "sl_tank_1"}, {"t": 2000, "ort": "sl_tank_2"}, {"t": 5000, "ort": "sl_tank_2"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {"id": "gruppe", "art": "gruppe", "weg": [{"t": 0, "ort": "sl_gruppe"}], "quelle": "L2", "beispiel": true},
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "Q2",
+      "nur_in": ["weg"],
+      "weg": [{"t": 0, "ort": "sl_du_vorn"}, {"t": 900, "ort": "sl_du_vorn"}, {"t": 2700, "ort": "sl_du_seite"}, {"t": 4600, "ort": "sl_du_hinten"}]
+     },
+     {"id": "du_vorn", "art": "du", "text": "Du", "beispiel": true, "quelle": "Q2", "nur_in": ["vorn"], "weg": [{"t": 0, "ort": "sl_du_vorn"}]}
+    ],
+    "flaechen": [
+     {
+      "id": "schlag",
+      "art": "kegel",
+      "mechanik": "ClawSlam.H",
+      "ort": "sl_kela_1",
+      "richtung": 46,
+      "von": 872,
+      "bis": 3392,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {"id": "ziel_seite", "art": "ziel", "ort": "sl_du_seite", "von": 872, "bis": 2700, "nur_in": ["weg"]},
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "niedergeschlagen",
+      "legende": "Umgeworfen",
+      "mechanik": "ClawSlam.CC",
+      "an": "du_vorn",
+      "von": 3300,
+      "nur_in": ["vorn"],
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "klaue",
+      "t": 0,
+      "ansage": "Orange Fläche vor Kela",
+      "text": "Lauf seitlich hinaus, du hast gut zwei Sekunden.",
+      "befehl": "Lauf aus der orangen Fläche.",
+      "nur_in": ["weg"],
+      "bild": 1700
+     },
+     {
+      "id": "hinten",
+      "t": 3400,
+      "ansage": "Hinter Kela bleiben",
+      "text": "Greif Kela von hinten an, dort trifft der Schlag nicht.",
+      "befehl": "Stell dich hinter Kela.",
+      "nur_in": ["weg"],
+      "bild": 4800
+     },
+     {
+      "id": "vorn",
+      "t": 0,
+      "ansage": "Du stehst vor Kela",
+      "text": "Steh nie neben dem Tank vor Kela.",
+      "befehl": "Lauf sofort zur Seite.",
+      "nur_in": ["vorn"],
+      "bild": 1700
+     },
+     {
+      "id": "getroffen",
+      "t": 3200,
+      "ansage": "Claw Slam wirft dich um",
+      "text": "Merk dir: Der Schlag zielt immer auf den Tank.",
+      "befehl": "Bleib beim nächsten Mal hinter Kela.",
+      "nur_in": ["vorn"],
+      "bild": 3350
+     }
+    ],
+    "varianten": [{"id": "weg", "art": "richtig", "name": "Aus der Fläche"}, {"id": "vorn", "art": "falsch", "name": "Vor Kela stehen"}]
+   }
+  },
+  {
+   "id": "stomp",
+   "name": "Stomp: Seite wechseln",
+   "karten": ["Stomp.H", "Stomp.CC"],
+   "zuordnung": {"rollen": {"dps": null, "heiler": null}, "schritte": ["anfang", "danach"]},
+   "szene": {
+    "dauer": 7600,
+    "zeitachse": {"start": 23400},
+    "ausschnitt": [-21350, 12400, -19450, 14050],
+    "akteure": [
+     {
+      "id": "kela",
+      "art": "boss",
+      "text": "Kela",
+      "weg": [{"t": 0, "ort": "sl_kela_2"}, {"t": 3200, "ort": "sl_kela_2"}, {"t": 4600, "ort": "sl_kela_3"}],
+      "blick": "tank",
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "tank",
+      "art": "spieler",
+      "text": "Tank",
+      "weg": [{"t": 0, "ort": "st_tank_1"}, {"t": 1200, "ort": "st_tank_2"}, {"t": 2600, "ort": "st_tank_3"}, {"t": 4800, "ort": "st_tank_4"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "Q2",
+      "nur_in": ["wechseln"],
+      "weg": [{"t": 0, "ort": "st_du_1"}, {"t": 2300, "ort": "st_du_1"}, {"t": 4500, "ort": "st_du_2"}, {"t": 5500, "ort": "st_du_3"}]
+     },
+     {
+      "id": "du_fest",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q2",
+      "nur_in": ["stehen"],
+      "weg": [{"t": 0, "ort": "st_du_1"}, {"t": 3200, "ort": "st_du_1"}, {"t": 4600, "ort": "st_du_falsch"}]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "stampf_erst",
+      "art": "kegel",
+      "mechanik": "Stomp.H",
+      "ort": "sl_kela_2",
+      "richtung": 135,
+      "von": 672,
+      "bis": 2192,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "stampf_dann",
+      "art": "kegel",
+      "mechanik": "Stomp.H",
+      "ort": "sl_kela_3",
+      "richtung": -47,
+      "von": 4800,
+      "bis": 6320,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "niedergeschlagen",
+      "legende": "Umgeworfen",
+      "mechanik": "Stomp.CC",
+      "an": "du_fest",
+      "von": 6300,
+      "nur_in": ["stehen"],
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {"id": "erst", "t": 0, "ansage": "Halbkreis auf einer Seite", "text": "Steh auf der Seite ohne Orange.", "befehl": "Bleib auf der freien Seite.", "bild": 1500},
+     {
+      "id": "wechsel",
+      "t": 2400,
+      "ansage": "Gleich die andere Seite",
+      "text": "Lauf hinter Kela auf die andere Seite.",
+      "befehl": "Wechsle die Seite.",
+      "nur_in": ["wechseln"],
+      "bild": 5800
+     },
+     {
+      "id": "fest",
+      "t": 2400,
+      "ansage": "Du bleibst auf der Seite",
+      "text": "Warte nicht: Vier Sekunden später trifft sie deine Seite.",
+      "befehl": "Lauf hinter Kela hinüber.",
+      "nur_in": ["stehen"],
+      "bild": 5500
+     },
+     {
+      "id": "getroffen",
+      "t": 6100,
+      "ansage": "Zweiter Stomp trifft",
+      "text": "Merk dir: Nach der einen Seite folgt die andere.",
+      "befehl": "Wechsle beim nächsten Mal.",
+      "nur_in": ["stehen"],
+      "bild": 6310
+     }
+    ],
+    "varianten": [{"id": "wechseln", "art": "richtig", "name": "Seite wechseln"}, {"id": "stehen", "art": "falsch", "name": "Stehen bleiben"}]
+   }
+  },
+  {
+   "id": "bienen",
+   "name": "Bienen auf dir",
+   "karten": ["Bee", "Bee.First", "Bee.Cntmntd"],
+   "zuordnung": {"rollen": {"dps": null, "heiler": null}, "schritte": ["anfang", "danach"]},
+   "szene": {
+    "dauer": 13750,
+    "zeitachse": {"start": 9600, "raffung": [{"von": 7000, "bis": 9750, "faktor": 8}]},
+    "ausschnitt": [-21150, 12250, -19450, 13950],
+    "akteure": [
+     {
+      "id": "kela",
+      "art": "boss",
+      "text": "Kela",
+      "weg": [
+       {"t": 0, "ort": "bi_kela_1"},
+       {"t": 2400, "ort": "bi_kela_2"},
+       {"t": 5400, "ort": "bi_kela_2"},
+       {"t": 7000, "ort": "bi_kela_4"},
+       {"t": 8000, "ort": "bi_kela_5"},
+       {"t": 9000, "ort": "bi_kela_6"},
+       {"t": 9750, "ort": "bi_kela_7"},
+       {"t": 13750, "ort": "bi_kela_8"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "weg": [
+       {"t": 0, "ort": "bi_gruppe_1"},
+       {"t": 2400, "ort": "bi_gruppe_2"},
+       {"t": 7000, "ort": "bi_gruppe_2"},
+       {"t": 8000, "ort": "bi_gruppe_5"},
+       {"t": 9000, "ort": "bi_gruppe_6"},
+       {"t": 9750, "ort": "bi_gruppe_7"},
+       {"t": 13750, "ort": "bi_gruppe_8"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "Q2",
+      "nur_in": ["abstand"],
+      "weg": [
+       {"t": 0, "ort": "bi_du_1"},
+       {"t": 1300, "ort": "bi_du_1"},
+       {"t": 2400, "ort": "bi_weg_2"},
+       {"t": 5400, "ort": "bi_weg_3"},
+       {"t": 7000, "ort": "bi_weg_4"},
+       {"t": 8000, "ort": "bi_weg_5"},
+       {"t": 9000, "ort": "bi_weg_6"},
+       {"t": 9750, "ort": "bi_weg_7"},
+       {"t": 13750, "ort": "bi_weg_8"}
+      ]
+     },
+     {
+      "id": "du_stack",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q2",
+      "nur_in": ["stack"],
+      "weg": [
+       {"t": 0, "ort": "bi_du_1"},
+       {"t": 2400, "ort": "bi_drin_2"},
+       {"t": 5400, "ort": "bi_drin_3"},
+       {"t": 7000, "ort": "bi_drin_4"},
+       {"t": 8000, "ort": "bi_drin_5"},
+       {"t": 9000, "ort": "bi_drin_6"},
+       {"t": 9750, "ort": "bi_drin_7"},
+       {"t": 13750, "ort": "bi_drin_8"}
+      ]
+     }
+    ],
+    "flaechen": [
+     {"id": "schwarm", "art": "kreis", "mechanik": "Bee", "an": "du", "von": 1000, "bis": 11750, "beispiel": true, "nur_in": ["abstand"]},
+     {"id": "schwarm_stack", "art": "kreis", "mechanik": "Bee", "an": "du_stack", "von": 1000, "bis": 11750, "beispiel": true, "nur_in": ["stack"]},
+     {
+      "id": "gruppe_getroffen",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Angesteckt",
+      "mechanik": "Bee.Cntmntd",
+      "an": "gruppe",
+      "von": 7075,
+      "bis": 11750,
+      "beispiel": true,
+      "nur_in": ["stack"]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "raus",
+      "t": 0,
+      "ansage": "Bienen um dich herum",
+      "text": "Geh ein paar Schritte aus der Gruppe.",
+      "befehl": "Geh neben die Gruppe.",
+      "nur_in": ["abstand"],
+      "bild": 2300
+     },
+     {
+      "id": "nah",
+      "t": 3000,
+      "ansage": "Nah an der Gruppe bleiben",
+      "text": "Bleib in Reichweite, damit der Heiler dich heilen kann.",
+      "befehl": "Halt Abstand, aber bleib nah.",
+      "nur_in": ["abstand"]
+     },
+     {
+      "id": "weg",
+      "t": 11750,
+      "ansage": "Nach 30 s sind sie weg",
+      "text": "Geh erst zurück, wenn die Bienen weg sind.",
+      "befehl": "Warte, bis die Bienen weg sind.",
+      "nur_in": ["abstand"],
+      "bild": 12950
+     },
+     {
+      "id": "drin",
+      "t": 0,
+      "ansage": "Bienen mitten im Stack",
+      "text": "Bleib nicht im Stack, sonst springen sie über.",
+      "befehl": "Geh aus der Gruppe.",
+      "nur_in": ["stack"],
+      "bild": 2400
+     },
+     {
+      "id": "angesteckt",
+      "t": 7000,
+      "ansage": "Die Gruppe hat Bienen",
+      "text": "Merk dir: Bienen springen auf nahe Mitspieler über.",
+      "befehl": "Halt beim nächsten Mal Abstand.",
+      "nur_in": ["stack"],
+      "bild": 8000
+     }
+    ],
+    "varianten": [{"id": "abstand", "art": "richtig", "name": "Neben der Gruppe"}, {"id": "stack", "art": "falsch", "name": "Im Stack bleiben"}]
+   }
+  },
+  {
+   "id": "krabben",
+   "name": "Krabben töten",
+   "karten": ["krabbe", "LooSand.A"],
+   "zuordnung": {"rollen": {"dps": null, "heiler": null}, "schritte": ["anfang", "danach"]},
+   "szene": {
+    "dauer": 16400,
+    "zeitachse": {"start": 14600, "raffung": [{"von": 10400, "bis": 13200, "faktor": 8}]},
+    "ausschnitt": [-21250, 12150, -19250, 14050],
+    "akteure": [
+     {
+      "id": "kela",
+      "art": "boss",
+      "text": "Kela",
+      "weg": [{"t": 0, "ort": "kr_kela_1"}, {"t": 2400, "ort": "kr_kela_2"}, {"t": 5400, "ort": "kr_kela_3"}, {"t": 7400, "ort": "kr_kela_4"}, {"t": 9000, "ort": "kr_kela_5"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "krabbe",
+      "art": "add",
+      "symbol": "krabbe",
+      "text": "Krabbe",
+      "legende": "Krabbe",
+      "von": 780,
+      "bis": {"toeten": 7600},
+      "weg": [{"t": 0, "ort": "krabbe_9"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "weg": [{"t": 0, "ort": "kr_gruppe_1"}, {"t": 4400, "ort": "kr_gruppe_2"}, {"t": 9000, "ort": "kr_gruppe_3"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "Q1",
+      "nur_in": ["toeten"],
+      "weg": [{"t": 0, "ort": "kr_du_1"}, {"t": 1100, "ort": "kr_du_1"}, {"t": 2100, "ort": "kr_du_2"}, {"t": 7600, "ort": "kr_du_2"}, {"t": 10000, "ort": "kr_du_3"}]
+     },
+     {"id": "du_boss", "art": "du", "text": "Du", "beispiel": true, "quelle": "Q1", "nur_in": ["lassen"], "weg": [{"t": 0, "ort": "kr_du_falsch"}]}
+    ],
+    "flaechen": [
+     {
+      "id": "sand",
+      "art": "kreis",
+      "mechanik": "LooSand.A",
+      "ort": "krabbe_9",
+      "r": 264,
+      "r_ende": 264,
+      "von": 4700,
+      "nur_in": ["toeten"],
+      "hinein": true,
+      "beleg": {"quelle": "L2", "satz": "Bis zum Tod der Krabbe wächst der Sand auf 264."}
+     },
+     {
+      "id": "sand_gross",
+      "art": "kreis",
+      "mechanik": "LooSand.A",
+      "ort": "krabbe_9",
+      "r": 240,
+      "r_ende": 600,
+      "von": 4700,
+      "nur_in": ["lassen"],
+      "beleg": {"quelle": "L2", "satz": "Der Sand wächst alle 2 s um 24, nach 30 s sind es 600."}
+     },
+     {
+      "id": "langsam",
+      "art": "marke",
+      "symbol": "festgehalten",
+      "legende": "Halbes Tempo",
+      "mechanik": "LooSand.A",
+      "an": "du_boss",
+      "von": 10725,
+      "nur_in": ["lassen"],
+      "beispiel": true,
+      "beleg": {"quelle": "Q1", "satz": "Loser Sand halbiert das Lauftempo."}
+     },
+     {
+      "id": "stark",
+      "art": "marke",
+      "symbol": "gestaerkt",
+      "legende": "Kela wird stärker",
+      "mechanik": "LooSand.A",
+      "an": "kela",
+      "von": 11725,
+      "nur_in": ["lassen"],
+      "beispiel": true,
+      "beleg": {"quelle": "Q1", "satz": "Steht Kela im Sand, wird sie stärker."}
+     },
+     {
+      "id": "sturm",
+      "art": "kreis",
+      "ort": "kr_kela_5",
+      "r": 320,
+      "farbe": "orange",
+      "von": 13800,
+      "nur_in": ["lassen"],
+      "legende": "Kela taucht ab",
+      "beispiel": true,
+      "beleg": {"quelle": "L2", "satz": "Lebt die erste Krabbe, beginnt der Sturm bei 48 s."}
+     }
+    ],
+    "schritte": [
+     {"id": "kommt", "t": 0, "ansage": "Krabbe erscheint", "text": "Greif sofort die Krabbe an.", "befehl": "Töte die Krabbe sofort.", "nur_in": ["toeten"], "bild": 6200},
+     {
+      "id": "tot",
+      "t": 7600,
+      "ansage": "Krabbe tot, Sand bleibt",
+      "text": "Lauf aus dem Sand und zurück zu Kela.",
+      "befehl": "Lauf aus dem gelben Sand.",
+      "nur_in": ["toeten"],
+      "bild": 10000
+     },
+     {
+      "id": "lebt",
+      "t": 0,
+      "ansage": "Krabbe bleibt stehen",
+      "text": "Greif nicht nur Kela an, die Krabbe muss weg.",
+      "befehl": "Wechsle auf die Krabbe.",
+      "nur_in": ["lassen"],
+      "bild": 7400
+     },
+     {
+      "id": "waechst",
+      "t": 10400,
+      "ansage": "Der Sand wächst",
+      "text": "Merk dir: Sand halbiert dein Tempo und stärkt Kela.",
+      "befehl": "Töte Krabben früher.",
+      "nur_in": ["lassen"],
+      "bild": 12650
+     },
+     {
+      "id": "frueh",
+      "t": 13400,
+      "ansage": "Sturm kommt früher",
+      "text": "Merk dir: Mit toter Krabbe kam er erst bei 1:01.",
+      "befehl": "Töte die erste Krabbe schnell.",
+      "nur_in": ["lassen"],
+      "bild": 15300
+     }
+    ],
+    "varianten": [{"id": "toeten", "art": "richtig", "name": "Sofort töten"}, {"id": "lassen", "art": "falsch", "name": "Stehen lassen"}]
+   }
+  },
+  {
+   "id": "sturm",
+   "name": "Sturm: Krokodile und Kela",
+   "karten": ["Croc.Fix", "CrocTackle.H", "CrocTackle.CC", "Speed", "Ate Croc", "Ambush.H", "Player Eaten", "Tank Eaten"],
+   "modi": ["normal"],
+   "zuordnung": {"rollen": {"dps": {"variante": "kroks"}, "heiler": {"variante": "kroks"}, "tank": {"variante": "tank"}}, "schritte": ["sturm"]},
+   "szene": {
+    "dauer": 14000,
+    "zeitachse": {"start": 60000, "raffung": [{"von": 2000, "bis": 12000, "faktor": 2}]},
+    "ausschnitt": [-22700, 11150, -19150, 14650],
+    "akteure": [
+     {
+      "id": "kela",
+      "art": "boss",
+      "text": "Kela",
+      "weg": [
+       {"t": 0, "ort": "su_kela_1"},
+       {"t": 2000, "ort": "su_kela_1"},
+       {"t": 3500, "ort": "su_kela_3"},
+       {"t": 5000, "ort": "su_kela_4"},
+       {"t": 6500, "ort": "su_kela_5"},
+       {"t": 7500, "ort": "su_kela_6"},
+       {"t": 8750, "ort": "su_kela_7"},
+       {"t": 10000, "ort": "su_kela_8"},
+       {"t": 11100, "ort": "su_kela_9"},
+       {"t": 14000, "ort": "su_kela_9"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "krok_1",
+      "art": "add",
+      "symbol": "krokodil",
+      "groesse": "klein",
+      "text": "Krokodil",
+      "legende": "Krokodil",
+      "von": 1300,
+      "weg": [{"t": 1380, "ort": "su_krok1_1"}, {"t": 2943, "ort": "su_krok1_2"}, {"t": 4246, "ort": "su_krok1_3"}, {"t": 5549, "ort": "su_krok1_4"}],
+      "bis": 11200,
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "krok_2",
+      "art": "add",
+      "symbol": "krokodil",
+      "groesse": "klein",
+      "legende": "Krokodil",
+      "von": 1300,
+      "weg": [{"t": 1380, "ort": "su_krok2_1"}, {"t": 3116, "ort": "su_krok2_1"}, {"t": 4591, "ort": "su_krok2_3"}, {"t": 6067, "ort": "su_krok2_4"}],
+      "bis": 11200,
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "krok_3",
+      "art": "add",
+      "symbol": "krokodil",
+      "groesse": "klein",
+      "legende": "Krokodil",
+      "von": 1300,
+      "weg": [{"t": 1380, "ort": "su_krok3_1"}, {"t": 4003, "ort": "su_krok3_2"}, {"t": 6366, "ort": "su_krok3_3"}, {"t": 8730, "ort": "su_krok3_4"}],
+      "bis": 11200,
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "tank",
+      "art": "spieler",
+      "text": "Tank",
+      "nur_in": ["kroks"],
+      "weg": [
+       {"t": 0, "ort": "su_tank_1"},
+       {"t": 2000, "ort": "su_tank_2", "superspeed": true},
+       {"t": 3500, "ort": "su_tank_3", "superspeed": true},
+       {"t": 5000, "ort": "su_tank_4", "superspeed": true},
+       {"t": 6500, "ort": "su_tank_5", "superspeed": true},
+       {"t": 7500, "ort": "su_tank_6", "superspeed": true},
+       {"t": 8750, "ort": "su_tank_7", "superspeed": true},
+       {"t": 10000, "ort": "su_tank_8", "superspeed": true},
+       {"t": 11100, "ort": "su_tank_9", "superspeed": true},
+       {"t": 12000, "ort": "su_tank_10", "superspeed": true}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "nur_in": ["tank"],
+      "weg": [
+       {"t": 0, "ort": "su_gruppe_1"},
+       {"t": 2000, "ort": "su_gruppe_2"},
+       {"t": 3000, "ort": "su_gruppe_3"},
+       {"t": 4500, "ort": "su_gruppe_4"},
+       {"t": 7000, "ort": "su_gruppe_5"},
+       {"t": 9000, "ort": "su_gruppe_6"},
+       {"t": 10000, "ort": "su_gruppe_7"},
+       {"t": 11000, "ort": "su_gruppe_8"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "nur_in": ["kroks"],
+      "weg": [
+       {"t": 0, "ort": "su_du_1"},
+       {"t": 2000, "ort": "su_du_2"},
+       {"t": 3000, "ort": "su_du_3"},
+       {"t": 4500, "ort": "su_du_4"},
+       {"t": 8000, "ort": "su_du_5"},
+       {"t": 9000, "ort": "su_du_6"},
+       {"t": 10000, "ort": "su_du_7"},
+       {"t": 11000, "ort": "su_du_8"},
+       {"t": 12000, "ort": "su_du_9"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "du_tank",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "nur_in": ["tank"],
+      "weg": [
+       {"t": 0, "ort": "su_tank_1"},
+       {"t": 2000, "ort": "su_tank_2", "superspeed": true},
+       {"t": 3500, "ort": "su_tank_3", "superspeed": true},
+       {"t": 5000, "ort": "su_tank_4", "superspeed": true},
+       {"t": 6500, "ort": "su_tank_5", "superspeed": true},
+       {"t": 7500, "ort": "su_tank_6", "superspeed": true},
+       {"t": 8750, "ort": "su_tank_7", "superspeed": true},
+       {"t": 10000, "ort": "su_tank_8", "superspeed": true},
+       {"t": 11100, "ort": "su_tank_9", "superspeed": true},
+       {"t": 12000, "ort": "su_tank_10", "superspeed": true}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     }
+    ],
+    "flaechen": [
+     {"id": "graben", "art": "kreis", "mechanik": "Ambush.H", "an": "kela", "von": 1055, "bis": 11062, "beispiel": true},
+     {
+      "id": "stern",
+      "art": "marke",
+      "symbol": "stern",
+      "farbe": "lila",
+      "legende": "Du trägst das Artefakt",
+      "mechanik": "Fixated",
+      "an": "du_tank",
+      "von": 0,
+      "nur_in": ["tank"]
+     },
+     {
+      "id": "tot_alle",
+      "art": "marke",
+      "symbol": "erledigt",
+      "legende": "Alle drei Krokodile tot",
+      "mechanik": "Ate Croc",
+      "an": "krok_1",
+      "von": 8880,
+      "bis": 11200,
+      "beleg": {"quelle": "L2", "satz": "Die drei Krokodile lagen nach 69, 70 und 76 s am Boden."}
+     },
+     {"id": "ziel_leichen", "art": "ziel", "ort": "su_kela_9", "von": 8500, "bis": 11100, "nur_in": ["tank"]}
+    ],
+    "schritte": [
+     {
+      "id": "abtauchen",
+      "t": 0,
+      "ansage": "Kela taucht ab",
+      "text": "Lauf von Kela weg zu den Krokodilen.",
+      "befehl": "Lauf weg von Kela.",
+      "nur_in": ["kroks"],
+      "bild": 2250
+     },
+     {
+      "id": "toeten",
+      "t": 3250,
+      "ansage": "Krokodile zusammen töten",
+      "text": "Töte alle drei an einer Stelle.",
+      "befehl": "Töte die Krokodile zusammen.",
+      "nur_in": ["kroks"],
+      "bild": 8850
+     },
+     {
+      "id": "platz",
+      "t": 9000,
+      "ansage": "Platz machen",
+      "text": "Lauf weg, der Tank führt Kela über die Krokodile.",
+      "befehl": "Lauf weg von den Krokodilen.",
+      "nur_in": ["kroks"],
+      "bild": 10750
+     },
+     {
+      "id": "t_weg",
+      "t": 0,
+      "ansage": "Kela folgt dir",
+      "text": "Halt Abstand, sie wird im Sturm immer schneller.",
+      "befehl": "Lauf mit viel Abstand voraus.",
+      "nur_in": ["tank"],
+      "bild": 4750
+     },
+     {
+      "id": "t_bogen",
+      "t": 6000,
+      "ansage": "Bogen zu den Krokodilen",
+      "text": "Führ Kela über die toten Krokodile.",
+      "befehl": "Führ Kela über die Krokodile.",
+      "nur_in": ["tank"],
+      "bild": 9750
+     },
+     {
+      "id": "t_frisst",
+      "t": 11100,
+      "ansage": "Kela frisst sie",
+      "text": "Bleib weg: Beim Auftauchen tötet sie nahe Spieler.",
+      "befehl": "Halt Abstand beim Auftauchen.",
+      "nur_in": ["tank"],
+      "bild": 11150
+     }
+    ],
+    "varianten": [{"id": "kroks", "art": "wahl", "name": "Krokodile töten"}, {"id": "tank", "art": "wahl", "name": "Kela führen (Tank)"}]
+   }
+  },
+  {
+   "id": "sturm_cm",
+   "name": "Sturm im CM: Portal",
+   "karten": ["portal"],
+   "modi": ["cm"],
+   "zuordnung": {"rollen": {"dps": null, "tank": null, "heiler": null}, "schritte": ["sturm"]},
+   "szene": {
+    "dauer": 22000,
+    "zeitachse": {"start": 153000, "raffung": [{"von": 8000, "bis": 14000, "faktor": 8}]},
+    "akteure": [
+     {
+      "id": "kela",
+      "art": "boss",
+      "text": "Kela",
+      "weg": [{"t": 0, "ort": "cm_kela_1"}, {"t": 4000, "ort": "cm_kela_1"}, {"t": 6500, "ort": "cm_kela_2"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "weg": [
+       {"t": 0, "ort": "cm_gruppe_oben"},
+       {"t": 3800, "ort": "cm_gruppe_oben"},
+       {"t": 4000, "ort": "cm_gruppe_unten", "art": "sprung"},
+       {"t": 18300, "ort": "cm_gruppe_unten"},
+       {"t": 18500, "ort": "cm_gruppe_zurueck", "art": "sprung"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "weg": [
+       {"t": 0, "ort": "cm_du_oben"},
+       {"t": 2600, "ort": "cm_du_oben"},
+       {"t": 3600, "ort": "cm_oben"},
+       {"t": 4300, "ort": "cm_oben"},
+       {"t": 4500, "ort": "cm_unten", "art": "sprung"},
+       {"t": 5700, "ort": "cm_unten"},
+       {"t": 7200, "ort": "cm_du_unten"},
+       {"t": 16400, "ort": "cm_du_unten"},
+       {"t": 17600, "ort": "cm_unten"},
+       {"t": 18800, "ort": "cm_unten"},
+       {"t": 19000, "ort": "cm_oben", "art": "sprung"},
+       {"t": 21000, "ort": "cm_du_zurueck"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     }
+    ],
+    "flaechen": [
+     {"id": "graben", "art": "kreis", "mechanik": "Ambush.H", "an": "kela", "von": 3126, "bis": 16300, "beispiel": true},
+     {
+      "id": "portal_oben",
+      "art": "kreis",
+      "ort": "cm_oben",
+      "r": 90,
+      "effekt": "portal",
+      "farbe": "lila",
+      "hinein": true,
+      "von": 2000,
+      "bis": 6500,
+      "legende": "Portal der Gruppe",
+      "beispiel": true,
+      "beleg": {"quelle": "L2", "satz": "In 4 CM-Logs springt die Gruppe von hier ans andere Ende."}
+     },
+     {
+      "id": "portal_unten",
+      "art": "kreis",
+      "ort": "cm_unten",
+      "r": 90,
+      "effekt": "portal",
+      "farbe": "lila",
+      "hinein": true,
+      "von": 16350,
+      "bis": 20500,
+      "legende": "Portal der Gruppe",
+      "beispiel": true,
+      "beleg": {"quelle": "L2", "satz": "In 4 CM-Logs springt die Gruppe zurück, wenn Kela auftaucht."}
+     },
+     {
+      "id": "bahn_1",
+      "art": "rechteck",
+      "mechanik": "ScalWave.H",
+      "ort": "welle_links_mitte",
+      "richtung": 218,
+      "von": 8544,
+      "bis": 9368,
+      "bis_wand": true,
+      "legende": "Wellenbahn",
+      "beleg": {"quelle": "L2", "satz": "Im Sturm des CM kommt alle 10 s eine Welle."}
+     },
+     {
+      "id": "bahn_2",
+      "art": "rechteck",
+      "mechanik": "ScalWave.H",
+      "ort": "welle_rechts_mitte",
+      "richtung": 224.9,
+      "von": 9795,
+      "bis": 10620,
+      "bis_wand": true,
+      "legende": "Wellenbahn",
+      "beleg": {"quelle": "L2", "satz": "Im Sturm des CM kommt alle 10 s eine Welle."}
+     },
+     {
+      "id": "bahn_3",
+      "art": "rechteck",
+      "mechanik": "ScalWave.H",
+      "ort": "welle_rechts_mitte",
+      "richtung": 224.9,
+      "von": 11044,
+      "bis": 11869,
+      "bis_wand": true,
+      "legende": "Wellenbahn",
+      "beleg": {"quelle": "L2", "satz": "Im Sturm des CM kommt alle 10 s eine Welle."}
+     },
+     {
+      "id": "bahn_4",
+      "art": "rechteck",
+      "mechanik": "ScalWave.H",
+      "ort": "welle_links_mitte",
+      "richtung": 218,
+      "von": 12295,
+      "bis": 13120,
+      "bis_wand": true,
+      "legende": "Wellenbahn",
+      "beleg": {"quelle": "L2", "satz": "Im Sturm des CM kommt alle 10 s eine Welle."}
+     },
+     {
+      "id": "bahn_5",
+      "art": "rechteck",
+      "mechanik": "ScalWave.H",
+      "ort": "welle_links_mitte",
+      "richtung": 218,
+      "von": 13544,
+      "bis": 14000,
+      "bis_wand": true,
+      "legende": "Wellenbahn",
+      "beleg": {"quelle": "L2", "satz": "Im Sturm des CM kommt alle 10 s eine Welle."}
+     }
+    ],
+    "schritte": [
+     {
+      "id": "portal",
+      "t": 0,
+      "ansage": "Kela taucht ab: Portal",
+      "text": "Geh durchs Portal ans andere Ende des Mittelstreifens.",
+      "befehl": "Nimm das Portal.",
+      "bild": 4000
+     },
+     {
+      "id": "warten",
+      "t": 5500,
+      "ansage": "Unten links warten",
+      "text": "Bleib im Mittelstreifen, die Wellen laufen daneben vorbei.",
+      "befehl": "Bleib unten im Mittelstreifen.",
+      "bild": 10125
+     },
+     {"id": "zurueck", "t": 16350, "ansage": "Kela taucht auf: zurück", "text": "Geh zurück durchs Portal zu Kela.", "befehl": "Nimm das Portal zurück.", "bild": 18300}
+    ]
+   }
+  },
+  {
+   "id": "blitze",
+   "name": "Blitze und Tornado",
+   "karten": ["LightStk.H", "LightStk.CC", "Tornado.H", "Tornado.CC"],
+   "zuordnung": {"rollen": {"dps": null, "tank": null, "heiler": null}, "schritte": ["sturm", "danach"]},
+   "szene": {
+    "dauer": 5000,
+    "zeitachse": {"start": 183200},
+    "ausschnitt": [-21900, 12000, -20000, 13750],
+    "akteure": [
+     {
+      "id": "tornado",
+      "art": "objekt",
+      "symbol": "wirbel",
+      "text": "Tornado",
+      "legende": "Tornado",
+      "weg": [
+       {"t": 0, "ort": "bl_tornado_1"},
+       {"t": 500, "ort": "bl_tornado_2"},
+       {"t": 1800, "ort": "bl_tornado_3"},
+       {"t": 3400, "ort": "bl_tornado_4"},
+       {"t": 5000, "ort": "bl_tornado_4"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "weg": [{"t": 0, "ort": "bl_gruppe_1"}, {"t": 1300, "ort": "bl_gruppe_2"}, {"t": 2800, "ort": "bl_gruppe_3"}, {"t": 5000, "ort": "bl_gruppe_4"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "weg": [{"t": 0, "ort": "bl_du_1"}, {"t": 1100, "ort": "bl_du_2"}, {"t": 1800, "ort": "bl_du_3"}, {"t": 2500, "ort": "bl_du_4"}, {"t": 5000, "ort": "bl_du_4"}],
+      "quelle": "L2",
+      "beispiel": true
+     }
+    ],
+    "flaechen": [
+     {"id": "tornado_kreis", "art": "kreis", "mechanik": "Tornado.H", "an": "tornado", "von": 0},
+     {
+      "id": "blitz_1",
+      "art": "kreis",
+      "mechanik": "LightStk.H",
+      "ort": "bl_kreis_1",
+      "von": 1164,
+      "bis": 2464,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "blitz_2",
+      "art": "kreis",
+      "mechanik": "LightStk.H",
+      "ort": "bl_kreis_2",
+      "von": 1164,
+      "bis": 2464,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "blitz_3",
+      "art": "kreis",
+      "mechanik": "LightStk.H",
+      "ort": "bl_kreis_3",
+      "von": 1164,
+      "bis": 2464,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "blitz_4",
+      "art": "kreis",
+      "mechanik": "LightStk.H",
+      "ort": "bl_kreis_4",
+      "von": 1164,
+      "bis": 2464,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "blitz_5",
+      "art": "kreis",
+      "mechanik": "LightStk.H",
+      "ort": "bl_kreis_5",
+      "von": 1164,
+      "bis": 2464,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "blitz_6",
+      "art": "kreis",
+      "mechanik": "LightStk.H",
+      "ort": "bl_kreis_6",
+      "von": 1164,
+      "bis": 2464,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "blitz_7",
+      "art": "kreis",
+      "mechanik": "LightStk.H",
+      "ort": "bl_kreis_7",
+      "von": 1164,
+      "bis": 2464,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     }
+    ],
+    "schritte": [
+     {"id": "kreise", "t": 0, "ansage": "Blitzkreise am Boden", "text": "Lauf sofort aus den orangen Kreisen.", "befehl": "Lauf aus dem Kreis.", "bild": 1250},
+     {
+      "id": "tornado",
+      "t": 2500,
+      "ansage": "Tornado zieht weiter",
+      "text": "Halt Abstand, er wandert bis zum Kampfende umher.",
+      "befehl": "Bleib weg vom Tornado.",
+      "bild": 3100
+     }
+    ]
+   }
+  },
+  {
+   "id": "leiste",
+   "name": "Tantrum: Breakbar",
+   "karten": ["Tantrum.H"],
+   "zuordnung": {"rollen": {"dps": null, "tank": null, "heiler": null}, "schritte": ["danach"]},
+   "szene": {
+    "dauer": 8500,
+    "zeitachse": {"start": 114500},
+    "ausschnitt": [-22600, 11050, -18950, 15050],
+    "akteure": [
+     {
+      "id": "kela",
+      "art": "boss",
+      "text": "Kela",
+      "weg": [{"t": 0, "ort": "le_kela_1"}, {"t": 1900, "ort": "le_kela_2"}],
+      "breakbar": {"von": 2041, "bis": 6741, "beleg": {"quelle": "L2", "satz": "In diesem Log war die Breakbar nach 4,7 s gebrochen."}},
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "weg": [{"t": 0, "ort": "le_gruppe_1"}, {"t": 2000, "ort": "le_gruppe_2"}, {"t": 3500, "ort": "le_gruppe_3"}, {"t": 5500, "ort": "le_gruppe_4"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "weg": [{"t": 0, "ort": "le_du_1"}, {"t": 2000, "ort": "le_du_2"}, {"t": 3500, "ort": "le_du_3"}, {"t": 5500, "ort": "le_du_4"}, {"t": 8500, "ort": "le_du_5"}],
+      "quelle": "L2",
+      "beispiel": true
+     }
+    ],
+    "flaechen": [
+     {"id": "graben", "art": "kreis", "mechanik": "Ambush.H", "an": "kela", "von": 0, "bis": 1900, "beispiel": true},
+     {"id": "tantrum", "art": "ring", "mechanik": "Tantrum.H", "an": "kela", "von": 3940, "bis": 6600, "beispiel": true},
+     {
+      "id": "gebrochen",
+      "art": "marke",
+      "symbol": "gebrochen",
+      "legende": "Breakbar gebrochen",
+      "an": "kela",
+      "von": 6741,
+      "beispiel": true,
+      "beleg": {"quelle": "L2", "satz": "Die Breakbar war bei 121,2 s gebrochen."}
+     }
+    ],
+    "schritte": [
+     {"id": "warten", "t": 0, "ansage": "Kela taucht auf", "text": "Halt Abstand, bis sie oben ist.", "befehl": "Bleib aus dem orangen Kreis.", "bild": 1000},
+     {"id": "cc", "t": 2000, "ansage": "Breakbar: CC", "text": "Setz sofort CC ein, sie trifft sonst alle.", "befehl": "Brich die Breakbar mit CC.", "bild": 4500},
+     {"id": "fertig", "t": 6741, "ansage": "Gebrochen", "text": "Greif Kela weiter an.", "befehl": "Mach wieder Schaden an Kela."}
+    ]
+   }
+  },
+  {
+   "id": "artefakt",
+   "name": "Artefakt weitergeben",
+   "karten": ["Ate Artifact"],
+   "zuordnung": {"rollen": {"tank": null}, "schritte": ["sturm", "danach"]},
+   "szene": {
+    "dauer": 7500,
+    "zeitachse": {"start": 293000},
+    "akteure": [
+     {
+      "id": "kela",
+      "art": "boss",
+      "text": "Kela",
+      "weg": [
+       {"t": 0, "ort": "ar_kela_1"},
+       {"t": 600, "ort": "ar_kela_2"},
+       {"t": 1500, "ort": "ar_kela_3"},
+       {"t": 4200, "ort": "ar_kela_4"},
+       {"t": 5000, "ort": "ar_kela_5"},
+       {"t": 7500, "ort": "ar_kela_5"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "alt",
+      "art": "spieler",
+      "text": "Alter Tank",
+      "weg": [
+       {"t": 0, "ort": "ar_alt_1"},
+       {"t": 1700, "ort": "ar_alt_2"},
+       {"t": 3200, "ort": "ar_alt_3"},
+       {"t": 4400, "ort": "ar_alt_4"},
+       {"t": 5200, "ort": "ar_alt_5"},
+       {"t": 7500, "ort": "ar_alt_5"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "artefakt",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "lila",
+      "text": "Artefakt",
+      "legende": "Artefakt",
+      "von": 1738,
+      "bis": 5260,
+      "weg": [{"t": 0, "ort": "ar_boden"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "weg": [
+       {"t": 0, "ort": "ar_du_1"},
+       {"t": 1400, "ort": "ar_du_2"},
+       {"t": 2600, "ort": "ar_du_3"},
+       {"t": 3800, "ort": "ar_du_4"},
+       {"t": 5260, "ort": "ar_du_5"},
+       {"t": 6200, "ort": "ar_du_6"},
+       {"t": 7500, "ort": "ar_du_7"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     }
+    ],
+    "flaechen": [
+     {"id": "graben", "art": "kreis", "mechanik": "Ambush.H", "an": "kela", "von": 0, "bis": 1700, "beispiel": true},
+     {
+      "id": "stern_alt",
+      "art": "marke",
+      "symbol": "stern",
+      "farbe": "lila",
+      "legende": "Trägt das Artefakt",
+      "mechanik": "Fixated",
+      "an": "alt",
+      "von": 0,
+      "bis": 1738,
+      "beispiel": true
+     },
+     {
+      "id": "stern_du",
+      "art": "marke",
+      "symbol": "stern",
+      "farbe": "lila",
+      "legende": "Trägt das Artefakt",
+      "mechanik": "Fixated",
+      "an": "du",
+      "von": 5260,
+      "beispiel": true
+     },
+     {"id": "ziel_artefakt", "art": "ziel", "ort": "ar_boden", "von": 1738, "bis": 5260}
+    ],
+    "schritte": [
+     {"id": "werfen", "t": 0, "ansage": "Tank wirft das Artefakt", "text": "Lauf hin, wenn der Tank es ansagt.", "befehl": "Mach dich bereit.", "bild": 1500},
+     {"id": "aufheben", "t": 1738, "ansage": "Artefakt aufheben", "text": "Heb es auf, bevor Kela es frisst.", "befehl": "Heb das Artefakt auf.", "bild": 3900},
+     {"id": "fuehren", "t": 5260, "ansage": "Kela folgt jetzt dir", "text": "Führ Kela von der Gruppe weg.", "befehl": "Führ Kela weiter.", "bild": 6600}
+    ]
+   }
+  }
+ ],
+ "ohne_szene": [{"karte": "ShredArmor.A", "grund": "Ein Effekt ohne eigene Fläche. Die Karte sagt alles."}]
+}

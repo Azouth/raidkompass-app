@@ -1,0 +1,314 @@
+{
+ "id": "mesmer-virtuoso-dagger-condi",
+ "klasse": "Mesmer",
+ "spezialisierung": "Virtuoso",
+ "anzeige_name": "Condi Dagger Virtuoso",
+ "rolle": "condi_dps",
+ "nur_bosse": [],
+ "einsteiger": false,
+ "empfohlen": false,
+ "schwierigkeit": 2,
+ "leicht": "einfache_rotation",
+ "chatcode": "[&DQcBJRg9Qj8jDwAAgQEAAIMBAACCAQAA5RoAAAAAAAAAAAAAAAAAAAAAAAADLwA2ADEAAA==]",
+ "build": {
+  "spez": [
+   {
+    "id": 1,
+    "wahl": [
+     1,
+     1,
+     2
+    ],
+    "traits": [
+     701,
+     1889,
+     1950
+    ]
+   },
+   {
+    "id": 24,
+    "wahl": [
+     1,
+     3,
+     3
+    ],
+    "traits": [
+     721,
+     1690,
+     753
+    ]
+   },
+   {
+    "id": 66,
+    "wahl": [
+     3,
+     3,
+     3
+    ],
+    "traits": [
+     2202,
+     2207,
+     2223
+    ]
+   }
+  ],
+  "heal": 21750,
+  "utilities": [
+   10232,
+   10234,
+   10247
+  ],
+  "elite": 24755,
+  "legenden": [],
+  "tiere": [],
+  "waffen": [
+   {
+    "satz": 1,
+    "haupt": "Dagger",
+    "neben": "Pistol"
+   },
+   {
+    "satz": 2,
+    "haupt": "Dagger",
+    "neben": "Focus"
+   }
+  ]
+ },
+ "pflicht": {
+  "traits": [],
+  "skills": [],
+  "waffen": []
+ },
+ "alternativen": {},
+ "ausruestung": {
+  "werte": [
+   {
+    "plaetze": [
+     "Helm",
+     "Leggings",
+     "WeaponA1",
+     "WeaponA2",
+     "WeaponB1",
+     "WeaponB2"
+    ],
+    "erlaubt": [
+     1268
+    ]
+   },
+   {
+    "plaetze": [
+     "Shoulders",
+     "Coat",
+     "Backpack",
+     "Accessory1",
+     "Ring1",
+     "Ring2"
+    ],
+    "erlaubt": [
+     1078
+    ]
+   },
+   {
+    "plaetze": [
+     "Gloves",
+     "Boots",
+     "Amulet",
+     "Accessory2"
+    ],
+    "erlaubt": [
+     1067
+    ]
+   }
+  ],
+  "rune": [
+   24762
+  ],
+  "sigille": [
+   {
+    "satz": 1,
+    "erlaubt": [
+     24560,
+     44944
+    ]
+   },
+   {
+    "satz": 2,
+    "erlaubt": [
+     24560,
+     48911
+    ]
+   }
+  ],
+  "relikt": [
+   100849
+  ],
+  "infusionen": [
+   39619
+  ],
+  "essen": [
+   12485
+  ],
+  "verbrauch": [
+   48917
+  ]
+ },
+ "anzeige": {
+  "item:100849": {
+   "name": "Relikt der Aristokratie",
+   "icon": "https://render.guildwars2.com/file/BCC01F0B6616FE26ED4BE159532A6A6FBD0EA2D8/3122332.png"
+  },
+  "item:12485": {
+   "name": "Schüssel mit festlicher Kartoffel-Lauchsuppe",
+   "icon": "https://render.guildwars2.com/file/AD7A1D7FAEE6E6F3AA9061CFDC90A418633DDD5C/433672.png"
+  },
+  "item:24560": {
+   "name": "Überlegenes Sigill der Erde",
+   "icon": "https://render.guildwars2.com/file/251EE3B8B5ADB8D7F7A35DBAEFABA35AEACDF51B/220677.png"
+  },
+  "item:24762": {
+   "name": "Überlegene Rune der Krait",
+   "icon": "https://render.guildwars2.com/file/F0932EF967413023BE0CC1EEF5E2536B2764E65A/220711.png"
+  },
+  "item:39619": {
+   "name": "Unheilvolle +5 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/110F6F3CCE9129BEA23E0D44754630BCECC90838/511850.png"
+  },
+  "item:44944": {
+   "name": "Überlegenes Sigill der Explosion",
+   "icon": "https://render.guildwars2.com/file/7ABFCEDF80329157F734FD56B293765D9B940FAD/619703.png"
+  },
+  "item:48911": {
+   "name": "Überlegenes Sigill der Pein",
+   "icon": "https://render.guildwars2.com/file/E42EB6198022E5B4D71C5EE41465DD4EB84A0465/665778.png"
+  },
+  "item:48917": {
+   "name": "Toxischer Abstimmkristall",
+   "icon": "https://render.guildwars2.com/file/CAE216F71766AD4407ECD8C70894792DE41B0366/665781.png"
+  },
+  "skill:10232": {
+   "name": "Siegel der Dominanz",
+   "icon": "https://render.guildwars2.com/file/CE55909D170BF3E2C9F9A22C559CDF43D1726CEC/103612.png"
+  },
+  "skill:10234": {
+   "name": "Siegel der Mitternacht",
+   "icon": "https://render.guildwars2.com/file/6F03529059F71F0CCEC9046F1932619ECB245EC4/57900.png"
+  },
+  "skill:10247": {
+   "name": "Siegel der Illusionen",
+   "icon": "https://render.guildwars2.com/file/24B9A56E45B7AB5AA96FF3E85505DF60EA6EBD11/103756.png"
+  },
+  "skill:21750": {
+   "name": "Siegel des Äthers",
+   "icon": "https://render.guildwars2.com/file/EE5271572B2B10FBCE95097ECD54775832E8B9EF/699528.png"
+  },
+  "skill:24755": {
+   "name": "Tausend Schnitte",
+   "icon": "https://render.guildwars2.com/file/1AF971BFF051CE34DE34437D1A0E0991A92155F4/2479389.png"
+  },
+  "spez:1": {
+   "name": "Zweikampf",
+   "icon": "https://render.guildwars2.com/file/43C5400906A104C60F30DFE0A145D1E767353573/1012003.png"
+  },
+  "spez:24": {
+   "name": "Illusionen",
+   "icon": "https://render.guildwars2.com/file/A6D57C63D9EFB3FE75C9DAF8CBE603D8F45A635F/1012005.png"
+  },
+  "spez:66": {
+   "name": "Virtuose",
+   "icon": "https://render.guildwars2.com/file/7B0F5E48320F35C0C6A2013ACF63F4C17B1105A5/2479303.png"
+  },
+  "trait:1690": {
+   "name": "Zermalmt die Desillusionierten",
+   "icon": "https://render.guildwars2.com/file/DBC6799E4A18BA9B9ABE280DAE35362DA9DAE00E/1012515.png"
+  },
+  "trait:1889": {
+   "name": "Blendende Auflösung",
+   "icon": "https://render.guildwars2.com/file/FE37FD6AB5F9F1AF63B89924E0DEF0904757524C/1012501.png"
+  },
+  "trait:1950": {
+   "name": "Unbeholfenheit",
+   "icon": "https://render.guildwars2.com/file/0214C11C1C217134B2565C5201C70E9A653B2C06/1012516.png"
+  },
+  "trait:2202": {
+   "name": "Splitter-Gedanken",
+   "icon": "https://render.guildwars2.com/file/F3757C0FFD6F0912C2FD017E0E28E76137FA5F71/2479327.png"
+  },
+  "trait:2207": {
+   "name": "Schärfender Kummer",
+   "icon": "https://render.guildwars2.com/file/0409B10E0D9E42C80EABE235E94F500F45301551/2479331.png"
+  },
+  "trait:2223": {
+   "name": "Blutlied",
+   "icon": "https://render.guildwars2.com/file/D014E41E176D3B0B3B1168FF1A53DF6DE9D30D34/2479334.png"
+  },
+  "trait:701": {
+   "name": "Trügerische Wut",
+   "icon": "https://render.guildwars2.com/file/705378A42A30BE9912BE7D0910057C00CD1CDDF2/1012498.png"
+  },
+  "trait:721": {
+   "name": "Sturm Zerschmettern",
+   "icon": "https://render.guildwars2.com/file/D5969DA633174AC5F52AB700F937A524E6E95DDE/1012513.png"
+  },
+  "trait:753": {
+   "name": "Boshafte Hexerei",
+   "icon": "https://render.guildwars2.com/file/E1EFE39620B9A00D140A5C493ABB3180E2B2B511/1012518.png"
+  },
+  "werte:1067": {
+   "name": "Finsterer",
+   "attribute": [
+    "Power",
+    "Precision",
+    "ConditionDamage"
+   ]
+  },
+  "werte:1078": {
+   "name": "Wütender",
+   "attribute": [
+    "Power",
+    "Precision",
+    "ConditionDamage"
+   ]
+  },
+  "werte:1268": {
+   "name": "Viperhafter",
+   "attribute": [
+    "Power",
+    "Precision",
+    "ConditionDamage",
+    "ConditionDuration"
+   ]
+  }
+ },
+ "texte": {
+  "kurz": "Du machst Condi-Schaden aus der Ferne mit Dolch und Klingen.",
+  "so_spielst_du": [
+   "Setz deine Waffenfertigkeiten ein, damit du schnell fünf Klingen hast.",
+   "Gib die Klingen mit F1 oder F2 aus, sobald du fünf hast.",
+   "Wirk Siegel des Äthers, damit deine Phantasmen schneller wieder bereit sind.",
+   "Setz Tausend Schnitte ein, wenn der Boss stillsteht.",
+   "Die genaue Reihenfolge siehst du im Video."
+  ],
+  "ueben": "Spiel die Abfolge aus dem Video am Golem erst langsam nach. Vergleich danach deinen DPS mit dem letzten Mal."
+ },
+ "links": {
+  "rotation": "https://www.youtube.com/watch?v=5Yh3BmuHnRs",
+  "weitere": [
+   "https://en.gw2skills.net/editor/?PiwAgq3lVwQYJMFmLWKX9xfA-DSZYfhQLyMapIFhMytQirAyNE6IB85FQQCitwb5UzKoC-e"
+  ]
+ },
+ "quelle": {
+  "art": "video",
+  "ersteller": "MrMystic",
+  "url": "https://www.youtube.com/watch?v=5Yh3BmuHnRs",
+  "abgerufen": "2026-12-23",
+  "stand_quelle": "Video vom 2026-09-14, Build-Link der Videobeschreibung",
+  "lizenz": null
+ },
+ "balance_stand": "2026-07-15",
+ "pruefung": {
+  "datum": "2026-12-23",
+  "status": "quelle_alt",
+  "faktencheck": "faktencheck-builds-li.md#mesmer-virtuoso-dagger-condi"
+ },
+ "richtwert": null
+}

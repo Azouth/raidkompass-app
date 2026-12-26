@@ -1,0 +1,6928 @@
+{
+ "stand": 1,
+ "slug": "whisper-of-jormag",
+ "trigger_ids": [
+  22711
+ ],
+ "nr": 1,
+ "sicherheit": "entwurf",
+ "einleitung": "Ein Wesen aus Eis auf einer runden Plattform. Mal lauft ihr auseinander, mal zusammen, und Ketten dürft ihr nie kreuzen.",
+ "pruefung": {
+  "mess": {
+   "datum": "2026-12-22",
+   "beleg": "eigene Auswertung"
+  },
+  "sicht": {
+   "datum": "2026-12-22",
+   "beleg": "eigene Auswertung"
+  },
+  "fakten": {
+   "datum": "2026-12-20",
+   "beleg": "eigene Auswertung"
+  }
+ },
+ "spielbuild": {
+  "build": 211934,
+  "datum": "2026-12-20",
+  "quelle": "L1",
+  "hinweis": "Positionen überlagert aus 4 öffentlichen Logs der Spielstände 210545 bis 211934; das ist der neueste."
+ },
+ "quellen": {
+  "Q1": {
+   "titel": "Snow Crows: Whisper of Jormag Raid Guide",
+   "url": "https://snowcrows.com/guides/strikes/icebrood-saga/whisper-of-jormag-raid-guide",
+   "datum": "2026-09-15",
+   "abruf": "2026-12-20"
+  },
+  "Q2": {
+   "titel": "Hardstuck: Whisper of Jormag",
+   "url": "https://hardstuck.gg/gw2/guides/icebrood-saga/whisper-of-jormag/",
+   "abruf": "2026-12-20"
+  },
+  "Q3": {
+   "titel": "GuildJen: Whisper of Jormag Raid Guide",
+   "url": "https://guildjen.com/whisper-of-jormag-raid-guide/",
+   "datum": "2026-04-07",
+   "abruf": "2026-12-20"
+  },
+  "Q4": {
+   "titel": "Elite Insights: WhisperOfJormag.cs (Radien, Zeiten)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidEncounters/IcebroodSaga/Bjora/Bosses/WhisperOfJormag.cs",
+   "abruf": "2026-12-20"
+  },
+  "Q5": {
+   "titel": "Guild Wars 2 Wiki: Whisper of Jormag",
+   "url": "https://wiki.guildwars2.com/wiki/Whisper_of_Jormag",
+   "abruf": "2026-12-20"
+  },
+  "Q6": {
+   "titel": "Wingman: Kampfzeiten Whisper of Jormag (Ära 26-11)",
+   "url": "https://gw2wingman.nevermindcreations.de/",
+   "abruf": "2026-12-20"
+  },
+  "L1": {
+   "titel": "Messung Whisper Normal: 4 öffentliche Logs (Median)",
+   "log": "guide-messung/whisper-of-jormag.json",
+   "modus": "normal",
+   "abruf": "2026-12-22"
+  },
+  "L2": {
+   "titel": "Messung Szenen: 4 öffentliche Logs mit Replay",
+   "log": "guide-messung/whisper-of-jormag-szenen.json",
+   "modus": "normal",
+   "abruf": "2026-12-22"
+  }
+ },
+ "begriffe": [
+  {
+   "wort": "Spread",
+   "erklaerung": "Spreading Ice: Jeder Spieler trägt einen großen Kreis. Alle laufen auseinander, damit jeder nur seinen eigenen abbekommt."
+  },
+  {
+   "wort": "Green",
+   "erklaerung": "Ein grüner Kreis, der seinen Schaden aufteilt. Je mehr Spieler drin stehen, desto weniger trifft es jeden."
+  },
+  {
+   "wort": "Green-Träger",
+   "erklaerung": "Der Spieler, an dem der grüne Kreis hängt. Es ist, wer gerade am nächsten am Boss steht."
+  },
+  {
+   "wort": "Slam",
+   "erklaerung": "Vicious Slam: Der Boss schlägt auf den Boden und schleudert alle hoch."
+  },
+  {
+   "wort": "gleiten",
+   "erklaerung": "In der Luft die Sprungtaste halten. Dein Gleitschirm geht auf, und du steuerst, wo du landest."
+  },
+  {
+   "wort": "Wirbel",
+   "erklaerung": "Ice Tempest: vier runde Eisstürme, die am Boss starten und im Bogen nach außen laufen."
+  },
+  {
+   "wort": "Eisfelder",
+   "erklaerung": "Ice Shatter: drei große Eisflächen vor dem Boss. Wer drin steht, verliert ständig Leben."
+  },
+  {
+   "wort": "Ketten",
+   "erklaerung": "Chains of Frost (im deutschen Spiel: Ketten aus Frost). Drei Spieler hängen damit am Boss, fremde Ketten tun weh."
+  },
+  {
+   "wort": "Vortex",
+   "erklaerung": "Frigid Vortex (im deutschen Spiel: Eisiger Vortex). Er trifft alle jede Sekunde, bis die Breakbar gebrochen ist."
+  },
+  {
+   "wort": "Doppelgänger",
+   "erklaerung": "Ein Gegner mit deiner Klasse. Bei 75 % und 25 % kämpft jeder allein gegen seinen."
+  },
+  {
+   "wort": "Icy Slash",
+   "erklaerung": "Ein Hieb über mehr als die halbe Arena, erst auf seine linke Seite, dann auf seine rechte."
+  },
+  {
+   "wort": "Eiskugeln",
+   "erklaerung": "Slithering Rime: Kugeln, die langsam nach außen rollen und bei Berührung explodieren."
+  },
+  {
+   "wort": "Eisregen",
+   "erklaerung": "Falling Ice (im deutschen Spiel: Eisschlag): Stacheln, die in der Endphase vom Himmel fallen."
+  },
+  {
+   "wort": "Flesh Wurm",
+   "erklaerung": "Eine Kreatur des Necromancers. Steht sie in der Bossmitte, explodieren die Eiskugeln sofort an ihr."
+  },
+  {
+   "wort": "CC",
+   "erklaerung": "Crowd Control: Fähigkeiten wie Betäuben, Wegstoßen oder Umwerfen. Sie leeren die Breakbar."
+  },
+  {
+   "wort": "Necromancer",
+   "erklaerung": "Eine Klasse mit untoten Kreaturen, im deutschen Spiel: Nekromant."
+  }
+ ],
+ "arena": {
+  "gelaende": {
+   "art": "prozedural",
+   "stil": "eis",
+   "umgebung": "fels"
+  },
+  "rechteck": [
+   -1140,
+   380,
+   1160,
+   2680
+  ],
+  "drehung": 0,
+  "r": 1050,
+  "r_quelle": "L2",
+  "legende": "Norden ist oben. Der Boss steht in der Mitte. Ab 75 % springt er zeitweise an den linken, unteren oder rechten Rand.",
+  "formen": [
+   {
+    "art": "kreis",
+    "mitte": "mitte",
+    "r": 1050,
+    "ebene": "boden",
+    "material": "stein",
+    "rand": "kante",
+    "quelle": "L2"
+   }
+  ],
+  "objekte": [],
+  "teilkarten": {
+   "plattform": {
+    "titel": "Eine der zehn Plattformen für die Doppelgänger",
+    "uebersicht": "Übersicht deiner Plattform",
+    "rechteck": [
+     -1701,
+     -936,
+     -1061,
+     -296
+    ],
+    "gelaende": {
+     "art": "prozedural",
+     "stil": "eis"
+    },
+    "formen": [
+     {
+      "art": "kreis",
+      "mitte": "doppel_du_1",
+      "r": 220,
+      "ebene": "boden",
+      "material": "stein",
+      "rand": "kante",
+      "quelle": "L2"
+     }
+    ],
+    "quelle": "L2"
+   }
+  },
+  "orte": {
+   "mitte": {
+    "x": 12,
+    "y": 1529,
+    "quelle": "L1",
+    "messung": "normal/alle/boss_start/Whisper of Jormag"
+   },
+   "gruppe_1": {
+    "x": 12,
+    "y": 1320,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Pre Doppelganger 1/gruppe",
+    "beispiel": true
+   },
+   "gruppe_2": {
+    "x": 32,
+    "y": 1401,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Pre Doppelganger 2/gruppe",
+    "beispiel": true
+   },
+   "boss_1": {
+    "x": 12,
+    "y": 1529,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Pre Doppelganger 1/boss/Whisper of Jormag"
+   },
+   "boss_2": {
+    "x": -42,
+    "y": 1526,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Pre Doppelganger 2/boss/Whisper of Jormag"
+   },
+   "boss_3": {
+    "x": -46,
+    "y": 1526,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Final/boss/Whisper of Jormag"
+   },
+   "mitte_start": {
+    "x": 12,
+    "y": 1529,
+    "quelle": "L2",
+    "messung": "mitte/orte/start"
+   },
+   "mitte_spaeter": {
+    "x": -46,
+    "y": 1526,
+    "quelle": "L2",
+    "messung": "mitte/orte/spaeter"
+   },
+   "raender_rechts": {
+    "x": 974,
+    "y": 1394,
+    "quelle": "L2",
+    "messung": "raender/orte/rechts"
+   },
+   "wirbel_rechts_1": {
+    "x": 260,
+    "y": 1529,
+    "quelle": "L2",
+    "messung": "wirbel/orte/rechts_1"
+   },
+   "wirbel_rechts_2": {
+    "x": 332,
+    "y": 1788,
+    "quelle": "L2",
+    "messung": "wirbel/orte/rechts_2"
+   },
+   "wirbel_rechts_3": {
+    "x": 232,
+    "y": 2022,
+    "quelle": "L2",
+    "messung": "wirbel/orte/rechts_3"
+   },
+   "wirbel_rechts_4": {
+    "x": 35,
+    "y": 2180,
+    "quelle": "L2",
+    "messung": "wirbel/orte/rechts_4"
+   },
+   "wirbel_rechts_5": {
+    "x": -223,
+    "y": 2251,
+    "quelle": "L2",
+    "messung": "wirbel/orte/rechts_5"
+   },
+   "wirbel_rechts_6": {
+    "x": -469,
+    "y": 2243,
+    "quelle": "L2",
+    "messung": "wirbel/orte/rechts_6"
+   },
+   "wirbel_oben_1": {
+    "x": 12,
+    "y": 1780,
+    "quelle": "L2",
+    "messung": "wirbel/orte/oben_1"
+   },
+   "wirbel_oben_2": {
+    "x": -235,
+    "y": 1824,
+    "quelle": "L2",
+    "messung": "wirbel/orte/oben_2"
+   },
+   "wirbel_oben_3": {
+    "x": -473,
+    "y": 1715,
+    "quelle": "L2",
+    "messung": "wirbel/orte/oben_3"
+   },
+   "wirbel_oben_4": {
+    "x": -624,
+    "y": 1507,
+    "quelle": "L2",
+    "messung": "wirbel/orte/oben_4"
+   },
+   "wirbel_oben_5": {
+    "x": -684,
+    "y": 1262,
+    "quelle": "L2",
+    "messung": "wirbel/orte/oben_5"
+   },
+   "wirbel_oben_6": {
+    "x": -652,
+    "y": 1010,
+    "quelle": "L2",
+    "messung": "wirbel/orte/oben_6"
+   },
+   "wirbel_links_1": {
+    "x": -240,
+    "y": 1529,
+    "quelle": "L2",
+    "messung": "wirbel/orte/links_1"
+   },
+   "wirbel_links_2": {
+    "x": -299,
+    "y": 1259,
+    "quelle": "L2",
+    "messung": "wirbel/orte/links_2"
+   },
+   "wirbel_links_3": {
+    "x": -191,
+    "y": 1026,
+    "quelle": "L2",
+    "messung": "wirbel/orte/links_3"
+   },
+   "wirbel_links_4": {
+    "x": 12,
+    "y": 872,
+    "quelle": "L2",
+    "messung": "wirbel/orte/links_4"
+   },
+   "wirbel_links_5": {
+    "x": 260,
+    "y": 809,
+    "quelle": "L2",
+    "messung": "wirbel/orte/links_5"
+   },
+   "wirbel_links_6": {
+    "x": 510,
+    "y": 817,
+    "quelle": "L2",
+    "messung": "wirbel/orte/links_6"
+   },
+   "wirbel_unten_1": {
+    "x": 12,
+    "y": 1280,
+    "quelle": "L2",
+    "messung": "wirbel/orte/unten_1"
+   },
+   "wirbel_unten_2": {
+    "x": 243,
+    "y": 1187,
+    "quelle": "L2",
+    "messung": "wirbel/orte/unten_2"
+   },
+   "wirbel_unten_3": {
+    "x": 482,
+    "y": 1269,
+    "quelle": "L2",
+    "messung": "wirbel/orte/unten_3"
+   },
+   "wirbel_unten_4": {
+    "x": 660,
+    "y": 1449,
+    "quelle": "L2",
+    "messung": "wirbel/orte/unten_4"
+   },
+   "wirbel_unten_5": {
+    "x": 754,
+    "y": 1687,
+    "quelle": "L2",
+    "messung": "wirbel/orte/unten_5"
+   },
+   "wirbel_unten_6": {
+    "x": 769,
+    "y": 1948,
+    "quelle": "L2",
+    "messung": "wirbel/orte/unten_6"
+   },
+   "wi_du_1": {
+    "x": 12,
+    "y": 1279,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "wi_du_2": {
+    "x": 224,
+    "y": 1317,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "wi_du_3": {
+    "x": 272,
+    "y": 1529,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "shatter_vorn": {
+    "x": 610,
+    "y": 1529,
+    "quelle": "L2",
+    "messung": "shatter/orte/vorn"
+   },
+   "shatter_links": {
+    "x": 614,
+    "y": 2328,
+    "quelle": "L2",
+    "messung": "shatter/orte/links"
+   },
+   "shatter_rechts": {
+    "x": 614,
+    "y": 730,
+    "quelle": "L2",
+    "messung": "shatter/orte/rechts"
+   },
+   "sh_du_1": {
+    "x": 311,
+    "y": 1609,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "sh_du_2": {
+    "x": 98,
+    "y": 1764,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "sh_du_3": {
+    "x": -103,
+    "y": 1693,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "sh_du_4": {
+    "x": -185,
+    "y": 1564,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "slam_kreis_1": {
+    "x": -380,
+    "y": 1440,
+    "quelle": "L2",
+    "messung": "slam/orte/kreis_1"
+   },
+   "slam_kreis_2": {
+    "x": -240,
+    "y": 1140,
+    "quelle": "L2",
+    "messung": "slam/orte/kreis_2"
+   },
+   "slam_kreis_3": {
+    "x": -150,
+    "y": 1300,
+    "quelle": "L2",
+    "messung": "slam/orte/kreis_3"
+   },
+   "slam_kreis_4": {
+    "x": -120,
+    "y": 1330,
+    "quelle": "L2",
+    "messung": "slam/orte/kreis_4"
+   },
+   "slam_kreis_5": {
+    "x": -70,
+    "y": 1300,
+    "quelle": "L2",
+    "messung": "slam/orte/kreis_5"
+   },
+   "slam_kreis_6": {
+    "x": -20,
+    "y": 1250,
+    "quelle": "L2",
+    "messung": "slam/orte/kreis_6"
+   },
+   "slam_kreis_7": {
+    "x": 0,
+    "y": 1260,
+    "quelle": "L2",
+    "messung": "slam/orte/kreis_7"
+   },
+   "slam_kreis_8": {
+    "x": 0,
+    "y": 1310,
+    "quelle": "L2",
+    "messung": "slam/orte/kreis_8"
+   },
+   "slam_kreis_9": {
+    "x": 10,
+    "y": 1530,
+    "quelle": "L2",
+    "messung": "slam/orte/kreis_9"
+   },
+   "slam_kreis_10": {
+    "x": 40,
+    "y": 1250,
+    "quelle": "L2",
+    "messung": "slam/orte/kreis_10"
+   },
+   "slam_kreis_11": {
+    "x": 40,
+    "y": 1300,
+    "quelle": "L2",
+    "messung": "slam/orte/kreis_11"
+   },
+   "slam_kreis_12": {
+    "x": 60,
+    "y": 1320,
+    "quelle": "L2",
+    "messung": "slam/orte/kreis_12"
+   },
+   "slam_kreis_13": {
+    "x": 130,
+    "y": 1290,
+    "quelle": "L2",
+    "messung": "slam/orte/kreis_13"
+   },
+   "slam_du": {
+    "x": -146,
+    "y": 1299,
+    "quelle": "L2",
+    "messung": "slam/orte/du",
+    "beispiel": true
+   },
+   "sl_ziel": {
+    "x": -180,
+    "y": 1500,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "sl_zurueck": {
+    "x": -204,
+    "y": 1450,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "spread_s1_1": {
+    "x": -75,
+    "y": 1304,
+    "quelle": "L2",
+    "messung": "spread/orte/s1_1",
+    "beispiel": true
+   },
+   "spread_s1_2": {
+    "x": -174,
+    "y": 1010,
+    "quelle": "L2",
+    "messung": "spread/orte/s1_2",
+    "beispiel": true
+   },
+   "spread_s1_3": {
+    "x": -410,
+    "y": 878,
+    "quelle": "L2",
+    "messung": "spread/orte/s1_3",
+    "beispiel": true
+   },
+   "spread_s1_4": {
+    "x": -672,
+    "y": 805,
+    "quelle": "L2",
+    "messung": "spread/orte/s1_4",
+    "beispiel": true
+   },
+   "spread_s1_5": {
+    "x": -707,
+    "y": 830,
+    "quelle": "L2",
+    "messung": "spread/orte/s1_5",
+    "beispiel": true
+   },
+   "spread_s1_6": {
+    "x": -559,
+    "y": 941,
+    "quelle": "L2",
+    "messung": "spread/orte/s1_6",
+    "beispiel": true
+   },
+   "spread_s2_1": {
+    "x": 43,
+    "y": 1252,
+    "quelle": "L2",
+    "messung": "spread/orte/s2_1",
+    "beispiel": true
+   },
+   "spread_s2_2": {
+    "x": 93,
+    "y": 881,
+    "quelle": "L2",
+    "messung": "spread/orte/s2_2",
+    "beispiel": true
+   },
+   "spread_s2_3": {
+    "x": 198,
+    "y": 859,
+    "quelle": "L2",
+    "messung": "spread/orte/s2_3",
+    "beispiel": true
+   },
+   "spread_s2_4": {
+    "x": 279,
+    "y": 876,
+    "quelle": "L2",
+    "messung": "spread/orte/s2_4",
+    "beispiel": true
+   },
+   "spread_s2_5": {
+    "x": 416,
+    "y": 667,
+    "quelle": "L2",
+    "messung": "spread/orte/s2_5",
+    "beispiel": true
+   },
+   "spread_s2_6": {
+    "x": 318,
+    "y": 817,
+    "quelle": "L2",
+    "messung": "spread/orte/s2_6",
+    "beispiel": true
+   },
+   "spread_s2_7": {
+    "x": 103,
+    "y": 1146,
+    "quelle": "L2",
+    "messung": "spread/orte/s2_7",
+    "beispiel": true
+   },
+   "spread_s2_8": {
+    "x": 16,
+    "y": 1257,
+    "quelle": "L2",
+    "messung": "spread/orte/s2_8",
+    "beispiel": true
+   },
+   "spread_s3_1": {
+    "x": 2,
+    "y": 1260,
+    "quelle": "L2",
+    "messung": "spread/orte/s3_1",
+    "beispiel": true
+   },
+   "spread_s3_2": {
+    "x": -2,
+    "y": 1242,
+    "quelle": "L2",
+    "messung": "spread/orte/s3_2",
+    "beispiel": true
+   },
+   "spread_s3_3": {
+    "x": -53,
+    "y": 946,
+    "quelle": "L2",
+    "messung": "spread/orte/s3_3",
+    "beispiel": true
+   },
+   "spread_s3_4": {
+    "x": -29,
+    "y": 762,
+    "quelle": "L2",
+    "messung": "spread/orte/s3_4",
+    "beispiel": true
+   },
+   "spread_s3_5": {
+    "x": 23,
+    "y": 758,
+    "quelle": "L2",
+    "messung": "spread/orte/s3_5",
+    "beispiel": true
+   },
+   "spread_s3_6": {
+    "x": 58,
+    "y": 886,
+    "quelle": "L2",
+    "messung": "spread/orte/s3_6",
+    "beispiel": true
+   },
+   "spread_s3_7": {
+    "x": 32,
+    "y": 1261,
+    "quelle": "L2",
+    "messung": "spread/orte/s3_7",
+    "beispiel": true
+   },
+   "spread_s4_1": {
+    "x": 1,
+    "y": 1307,
+    "quelle": "L2",
+    "messung": "spread/orte/s4_1",
+    "beispiel": true
+   },
+   "spread_s4_2": {
+    "x": 39,
+    "y": 1628,
+    "quelle": "L2",
+    "messung": "spread/orte/s4_2",
+    "beispiel": true
+   },
+   "spread_s4_3": {
+    "x": 125,
+    "y": 1885,
+    "quelle": "L2",
+    "messung": "spread/orte/s4_3",
+    "beispiel": true
+   },
+   "spread_s4_4": {
+    "x": 137,
+    "y": 2048,
+    "quelle": "L2",
+    "messung": "spread/orte/s4_4",
+    "beispiel": true
+   },
+   "spread_s4_5": {
+    "x": 117,
+    "y": 2104,
+    "quelle": "L2",
+    "messung": "spread/orte/s4_5",
+    "beispiel": true
+   },
+   "spread_s4_6": {
+    "x": 146,
+    "y": 2061,
+    "quelle": "L2",
+    "messung": "spread/orte/s4_6",
+    "beispiel": true
+   },
+   "spread_s4_7": {
+    "x": 137,
+    "y": 1706,
+    "quelle": "L2",
+    "messung": "spread/orte/s4_7",
+    "beispiel": true
+   },
+   "spread_s4_8": {
+    "x": 186,
+    "y": 1593,
+    "quelle": "L2",
+    "messung": "spread/orte/s4_8",
+    "beispiel": true
+   },
+   "spread_s5_1": {
+    "x": -189,
+    "y": 1031,
+    "quelle": "L2",
+    "messung": "spread/orte/s5_1",
+    "beispiel": true
+   },
+   "spread_s5_2": {
+    "x": -247,
+    "y": 1400,
+    "quelle": "L2",
+    "messung": "spread/orte/s5_2",
+    "beispiel": true
+   },
+   "spread_s5_3": {
+    "x": -184,
+    "y": 1759,
+    "quelle": "L2",
+    "messung": "spread/orte/s5_3",
+    "beispiel": true
+   },
+   "spread_s5_4": {
+    "x": -332,
+    "y": 2006,
+    "quelle": "L2",
+    "messung": "spread/orte/s5_4",
+    "beispiel": true
+   },
+   "spread_s5_5": {
+    "x": -493,
+    "y": 2197,
+    "quelle": "L2",
+    "messung": "spread/orte/s5_5",
+    "beispiel": true
+   },
+   "spread_s5_6": {
+    "x": -462,
+    "y": 2158,
+    "quelle": "L2",
+    "messung": "spread/orte/s5_6",
+    "beispiel": true
+   },
+   "spread_s5_7": {
+    "x": -306,
+    "y": 1911,
+    "quelle": "L2",
+    "messung": "spread/orte/s5_7",
+    "beispiel": true
+   },
+   "spread_s5_8": {
+    "x": -81,
+    "y": 1620,
+    "quelle": "L2",
+    "messung": "spread/orte/s5_8",
+    "beispiel": true
+   },
+   "spread_s5_9": {
+    "x": -65,
+    "y": 1610,
+    "quelle": "L2",
+    "messung": "spread/orte/s5_9",
+    "beispiel": true
+   },
+   "spread_s6_1": {
+    "x": 35,
+    "y": 1298,
+    "quelle": "L2",
+    "messung": "spread/orte/s6_1",
+    "beispiel": true
+   },
+   "spread_s6_2": {
+    "x": 94,
+    "y": 1324,
+    "quelle": "L2",
+    "messung": "spread/orte/s6_2",
+    "beispiel": true
+   },
+   "spread_s6_3": {
+    "x": 189,
+    "y": 1480,
+    "quelle": "L2",
+    "messung": "spread/orte/s6_3",
+    "beispiel": true
+   },
+   "spread_s6_4": {
+    "x": 226,
+    "y": 1580,
+    "quelle": "L2",
+    "messung": "spread/orte/s6_4",
+    "beispiel": true
+   },
+   "spread_s6_5": {
+    "x": 266,
+    "y": 1465,
+    "quelle": "L2",
+    "messung": "spread/orte/s6_5",
+    "beispiel": true
+   },
+   "spread_s6_6": {
+    "x": 227,
+    "y": 1332,
+    "quelle": "L2",
+    "messung": "spread/orte/s6_6",
+    "beispiel": true
+   },
+   "spread_s6_7": {
+    "x": 205,
+    "y": 1346,
+    "quelle": "L2",
+    "messung": "spread/orte/s6_7",
+    "beispiel": true
+   },
+   "spread_s7_1": {
+    "x": 56,
+    "y": 1319,
+    "quelle": "L2",
+    "messung": "spread/orte/s7_1",
+    "beispiel": true
+   },
+   "spread_s7_2": {
+    "x": 313,
+    "y": 1567,
+    "quelle": "L2",
+    "messung": "spread/orte/s7_2",
+    "beispiel": true
+   },
+   "spread_s7_3": {
+    "x": 632,
+    "y": 1707,
+    "quelle": "L2",
+    "messung": "spread/orte/s7_3",
+    "beispiel": true
+   },
+   "spread_s7_4": {
+    "x": 729,
+    "y": 1799,
+    "quelle": "L2",
+    "messung": "spread/orte/s7_4",
+    "beispiel": true
+   },
+   "spread_s7_5": {
+    "x": 426,
+    "y": 1636,
+    "quelle": "L2",
+    "messung": "spread/orte/s7_5",
+    "beispiel": true
+   },
+   "spread_s7_6": {
+    "x": 261,
+    "y": 1594,
+    "quelle": "L2",
+    "messung": "spread/orte/s7_6",
+    "beispiel": true
+   },
+   "spread_s8_1": {
+    "x": -117,
+    "y": 1326,
+    "quelle": "L2",
+    "messung": "spread/orte/s8_1",
+    "beispiel": true
+   },
+   "spread_s8_2": {
+    "x": -139,
+    "y": 1435,
+    "quelle": "L2",
+    "messung": "spread/orte/s8_2",
+    "beispiel": true
+   },
+   "spread_s8_3": {
+    "x": -229,
+    "y": 1493,
+    "quelle": "L2",
+    "messung": "spread/orte/s8_3",
+    "beispiel": true
+   },
+   "spread_s8_4": {
+    "x": -200,
+    "y": 1506,
+    "quelle": "L2",
+    "messung": "spread/orte/s8_4",
+    "beispiel": true
+   },
+   "spread_s8_5": {
+    "x": -225,
+    "y": 1568,
+    "quelle": "L2",
+    "messung": "spread/orte/s8_5",
+    "beispiel": true
+   },
+   "spread_s8_6": {
+    "x": -209,
+    "y": 1480,
+    "quelle": "L2",
+    "messung": "spread/orte/s8_6",
+    "beispiel": true
+   },
+   "spread_s8_7": {
+    "x": -175,
+    "y": 1358,
+    "quelle": "L2",
+    "messung": "spread/orte/s8_7",
+    "beispiel": true
+   },
+   "spread_s8_8": {
+    "x": -157,
+    "y": 1370,
+    "quelle": "L2",
+    "messung": "spread/orte/s8_8",
+    "beispiel": true
+   },
+   "spread_s9_1": {
+    "x": -22,
+    "y": 1246,
+    "quelle": "L2",
+    "messung": "spread/orte/s9_1",
+    "beispiel": true
+   },
+   "spread_s9_2": {
+    "x": -125,
+    "y": 1211,
+    "quelle": "L2",
+    "messung": "spread/orte/s9_2",
+    "beispiel": true
+   },
+   "spread_s9_3": {
+    "x": -279,
+    "y": 1240,
+    "quelle": "L2",
+    "messung": "spread/orte/s9_3",
+    "beispiel": true
+   },
+   "spread_s9_4": {
+    "x": -579,
+    "y": 1328,
+    "quelle": "L2",
+    "messung": "spread/orte/s9_4",
+    "beispiel": true
+   },
+   "spread_s9_5": {
+    "x": -473,
+    "y": 1159,
+    "quelle": "L2",
+    "messung": "spread/orte/s9_5",
+    "beispiel": true
+   },
+   "spread_s9_6": {
+    "x": -201,
+    "y": 1193,
+    "quelle": "L2",
+    "messung": "spread/orte/s9_6",
+    "beispiel": true
+   },
+   "spread_s9_7": {
+    "x": -23,
+    "y": 1320,
+    "quelle": "L2",
+    "messung": "spread/orte/s9_7",
+    "beispiel": true
+   },
+   "spread_du_1": {
+    "x": 135,
+    "y": 1290,
+    "quelle": "L2",
+    "messung": "spread/orte/du_1",
+    "beispiel": true
+   },
+   "spread_du_2": {
+    "x": 602,
+    "y": 1154,
+    "quelle": "L2",
+    "messung": "spread/orte/du_2",
+    "beispiel": true
+   },
+   "spread_du_3": {
+    "x": 735,
+    "y": 1072,
+    "quelle": "L2",
+    "messung": "spread/orte/du_3",
+    "beispiel": true
+   },
+   "spread_du_4": {
+    "x": 817,
+    "y": 1014,
+    "quelle": "L2",
+    "messung": "spread/orte/du_4",
+    "beispiel": true
+   },
+   "spread_du_5": {
+    "x": 864,
+    "y": 1090,
+    "quelle": "L2",
+    "messung": "spread/orte/du_5",
+    "beispiel": true
+   },
+   "spread_du_6": {
+    "x": 620,
+    "y": 1189,
+    "quelle": "L2",
+    "messung": "spread/orte/du_6",
+    "beispiel": true
+   },
+   "spread_du_7": {
+    "x": 239,
+    "y": 1284,
+    "quelle": "L2",
+    "messung": "spread/orte/du_7",
+    "beispiel": true
+   },
+   "spread_du_8": {
+    "x": 104,
+    "y": 1317,
+    "quelle": "L2",
+    "messung": "spread/orte/du_8",
+    "beispiel": true
+   },
+   "green_traeger_1": {
+    "x": 100,
+    "y": 1446,
+    "quelle": "L2",
+    "messung": "green/orte/traeger_1",
+    "beispiel": true
+   },
+   "green_traeger_2": {
+    "x": 64,
+    "y": 1425,
+    "quelle": "L2",
+    "messung": "green/orte/traeger_2",
+    "beispiel": true
+   },
+   "green_traeger_3": {
+    "x": 39,
+    "y": 1471,
+    "quelle": "L2",
+    "messung": "green/orte/traeger_3",
+    "beispiel": true
+   },
+   "green_traeger_4": {
+    "x": 36,
+    "y": 1440,
+    "quelle": "L2",
+    "messung": "green/orte/traeger_4",
+    "beispiel": true
+   },
+   "green_traeger_5": {
+    "x": 28,
+    "y": 1406,
+    "quelle": "L2",
+    "messung": "green/orte/traeger_5",
+    "beispiel": true
+   },
+   "green_gruppe_1": {
+    "x": -106,
+    "y": 1422,
+    "quelle": "L2",
+    "messung": "green/orte/gruppe_1",
+    "beispiel": true
+   },
+   "green_gruppe_2": {
+    "x": -127,
+    "y": 1422,
+    "quelle": "L2",
+    "messung": "green/orte/gruppe_2",
+    "beispiel": true
+   },
+   "green_gruppe_3": {
+    "x": -127,
+    "y": 1379,
+    "quelle": "L2",
+    "messung": "green/orte/gruppe_3",
+    "beispiel": true
+   },
+   "green_gruppe_4": {
+    "x": -127,
+    "y": 1396,
+    "quelle": "L2",
+    "messung": "green/orte/gruppe_4",
+    "beispiel": true
+   },
+   "gr_du_1": {
+    "x": -250,
+    "y": 2091,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "gr_du_2": {
+    "x": -258,
+    "y": 1851,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "gr_du_3": {
+    "x": -134,
+    "y": 1407,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "doppel_kopie": {
+    "x": -1366,
+    "y": -514,
+    "quelle": "L2",
+    "messung": "doppel/orte/kopie"
+   },
+   "doppel_du_1": {
+    "x": -1381,
+    "y": -616,
+    "quelle": "L2",
+    "messung": "doppel/orte/du_1",
+    "beispiel": true
+   },
+   "ketten_t1_1": {
+    "x": 8,
+    "y": 1374,
+    "quelle": "L2",
+    "messung": "ketten/orte/t1_1",
+    "beispiel": true
+   },
+   "ketten_t2_1": {
+    "x": -28,
+    "y": 1579,
+    "quelle": "L2",
+    "messung": "ketten/orte/t2_1",
+    "beispiel": true
+   },
+   "ketten_t2_2": {
+    "x": -107,
+    "y": 1677,
+    "quelle": "L2",
+    "messung": "ketten/orte/t2_2",
+    "beispiel": true
+   },
+   "ketten_t2_3": {
+    "x": -218,
+    "y": 1481,
+    "quelle": "L2",
+    "messung": "ketten/orte/t2_3",
+    "beispiel": true
+   },
+   "ke_d1": {
+    "x": 142,
+    "y": 1638,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ke_d2": {
+    "x": 219,
+    "y": 1703,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ketten_gruppe_1": {
+    "x": 40,
+    "y": 1379,
+    "quelle": "L2",
+    "messung": "ketten/orte/gruppe_1",
+    "beispiel": true
+   },
+   "ketten_gruppe_2": {
+    "x": 61,
+    "y": 1340,
+    "quelle": "L2",
+    "messung": "ketten/orte/gruppe_2",
+    "beispiel": true
+   },
+   "ketten_gruppe_3": {
+    "x": 22,
+    "y": 1372,
+    "quelle": "L2",
+    "messung": "ketten/orte/gruppe_3",
+    "beispiel": true
+   },
+   "ketten_gruppe_4": {
+    "x": 21,
+    "y": 1340,
+    "quelle": "L2",
+    "messung": "ketten/orte/gruppe_4",
+    "beispiel": true
+   },
+   "ketten_gruppe_5": {
+    "x": 79,
+    "y": 1340,
+    "quelle": "L2",
+    "messung": "ketten/orte/gruppe_5",
+    "beispiel": true
+   },
+   "ketten_gruppe_6": {
+    "x": 108,
+    "y": 1340,
+    "quelle": "L2",
+    "messung": "ketten/orte/gruppe_6",
+    "beispiel": true
+   },
+   "ketten_gruppe_7": {
+    "x": 92,
+    "y": 1382,
+    "quelle": "L2",
+    "messung": "ketten/orte/gruppe_7",
+    "beispiel": true
+   },
+   "ke_q0": {
+    "x": 165,
+    "y": 1658,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ke_q1": {
+    "x": 239,
+    "y": 1489,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ke_q2": {
+    "x": 179,
+    "y": 1330,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ke_q3": {
+    "x": 21,
+    "y": 1259,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ke_q4": {
+    "x": -143,
+    "y": 1308,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "wechsel_du_1": {
+    "x": 257,
+    "y": 1553,
+    "quelle": "L2",
+    "messung": "wechsel/orte/du_1",
+    "beispiel": true
+   },
+   "wechsel_du_2": {
+    "x": 327,
+    "y": 1564,
+    "quelle": "L2",
+    "messung": "wechsel/orte/du_2",
+    "beispiel": true
+   },
+   "wechsel_du_3": {
+    "x": 403,
+    "y": 1565,
+    "quelle": "L2",
+    "messung": "wechsel/orte/du_3",
+    "beispiel": true
+   },
+   "wechsel_du_4": {
+    "x": 698,
+    "y": 1452,
+    "quelle": "L2",
+    "messung": "wechsel/orte/du_4",
+    "beispiel": true
+   },
+   "wechsel_du_5": {
+    "x": 710,
+    "y": 1447,
+    "quelle": "L2",
+    "messung": "wechsel/orte/du_5",
+    "beispiel": true
+   },
+   "wechsel_du_6": {
+    "x": 737,
+    "y": 1439,
+    "quelle": "L2",
+    "messung": "wechsel/orte/du_6",
+    "beispiel": true
+   },
+   "wechsel_du_7": {
+    "x": 760,
+    "y": 1546,
+    "quelle": "L2",
+    "messung": "wechsel/orte/du_7",
+    "beispiel": true
+   },
+   "wechsel_du_8": {
+    "x": 799,
+    "y": 1541,
+    "quelle": "L2",
+    "messung": "wechsel/orte/du_8",
+    "beispiel": true
+   },
+   "wechsel_du_9": {
+    "x": 502,
+    "y": 1536,
+    "quelle": "L2",
+    "messung": "wechsel/orte/du_9",
+    "beispiel": true
+   },
+   "wechsel_du_10": {
+    "x": 232,
+    "y": 1545,
+    "quelle": "L2",
+    "messung": "wechsel/orte/du_10",
+    "beispiel": true
+   },
+   "wechsel_du_11": {
+    "x": 192,
+    "y": 1637,
+    "quelle": "L2",
+    "messung": "wechsel/orte/du_11",
+    "beispiel": true
+   },
+   "wechsel_gruppe_1": {
+    "x": 218,
+    "y": 1462,
+    "quelle": "L2",
+    "messung": "wechsel/orte/gruppe_1",
+    "beispiel": true
+   },
+   "wechsel_gruppe_2": {
+    "x": 377,
+    "y": 1489,
+    "quelle": "L2",
+    "messung": "wechsel/orte/gruppe_2",
+    "beispiel": true
+   },
+   "wechsel_gruppe_3": {
+    "x": 592,
+    "y": 1393,
+    "quelle": "L2",
+    "messung": "wechsel/orte/gruppe_3",
+    "beispiel": true
+   },
+   "wechsel_gruppe_4": {
+    "x": 691,
+    "y": 1365,
+    "quelle": "L2",
+    "messung": "wechsel/orte/gruppe_4",
+    "beispiel": true
+   },
+   "wechsel_gruppe_5": {
+    "x": 715,
+    "y": 1305,
+    "quelle": "L2",
+    "messung": "wechsel/orte/gruppe_5",
+    "beispiel": true
+   },
+   "wechsel_gruppe_6": {
+    "x": 736,
+    "y": 1281,
+    "quelle": "L2",
+    "messung": "wechsel/orte/gruppe_6",
+    "beispiel": true
+   },
+   "wechsel_gruppe_7": {
+    "x": 725,
+    "y": 1212,
+    "quelle": "L2",
+    "messung": "wechsel/orte/gruppe_7",
+    "beispiel": true
+   },
+   "wechsel_gruppe_8": {
+    "x": 692,
+    "y": 1288,
+    "quelle": "L2",
+    "messung": "wechsel/orte/gruppe_8",
+    "beispiel": true
+   },
+   "wechsel_gruppe_9": {
+    "x": 692,
+    "y": 1345,
+    "quelle": "L2",
+    "messung": "wechsel/orte/gruppe_9",
+    "beispiel": true
+   },
+   "wechsel_gruppe_10": {
+    "x": 602,
+    "y": 1411,
+    "quelle": "L2",
+    "messung": "wechsel/orte/gruppe_10",
+    "beispiel": true
+   },
+   "wechsel_gruppe_11": {
+    "x": 164,
+    "y": 1463,
+    "quelle": "L2",
+    "messung": "wechsel/orte/gruppe_11",
+    "beispiel": true
+   },
+   "wechsel_gruppe_12": {
+    "x": 169,
+    "y": 1437,
+    "quelle": "L2",
+    "messung": "wechsel/orte/gruppe_12",
+    "beispiel": true
+   },
+   "wechsel_traeger_1": {
+    "x": -78,
+    "y": 1245,
+    "quelle": "L2",
+    "messung": "wechsel/orte/traeger_1",
+    "beispiel": true
+   },
+   "wechsel_traeger_2": {
+    "x": -294,
+    "y": 1154,
+    "quelle": "L2",
+    "messung": "wechsel/orte/traeger_2",
+    "beispiel": true
+   },
+   "wechsel_traeger_3": {
+    "x": -95,
+    "y": 1165,
+    "quelle": "L2",
+    "messung": "wechsel/orte/traeger_3",
+    "beispiel": true
+   },
+   "wechsel_traeger_4": {
+    "x": 232,
+    "y": 1238,
+    "quelle": "L2",
+    "messung": "wechsel/orte/traeger_4",
+    "beispiel": true
+   },
+   "wechsel_traeger_5": {
+    "x": 410,
+    "y": 1319,
+    "quelle": "L2",
+    "messung": "wechsel/orte/traeger_5",
+    "beispiel": true
+   },
+   "wechsel_traeger_6": {
+    "x": 638,
+    "y": 1474,
+    "quelle": "L2",
+    "messung": "wechsel/orte/traeger_6",
+    "beispiel": true
+   },
+   "wechsel_traeger_7": {
+    "x": 750,
+    "y": 1386,
+    "quelle": "L2",
+    "messung": "wechsel/orte/traeger_7",
+    "beispiel": true
+   },
+   "wechsel_traeger_8": {
+    "x": 738,
+    "y": 1408,
+    "quelle": "L2",
+    "messung": "wechsel/orte/traeger_8",
+    "beispiel": true
+   },
+   "wechsel_traeger_9": {
+    "x": 290,
+    "y": 1443,
+    "quelle": "L2",
+    "messung": "wechsel/orte/traeger_9",
+    "beispiel": true
+   },
+   "vortex_du_1": {
+    "x": -293,
+    "y": 1705,
+    "quelle": "L2",
+    "messung": "vortex/orte/du_1",
+    "beispiel": true
+   },
+   "vortex_du_2": {
+    "x": -160,
+    "y": 1692,
+    "quelle": "L2",
+    "messung": "vortex/orte/du_2",
+    "beispiel": true
+   },
+   "vortex_gruppe_1": {
+    "x": -237,
+    "y": 1431,
+    "quelle": "L2",
+    "messung": "vortex/orte/gruppe_1",
+    "beispiel": true
+   },
+   "vortex_gruppe_2": {
+    "x": -206,
+    "y": 1448,
+    "quelle": "L2",
+    "messung": "vortex/orte/gruppe_2",
+    "beispiel": true
+   },
+   "vortex_gruppe_3": {
+    "x": -115,
+    "y": 1453,
+    "quelle": "L2",
+    "messung": "vortex/orte/gruppe_3",
+    "beispiel": true
+   },
+   "vortex_gruppe_4": {
+    "x": -115,
+    "y": 1416,
+    "quelle": "L2",
+    "messung": "vortex/orte/gruppe_4",
+    "beispiel": true
+   },
+   "welle_eis_1": {
+    "x": -290,
+    "y": 2060,
+    "quelle": "L2",
+    "messung": "welle/orte/eis_1"
+   },
+   "welle_eis_2": {
+    "x": 440,
+    "y": 1090,
+    "quelle": "L2",
+    "messung": "welle/orte/eis_2"
+   },
+   "welle_eis_3": {
+    "x": 140,
+    "y": 1740,
+    "quelle": "L2",
+    "messung": "welle/orte/eis_3"
+   },
+   "welle_eis_4": {
+    "x": -60,
+    "y": 1130,
+    "quelle": "L2",
+    "messung": "welle/orte/eis_4"
+   },
+   "welle_eis_5": {
+    "x": -770,
+    "y": 1090,
+    "quelle": "L2",
+    "messung": "welle/orte/eis_5"
+   },
+   "welle_eis_6": {
+    "x": -220,
+    "y": 940,
+    "quelle": "L2",
+    "messung": "welle/orte/eis_6"
+   },
+   "welle_eis_7": {
+    "x": 490,
+    "y": 1590,
+    "quelle": "L2",
+    "messung": "welle/orte/eis_7"
+   },
+   "welle_eis_8": {
+    "x": -450,
+    "y": 1370,
+    "quelle": "L2",
+    "messung": "welle/orte/eis_8"
+   },
+   "welle_eis_9": {
+    "x": -480,
+    "y": 1790,
+    "quelle": "L2",
+    "messung": "welle/orte/eis_9"
+   },
+   "welle_eis_10": {
+    "x": -480,
+    "y": 1790,
+    "quelle": "L2",
+    "messung": "welle/orte/eis_10"
+   },
+   "welle_eis_11": {
+    "x": 170,
+    "y": 2040,
+    "quelle": "L2",
+    "messung": "welle/orte/eis_11"
+   },
+   "welle_eis_12": {
+    "x": 230,
+    "y": 1340,
+    "quelle": "L2",
+    "messung": "welle/orte/eis_12"
+   },
+   "welle_eis_13": {
+    "x": 520,
+    "y": 1890,
+    "quelle": "L2",
+    "messung": "welle/orte/eis_13"
+   },
+   "welle_eis_14": {
+    "x": 190,
+    "y": 950,
+    "quelle": "L2",
+    "messung": "welle/orte/eis_14"
+   },
+   "we_du_1": {
+    "x": 127,
+    "y": 1330,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "we_du_2": {
+    "x": -196,
+    "y": 1409,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "we_du_z": {
+    "x": -27,
+    "y": 1384,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "hi_du_1": {
+    "x": 79,
+    "y": 1309,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "hi_du_2": {
+    "x": -111,
+    "y": 1285,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "hi_du_3": {
+    "x": -251,
+    "y": 1383,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "hi_du_4": {
+    "x": -276,
+    "y": 1526,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "hi_du_vorn": {
+    "x": 184,
+    "y": 1526,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "or_du_1": {
+    "x": -305,
+    "y": 1503,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "or_du_2": {
+    "x": -748,
+    "y": 1235,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "or_nah": {
+    "x": 284,
+    "y": 1526,
+    "quelle": "Q1",
+    "beispiel": true
+   }
+  }
+ },
+ "rollen": [
+  {
+   "id": "dps",
+   "name": "DPS",
+   "kurz": "Mach Schaden und spar CC für den Vortex."
+  },
+  {
+   "id": "heiler",
+   "name": "Heiler",
+   "kurz": "Halt die Gruppe am Leben und gib Stability."
+  }
+ ],
+ "modi": {
+  "normal": {
+   "enrage_s": 600,
+   "quelle": "Q5"
+  }
+ },
+ "sonderaufgaben": "Nehmt zwei Heiler mit und für die Eiskugeln einen Necromancer oder Mechanist.",
+ "schritte": [
+  {
+   "id": "anfang",
+   "titel": "Anfang: Wirbel, Slam, Spread, Green",
+   "hp": "100 bis 75 %",
+   "hp_bereich": [
+    100,
+    75
+   ],
+   "ei_phasen": [
+    "Pre Doppelganger 1"
+   ],
+   "mechaniken": [
+    "I.Tornado",
+    "wirbel_warnung",
+    "IceShatt.H",
+    "shatter_warnung",
+    "Vicious Slam",
+    "slam_stachel",
+    "S.Ice.C",
+    "S.Ice.O",
+    "S.Ice",
+    "Lethal Coalescence",
+    "S.Lethal.Coal.",
+    "LethalCoa.A"
+   ],
+   "was": "Der Ablauf ist immer gleich: Wirbel, Eisfelder, Slam, Spread, Eisfelder, Slam, Green, dann zweimal Eisfelder.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh nah am Boss, aber nicht in ihm. Bei Orange läuft jeder auf seinen eigenen Platz. Bei Grün laufen alle in den Kreis.",
+     "kurz": "Steh nah am Boss, lauf bei Orange auseinander, bei Grün hinein.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_1",
+       "text": "Whisper"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "IceShatt.H",
+       "ort": {
+        "x": 610,
+        "y": 1529
+       },
+       "beispiel": true,
+       "text": "Eisfeld: nicht davor",
+       "rang": "neben"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_1",
+       "text": "Gruppe"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": -187,
+        "y": 1414
+       },
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": {
+        "x": -447,
+        "y": 874
+       },
+       "text": "Dein Platz bei Spread",
+       "beispiel": true
+      },
+      {
+       "art": "pfeil",
+       "von": {
+        "x": -187,
+        "y": 1414
+       },
+       "nach": {
+        "x": -447,
+        "y": 874
+       }
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Heil durch die Wirbel am Anfang, dort trifft es fast alle. Spar eine starke Heilung für die Rückkehr nach Spread.",
+     "kurz": "Heil den Anfang durch, spar etwas für die Zeit nach Spread."
+    }
+   }
+  },
+  {
+   "id": "doppel",
+   "titel": "Doppelgänger: jeder allein",
+   "hp": "bei 75 und 25 %",
+   "hp_bereich": [
+    75,
+    75
+   ],
+   "ei_phasen": [],
+   "mechaniken": [
+    "TP Out",
+    "kopie",
+    "TP In"
+   ],
+   "was": "Jeder landet allein mit seiner Kopie auf einer eigenen Plattform.",
+   "szenen": {
+    "dps": {
+     "satz": "Töte deine Kopie so schnell du kannst und brich ihre Breakbar. Danach landest du an einem der fünf Plätze. Lauf dann zum Boss.",
+     "kurz": "Töte deine Kopie, dann lauf in der Arena zum Boss.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "mitte",
+       "text": "Whisper wartet"
+      },
+      {
+       "art": "kreis",
+       "ort": {
+        "x": 487,
+        "y": 1537
+       },
+       "r": 70,
+       "farbe": "blau",
+       "rang": "neben",
+       "verhalten": {
+        "art": "fest",
+        "beleg": "Alle 78 Rückkehrer landen an einem dieser fünf Plätze.",
+        "quelle": "L2"
+       }
+      },
+      {
+       "art": "kreis",
+       "ort": {
+        "x": 178,
+        "y": 2110
+       },
+       "r": 70,
+       "farbe": "blau",
+       "rang": "neben",
+       "verhalten": {
+        "art": "fest",
+        "beleg": "Alle 78 Rückkehrer landen an einem dieser fünf Plätze.",
+        "quelle": "L2"
+       }
+      },
+      {
+       "art": "kreis",
+       "ort": {
+        "x": -277,
+        "y": 1942
+       },
+       "r": 70,
+       "farbe": "blau",
+       "rang": "neben",
+       "verhalten": {
+        "art": "fest",
+        "beleg": "Alle 78 Rückkehrer landen an einem dieser fünf Plätze.",
+        "quelle": "L2"
+       }
+      },
+      {
+       "art": "kreis",
+       "ort": {
+        "x": 158,
+        "y": 1020
+       },
+       "r": 70,
+       "farbe": "blau",
+       "rang": "neben",
+       "verhalten": {
+        "art": "fest",
+        "beleg": "Alle 78 Rückkehrer landen an einem dieser fünf Plätze.",
+        "quelle": "L2"
+       }
+      },
+      {
+       "art": "kreis",
+       "ort": {
+        "x": -296,
+        "y": 1198
+       },
+       "r": 70,
+       "farbe": "blau",
+       "text": "Hier landest du",
+       "verhalten": {
+        "art": "fest",
+        "beleg": "Alle 78 Rückkehrer landen an einem dieser fünf Plätze.",
+        "quelle": "L2"
+       }
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": -296,
+        "y": 1198
+       },
+       "beispiel": true
+      },
+      {
+       "art": "pfeil",
+       "von": {
+        "x": -296,
+        "y": 1198
+       },
+       "nach": {
+        "x": -103,
+        "y": 1330
+       }
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Auch du kämpfst allein gegen deine Kopie. Nimm vorher Fähigkeiten mit Schaden mit, sonst warten alle auf dich.",
+     "kurz": "Töte deine Kopie zügig, die Gruppe wartet auf dich."
+    }
+   }
+  },
+  {
+   "id": "mitte",
+   "titel": "Ketten, Rand und Vortex",
+   "hp": "75 bis 25 %",
+   "hp_bereich": [
+    75,
+    25
+   ],
+   "ei_phasen": [
+    "Pre Doppelganger 2"
+   ],
+   "mechaniken": [
+    "F.Chains.C",
+    "F.Chains",
+    "H.Chains",
+    "I.Tornado",
+    "wirbel_warnung",
+    "S.Ice.C",
+    "S.Ice.O",
+    "S.Ice",
+    "Vicious Slam",
+    "slam_stachel",
+    "Lethal Coalescence",
+    "S.Lethal.Coal.",
+    "LethalCoa.A",
+    "Frigid Vortex",
+    "FrigVor.A",
+    "FrigVor.H",
+    "platzwechsel"
+   ],
+   "was": "Er wechselt zwischen Mitte und Rand, dazu kommen Ketten und der Vortex.",
+   "szenen": {
+    "dps": {
+     "satz": "Hast du eine Kette, lauf nur gerade zum Boss hin oder gerade weg. Springt er an den Rand, lauf ihm nach. Brich den Vortex sofort.",
+     "kurz": "Lauf mit Kette nie quer und brich den Vortex sofort.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_2",
+       "text": "Whisper"
+      },
+      {
+       "art": "strahl",
+       "mechanik": "H.Chains",
+       "von": "boss_2",
+       "nach": {
+        "x": 211,
+        "y": 1696
+       },
+       "text": "Kette"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_2",
+       "text": "Gruppe"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": 211,
+        "y": 1696
+       },
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": {
+        "x": -945,
+        "y": 1579
+       },
+       "beispiel": true,
+       "rang": "neben"
+      },
+      {
+       "art": "ziel",
+       "ort": {
+        "x": -39,
+        "y": 555
+       },
+       "beispiel": true,
+       "text": "Rand: links, unten, rechts",
+       "rang": "neben"
+      },
+      {
+       "art": "ziel",
+       "ort": {
+        "x": 974,
+        "y": 1394
+       },
+       "beispiel": true,
+       "rang": "neben"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Im Vortex verlieren alle jede Sekunde Leben, heil dagegen an. Hilf Spielern, die down sind, erst nach dem Brechen auf.",
+     "kurz": "Heil im Vortex voll durch, hilf erst danach auf."
+    }
+   }
+  },
+  {
+   "id": "ende",
+   "titel": "Ende: Welle, Hiebe, Eiskugeln",
+   "hp": "25 bis 0 %",
+   "hp_bereich": [
+    25,
+    0
+   ],
+   "ei_phasen": [
+    "Final"
+   ],
+   "mechaniken": [
+    "welle",
+    "FallIce",
+    "eis_warnung",
+    "F.Chains.C",
+    "F.Chains",
+    "H.Chains",
+    "I.Slash",
+    "I.Slice",
+    "hieb_warnung",
+    "S.Ice.C",
+    "S.Ice.O",
+    "S.Ice",
+    "SlitRime.H",
+    "kugel_reihe"
+   ],
+   "was": "Welle mit Eisregen, Ketten, zwei Hiebe, wieder Ketten, dann die Eiskugeln.",
+   "szenen": {
+    "dps": {
+     "satz": "Geh gleich nach der Welle hinter den Boss. Dort trifft dich keiner der beiden Hiebe. Dreht er sich, such dir eine Lücke zwischen den Kugeln.",
+     "kurz": "Steh hinter dem Boss und such dir bei Kugeln eine Lücke.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_3",
+       "text": "Whisper"
+      },
+      {
+       "art": "kegel",
+       "mechanik": "hieb_warnung",
+       "ort": "boss_3",
+       "richtung": 45,
+       "breite": 196,
+       "text": "Hieb: nie davor"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": -276,
+        "y": 1526
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Gib Stability, sobald der letzte Spieler zurück ist, dann rollt die Welle. Bleib danach mit der Gruppe hinter dem Boss.",
+     "kurz": "Gib Stability vor der Welle, heil hinter dem Boss."
+    }
+   }
+  }
+ ],
+ "mechaniken": [
+  {
+   "id": "whisper",
+   "form": "boss",
+   "text": {
+    "name": "Whisper of Jormag",
+    "was": "Ein großes Wesen aus Eis in der Mitte. Ab 75 % springt er immer wieder an den Rand."
+   },
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Er läuft nie. Zwischen Mitte und Rand springt er in vier Logs siebenmal.",
+    "quelle": "L2"
+   },
+   "art": "wissen",
+   "info": "Whisper steht in der Mitte und springt ab 75 % zeitweise an den Rand.",
+   "tun": "Steh nah an ihm, aber nie in ihm."
+  },
+  {
+   "ei_name": "I.Tornado",
+   "form": "kreis",
+   "r": 200,
+   "farbe": "rot",
+   "quelle": "Q4",
+   "legende": "Wirbel",
+   "verhalten": {
+    "art": "bewegt",
+    "beleg": "Die Wirbel laufen in allen vier Logs auf derselben Bahn nach außen.",
+    "quelle": "L2"
+   },
+   "zeit": {
+    "erstes": 1710,
+    "lebt": 8450,
+    "quelle": "L2",
+    "beleg": "Vier Replays: zwölf Würfe, je 1,7 s Warnung und dann 8,4 s Lauf."
+   },
+   "art": "ausweichen",
+   "info": "Vier Wirbel starten am Boss, drehen nach links und laufen nach außen.",
+   "tun": "Lauf gegen den Uhrzeigersinn hinter einem Wirbel her."
+  },
+  {
+   "id": "wirbel_warnung",
+   "form": "kreis",
+   "text": {
+    "name": "Warnung vor den Wirbeln",
+    "was": "Vier orange Kreise rund um den Boss. Nach knapp zwei Sekunden startet in jedem ein Wirbel.",
+    "ausweichen": "Geh in eine Lücke zwischen zwei Kreisen."
+   },
+   "r": 200,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "legende": "Hier startet ein Wirbel",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Der Kreis bleibt stehen und füllt sich, bis der Wirbel startet.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "erstes": 0,
+    "laedt": 1666,
+    "lebt": 1700,
+    "quelle": "Q4",
+    "beleg": "Elite Insights: Anzeige 1666 ms, die Füllung wächst bis zum Start."
+   },
+   "art": "ausweichen",
+   "info": "Vier orange Kreise um den Boss zeigen, wo gleich Wirbel starten.",
+   "tun": "Geh in eine Lücke zwischen zwei Kreisen."
+  },
+  {
+   "ei_name": "IceShatt.H",
+   "form": "kreis",
+   "r": 390,
+   "farbe": "tuerkis",
+   "quelle": "Q4",
+   "legende": "Eisfeld",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Felder bleiben 6,2 s an der Einschlagstelle liegen.",
+    "quelle": "L2"
+   },
+   "zeit": {
+    "erstes": 7500,
+    "lebt": 6200,
+    "quelle": "L2",
+    "beleg": "Vier Logs: erste Anzeige 7,5 bis 8,9 s nach Beginn, das Feld bleibt 6,2 s."
+   },
+   "art": "ausweichen",
+   "info": "Vor dem Boss liegen sechs Sekunden lang drei große Eisfelder.",
+   "tun": "Steh hinter ihm oder dicht an ihm."
+  },
+  {
+   "id": "shatter_warnung",
+   "form": "kreis",
+   "text": {
+    "name": "Warnung vor Ice Shatter",
+    "was": "Drei große orange Kreise vor dem Boss. Sie selbst machen noch keinen Schaden.",
+    "ausweichen": "Geh hinter den Boss."
+   },
+   "r": 395,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "legende": "Hier schlägt Eis ein",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Anzeige steht 1,5 s an derselben Stelle.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "lebt": 1500,
+    "quelle": "Q4",
+    "beleg": "Elite Insights: Anzeige r 395, 1500 ms."
+   },
+   "art": "ausweichen",
+   "info": "Drei orange Kreise zeigen, wo die Eisbrocken einschlagen.",
+   "tun": "Geh hinter den Boss."
+  },
+  {
+   "ei_name": "Vicious Slam",
+   "form": "kreis",
+   "r": 140,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "legende": "Hier kommt ein Stachel",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Kreise bleiben stehen, wo die Spieler abheben.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "erstes": 11900,
+    "lebt": 1500,
+    "quelle": "L2",
+    "beleg": "Vier Logs: erste Kreise 11,9 bis 13,4 s nach Beginn, 1,5 s lang."
+   },
+   "art": "ausweichen",
+   "info": "Er schleudert alle hoch, und wo du abhebst, wächst ein Eisstachel.",
+   "tun": "Gleite kurz zur Seite."
+  },
+  {
+   "id": "slam_stachel",
+   "form": "kreis",
+   "text": {
+    "name": "Eisstachel nach dem Slam",
+    "was": "Aus jedem orangen Kreis kommt ein Eisstachel. Er trifft alle, die dort landen.",
+    "ausweichen": "Gleite ein kurzes Stück und lande daneben."
+   },
+   "r": 140,
+   "farbe": "blau",
+   "quelle": "Q4",
+   "legende": "Eisstachel",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Stacheln stehen 2,4 s an der Stelle der Kreise.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "lebt": 2366,
+    "quelle": "Q4",
+    "beleg": "Elite Insights: Stachel r 140, 2366 ms, 1,5 s nach der Anzeige."
+   },
+   "art": "ausweichen",
+   "info": "Nach dem Slam stehen gut zwei Sekunden lang Eisstacheln am Boden.",
+   "tun": "Lande neben den Stacheln."
+  },
+  {
+   "ei_name": "S.Ice.O",
+   "form": "kreis",
+   "r": 350,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "anzahl": "jeder",
+   "legende": "Kreis eines Mitspielers",
+   "verhalten": {
+    "art": "folgt",
+    "beleg": "Der Kreis folgt seinem Spieler bis zum Einschlag.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "erstes": 16500,
+    "laedt": 5000,
+    "lebt": 5000,
+    "quelle": "L2",
+    "beleg": "Vier Logs: erste Kreise 16,5 bis 18,0 s nach Beginn, Einschlag 5,0 s später."
+   },
+   "art": "ausweichen",
+   "info": "Jeder trägt einen großen orangen Kreis, und fremde Kreise treffen dich zusätzlich.",
+   "tun": "Lauf auf einen Platz, an dem du allein stehst."
+  },
+  {
+   "ei_name": "S.Ice",
+   "form": "kreis",
+   "r": 350,
+   "farbe": "rot",
+   "quelle": "Q4",
+   "anzahl": "jeder",
+   "legende": "Dein Kreis",
+   "verhalten": {
+    "art": "folgt",
+    "beleg": "Der Kreis folgt dir, die rote Füllung wächst bis zum Einschlag.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "laedt": 5000,
+    "lebt": 5000,
+    "quelle": "L2",
+    "beleg": "85 Treffer durch den eigenen Kreis, alle 6,8 s nach Cast-Beginn."
+   },
+   "art": "ausweichen",
+   "info": "Dein eigener Kreis schlägt nach fünf Sekunden ein.",
+   "tun": "Weich im letzten Moment aus."
+  },
+  {
+   "ei_name": "S.Ice.C",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Der Boss bereitet Spreading Ice vor, gleich bekommt jeder einen Kreis.",
+   "tun": "Merk dir jetzt schon deinen Platz."
+  },
+  {
+   "ei_name": "S.Lethal.Coal.",
+   "form": "kreis",
+   "r": 260,
+   "farbe": "gruen",
+   "quelle": "Q4",
+   "anzahl": {
+    "min": 10,
+    "max": 10
+   },
+   "zuweisung": "gruppe",
+   "legende": "Green: alle hinein",
+   "folge": "Stehen zu wenige drin, gehen die Übrigen down.",
+   "verhalten": {
+    "art": "folgt",
+    "beleg": "Der Kreis wandert mit seinem Träger, die Füllung schrumpft bis zum Einschlag.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "lebt": 5000,
+    "quelle": "L2",
+    "beleg": "Elf Greens in vier Logs: 5,0 s vom Kreis bis zum Einschlag. In drei Logs kommt der erste nach rund 30 s, im schnellsten erst am Rand."
+   },
+   "art": "teilen",
+   "info": "Ein grüner Kreis teilt seinen Schaden auf alle auf, die drin stehen.",
+   "tun": "Lauf hinein und bleib bis zum Einschlag."
+  },
+  {
+   "ei_name": "LethalCoa.A",
+   "form": "symbol",
+   "anzahl": {
+    "min": 1,
+    "max": 1
+   },
+   "art": "aufgabe",
+   "info": "Der Green trifft den Spieler, der gerade am nächsten am Boss steht.",
+   "tun": "Bleib als Träger ruhig bei der Gruppe stehen."
+  },
+  {
+   "ei_name": "Lethal Coalescence",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Der Boss bereitet den Green vor.",
+   "tun": "Lauf schon Richtung Gruppe."
+  },
+  {
+   "ei_name": "TP Out",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Bei 75 % und 25 % landet jeder auf einer eigenen Plattform.",
+   "tun": "Töte dort sofort deine Kopie."
+  },
+  {
+   "ei_name": "TP In",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Ist deine Kopie tot, bist du sofort zurück in der Arena.",
+   "tun": "Lauf gleich wieder zum Boss."
+  },
+  {
+   "id": "kopie",
+   "form": "add",
+   "text": {
+    "name": "Doppelgänger",
+    "was": "Eine Kopie von dir auf deiner eigenen Plattform. Erst wenn sie tot ist, kommst du zurück.",
+    "ausweichen": "Brich ihre Breakbar mit CC, dann nimmt sie mehr Schaden."
+   },
+   "verhalten": {
+    "art": "fest",
+    "beleg": "In allen acht Durchgängen erscheint eine Kopie je Spieler auf seiner Plattform.",
+    "quelle": "L2"
+   },
+   "art": "aufgabe",
+   "info": "Ein Doppelgänger mit deiner Klasse und eigener Breakbar.",
+   "tun": "Töte ihn, solange du allein bist."
+  },
+  {
+   "ei_name": "H.Chains",
+   "form": "strahl",
+   "breite": 80,
+   "farbe": "lila",
+   "quelle": "L2",
+   "legende": "Kette",
+   "verhalten": {
+    "art": "folgt",
+    "beleg": "Die Kette spannt sich immer vom Boss zu ihrem Träger.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "lebt": 10400,
+    "quelle": "L2",
+    "beleg": "27 Ketten in vier Logs: in der Mitte 10,4 s, am Rand 8,4 s, vor dem Vortex 13,0 s."
+   },
+   "art": "ausweichen",
+   "info": "Drei Spieler hängen an Ketten zum Boss, fremde Ketten treffen dich hart.",
+   "tun": "Lauf nur gerade zum Boss hin oder von ihm weg."
+  },
+  {
+   "ei_name": "F.Chains",
+   "form": "faden",
+   "farbe": "blau",
+   "legende": "Warnung: gleich Kette",
+   "anzahl": {
+    "min": 3,
+    "max": 3
+   },
+   "zuweisung": "zufall",
+   "verhalten": {
+    "art": "folgt",
+    "beleg": "Die Linie verbindet Boss und Spieler, bis die Kette kommt.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "lebt": 2000,
+    "quelle": "L2",
+    "beleg": "27 Ketten in vier Logs: Linie 0,8 bis 2,8 s nach Cast-Beginn."
+   },
+   "art": "aufgabe",
+   "info": "Eine blaue Linie zeigt zwei Sekunden vorher, wer eine Kette bekommt.",
+   "tun": "Such dir eine freie Seite am Boss."
+  },
+  {
+   "ei_name": "F.Chains.C",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Gleich bekommen drei Spieler eine Kette.",
+   "tun": "Steh nicht im Boss."
+  },
+  {
+   "id": "platzwechsel",
+   "form": "symbol",
+   "text": {
+    "name": "Sprung an den Rand",
+    "was": "Zwischen 75 % und 25 % springt der Boss nach jedem Spread an den Rand. Kurz vor dem Einschlag des Green springt er zurück.",
+    "ausweichen": "Lauf hin, aber bleib im Green, bis er einschlägt."
+   },
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Sieben Sprünge in vier Logs, immer zwischen Mitte und Rand.",
+    "quelle": "L2"
+   },
+   "art": "aufgabe",
+   "info": "Nach jedem Spread springt er an den Rand, nach dem Green zurück.",
+   "tun": "Lauf ihm nach, sobald Spread vorbei ist."
+  },
+  {
+   "ei_name": "Frigid Vortex",
+   "form": "symbol",
+   "art": "cc",
+   "info": "Der Boss bekommt eine Breakbar, und alle verlieren jede Sekunde viel Leben.",
+   "tun": "Brich die Breakbar sofort mit CC."
+  },
+  {
+   "ei_name": "FrigVor.A",
+   "form": "symbol",
+   "art": "cc",
+   "info": "Der Vortex liegt auf jedem Spieler, bis die Breakbar leer ist.",
+   "tun": "Nimm dein ganzes CC, warte nicht."
+  },
+  {
+   "ei_name": "FrigVor.H",
+   "form": "symbol",
+   "art": "cc",
+   "info": "Schaden jede Sekunde, solange die Breakbar steht.",
+   "tun": "Brich weiter, erst dann heilt die Gruppe."
+  },
+  {
+   "id": "welle",
+   "form": "kreis",
+   "text": {
+    "name": "Welle am Anfang der Endphase",
+    "was": "Sind alle zurück, rollt nach drei Sekunden eine Welle durch die Arena.",
+    "ausweichen": "Gib vorher Stability, dann bleibst du stehen."
+   },
+   "r": 60,
+   "r_ende": 2000,
+   "farbe": "tuerkis",
+   "quelle": "Q4",
+   "legende": "Welle",
+   "verhalten": {
+    "art": "waechst",
+    "beleg": "Die Welle läuft in 1,0 s vom Boss über die ganze Arena.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "waechst": 1000,
+    "lebt": 1000,
+    "quelle": "Q4",
+    "beleg": "Elite Insights: r 2000 in 1000 ms."
+   },
+   "art": "ausweichen",
+   "info": "Nach dem zweiten Doppelgänger wirft eine Welle durch die Arena alle hoch.",
+   "tun": "Gib kurz vorher Stability."
+  },
+  {
+   "ei_name": "FallIce",
+   "form": "kreis",
+   "r": 180,
+   "farbe": "blau",
+   "quelle": "Q4",
+   "legende": "Eisstacheln",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Stacheln stehen 3,3 s an der Stelle der Warnung.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "lebt": 3266,
+    "quelle": "Q4",
+    "beleg": "Elite Insights: Stacheln bis 4666 ms, davon 1400 ms Warnung."
+   },
+   "art": "ausweichen",
+   "info": "In der Endphase fallen Eisstacheln an vielen Stellen, die meisten weit außen.",
+   "tun": "Geh neben den Kreis, sobald er unter dir erscheint."
+  },
+  {
+   "id": "eis_warnung",
+   "form": "kreis",
+   "text": {
+    "name": "Warnung vor Falling Ice",
+    "was": "Orange Kreise in drei Größen. Nach 1,4 Sekunden stehen dort Eisstacheln.",
+    "ausweichen": "Geh aus dem Kreis."
+   },
+   "r": 180,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "legende": "Hier fällt gleich Eis",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Anzeige steht 1,4 s an derselben Stelle.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "lebt": 1400,
+    "quelle": "Q4",
+    "beleg": "Elite Insights: Radius 60, 120 oder 180, je 1400 ms."
+   },
+   "art": "ausweichen",
+   "info": "Orange Kreise in drei Größen zeigen, wo gleich Eis fällt.",
+   "tun": "Geh aus dem Kreis."
+  },
+  {
+   "ei_name": "I.Slash",
+   "form": "kegel",
+   "r": 1350,
+   "breite": 28,
+   "farbe": "weiss",
+   "quelle": "Q4",
+   "legende": "Eis des Hiebs",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Sieben Eiskegel erscheinen nacheinander in einer halben Sekunde.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "lebt": 3000,
+    "quelle": "Q4",
+    "beleg": "Elite Insights: Eiskegel 28 Grad, r 1350, 3000 ms."
+   },
+   "art": "ausweichen",
+   "info": "Ein breiter Hieb nach vorn und auf seine linke Seite.",
+   "tun": "Steh vorher schon hinter ihm."
+  },
+  {
+   "ei_name": "I.Slice",
+   "form": "kegel",
+   "r": 1350,
+   "breite": 28,
+   "farbe": "weiss",
+   "quelle": "Q4",
+   "legende": "Eis des Hiebs",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Sieben Eiskegel erscheinen nacheinander in einer halben Sekunde.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "lebt": 3000,
+    "quelle": "Q4",
+    "beleg": "Elite Insights: Eiskegel 28 Grad, r 1350, 3000 ms."
+   },
+   "art": "ausweichen",
+   "info": "Drei Sekunden später folgt derselbe Hieb auf seine rechte Seite.",
+   "tun": "Bleib hinter ihm stehen."
+  },
+  {
+   "id": "hieb_warnung",
+   "form": "kegel",
+   "text": {
+    "name": "Anzeige vor Icy Slash",
+    "was": "Ein oranger Fächer über mehr als die halbe Arena. Das Eis kommt schon 0,35 Sekunden danach.",
+    "ausweichen": "Geh vorher schon hinter den Boss."
+   },
+   "r": 1350,
+   "breite": 196,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "legende": "Anzeige des Hiebs",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Anzeige steht 0,75 s still.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "lebt": 750,
+    "quelle": "Q4",
+    "beleg": "Elite Insights: Anzeige 196 Grad, r 1350, 750 ms."
+   },
+   "art": "ausweichen",
+   "info": "Ein oranger Fächer zeigt den Hieb erst ganz kurz vorher.",
+   "tun": "Warte nicht darauf, geh vorher nach hinten."
+  },
+  {
+   "ei_name": "SlitRime.H",
+   "form": "kreis",
+   "r": 300,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "legende": "Explosion",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Explosion trifft alle im Umkreis von 300 um die Berührung.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "lebt": 1500,
+    "quelle": "Q4",
+    "beleg": "Elite Insights: Kreis r 300, 1500 ms. Treffer in Logs im selben Moment."
+   },
+   "art": "ausweichen",
+   "info": "Eiskugeln rollen langsam nach außen und explodieren, wenn sie jemanden berühren.",
+   "tun": "Steh weit weg in einer Lücke zwischen den Bahnen."
+  },
+  {
+   "id": "kugel_reihe",
+   "form": "geschosse",
+   "text": {
+    "name": "Reihen aus Eiskugeln",
+    "was": "Der Boss dreht sich und schickt jede Sekunde eine Reihe los. Mal sind es acht Kugeln, mal sieben.",
+    "ausweichen": "Steh in einer Lücke oder zünde sie in der Mitte."
+   },
+   "stueck": 8,
+   "r_ende": 1205,
+   "farbe": "blau",
+   "quelle": "L2",
+   "legende": "Eiskugeln",
+   "verhalten": {
+    "art": "bewegt",
+    "beleg": "Die Kugeln rollen gerade nach außen, rund 210 Einheiten je Sekunde.",
+    "quelle": "L2"
+   },
+   "zeit": {
+    "lebt": 5734,
+    "takt": 930,
+    "quelle": "L2",
+    "beleg": "16 Reihen in vier Logs, alle 0,93 s eine. Bis zum Rand 5,7 s."
+   },
+   "art": "ausweichen",
+   "info": "Jede Sekunde rollt eine neue Reihe Kugeln aus dem Boss nach außen.",
+   "tun": "Berühr keine davon."
+  }
+ ],
+ "geplant_gespielt": {
+  "geplant": "Der Kampf wechselt zwischen Ausbreiten und Zusammenstehen. Wer Ketten trägt, soll niemanden kreuzen.",
+  "quelle": "Q5",
+  "punkte": [
+   {
+    "thema": "Wirbel am Anfang",
+    "heute": "Eingespielte Gruppen bleiben stehen. In vier Logs traf der erste Wirbel fast jeden. Die Heiler gleichen das aus.",
+    "quelle": "L2",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Slam",
+    "heute": "Viele gleiten gar nicht zur Seite. In den Logs landen sie fast an derselben Stelle.",
+    "quelle": "L2",
+    "sicherheit": "wahrscheinlich"
+   },
+   {
+    "thema": "Eiskugeln",
+    "heute": "Gruppen stellen einen Flesh Wurm oder Golem in die Bossmitte. Dort explodieren die Kugeln sofort.",
+    "quelle": "Q2",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Tempo",
+    "heute": "Der Kampf dauert im Mittel 2:44, die Bestzeit liegt bei 1:45.",
+    "quelle": "Q6",
+    "sicherheit": "sicher"
+   }
+  ]
+ },
+ "cheese": [],
+ "videos": [],
+ "unklar": [
+  {
+   "id": "plattform-groesse",
+   "thema": "Größe der Doppelgänger-Plattform",
+   "text": "Keine Quelle nennt sie. In vier Logs stand niemand weiter als 210 vom Landeplatz, gezeichnet sind 220.",
+   "quellen": [
+    "L2"
+   ],
+   "bezug": [
+    "mechanik:kopie"
+   ]
+  },
+  {
+   "id": "kugel-bahnen",
+   "thema": "Bahnen der Eiskugeln",
+   "text": "Die Siebenerreihe ist gemessen. Bei der Achterreihe zeigt das Replay nur zwei Richtungen. Der Rest ist gleichmäßig verteilt gezeichnet.",
+   "quellen": [
+    "L2",
+    "Q4"
+   ],
+   "bezug": [
+    "mechanik:kugel_reihe"
+   ]
+  },
+  {
+   "id": "rand-oben",
+   "thema": "Sprung an den oberen Rand",
+   "text": "In vier Logs sprang er nie nach oben. Ob es oben auch vorkommt, sagt keine Quelle.",
+   "quellen": [
+    "L2",
+    "Q1"
+   ],
+   "bezug": [
+    "mechanik:platzwechsel"
+   ]
+  },
+  {
+   "id": "kopie-helfen",
+   "thema": "Anderen beim Doppelgänger helfen",
+   "text": "Guides raten, danach anderen zu helfen. In vier Logs war jeder nach seiner Kopie sofort zurück. Niemand wechselte die Plattform.",
+   "quellen": [
+    "Q1",
+    "Q5",
+    "L2"
+   ],
+   "bezug": [
+    "mechanik:kopie"
+   ]
+  },
+  {
+   "id": "vortex-25",
+   "thema": "Vortex kurz vor 25 %",
+   "text": "Bricht die Leiste kurz vor 25 %, soll der Boss danach unsichtbar sein oder falsch handeln. In den vier Logs kam das nicht vor.",
+   "quellen": [
+    "Q5",
+    "Q1"
+   ],
+   "bezug": [
+    "mechanik:Frigid Vortex"
+   ]
+  }
+ ],
+ "geklaert": [
+  {
+   "id": "gruen-ziel",
+   "text": "Der Green trifft den Spieler, der beim Erscheinen am nächsten am Boss steht: zehn von zehn Greens des Bosses in vier Logs. Das Wiki nennt ihn zufällig.",
+   "quellen": [
+    "L2",
+    "Q2"
+   ]
+  },
+  {
+   "id": "arenarand",
+   "text": "Die Arena ist ein Kreis mit Radius 1050. In sieben Richtungen standen Spieler genau an dieser Kante.",
+   "quellen": [
+    "L2"
+   ]
+  },
+  {
+   "id": "hieb-seite",
+   "text": "Bei beiden Hieben ist nur der Platz hinter dem Boss sicher. Alle 42 Getroffenen standen davor oder daneben, der Boss schaut dabei immer nach rechts.",
+   "quellen": [
+    "L2",
+    "Q4"
+   ]
+  },
+  {
+   "id": "spread-zaehlung",
+   "text": "Das Log zählt fremde Spread-Treffer auch bei den drei Spielern, die gerade eine Kette bekommen. Das ist kein Fehler.",
+   "quellen": [
+    "L2"
+   ]
+  }
+ ],
+ "mechanik_liste": [
+  {
+   "id": "wirbel",
+   "name": "Wirbeln ausweichen",
+   "karten": [
+    "I.Tornado",
+    "wirbel_warnung"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte"
+    ]
+   },
+   "szene": {
+    "dauer": 8200,
+    "zeitachse": {
+     "start": 0
+    },
+    "ausschnitt": [
+     -800,
+     740,
+     860,
+     2340
+    ],
+    "varianten": [
+     {
+      "id": "dahinter",
+      "art": "richtig",
+      "name": "Hinter dem Wirbel her"
+     },
+     {
+      "id": "stehen",
+      "art": "falsch",
+      "name": "Stehen bleiben"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Whisper",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mitte_start"
+       }
+      ]
+     },
+     {
+      "id": "wirbel_rechts",
+      "art": "objekt",
+      "symbol": "wirbel",
+      "legende": "Wirbel",
+      "beispiel": true,
+      "quelle": "L2",
+      "von": 1710,
+      "weg": [
+       {
+        "t": 1710,
+        "ort": "wirbel_rechts_1"
+       },
+       {
+        "t": 3034,
+        "ort": "wirbel_rechts_2"
+       },
+       {
+        "t": 4312,
+        "ort": "wirbel_rechts_3"
+       },
+       {
+        "t": 5590,
+        "ort": "wirbel_rechts_4"
+       },
+       {
+        "t": 6878,
+        "ort": "wirbel_rechts_5"
+       },
+       {
+        "t": 8156,
+        "ort": "wirbel_rechts_6"
+       }
+      ]
+     },
+     {
+      "id": "wirbel_oben",
+      "art": "objekt",
+      "symbol": "wirbel",
+      "legende": "Wirbel",
+      "beispiel": true,
+      "quelle": "L2",
+      "von": 1710,
+      "weg": [
+       {
+        "t": 1710,
+        "ort": "wirbel_oben_1"
+       },
+       {
+        "t": 3034,
+        "ort": "wirbel_oben_2"
+       },
+       {
+        "t": 4312,
+        "ort": "wirbel_oben_3"
+       },
+       {
+        "t": 5590,
+        "ort": "wirbel_oben_4"
+       },
+       {
+        "t": 6878,
+        "ort": "wirbel_oben_5"
+       },
+       {
+        "t": 8156,
+        "ort": "wirbel_oben_6"
+       }
+      ]
+     },
+     {
+      "id": "wirbel_links",
+      "art": "objekt",
+      "symbol": "wirbel",
+      "legende": "Wirbel",
+      "beispiel": true,
+      "quelle": "L2",
+      "von": 1710,
+      "weg": [
+       {
+        "t": 1710,
+        "ort": "wirbel_links_1"
+       },
+       {
+        "t": 3034,
+        "ort": "wirbel_links_2"
+       },
+       {
+        "t": 4312,
+        "ort": "wirbel_links_3"
+       },
+       {
+        "t": 5590,
+        "ort": "wirbel_links_4"
+       },
+       {
+        "t": 6878,
+        "ort": "wirbel_links_5"
+       },
+       {
+        "t": 8156,
+        "ort": "wirbel_links_6"
+       }
+      ]
+     },
+     {
+      "id": "wirbel_unten",
+      "art": "objekt",
+      "symbol": "wirbel",
+      "legende": "Wirbel",
+      "beispiel": true,
+      "quelle": "L2",
+      "von": 1710,
+      "weg": [
+       {
+        "t": 1710,
+        "ort": "wirbel_unten_1"
+       },
+       {
+        "t": 3034,
+        "ort": "wirbel_unten_2"
+       },
+       {
+        "t": 4312,
+        "ort": "wirbel_unten_3"
+       },
+       {
+        "t": 5590,
+        "ort": "wirbel_unten_4"
+       },
+       {
+        "t": 6878,
+        "ort": "wirbel_unten_5"
+       },
+       {
+        "t": 8156,
+        "ort": "wirbel_unten_6"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "nur_in": [
+       "dahinter"
+      ],
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wi_du_1"
+       },
+       {
+        "t": 1200,
+        "ort": "wi_du_2"
+       },
+       {
+        "t": 1750,
+        "ort": "wi_du_2"
+       },
+       {
+        "t": 3200,
+        "ort": "wi_du_3"
+       }
+      ]
+     },
+     {
+      "id": "du_steht",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "nur_in": [
+       "stehen"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wi_du_1"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "warn_rechts",
+      "art": "kreis",
+      "mechanik": "wirbel_warnung",
+      "ort": "wirbel_rechts_1",
+      "von": 0
+     },
+     {
+      "id": "warn_oben",
+      "art": "kreis",
+      "mechanik": "wirbel_warnung",
+      "ort": "wirbel_oben_1",
+      "von": 0
+     },
+     {
+      "id": "warn_links",
+      "art": "kreis",
+      "mechanik": "wirbel_warnung",
+      "ort": "wirbel_links_1",
+      "von": 0
+     },
+     {
+      "id": "warn_unten",
+      "art": "kreis",
+      "mechanik": "wirbel_warnung",
+      "ort": "wirbel_unten_1",
+      "von": 0
+     },
+     {
+      "id": "kreis_rechts",
+      "art": "kreis",
+      "mechanik": "I.Tornado",
+      "an": "wirbel_rechts",
+      "von": 1710
+     },
+     {
+      "id": "kreis_oben",
+      "art": "kreis",
+      "mechanik": "I.Tornado",
+      "an": "wirbel_oben",
+      "von": 1710
+     },
+     {
+      "id": "kreis_links",
+      "art": "kreis",
+      "mechanik": "I.Tornado",
+      "an": "wirbel_links",
+      "von": 1710
+     },
+     {
+      "id": "kreis_unten",
+      "art": "kreis",
+      "mechanik": "I.Tornado",
+      "an": "wirbel_unten",
+      "von": 1710
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Vom Wirbel getroffen",
+      "an": "du_steht",
+      "von": 2300,
+      "beispiel": true,
+      "mechanik": "I.Tornado",
+      "bis": 6000,
+      "nur_in": [
+       "stehen"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "warnung",
+      "t": 0,
+      "ansage": "Vier Kreise am Boss",
+      "text": "Stell dich in eine Lücke zwischen zwei Kreisen.",
+      "befehl": "Geh aus dem orangen Kreis.",
+      "bild": 1300,
+      "nur_in": [
+       "dahinter"
+      ]
+     },
+     {
+      "id": "laufen",
+      "t": 1720,
+      "ansage": "Wirbel drehen nach links",
+      "text": "Lauf gegen den Uhrzeigersinn hinter dem Wirbel vor dir her.",
+      "befehl": "Lauf ein kurzes Stück mit.",
+      "bild": 2700,
+      "nur_in": [
+       "dahinter"
+      ]
+     },
+     {
+      "id": "frei",
+      "t": 3700,
+      "ansage": "Am Boss ist es jetzt frei",
+      "text": "Bleib nah am Boss, die Wirbel laufen weiter nach außen.",
+      "befehl": "Mach wieder Schaden.",
+      "bild": 5000,
+      "nur_in": [
+       "dahinter"
+      ]
+     },
+     {
+      "id": "kreis",
+      "t": 0,
+      "ansage": "Du stehst im orangen Kreis",
+      "text": "Such dir eine Lücke zwischen zwei Kreisen.",
+      "befehl": "Geh sofort aus dem Kreis.",
+      "bild": 1300,
+      "nur_in": [
+       "stehen"
+      ]
+     },
+     {
+      "id": "getroffen",
+      "t": 1720,
+      "ansage": "Der Wirbel trifft dich",
+      "text": "Merk dir: Heiler gleichen das am Anfang aus, bei Ketten wird es eng.",
+      "befehl": "Weich dem nächsten Wirbel aus.",
+      "bild": 2500,
+      "nur_in": [
+       "stehen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "shatter",
+   "name": "Eisfelder: nicht davor",
+   "karten": [
+    "IceShatt.H",
+    "shatter_warnung"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "anfang"
+    ]
+   },
+   "szene": {
+    "dauer": 10000,
+    "zeitachse": {
+     "start": 5400
+    },
+    "ausschnitt": [
+     -560,
+     440,
+     1200,
+     2620
+    ],
+    "varianten": [
+     {
+      "id": "dahinter",
+      "art": "richtig",
+      "name": "Hinter ihn gehen"
+     },
+     {
+      "id": "davor",
+      "art": "falsch",
+      "name": "Vor ihm stehen"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Whisper",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mitte_start"
+       }
+      ],
+      "blick": 0
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q1",
+      "nur_in": [
+       "dahinter"
+      ],
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sh_du_1"
+       },
+       {
+        "t": 700,
+        "ort": "sh_du_1"
+       },
+       {
+        "t": 1700,
+        "ort": "sh_du_2"
+       },
+       {
+        "t": 2700,
+        "ort": "sh_du_3"
+       },
+       {
+        "t": 3500,
+        "ort": "sh_du_4"
+       }
+      ]
+     },
+     {
+      "id": "du_davor",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q1",
+      "nur_in": [
+       "davor"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sh_du_1"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "warn_vorn",
+      "art": "kreis",
+      "mechanik": "shatter_warnung",
+      "ort": "shatter_vorn",
+      "von": 2078,
+      "bis": 3076,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Einschlag vorn 1,0 s und seitlich 1,6 s nach der Anzeige."
+      }
+     },
+     {
+      "id": "warn_links",
+      "art": "kreis",
+      "mechanik": "shatter_warnung",
+      "ort": "shatter_links",
+      "von": 2078,
+      "bis": 3578,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Einschlag vorn 1,0 s und seitlich 1,6 s nach der Anzeige."
+      }
+     },
+     {
+      "id": "warn_rechts",
+      "art": "kreis",
+      "mechanik": "shatter_warnung",
+      "ort": "shatter_rechts",
+      "von": 2078,
+      "bis": 3578,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Einschlag vorn 1,0 s und seitlich 1,6 s nach der Anzeige."
+      }
+     },
+     {
+      "id": "feld_vorn",
+      "art": "kreis",
+      "mechanik": "IceShatt.H",
+      "ort": "shatter_vorn",
+      "von": 3076,
+      "bis_wand": true
+     },
+     {
+      "id": "feld_links",
+      "art": "kreis",
+      "mechanik": "IceShatt.H",
+      "ort": "shatter_links",
+      "von": 3722,
+      "bis_wand": true
+     },
+     {
+      "id": "feld_rechts",
+      "art": "kreis",
+      "mechanik": "IceShatt.H",
+      "ort": "shatter_rechts",
+      "von": 3722,
+      "bis_wand": true
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Vom Eisfeld getroffen",
+      "an": "du_davor",
+      "von": 3076,
+      "beispiel": true,
+      "mechanik": "IceShatt.H",
+      "bis": 9270,
+      "nur_in": [
+       "davor"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "blick",
+      "t": 0,
+      "ansage": "Der Boss dreht sich",
+      "text": "Achte auf seinen Blick, dorthin fliegt gleich das Eis.",
+      "befehl": "Geh von vorn weg.",
+      "bild": 500
+     },
+     {
+      "id": "kreise",
+      "t": 1500,
+      "ansage": "Drei Brocken nach vorn",
+      "text": "Lauf dicht an ihm vorbei hinter seinen Rücken.",
+      "befehl": "Geh hinter ihn.",
+      "bild": 2700,
+      "nur_in": [
+       "dahinter"
+      ]
+     },
+     {
+      "id": "felder",
+      "t": 3076,
+      "ansage": "Eisfelder bleiben 6 s",
+      "text": "Bleib hinter ihm, bis die Felder weg sind.",
+      "befehl": "Mach hier weiter Schaden.",
+      "bild": 5000,
+      "nur_in": [
+       "dahinter"
+      ]
+     },
+     {
+      "id": "davor",
+      "t": 1500,
+      "ansage": "Du stehst vor dem Boss",
+      "text": "Lauf dicht an den Boss heran, dort endet das Feld.",
+      "befehl": "Geh aus dem orangen Kreis.",
+      "bild": 2700,
+      "nur_in": [
+       "davor"
+      ]
+     },
+     {
+      "id": "getroffen",
+      "t": 3076,
+      "ansage": "Du stehst im Eisfeld",
+      "text": "Merk dir: Vor ihm liegt nach jedem Wurf sechs Sekunden Eis.",
+      "befehl": "Geh sofort heraus.",
+      "bild": 5000,
+      "nur_in": [
+       "davor"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "slam",
+   "name": "Slam: kurz gleiten",
+   "karten": [
+    "Vicious Slam",
+    "slam_stachel"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte"
+    ]
+   },
+   "szene": {
+    "dauer": 8000,
+    "zeitachse": {
+     "start": 10000
+    },
+    "ausschnitt": [
+     -360,
+     960,
+     440,
+     1760
+    ],
+    "varianten": [
+     {
+      "id": "gleiten",
+      "art": "richtig",
+      "name": "Zur Seite gleiten"
+     },
+     {
+      "id": "senkrecht",
+      "art": "falsch",
+      "name": "Wieder dort landen"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Whisper",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mitte_start"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q1",
+      "nur_in": [
+       "gleiten"
+      ],
+      "anzeige": [
+       {
+        "von": 1878,
+        "bis": 4300,
+        "art": "flug",
+        "legende": "Gleiten"
+       }
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "slam_du"
+       },
+       {
+        "t": 1878,
+        "ort": "slam_du"
+       },
+       {
+        "t": 4300,
+        "ort": "sl_ziel",
+        "art": "flug"
+       },
+       {
+        "t": 6000,
+        "ort": "sl_ziel"
+       },
+       {
+        "t": 7900,
+        "ort": "sl_zurueck"
+       }
+      ]
+     },
+     {
+      "id": "du_fest",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q1",
+      "nur_in": [
+       "senkrecht"
+      ],
+      "anzeige": [
+       {
+        "von": 1878,
+        "bis": 3390,
+        "art": "hochgezogen",
+        "legende": "Hochgeschleudert"
+       }
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "slam_du"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "warn_1",
+      "art": "kreis",
+      "mechanik": "Vicious Slam",
+      "ort": "slam_kreis_1",
+      "von": 1878
+     },
+     {
+      "id": "warn_2",
+      "art": "kreis",
+      "mechanik": "Vicious Slam",
+      "ort": "slam_kreis_2",
+      "von": 1878
+     },
+     {
+      "id": "warn_3",
+      "art": "kreis",
+      "mechanik": "Vicious Slam",
+      "ort": "slam_kreis_3",
+      "von": 1878
+     },
+     {
+      "id": "warn_4",
+      "art": "kreis",
+      "mechanik": "Vicious Slam",
+      "ort": "slam_kreis_4",
+      "von": 1878
+     },
+     {
+      "id": "warn_5",
+      "art": "kreis",
+      "mechanik": "Vicious Slam",
+      "ort": "slam_kreis_5",
+      "von": 1878
+     },
+     {
+      "id": "warn_6",
+      "art": "kreis",
+      "mechanik": "Vicious Slam",
+      "ort": "slam_kreis_6",
+      "von": 1878
+     },
+     {
+      "id": "warn_7",
+      "art": "kreis",
+      "mechanik": "Vicious Slam",
+      "ort": "slam_kreis_7",
+      "von": 1878
+     },
+     {
+      "id": "warn_8",
+      "art": "kreis",
+      "mechanik": "Vicious Slam",
+      "ort": "slam_kreis_8",
+      "von": 1878
+     },
+     {
+      "id": "warn_9",
+      "art": "kreis",
+      "mechanik": "Vicious Slam",
+      "ort": "slam_kreis_9",
+      "von": 1878
+     },
+     {
+      "id": "warn_10",
+      "art": "kreis",
+      "mechanik": "Vicious Slam",
+      "ort": "slam_kreis_10",
+      "von": 1878
+     },
+     {
+      "id": "warn_11",
+      "art": "kreis",
+      "mechanik": "Vicious Slam",
+      "ort": "slam_kreis_11",
+      "von": 1878
+     },
+     {
+      "id": "warn_12",
+      "art": "kreis",
+      "mechanik": "Vicious Slam",
+      "ort": "slam_kreis_12",
+      "von": 1878
+     },
+     {
+      "id": "warn_13",
+      "art": "kreis",
+      "mechanik": "Vicious Slam",
+      "ort": "slam_kreis_13",
+      "von": 1878
+     },
+     {
+      "id": "stachel_1",
+      "art": "kreis",
+      "mechanik": "slam_stachel",
+      "ort": "slam_kreis_1",
+      "von": 3398
+     },
+     {
+      "id": "stachel_2",
+      "art": "kreis",
+      "mechanik": "slam_stachel",
+      "ort": "slam_kreis_2",
+      "von": 3398
+     },
+     {
+      "id": "stachel_3",
+      "art": "kreis",
+      "mechanik": "slam_stachel",
+      "ort": "slam_kreis_3",
+      "von": 3398
+     },
+     {
+      "id": "stachel_4",
+      "art": "kreis",
+      "mechanik": "slam_stachel",
+      "ort": "slam_kreis_4",
+      "von": 3398
+     },
+     {
+      "id": "stachel_5",
+      "art": "kreis",
+      "mechanik": "slam_stachel",
+      "ort": "slam_kreis_5",
+      "von": 3398
+     },
+     {
+      "id": "stachel_6",
+      "art": "kreis",
+      "mechanik": "slam_stachel",
+      "ort": "slam_kreis_6",
+      "von": 3398
+     },
+     {
+      "id": "stachel_7",
+      "art": "kreis",
+      "mechanik": "slam_stachel",
+      "ort": "slam_kreis_7",
+      "von": 3398
+     },
+     {
+      "id": "stachel_8",
+      "art": "kreis",
+      "mechanik": "slam_stachel",
+      "ort": "slam_kreis_8",
+      "von": 3398
+     },
+     {
+      "id": "stachel_9",
+      "art": "kreis",
+      "mechanik": "slam_stachel",
+      "ort": "slam_kreis_9",
+      "von": 3398
+     },
+     {
+      "id": "stachel_10",
+      "art": "kreis",
+      "mechanik": "slam_stachel",
+      "ort": "slam_kreis_10",
+      "von": 3398
+     },
+     {
+      "id": "stachel_11",
+      "art": "kreis",
+      "mechanik": "slam_stachel",
+      "ort": "slam_kreis_11",
+      "von": 3398
+     },
+     {
+      "id": "stachel_12",
+      "art": "kreis",
+      "mechanik": "slam_stachel",
+      "ort": "slam_kreis_12",
+      "von": 3398
+     },
+     {
+      "id": "stachel_13",
+      "art": "kreis",
+      "mechanik": "slam_stachel",
+      "ort": "slam_kreis_13",
+      "von": 3398
+     },
+     {
+      "id": "platz",
+      "art": "ziel",
+      "ort": "sl_ziel",
+      "von": 1878,
+      "bis": 3390,
+      "nur_in": [
+       "gleiten"
+      ]
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Vom Stachel getroffen",
+      "an": "du_fest",
+      "von": 3398,
+      "beispiel": true,
+      "mechanik": "slam_stachel",
+      "nur_in": [
+       "senkrecht"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "schlag",
+      "t": 0,
+      "ansage": "Er holt aus: Slam",
+      "text": "Merk dir einen freien Platz neben der Gruppe.",
+      "befehl": "Halt die Sprungtaste bereit.",
+      "bild": 1500
+     },
+     {
+      "id": "luft",
+      "t": 1878,
+      "ansage": "Hoch: jetzt gleiten",
+      "text": "Halt die Sprungtaste gedrückt und steuere aus dem Kreis.",
+      "befehl": "Gleite ein kurzes Stück zur Seite.",
+      "bild": 3200,
+      "nur_in": [
+       "gleiten"
+      ]
+     },
+     {
+      "id": "stachel",
+      "t": 3390,
+      "ansage": "Eisstacheln am Boden",
+      "text": "Lauf zurück, sobald die Stacheln weg sind.",
+      "befehl": "Lande neben den Stacheln.",
+      "bild": 4700,
+      "nur_in": [
+       "gleiten"
+      ]
+     },
+     {
+      "id": "fallen",
+      "t": 1878,
+      "ansage": "Du fällst gerade herunter",
+      "text": "Halt die Sprungtaste gedrückt, dann gleitest du.",
+      "befehl": "Steuere aus dem Kreis.",
+      "bild": 3000,
+      "nur_in": [
+       "senkrecht"
+      ]
+     },
+     {
+      "id": "getroffen",
+      "t": 3398,
+      "ansage": "Der Stachel trifft dich",
+      "text": "Merk dir: Der Stachel kommt genau dort, wo du abhebst.",
+      "befehl": "Lande beim nächsten Mal woanders.",
+      "bild": 4500,
+      "nur_in": [
+       "senkrecht"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "spread",
+   "name": "Spread: auseinander",
+   "karten": [
+    "S.Ice.O",
+    "S.Ice"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte"
+    ]
+   },
+   "szene": {
+    "dauer": 10000,
+    "zeitachse": {
+     "start": 14500
+    },
+    "ausschnitt": [
+     -1290,
+     230,
+     1330,
+     2830
+    ],
+    "varianten": [
+     {
+      "id": "weit",
+      "art": "richtig",
+      "name": "Eigener Platz"
+     },
+     {
+      "id": "nah",
+      "art": "falsch",
+      "name": "Am Boss bleiben"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Whisper",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mitte_start"
+       }
+      ]
+     },
+     {
+      "id": "spieler_1",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "spread_s1_1"
+       },
+       {
+        "t": 2000,
+        "ort": "spread_s1_1"
+       },
+       {
+        "t": 4200,
+        "ort": "spread_s1_2"
+       },
+       {
+        "t": 5200,
+        "ort": "spread_s1_3"
+       },
+       {
+        "t": 6200,
+        "ort": "spread_s1_4"
+       },
+       {
+        "t": 7000,
+        "ort": "spread_s1_5"
+       },
+       {
+        "t": 8100,
+        "ort": "spread_s1_6"
+       }
+      ]
+     },
+     {
+      "id": "spieler_2",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "spread_s2_1"
+       },
+       {
+        "t": 2000,
+        "ort": "spread_s2_1"
+       },
+       {
+        "t": 4200,
+        "ort": "spread_s2_2"
+       },
+       {
+        "t": 5200,
+        "ort": "spread_s2_3"
+       },
+       {
+        "t": 6200,
+        "ort": "spread_s2_4"
+       },
+       {
+        "t": 7000,
+        "ort": "spread_s2_5"
+       },
+       {
+        "t": 8100,
+        "ort": "spread_s2_6"
+       },
+       {
+        "t": 9500,
+        "ort": "spread_s2_7"
+       },
+       {
+        "t": 10000,
+        "ort": "spread_s2_8"
+       }
+      ]
+     },
+     {
+      "id": "spieler_3",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "spread_s3_1"
+       },
+       {
+        "t": 2000,
+        "ort": "spread_s3_1"
+       },
+       {
+        "t": 4200,
+        "ort": "spread_s3_2"
+       },
+       {
+        "t": 5200,
+        "ort": "spread_s3_3"
+       },
+       {
+        "t": 6200,
+        "ort": "spread_s3_4"
+       },
+       {
+        "t": 7000,
+        "ort": "spread_s3_5"
+       },
+       {
+        "t": 8100,
+        "ort": "spread_s3_6"
+       },
+       {
+        "t": 9500,
+        "ort": "spread_s3_7"
+       }
+      ]
+     },
+     {
+      "id": "spieler_4",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "spread_s4_1"
+       },
+       {
+        "t": 2000,
+        "ort": "spread_s4_1"
+       },
+       {
+        "t": 4200,
+        "ort": "spread_s4_2"
+       },
+       {
+        "t": 5200,
+        "ort": "spread_s4_3"
+       },
+       {
+        "t": 6200,
+        "ort": "spread_s4_4"
+       },
+       {
+        "t": 7000,
+        "ort": "spread_s4_5"
+       },
+       {
+        "t": 8100,
+        "ort": "spread_s4_6"
+       },
+       {
+        "t": 9500,
+        "ort": "spread_s4_7"
+       },
+       {
+        "t": 10000,
+        "ort": "spread_s4_8"
+       }
+      ]
+     },
+     {
+      "id": "spieler_5",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "spread_s5_1"
+       },
+       {
+        "t": 2000,
+        "ort": "spread_s5_2"
+       },
+       {
+        "t": 4200,
+        "ort": "spread_s5_3"
+       },
+       {
+        "t": 5200,
+        "ort": "spread_s5_4"
+       },
+       {
+        "t": 6200,
+        "ort": "spread_s5_5"
+       },
+       {
+        "t": 7000,
+        "ort": "spread_s5_6"
+       },
+       {
+        "t": 8100,
+        "ort": "spread_s5_7"
+       },
+       {
+        "t": 9500,
+        "ort": "spread_s5_8"
+       },
+       {
+        "t": 10000,
+        "ort": "spread_s5_9"
+       }
+      ]
+     },
+     {
+      "id": "spieler_6",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "spread_s6_1"
+       },
+       {
+        "t": 2000,
+        "ort": "spread_s6_2"
+       },
+       {
+        "t": 4200,
+        "ort": "spread_s6_3"
+       },
+       {
+        "t": 5200,
+        "ort": "spread_s6_4"
+       },
+       {
+        "t": 7000,
+        "ort": "spread_s6_4"
+       },
+       {
+        "t": 8100,
+        "ort": "spread_s6_5"
+       },
+       {
+        "t": 9500,
+        "ort": "spread_s6_6"
+       },
+       {
+        "t": 10000,
+        "ort": "spread_s6_7"
+       }
+      ]
+     },
+     {
+      "id": "spieler_7",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "spread_s7_1"
+       },
+       {
+        "t": 4200,
+        "ort": "spread_s7_1"
+       },
+       {
+        "t": 5200,
+        "ort": "spread_s7_2"
+       },
+       {
+        "t": 6200,
+        "ort": "spread_s7_3"
+       },
+       {
+        "t": 7000,
+        "ort": "spread_s7_4"
+       },
+       {
+        "t": 8100,
+        "ort": "spread_s7_5"
+       },
+       {
+        "t": 9500,
+        "ort": "spread_s7_6"
+       }
+      ]
+     },
+     {
+      "id": "spieler_8",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "spread_s8_1"
+       },
+       {
+        "t": 2000,
+        "ort": "spread_s8_2"
+       },
+       {
+        "t": 4200,
+        "ort": "spread_s8_3"
+       },
+       {
+        "t": 5200,
+        "ort": "spread_s8_4"
+       },
+       {
+        "t": 6200,
+        "ort": "spread_s8_4"
+       },
+       {
+        "t": 7000,
+        "ort": "spread_s8_5"
+       },
+       {
+        "t": 8100,
+        "ort": "spread_s8_6"
+       },
+       {
+        "t": 9500,
+        "ort": "spread_s8_7"
+       },
+       {
+        "t": 10000,
+        "ort": "spread_s8_8"
+       }
+      ]
+     },
+     {
+      "id": "spieler_9",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "spread_s9_1"
+       },
+       {
+        "t": 2000,
+        "ort": "spread_s9_1"
+       },
+       {
+        "t": 4200,
+        "ort": "spread_s9_2"
+       },
+       {
+        "t": 5200,
+        "ort": "spread_s9_3"
+       },
+       {
+        "t": 6200,
+        "ort": "spread_s9_4"
+       },
+       {
+        "t": 7000,
+        "ort": "spread_s9_5"
+       },
+       {
+        "t": 8100,
+        "ort": "spread_s9_6"
+       },
+       {
+        "t": 9500,
+        "ort": "spread_s9_7"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "nur_in": [
+       "weit"
+      ],
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "spread_du_1"
+       },
+       {
+        "t": 2000,
+        "ort": "spread_du_1"
+       },
+       {
+        "t": 4200,
+        "ort": "spread_du_2"
+       },
+       {
+        "t": 5200,
+        "ort": "spread_du_3"
+       },
+       {
+        "t": 6200,
+        "ort": "spread_du_4"
+       },
+       {
+        "t": 7000,
+        "ort": "spread_du_5"
+       },
+       {
+        "t": 8100,
+        "ort": "spread_du_6"
+       },
+       {
+        "t": 9500,
+        "ort": "spread_du_7"
+       },
+       {
+        "t": 10000,
+        "ort": "spread_du_8"
+       }
+      ]
+     },
+     {
+      "id": "du_nah",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "nur_in": [
+       "nah"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "spread_du_1"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "kreis_1",
+      "art": "kreis",
+      "mechanik": "S.Ice.O",
+      "an": "spieler_1",
+      "von": 2010,
+      "fuellung": "umriss"
+     },
+     {
+      "id": "kreis_2",
+      "art": "kreis",
+      "mechanik": "S.Ice.O",
+      "an": "spieler_2",
+      "von": 2010,
+      "fuellung": "umriss"
+     },
+     {
+      "id": "kreis_3",
+      "art": "kreis",
+      "mechanik": "S.Ice.O",
+      "an": "spieler_3",
+      "von": 2010,
+      "fuellung": "umriss"
+     },
+     {
+      "id": "kreis_4",
+      "art": "kreis",
+      "mechanik": "S.Ice.O",
+      "an": "spieler_4",
+      "von": 2010,
+      "fuellung": "umriss"
+     },
+     {
+      "id": "kreis_5",
+      "art": "kreis",
+      "mechanik": "S.Ice.O",
+      "an": "spieler_5",
+      "von": 2010,
+      "fuellung": "umriss"
+     },
+     {
+      "id": "kreis_6",
+      "art": "kreis",
+      "mechanik": "S.Ice.O",
+      "an": "spieler_6",
+      "von": 2010,
+      "fuellung": "umriss"
+     },
+     {
+      "id": "kreis_7",
+      "art": "kreis",
+      "mechanik": "S.Ice.O",
+      "an": "spieler_7",
+      "von": 2010,
+      "fuellung": "umriss"
+     },
+     {
+      "id": "kreis_8",
+      "art": "kreis",
+      "mechanik": "S.Ice.O",
+      "an": "spieler_8",
+      "von": 2010,
+      "fuellung": "umriss"
+     },
+     {
+      "id": "kreis_9",
+      "art": "kreis",
+      "mechanik": "S.Ice.O",
+      "an": "spieler_9",
+      "von": 2010,
+      "fuellung": "umriss"
+     },
+     {
+      "id": "kreis_du",
+      "art": "kreis",
+      "mechanik": "S.Ice",
+      "an": "du",
+      "von": 2010,
+      "nur_in": [
+       "weit"
+      ]
+     },
+     {
+      "id": "kreis_nah",
+      "art": "kreis",
+      "mechanik": "S.Ice",
+      "an": "du_nah",
+      "von": 2010,
+      "nur_in": [
+       "nah"
+      ]
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Von fremden Kreisen getroffen",
+      "an": "du_nah",
+      "von": 7010,
+      "beispiel": true,
+      "mechanik": "S.Ice.O",
+      "bis": 10000,
+      "nur_in": [
+       "nah"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "cast",
+      "t": 0,
+      "ansage": "Gleich bekommt jeder Kreise",
+      "text": "Merk dir einen freien Platz, noch bevor die Kreise kommen.",
+      "befehl": "Such dir eine freie Richtung.",
+      "bild": 1700
+     },
+     {
+      "id": "raus",
+      "t": 2010,
+      "ansage": "Orange: auseinander",
+      "text": "Lauf weit genug, dass niemand in deinem Kreis steht.",
+      "befehl": "Lauf auf deinen eigenen Platz.",
+      "bild": 4800,
+      "nur_in": [
+       "weit"
+      ]
+     },
+     {
+      "id": "stehen",
+      "t": 5200,
+      "ansage": "Jetzt stehen bleiben",
+      "text": "Weich im letzten Moment aus, das rettet dich vor deinem Kreis.",
+      "befehl": "Bleib auf deinem Platz.",
+      "bild": 6700,
+      "nur_in": [
+       "weit"
+      ]
+     },
+     {
+      "id": "zurueck",
+      "t": 7100,
+      "ansage": "Vorbei: zurück zum Boss",
+      "text": "Komm gleich wieder in die Heilung der Gruppe.",
+      "befehl": "Lauf zurück zur Gruppe.",
+      "bild": 8800,
+      "nur_in": [
+       "weit"
+      ]
+     },
+     {
+      "id": "bleibt",
+      "t": 2010,
+      "ansage": "Ein Mitspieler steht zu nah",
+      "text": "Lauf weg, solange die Kreise noch laden.",
+      "befehl": "Geh aus dem fremden Kreis.",
+      "bild": 5500,
+      "nur_in": [
+       "nah"
+      ]
+     },
+     {
+      "id": "doppelt",
+      "t": 7010,
+      "ansage": "Fremde Kreise treffen dich",
+      "text": "Merk dir: Jeder fremde Kreis trifft dich noch einmal.",
+      "befehl": "Such dir nächstes Mal früher Platz.",
+      "bild": 8000,
+      "nur_in": [
+       "nah"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "green",
+   "name": "Green: alle hinein",
+   "karten": [
+    "S.Lethal.Coal.",
+    "LethalCoa.A"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte"
+    ]
+   },
+   "szene": {
+    "dauer": 9300,
+    "zeitachse": {
+     "start": 28300
+    },
+    "ausschnitt": [
+     -580,
+     1120,
+     500,
+     2200
+    ],
+    "varianten": [
+     {
+      "id": "drin",
+      "art": "richtig",
+      "name": "Alle im Green"
+     },
+     {
+      "id": "draussen",
+      "art": "falsch",
+      "name": "Draußen bleiben"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Whisper",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mitte_start"
+       }
+      ]
+     },
+     {
+      "id": "traeger",
+      "art": "spieler",
+      "text": "Green-Träger",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "green_traeger_1"
+       },
+       {
+        "t": 1000,
+        "ort": "green_traeger_2"
+       },
+       {
+        "t": 2200,
+        "ort": "green_traeger_3"
+       },
+       {
+        "t": 3500,
+        "ort": "green_traeger_4"
+       },
+       {
+        "t": 4700,
+        "ort": "green_traeger_5"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "green_gruppe_1"
+       },
+       {
+        "t": 1000,
+        "ort": "green_gruppe_1"
+       },
+       {
+        "t": 2200,
+        "ort": "green_gruppe_2"
+       },
+       {
+        "t": 3500,
+        "ort": "green_gruppe_3"
+       },
+       {
+        "t": 4700,
+        "ort": "green_gruppe_4"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q1",
+      "nur_in": [
+       "drin"
+      ],
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gr_du_1"
+       },
+       {
+        "t": 2298,
+        "ort": "gr_du_1"
+       },
+       {
+        "t": 3400,
+        "ort": "gr_du_2"
+       },
+       {
+        "t": 5250,
+        "ort": "gr_du_3"
+       }
+      ]
+     },
+     {
+      "id": "du_weg",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q1",
+      "nur_in": [
+       "draussen"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gr_du_1"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "green",
+      "art": "kreis",
+      "mechanik": "S.Lethal.Coal.",
+      "an": "traeger",
+      "von": 2298,
+      "boden": "teilen"
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Zu viel Schaden für die Gruppe",
+      "an": "gruppe",
+      "von": 7300,
+      "beispiel": true,
+      "mechanik": "S.Lethal.Coal.",
+      "nur_in": [
+       "draussen"
+      ],
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Der Schaden wird auf alle im Kreis verteilt."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "cast",
+      "t": 0,
+      "ansage": "Gleich kommt ein Green",
+      "text": "Merk dir: Er trifft den Spieler, der am nächsten am Boss steht.",
+      "befehl": "Lauf Richtung Boss.",
+      "bild": 1800
+     },
+     {
+      "id": "rein",
+      "t": 2298,
+      "ansage": "Green: alle hinein",
+      "text": "Lauf zum Träger, der Kreis wandert mit ihm.",
+      "befehl": "Geh in den grünen Kreis.",
+      "bild": 4000,
+      "nur_in": [
+       "drin"
+      ]
+     },
+     {
+      "id": "warten",
+      "t": 5300,
+      "ansage": "Drin bleiben bis zum Schlag",
+      "text": "Warte auf den Einschlag, erst dann ist er vorbei.",
+      "befehl": "Bleib im Green stehen.",
+      "bild": 6800,
+      "nur_in": [
+       "drin"
+      ]
+     },
+     {
+      "id": "draussen",
+      "t": 2298,
+      "ansage": "Du stehst draußen",
+      "text": "Beeil dich, du hast fünf Sekunden.",
+      "befehl": "Lauf in den grünen Kreis.",
+      "bild": 5500,
+      "nur_in": [
+       "draussen"
+      ]
+     },
+     {
+      "id": "schlag",
+      "t": 7300,
+      "ansage": "Die anderen tragen alles",
+      "text": "Merk dir: Je mehr Spieler drin stehen, desto kleiner der Schaden.",
+      "befehl": "Geh beim nächsten Green mit hinein.",
+      "bild": 8300,
+      "nur_in": [
+       "draussen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "doppel",
+   "name": "Doppelgänger töten",
+   "karten": [
+    "TP Out",
+    "TP In",
+    "kopie"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "doppel"
+    ]
+   },
+   "szene": {
+    "dauer": 6000,
+    "karte": "plattform",
+    "zeitachse": {
+     "start": 47100
+    },
+    "ausschnitt": [
+     -1641,
+     -876,
+     -1121,
+     -356
+    ],
+    "akteure": [
+     {
+      "id": "kopie",
+      "art": "add",
+      "text": "Doppelgänger",
+      "legende": "Kopie von dir",
+      "silhouette": "humanoid",
+      "farbe": "rot",
+      "quelle": "L2",
+      "von": 590,
+      "bis": 3018,
+      "weg": [
+       {
+        "t": 590,
+        "ort": "doppel_kopie"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "bis": 4300,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "doppel_du_1"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "ankunft",
+      "art": "marke",
+      "symbol": "teleport",
+      "legende": "Teleportiert",
+      "mechanik": "TP Out",
+      "an": "du",
+      "von": 0,
+      "bis": 1400,
+      "beispiel": true
+     },
+     {
+      "id": "tot",
+      "art": "marke",
+      "symbol": "erledigt",
+      "legende": "Kopie besiegt",
+      "mechanik": "kopie",
+      "ort": "doppel_kopie",
+      "von": 3018,
+      "beispiel": true
+     },
+     {
+      "id": "weg",
+      "art": "kreis",
+      "ort": "doppel_du_1",
+      "von": 3118,
+      "bis": 6000,
+      "r": 55,
+      "farbe": "blau",
+      "effekt": "portal",
+      "legende": "Zurück in die Arena",
+      "hinein": true,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "0,1 bis 0,2 s nach dem Tod der Kopie ist der Spieler zurück."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "ankunft",
+      "t": 0,
+      "ansage": "Allein auf der Plattform",
+      "text": "Achte nicht auf die anderen, jeder hat seine eigene Plattform.",
+      "befehl": "Dreh dich zu deiner Kopie.",
+      "bild": 1300
+     },
+     {
+      "id": "kampf",
+      "t": 1500,
+      "ansage": "Deine Kopie greift an",
+      "text": "Brich auch ihre Breakbar, du verlierst hier ständig Leben.",
+      "befehl": "Töte sie so schnell du kannst.",
+      "bild": 2500
+     },
+     {
+      "id": "zurueck",
+      "t": 3018,
+      "ansage": "Kopie tot: zurück",
+      "text": "Warte auf die anderen, der Kampf geht erst danach weiter.",
+      "befehl": "Lauf in der Arena zum Boss.",
+      "bild": 3900
+     }
+    ]
+   }
+  },
+  {
+   "id": "ketten",
+   "name": "Ketten: nie quer laufen",
+   "karten": [
+    "H.Chains",
+    "F.Chains"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 9900,
+    "zeitachse": {
+     "start": 55200,
+     "raffung": [
+      {
+       "von": 6000,
+       "bis": 9900,
+       "faktor": 2
+      }
+     ]
+    },
+    "ausschnitt": [
+     -370,
+     1180,
+     390,
+     1940
+    ],
+    "varianten": [
+     {
+      "id": "gerade",
+      "art": "richtig",
+      "name": "Auf der Linie bleiben"
+     },
+     {
+      "id": "quer",
+      "art": "falsch",
+      "name": "Quer laufen"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Whisper",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mitte_start"
+       }
+      ]
+     },
+     {
+      "id": "traeger_1",
+      "art": "spieler",
+      "legende": "Andere mit Kette",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ketten_t1_1"
+       }
+      ]
+     },
+     {
+      "id": "traeger_2",
+      "art": "spieler",
+      "legende": "Andere mit Kette",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ketten_t2_1"
+       },
+       {
+        "t": 1200,
+        "ort": "ketten_t2_2"
+       },
+       {
+        "t": 3200,
+        "ort": "ketten_t2_3"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ketten_gruppe_1"
+       },
+       {
+        "t": 1200,
+        "ort": "ketten_gruppe_2"
+       },
+       {
+        "t": 3200,
+        "ort": "ketten_gruppe_3"
+       },
+       {
+        "t": 4400,
+        "ort": "ketten_gruppe_4"
+       },
+       {
+        "t": 5400,
+        "ort": "ketten_gruppe_5"
+       },
+       {
+        "t": 6400,
+        "ort": "ketten_gruppe_6"
+       },
+       {
+        "t": 7900,
+        "ort": "ketten_gruppe_6"
+       },
+       {
+        "t": 8900,
+        "ort": "ketten_gruppe_7"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q1",
+      "nur_in": [
+       "gerade"
+      ],
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ke_d1"
+       },
+       {
+        "t": 4200,
+        "ort": "ke_d1"
+       },
+       {
+        "t": 5000,
+        "ort": "ke_d2"
+       }
+      ]
+     },
+     {
+      "id": "du_quer",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q1",
+      "nur_in": [
+       "quer"
+      ],
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ke_q0"
+       },
+       {
+        "t": 3600,
+        "ort": "ke_q0"
+       },
+       {
+        "t": 4300,
+        "ort": "ke_q1"
+       },
+       {
+        "t": 5100,
+        "ort": "ke_q2"
+       },
+       {
+        "t": 5900,
+        "ort": "ke_q3"
+       },
+       {
+        "t": 6300,
+        "ort": "ke_q4"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "warn_1",
+      "art": "faden",
+      "mechanik": "F.Chains",
+      "an": "traeger_1",
+      "zu": "boss",
+      "von": 1184,
+      "bis": 3184,
+      "beispiel": true
+     },
+     {
+      "id": "warn_2",
+      "art": "faden",
+      "mechanik": "F.Chains",
+      "an": "traeger_2",
+      "zu": "boss",
+      "von": 1184,
+      "bis": 3184,
+      "beispiel": true
+     },
+     {
+      "id": "warn_3",
+      "art": "faden",
+      "mechanik": "F.Chains",
+      "an": "du",
+      "zu": "boss",
+      "von": 1184,
+      "bis": 3184,
+      "beispiel": true,
+      "nur_in": [
+       "gerade"
+      ]
+     },
+     {
+      "id": "warn_4",
+      "art": "faden",
+      "mechanik": "F.Chains",
+      "an": "du_quer",
+      "zu": "boss",
+      "von": 1184,
+      "bis": 3184,
+      "beispiel": true,
+      "nur_in": [
+       "quer"
+      ]
+     },
+     {
+      "id": "kette_1",
+      "art": "strahl",
+      "mechanik": "H.Chains",
+      "an": "traeger_1",
+      "zu": "boss",
+      "von": 3184
+     },
+     {
+      "id": "kette_2",
+      "art": "strahl",
+      "mechanik": "H.Chains",
+      "an": "traeger_2",
+      "zu": "boss",
+      "von": 3184
+     },
+     {
+      "id": "kette_3",
+      "art": "strahl",
+      "mechanik": "H.Chains",
+      "an": "du",
+      "zu": "boss",
+      "von": 3184,
+      "nur_in": [
+       "gerade"
+      ]
+     },
+     {
+      "id": "kette_4",
+      "art": "strahl",
+      "mechanik": "H.Chains",
+      "an": "du_quer",
+      "zu": "boss",
+      "von": 3184,
+      "nur_in": [
+       "quer"
+      ]
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Von einer Kette getroffen",
+      "an": "du_quer",
+      "von": 5800,
+      "beispiel": true,
+      "mechanik": "H.Chains",
+      "nur_in": [
+       "quer"
+      ]
+     },
+     {
+      "id": "treffer_gruppe",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Von einer Kette getroffen",
+      "an": "gruppe",
+      "von": 5000,
+      "beispiel": true,
+      "mechanik": "H.Chains",
+      "nur_in": [
+       "quer"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "warnung",
+      "t": 0,
+      "ansage": "Drei Spieler bekommen Ketten",
+      "text": "Such dir eine Seite, auf der sonst niemand mit Kette steht.",
+      "befehl": "Geh weg von den anderen beiden.",
+      "bild": 2300
+     },
+     {
+      "id": "aktiv",
+      "t": 3184,
+      "ansage": "Kette da: stehen bleiben",
+      "text": "Lauf nur gerade zum Boss hin oder gerade von ihm weg.",
+      "befehl": "Bleib auf deiner Linie.",
+      "bild": 4500,
+      "nur_in": [
+       "gerade"
+      ]
+     },
+     {
+      "id": "warten",
+      "t": 6000,
+      "ansage": "Rund 10 s durchhalten",
+      "text": "Steh nie im Boss, dort treffen sich alle drei Ketten.",
+      "befehl": "Mach vom Platz aus Schaden.",
+      "bild": 8000,
+      "nur_in": [
+       "gerade"
+      ]
+     },
+     {
+      "id": "quer",
+      "t": 3184,
+      "ansage": "Du läufst quer",
+      "text": "Merk dir: Deine Kette zieht dabei durch die ganze Gruppe.",
+      "befehl": "Bleib sofort stehen.",
+      "bild": 5000,
+      "nur_in": [
+       "quer"
+      ]
+     },
+     {
+      "id": "getroffen",
+      "t": 5800,
+      "ansage": "Ketten treffen dich",
+      "text": "Merk dir: Jede Berührung macht wieder Schaden.",
+      "befehl": "Lauf gerade vom Boss weg.",
+      "bild": 7400,
+      "nur_in": [
+       "quer"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wechsel",
+   "name": "Mit dem Boss mitlaufen",
+   "karten": [
+    "platzwechsel"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "mitte"
+    ]
+   },
+   "szene": {
+    "dauer": 13500,
+    "zeitachse": {
+     "start": 57000,
+     "raffung": [
+      {
+       "von": 3000,
+       "bis": 5500,
+       "faktor": 3
+      }
+     ]
+    },
+    "ausschnitt": [
+     -560,
+     900,
+     1180,
+     2160
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Whisper",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mitte_start"
+       },
+       {
+        "t": 1200,
+        "ort": "mitte_start"
+       },
+       {
+        "t": 1201,
+        "ort": "raender_rechts",
+        "art": "sprung"
+       },
+       {
+        "t": 8500,
+        "ort": "raender_rechts"
+       },
+       {
+        "t": 8501,
+        "ort": "mitte_spaeter",
+        "art": "sprung"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L2"
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wechsel_gruppe_1"
+       },
+       {
+        "t": 2400,
+        "ort": "wechsel_gruppe_2"
+       },
+       {
+        "t": 3500,
+        "ort": "wechsel_gruppe_3"
+       },
+       {
+        "t": 3900,
+        "ort": "wechsel_gruppe_4"
+       },
+       {
+        "t": 4200,
+        "ort": "wechsel_gruppe_5"
+       },
+       {
+        "t": 5000,
+        "ort": "wechsel_gruppe_6"
+       },
+       {
+        "t": 5500,
+        "ort": "wechsel_gruppe_7"
+       },
+       {
+        "t": 7000,
+        "ort": "wechsel_gruppe_8"
+       },
+       {
+        "t": 9000,
+        "ort": "wechsel_gruppe_9"
+       },
+       {
+        "t": 10500,
+        "ort": "wechsel_gruppe_10"
+       },
+       {
+        "t": 12300,
+        "ort": "wechsel_gruppe_11"
+       },
+       {
+        "t": 13500,
+        "ort": "wechsel_gruppe_12"
+       }
+      ]
+     },
+     {
+      "id": "traeger",
+      "art": "spieler",
+      "text": "Green-Träger",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wechsel_traeger_1"
+       },
+       {
+        "t": 2400,
+        "ort": "wechsel_traeger_2"
+       },
+       {
+        "t": 3500,
+        "ort": "wechsel_traeger_3"
+       },
+       {
+        "t": 3900,
+        "ort": "wechsel_traeger_4"
+       },
+       {
+        "t": 4200,
+        "ort": "wechsel_traeger_5"
+       },
+       {
+        "t": 5000,
+        "ort": "wechsel_traeger_6"
+       },
+       {
+        "t": 5500,
+        "ort": "wechsel_traeger_7"
+       },
+       {
+        "t": 7000,
+        "ort": "wechsel_traeger_8"
+       },
+       {
+        "t": 10500,
+        "ort": "wechsel_traeger_8"
+       },
+       {
+        "t": 12300,
+        "ort": "wechsel_traeger_9"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wechsel_du_1"
+       },
+       {
+        "t": 2400,
+        "ort": "wechsel_du_2"
+       },
+       {
+        "t": 3500,
+        "ort": "wechsel_du_3"
+       },
+       {
+        "t": 3900,
+        "ort": "wechsel_du_4"
+       },
+       {
+        "t": 4200,
+        "ort": "wechsel_du_5"
+       },
+       {
+        "t": 5000,
+        "ort": "wechsel_du_5"
+       },
+       {
+        "t": 5500,
+        "ort": "wechsel_du_6"
+       },
+       {
+        "t": 7000,
+        "ort": "wechsel_du_7"
+       },
+       {
+        "t": 9000,
+        "ort": "wechsel_du_8"
+       },
+       {
+        "t": 10500,
+        "ort": "wechsel_du_9"
+       },
+       {
+        "t": 12300,
+        "ort": "wechsel_du_10"
+       },
+       {
+        "t": 13500,
+        "ort": "wechsel_du_11"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "green",
+      "art": "kreis",
+      "mechanik": "S.Lethal.Coal.",
+      "an": "traeger",
+      "von": 5556,
+      "bis": 10556,
+      "boden": "teilen",
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "rand",
+      "t": 0,
+      "ansage": "Er springt an den Rand",
+      "text": "Warte erst das Ende von Spread ab, dann lauf.",
+      "befehl": "Schau, an welchem Rand er landet.",
+      "bild": 2400
+     },
+     {
+      "id": "hin",
+      "t": 3000,
+      "ansage": "Alle zu ihm hin",
+      "text": "Lauf nur gerade, wenn du gerade eine Kette hast.",
+      "befehl": "Lauf zum Boss an den Rand.",
+      "bild": 4700
+     },
+     {
+      "id": "green",
+      "t": 5556,
+      "ansage": "Green am Rand",
+      "text": "Stell dich zum Träger, wie in der Mitte.",
+      "befehl": "Geh in den grünen Kreis.",
+      "bild": 7800
+     },
+     {
+      "id": "bleiben",
+      "t": 8501,
+      "ansage": "Er ist schon wieder weg",
+      "text": "Warte, der Einschlag kommt zwei Sekunden nach seinem Sprung.",
+      "befehl": "Bleib trotzdem im Green.",
+      "bild": 10000
+     },
+     {
+      "id": "mitte",
+      "t": 10600,
+      "ansage": "Zurück in die Mitte",
+      "text": "Achte dort gleich auf die nächsten Ketten.",
+      "befehl": "Lauf der Gruppe nach.",
+      "bild": 12300
+     }
+    ]
+   }
+  },
+  {
+   "id": "vortex",
+   "name": "Vortex brechen",
+   "karten": [
+    "Frigid Vortex",
+    "FrigVor.A",
+    "FrigVor.H"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "mitte"
+    ]
+   },
+   "szene": {
+    "dauer": 7600,
+    "zeitachse": {
+     "start": 79800
+    },
+    "ausschnitt": [
+     -430,
+     1180,
+     260,
+     1870
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Whisper",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mitte_spaeter"
+       }
+      ],
+      "breakbar": {
+       "von": 2469,
+       "bis": 5471,
+       "beleg": {
+        "quelle": "L2",
+        "satz": "Log A: offen bei 82,3 s, gebrochen bei 85,3 s."
+       }
+      }
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "vortex_gruppe_1"
+       },
+       {
+        "t": 1700,
+        "ort": "vortex_gruppe_2"
+       },
+       {
+        "t": 4200,
+        "ort": "vortex_gruppe_3"
+       },
+       {
+        "t": 7200,
+        "ort": "vortex_gruppe_4"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "vortex_du_1"
+       },
+       {
+        "t": 1700,
+        "ort": "vortex_du_2"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "eis_du",
+      "art": "marke",
+      "symbol": "eingefroren",
+      "legende": "Vortex: Schaden jede Sekunde",
+      "mechanik": "FrigVor.A",
+      "an": "du",
+      "von": 2400,
+      "bis": 5471,
+      "beispiel": true
+     },
+     {
+      "id": "eis_gruppe",
+      "art": "marke",
+      "symbol": "eingefroren",
+      "legende": "Vortex: Schaden jede Sekunde",
+      "mechanik": "FrigVor.A",
+      "an": "gruppe",
+      "von": 2400,
+      "bis": 5471,
+      "beispiel": true
+     },
+     {
+      "id": "gebrochen",
+      "art": "marke",
+      "symbol": "gebrochen",
+      "legende": "Breakbar gebrochen",
+      "an": "boss",
+      "von": 5471,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Sechs Breakbars in vier Logs, alle gebrochen."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "bereit",
+      "t": 0,
+      "ansage": "CC bereithalten",
+      "text": "Spar dein CC auf, der Vortex kommt nach dem zweiten Slam.",
+      "befehl": "Heb deine CC-Skills auf.",
+      "bild": 1700
+     },
+     {
+      "id": "brechen",
+      "t": 2300,
+      "ansage": "Vortex: sofort CC",
+      "text": "Hilf Spielern, die down sind, erst nach dem Brechen.",
+      "befehl": "Brich die Breakbar, alles andere wartet.",
+      "bild": 4000
+     },
+     {
+      "id": "weiter",
+      "t": 5471,
+      "ansage": "Gebrochen: Schaden hört auf",
+      "text": "Heiler füllen jetzt die Gruppe wieder auf.",
+      "befehl": "Mach wieder Schaden.",
+      "bild": 6500
+     }
+    ]
+   }
+  },
+  {
+   "id": "welle",
+   "name": "Welle, dann Eisregen",
+   "karten": [
+    "welle",
+    "FallIce",
+    "eis_warnung"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 9000,
+    "zeitachse": {
+     "start": 109700
+    },
+    "ausschnitt": [
+     -740,
+     840,
+     720,
+     2260
+    ],
+    "varianten": [
+     {
+      "id": "stabil",
+      "art": "richtig",
+      "name": "Mit Stability"
+     },
+     {
+      "id": "ohne",
+      "art": "falsch",
+      "name": "Ohne Stability"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Whisper",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mitte_spaeter"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q1",
+      "nur_in": [
+       "stabil"
+      ],
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "we_du_1"
+       },
+       {
+        "t": 4900,
+        "ort": "we_du_1"
+       },
+       {
+        "t": 5700,
+        "ort": "we_du_z"
+       },
+       {
+        "t": 6400,
+        "ort": "we_du_2"
+       }
+      ]
+     },
+     {
+      "id": "du_ohne",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q1",
+      "nur_in": [
+       "ohne"
+      ],
+      "anzeige": [
+       {
+        "von": 1130,
+        "bis": 2800,
+        "art": "hochgezogen",
+        "legende": "Hochgeschleudert"
+       }
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "we_du_1"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "welle",
+      "art": "welle",
+      "mechanik": "welle",
+      "an": "boss",
+      "von": 1016
+     },
+     {
+      "id": "warn_1",
+      "art": "kreis",
+      "mechanik": "eis_warnung",
+      "ort": "welle_eis_1",
+      "r": 60,
+      "von": 2134,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Radius 60, 1,4 s Warnung."
+      }
+     },
+     {
+      "id": "warn_2",
+      "art": "kreis",
+      "mechanik": "eis_warnung",
+      "ort": "welle_eis_2",
+      "r": 120,
+      "von": 2178,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Radius 120, 1,4 s Warnung."
+      }
+     },
+     {
+      "id": "warn_3",
+      "art": "kreis",
+      "mechanik": "eis_warnung",
+      "ort": "welle_eis_3",
+      "r": 120,
+      "von": 3018,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Radius 120, 1,4 s Warnung."
+      }
+     },
+     {
+      "id": "warn_4",
+      "art": "kreis",
+      "mechanik": "eis_warnung",
+      "ort": "welle_eis_4",
+      "r": 180,
+      "von": 3182,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Radius 180, 1,4 s Warnung."
+      }
+     },
+     {
+      "id": "warn_5",
+      "art": "kreis",
+      "mechanik": "eis_warnung",
+      "ort": "welle_eis_5",
+      "r": 60,
+      "von": 3296,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Radius 60, 1,4 s Warnung."
+      }
+     },
+     {
+      "id": "warn_6",
+      "art": "kreis",
+      "mechanik": "eis_warnung",
+      "ort": "welle_eis_6",
+      "r": 120,
+      "von": 3464,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Radius 120, 1,4 s Warnung."
+      }
+     },
+     {
+      "id": "warn_7",
+      "art": "kreis",
+      "mechanik": "eis_warnung",
+      "ort": "welle_eis_7",
+      "r": 180,
+      "von": 3818,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Radius 180, 1,4 s Warnung."
+      }
+     },
+     {
+      "id": "warn_8",
+      "art": "kreis",
+      "mechanik": "eis_warnung",
+      "ort": "welle_eis_8",
+      "r": 60,
+      "von": 3900,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Radius 60, 1,4 s Warnung."
+      }
+     },
+     {
+      "id": "warn_9",
+      "art": "kreis",
+      "mechanik": "eis_warnung",
+      "ort": "welle_eis_9",
+      "r": 60,
+      "von": 3980,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Radius 60, 1,4 s Warnung."
+      }
+     },
+     {
+      "id": "warn_10",
+      "art": "kreis",
+      "mechanik": "eis_warnung",
+      "ort": "welle_eis_10",
+      "r": 120,
+      "von": 3980,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Radius 120, 1,4 s Warnung."
+      }
+     },
+     {
+      "id": "warn_11",
+      "art": "kreis",
+      "mechanik": "eis_warnung",
+      "ort": "welle_eis_11",
+      "r": 120,
+      "von": 3980,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Radius 120, 1,4 s Warnung."
+      }
+     },
+     {
+      "id": "warn_12",
+      "art": "kreis",
+      "mechanik": "eis_warnung",
+      "ort": "welle_eis_12",
+      "r": 180,
+      "von": 4702,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Radius 180, 1,4 s Warnung."
+      }
+     },
+     {
+      "id": "warn_13",
+      "art": "kreis",
+      "mechanik": "eis_warnung",
+      "ort": "welle_eis_13",
+      "r": 60,
+      "von": 4864,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Radius 60, 1,4 s Warnung."
+      }
+     },
+     {
+      "id": "warn_14",
+      "art": "kreis",
+      "mechanik": "eis_warnung",
+      "ort": "welle_eis_14",
+      "r": 180,
+      "von": 4976,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Radius 180, 1,4 s Warnung."
+      }
+     },
+     {
+      "id": "eis_1",
+      "art": "kreis",
+      "mechanik": "FallIce",
+      "ort": "welle_eis_1",
+      "r": 60,
+      "von": 3534,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Radius 60, Stacheln bis 4,7 s nach der Warnung."
+      }
+     },
+     {
+      "id": "eis_2",
+      "art": "kreis",
+      "mechanik": "FallIce",
+      "ort": "welle_eis_2",
+      "r": 120,
+      "von": 3578,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Radius 120, Stacheln bis 4,7 s nach der Warnung."
+      }
+     },
+     {
+      "id": "eis_3",
+      "art": "kreis",
+      "mechanik": "FallIce",
+      "ort": "welle_eis_3",
+      "r": 120,
+      "von": 4418,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Radius 120, Stacheln bis 4,7 s nach der Warnung."
+      }
+     },
+     {
+      "id": "eis_4",
+      "art": "kreis",
+      "mechanik": "FallIce",
+      "ort": "welle_eis_4",
+      "r": 180,
+      "von": 4582,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Radius 180, Stacheln bis 4,7 s nach der Warnung."
+      }
+     },
+     {
+      "id": "eis_5",
+      "art": "kreis",
+      "mechanik": "FallIce",
+      "ort": "welle_eis_5",
+      "r": 60,
+      "von": 4696,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Radius 60, Stacheln bis 4,7 s nach der Warnung."
+      }
+     },
+     {
+      "id": "eis_6",
+      "art": "kreis",
+      "mechanik": "FallIce",
+      "ort": "welle_eis_6",
+      "r": 120,
+      "von": 4864,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Radius 120, Stacheln bis 4,7 s nach der Warnung."
+      }
+     },
+     {
+      "id": "eis_7",
+      "art": "kreis",
+      "mechanik": "FallIce",
+      "ort": "welle_eis_7",
+      "r": 180,
+      "von": 5218,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Radius 180, Stacheln bis 4,7 s nach der Warnung."
+      }
+     },
+     {
+      "id": "eis_8",
+      "art": "kreis",
+      "mechanik": "FallIce",
+      "ort": "welle_eis_8",
+      "r": 60,
+      "von": 5300,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Radius 60, Stacheln bis 4,7 s nach der Warnung."
+      }
+     },
+     {
+      "id": "eis_9",
+      "art": "kreis",
+      "mechanik": "FallIce",
+      "ort": "welle_eis_9",
+      "r": 60,
+      "von": 5380,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Radius 60, Stacheln bis 4,7 s nach der Warnung."
+      }
+     },
+     {
+      "id": "eis_10",
+      "art": "kreis",
+      "mechanik": "FallIce",
+      "ort": "welle_eis_10",
+      "r": 120,
+      "von": 5380,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Radius 120, Stacheln bis 4,7 s nach der Warnung."
+      }
+     },
+     {
+      "id": "eis_11",
+      "art": "kreis",
+      "mechanik": "FallIce",
+      "ort": "welle_eis_11",
+      "r": 120,
+      "von": 5380,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Radius 120, Stacheln bis 4,7 s nach der Warnung."
+      }
+     },
+     {
+      "id": "eis_12",
+      "art": "kreis",
+      "mechanik": "FallIce",
+      "ort": "welle_eis_12",
+      "r": 180,
+      "von": 6102,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Radius 180, Stacheln bis 4,7 s nach der Warnung."
+      }
+     },
+     {
+      "id": "eis_13",
+      "art": "kreis",
+      "mechanik": "FallIce",
+      "ort": "welle_eis_13",
+      "r": 60,
+      "von": 6264,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Radius 60, Stacheln bis 4,7 s nach der Warnung."
+      }
+     },
+     {
+      "id": "eis_14",
+      "art": "kreis",
+      "mechanik": "FallIce",
+      "ort": "welle_eis_14",
+      "r": 180,
+      "von": 6376,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Radius 180, Stacheln bis 4,7 s nach der Warnung."
+      }
+     },
+     {
+      "id": "stabil",
+      "art": "kreis",
+      "an": "du",
+      "r": 90,
+      "farbe": "gelb",
+      "effekt": "stabilitaet",
+      "hinein": true,
+      "legende": "Stability",
+      "von": 400,
+      "bis": 2020,
+      "beispiel": true,
+      "nur_in": [
+       "stabil"
+      ],
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Stability schützt vor dem Hochschleudern."
+      }
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Vom Eis getroffen",
+      "an": "du_ohne",
+      "von": 6050,
+      "beispiel": true,
+      "mechanik": "FallIce",
+      "nur_in": [
+       "ohne"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "bereit",
+      "t": 0,
+      "ansage": "Alle zurück: Welle kommt",
+      "text": "Zähl bis drei, wenn der letzte Spieler zurück ist.",
+      "befehl": "Gib jetzt Stability.",
+      "bild": 1350
+     },
+     {
+      "id": "welle",
+      "t": 2020,
+      "ansage": "Eis fällt vor allem außen",
+      "text": "Achte auf neue orange Kreise unter dir.",
+      "befehl": "Bleib nah am Boss.",
+      "bild": 3400,
+      "nur_in": [
+       "stabil"
+      ]
+     },
+     {
+      "id": "raus",
+      "t": 4600,
+      "ansage": "Kreis unter dir: raus",
+      "text": "Warte gut drei Sekunden, dann sind die Stacheln weg.",
+      "befehl": "Geh neben den Kreis.",
+      "bild": 7200,
+      "nur_in": [
+       "stabil"
+      ]
+     },
+     {
+      "id": "hoch",
+      "t": 2020,
+      "ansage": "Die Welle wirft dich hoch",
+      "text": "Merk dir: In der Luft kannst du nichts tun.",
+      "befehl": "Steh sofort wieder auf.",
+      "bild": 2700,
+      "nur_in": [
+       "ohne"
+      ]
+     },
+     {
+      "id": "getroffen",
+      "t": 4600,
+      "ansage": "Du bleibst im Kreis stehen",
+      "text": "Lauf los, solange der Kreis noch orange ist.",
+      "befehl": "Geh neben den Kreis.",
+      "bild": 7000,
+      "nur_in": [
+       "ohne"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "hieb",
+   "name": "Icy Slash: hinter ihn",
+   "karten": [
+    "I.Slash",
+    "I.Slice",
+    "hieb_warnung"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 9800,
+    "zeitachse": {
+     "start": 143000
+    },
+    "ausschnitt": [
+     -1080,
+     440,
+     1100,
+     2620
+    ],
+    "varianten": [
+     {
+      "id": "hinten",
+      "art": "richtig",
+      "name": "Hinter ihm stehen"
+     },
+     {
+      "id": "vorn",
+      "art": "falsch",
+      "name": "Vor ihm stehen"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Whisper",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mitte_spaeter"
+       }
+      ],
+      "blick": 0
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "nur_in": [
+       "hinten"
+      ],
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "hi_du_1"
+       },
+       {
+        "t": 800,
+        "ort": "hi_du_2"
+       },
+       {
+        "t": 1550,
+        "ort": "hi_du_3"
+       },
+       {
+        "t": 2200,
+        "ort": "hi_du_4"
+       }
+      ]
+     },
+     {
+      "id": "du_vorn",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "nur_in": [
+       "vorn"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "hi_du_vorn"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "warn_1",
+      "art": "kegel",
+      "mechanik": "hieb_warnung",
+      "an": "boss",
+      "richtung": 45,
+      "von": 2676,
+      "bis_wand": true
+     },
+     {
+      "id": "warn_2",
+      "art": "kegel",
+      "mechanik": "hieb_warnung",
+      "an": "boss",
+      "richtung": -45,
+      "von": 5552,
+      "bis_wand": true
+     },
+     {
+      "id": "slash_1",
+      "art": "kegel",
+      "mechanik": "I.Slash",
+      "an": "boss",
+      "richtung": 130,
+      "von": 3032,
+      "bis": 5552,
+      "beispiel": true,
+      "bis_wand": true
+     },
+     {
+      "id": "slash_2",
+      "art": "kegel",
+      "mechanik": "I.Slash",
+      "an": "boss",
+      "richtung": 102,
+      "von": 3110,
+      "bis": 5552,
+      "beispiel": true,
+      "bis_wand": true
+     },
+     {
+      "id": "slash_3",
+      "art": "kegel",
+      "mechanik": "I.Slash",
+      "an": "boss",
+      "richtung": 74,
+      "von": 3198,
+      "bis": 5552,
+      "beispiel": true,
+      "bis_wand": true
+     },
+     {
+      "id": "slash_4",
+      "art": "kegel",
+      "mechanik": "I.Slash",
+      "an": "boss",
+      "richtung": 46,
+      "von": 3276,
+      "bis": 5552,
+      "beispiel": true,
+      "bis_wand": true
+     },
+     {
+      "id": "slash_5",
+      "art": "kegel",
+      "mechanik": "I.Slash",
+      "an": "boss",
+      "richtung": 18,
+      "von": 3354,
+      "bis": 5552,
+      "beispiel": true,
+      "bis_wand": true
+     },
+     {
+      "id": "slash_6",
+      "art": "kegel",
+      "mechanik": "I.Slash",
+      "an": "boss",
+      "richtung": -10,
+      "von": 3430,
+      "bis": 5552,
+      "beispiel": true,
+      "bis_wand": true
+     },
+     {
+      "id": "slash_7",
+      "art": "kegel",
+      "mechanik": "I.Slash",
+      "an": "boss",
+      "richtung": -38,
+      "von": 3510,
+      "bis": 5552,
+      "beispiel": true,
+      "bis_wand": true
+     },
+     {
+      "id": "slice_1",
+      "art": "kegel",
+      "mechanik": "I.Slice",
+      "an": "boss",
+      "richtung": -130,
+      "von": 6030,
+      "bis_wand": true
+     },
+     {
+      "id": "slice_2",
+      "art": "kegel",
+      "mechanik": "I.Slice",
+      "an": "boss",
+      "richtung": -102,
+      "von": 6108,
+      "bis_wand": true
+     },
+     {
+      "id": "slice_3",
+      "art": "kegel",
+      "mechanik": "I.Slice",
+      "an": "boss",
+      "richtung": -74,
+      "von": 6198,
+      "bis_wand": true
+     },
+     {
+      "id": "slice_4",
+      "art": "kegel",
+      "mechanik": "I.Slice",
+      "an": "boss",
+      "richtung": -46,
+      "von": 6274,
+      "bis_wand": true
+     },
+     {
+      "id": "slice_5",
+      "art": "kegel",
+      "mechanik": "I.Slice",
+      "an": "boss",
+      "richtung": -18,
+      "von": 6352,
+      "bis_wand": true
+     },
+     {
+      "id": "slice_6",
+      "art": "kegel",
+      "mechanik": "I.Slice",
+      "an": "boss",
+      "richtung": 10,
+      "von": 6430,
+      "bis_wand": true
+     },
+     {
+      "id": "slice_7",
+      "art": "kegel",
+      "mechanik": "I.Slice",
+      "an": "boss",
+      "richtung": 38,
+      "von": 6508,
+      "bis_wand": true
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Vom Eis getroffen",
+      "an": "du_vorn",
+      "von": 3400,
+      "beispiel": true,
+      "mechanik": "I.Slash",
+      "bis": 6200,
+      "nur_in": [
+       "vorn"
+      ]
+     },
+     {
+      "id": "treffer_2",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Vom Eis getroffen",
+      "an": "du_vorn",
+      "von": 6280,
+      "beispiel": true,
+      "mechanik": "I.Slice",
+      "nur_in": [
+       "vorn"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "hin",
+      "t": 0,
+      "ansage": "Ketten sind das Signal",
+      "text": "Zweieinhalb Sekunden nach den Ketten kommt der erste Hieb.",
+      "befehl": "Geh jetzt schon hinter ihn.",
+      "bild": 2300,
+      "nur_in": [
+       "hinten"
+      ]
+     },
+     {
+      "id": "slash",
+      "t": 2676,
+      "ansage": "Erster Hieb: linke Seite",
+      "text": "Merk dir: Das Eis deckt vorn und seine linke Seite ab.",
+      "befehl": "Bleib hinter ihm.",
+      "bild": 3410,
+      "nur_in": [
+       "hinten"
+      ]
+     },
+     {
+      "id": "slice",
+      "t": 5552,
+      "ansage": "Zweiter Hieb: rechte Seite",
+      "text": "Jetzt trifft es vorn und seine rechte Seite.",
+      "befehl": "Bleib einfach stehen.",
+      "bild": 6290,
+      "nur_in": [
+       "hinten"
+      ]
+     },
+     {
+      "id": "vorn",
+      "t": 0,
+      "ansage": "Du stehst vor ihm",
+      "text": "Warte nicht auf die Anzeige, sie kommt zu spät.",
+      "befehl": "Lauf hinter ihn.",
+      "bild": 2300,
+      "nur_in": [
+       "vorn"
+      ]
+     },
+     {
+      "id": "getroffen",
+      "t": 2676,
+      "ansage": "Der erste Hieb trifft dich",
+      "text": "Merk dir: Zwischen Anzeige und Eis liegt keine halbe Sekunde.",
+      "befehl": "Geh sofort nach hinten.",
+      "bild": 3415,
+      "nur_in": [
+       "vorn"
+      ]
+     },
+     {
+      "id": "noch_einer",
+      "t": 5552,
+      "ansage": "Der zweite trifft dich auch",
+      "text": "Merk dir: Nur hinter ihm bist du zweimal sicher.",
+      "befehl": "Steh beim nächsten Mal hinten.",
+      "bild": 6290,
+      "nur_in": [
+       "vorn"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "orbs",
+   "name": "Eiskugeln: Lücke suchen",
+   "karten": [
+    "SlitRime.H",
+    "kugel_reihe"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 12000,
+    "zeitachse": {
+     "start": 175000
+    },
+    "ausschnitt": [
+     -1080,
+     480,
+     1000,
+     2560
+    ],
+    "varianten": [
+     {
+      "id": "luecke",
+      "art": "richtig",
+      "name": "Lücke suchen"
+     },
+     {
+      "id": "bahn",
+      "art": "falsch",
+      "name": "In der Bahn stehen"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Whisper",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mitte_spaeter"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q1",
+      "nur_in": [
+       "luecke"
+      ],
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "or_du_1"
+       },
+       {
+        "t": 2200,
+        "ort": "or_du_2"
+       }
+      ]
+     },
+     {
+      "id": "du_bahn",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q1",
+      "nur_in": [
+       "bahn"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "or_nah"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "reihe_1",
+      "art": "geschosse",
+      "mechanik": "kugel_reihe",
+      "an": "boss",
+      "von": 1500,
+      "bis": 7234,
+      "richtung": 0,
+      "beispiel": true,
+      "nur_in": [
+       "luecke"
+      ]
+     },
+     {
+      "id": "reihe_2",
+      "art": "geschosse",
+      "mechanik": "kugel_reihe",
+      "an": "boss",
+      "von": 2436,
+      "bis": 8170,
+      "richtung": 180,
+      "beispiel": true,
+      "stueck": 7,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Jede zweite Reihe hat sieben statt acht Kugeln."
+      }
+     },
+     {
+      "id": "reihe_3",
+      "art": "geschosse",
+      "mechanik": "kugel_reihe",
+      "an": "boss",
+      "von": 3434,
+      "bis": 9168,
+      "richtung": 0,
+      "beispiel": true,
+      "nur_in": [
+       "luecke"
+      ]
+     },
+     {
+      "id": "reihe_4",
+      "art": "geschosse",
+      "mechanik": "kugel_reihe",
+      "an": "boss",
+      "von": 4318,
+      "bis": 10052,
+      "richtung": 180,
+      "beispiel": true,
+      "stueck": 7,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Jede zweite Reihe hat sieben statt acht Kugeln."
+      }
+     },
+     {
+      "id": "reihe_5",
+      "art": "geschosse",
+      "mechanik": "kugel_reihe",
+      "an": "boss",
+      "von": 5268,
+      "bis": 11002,
+      "richtung": 0,
+      "beispiel": true,
+      "nur_in": [
+       "luecke"
+      ]
+     },
+     {
+      "id": "reihe_6",
+      "art": "geschosse",
+      "mechanik": "kugel_reihe",
+      "an": "boss",
+      "von": 6184,
+      "bis": 11918,
+      "richtung": 180,
+      "beispiel": true,
+      "stueck": 7,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Jede zweite Reihe hat sieben statt acht Kugeln."
+      }
+     },
+     {
+      "id": "faecher_1",
+      "art": "geschosse",
+      "mechanik": "kugel_reihe",
+      "an": "boss",
+      "von": 1500,
+      "bis": 7234,
+      "richtung": 180,
+      "breite": 270,
+      "stueck": 7,
+      "beispiel": true,
+      "nur_in": [
+       "bahn"
+      ],
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Sieben der acht Kugeln rollen weiter, die achte trifft dich."
+      }
+     },
+     {
+      "id": "faecher_3",
+      "art": "geschosse",
+      "mechanik": "kugel_reihe",
+      "an": "boss",
+      "von": 3434,
+      "bis": 9168,
+      "richtung": 180,
+      "breite": 270,
+      "stueck": 7,
+      "beispiel": true,
+      "nur_in": [
+       "bahn"
+      ],
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Sieben der acht Kugeln rollen weiter, die achte trifft dich."
+      }
+     },
+     {
+      "id": "faecher_5",
+      "art": "geschosse",
+      "mechanik": "kugel_reihe",
+      "an": "boss",
+      "von": 5268,
+      "bis": 11002,
+      "richtung": 180,
+      "breite": 270,
+      "stueck": 7,
+      "beispiel": true,
+      "nur_in": [
+       "bahn"
+      ],
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Sieben der acht Kugeln rollen weiter, die achte trifft dich."
+      }
+     },
+     {
+      "id": "kugel_1",
+      "art": "geschosse",
+      "mechanik": "kugel_reihe",
+      "an": "boss",
+      "von": 1500,
+      "bis": 2690,
+      "richtung": 0,
+      "stueck": 1,
+      "r_ende": 250,
+      "beispiel": true,
+      "nur_in": [
+       "bahn"
+      ],
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Diese Kugel endet an dem Spieler, den sie berührt."
+      }
+     },
+     {
+      "id": "kugel_3",
+      "art": "geschosse",
+      "mechanik": "kugel_reihe",
+      "an": "boss",
+      "von": 3434,
+      "bis": 4624,
+      "richtung": 0,
+      "stueck": 1,
+      "r_ende": 250,
+      "beispiel": true,
+      "nur_in": [
+       "bahn"
+      ],
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Diese Kugel endet an dem Spieler, den sie berührt."
+      }
+     },
+     {
+      "id": "kugel_5",
+      "art": "geschosse",
+      "mechanik": "kugel_reihe",
+      "an": "boss",
+      "von": 5268,
+      "bis": 6458,
+      "richtung": 0,
+      "stueck": 1,
+      "r_ende": 250,
+      "beispiel": true,
+      "nur_in": [
+       "bahn"
+      ],
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Diese Kugel endet an dem Spieler, den sie berührt."
+      }
+     },
+     {
+      "id": "platz",
+      "art": "ziel",
+      "ort": "or_du_2",
+      "von": 0,
+      "bis": 3000,
+      "nur_in": [
+       "luecke"
+      ]
+     },
+     {
+      "id": "knall",
+      "art": "kreis",
+      "mechanik": "SlitRime.H",
+      "ort": "or_nah",
+      "von": 2690,
+      "nur_in": [
+       "bahn"
+      ]
+     },
+     {
+      "id": "knall_2",
+      "art": "kreis",
+      "mechanik": "SlitRime.H",
+      "ort": "or_nah",
+      "von": 4624,
+      "nur_in": [
+       "bahn"
+      ]
+     },
+     {
+      "id": "knall_3",
+      "art": "kreis",
+      "mechanik": "SlitRime.H",
+      "ort": "or_nah",
+      "von": 6458,
+      "nur_in": [
+       "bahn"
+      ]
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Kugel explodiert",
+      "an": "du_bahn",
+      "von": 2690,
+      "beispiel": true,
+      "nur_in": [
+       "bahn"
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights zeichnet die Explosion im Moment des Treffers."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "weg",
+      "t": 0,
+      "ansage": "Er dreht sich: Kugeln",
+      "text": "Geh weit nach außen, dort sind die Lücken breiter.",
+      "befehl": "Lauf vom Boss weg.",
+      "bild": 2800,
+      "nur_in": [
+       "luecke"
+      ]
+     },
+     {
+      "id": "luecke",
+      "t": 3000,
+      "ansage": "Zwischen den Bahnen stehen",
+      "text": "Lass die Kugeln an dir vorbeirollen, berühr keine.",
+      "befehl": "Bleib in deiner Lücke.",
+      "bild": 5500,
+      "nur_in": [
+       "luecke"
+      ]
+     },
+     {
+      "id": "ruhe",
+      "t": 6100,
+      "ansage": "Weitere Reihen abwarten",
+      "text": "Komm erst zurück, wenn keine Kugel mehr kommt.",
+      "befehl": "Achte weiter auf die Kugeln.",
+      "bild": 8000,
+      "nur_in": [
+       "luecke"
+      ]
+     },
+     {
+      "id": "bahn",
+      "t": 0,
+      "ansage": "Eine Kugel rollt auf dich zu",
+      "text": "Mach Platz, sie ist langsamer als du.",
+      "befehl": "Geh aus der Bahn.",
+      "bild": 2600,
+      "nur_in": [
+       "bahn"
+      ]
+     },
+     {
+      "id": "knall",
+      "t": 2690,
+      "ansage": "Sie explodiert an dir",
+      "text": "Merk dir: Die Explosion trifft auch alle neben dir.",
+      "befehl": "Halt Abstand zu den anderen.",
+      "bild": 3390,
+      "nur_in": [
+       "bahn"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "ohne_szene": []
+}

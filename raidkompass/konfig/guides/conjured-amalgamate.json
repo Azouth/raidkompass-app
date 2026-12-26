@@ -1,0 +1,5087 @@
+{
+ "stand": 12,
+ "slug": "conjured-amalgamate",
+ "trigger_ids": [
+  43974,
+  44885
+ ],
+ "nr": 1,
+ "sicherheit": "entwurf",
+ "einleitung": "Zerleg die Arme eines Schrottkolosses und nutz seine Waffen.",
+ "pruefung": {
+  "mess": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "sicht": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "fakten": {
+   "datum": "2026-12-14",
+   "beleg": "eigene Auswertung"
+  }
+ },
+ "spielbuild": {
+  "build": 210914,
+  "datum": "2026-12-06",
+  "quelle": "L3",
+  "hinweis": "Spielstand des genannten Top-Logs. Die Abschnittsmessung kann mehrere Spielstände enthalten."
+ },
+ "quellen": {
+  "Q1": {
+   "titel": "Elite Insights – ConjuredAmalgamate.cs",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidWings/W6/Bosses/ConjuredAmalgamate.cs",
+   "abruf": "2026-12-12"
+  },
+  "Q2": {
+   "titel": "Snow Crows – Conjured Amalgamate",
+   "url": "https://snowcrows.com/guides/raids/mythwright-gambit/conjured-amalgamate",
+   "abruf": "2026-12-12"
+  },
+  "Q3": {
+   "titel": "GuildJen – Raid-Guide",
+   "url": "https://guildjen.com/mythwright-gambit-wing-6-raid-guide/",
+   "abruf": "2026-12-12"
+  },
+  "Q4": {
+   "titel": "Hardstuck – Raid-Guide",
+   "url": "https://hardstuck.gg/gw2/guides/w6-mythwright-gambit/conjured-amalgamate/",
+   "abruf": "2026-12-12"
+  },
+  "Q5": {
+   "titel": "Guild Wars 2 Wiki – Flügelübersicht",
+   "url": "https://wiki.guildwars2.com/wiki/Mythwright_Gambit",
+   "abruf": "2026-12-18"
+  },
+  "Q6": {
+   "titel": "MetaBattle – Raid-Guide",
+   "url": "https://metabattle.com/wiki/Guide:Raid_Wing_6_-_Mythwright_Gambit",
+   "abruf": "2026-12-12"
+  },
+  "Q7": {
+   "titel": "Elite Insights – vermessenes Kartenbild",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/ParserHelpers/Images/LogImages.cs",
+   "abruf": "2026-12-12"
+  },
+  "L2": {
+   "titel": "CM: 1 eigene und 0 Top-Logs, je Abschnitt",
+   "log": "guide-messung/conjured-amalgamate.json",
+   "modus": "cm",
+   "abruf": "2026-12-13"
+  },
+  "L1": {
+   "titel": "NORMAL: 9 eigene und 3 Top-Logs, je Abschnitt",
+   "log": "guide-messung/conjured-amalgamate.json",
+   "modus": "normal",
+   "abruf": "2026-12-13"
+  },
+  "L3": {
+   "titel": "Top-Log (185.0 s), Spielbuild 210914",
+   "log": "dps.report (Log ohne Link)",
+   "modus": "normal",
+   "datum": "2026-12-06",
+   "abruf": "2026-12-13"
+  },
+  "L4": {
+   "titel": "Messung Szenen: 13 Logs und 2 Replays",
+   "log": "guide-messung/conjured-amalgamate-szenen.json",
+   "modus": "normal",
+   "abruf": "2026-12-20"
+  }
+ },
+ "begriffe": [
+  {
+   "wort": "Tank",
+   "erklaerung": "Spieler, der den Gegner bindet und seine Angriffe von der Gruppe weglenkt."
+  },
+  {
+   "wort": "CC",
+   "erklaerung": "Fertigkeiten wie Betäuben oder Umwerfen, mit denen ihr eine Breakbar leert. Im Spieler-Jargon: CC."
+  },
+  {
+   "wort": "Sonderaktion",
+   "erklaerung": "Eine zusätzliche Fertigkeitstaste. Hier erscheint sie nach dem Aufheben eines Schwerts oder Schilds."
+  },
+  {
+   "wort": "Schildschutz",
+   "erklaerung": "Kuppel aus der Sonderaktion des Schild-Trägers. Sie bleibt dort stehen, wo er sie auslöst. Gesammelte Schilde mindern gemeinsam den Schaden des Thunderclaps."
+  },
+  {
+   "wort": "Schwert-Gegner",
+   "erklaerung": "Conjured Greatsword: Gegner, die nach einem Armschlag erscheinen. Wo einer stirbt, bleibt ein grüner Kreis mit einem Schwert und der Sonderaktion."
+  },
+  {
+   "wort": "Schild-Gegner",
+   "erklaerung": "Conjured Shield: kleine Gegner mit reflektierenden Schilden. Brecht ihre Breakbars, um ihnen gefahrlos Schaden zu machen."
+  },
+  {
+   "wort": "Direktschaden",
+   "erklaerung": "Schaden, den eine Fertigkeit direkt beim Treffer verursacht."
+  },
+  {
+   "wort": "Thunderclap",
+   "erklaerung": "Der Boss klatscht beide Hände zusammen, wenn beide Arme da sind: ohne Schildschutz gehen alle down. Das passiert nach drei Armschlägen am Anfang und sofort bei 25 %."
+  },
+  {
+   "wort": "Conjured Warrior",
+   "erklaerung": "Er entsteht, wenn Schild- und Schwert-Gegner zu lange leben und verschmelzen. Er teilt sehr viel Schaden aus. Töte ihn sofort mit CC und Schaden."
+  },
+  {
+   "wort": "Schrottwand",
+   "erklaerung": "Eine Wand aus Schrott, die über die ganze Plattform fegt. Du überstehst sie mit Schildschutz kurz vor dem Treffer. Spieler am Boden tötet sie, hebt Gefallene vorher auf."
+  },
+  {
+   "wort": "Schrottkugel",
+   "erklaerung": "Kugel aus Schrott, die über die Plattform rollt. Trifft sie dich, nimmst du Schaden. Geh ihr aus dem Weg."
+  },
+  {
+   "wort": "Armschlag",
+   "erklaerung": "Der Arm schlägt auf ein ganzes Viertel der Plattform. Weich genau beim Aufschlag aus."
+  },
+  {
+   "wort": "Aegis",
+   "erklaerung": "Ein Boon: Er blockt den nächsten Angriff."
+  },
+  {
+   "wort": "Conjured Amalgamate",
+   "erklaerung": "Ein riesiger Schrottkoloss am Rand der Plattform."
+  },
+  {
+   "wort": "Linker Arm",
+   "erklaerung": "Der Arm unten auf der Karte. Er schlägt zuerst auf ein Viertel."
+  },
+  {
+   "wort": "Rechter Arm",
+   "erklaerung": "Der Arm oben auf der Karte. Er kommt bei 50 %."
+  }
+ ],
+ "arena": {
+  "gelaende": {
+   "art": "prozedural",
+   "stil": "saal",
+   "umgebung": "schatz",
+   "umgebung_legende": "Schatzhaufen"
+  },
+  "rechteck": [
+   -5214,
+   -15180,
+   -2464,
+   -10680
+  ],
+  "r": 2000,
+  "r_quelle": "Q7",
+  "legende": "Norden ist oben, CA steht rechts in der Öffnung der Sichel. Drei Querbalken teilen die Plattform in Viertel. Umrisse zeigen Schildschutz, Warnzeichen gefährliche Angriffe.",
+  "formen": [
+   {
+    "art": "sichel",
+    "quelle": "Q7",
+    "mitte": "mitte",
+    "r": 2150,
+    "r_innen": 900,
+    "von": 90,
+    "bis": 270,
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "kante",
+    "material": "stein",
+    "rand_material": "gold"
+   },
+   {
+    "art": "sichel",
+    "quelle": "Q7",
+    "mitte": "mitte",
+    "r": 1450,
+    "r_innen": 900,
+    "von": 90,
+    "bis": 270,
+    "ebene": "zonen",
+    "muster": "keins",
+    "legende": "Innerer Ring",
+    "material": "stein",
+    "farbe": "braun"
+   },
+   {
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": -3590,
+      "y": -12380
+     },
+     {
+      "x": -4550,
+      "y": -11610
+     },
+     {
+      "x": -4510,
+      "y": -11560
+     },
+     {
+      "x": -3550,
+      "y": -12330
+     }
+    ],
+    "ebene": "zonen",
+    "muster": "keins",
+    "rand": "kante",
+    "quelle": "Q7",
+    "legende": "Querbalken",
+    "material": "metall",
+    "rand_material": "gold"
+   },
+   {
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": -3770,
+      "y": -12960
+     },
+     {
+      "x": -5000,
+      "y": -12960
+     },
+     {
+      "x": -5000,
+      "y": -12900
+     },
+     {
+      "x": -3770,
+      "y": -12900
+     }
+    ],
+    "ebene": "zonen",
+    "muster": "keins",
+    "rand": "kante",
+    "quelle": "Q7",
+    "legende": "Querbalken",
+    "material": "metall",
+    "rand_material": "gold"
+   },
+   {
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": -3490,
+      "y": -13590
+     },
+     {
+      "x": -4380,
+      "y": -14440
+     },
+     {
+      "x": -4430,
+      "y": -14390
+     },
+     {
+      "x": -3540,
+      "y": -13540
+     }
+    ],
+    "ebene": "zonen",
+    "muster": "keins",
+    "rand": "kante",
+    "quelle": "Q7",
+    "legende": "Querbalken",
+    "material": "metall",
+    "rand_material": "gold"
+   }
+  ],
+  "orte": {
+   "mitte": {
+    "x": -2864,
+    "y": -12930,
+    "quelle": "Q7"
+   },
+   "koerper": {
+    "x": -2879,
+    "y": -12914,
+    "quelle": "L1",
+    "messung": "normal/eigen/boss_start/Conjured Amalgamate"
+   },
+   "arm_unten": {
+    "x": -4240,
+    "y": -13354,
+    "quelle": "Q1"
+   },
+   "arm_oben": {
+    "x": -4322,
+    "y": -12617,
+    "quelle": "Q1"
+   },
+   "schwert_oben": {
+    "x": -4200,
+    "y": -11730,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "schwert_unten": {
+    "x": -4210,
+    "y": -13950,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "schild_unten": {
+    "x": -3870,
+    "y": -13980,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "anreise": {
+    "x": -3530,
+    "y": -14590,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "tor": {
+    "x": -3870,
+    "y": -13920,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "muendung": {
+    "x": -3400,
+    "y": -12980,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "warnung": {
+    "x": -4590,
+    "y": -12100,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "gruppe_unten": {
+    "x": -4481,
+    "y": -13335,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 75 %/gruppe"
+   },
+   "rand_armschlag": {
+    "x": -4619,
+    "y": -13324,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "gruppe_burn": {
+    "x": -4103,
+    "y": -12985,
+    "quelle": "L1",
+    "messung": "normal/top/phasen/Burn Phase 1/gruppe"
+   },
+   "gruppe_oben": {
+    "x": -4393,
+    "y": -12872,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Pause nach 50 %/gruppe",
+    "beispiel": true
+   },
+   "gruppe_burn_zwei": {
+    "x": -4130,
+    "y": -12967,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 50 bis 25 %/gruppe"
+   },
+   "gruppe_ende": {
+    "x": -4173,
+    "y": -13000,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 25 bis 0 %/gruppe"
+   },
+   "koerper_cm": {
+    "x": -2879,
+    "y": -12914,
+    "quelle": "L2",
+    "messung": "cm/eigen/boss_start/Conjured Amalgamate"
+   },
+   "unten_cm": {
+    "x": -4472,
+    "y": -13326,
+    "quelle": "L2",
+    "messung": "cm/eigen/phasen/Leben 100 bis 75 %/gruppe",
+    "beispiel": true
+   },
+   "burn_cm": {
+    "x": -4159,
+    "y": -12955,
+    "quelle": "L2",
+    "messung": "cm/eigen/phasen/Leben 75 bis 50 %/gruppe",
+    "beispiel": true
+   },
+   "burn_zwei_cm": {
+    "x": -4131,
+    "y": -12945,
+    "quelle": "L2",
+    "messung": "cm/eigen/phasen/Leben 50 bis 25 %/gruppe",
+    "beispiel": true
+   },
+   "gruppe_oben_cm_beispiel": {
+    "x": -4393,
+    "y": -12872,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "gruppe_ende_cm_beispiel": {
+    "x": -4173,
+    "y": -13000,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "plattform_mitte": {
+    "winkel": 180,
+    "anteil": 0.9,
+    "quelle": "Q7"
+   },
+   "schlag_gruppe": {
+    "x": -4267,
+    "y": -13329,
+    "quelle": "L4",
+    "messung": "armschlag/orte/schlag_gruppe"
+   },
+   "arm_links": {
+    "x": -4240,
+    "y": -13354,
+    "quelle": "L4",
+    "messung": "armschlag/orte/arm_links"
+   },
+   "schlag_du": {
+    "x": -4379,
+    "y": -13366,
+    "quelle": "L4",
+    "messung": "armschlag/orte/schlag_du"
+   },
+   "schwert_du_1": {
+    "x": -4264,
+    "y": -13382,
+    "quelle": "L4",
+    "messung": "aufheben/orte/schwert_du_1"
+   },
+   "schwert_du_2": {
+    "x": -4305,
+    "y": -13356,
+    "quelle": "L4",
+    "messung": "aufheben/orte/schwert_du_2"
+   },
+   "schwert_aufheben": {
+    "x": -4470,
+    "y": -13396,
+    "quelle": "L4",
+    "messung": "aufheben/orte/schwert_aufheben"
+   },
+   "schwert_du_3": {
+    "x": -4221,
+    "y": -13327,
+    "quelle": "L4",
+    "messung": "aufheben/orte/schwert_du_3"
+   },
+   "schwert_du_4": {
+    "x": -4252,
+    "y": -13423,
+    "quelle": "L4",
+    "messung": "aufheben/orte/schwert_du_4"
+   },
+   "schwert_kreis": {
+    "x": -4553,
+    "y": -13413,
+    "quelle": "L4",
+    "messung": "aufheben/orte/schwert_kreis"
+   },
+   "schwert_gegner_1": {
+    "x": -3911,
+    "y": -13507,
+    "quelle": "L4",
+    "messung": "aufheben/orte/schwert_gegner_1"
+   },
+   "schild_du_1": {
+    "x": -4396,
+    "y": -13599,
+    "quelle": "L4",
+    "messung": "aufheben/orte/schild_du_1"
+   },
+   "schild_du_2": {
+    "x": -4060,
+    "y": -13598,
+    "quelle": "L4",
+    "messung": "aufheben/orte/schild_du_2"
+   },
+   "schild_du_3": {
+    "x": -4229,
+    "y": -13531,
+    "quelle": "L4",
+    "messung": "aufheben/orte/schild_du_3"
+   },
+   "schild_du_4": {
+    "x": -4242,
+    "y": -13333,
+    "quelle": "L4",
+    "messung": "aufheben/orte/schild_du_4"
+   },
+   "schild_du_5": {
+    "x": -4222,
+    "y": -13215,
+    "quelle": "L4",
+    "messung": "aufheben/orte/schild_du_5"
+   },
+   "schild_aufheben": {
+    "x": -4313,
+    "y": -13148,
+    "quelle": "L4",
+    "messung": "aufheben/orte/schild_aufheben"
+   },
+   "schild_du_6": {
+    "x": -4364,
+    "y": -13140,
+    "quelle": "L4",
+    "messung": "aufheben/orte/schild_du_6"
+   },
+   "schild_kreis": {
+    "x": -4434,
+    "y": -13207,
+    "quelle": "L4",
+    "messung": "aufheben/orte/schild_kreis"
+   },
+   "schild_gegner_1": {
+    "x": -4609,
+    "y": -13678,
+    "quelle": "L4",
+    "messung": "aufheben/orte/schild_gegner_1"
+   },
+   "schild_gegner_2": {
+    "x": -4434,
+    "y": -13207,
+    "quelle": "L4",
+    "messung": "aufheben/orte/schild_gegner_2"
+   },
+   "schild_gegner_3": {
+    "x": -4079,
+    "y": -13574,
+    "quelle": "L4",
+    "messung": "aufheben/orte/schild_gegner_3"
+   },
+   "schwertkugel_1": {
+    "x": -3897,
+    "y": -11948,
+    "quelle": "L4",
+    "messung": "kugeln/orte/schwertkugel_1"
+   },
+   "schwertkugel_2": {
+    "x": -4084,
+    "y": -12241,
+    "quelle": "L4",
+    "messung": "kugeln/orte/schwertkugel_2"
+   },
+   "schwertkugel_3": {
+    "x": -4263,
+    "y": -12434,
+    "quelle": "L4",
+    "messung": "kugeln/orte/schwertkugel_3"
+   },
+   "schwertkugel_4": {
+    "x": -4366,
+    "y": -12627,
+    "quelle": "L4",
+    "messung": "kugeln/orte/schwertkugel_4"
+   },
+   "schwertkugel_5": {
+    "x": -4383,
+    "y": -12847,
+    "quelle": "L4",
+    "messung": "kugeln/orte/schwertkugel_5"
+   },
+   "schwertkugel_6": {
+    "x": -4243,
+    "y": -13077,
+    "quelle": "L4",
+    "messung": "kugeln/orte/schwertkugel_6"
+   },
+   "schwertkugel_7": {
+    "x": -4132,
+    "y": -13249,
+    "quelle": "L4",
+    "messung": "kugeln/orte/schwertkugel_7"
+   },
+   "schwertkugel_8": {
+    "x": -4071,
+    "y": -13583,
+    "quelle": "L4",
+    "messung": "kugeln/orte/schwertkugel_8"
+   },
+   "schwertkugel_9": {
+    "x": -3959,
+    "y": -13813,
+    "quelle": "L4",
+    "messung": "kugeln/orte/schwertkugel_9"
+   },
+   "schwertkugel_10": {
+    "x": -3780,
+    "y": -14011,
+    "quelle": "L4",
+    "messung": "kugeln/orte/schwertkugel_10"
+   },
+   "schwertkugel_11": {
+    "x": -3634,
+    "y": -14046,
+    "quelle": "L4",
+    "messung": "kugeln/orte/schwertkugel_11"
+   },
+   "schwertkugel_12": {
+    "x": -3749,
+    "y": -13750,
+    "quelle": "L4",
+    "messung": "kugeln/orte/schwertkugel_12"
+   },
+   "schwertkugel_13": {
+    "x": -3881,
+    "y": -13589,
+    "quelle": "L4",
+    "messung": "kugeln/orte/schwertkugel_13"
+   },
+   "schwertkugel_14": {
+    "x": -4134,
+    "y": -13494,
+    "quelle": "L4",
+    "messung": "kugeln/orte/schwertkugel_14"
+   },
+   "schwertkugel_15": {
+    "x": -4284,
+    "y": -13430,
+    "quelle": "L4",
+    "messung": "kugeln/orte/schwertkugel_15"
+   },
+   "schildkugel_1": {
+    "x": -3673,
+    "y": -13592,
+    "quelle": "L4",
+    "messung": "kugeln/orte/schildkugel_1"
+   },
+   "schildkugel_2": {
+    "x": -4076,
+    "y": -13887,
+    "quelle": "L4",
+    "messung": "kugeln/orte/schildkugel_2"
+   },
+   "schildkugel_3": {
+    "x": -4226,
+    "y": -13684,
+    "quelle": "L4",
+    "messung": "kugeln/orte/schildkugel_3"
+   },
+   "schildkugel_4": {
+    "x": -3960,
+    "y": -13233,
+    "quelle": "L4",
+    "messung": "kugeln/orte/schildkugel_4"
+   },
+   "schildkugel_5": {
+    "x": -4237,
+    "y": -13076,
+    "quelle": "L4",
+    "messung": "kugeln/orte/schildkugel_5"
+   },
+   "schildkugel_6": {
+    "x": -4275,
+    "y": -12857,
+    "quelle": "L4",
+    "messung": "kugeln/orte/schildkugel_6"
+   },
+   "schildkugel_7": {
+    "x": -4231,
+    "y": -12614,
+    "quelle": "L4",
+    "messung": "kugeln/orte/schildkugel_7"
+   },
+   "schildkugel_8": {
+    "x": -4191,
+    "y": -12495,
+    "quelle": "L4",
+    "messung": "kugeln/orte/schildkugel_8"
+   },
+   "schildkugel_9": {
+    "x": -3939,
+    "y": -12412,
+    "quelle": "L4",
+    "messung": "kugeln/orte/schildkugel_9"
+   },
+   "schildkugel_10": {
+    "x": -3821,
+    "y": -12252,
+    "quelle": "L4",
+    "messung": "kugeln/orte/schildkugel_10"
+   },
+   "schildkugel_12": {
+    "x": -3738,
+    "y": -12231,
+    "quelle": "L4",
+    "messung": "kugeln/orte/schildkugel_12"
+   },
+   "schildkugel_13": {
+    "x": -3942,
+    "y": -12298,
+    "quelle": "L4",
+    "messung": "kugeln/orte/schildkugel_13"
+   },
+   "schildkugel_14": {
+    "x": -4127,
+    "y": -12414,
+    "quelle": "L4",
+    "messung": "kugeln/orte/schildkugel_14"
+   },
+   "schildkugel_15": {
+    "x": -4185,
+    "y": -12733,
+    "quelle": "L4",
+    "messung": "kugeln/orte/schildkugel_15"
+   },
+   "kugeln_gruppe": {
+    "x": -4003,
+    "y": -12986,
+    "quelle": "L4",
+    "messung": "kugeln/orte/kugeln_gruppe"
+   },
+   "schwertfaenger_start": {
+    "x": -4335,
+    "y": -13259,
+    "quelle": "L4",
+    "messung": "kugeln/orte/schwertfaenger_start"
+   },
+   "schwertfaenger_anlauf": {
+    "x": -4072,
+    "y": -12703,
+    "quelle": "L4",
+    "messung": "kugeln/orte/schwertfaenger_anlauf"
+   },
+   "schwertfaenger_ende": {
+    "x": -4285,
+    "y": -13224,
+    "quelle": "L4",
+    "messung": "kugeln/orte/schwertfaenger_ende"
+   },
+   "schildfaenger_start": {
+    "x": -3968,
+    "y": -13569,
+    "quelle": "L4",
+    "messung": "kugeln/orte/schildfaenger_start"
+   },
+   "schildfaenger_anlauf": {
+    "x": -3674,
+    "y": -13834,
+    "quelle": "L4",
+    "messung": "kugeln/orte/schildfaenger_anlauf"
+   },
+   "schildfaenger_ende": {
+    "x": -4106,
+    "y": -12785,
+    "quelle": "L4",
+    "messung": "kugeln/orte/schildfaenger_ende"
+   },
+   "kuppel_gruppe": {
+    "x": -4034,
+    "y": -12963,
+    "quelle": "L4",
+    "messung": "kuppeln/orte/kuppel_gruppe"
+   },
+   "kuppel_1": {
+    "x": -4038,
+    "y": -12940,
+    "quelle": "L4",
+    "messung": "kuppeln/orte/kuppel_1"
+   },
+   "kuppel_2": {
+    "x": -4049,
+    "y": -12968,
+    "quelle": "L4",
+    "messung": "kuppeln/orte/kuppel_2"
+   },
+   "kuppel_du": {
+    "x": -3964,
+    "y": -12939,
+    "quelle": "L4",
+    "messung": "kuppeln/orte/kuppel_du"
+   },
+   "kuppel_aussen": {
+    "x": -4480,
+    "y": -13080,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "schwert_gegner_2": {
+    "x": -4120,
+    "y": -12938,
+    "quelle": "L4",
+    "messung": "aufheben/orte/schwert_gegner_2"
+   },
+   "schwert_gegner_3": {
+    "x": -4741,
+    "y": -13594,
+    "quelle": "L4",
+    "messung": "aufheben/orte/schwert_gegner_3"
+   },
+   "schwertkugel_1_ein": {
+    "x": -4288,
+    "y": -11321,
+    "quelle": "L4",
+    "messung": "kugeln/eintritt/schwertkugel_1_ein"
+   },
+   "schwertkugel_2_ein": {
+    "x": -4655,
+    "y": -11743,
+    "quelle": "L4",
+    "messung": "kugeln/eintritt/schwertkugel_2_ein"
+   },
+   "schwertkugel_3_ein": {
+    "x": -4860,
+    "y": -12132,
+    "quelle": "L4",
+    "messung": "kugeln/eintritt/schwertkugel_3_ein"
+   },
+   "schwertkugel_4_ein": {
+    "x": -4960,
+    "y": -12458,
+    "quelle": "L4",
+    "messung": "kugeln/eintritt/schwertkugel_4_ein"
+   },
+   "schwertkugel_5_ein": {
+    "x": -5008,
+    "y": -12793,
+    "quelle": "L4",
+    "messung": "kugeln/eintritt/schwertkugel_5_ein"
+   },
+   "schwertkugel_6_ein": {
+    "x": -4997,
+    "y": -13184,
+    "quelle": "L4",
+    "messung": "kugeln/eintritt/schwertkugel_6_ein"
+   },
+   "schwertkugel_8_ein": {
+    "x": -4682,
+    "y": -14077,
+    "quelle": "L4",
+    "messung": "kugeln/eintritt/schwertkugel_8_ein"
+   },
+   "schwertkugel_9_ein": {
+    "x": -4424,
+    "y": -14409,
+    "quelle": "L4",
+    "messung": "kugeln/eintritt/schwertkugel_9_ein"
+   },
+   "schwertkugel_10_ein": {
+    "x": -4097,
+    "y": -14689,
+    "quelle": "L4",
+    "messung": "kugeln/eintritt/schwertkugel_10_ein"
+   },
+   "schwertkugel_11_ein": {
+    "x": -3887,
+    "y": -14820,
+    "quelle": "L4",
+    "messung": "kugeln/eintritt/schwertkugel_11_ein"
+   },
+   "schwertkugel_13_ein": {
+    "x": -4532,
+    "y": -14284,
+    "quelle": "L4",
+    "messung": "kugeln/eintritt/schwertkugel_13_ein"
+   },
+   "schwertkugel_14_ein": {
+    "x": -4776,
+    "y": -13913,
+    "quelle": "L4",
+    "messung": "kugeln/eintritt/schwertkugel_14_ein"
+   },
+   "schwertkugel_15_ein": {
+    "x": -4865,
+    "y": -13713,
+    "quelle": "L4",
+    "messung": "kugeln/eintritt/schwertkugel_15_ein"
+   },
+   "schildkugel_2_ein": {
+    "x": -4470,
+    "y": -14357,
+    "quelle": "L4",
+    "messung": "kugeln/eintritt/schildkugel_2_ein"
+   },
+   "schildkugel_3_ein": {
+    "x": -4698,
+    "y": -14052,
+    "quelle": "L4",
+    "messung": "kugeln/eintritt/schildkugel_3_ein"
+   },
+   "schildkugel_5_ein": {
+    "x": -4998,
+    "y": -13184,
+    "quelle": "L4",
+    "messung": "kugeln/eintritt/schildkugel_5_ein"
+   },
+   "schildkugel_6_ein": {
+    "x": -5008,
+    "y": -12793,
+    "quelle": "L4",
+    "messung": "kugeln/eintritt/schildkugel_6_ein"
+   },
+   "schildkugel_7_ein": {
+    "x": -4938,
+    "y": -12370,
+    "quelle": "L4",
+    "messung": "kugeln/eintritt/schildkugel_7_ein"
+   },
+   "schildkugel_8_ein": {
+    "x": -4871,
+    "y": -12164,
+    "quelle": "L4",
+    "messung": "kugeln/eintritt/schildkugel_8_ein"
+   },
+   "schildkugel_9_ein": {
+    "x": -4691,
+    "y": -11802,
+    "quelle": "L4",
+    "messung": "kugeln/eintritt/schildkugel_9_ein"
+   },
+   "schildkugel_10_ein": {
+    "x": -4434,
+    "y": -11463,
+    "quelle": "L4",
+    "messung": "kugeln/eintritt/schildkugel_10_ein"
+   },
+   "schildkugel_12_ein": {
+    "x": -4313,
+    "y": -11345,
+    "quelle": "L4",
+    "messung": "kugeln/eintritt/schildkugel_12_ein"
+   },
+   "schildkugel_13_ein": {
+    "x": -4598,
+    "y": -11663,
+    "quelle": "L4",
+    "messung": "kugeln/eintritt/schildkugel_13_ein"
+   },
+   "schildkugel_14_ein": {
+    "x": -4798,
+    "y": -11995,
+    "quelle": "L4",
+    "messung": "kugeln/eintritt/schildkugel_14_ein"
+   },
+   "schildkugel_15_ein": {
+    "x": -4979,
+    "y": -12548,
+    "quelle": "L4",
+    "messung": "kugeln/eintritt/schildkugel_15_ein"
+   },
+   "ck_lila_1": {
+    "x": -4159,
+    "y": -11582,
+    "quelle": "L4",
+    "messung": "kugeln/lila_beispiele/orte/lila_1",
+    "beispiel": true
+   },
+   "ck_lila_2": {
+    "x": -4565,
+    "y": -12168,
+    "quelle": "L4",
+    "messung": "kugeln/lila_beispiele/orte/lila_2",
+    "beispiel": true
+   },
+   "ck_lila_3": {
+    "x": -4681,
+    "y": -13478,
+    "quelle": "L4",
+    "messung": "kugeln/lila_beispiele/orte/lila_3",
+    "beispiel": true
+   },
+   "ck_lila_4": {
+    "x": -4116,
+    "y": -14332,
+    "quelle": "L4",
+    "messung": "kugeln/lila_beispiele/orte/lila_4",
+    "beispiel": true
+   },
+   "wand_90": {
+    "x": -2864,
+    "y": -10930,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "wand_135": {
+    "x": -4278,
+    "y": -11516,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "wand_180": {
+    "x": -4864,
+    "y": -12930,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "wand_225": {
+    "x": -4278,
+    "y": -14344,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "wand_270": {
+    "x": -2864,
+    "y": -14930,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "schildkugel_11_ein": {
+    "x": -3926,
+    "y": -11062,
+    "quelle": "L4",
+    "messung": "kugeln/eintritt/schildkugel_11_ein"
+   },
+   "schildkugel_11": {
+    "x": -3481,
+    "y": -12352,
+    "quelle": "L4",
+    "messung": "kugeln/schild/10"
+   }
+  },
+  "orientierung": {
+   "merkpunkte": [
+    {
+     "ort": "plattform_mitte",
+     "text": "Mitte der Sichel",
+     "quelle": "Q7"
+    }
+   ]
+  }
+ },
+ "rollen": [
+  {
+   "id": "dps",
+   "name": "DPS",
+   "kurz": "Mach Schaden und spiel die Mechaniken."
+  },
+  {
+   "id": "tank",
+   "name": "Tank",
+   "kurz": "Halt die Angriffe von der Gruppe fern."
+  },
+  {
+   "id": "heiler",
+   "name": "Heiler",
+   "kurz": "Halt die Gruppe am Leben."
+  },
+  {
+   "id": "schwert",
+   "name": "Schwert-Träger",
+   "kurz": "Sammle Schwerter auf und setz sie ein.",
+   "ueber": "dps",
+   "aufgabe": "sword_collect"
+  },
+  {
+   "id": "schild",
+   "name": "Schild-Träger",
+   "kurz": "Sammle Schilde und fang den Thunderclap ab.",
+   "ueber": "heiler",
+   "aufgabe": "shield_collect"
+  }
+ ],
+ "modi": {
+  "normal": {
+   "enrage_s": 480,
+   "quelle": "Q5"
+  },
+  "cm": {
+   "enrage_s": 480,
+   "quelle": "Q5",
+   "unterschiede": [
+    "Die Arme bleiben laut GuildJen kürzer unten und hinterlassen mehr Waffen.",
+    "Ist der Körper erstmals offen, zielt ein Lichtstrahl auf einen Spieler."
+   ]
+  }
+ },
+ "schritte": [
+  {
+   "id": "zugang",
+   "titel": "Über die Lücke zur Sichel",
+   "hp": "vor dem ersten Treffer",
+   "ei_phasen": [],
+   "mechaniken": [],
+   "was": "Die Gruppe springt über die Lücke und teilt die Waffen auf.",
+   "szenen": {
+    "dps": {
+     "satz": "Spring mit dem Reittier über die Lücke. Warte am Zugang, bis alle bereit sind.",
+     "kurz": "Spring mit dem Reittier über die Lücke, warte auf alle.",
+     "objekte": [
+      {
+       "art": "marker",
+       "zeichen": "kreis",
+       "ort": "tor",
+       "text": "Zugang"
+      },
+      {
+       "art": "du",
+       "ort": "anreise"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Warte am Zugang, bis alle drüben sind. Geh dann mit der Gruppe ins untere Viertel.",
+     "kurz": "Warte am Zugang, geh dann mit allen ins untere Viertel."
+    },
+    "heiler": {
+     "satz": "Warte am Zugang, bis alle die Lücke überquert haben.",
+     "kurz": "Warte am Zugang auf alle."
+    },
+    "schwert": {
+     "satz": "Sprich vor dem Start ab, wer Schwerter sammelt. Pro Seite reichen ein bis zwei Spieler.",
+     "kurz": "Sprich vor dem Start ab, wer Schwerter sammelt."
+    },
+    "schild": {
+     "satz": "Sprich vor dem Start ab, wer Schilde sammelt. Mit dem Schildschutz überlebt die Gruppe den Thunderclap.",
+     "kurz": "Sprich vor dem Start ab, wer Schilde sammelt."
+    }
+   },
+   "alles": {
+    "satz": "Sammelt euch am Zugang und teilt die Waffen auf.",
+    "objekte": [
+     {
+      "art": "gruppe",
+      "ort": "tor",
+      "text": "Alle Rollen am Zugang"
+     }
+    ]
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal"
+    }
+   },
+   "ausschnitt": [
+    -5214,
+    -15180,
+    -2464,
+    -12700
+   ]
+  },
+  {
+   "id": "linker_arm",
+   "titel": "Linken Arm im Viertel zerlegen",
+   "hp": "zu Kampfbeginn",
+   "ei_phasen": [
+    "Left Arm Phase 1"
+   ],
+   "mechaniken": [
+    "Arm Slam",
+    "Tremor",
+    "Sword.C",
+    "Shield.C"
+   ],
+   "was": "Der linke Arm schlägt ins untere Viertel und lässt Waffen fallen.",
+   "szenen": {
+    "dps": {
+     "satz": "Weich dem Armschlag aus. Geh an den Arm, sobald er im unteren Viertel liegt. Holt der Boss mit beiden Händen aus, geh in den Schildschutz.",
+     "kurz": "Weich dem Armschlag aus, geh an den Arm.",
+     "objekte": [
+      {
+       "art": "bodenfeld",
+       "ort": "arm_unten",
+       "r": 350,
+       "mechanik": "Arm Slam",
+       "text": "Armschlag: ausweichen",
+       "boden": "warnung"
+      },
+      {
+       "art": "kugel",
+       "ort": "schwert_unten",
+       "mechanik": "Sword.C",
+       "text": "Schwert: Träger hebt auf"
+      },
+      {
+       "art": "add",
+       "ort": "arm_unten",
+       "text": "Linker Arm",
+       "silhouette": "konstrukt"
+      },
+      {
+       "art": "du",
+       "ort": "rand_armschlag"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Bleib mit der Gruppe im unteren Viertel. Zieh Schwert- und Schild-Gegner zusammen.",
+     "kurz": "Bleib im unteren Viertel, zieh die Gegner zusammen."
+    },
+    "heiler": {
+     "satz": "Gib Stability oder Aegis gegen den Armschlag. Heil weiter, wenn alle am Arm stehen.",
+     "kurz": "Gib Stability oder Aegis, heil weiter."
+    },
+    "schwert": {
+     "satz": "Heb Schwerter am niedergeschlagenen Arm auf. Setz sie mit der Sonderaktion gegen den Arm ein.",
+     "kurz": "Heb Schwerter auf, setz die Sonderaktion ein.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "arm_unten",
+       "text": "Linker Arm",
+       "silhouette": "konstrukt"
+      },
+      {
+       "art": "du",
+       "ort": "schwert_unten"
+      }
+     ]
+    },
+    "schild": {
+     "satz": "Heb Schilde unten auf. Halte den Schildschutz für den Thunderclap bereit.",
+     "kurz": "Heb Schilde auf, spar den Schildschutz für den Thunderclap.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "arm_unten",
+       "text": "Linker Arm",
+       "silhouette": "konstrukt"
+      },
+      {
+       "art": "du",
+       "ort": "schild_unten"
+      }
+     ]
+    }
+   },
+   "alles": {
+    "satz": "Mach Schaden auf den Arm, sobald er liegt. Schwert- und Schild-Träger sammeln die Waffen.",
+    "objekte": [
+     {
+      "art": "bodenfeld",
+      "ort": "arm_unten",
+      "r": 350,
+      "mechanik": "Arm Slam",
+      "text": "Armschlag: ausweichen",
+      "boden": "warnung"
+     },
+     {
+      "art": "kugel",
+      "ort": "schwert_unten",
+      "mechanik": "Sword.C",
+      "text": "Schwert: Träger hebt auf"
+     },
+     {
+      "art": "add",
+      "ort": "arm_unten",
+      "text": "Linker Arm",
+      "silhouette": "konstrukt"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_unten",
+      "text": "DPS, Tank und Heiler"
+     },
+     {
+      "art": "spieler",
+      "ort": "schwert_unten",
+      "text": "Schwert-Träger"
+     },
+     {
+      "art": "spieler",
+      "ort": "schild_unten",
+      "text": "Schild-Träger"
+     }
+    ]
+   },
+   "hp_bereich": [
+    100,
+    100
+   ],
+   "abschnitte": [
+    "Leben 100 bis 75 %"
+   ],
+   "modi": {
+    "cm": {
+     "was": "Der linke Arm schlägt ins untere Viertel und lässt Waffen fallen.",
+     "szenen": {
+      "dps": {
+       "satz": "Weich dem Armschlag aus. Geh an den Arm, sobald er im unteren Viertel liegt. Holt der Boss mit beiden Händen aus, geh in den Schildschutz.",
+       "kurz": "Weich dem Armschlag aus, geh an den Arm.",
+       "objekte": [
+        {
+         "art": "add",
+         "ort": "arm_unten",
+         "text": "Linker Arm",
+         "silhouette": "konstrukt"
+        },
+        {
+         "art": "du",
+         "ort": "unten_cm"
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Bleib mit der Gruppe im unteren Viertel. Zieh Schwert- und Schild-Gegner zusammen.",
+       "kurz": "Bleib im unteren Viertel, zieh die Gegner zusammen."
+      },
+      "heiler": {
+       "satz": "Gib Stability oder Aegis gegen den Armschlag. Heil weiter, wenn alle am Arm stehen.",
+       "kurz": "Gib Stability oder Aegis, heil weiter."
+      },
+      "schwert": {
+       "satz": "Heb Schwerter am niedergeschlagenen Arm auf. Setz sie mit der Sonderaktion gegen den Arm ein.",
+       "kurz": "Heb Schwerter auf, setz die Sonderaktion ein.",
+       "objekte": [
+        {
+         "art": "add",
+         "ort": "arm_unten",
+         "text": "Linker Arm",
+         "silhouette": "konstrukt"
+        },
+        {
+         "art": "du",
+         "ort": "schwert_unten"
+        }
+       ]
+      },
+      "schild": {
+       "satz": "Heb Schilde unten auf. Halte den Schildschutz für den Thunderclap bereit.",
+       "kurz": "Heb Schilde auf, spar den Schildschutz für den Thunderclap.",
+       "objekte": [
+        {
+         "art": "add",
+         "ort": "arm_unten",
+         "text": "Linker Arm",
+         "silhouette": "konstrukt"
+        },
+        {
+         "art": "du",
+         "ort": "schild_unten"
+        }
+       ]
+      }
+     },
+     "alles": {
+      "satz": "Mach Schaden auf den Arm, sobald er liegt. Schwert- und Schild-Träger sammeln die Waffen.",
+      "objekte": [
+       {
+        "art": "add",
+        "ort": "arm_unten",
+        "text": "Linker Arm",
+        "silhouette": "konstrukt"
+       },
+       {
+        "art": "gruppe",
+        "ort": "unten_cm",
+        "text": "DPS, Tank und Heiler"
+       },
+       {
+        "art": "spieler",
+        "ort": "schwert_unten",
+        "text": "Schwert-Träger"
+       },
+       {
+        "art": "spieler",
+        "ort": "schild_unten",
+        "text": "Schild-Träger"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "koerper_eins",
+   "titel": "Erste Öffnung am Körper",
+   "hp": "100 bis 50 %",
+   "ei_phasen": [
+    "Burn Phase 1"
+   ],
+   "mechaniken": [
+    "Sword.C",
+    "Shield.C",
+    "Sword.Cst",
+    "Shielded",
+    "Balls",
+    "Wall",
+    "Junk",
+    "lichtstrahl"
+   ],
+   "was": "Der Körper liegt offen, Schrottkugeln rollen über die Plattform.",
+   "szenen": {
+    "dps": {
+     "satz": "Mach Schaden auf den offenen Körper, weich den Schrottkugeln aus. Umgibt eine Blase den Boss, hör sofort auf: Sie wirft Schaden zurück.",
+     "kurz": "DPS auf den Körper, weich Schrottkugeln aus, stopp bei Blase.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "koerper"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_burn"
+      },
+      {
+       "art": "kugel",
+       "mechanik": "Balls",
+       "ort": "warnung",
+       "text": "Schrottkugel: ausweichen",
+       "nach": {
+        "x": -4700,
+        "y": -13500
+       }
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Halte Schwert- und Schild-Gegner vom offenen Körper fern. Bleib in Reichweite der Gruppe.",
+     "kurz": "Halte die Gegner vom Körper fern, bleib bei der Gruppe."
+    },
+    "heiler": {
+     "satz": "Heil die Gruppe am offenen Körper. Belebe nach der Schrottwand Gefallene schnell wieder.",
+     "kurz": "Heil am Körper, belebe nach der Schrottwand Gefallene wieder."
+    },
+    "schwert": {
+     "satz": "Fang die Schwertkugeln ab, bevor sie den Boss erreichen. Nutz die Sonderaktion, solange der Körper offen ist.",
+     "kurz": "Fang Schwertkugeln ab, nutz die Sonderaktion.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "koerper"
+      },
+      {
+       "art": "du",
+       "ort": "schwert_oben"
+      }
+     ]
+    },
+    "schild": {
+     "satz": "Fang die Schildkugeln ab, bevor sie den Boss erreichen. Lös den Schildschutz kurz vor der Schrottwand aus.",
+     "kurz": "Fang Schildkugeln ab, lös vor der Schrottwand den Schildschutz aus.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "koerper"
+      },
+      {
+       "art": "du",
+       "ort": "schild_unten"
+      }
+     ]
+    }
+   },
+   "alles": {
+    "satz": "Sammelt euch vor dem Körper und fangt die Schwert- und Schildkugeln ab.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "koerper"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_burn",
+      "text": "DPS, Tank und Heiler"
+     },
+     {
+      "art": "spieler",
+      "ort": "schwert_oben",
+      "text": "Schwert-Träger"
+     },
+     {
+      "art": "spieler",
+      "ort": "schild_unten",
+      "text": "Schild-Träger"
+     }
+    ]
+   },
+   "hp_bereich": [
+    100,
+    50
+   ],
+   "modi": {
+    "cm": {
+     "was": "Der Boss zielt zusätzlich mit einem Lichtstrahl auf einen Spieler.",
+     "szenen": {
+      "dps": {
+       "satz": "Bist du markiert, block die Strahlen der Zepter. Sonst stell dich zwischen Zepter und Markierten. Weich den Schrottkugeln aus.",
+       "kurz": "Block den Strahl oder stell dich dazwischen.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "koerper_cm"
+        },
+        {
+         "art": "du",
+         "ort": "burn_cm"
+        },
+        {
+         "art": "kugel",
+         "mechanik": "Balls",
+         "ort": "warnung",
+         "text": "Schrottkugel: ausweichen",
+         "nach": {
+          "x": -4700,
+          "y": -13500
+         }
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Halte Schwert- und Schild-Gegner vom offenen Körper fern. Bleib in Reichweite der Gruppe.",
+       "kurz": "Halte die Gegner vom Körper fern, bleib bei der Gruppe."
+      },
+      "heiler": {
+       "satz": "Heil den Markierten sofort. Bei 0 Leben stirbt er auf der Stelle.",
+       "kurz": "Heil den Markierten sofort."
+      },
+      "schwert": {
+       "satz": "Fang die Schwertkugeln ab, bevor sie den Boss erreichen. Nutz die Sonderaktion, solange der Körper offen ist.",
+       "kurz": "Fang Schwertkugeln ab, nutz die Sonderaktion.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "koerper_cm"
+        },
+        {
+         "art": "du",
+         "ort": "schwert_oben"
+        }
+       ]
+      },
+      "schild": {
+       "satz": "Fang die Schildkugeln ab, bevor sie den Boss erreichen. Lös den Schildschutz kurz vor der Schrottwand aus.",
+       "kurz": "Fang Schildkugeln ab, lös vor der Schrottwand den Schildschutz aus.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "koerper_cm"
+        },
+        {
+         "art": "du",
+         "ort": "schild_unten"
+        }
+       ]
+      }
+     },
+     "alles": {
+      "satz": "Sammelt euch vor dem Körper und fangt die Schwert- und Schildkugeln ab.",
+      "objekte": [
+       {
+        "art": "boss",
+        "ort": "koerper_cm"
+       },
+       {
+        "art": "gruppe",
+        "ort": "burn_cm",
+        "text": "DPS, Tank und Heiler"
+       },
+       {
+        "art": "spieler",
+        "ort": "schwert_oben",
+        "text": "Schwert-Träger"
+       },
+       {
+        "art": "spieler",
+        "ort": "schild_unten",
+        "text": "Schild-Träger"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "rechter_arm",
+   "titel": "Schild-Gegner und rechter Arm",
+   "hp": "bei 50 %",
+   "ei_phasen": [
+    "Right Arm Phase 1"
+   ],
+   "mechaniken": [
+    "schildwachen",
+    "Arm Slam",
+    "Sword.C",
+    "Shield.C"
+   ],
+   "was": "Schild-Gegner kommen vor dem rechten Arm.",
+   "szenen": {
+    "dps": {
+     "satz": "Brich die Breakbars der Schild-Gegner, töte sie und die Schwert-Gegner schnell. Sonst verschmelzen sie zu einem Conjured Warrior. Greif dann den rechten Arm an.",
+     "kurz": "Brich die Schild-Gegner, töte sie, dann DPS auf den rechten Arm.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "arm_oben",
+       "text": "Rechter Arm",
+       "silhouette": "konstrukt"
+      },
+      {
+       "art": "warnung",
+       "mechanik": "schildwachen",
+       "ort": "warnung",
+       "text": "Schild-Gegner"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_oben"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Zieh die Schild-Gegner zusammen. Brich mit der Gruppe ihre Breakbars.",
+     "kurz": "Zieh Schild-Gegner zusammen, brich ihre Breakbars."
+    },
+    "heiler": {
+     "satz": "Heil die Gruppe bei den gebündelten Schild-Gegnern. Geh dann mit zum Arm.",
+     "kurz": "Heil bei den Schild-Gegnern, geh dann zum Arm."
+    },
+    "schwert": {
+     "satz": "Setz Schwerter gegen den Arm ein. Geh vor dem Thunderclap zum Schild-Träger.",
+     "kurz": "Setz Schwerter am Arm ein, geh vor dem Thunderclap zum Schild-Träger.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "arm_oben",
+       "text": "Rechter Arm",
+       "silhouette": "konstrukt"
+      },
+      {
+       "art": "du",
+       "ort": "schwert_oben"
+      }
+     ]
+    },
+    "schild": {
+     "satz": "Sammle die Schildkugeln beim Armschlag. Halte die Sonderaktion bereit.",
+     "kurz": "Sammle Schildkugeln, halte die Sonderaktion bereit.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "arm_oben",
+       "text": "Rechter Arm",
+       "silhouette": "konstrukt"
+      },
+      {
+       "art": "du",
+       "ort": "schild_unten"
+      }
+     ]
+    }
+   },
+   "alles": {
+    "satz": "Haltet die Gruppe beim Arm zusammen. Schwert- und Schild-Träger übernehmen die Waffen.",
+    "objekte": [
+     {
+      "art": "add",
+      "ort": "arm_oben",
+      "text": "Rechter Arm",
+      "silhouette": "konstrukt"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_oben",
+      "text": "DPS, Tank und Heiler"
+     },
+     {
+      "art": "spieler",
+      "ort": "schwert_oben",
+      "text": "Schwert-Träger"
+     },
+     {
+      "art": "spieler",
+      "ort": "schild_unten",
+      "text": "Schild-Träger"
+     }
+    ]
+   },
+   "hp_bereich": [
+    50,
+    50
+   ],
+   "modi": {
+    "cm": {
+     "was": "Schild-Gegner kommen vor dem rechten Arm.",
+     "szenen": {
+      "dps": {
+       "satz": "Brich die Breakbars der Schild-Gegner, töte sie und die Schwert-Gegner schnell. Sonst verschmelzen sie zu einem Conjured Warrior. Greif dann den rechten Arm an.",
+       "kurz": "Brich die Schild-Gegner, töte sie, dann DPS auf den rechten Arm.",
+       "objekte": [
+        {
+         "art": "add",
+         "ort": "arm_oben",
+         "text": "Rechter Arm",
+         "silhouette": "konstrukt"
+        },
+        {
+         "art": "warnung",
+         "mechanik": "schildwachen",
+         "ort": "warnung",
+         "text": "Schild-Gegner"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_oben_cm_beispiel"
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Zieh die Schild-Gegner zusammen. Brich mit der Gruppe ihre Breakbars.",
+       "kurz": "Zieh Schild-Gegner zusammen, brich ihre Breakbars."
+      },
+      "heiler": {
+       "satz": "Heil die Gruppe bei den gebündelten Schild-Gegnern. Geh dann mit zum Arm.",
+       "kurz": "Heil bei den Schild-Gegnern, geh dann zum Arm."
+      },
+      "schwert": {
+       "satz": "Setz Schwerter gegen den Arm ein. Geh vor dem Thunderclap zum Schild-Träger.",
+       "kurz": "Setz Schwerter am Arm ein, geh vor dem Thunderclap zum Schild-Träger.",
+       "objekte": [
+        {
+         "art": "add",
+         "ort": "arm_oben",
+         "text": "Rechter Arm",
+         "silhouette": "konstrukt"
+        },
+        {
+         "art": "du",
+         "ort": "schwert_oben"
+        }
+       ]
+      },
+      "schild": {
+       "satz": "Sammle die Schildkugeln beim Armschlag. Halte die Sonderaktion bereit.",
+       "kurz": "Sammle Schildkugeln, halte die Sonderaktion bereit.",
+       "objekte": [
+        {
+         "art": "add",
+         "ort": "arm_oben",
+         "text": "Rechter Arm",
+         "silhouette": "konstrukt"
+        },
+        {
+         "art": "du",
+         "ort": "schild_unten"
+        }
+       ]
+      }
+     },
+     "alles": {
+      "satz": "Haltet die Gruppe beim Arm zusammen. Schwert- und Schild-Träger übernehmen die Waffen.",
+      "objekte": [
+       {
+        "art": "add",
+        "ort": "arm_oben",
+        "text": "Rechter Arm",
+        "silhouette": "konstrukt"
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_oben_cm_beispiel",
+        "text": "DPS, Tank und Heiler"
+       },
+       {
+        "art": "spieler",
+        "ort": "schwert_oben",
+        "text": "Schwert-Träger"
+       },
+       {
+        "art": "spieler",
+        "ort": "schild_unten",
+        "text": "Schild-Träger"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "koerper_zwei",
+   "titel": "Zweite Öffnung am Körper",
+   "hp": "50 bis 25 %",
+   "ei_phasen": [
+    "Burn Phase 2"
+   ],
+   "mechaniken": [
+    "Sword.C",
+    "Shield.C",
+    "Sword.Cst",
+    "Shielded",
+    "Balls",
+    "Wall",
+    "Junk",
+    "lichtstrahl"
+   ],
+   "was": "Der Körper liegt offen, Schrottkugeln rollen über die Plattform.",
+   "szenen": {
+    "dps": {
+     "satz": "Mach Schaden auf den offenen Körper, weich den Schrottkugeln aus. Umgibt eine Blase den Boss, hör sofort auf: Sie wirft Schaden zurück.",
+     "kurz": "DPS auf den Körper, weich Schrottkugeln aus, stopp bei Blase.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "koerper"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_burn_zwei"
+      },
+      {
+       "art": "kugel",
+       "mechanik": "Balls",
+       "ort": "warnung",
+       "text": "Schrottkugel: ausweichen",
+       "nach": {
+        "x": -4700,
+        "y": -13500
+       }
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Halte Schwert- und Schild-Gegner vom offenen Körper fern. Bleib in Reichweite der Gruppe.",
+     "kurz": "Halte die Gegner vom Körper fern, bleib bei der Gruppe."
+    },
+    "heiler": {
+     "satz": "Heil die Gruppe am offenen Körper. Belebe nach der Schrottwand Gefallene schnell wieder.",
+     "kurz": "Heil am Körper, belebe nach der Schrottwand Gefallene wieder."
+    },
+    "schwert": {
+     "satz": "Fang die Schwertkugeln ab, bevor sie den Boss erreichen. Nutz die Sonderaktion, solange der Körper offen ist.",
+     "kurz": "Fang Schwertkugeln ab, nutz die Sonderaktion.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "koerper"
+      },
+      {
+       "art": "du",
+       "ort": "schwert_oben"
+      }
+     ]
+    },
+    "schild": {
+     "satz": "Fang die Schildkugeln ab, bevor sie den Boss erreichen. Lös den Schildschutz kurz vor der Schrottwand aus.",
+     "kurz": "Fang Schildkugeln ab, lös vor der Schrottwand den Schildschutz aus.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "koerper"
+      },
+      {
+       "art": "du",
+       "ort": "schild_unten"
+      }
+     ]
+    }
+   },
+   "alles": {
+    "satz": "Sammelt euch vor dem Körper und fangt die Schwert- und Schildkugeln ab.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "koerper"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_burn_zwei",
+      "text": "DPS, Tank und Heiler"
+     },
+     {
+      "art": "spieler",
+      "ort": "schwert_oben",
+      "text": "Schwert-Träger"
+     },
+     {
+      "art": "spieler",
+      "ort": "schild_unten",
+      "text": "Schild-Träger"
+     }
+    ]
+   },
+   "hp_bereich": [
+    50,
+    25
+   ],
+   "modi": {
+    "cm": {
+     "was": "Der Boss zielt zusätzlich mit einem Lichtstrahl auf einen Spieler.",
+     "szenen": {
+      "dps": {
+       "satz": "Bist du markiert, block die Strahlen der Zepter. Sonst stell dich zwischen Zepter und Markierten. Weich den Schrottkugeln aus.",
+       "kurz": "Block den Strahl oder stell dich dazwischen.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "koerper_cm"
+        },
+        {
+         "art": "du",
+         "ort": "burn_zwei_cm"
+        },
+        {
+         "art": "kugel",
+         "mechanik": "Balls",
+         "ort": "warnung",
+         "text": "Schrottkugel: ausweichen",
+         "nach": {
+          "x": -4700,
+          "y": -13500
+         }
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Halte Schwert- und Schild-Gegner vom offenen Körper fern. Bleib in Reichweite der Gruppe.",
+       "kurz": "Halte die Gegner vom Körper fern, bleib bei der Gruppe."
+      },
+      "heiler": {
+       "satz": "Heil den Markierten sofort. Bei 0 Leben stirbt er auf der Stelle.",
+       "kurz": "Heil den Markierten sofort."
+      },
+      "schwert": {
+       "satz": "Fang die Schwertkugeln ab, bevor sie den Boss erreichen. Nutz die Sonderaktion, solange der Körper offen ist.",
+       "kurz": "Fang Schwertkugeln ab, nutz die Sonderaktion.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "koerper_cm"
+        },
+        {
+         "art": "du",
+         "ort": "schwert_oben"
+        }
+       ]
+      },
+      "schild": {
+       "satz": "Fang die Schildkugeln ab, bevor sie den Boss erreichen. Lös den Schildschutz kurz vor der Schrottwand aus.",
+       "kurz": "Fang Schildkugeln ab, lös vor der Schrottwand den Schildschutz aus.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "koerper_cm"
+        },
+        {
+         "art": "du",
+         "ort": "schild_unten"
+        }
+       ]
+      }
+     },
+     "alles": {
+      "satz": "Sammelt euch vor dem Körper und fangt die Schwert- und Schildkugeln ab.",
+      "objekte": [
+       {
+        "art": "boss",
+        "ort": "koerper_cm"
+       },
+       {
+        "art": "gruppe",
+        "ort": "burn_zwei_cm",
+        "text": "DPS, Tank und Heiler"
+       },
+       {
+        "art": "spieler",
+        "ort": "schwert_oben",
+        "text": "Schwert-Träger"
+       },
+       {
+        "art": "spieler",
+        "ort": "schild_unten",
+        "text": "Schild-Träger"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "arme",
+   "titel": "Beide Arme und Thunderclap",
+   "hp": "bei 25 %",
+   "ei_phasen": [
+    "Both Arms Phase 1"
+   ],
+   "mechaniken": [
+    "Arm Slam",
+    "Shield.Cst",
+    "donnerschlag"
+   ],
+   "was": "Bei 25 % kommen beide Arme zurück, sofort folgt ein Thunderclap.",
+   "szenen": {
+    "dps": {
+     "satz": "Geh beim Thunderclap in den Schildschutz. Zerstör danach die Arme.",
+     "kurz": "Geh in den Schildschutz, zerstör die Arme.",
+     "objekte": [
+      {
+       "art": "kreis",
+       "ort": "gruppe_ende",
+       "mechanik": "Shield.Cst",
+       "text": "Schildschutz: hinein"
+      },
+      {
+       "art": "add",
+       "ort": "arm_unten",
+       "text": "Linker Arm",
+       "silhouette": "konstrukt"
+      },
+      {
+       "art": "add",
+       "ort": "arm_oben",
+       "text": "Rechter Arm",
+       "silhouette": "konstrukt"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_ende"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Bündle die Schwert- und Schild-Gegner. Bleib für den Thunderclap im Schildschutz.",
+     "kurz": "Bündle die Gegner, bleib im Schildschutz."
+    },
+    "heiler": {
+     "satz": "Stell dich zum Schild-Träger. Heil nach dem Thunderclap sofort.",
+     "kurz": "Stell dich zum Schild-Träger, heil danach sofort."
+    },
+    "schwert": {
+     "satz": "Setz Schwerter gegen den Arm ein. Geh vor dem Thunderclap zum Schild-Träger.",
+     "kurz": "Setz Schwerter am Arm ein, geh vor dem Thunderclap zum Schild-Träger.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "arm_unten",
+       "text": "Linker Arm",
+       "silhouette": "konstrukt"
+      },
+      {
+       "art": "du",
+       "ort": "schwert_oben"
+      }
+     ]
+    },
+    "schild": {
+     "satz": "Lös den Schildschutz aus, sobald der Boss ausholt.",
+     "kurz": "Lös den Schildschutz aus, wenn der Boss ausholt.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "arm_unten",
+       "text": "Linker Arm",
+       "silhouette": "konstrukt"
+      },
+      {
+       "art": "du",
+       "ort": "schild_unten"
+      }
+     ]
+    }
+   },
+   "alles": {
+    "satz": "Haltet die Gruppe beim Arm zusammen. Schwert- und Schild-Träger übernehmen die Waffen.",
+    "objekte": [
+     {
+      "art": "kreis",
+      "ort": "gruppe_ende",
+      "mechanik": "Shield.Cst",
+      "text": "Schildschutz: hinein"
+     },
+     {
+      "art": "add",
+      "ort": "arm_unten",
+      "text": "Linker Arm",
+      "silhouette": "konstrukt"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_ende",
+      "text": "DPS, Tank und Heiler"
+     },
+     {
+      "art": "spieler",
+      "ort": "schwert_oben",
+      "text": "Schwert-Träger"
+     },
+     {
+      "art": "spieler",
+      "ort": "schild_unten",
+      "text": "Schild-Träger"
+     }
+    ]
+   },
+   "hp_bereich": [
+    25,
+    25
+   ],
+   "abschnitte": [
+    "Leben 25 bis 0 %"
+   ],
+   "modi": {
+    "cm": {
+     "was": "Bei 25 % kommen beide Arme zurück, sofort folgt ein Thunderclap.",
+     "szenen": {
+      "dps": {
+       "satz": "Geh beim Thunderclap in den Schildschutz. Zerstör danach die Arme.",
+       "kurz": "Geh in den Schildschutz, zerstör die Arme.",
+       "objekte": [
+        {
+         "art": "add",
+         "ort": "arm_unten",
+         "text": "Linker Arm",
+         "silhouette": "konstrukt"
+        },
+        {
+         "art": "add",
+         "ort": "arm_oben",
+         "text": "Rechter Arm",
+         "silhouette": "konstrukt"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_ende_cm_beispiel"
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Bündle die Schwert- und Schild-Gegner. Bleib für den Thunderclap im Schildschutz.",
+       "kurz": "Bündle die Gegner, bleib im Schildschutz."
+      },
+      "heiler": {
+       "satz": "Stell dich zum Schild-Träger. Heil nach dem Thunderclap sofort.",
+       "kurz": "Stell dich zum Schild-Träger, heil danach sofort."
+      },
+      "schwert": {
+       "satz": "Setz Schwerter gegen den Arm ein. Geh vor dem Thunderclap zum Schild-Träger.",
+       "kurz": "Setz Schwerter am Arm ein, geh vor dem Thunderclap zum Schild-Träger.",
+       "objekte": [
+        {
+         "art": "add",
+         "ort": "arm_unten",
+         "text": "Linker Arm",
+         "silhouette": "konstrukt"
+        },
+        {
+         "art": "du",
+         "ort": "schwert_oben"
+        }
+       ]
+      },
+      "schild": {
+       "satz": "Lös den Schildschutz aus, sobald der Boss ausholt.",
+       "kurz": "Lös den Schildschutz aus, wenn der Boss ausholt.",
+       "objekte": [
+        {
+         "art": "add",
+         "ort": "arm_unten",
+         "text": "Linker Arm",
+         "silhouette": "konstrukt"
+        },
+        {
+         "art": "du",
+         "ort": "schild_unten"
+        }
+       ]
+      }
+     },
+     "alles": {
+      "satz": "Haltet die Gruppe beim Arm zusammen. Schwert- und Schild-Träger übernehmen die Waffen.",
+      "objekte": [
+       {
+        "art": "add",
+        "ort": "arm_unten",
+        "text": "Linker Arm",
+        "silhouette": "konstrukt"
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_ende_cm_beispiel",
+        "text": "DPS, Tank und Heiler"
+       },
+       {
+        "art": "spieler",
+        "ort": "schwert_oben",
+        "text": "Schwert-Träger"
+       },
+       {
+        "art": "spieler",
+        "ort": "schild_unten",
+        "text": "Schild-Träger"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "ende",
+   "titel": "Letzte Öffnung am Körper",
+   "hp": "25 bis 0 %",
+   "ei_phasen": [
+    "Burn Phase 3"
+   ],
+   "mechaniken": [
+    "Sword.C",
+    "Shield.C",
+    "Sword.Cst",
+    "Shielded",
+    "Balls",
+    "Wall",
+    "Junk",
+    "lichtstrahl"
+   ],
+   "was": "Der Körper liegt offen, Schrottkugeln rollen über die Plattform.",
+   "szenen": {
+    "dps": {
+     "satz": "Volle DPS auf den Körper. Weich den Schrottkugeln aus und beende den Kampf.",
+     "kurz": "Schaden auf den Körper, weich Schrottkugeln aus.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "koerper"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_ende"
+      },
+      {
+       "art": "kugel",
+       "mechanik": "Balls",
+       "ort": "warnung",
+       "text": "Schrottkugel: ausweichen",
+       "nach": {
+        "x": -4700,
+        "y": -13500
+       }
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Halte Schwert- und Schild-Gegner vom offenen Körper fern. Bleib in Reichweite der Gruppe.",
+     "kurz": "Halte die Gegner vom Körper fern, bleib bei der Gruppe."
+    },
+    "heiler": {
+     "satz": "Heil die Gruppe am offenen Körper. Belebe nach der Schrottwand Gefallene schnell wieder.",
+     "kurz": "Heil am Körper, belebe nach der Schrottwand Gefallene wieder."
+    },
+    "schwert": {
+     "satz": "Fang die Schwertkugeln ab, bevor sie den Boss erreichen. Nutz die Sonderaktion, solange der Körper offen ist.",
+     "kurz": "Fang Schwertkugeln ab, nutz die Sonderaktion.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "koerper"
+      },
+      {
+       "art": "du",
+       "ort": "schwert_oben"
+      }
+     ]
+    },
+    "schild": {
+     "satz": "Fang die Schildkugeln ab, bevor sie den Boss erreichen. Lös den Schildschutz kurz vor der Schrottwand aus.",
+     "kurz": "Fang Schildkugeln ab, lös vor der Schrottwand den Schildschutz aus.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "koerper"
+      },
+      {
+       "art": "du",
+       "ort": "schild_unten"
+      }
+     ]
+    }
+   },
+   "alles": {
+    "satz": "Sammelt euch vor dem Körper und fangt die Schwert- und Schildkugeln ab.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "koerper"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_ende",
+      "text": "DPS, Tank und Heiler"
+     },
+     {
+      "art": "spieler",
+      "ort": "schwert_oben",
+      "text": "Schwert-Träger"
+     },
+     {
+      "art": "spieler",
+      "ort": "schild_unten",
+      "text": "Schild-Träger"
+     }
+    ]
+   },
+   "hp_bereich": [
+    25,
+    0
+   ],
+   "modi": {
+    "cm": {
+     "was": "Der Boss zielt zusätzlich mit einem Lichtstrahl auf einen Spieler.",
+     "szenen": {
+      "dps": {
+       "satz": "Bist du markiert, block die Strahlen der Zepter. Sonst stell dich zwischen Zepter und Markierten. Weich den Schrottkugeln aus.",
+       "kurz": "Block den Strahl oder stell dich dazwischen.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "koerper_cm"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_ende_cm_beispiel"
+        },
+        {
+         "art": "kugel",
+         "mechanik": "Balls",
+         "ort": "warnung",
+         "text": "Schrottkugel: ausweichen",
+         "nach": {
+          "x": -4700,
+          "y": -13500
+         }
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Halte Schwert- und Schild-Gegner vom offenen Körper fern. Bleib in Reichweite der Gruppe.",
+       "kurz": "Halte die Gegner vom Körper fern, bleib bei der Gruppe."
+      },
+      "heiler": {
+       "satz": "Heil den Markierten sofort. Bei 0 Leben stirbt er auf der Stelle.",
+       "kurz": "Heil den Markierten sofort."
+      },
+      "schwert": {
+       "satz": "Fang die Schwertkugeln ab, bevor sie den Boss erreichen. Nutz die Sonderaktion, solange der Körper offen ist.",
+       "kurz": "Fang Schwertkugeln ab, nutz die Sonderaktion.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "koerper_cm"
+        },
+        {
+         "art": "du",
+         "ort": "schwert_oben"
+        }
+       ]
+      },
+      "schild": {
+       "satz": "Fang die Schildkugeln ab, bevor sie den Boss erreichen. Lös den Schildschutz kurz vor der Schrottwand aus.",
+       "kurz": "Fang Schildkugeln ab, lös vor der Schrottwand den Schildschutz aus.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "koerper_cm"
+        },
+        {
+         "art": "du",
+         "ort": "schild_unten"
+        }
+       ]
+      }
+     },
+     "alles": {
+      "satz": "Sammelt euch vor dem Körper und fangt die Schwert- und Schildkugeln ab.",
+      "objekte": [
+       {
+        "art": "boss",
+        "ort": "koerper_cm"
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_ende_cm_beispiel",
+        "text": "DPS, Tank und Heiler"
+       },
+       {
+        "art": "spieler",
+        "ort": "schwert_oben",
+        "text": "Schwert-Träger"
+       },
+       {
+        "art": "spieler",
+        "ort": "schild_unten",
+        "text": "Schild-Träger"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "mechaniken": [
+  {
+   "form": "kugel",
+   "ei_name": "Sword.C",
+   "r": 50,
+   "quelle": "Q1",
+   "farbe": "gruen",
+   "anzahl": {
+    "min": 1,
+    "max": 2
+   },
+   "folge": "Kugeln am Boss stärken ihn oder hüllen ihn in eine Blase.",
+   "zuweisung": "gruppe",
+   "art": "aufgabe",
+   "info": "Ein getöteter Schwert-Gegner hinterlässt einen grünen Kreis mit einer Sonderaktion.",
+   "tun": "Lauf hinein, setz die Sonderaktion am liegenden Arm ein.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Der grüne Kreis liegt dort, wo der Gegner starb; aufgehoben wird in Median 95 Einheiten Abstand (28 Fälle).",
+    "quelle": "L4"
+   },
+   "material": "magie"
+  },
+  {
+   "form": "kugel",
+   "ei_name": "Shield.C",
+   "r": 50,
+   "quelle": "Q1",
+   "farbe": "gruen",
+   "anzahl": {
+    "min": 1,
+    "max": 2
+   },
+   "folge": "Kugeln am Boss stärken ihn oder hüllen ihn in eine Blase.",
+   "zuweisung": "gruppe",
+   "art": "aufgabe",
+   "info": "Ein getöteter Schild-Gegner hinterlässt einen grünen Kreis mit dem Schildschutz.",
+   "tun": "Heb sie auf, lös den Schildschutz vor Schrottwand und Thunderclap aus.",
+   "material": "magie"
+  },
+  {
+   "form": "kreis",
+   "ei_name": "Shield.Cst",
+   "r": 300,
+   "quelle": "Q1",
+   "farbe": "rosa",
+   "art": "sicher",
+   "info": "Der Schildschutz ist eine Kuppel, die alle darin vor dem Thunderclap schützt.",
+   "tun": "Stell dich beim Thunderclap in den Schildschutz eines Schild-Trägers.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Kuppel bleibt an dem Ort stehen, an dem sie ausgelöst wurde, und folgt dem Träger nicht.",
+    "quelle": "Q1"
+   },
+   "zeit": {
+    "lebt": 10000,
+    "quelle": "Q1",
+    "beleg": "Elite Insights zeichnet die Kuppel 10 s am Ort des Auslösers; im Replay 5nCC dauern alle 10 Kuppeln 10,0 s."
+   }
+  },
+  {
+   "form": "kreis",
+   "ei_name": "Shielded",
+   "r": 800,
+   "quelle": "Q1",
+   "farbe": "blau",
+   "art": "wissen",
+   "info": "Schildkugeln am Boss hüllen ihn in eine Blase, die Schaden zurückwirft.",
+   "tun": "Stopp den Schaden, bis ein Schwertschlag die Blase bricht."
+  },
+  {
+   "form": "kugel",
+   "ei_name": "Balls",
+   "r": 50,
+   "quelle": "Q1",
+   "farbe": "lila",
+   "art": "ausweichen",
+   "info": "Schrottkugeln fliegen beim Einsaugen über die Plattform.",
+   "tun": "Weich den Schrottkugeln aus.",
+   "verhalten": {
+    "art": "bewegt",
+    "beleg": "Die violetten Geschosse fliegen geradeaus über die Plattform und folgen niemandem.",
+    "quelle": "Q1"
+   }
+  },
+  {
+   "form": "bodenfeld",
+   "ei_name": "Arm Slam",
+   "farbe": "orange",
+   "art": "ausweichen",
+   "info": "Der Arm trifft ein ganzes Viertel der Plattform und wirft alle um.",
+   "tun": "Weich beim Aufschlag aus oder nutz Stability.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Der linke Arm trifft das Viertel unten Mitte, der rechte das Viertel oben Mitte, jeweils zwischen zwei Querbalken.",
+    "quelle": "L4"
+   },
+   "zeit": {
+    "erstes": 0,
+    "takt": 15600,
+    "quelle": "L4",
+    "beleg": "Armschläge bei 0, 15,6 und 31,2 s (8 Logs, in 2 Logs alle 13,5 s). Danach liegt der Arm 9,2 s (Replay)."
+   }
+  },
+  {
+   "form": "symbol",
+   "ei_name": "Sword.Cst",
+   "art": "aufgabe",
+   "info": "Der Schwertschlag der Sonderaktion bricht auch die Blase am Boss.",
+   "tun": "Greif den Arm an, brich die Blase des Bosses."
+  },
+  {
+   "form": "symbol",
+   "ei_name": "Tremor",
+   "art": "ausweichen",
+   "info": "Beim Armschlag bebt der Boden in allen anderen Vierteln.",
+   "tun": "Weich auch dort beim Aufschlag aus."
+  },
+  {
+   "form": "symbol",
+   "ei_name": "Junk",
+   "art": "ausweichen",
+   "info": "Schrott fällt in Kreisen auf den Boden.",
+   "tun": "Lauf aus den Schrott-Kreisen."
+  },
+  {
+   "form": "strahl",
+   "ei_name": "Wall",
+   "art": "sicher",
+   "info": "Eine Schrottwand fegt vom zerstörten Arm über die ganze Plattform.",
+   "tun": "Geh kurz vor dem Treffer in einen Schildschutz.",
+   "breite": 100,
+   "quelle": "Q5",
+   "verhalten": {
+    "art": "bewegt",
+    "quelle": "Q5",
+    "beleg": "Die Wand dreht in 15 s über die Plattform. Breite und Weg sind geschätzt."
+   }
+  },
+  {
+   "form": "symbol",
+   "ei_name": "Ground",
+   "art": "ausweichen",
+   "info": "Hinter der Schrottwand bleibt aufgerissener Boden zurück.",
+   "tun": "Geh von dem aufgerissenen Boden herunter."
+  },
+  {
+   "form": "symbol",
+   "ei_name": "Augmented Power",
+   "art": "aufgabe",
+   "info": "Eine Schwertkugel erreicht den Boss und stärkt ihn.",
+   "tun": "Fang Schwertkugeln ab, bevor sie den Boss erreichen."
+  },
+  {
+   "form": "symbol",
+   "id": "donnerschlag",
+   "text": {
+    "name": "Thunderclap",
+    "was": "Der Boss klatscht in beide Hände und trifft alle ohne Schildschutz."
+   },
+   "art": "sicher",
+   "info": "Sind beide Arme da, klatscht der Boss und trifft alle ohne Schildschutz.",
+   "tun": "Stell dich in einen Schildschutz."
+  },
+  {
+   "form": "add",
+   "id": "schildwachen",
+   "text": {
+    "name": "Schild-Gegner",
+    "was": "Conjured Shield: kleine Gegner mit Schilden, die Schaden zurückwerfen."
+   },
+   "r": 100,
+   "quelle": "Q1",
+   "farbe": "blau",
+   "art": "cc",
+   "info": "Schild-Gegner werfen deinen Schaden zurück, solange ihr Schild hält.",
+   "tun": "Brich ihre Breakbars, bevor du Schaden machst.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Schild-Gegner erscheinen nach jedem zweiten Armschlag beim liegenden Arm und bleiben stehen.",
+    "quelle": "L4"
+   }
+  },
+  {
+   "form": "strahl",
+   "id": "lichtstrahl",
+   "text": {
+    "name": "Lichtstrahl",
+    "was": "Vier Zepter außerhalb der Arena schießen Strahlen auf einen markierten Spieler."
+   },
+   "art": "aufgabe",
+   "info": "Vier Zepter schießen Strahlen auf einen markierten Spieler.",
+   "tun": "Block den Strahl oder stell dich davor.",
+   "nur_cm": true
+  },
+  {
+   "form": "symbol",
+   "id": "kugeln_einsaugen",
+   "art": "aufgabe",
+   "quelle": "Q5",
+   "text": {
+    "name": "Schrottkugel",
+    "was": "Nach jedem Arm saugt der Boss 20 s lang Kugeln ein."
+   },
+   "info": "Nach einem Arm saugt der Boss grüne und lila Kugeln ein.",
+   "tun": "Fang die grünen Kugeln deiner Art, meide die lila."
+  }
+ ],
+ "unklar": [
+  {
+   "id": "abfallwand-form",
+   "thema": "Form der Schrottwand",
+   "text": "Die genaue Breite der Wand fehlt. Sie startet auf der Seite des zerstörten Arms.",
+   "quellen": [
+    "Q1",
+    "Q2"
+   ],
+   "bezug": [
+    "mechanik:Wall"
+   ]
+  },
+  {
+   "id": "schlagfeld-form",
+   "thema": "Form der Schlagfelder",
+   "text": "Ein Armschlag trifft das ganze Viertel zwischen zwei Querbalken. Das zeigen alle Treffer in 13 Logs. Offen ist nur die Warnung vor dem Aufprall.",
+   "quellen": [
+    "Q1",
+    "Q7",
+    "Q2",
+    "L4"
+   ],
+   "bezug": [
+    "mechanik:Arm Slam"
+   ]
+  },
+  {
+   "id": "cm-strahl",
+   "thema": "Lichtstrahl im CM",
+   "text": "GuildJen beschreibt den Strahl und seine Abstände, das Wiki nennt vier Zepter. EI bestätigt die Markierung, aber liefert dafür keine belastbare Strahlform.",
+   "quellen": [
+    "Q1",
+    "Q3",
+    "Q5"
+   ],
+   "bezug": [
+    "mechanik:lichtstrahl",
+    "modus:cm"
+   ]
+  },
+  {
+   "id": "clap-radius",
+   "thema": "Ausdehnung des Thunderclaps",
+   "text": "Es gibt keine belastbare Angabe zur Reichweite. Der Schildschutz gilt als Gruppenaufgabe.",
+   "quellen": [
+    "Q1",
+    "Q5"
+   ],
+   "bezug": [
+    "mechanik:donnerschlag"
+   ]
+  },
+  {
+   "id": "klatscher-50",
+   "thema": "Zeitpunkt des Thunderclaps",
+   "text": "GuildJen nennt ihn nach drei Armschlägen und bei jedem Nachwachsen der Arme. Hardstuck nennt einen bei 50 %, Wiki und Snow Crows nicht.",
+   "quellen": [
+    "Q3",
+    "Q4",
+    "Q5",
+    "Q2"
+   ],
+   "bezug": [
+    "schritt:rechter_arm",
+    "mechanik:donnerschlag"
+   ]
+  }
+ ],
+ "geplant_gespielt": {
+  "geplant": "Ihr zerlegt nacheinander die Arme, tötet Schild-Gegner und sammelt Waffen.",
+  "quelle": "Q3",
+  "punkte": [
+   {
+    "thema": "Waffen verteilen",
+    "heute": "Eingespielte Gruppen setzen je Seite einen Träger ein. Im Training können Ersatzsammler verpasste Waffen auffangen.",
+    "quelle": "Q3",
+    "sicherheit": "wahrscheinlich"
+   },
+   {
+    "thema": "Schaden am Körper",
+    "heute": "Gruppen mit viel Direktschaden verkürzen die Körperfenster und sehen dadurch weniger Schrottwände.",
+    "quelle": "Q2",
+    "sicherheit": "wahrscheinlich"
+   }
+  ]
+ },
+ "cheese": [
+  {
+   "titel": "Schrottwand vorzeitig beenden",
+   "text": "DPS während der Schrottwand weiter auf den Körper, bis der Armwechsel kommt.",
+   "wer": "Eingespielte Gruppen",
+   "risiko": "Ohne Schildschutz trifft dich die Schrottwand voll.",
+   "voraussetzungen": [
+    "Hoher Direktschaden im ersten Körperfenster",
+    "Schildschutz vor der Schrottwand bereit"
+   ],
+   "ausloeser": "Die Schrottwand setzt ein und der Körper steht kurz vor 50 %.",
+   "abbruch": "Der Wechsel kommt vor der nächsten Schrottwand nicht zustande.",
+   "rueckfall": "Löst vor der Schrottwand den Schildschutz aus. Spielt danach wie im Standard weiter.",
+   "quelle": "Q2"
+  }
+ ],
+ "videos": [
+  {
+   "titel": "W6 Conjured Amalgamate | Druid PoV with commentary (shields)",
+   "kanal": "Casual Elitist",
+   "datum": "2024-01-07",
+   "url": "https://www.youtube.com/watch?v=3JDbMQV7bLQ",
+   "art": "pov",
+   "modus": "normal",
+   "zeitmarke_s": 45
+  },
+  {
+   "titel": "Conjured Amalgamate CM - Power Amalgam - [Dynasty]",
+   "kanal": "Xedes",
+   "datum": "2026-11-11",
+   "url": "https://www.youtube.com/watch?v=WXkPQb2SCYo",
+   "art": "pov",
+   "modus": "cm",
+   "zeitmarke_s": 0
+  }
+ ],
+ "geklaert": [
+  {
+   "id": "sammlerseiten",
+   "text": "Die Videos und Logs trennen Kugelstart und Aufheben. Schilde liegen häufiger unten. Schwerter werden auf beiden Seiten eingesammelt.",
+   "quellen": [
+    "Q2",
+    "Q4",
+    "Q5",
+    "L1"
+   ]
+  }
+ ],
+ "mechanik_liste": [
+  {
+   "id": "armschlag",
+   "name": "Armschlag ausweichen",
+   "karten": [
+    "Arm Slam",
+    "Tremor"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "tank": null,
+     "heiler": null
+    },
+    "schritte": [
+     "linker_arm",
+     "rechter_arm",
+     "arme"
+    ]
+   },
+   "szene": {
+    "zeitachse": {
+     "start": 13000
+    },
+    "dauer": 8000,
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "koerper"
+       }
+      ]
+     },
+     {
+      "id": "arm",
+      "art": "add",
+      "text": "Linker Arm",
+      "weg": [
+       {
+        "t": 3400,
+        "ort": "arm_links"
+       }
+      ],
+      "legende": "Arm",
+      "symbol": "hand"
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "schlag_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "schlag_du"
+       }
+      ],
+      "anzeige": [
+       {
+        "von": 2700,
+        "bis": 3500,
+        "art": "ausweichen",
+        "legende": "Ausweichen"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "schlag",
+      "art": "kegel",
+      "mechanik": "Arm Slam",
+      "an": "boss",
+      "richtung": 202,
+      "breite": 44,
+      "r": 2150,
+      "r_innen": 900,
+      "von": 2600,
+      "bis": 3600,
+      "legende": "Armschlag",
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Arm Slam trifft alle im Viertel zwischen zwei Querbalken. Tremor trifft die anderen Viertel (13 Logs). r ist der Plattformrand. Innen beginnt bei 900 die Grube."
+      }
+     },
+     {
+      "id": "beben_oben",
+      "art": "kegel",
+      "mechanik": "Tremor",
+      "an": "boss",
+      "richtung": 135,
+      "breite": 90,
+      "r": 2150,
+      "r_innen": 900,
+      "von": 2600,
+      "bis": 3600,
+      "farbe": "lila",
+      "legende": "Beben",
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Arm Slam trifft alle im Viertel zwischen zwei Querbalken. Tremor trifft die anderen Viertel (13 Logs). r ist der Plattformrand. Innen beginnt bei 900 die Grube."
+      }
+     },
+     {
+      "id": "beben_unten",
+      "art": "kegel",
+      "mechanik": "Tremor",
+      "an": "boss",
+      "richtung": 247,
+      "breite": 46,
+      "r": 2150,
+      "r_innen": 900,
+      "von": 2600,
+      "bis": 3600,
+      "farbe": "lila",
+      "legende": "Beben",
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Arm Slam trifft alle im Viertel zwischen zwei Querbalken. Tremor trifft die anderen Viertel (13 Logs). r ist der Plattformrand. Innen beginnt bei 900 die Grube."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "arm_kommt",
+      "t": 0,
+      "ansage": "Arm holt aus",
+      "text": "Bleib mit der Gruppe im Viertel unten Mitte.",
+      "befehl": "Stell dich ins Viertel unten Mitte."
+     },
+     {
+      "id": "ausweichen",
+      "t": 2600,
+      "ansage": "Ausweichen",
+      "text": "Weich auf der Stelle genau beim Aufschlag aus, rausgehen klappt nicht.",
+      "befehl": "Weich beim Aufschlag aus.",
+      "bild": 3400
+     },
+     {
+      "id": "arm_liegt",
+      "t": 4400,
+      "ansage": "Arm liegt 9 s",
+      "text": "Greif den Arm an, bis er sich wieder hebt.",
+      "befehl": "Mach Schaden auf den Arm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "schwerter",
+   "name": "Schwerter holen",
+   "karten": [
+    "Sword.C",
+    "Sword.Cst"
+   ],
+   "symbol": "kugel",
+   "zuordnung": {
+    "rollen": {
+     "schwert": null,
+     "dps": null
+    },
+    "schritte": [
+     "linker_arm",
+     "rechter_arm",
+     "arme"
+    ]
+   },
+   "szene": {
+    "zeitachse": {
+     "start": 7000
+    },
+    "dauer": 12400,
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "koerper"
+       }
+      ]
+     },
+     {
+      "id": "arm",
+      "art": "add",
+      "text": "Linker Arm",
+      "weg": [
+       {
+        "t": 9400,
+        "ort": "arm_links"
+       }
+      ],
+      "legende": "Arm",
+      "symbol": "hand"
+     },
+     {
+      "id": "schwert_a",
+      "art": "add",
+      "text": "Schwert",
+      "quelle": "L4",
+      "bis": 4920,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "schwert_kreis"
+       }
+      ],
+      "legende": "Schwert-Gegner",
+      "silhouette": "konstrukt"
+     },
+     {
+      "id": "schwert_b",
+      "art": "add",
+      "text": "Schwert",
+      "quelle": "L4",
+      "bis": 6400,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "schwert_gegner_2"
+       }
+      ],
+      "legende": "Schwert-Gegner",
+      "silhouette": "konstrukt"
+     },
+     {
+      "id": "schwert_1",
+      "art": "add",
+      "text": "Schwert",
+      "weg": [
+       {
+        "t": 2280,
+        "ort": "schwert_gegner_1"
+       }
+      ],
+      "legende": "Schwert-Gegner",
+      "silhouette": "konstrukt"
+     },
+     {
+      "id": "schwert_c",
+      "art": "add",
+      "text": "Schwert",
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 4800,
+        "ort": "schwert_gegner_3"
+       }
+      ],
+      "legende": "Schwert-Gegner",
+      "silhouette": "konstrukt"
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "schlag_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L4",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "schwert_du_1"
+       },
+       {
+        "t": 4500,
+        "ort": "schwert_du_2"
+       },
+       {
+        "t": 5000,
+        "ort": "schwert_aufheben"
+       },
+       {
+        "t": 6500,
+        "ort": "schwert_du_3"
+       },
+       {
+        "t": 8000,
+        "ort": "schwert_du_4"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "kreis",
+      "art": "kreis",
+      "farbe": "gruen",
+      "ort": "schwert_kreis",
+      "r": 150,
+      "von": 4920,
+      "bis": 5440,
+      "legende": "Grüner Kreis",
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Der Gegner starb bei 11,9 s, die Beute ging sofort weg. Aufheben reicht etwa 150 Einheiten weit. Median 95, höchstens 210 in 28 Fällen."
+      },
+      "material": "magie"
+     },
+     {
+      "art": "ziel",
+      "id": "ziel_kreis",
+      "ort": "schwert_kreis",
+      "von": 4920,
+      "bis": 5440,
+      "beispiel": true
+     },
+     {
+      "id": "schwert_b_tot",
+      "art": "marke",
+      "symbol": "erledigt",
+      "legende": "Erledigt",
+      "mechanik": "Sword.C",
+      "an": "schwert_b",
+      "von": 5440,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Replay 5nCC: Der Schwert-Gegner stirbt bei 12,44 s."
+      }
+     },
+     {
+      "id": "schwert_1_tot",
+      "art": "marke",
+      "symbol": "erledigt",
+      "legende": "Erledigt",
+      "mechanik": "Sword.C",
+      "an": "schwert_1",
+      "von": 11830,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Replay 5nCC: Der Schwert-Gegner stirbt bei 18,83 s."
+      }
+     },
+     {
+      "id": "schwert_c_tot",
+      "art": "marke",
+      "symbol": "erledigt",
+      "legende": "Erledigt",
+      "mechanik": "Sword.C",
+      "an": "schwert_c",
+      "von": 11790,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Replay 5nCC: Der Schwert-Gegner stirbt bei 18,79 s."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "gegner",
+      "t": 0,
+      "ansage": "Schwert-Gegner kommen",
+      "text": "Töte die Schwert-Gegner bei der Gruppe.",
+      "bild": 3800,
+      "befehl": "Töte die Schwert-Gegner."
+     },
+     {
+      "id": "aufheben",
+      "t": 3900,
+      "ansage": "Grünen Kreis holen",
+      "text": "Lauf in den grünen Kreis, wo ein Schwert-Gegner starb.",
+      "befehl": "Hol dir den grünen Kreis.",
+      "bild": 5000
+     },
+     {
+      "id": "warten",
+      "t": 5440,
+      "ansage": "Auf den Arm warten",
+      "text": "Warte bei der Gruppe, bis der Arm wieder aufschlägt.",
+      "befehl": "Warte bei der Gruppe.",
+      "bild": 6000
+     },
+     {
+      "id": "schlagen",
+      "t": 9000,
+      "ansage": "Sonderaktion am Arm",
+      "text": "Drück die Sonderaktion am Arm, sobald er liegt.",
+      "bild": 11850,
+      "befehl": "Drück die Sonderaktion am Arm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "schilde",
+   "name": "Schilde holen",
+   "karten": [
+    "Shield.C",
+    "schildwachen"
+   ],
+   "symbol": "kugel",
+   "zuordnung": {
+    "rollen": {
+     "schild": null,
+     "dps": null,
+     "tank": null
+    },
+    "schritte": [
+     "linker_arm",
+     "rechter_arm",
+     "arme"
+    ]
+   },
+   "szene": {
+    "zeitachse": {
+     "start": 15000
+    },
+    "dauer": 10100,
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "koerper"
+       }
+      ]
+     },
+     {
+      "id": "arm",
+      "art": "add",
+      "text": "Linker Arm",
+      "weg": [
+       {
+        "t": 1400,
+        "ort": "arm_links"
+       }
+      ],
+      "legende": "Arm",
+      "symbol": "hand",
+      "groesse": "klein"
+     },
+     {
+      "id": "schild_1",
+      "art": "add",
+      "text": "Schild",
+      "weg": [
+       {
+        "t": 2610,
+        "ort": "schild_gegner_1"
+       }
+      ],
+      "quelle": "L4",
+      "breakbar": {
+       "von": 2713,
+       "bis": 4513,
+       "beleg": {
+        "quelle": "L4",
+        "satz": "Breakbar des Schild-Gegners im Replay 5nCC von 17,713 bis 19,513 s. Danach ist sie gebrochen."
+       }
+      },
+      "legende": "Schild-Gegner",
+      "silhouette": "konstrukt",
+      "groesse": "klein"
+     },
+     {
+      "id": "schild_2",
+      "art": "add",
+      "text": "Schild",
+      "weg": [
+       {
+        "t": 2960,
+        "ort": "schild_gegner_2"
+       }
+      ],
+      "bis": 6980,
+      "quelle": "L4",
+      "breakbar": {
+       "von": 3013,
+       "bis": 4813,
+       "beleg": {
+        "quelle": "L4",
+        "satz": "Breakbar des Schild-Gegners im Replay 5nCC von 18,013 bis 19,813 s. Danach ist sie gebrochen."
+       }
+      },
+      "legende": "Schild-Gegner",
+      "silhouette": "konstrukt",
+      "groesse": "klein"
+     },
+     {
+      "id": "schild_3",
+      "art": "add",
+      "text": "Schild",
+      "weg": [
+       {
+        "t": 4920,
+        "ort": "schild_gegner_3"
+       }
+      ],
+      "quelle": "L4",
+      "breakbar": {
+       "von": 5013,
+       "bis": 6513,
+       "beleg": {
+        "quelle": "L4",
+        "satz": "Breakbar des Schild-Gegners im Replay 5nCC von 20,013 bis 21,513 s. Danach ist sie gebrochen."
+       }
+      },
+      "legende": "Schild-Gegner",
+      "silhouette": "konstrukt",
+      "groesse": "klein"
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "schlag_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L4",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "schild_du_1"
+       },
+       {
+        "t": 1500,
+        "ort": "schild_du_2"
+       },
+       {
+        "t": 3000,
+        "ort": "schild_du_2"
+       },
+       {
+        "t": 4000,
+        "ort": "schild_du_3"
+       },
+       {
+        "t": 5000,
+        "ort": "schild_du_3"
+       },
+       {
+        "t": 5500,
+        "ort": "schild_du_4"
+       },
+       {
+        "t": 6500,
+        "ort": "schild_du_5"
+       },
+       {
+        "t": 7000,
+        "ort": "schild_aufheben"
+       },
+       {
+        "t": 7500,
+        "ort": "schild_du_6"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "blase_1",
+      "art": "kreis",
+      "mechanik": "schildwachen",
+      "an": "schild_1",
+      "von": 2640,
+      "bis": 4410,
+      "legende": "Blase",
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Blase des Schild-Gegners im Replay 5nCC von 17,64 bis 19,41 s."
+      }
+     },
+     {
+      "id": "blase_2",
+      "art": "kreis",
+      "mechanik": "schildwachen",
+      "an": "schild_2",
+      "von": 2990,
+      "bis": 4670,
+      "legende": "Blase",
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Blase des Schild-Gegners im Replay 5nCC von 17,99 bis 19,67 s."
+      }
+     },
+     {
+      "id": "blase_3",
+      "art": "kreis",
+      "mechanik": "schildwachen",
+      "an": "schild_3",
+      "von": 4950,
+      "bis": 6300,
+      "legende": "Blase",
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Blase des Schild-Gegners im Replay 5nCC von 19,95 bis 21,3 s."
+      }
+     },
+     {
+      "id": "schlag",
+      "art": "kegel",
+      "mechanik": "Arm Slam",
+      "an": "boss",
+      "richtung": 202,
+      "breite": 44,
+      "r": 2150,
+      "r_innen": 900,
+      "von": 600,
+      "bis": 1600,
+      "legende": "Armschlag",
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Arm Slam trifft alle im Viertel zwischen zwei Querbalken. Tremor trifft die anderen Viertel (13 Logs). r ist der Plattformrand. Innen beginnt bei 900 die Grube."
+      }
+     },
+     {
+      "id": "beben_oben",
+      "art": "kegel",
+      "mechanik": "Tremor",
+      "an": "boss",
+      "richtung": 135,
+      "breite": 90,
+      "r": 2150,
+      "r_innen": 900,
+      "von": 600,
+      "bis": 1600,
+      "farbe": "lila",
+      "legende": "Beben",
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Arm Slam trifft alle im Viertel zwischen zwei Querbalken. Tremor trifft die anderen Viertel (13 Logs). r ist der Plattformrand. Innen beginnt bei 900 die Grube."
+      }
+     },
+     {
+      "id": "beben_unten",
+      "art": "kegel",
+      "mechanik": "Tremor",
+      "an": "boss",
+      "richtung": 247,
+      "breite": 46,
+      "r": 2150,
+      "r_innen": 900,
+      "von": 600,
+      "bis": 1600,
+      "farbe": "lila",
+      "legende": "Beben",
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Arm Slam trifft alle im Viertel zwischen zwei Querbalken. Tremor trifft die anderen Viertel (13 Logs). r ist der Plattformrand. Innen beginnt bei 900 die Grube."
+      }
+     },
+     {
+      "id": "kreis",
+      "art": "kreis",
+      "farbe": "gruen",
+      "ort": "schild_kreis",
+      "r": 150,
+      "von": 6980,
+      "bis": 7600,
+      "legende": "Grüner Kreis",
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Der Gegner starb bei 22,0 s, die Beute ging sofort weg. Aufheben reicht etwa 150 Einheiten weit. Median 95, höchstens 210 in 28 Fällen."
+      },
+      "material": "magie"
+     },
+     {
+      "art": "ziel",
+      "id": "ziel_kreis",
+      "ort": "schild_kreis",
+      "von": 6980,
+      "bis": 7600,
+      "beispiel": true
+     },
+     {
+      "id": "schild_1_tot",
+      "art": "marke",
+      "symbol": "erledigt",
+      "legende": "Erledigt",
+      "mechanik": "Shield.C",
+      "an": "schild_1",
+      "von": 8780,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Replay 5nCC: Der Schild-Gegner stirbt bei 23,78 s."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "schlag",
+      "t": 0,
+      "ansage": "Arm schlägt auf",
+      "text": "Bleib bei der Gruppe am Arm und weich beim Aufschlag aus.",
+      "befehl": "Weich beim Aufschlag aus."
+     },
+     {
+      "id": "blasen",
+      "t": 2600,
+      "ansage": "Schild-Gegner kommen",
+      "text": "Brich mit CC die blaue Blase der Schild-Gegner.",
+      "befehl": "Brich die blaue Blase mit CC."
+     },
+     {
+      "id": "toeten",
+      "t": 5300,
+      "ansage": "Schild-Gegner töten",
+      "text": "Töte die Schild-Gegner schnell, sonst verschmelzen sie zu Kriegern.",
+      "befehl": "Töte die Schild-Gegner.",
+      "bild": 5400
+     },
+     {
+      "id": "aufheben",
+      "t": 6980,
+      "ansage": "Grünen Kreis holen",
+      "text": "Lauf in den grünen Kreis, dann hast du den Schildschutz.",
+      "befehl": "Hol dir den grünen Kreis."
+     },
+     {
+      "id": "rest",
+      "t": 8500,
+      "bild": 8800,
+      "ansage": "Übrige Schild-Gegner",
+      "text": "Töte danach die übrigen Schild-Gegner bei der Gruppe.",
+      "befehl": "Töte die übrigen Schild-Gegner."
+     }
+    ],
+    "ausschnitt": [
+     -4850,
+     -13900,
+     -2700,
+     -12950
+    ]
+   }
+  },
+  {
+   "id": "kugeln",
+   "name": "Kugeln fangen",
+   "karten": [
+    "kugeln_einsaugen",
+    "Augmented Power",
+    "Shielded",
+    "Balls"
+   ],
+   "symbol": "kugel",
+   "zuordnung": {
+    "rollen": {
+     "schwert": {
+      "variante": "schwert"
+     },
+     "schild": {
+      "variante": "schild"
+     }
+    },
+    "schritte": [
+     "koerper_eins",
+     "koerper_zwei",
+     "ende"
+    ]
+   },
+   "szene": {
+    "zeitachse": {
+     "start": 40000,
+     "raffung": [
+      {
+       "von": 7000,
+       "bis": 11000,
+       "faktor": 2
+      }
+     ]
+    },
+    "dauer": 16400,
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "koerper"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kugeln_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "schwertkugel_1",
+      "art": "objekt",
+      "symbol": "kugel_strich",
+      "beispiel": true,
+      "quelle": "L4",
+      "nur_in": [
+       "schwert"
+      ],
+      "von": 4050,
+      "bis": 5530,
+      "weg": [
+       {
+        "t": 4050,
+        "ort": "schwertkugel_1_ein"
+       },
+       {
+        "t": 5530,
+        "ort": "schwertkugel_1"
+       }
+      ],
+      "legende": "Schwertkugel",
+      "farbe": "gruen"
+     },
+     {
+      "id": "schwertkugel_2",
+      "art": "objekt",
+      "symbol": "kugel_strich",
+      "beispiel": true,
+      "quelle": "L4",
+      "nur_in": [
+       "schwert"
+      ],
+      "von": 5210,
+      "bis": 6720,
+      "weg": [
+       {
+        "t": 5210,
+        "ort": "schwertkugel_2_ein"
+       },
+       {
+        "t": 6720,
+        "ort": "schwertkugel_2"
+       }
+      ],
+      "legende": "Schwertkugel",
+      "farbe": "gruen"
+     },
+     {
+      "id": "schwertkugel_3",
+      "art": "objekt",
+      "symbol": "kugel_strich",
+      "beispiel": true,
+      "quelle": "L4",
+      "nur_in": [
+       "schwert"
+      ],
+      "von": 6310,
+      "bis": 7325,
+      "weg": [
+       {
+        "t": 6310,
+        "ort": "schwertkugel_3_ein"
+       },
+       {
+        "t": 7325,
+        "ort": "schwertkugel_3"
+       }
+      ],
+      "legende": "Schwertkugel",
+      "farbe": "gruen"
+     },
+     {
+      "id": "schwertkugel_4",
+      "art": "objekt",
+      "symbol": "kugel_strich",
+      "beispiel": true,
+      "quelle": "L4",
+      "nur_in": [
+       "schwert"
+      ],
+      "von": 7175,
+      "bis": 7790,
+      "weg": [
+       {
+        "t": 7175,
+        "ort": "schwertkugel_4_ein"
+       },
+       {
+        "t": 7790,
+        "ort": "schwertkugel_4"
+       }
+      ],
+      "legende": "Schwertkugel",
+      "farbe": "gruen"
+     },
+     {
+      "id": "schwertkugel_5",
+      "art": "objekt",
+      "symbol": "kugel_strich",
+      "beispiel": true,
+      "quelle": "L4",
+      "nur_in": [
+       "schwert"
+      ],
+      "von": 7685,
+      "bis": 8310,
+      "weg": [
+       {
+        "t": 7685,
+        "ort": "schwertkugel_5_ein"
+       },
+       {
+        "t": 8310,
+        "ort": "schwertkugel_5"
+       }
+      ],
+      "legende": "Schwertkugel",
+      "farbe": "gruen"
+     },
+     {
+      "id": "schwertkugel_6",
+      "art": "objekt",
+      "symbol": "kugel_strich",
+      "beispiel": true,
+      "quelle": "L4",
+      "nur_in": [
+       "schwert"
+      ],
+      "von": 8190,
+      "bis": 8950,
+      "weg": [
+       {
+        "t": 8190,
+        "ort": "schwertkugel_6_ein"
+       },
+       {
+        "t": 8950,
+        "ort": "schwertkugel_6"
+       }
+      ],
+      "legende": "Schwertkugel",
+      "farbe": "gruen"
+     },
+     {
+      "id": "schwertkugel_8",
+      "art": "objekt",
+      "symbol": "kugel_strich",
+      "beispiel": true,
+      "quelle": "L4",
+      "nur_in": [
+       "schwert"
+      ],
+      "von": 9120,
+      "bis": 9905,
+      "weg": [
+       {
+        "t": 9120,
+        "ort": "schwertkugel_8_ein"
+       },
+       {
+        "t": 9905,
+        "ort": "schwertkugel_8"
+       }
+      ],
+      "legende": "Schwertkugel",
+      "farbe": "gruen"
+     },
+     {
+      "id": "schwertkugel_9",
+      "art": "objekt",
+      "symbol": "kugel_strich",
+      "beispiel": true,
+      "quelle": "L4",
+      "nur_in": [
+       "schwert"
+      ],
+      "von": 9565,
+      "bis": 10320,
+      "weg": [
+       {
+        "t": 9565,
+        "ort": "schwertkugel_9_ein"
+       },
+       {
+        "t": 10320,
+        "ort": "schwertkugel_9"
+       }
+      ],
+      "legende": "Schwertkugel",
+      "farbe": "gruen"
+     },
+     {
+      "id": "schwertkugel_10",
+      "art": "objekt",
+      "symbol": "kugel_strich",
+      "beispiel": true,
+      "quelle": "L4",
+      "nur_in": [
+       "schwert"
+      ],
+      "von": 9995,
+      "bis": 10745,
+      "weg": [
+       {
+        "t": 9995,
+        "ort": "schwertkugel_10_ein"
+       },
+       {
+        "t": 10745,
+        "ort": "schwertkugel_10"
+       }
+      ],
+      "legende": "Schwertkugel",
+      "farbe": "gruen"
+     },
+     {
+      "id": "schwertkugel_11",
+      "art": "objekt",
+      "symbol": "kugel_strich",
+      "beispiel": true,
+      "quelle": "L4",
+      "nur_in": [
+       "schwert"
+      ],
+      "von": 10450,
+      "bis": 11530,
+      "weg": [
+       {
+        "t": 10450,
+        "ort": "schwertkugel_11_ein"
+       },
+       {
+        "t": 11530,
+        "ort": "schwertkugel_11"
+       }
+      ],
+      "legende": "Schwertkugel",
+      "farbe": "gruen"
+     },
+     {
+      "id": "schwertkugel_13",
+      "art": "objekt",
+      "symbol": "kugel_strich",
+      "beispiel": true,
+      "quelle": "L4",
+      "nur_in": [
+       "schwert"
+      ],
+      "von": 12190,
+      "bis": 14100,
+      "weg": [
+       {
+        "t": 12190,
+        "ort": "schwertkugel_13_ein"
+       },
+       {
+        "t": 14100,
+        "ort": "schwertkugel_13"
+       }
+      ],
+      "legende": "Schwertkugel",
+      "farbe": "gruen"
+     },
+     {
+      "id": "schwertkugel_14",
+      "art": "objekt",
+      "symbol": "kugel_strich",
+      "beispiel": true,
+      "quelle": "L4",
+      "nur_in": [
+       "schwert"
+      ],
+      "von": 13280,
+      "bis": 14810,
+      "weg": [
+       {
+        "t": 13280,
+        "ort": "schwertkugel_14_ein"
+       },
+       {
+        "t": 14810,
+        "ort": "schwertkugel_14"
+       }
+      ],
+      "legende": "Schwertkugel",
+      "farbe": "gruen"
+     },
+     {
+      "id": "schwertkugel_15",
+      "art": "objekt",
+      "symbol": "kugel_strich",
+      "beispiel": true,
+      "quelle": "L4",
+      "nur_in": [
+       "schwert"
+      ],
+      "von": 14320,
+      "bis": 15610,
+      "weg": [
+       {
+        "t": 14320,
+        "ort": "schwertkugel_15_ein"
+       },
+       {
+        "t": 15610,
+        "ort": "schwertkugel_15"
+       }
+      ],
+      "legende": "Schwertkugel",
+      "farbe": "gruen"
+     },
+     {
+      "id": "schildkugel_2",
+      "art": "objekt",
+      "symbol": "kugel_ring",
+      "beispiel": true,
+      "quelle": "L4",
+      "nur_in": [
+       "schild",
+       "durchgelassen"
+      ],
+      "von": 5150,
+      "bis": 6380,
+      "weg": [
+       {
+        "t": 5150,
+        "ort": "schildkugel_2_ein"
+       },
+       {
+        "t": 6380,
+        "ort": "schildkugel_2"
+       }
+      ],
+      "legende": "Schildkugel",
+      "farbe": "lila"
+     },
+     {
+      "id": "schildkugel_3",
+      "art": "objekt",
+      "symbol": "kugel_ring",
+      "beispiel": true,
+      "quelle": "L4",
+      "nur_in": [
+       "schild",
+       "durchgelassen"
+      ],
+      "von": 6260,
+      "bis": 7230,
+      "weg": [
+       {
+        "t": 6260,
+        "ort": "schildkugel_3_ein"
+       },
+       {
+        "t": 7230,
+        "ort": "schildkugel_3"
+       }
+      ],
+      "legende": "Schildkugel",
+      "farbe": "lila"
+     },
+     {
+      "id": "schildkugel_5",
+      "art": "objekt",
+      "symbol": "kugel_ring",
+      "beispiel": true,
+      "quelle": "L4",
+      "nur_in": [
+       "schild",
+       "durchgelassen"
+      ],
+      "von": 7685,
+      "bis": 8455,
+      "weg": [
+       {
+        "t": 7685,
+        "ort": "schildkugel_5_ein"
+       },
+       {
+        "t": 8455,
+        "ort": "schildkugel_5"
+       }
+      ],
+      "legende": "Schildkugel",
+      "farbe": "lila"
+     },
+     {
+      "id": "schildkugel_6",
+      "art": "objekt",
+      "symbol": "kugel_ring",
+      "beispiel": true,
+      "quelle": "L4",
+      "nur_in": [
+       "schild",
+       "durchgelassen"
+      ],
+      "von": 8190,
+      "bis": 8925,
+      "weg": [
+       {
+        "t": 8190,
+        "ort": "schildkugel_6_ein"
+       },
+       {
+        "t": 8925,
+        "ort": "schildkugel_6"
+       }
+      ],
+      "legende": "Schildkugel",
+      "farbe": "lila"
+     },
+     {
+      "id": "schildkugel_7",
+      "art": "objekt",
+      "symbol": "kugel_ring",
+      "beispiel": true,
+      "quelle": "L4",
+      "nur_in": [
+       "schild",
+       "durchgelassen"
+      ],
+      "von": 8675,
+      "bis": 9425,
+      "weg": [
+       {
+        "t": 8675,
+        "ort": "schildkugel_7_ein"
+       },
+       {
+        "t": 9425,
+        "ort": "schildkugel_7"
+       }
+      ],
+      "legende": "Schildkugel",
+      "farbe": "lila"
+     },
+     {
+      "id": "schildkugel_8",
+      "art": "objekt",
+      "symbol": "kugel_ring",
+      "beispiel": true,
+      "quelle": "L4",
+      "nur_in": [
+       "schild",
+       "durchgelassen"
+      ],
+      "von": 9150,
+      "bis": 9905,
+      "weg": [
+       {
+        "t": 9150,
+        "ort": "schildkugel_8_ein"
+       },
+       {
+        "t": 9905,
+        "ort": "schildkugel_8"
+       }
+      ],
+      "legende": "Schildkugel",
+      "farbe": "lila"
+     },
+     {
+      "id": "schildkugel_9",
+      "art": "objekt",
+      "symbol": "kugel_ring",
+      "beispiel": true,
+      "quelle": "L4",
+      "nur_in": [
+       "schild",
+       "durchgelassen"
+      ],
+      "von": 9615,
+      "bis": 10585,
+      "weg": [
+       {
+        "t": 9615,
+        "ort": "schildkugel_9_ein"
+       },
+       {
+        "t": 10585,
+        "ort": "schildkugel_9"
+       }
+      ],
+      "legende": "Schildkugel",
+      "farbe": "lila"
+     },
+     {
+      "id": "schildkugel_10",
+      "art": "objekt",
+      "symbol": "kugel_ring",
+      "beispiel": true,
+      "quelle": "L4",
+      "nur_in": [
+       "schild",
+       "durchgelassen"
+      ],
+      "von": 10050,
+      "bis": 11100,
+      "weg": [
+       {
+        "t": 10050,
+        "ort": "schildkugel_10_ein"
+       },
+       {
+        "t": 11100,
+        "ort": "schildkugel_10"
+       }
+      ],
+      "legende": "Schildkugel",
+      "farbe": "lila"
+     },
+     {
+      "id": "schildkugel_11",
+      "art": "objekt",
+      "symbol": "kugel_ring",
+      "beispiel": true,
+      "quelle": "L4",
+      "nur_in": [
+       "durchgelassen"
+      ],
+      "von": 10440,
+      "bis": 12610,
+      "legende": "Schildkugel",
+      "farbe": "lila",
+      "weg": [
+       {
+        "t": 10440,
+        "ort": "schildkugel_11_ein"
+       },
+       {
+        "t": 12610,
+        "ort": "schildkugel_11"
+       }
+      ]
+     },
+     {
+      "id": "schildkugel_12",
+      "art": "objekt",
+      "symbol": "kugel_ring",
+      "beispiel": true,
+      "quelle": "L4",
+      "nur_in": [
+       "schild",
+       "durchgelassen"
+      ],
+      "von": 11030,
+      "bis": 13140,
+      "weg": [
+       {
+        "t": 11030,
+        "ort": "schildkugel_12_ein"
+       },
+       {
+        "t": 13140,
+        "ort": "schildkugel_12"
+       }
+      ],
+      "legende": "Schildkugel",
+      "farbe": "lila"
+     },
+     {
+      "id": "schildkugel_13",
+      "art": "objekt",
+      "symbol": "kugel_ring",
+      "beispiel": true,
+      "quelle": "L4",
+      "nur_in": [
+       "schild",
+       "durchgelassen"
+      ],
+      "von": 12180,
+      "bis": 14010,
+      "weg": [
+       {
+        "t": 12180,
+        "ort": "schildkugel_13_ein"
+       },
+       {
+        "t": 14010,
+        "ort": "schildkugel_13"
+       }
+      ],
+      "legende": "Schildkugel",
+      "farbe": "lila"
+     },
+     {
+      "id": "schildkugel_14",
+      "art": "objekt",
+      "symbol": "kugel_ring",
+      "beispiel": true,
+      "quelle": "L4",
+      "nur_in": [
+       "schild",
+       "durchgelassen"
+      ],
+      "von": 13270,
+      "bis": 14850,
+      "weg": [
+       {
+        "t": 13270,
+        "ort": "schildkugel_14_ein"
+       },
+       {
+        "t": 14850,
+        "ort": "schildkugel_14"
+       }
+      ],
+      "legende": "Schildkugel",
+      "farbe": "lila"
+     },
+     {
+      "id": "schildkugel_15",
+      "art": "objekt",
+      "symbol": "kugel_ring",
+      "beispiel": true,
+      "quelle": "L4",
+      "nur_in": [
+       "schild",
+       "durchgelassen"
+      ],
+      "von": 14380,
+      "bis": 16010,
+      "weg": [
+       {
+        "t": 14380,
+        "ort": "schildkugel_15_ein"
+       },
+       {
+        "t": 16010,
+        "ort": "schildkugel_15"
+       }
+      ],
+      "legende": "Schildkugel",
+      "farbe": "lila"
+     },
+     {
+      "id": "du_schwert",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L4",
+      "zeige_weg": true,
+      "nur_in": [
+       "schwert"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "schwertfaenger_start"
+       },
+       {
+        "t": 3000,
+        "ort": "schwertfaenger_anlauf"
+       },
+       {
+        "t": 5530,
+        "ort": "schwertkugel_1"
+       },
+       {
+        "t": 6720,
+        "ort": "schwertkugel_2"
+       },
+       {
+        "t": 7325,
+        "ort": "schwertkugel_3"
+       },
+       {
+        "t": 7790,
+        "ort": "schwertkugel_4"
+       },
+       {
+        "t": 8310,
+        "ort": "schwertkugel_5"
+       },
+       {
+        "t": 8950,
+        "ort": "schwertkugel_6"
+       },
+       {
+        "t": 9905,
+        "ort": "schwertkugel_8"
+       },
+       {
+        "t": 10320,
+        "ort": "schwertkugel_9"
+       },
+       {
+        "t": 10745,
+        "ort": "schwertkugel_10"
+       },
+       {
+        "t": 11530,
+        "ort": "schwertkugel_11"
+       },
+       {
+        "t": 14100,
+        "ort": "schwertkugel_13"
+       },
+       {
+        "t": 14810,
+        "ort": "schwertkugel_14"
+       },
+       {
+        "t": 15610,
+        "ort": "schwertkugel_15"
+       },
+       {
+        "t": 16400,
+        "ort": "schwertfaenger_ende"
+       }
+      ]
+     },
+     {
+      "id": "du_schild",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L4",
+      "zeige_weg": true,
+      "nur_in": [
+       "schild",
+       "durchgelassen"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "schildfaenger_start"
+       },
+       {
+        "t": 3000,
+        "ort": "schildfaenger_anlauf"
+       },
+       {
+        "t": 6380,
+        "ort": "schildkugel_2"
+       },
+       {
+        "t": 7230,
+        "ort": "schildkugel_3"
+       },
+       {
+        "t": 8455,
+        "ort": "schildkugel_5"
+       },
+       {
+        "t": 8925,
+        "ort": "schildkugel_6"
+       },
+       {
+        "t": 9425,
+        "ort": "schildkugel_7"
+       },
+       {
+        "t": 9905,
+        "ort": "schildkugel_8"
+       },
+       {
+        "t": 10585,
+        "ort": "schildkugel_9"
+       },
+       {
+        "t": 11100,
+        "ort": "schildkugel_10"
+       },
+       {
+        "t": 13140,
+        "ort": "schildkugel_12"
+       },
+       {
+        "t": 14010,
+        "ort": "schildkugel_13"
+       },
+       {
+        "t": 14850,
+        "ort": "schildkugel_14"
+       },
+       {
+        "t": 16010,
+        "ort": "schildkugel_15"
+       },
+       {
+        "t": 16400,
+        "ort": "schildfaenger_ende"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "blase_boss",
+      "art": "kreis",
+      "mechanik": "Shielded",
+      "an": "boss",
+      "von": 12610,
+      "bis": 13800,
+      "nur_in": [
+       "durchgelassen"
+      ],
+      "legende": "Blase: wirft Schaden zurück",
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Eine Schildkugel erreichte den Boss bei 56,6 s. EI zeichnet die Blase r 800 bis 57,8 s (Replay 5nCC)."
+      },
+      "text": "Blase"
+     },
+     {
+      "id": "zurueck_getroffen",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "Shielded",
+      "an": "gruppe",
+      "von": 12610,
+      "bis": 13800,
+      "nur_in": [
+       "durchgelassen"
+      ],
+      "beispiel": true,
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Schildkugeln am Boss hüllen ihn in eine Blase, die Schaden zurückwirft."
+      }
+     },
+     {
+      "id": "kugel_durch",
+      "art": "pfeil",
+      "bewegung": "gegner",
+      "mechanik": "Shielded",
+      "legende": "Kugel fliegt zum Boss",
+      "ort": "schildkugel_11_ein",
+      "nach": "schildkugel_11",
+      "von": 10440,
+      "bis": 13800,
+      "nur_in": [
+       "durchgelassen"
+      ],
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Replay 5nCC: Schildkugel 11 fliegt ungefangen und erreicht den Boss bei 56,6 s."
+      }
+     },
+     {
+      "id": "lila_1",
+      "art": "kreis",
+      "mechanik": "Balls",
+      "ort": "ck_lila_1",
+      "von": 8100,
+      "bis": 9100,
+      "r": 50,
+      "farbe": "lila",
+      "legende": "Schadenskugel: meiden",
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Replay 5nCC: lila Kugeln fliegen zwischen den grünen."
+      }
+     },
+     {
+      "id": "lila_2",
+      "art": "kreis",
+      "mechanik": "Balls",
+      "ort": "ck_lila_2",
+      "von": 8350,
+      "bis": 9350,
+      "r": 50,
+      "farbe": "lila",
+      "legende": "Schadenskugel: meiden",
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Replay 5nCC: lila Kugeln fliegen zwischen den grünen."
+      }
+     },
+     {
+      "id": "lila_3",
+      "art": "kreis",
+      "mechanik": "Balls",
+      "ort": "ck_lila_3",
+      "von": 9360,
+      "bis": 10360,
+      "r": 50,
+      "farbe": "lila",
+      "legende": "Schadenskugel: meiden",
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Replay 5nCC: lila Kugeln fliegen zwischen den grünen."
+      }
+     },
+     {
+      "id": "lila_4",
+      "art": "kreis",
+      "mechanik": "Balls",
+      "ort": "ck_lila_4",
+      "von": 10100,
+      "bis": 11100,
+      "r": 50,
+      "farbe": "lila",
+      "legende": "Schadenskugel: meiden",
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Replay 5nCC: lila Kugeln fliegen zwischen den grünen."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "start_schwert",
+      "t": 0,
+      "ansage": "Kugeln kommen",
+      "text": "Stell dich mit dem Rücken zum Boss an die Innenkante.",
+      "nur_in": [
+       "schwert"
+      ],
+      "befehl": "Stell dich an die Innenkante.",
+      "bild": 4500
+     },
+     {
+      "id": "erste_oben",
+      "t": 5000,
+      "ansage": "Erste Kugel oben",
+      "text": "Fang die erste Schwertkugel ganz oben ab.",
+      "nur_in": [
+       "schwert"
+      ],
+      "befehl": "Fang die erste Kugel oben."
+     },
+     {
+      "id": "nach_unten",
+      "t": 7000,
+      "ansage": "Mit nach unten",
+      "text": "Lauf mit den Kugeln nach unten und fang jede ab.",
+      "nur_in": [
+       "schwert"
+      ],
+      "befehl": "Lauf mit nach unten."
+     },
+     {
+      "id": "weiter_unten",
+      "t": 8900,
+      "nur_in": [
+       "schwert"
+      ],
+      "ansage": "Lila Kugeln meiden",
+      "text": "Fang weiter jede Schwertkugel ab, lauf nicht in die lila Kugeln.",
+      "befehl": "Meide die lila Kugeln.",
+      "bild": 10200
+     },
+     {
+      "id": "zurueck_oben",
+      "t": 12200,
+      "ansage": "Wieder nach oben",
+      "text": "Lauf ein Stück zurück nach oben, die Kugeln drehen um.",
+      "nur_in": [
+       "schwert"
+      ],
+      "befehl": "Lauf ein Stück nach oben."
+     },
+     {
+      "id": "start_schild",
+      "t": 0,
+      "ansage": "Kugeln kommen",
+      "text": "Stell dich mit dem Rücken zum Boss an die Innenkante.",
+      "nur_in": [
+       "schild",
+       "durchgelassen"
+      ],
+      "befehl": "Stell dich an die Innenkante.",
+      "bild": 5300
+     },
+     {
+      "id": "erste_unten",
+      "t": 5600,
+      "ansage": "Erste Kugel unten",
+      "text": "Fang die erste Schildkugel ganz unten ab.",
+      "nur_in": [
+       "schild",
+       "durchgelassen"
+      ],
+      "befehl": "Fang die erste Kugel unten."
+     },
+     {
+      "id": "nach_oben",
+      "t": 7350,
+      "ansage": "Mit nach oben",
+      "text": "Lauf mit den Kugeln nach oben und fang jede ab.",
+      "nur_in": [
+       "schild",
+       "durchgelassen"
+      ],
+      "befehl": "Lauf mit nach oben."
+     },
+     {
+      "id": "weiter_oben",
+      "t": 8900,
+      "nur_in": [
+       "schild",
+       "durchgelassen"
+      ],
+      "ansage": "Lila Kugeln meiden",
+      "text": "Fang weiter jede Schildkugel ab, lauf nicht in die lila Kugeln.",
+      "befehl": "Meide die lila Kugeln.",
+      "bild": 10200
+     },
+     {
+      "id": "vorbei",
+      "t": 10440,
+      "bild": 10800,
+      "nur_in": [
+       "durchgelassen"
+      ],
+      "ansage": "Kugel fliegt vorbei",
+      "text": "Merk dir: Diese Schildkugel kommt an dir vorbei und fliegt zum Boss.",
+      "befehl": "Fang jede Schildkugel ab."
+     },
+     {
+      "id": "verpasst",
+      "t": 12610,
+      "ansage": "Kugel verpasst",
+      "text": "Lass keine Schildkugel durch, sonst schützt ihn eine Blase.",
+      "nur_in": [
+       "durchgelassen"
+      ],
+      "befehl": "Stopp den Schaden, bis die Blase bricht.",
+      "bild": 12700
+     },
+     {
+      "id": "zurueck_unten",
+      "t": 14200,
+      "ansage": "Wieder nach unten",
+      "text": "Lauf ein Stück zurück nach unten, die Kugeln drehen um.",
+      "nur_in": [
+       "schild"
+      ],
+      "befehl": "Lauf ein Stück nach unten."
+     }
+    ],
+    "varianten": [
+     {
+      "id": "schwert",
+      "art": "wahl",
+      "name": "Schwert-Fänger"
+     },
+     {
+      "id": "schild",
+      "art": "richtig",
+      "name": "Schild-Fänger"
+     },
+     {
+      "id": "durchgelassen",
+      "art": "falsch",
+      "name": "Schildkugel verpasst"
+     }
+    ],
+    "ohne_objekte": [
+     "plattform_mitte"
+    ]
+   }
+  },
+  {
+   "id": "schildschutz",
+   "name": "Schildschutz beim Klatschen",
+   "karten": [
+    "donnerschlag",
+    "Shield.Cst"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "schild": null,
+     "dps": null,
+     "tank": null,
+     "heiler": null
+    },
+    "schritte": [
+     "linker_arm",
+     "arme"
+    ]
+   },
+   "szene": {
+    "zeitachse": {
+     "start": 145000
+    },
+    "ausschnitt": [
+     -4754,
+     -13828,
+     -2504,
+     -12452
+    ],
+    "dauer": 8200,
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "koerper"
+       }
+      ]
+     },
+     {
+      "id": "arm_o",
+      "art": "add",
+      "text": "Rechter Arm",
+      "legende": "Arm",
+      "quelle": "Q1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "arm_oben"
+       }
+      ],
+      "symbol": "hand"
+     },
+     {
+      "id": "arm_u",
+      "art": "add",
+      "text": "Linker Arm",
+      "legende": "Arm",
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "arm_links"
+       }
+      ],
+      "symbol": "hand"
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kuppel_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "traeger",
+      "art": "spieler",
+      "text": "Schild-Träger",
+      "beispiel": true,
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kuppel_1"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L4",
+      "nur_in": [
+       "drin"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kuppel_du"
+       }
+      ]
+     },
+     {
+      "id": "du_aussen",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q2",
+      "nur_in": [
+       "aussen"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kuppel_aussen"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "kuppel_1",
+      "art": "kreis",
+      "mechanik": "Shield.Cst",
+      "ort": "kuppel_1",
+      "von": 4800,
+      "legende": "Schildschutz"
+     },
+     {
+      "id": "kuppel_2",
+      "art": "kreis",
+      "mechanik": "Shield.Cst",
+      "ort": "kuppel_2",
+      "von": 5700,
+      "legende": "Schildschutz"
+     },
+     {
+      "art": "ziel",
+      "id": "ziel_kuppel",
+      "ort": "kuppel_1",
+      "von": 0,
+      "bis": 4800,
+      "beispiel": true
+     },
+     {
+      "id": "down",
+      "art": "marke",
+      "symbol": "niedergeschlagen",
+      "legende": "Niedergeschlagen",
+      "mechanik": "donnerschlag",
+      "an": "du_aussen",
+      "von": 6400,
+      "beispiel": true,
+      "nur_in": [
+       "aussen"
+      ]
+     },
+     {
+      "id": "schutz_du",
+      "art": "marke",
+      "symbol": "geschuetzt",
+      "legende": "Geschützt",
+      "mechanik": "Shield.Cst",
+      "an": "du",
+      "von": 6400,
+      "nur_in": [
+       "drin"
+      ],
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "sammeln",
+      "t": 0,
+      "ansage": "Beide Arme da",
+      "text": "Stell dich zum Schild-Träger, wenn beide Arme stehen.",
+      "befehl": "Stell dich zum Schild-Träger."
+     },
+     {
+      "id": "kuppel",
+      "t": 4800,
+      "ansage": "Schildschutz steht",
+      "text": "Bleib in der rosa Kuppel, bis der Boss geklatscht hat.",
+      "nur_in": [
+       "drin"
+      ],
+      "befehl": "Bleib in der Kuppel."
+     },
+     {
+      "id": "draussen",
+      "t": 4800,
+      "ansage": "Außerhalb vom Schildschutz",
+      "text": "Geh sofort hinein, sonst gehst du beim Klatschen down.",
+      "nur_in": [
+       "aussen"
+      ],
+      "befehl": "Lauf in den Schildschutz."
+     },
+     {
+      "id": "folge",
+      "t": 6400,
+      "bild": 7500,
+      "ansage": "Klatschen trifft dich",
+      "nur_in": [
+       "aussen"
+      ],
+      "text": "Merk dir: Ohne Schildschutz gehst du beim Klatschen down.",
+      "befehl": "Lauf früher in den Schildschutz."
+     },
+     {
+      "id": "geschuetzt",
+      "t": 6400,
+      "bild": 7500,
+      "ansage": "Klatschen: du bist geschützt",
+      "nur_in": [
+       "drin"
+      ],
+      "text": "Merk dir: In der Kuppel überstehst du das Klatschen.",
+      "befehl": "Bleib bis nach dem Klatschen drin."
+     }
+    ],
+    "varianten": [
+     {
+      "id": "drin",
+      "art": "richtig",
+      "name": "Im Schildschutz"
+     },
+     {
+      "id": "aussen",
+      "art": "falsch",
+      "name": "Außerhalb"
+     }
+    ]
+   }
+  },
+  {
+   "id": "schrottwand",
+   "name": "Schrottwand: Schildschutz",
+   "karten": [
+    "Wall"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "schild": null,
+     "dps": null,
+     "tank": null,
+     "heiler": null
+    },
+    "schritte": [
+     "linker_arm",
+     "arme"
+    ]
+   },
+   "szene": {
+    "dauer": 16000,
+    "zeitachse": {
+     "start": 90000
+    },
+    "ausschnitt": [
+     -5300,
+     -15200,
+     -2500,
+     -10600
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "koerper"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kuppel_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "traeger",
+      "art": "spieler",
+      "text": "Schild-Träger",
+      "beispiel": true,
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kuppel_1"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kuppel_du"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "wand",
+      "art": "strahl",
+      "mechanik": "Wall",
+      "an": "boss",
+      "zielweg": [
+       {
+        "t": 0,
+        "ort": "wand_90"
+       },
+       {
+        "t": 1000,
+        "ort": "wand_90"
+       },
+       {
+        "t": 4750,
+        "ort": "wand_135",
+        "art": "lauf"
+       },
+       {
+        "t": 8500,
+        "ort": "wand_180",
+        "art": "lauf"
+       },
+       {
+        "t": 12250,
+        "ort": "wand_225",
+        "art": "lauf"
+       },
+       {
+        "t": 16000,
+        "ort": "wand_270",
+        "art": "lauf"
+       }
+      ],
+      "laenge": 2150,
+      "von": 1000,
+      "bis": 16000,
+      "legende": "Schrottwand",
+      "beispiel": true,
+      "beleg": {
+       "quelle": "Q5",
+       "satz": "Wiki: Die Wand fegt in 15 s von Seite zu Seite."
+      }
+     },
+     {
+      "id": "kuppel",
+      "art": "kreis",
+      "mechanik": "Shield.Cst",
+      "ort": "kuppel_1",
+      "von": 7000,
+      "legende": "Schildschutz"
+     },
+     {
+      "id": "schutz_du",
+      "art": "marke",
+      "symbol": "geschuetzt",
+      "legende": "Geschützt",
+      "mechanik": "Shield.Cst",
+      "an": "du",
+      "von": 8300,
+      "bis": 9000,
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "wand",
+      "t": 0,
+      "bild": 4000,
+      "ansage": "Schrottwand fegt heran",
+      "text": "Stell dich eng zum Schild-Träger, die Wand fegt heran.",
+      "befehl": "Stell dich zum Schild-Träger."
+     },
+     {
+      "id": "kuppel",
+      "t": 7000,
+      "bild": 8600,
+      "ansage": "Schildschutz vor der Wand",
+      "text": "Bleib in der Kuppel, während die Wand über euch fegt.",
+      "befehl": "Bleib in der Kuppel."
+     },
+     {
+      "id": "vorbei",
+      "t": 10500,
+      "bild": 13000,
+      "ansage": "Wand läuft weiter",
+      "text": "Bleib im Schildschutz, bis die Wand ganz vorbei ist.",
+      "befehl": "Bleib drin, bis sie vorbei ist."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lichtstrahl",
+   "name": "Strahl der Zepter blocken",
+   "karten": [
+    "lichtstrahl"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "tank": null
+    },
+    "schritte": [
+     "koerper_eins",
+     "koerper_zwei",
+     "ende"
+    ]
+   }
+  }
+ ],
+ "ohne_szene": [
+  {
+   "karte": "Ground",
+   "grund": "Der aufgerissene Boden liegt hinter der Schrottwand; ohne ihren Weg gibt es keinen Ort."
+  },
+  {
+   "karte": "Junk",
+   "grund": "Die orangen Kreise sind verschieden groß; Orte und Größen stehen nicht im Replay."
+  }
+ ]
+}

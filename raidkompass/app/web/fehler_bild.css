@@ -1,0 +1,123 @@
+/* Fehler-Grafiken (teile/fehler_bild.js). Farben und Masse nur ueber Variablen aus theme.css; jede Farbe hat eine
+   Form oder Zahl daneben. */
+
+.fehler-bild .fb-titel { display: inline-flex; align-items: center; gap: 8px; }
+.fehler-bild .fb-satz { color: var(--text-gedaempft); margin: 0 0 12px; }
+.fehler-bild .fb-hinweis, .fehler-bild .fb-ohne { color: var(--text-gedaempft); margin: 10px 0 0; }
+.fb-klapp > summary { cursor: pointer; font-size: 16px; font-weight: 600; color: var(--text); padding: 2px 0; }
+.fb-klapp > summary:hover { color: var(--akzent-hell); }
+.fb-klapp[open] > summary { margin-bottom: 12px; }
+.fb-pille { margin-left: 6px; vertical-align: middle; }
+.fb-sym { display: inline-block; min-width: 14px; text-align: center; font-style: normal; font-size: 15px; line-height: 1; }
+.fb-sym.down, .fb-sym.bb { color: var(--akzent-hell); }
+.fb-sym.tod { color: var(--text); font-weight: 700; }
+.fb-sym.bb.unbekannt { color: var(--text-gedaempft); }
+.fb-sym.grau { color: var(--label); }
+.fb-mehr { font: inherit; font-size: 14px; color: var(--akzent-hell); background: none; border: 1px dashed var(--akzent); border-radius: 999px; padding: 2px 10px; cursor: pointer; }
+.fb-mehr:hover, .fb-mehr:focus-visible { background: var(--flaeche-leicht-hover); }
+
+/* ---------- Was trifft uns am meisten? ---------- */
+.fb-mz { display: grid; grid-template-columns: minmax(150px, 210px) minmax(0, 1fr); gap: 8px 18px; padding: 12px 0; border-top: 1px solid var(--border); }
+.fb-mz:first-child { border-top: none; padding-top: 2px; }
+.fb-mname { font-weight: 600; font-size: 15px; }
+.fb-mname small { display: block; color: var(--label); font-weight: 400; font-size: 14px; margin-top: 2px; }
+.fb-balken { display: flex; align-items: center; gap: 12px; }
+.fb-spur { flex: 1; height: 10px; background: var(--spur); border-radius: 5px; overflow: hidden; }
+.fb-spur i { display: block; height: 100%; background: var(--verlauf); border-radius: 5px; }
+.fb-balken b { font-size: 17px; color: var(--akzent-hell); min-width: 48px; text-align: right; }
+.fb-wer { grid-column: 2; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.fb-selten > summary { width: max-content; margin-top: 10px; font-size: 14px; color: var(--akzent-hell); border: 1px dashed var(--akzent); border-radius: 999px; padding: 2px 10px; cursor: pointer; list-style: none; }
+.fb-selten > summary::-webkit-details-marker { display: none; }
+.fb-selten[open] > summary { margin-bottom: 4px; }
+.fb-selten > .fb-mz:first-of-type { border-top: 1px solid var(--border); }
+.fb-chip { display: inline-flex; gap: 5px; align-items: baseline; font-size: 14px; border: 1px solid var(--border-strong); border-radius: 999px; padding: 2px 8px; background: var(--flaeche-leicht); }
+.fb-chip[hidden] { display: none; }
+.fb-chip b { font-family: var(--schrift-mono); color: var(--akzent-hell); }
+.fb-chip.du { border-color: var(--akzent); }
+.fb-chip.ok { color: var(--text-schwach); border-style: dashed; }
+.fb-chip.tod { border-color: var(--text-schwach); }
+
+/* ---------- Wer hat was abbekommen? ---------- */
+.fb-karten { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.fb-karte { background: var(--flaeche-tief); border: 1px solid var(--border); border-radius: var(--radius-klein); padding: 12px 14px; }
+.fb-karte.du { border-color: var(--akzent); }
+.fb-kopf { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.fb-kopf b { font-size: 15px; overflow-wrap: anywhere; }
+.fb-kopf b small { display: block; color: var(--label); font-size: 14px; font-weight: 400; }
+.fb-sum { font-size: 23px; font-weight: 700; color: var(--akzent-hell); text-align: right; line-height: 1; }
+.fb-sum small { display: block; font-size: 14px; font-weight: 400; color: var(--label); font-family: var(--schrift); margin-top: 2px; }
+.fb-mr { margin-top: 7px; }
+.fb-z1 { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; color: var(--text-gedaempft); }
+.fb-z1 span:last-child { font-weight: 600; color: var(--text); }
+.fb-z1 span.null { color: var(--text-schwach); font-weight: 400; }
+.fb-sp { height: 6px; background: var(--spur); border-radius: 3px; margin-top: 3px; overflow: hidden; }
+.fb-sp i { display: block; height: 100%; background: var(--akzent); border-radius: 3px; }
+.fb-chips { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px; }
+.fb-chips .fb-chip { background: var(--flaeche-leicht); }
+.fb-chips .fb-sym { font-size: 14px; }
+
+/* ---------- Wann lag jemand am Boden? ---------- */
+.fb-zl { position: relative; display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 6px 12px; align-items: center; }
+.fb-rl { font-size: 14px; font-weight: 600; }
+.fb-band { position: relative; height: 32px; border-radius: 6px; overflow: hidden; background: var(--flaeche-tief); }
+.fb-pbk { position: absolute; top: 0; bottom: 0; font-size: 14px; color: var(--text); padding: 6px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  border-right: 2px solid var(--panel); background: color-mix(in srgb, var(--akzent) 28%, transparent); }
+.fb-pbk.b { background: color-mix(in srgb, var(--akzent) 16%, transparent); }
+.fb-hell { position: absolute; top: 0; bottom: 0; pointer-events: none; background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--text) 10%, transparent) 0 3px, transparent 3px 8px); }
+.fb-bahn { position: relative; height: calc(10px + var(--reihen, 1) * 36px); background: var(--flaeche-tief); border-radius: 6px; }
+.fb-mk { position: absolute; top: calc(4px + var(--reihe, 0) * 36px); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center;
+  gap: 1px; padding: 1px 3px; font: inherit; color: inherit; background: none; border: 1px solid transparent; border-radius: 6px; cursor: pointer; z-index: 2; }
+.fb-mk .fb-sym { font-size: 17px; }
+.fb-mk small { font-size: 14px; font-family: var(--schrift-mono); color: var(--text-gedaempft); line-height: 1.1; }
+.fb-mk.grau .fb-sym { color: var(--label); font-size: 14px; }
+.fb-mk.rand-l { transform: translateX(-6px); align-items: flex-start; }
+.fb-mk.rand-r { transform: translateX(calc(-100% + 6px)); align-items: flex-end; }
+.fb-mk:hover, .fb-mk[aria-pressed="true"] { background: var(--flaeche-leicht-hover); border-color: var(--akzent-hell); }
+.fb-mk:focus-visible { outline: 2px solid var(--akzent-hell); outline-offset: 1px; }
+.fb-achse { position: relative; height: 22px; }
+.fb-achse span { position: absolute; transform: translateX(-50%); font-size: 14px; color: var(--label); font-family: var(--schrift-mono); }
+.fb-achse span.anfang { transform: none; }
+.fb-achse span.ende { transform: translateX(-100%); }
+/* Marke "gewaehlter Zeitpunkt" ueber Band und Bahnen (Grafik.zeitMarkieren). */
+.fb-zeitbahn { position: absolute; top: 0; bottom: 22px; left: 148px; right: 0; pointer-events: none; z-index: 3; }
+.fb-liste { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px; }
+.fb-liste thead th { text-align: left; font-weight: 400; color: var(--label); padding: 0 8px 6px 0; }
+.fb-liste td, .fb-liste tbody th { padding: 8px 8px 8px 0; border-top: 1px solid var(--border); text-align: left; vertical-align: baseline; }
+.fb-liste tbody th { font-weight: 600; white-space: nowrap; }
+.fb-liste td:first-child { width: 52px; }
+.fb-liste td:nth-child(2) { width: 24px; }
+.fb-liste td:nth-child(4) { color: var(--text-gedaempft); }
+.fb-liste tr.erster th { color: var(--akzent-hell); }
+.fb-liste tr.grau td, .fb-liste tr.grau th { color: var(--label); font-weight: 400; }
+.fb-liste tr[hidden] { display: none; }
+.fb-liste + .fb-mehr { margin-top: 10px; }
+.fb-legende { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; }
+.fb-legende > span { display: inline-flex; align-items: center; gap: 6px; }
+.fb-legende > span .fb-lg { display: inline-flex; align-items: center; gap: 6px; }
+.fb-legende > span .fb-lg + .fb-lg { margin-left: 12px; }
+
+/* ---------- Raster Versuch x Mechanik ---------- */
+.fb-raster-tabelle { border-collapse: collapse; font-size: 14px; }
+.fb-raster-tabelle th, .fb-raster-tabelle td { padding: 3px 4px; text-align: center; }
+.fb-raster-tabelle tbody th { text-align: left; font-weight: 600; padding-right: 14px; white-space: nowrap; }
+.fb-raster-tabelle thead th { font-family: var(--schrift-mono); font-weight: 400; color: var(--label); }
+.fb-raster-tabelle thead th.fb-r-titel { font-family: var(--schrift); text-align: left; }
+.fb-raster-tabelle thead th.neu { color: var(--akzent-hell); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.fb-pk { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; font-family: var(--schrift-mono); font-weight: 600; }
+.fb-pk.null { border: 1px dashed var(--border-strong); color: var(--text-schwach); font-weight: 400; }
+.fb-pk.s1 { background: color-mix(in srgb, var(--akzent) 22%, transparent); }
+.fb-pk.s2 { background: color-mix(in srgb, var(--akzent) 38%, transparent); }
+.fb-pk.s3 { background: color-mix(in srgb, var(--akzent) 58%, transparent); }
+/* Staerkste Stufe: volle Akzentfarbe des Themas (hell dunkel, dunkel hell); 85 % --akzent gab hell 3,9:1. */
+.fb-pk.s4 { background: var(--akzent-hell); color: var(--auf-akzent); }
+
+/* Kleines Fenster: Mechanikname ueber dem Balken statt daneben, schmalere Beschriftung der Zeitleiste. */
+@media (max-width: 1100px) {
+  .fb-mz { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .fb-wer { grid-column: 1; }
+  .fb-zl { grid-template-columns: 96px minmax(0, 1fr); }
+  .fb-zeitbahn { left: 108px; }
+}
+
+.fehler-bild .leise { color: var(--label); }
+.fb-legende i.lg-schraffur { background: var(--flaeche-tief) repeating-linear-gradient(135deg, color-mix(in srgb, var(--text) 22%, transparent) 0 3px, transparent 3px 8px); }

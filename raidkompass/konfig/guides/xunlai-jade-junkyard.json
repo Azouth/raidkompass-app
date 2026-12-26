@@ -1,0 +1,8295 @@
+{
+ "stand": 1,
+ "slug": "xunlai-jade-junkyard",
+ "trigger_ids": [
+  23957
+ ],
+ "nr": 2,
+ "sicherheit": "entwurf",
+ "einleitung": "Eine Nekromantin auf drei Flächen: Bei 75 und 40 % springt Ankka weiter, und ihr lauft hinterher.",
+ "pruefung": {
+  "mess": {
+   "datum": "2026-12-22",
+   "beleg": "eigene Auswertung"
+  },
+  "fakten": {
+   "datum": "2026-12-20",
+   "beleg": "eigene Auswertung"
+  },
+  "sicht": {
+   "datum": "2026-12-22",
+   "beleg": "eigene Auswertung"
+  }
+ },
+ "spielbuild": {
+  "build": 211823,
+  "datum": "2026-12-16",
+  "quelle": "L1",
+  "hinweis": "Positionen aus 8 Top-Logs der Spielstände 210914 bis 211823; das ist der neueste."
+ },
+ "quellen": {
+  "Q1": {
+   "titel": "Guild Wars 2 Wiki: Xunlai Jade Junkyard",
+   "url": "https://wiki.guildwars2.com/wiki/Xunlai_Jade_Junkyard",
+   "abruf": "2026-12-20"
+  },
+  "Q2": {
+   "titel": "Hardstuck: Xunlai Jade Junkyard",
+   "url": "https://hardstuck.gg/gw2/guides/end-of-dragons/xunlai-jade-junkyard/",
+   "abruf": "2026-12-20"
+  },
+  "Q3": {
+   "titel": "GuildJen: Xunlai Jade Junkyard Raid Guide",
+   "url": "https://guildjen.com/xunlai-jade-junkyard-raid-guide/",
+   "datum": "2026-04-07",
+   "abruf": "2026-12-20"
+  },
+  "Q4": {
+   "titel": "Elite Insights: XunlaiJadeJunkyard.cs (Radien, Zeiten)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidEncounters/EndOfDragons/Bosses/XunlaiJadeJunkyard.cs",
+   "abruf": "2026-12-20"
+  },
+  "L1": {
+   "titel": "Messung Normal: 4 Logs, nach Top-Gruppen gemessen",
+   "log": "guide-messung/xunlai-jade-junkyard.json",
+   "modus": "normal",
+   "abruf": "2026-12-22"
+  },
+  "L2": {
+   "titel": "Messung CM: 4 Logs, nach Top-Gruppen gemessen",
+   "log": "guide-messung/xunlai-jade-junkyard.json",
+   "modus": "cm",
+   "abruf": "2026-12-22"
+  },
+  "L3": {
+   "titel": "Messung Szenen: 8 Replays (4 Normal, 4 CM)",
+   "log": "guide-messung/xunlai-jade-junkyard-szenen.json",
+   "abruf": "2026-12-22"
+  }
+ },
+ "begriffe": [
+  {
+   "wort": "Breakbar",
+   "erklaerung": "Leiste unter dem Lebensbalken. Leert ihr sie mit CC, ist der Gegner kurz wehrlos."
+  },
+  {
+   "wort": "CC",
+   "erklaerung": "Crowd Control: Fähigkeiten wie Betäuben, Wegstoßen oder Umwerfen. Sie leeren die Breakbar."
+  },
+  {
+   "wort": "Pull",
+   "erklaerung": "Ankka zieht alle Spieler zu sich heran, in einen Kreis, der viel Schaden macht."
+  },
+  {
+   "wort": "Death's Hand",
+   "erklaerung": "Eine große Hand fällt auf die Stelle, an der dein Kreis abläuft. Dort liegt danach Gift."
+  },
+  {
+   "wort": "Halluzinationen",
+   "erklaerung": "Trugbilder nach Ankkas Schuss: ein Lich, eine Reihe Krait oder viele Quaggan."
+  },
+  {
+   "wort": "Lich",
+   "erklaerung": "Ein Untoter, der einen Spieler verfolgt. Berührt er dich, bekommst du viel Schaden, im CM bist du down."
+  },
+  {
+   "wort": "Krait",
+   "erklaerung": "Schlangenmenschen, die nebeneinander quer durch die Fläche laufen."
+  },
+  {
+   "wort": "Quaggan",
+   "erklaerung": "Kleine Meereswesen, die neben euch erscheinen und explodieren."
+  },
+  {
+   "wort": "Ritual",
+   "erklaerung": "Necrotic Ritual: Ankka ist bis zu 20 Sekunden unverwundbar, am Rand stehen drei Spites."
+  },
+  {
+   "wort": "Spite",
+   "erklaerung": "Reanimated Spite, ein Gegner beim Ritual. Alle drei müssen in 20 Sekunden weg."
+  },
+  {
+   "wort": "Zhaitan's Reach",
+   "erklaerung": "Schlangenköpfe aus dem Boden. Sie ziehen heran, schleudern weg und ziehen noch einmal."
+  },
+  {
+   "wort": "Hatred",
+   "erklaerung": "Reanimated Hatred, ein Gegner, der den entferntesten Spieler verfolgt und festhält."
+  },
+  {
+   "wort": "Kristall",
+   "erklaerung": "Nur im CM in Fläche 3: vier Sanctuary Prisms, jeder mit einem Schutzkreis."
+  },
+  {
+   "wort": "Swiftness",
+   "erklaerung": "Ein Boon (im deutschen Spiel: Eile), mit dem du schneller läufst."
+  },
+  {
+   "wort": "Imminent Death",
+   "erklaerung": "Nur im CM: Den Effekt hast du zwei Sekunden, wenn deine Hand fällt. Fällt eine zweite auf dieselbe Stelle, stirbst du."
+  }
+ ],
+ "arena": {
+  "gelaende": {
+   "art": "prozedural",
+   "stil": "plateau",
+   "umgebung": "fels"
+  },
+  "rechteck": [
+   -6100,
+   -2300,
+   4300,
+   6700
+  ],
+  "drehung": 0,
+  "r": 4400,
+  "r_quelle": "Q4",
+  "legende": "Norden ist oben. Ihr startet unten links. Fläche 2 liegt rechts, Fläche 3 oben.",
+  "formen": [
+   {
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "wand",
+    "material": "metall",
+    "quelle": "L3",
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": -2492,
+      "y": 67
+     },
+     {
+      "x": -2505,
+      "y": 193
+     },
+     {
+      "x": -2536,
+      "y": 315
+     },
+     {
+      "x": -2570,
+      "y": 435
+     },
+     {
+      "x": -2601,
+      "y": 555
+     },
+     {
+      "x": -2635,
+      "y": 677
+     },
+     {
+      "x": -2686,
+      "y": 792
+     },
+     {
+      "x": -2744,
+      "y": 906
+     },
+     {
+      "x": -2803,
+      "y": 1023
+     },
+     {
+      "x": -2881,
+      "y": 1128
+     },
+     {
+      "x": -2981,
+      "y": 1212
+     },
+     {
+      "x": -3090,
+      "y": 1283
+     },
+     {
+      "x": -3202,
+      "y": 1349
+     },
+     {
+      "x": -3320,
+      "y": 1402
+     },
+     {
+      "x": -3444,
+      "y": 1437
+     },
+     {
+      "x": -3567,
+      "y": 1468
+     },
+     {
+      "x": -3689,
+      "y": 1500
+     },
+     {
+      "x": -3814,
+      "y": 1526
+     },
+     {
+      "x": -3942,
+      "y": 1537
+     },
+     {
+      "x": -4070,
+      "y": 1531
+     },
+     {
+      "x": -4197,
+      "y": 1515
+     },
+     {
+      "x": -4322,
+      "y": 1487
+     },
+     {
+      "x": -4446,
+      "y": 1451
+     },
+     {
+      "x": -4566,
+      "y": 1406
+     },
+     {
+      "x": -4682,
+      "y": 1349
+     },
+     {
+      "x": -4802,
+      "y": 1296
+     },
+     {
+      "x": -4932,
+      "y": 1247
+     },
+     {
+      "x": -5045,
+      "y": 1170
+     },
+     {
+      "x": -5141,
+      "y": 1073
+     },
+     {
+      "x": -5232,
+      "y": 970
+     },
+     {
+      "x": -5310,
+      "y": 857
+     },
+     {
+      "x": -5378,
+      "y": 737
+     },
+     {
+      "x": -5441,
+      "y": 613
+     },
+     {
+      "x": -5487,
+      "y": 481
+     },
+     {
+      "x": -5542,
+      "y": 349
+     },
+     {
+      "x": -5611,
+      "y": 213
+     },
+     {
+      "x": -5642,
+      "y": 67
+     },
+     {
+      "x": -5638,
+      "y": -81
+     },
+     {
+      "x": -5624,
+      "y": -230
+     },
+     {
+      "x": -5594,
+      "y": -376
+     },
+     {
+      "x": -5549,
+      "y": -518
+     },
+     {
+      "x": -5492,
+      "y": -656
+     },
+     {
+      "x": -5423,
+      "y": -788
+     },
+     {
+      "x": -5341,
+      "y": -912
+     },
+     {
+      "x": -5246,
+      "y": -1027
+     },
+     {
+      "x": -5144,
+      "y": -1135
+     },
+     {
+      "x": -5015,
+      "y": -1212
+     },
+     {
+      "x": -4865,
+      "y": -1252
+     },
+     {
+      "x": -4732,
+      "y": -1301
+     },
+     {
+      "x": -4606,
+      "y": -1356
+     },
+     {
+      "x": -4472,
+      "y": -1390
+     },
+     {
+      "x": -4341,
+      "y": -1421
+     },
+     {
+      "x": -4206,
+      "y": -1432
+     },
+     {
+      "x": -4072,
+      "y": -1415
+     },
+     {
+      "x": -3942,
+      "y": -1403
+     },
+     {
+      "x": -3815,
+      "y": -1385
+     },
+     {
+      "x": -3693,
+      "y": -1344
+     },
+     {
+      "x": -3574,
+      "y": -1305
+     },
+     {
+      "x": -3447,
+      "y": -1293
+     },
+     {
+      "x": -3307,
+      "y": -1295
+     },
+     {
+      "x": -3177,
+      "y": -1258
+     },
+     {
+      "x": -3047,
+      "y": -1211
+     },
+     {
+      "x": -2901,
+      "y": -1174
+     },
+     {
+      "x": -2775,
+      "y": -1100
+     },
+     {
+      "x": -2688,
+      "y": -986
+     },
+     {
+      "x": -2621,
+      "y": -858
+     },
+     {
+      "x": -2556,
+      "y": -733
+     },
+     {
+      "x": -2515,
+      "y": -599
+     },
+     {
+      "x": -2509,
+      "y": -455
+     },
+     {
+      "x": -2493,
+      "y": -321
+     },
+     {
+      "x": -2477,
+      "y": -191
+     },
+     {
+      "x": -2485,
+      "y": -60
+     }
+    ]
+   },
+   {
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "wand",
+    "material": "metall",
+    "quelle": "L3",
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": 3614,
+      "y": 1290
+     },
+     {
+      "x": 3626,
+      "y": 1422
+     },
+     {
+      "x": 3643,
+      "y": 1560
+     },
+     {
+      "x": 3631,
+      "y": 1696
+     },
+     {
+      "x": 3573,
+      "y": 1821
+     },
+     {
+      "x": 3489,
+      "y": 1931
+     },
+     {
+      "x": 3413,
+      "y": 2040
+     },
+     {
+      "x": 3335,
+      "y": 2145
+     },
+     {
+      "x": 3240,
+      "y": 2235
+     },
+     {
+      "x": 3146,
+      "y": 2322
+     },
+     {
+      "x": 3056,
+      "y": 2412
+     },
+     {
+      "x": 2960,
+      "y": 2498
+     },
+     {
+      "x": 2854,
+      "y": 2572
+     },
+     {
+      "x": 2738,
+      "y": 2629
+     },
+     {
+      "x": 2618,
+      "y": 2674
+     },
+     {
+      "x": 2494,
+      "y": 2710
+     },
+     {
+      "x": 2368,
+      "y": 2728
+     },
+     {
+      "x": 2240,
+      "y": 2725
+     },
+     {
+      "x": 2114,
+      "y": 2720
+     },
+     {
+      "x": 1989,
+      "y": 2715
+     },
+     {
+      "x": 1866,
+      "y": 2698
+     },
+     {
+      "x": 1744,
+      "y": 2671
+     },
+     {
+      "x": 1621,
+      "y": 2643
+     },
+     {
+      "x": 1497,
+      "y": 2613
+     },
+     {
+      "x": 1379,
+      "y": 2563
+     },
+     {
+      "x": 1258,
+      "y": 2513
+     },
+     {
+      "x": 1126,
+      "y": 2468
+     },
+     {
+      "x": 1011,
+      "y": 2393
+     },
+     {
+      "x": 904,
+      "y": 2306
+     },
+     {
+      "x": 787,
+      "y": 2219
+     },
+     {
+      "x": 694,
+      "y": 2110
+     },
+     {
+      "x": 646,
+      "y": 1975
+     },
+     {
+      "x": 629,
+      "y": 1830
+     },
+     {
+      "x": 607,
+      "y": 1694
+     },
+     {
+      "x": 592,
+      "y": 1558
+     },
+     {
+      "x": 605,
+      "y": 1422
+     },
+     {
+      "x": 614,
+      "y": 1290
+     },
+     {
+      "x": 625,
+      "y": 1160
+     },
+     {
+      "x": 652,
+      "y": 1032
+     },
+     {
+      "x": 684,
+      "y": 907
+     },
+     {
+      "x": 719,
+      "y": 782
+     },
+     {
+      "x": 759,
+      "y": 658
+     },
+     {
+      "x": 815,
+      "y": 540
+     },
+     {
+      "x": 881,
+      "y": 427
+     },
+     {
+      "x": 953,
+      "y": 316
+     },
+     {
+      "x": 1039,
+      "y": 215
+     },
+     {
+      "x": 1131,
+      "y": 118
+     },
+     {
+      "x": 1225,
+      "y": 20
+     },
+     {
+      "x": 1334,
+      "y": -61
+     },
+     {
+      "x": 1453,
+      "y": -128
+     },
+     {
+      "x": 1575,
+      "y": -190
+     },
+     {
+      "x": 1705,
+      "y": -236
+     },
+     {
+      "x": 1838,
+      "y": -276
+     },
+     {
+      "x": 1974,
+      "y": -314
+     },
+     {
+      "x": 2114,
+      "y": -330
+     },
+     {
+      "x": 2257,
+      "y": -344
+     },
+     {
+      "x": 2406,
+      "y": -364
+     },
+     {
+      "x": 2554,
+      "y": -352
+     },
+     {
+      "x": 2691,
+      "y": -296
+     },
+     {
+      "x": 2817,
+      "y": -217
+     },
+     {
+      "x": 2939,
+      "y": -139
+     },
+     {
+      "x": 3047,
+      "y": -43
+     },
+     {
+      "x": 3131,
+      "y": 78
+     },
+     {
+      "x": 3217,
+      "y": 187
+     },
+     {
+      "x": 3294,
+      "y": 300
+     },
+     {
+      "x": 3343,
+      "y": 430
+     },
+     {
+      "x": 3396,
+      "y": 550
+     },
+     {
+      "x": 3453,
+      "y": 666
+     },
+     {
+      "x": 3498,
+      "y": 786
+     },
+     {
+      "x": 3534,
+      "y": 910
+     },
+     {
+      "x": 3569,
+      "y": 1033
+     },
+     {
+      "x": 3601,
+      "y": 1160
+     }
+    ]
+   },
+   {
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "wand",
+    "material": "metall",
+    "quelle": "L3",
+    "art": "kreis",
+    "mitte": {
+     "x": -2130,
+     "y": 5035
+    },
+    "r": 1190
+   },
+   {
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "wand",
+    "material": "metall",
+    "quelle": "L3",
+    "art": "vieleck",
+    "legende": "Weg zur nächsten Fläche",
+    "anschluss": true,
+    "punkte": [
+     {
+      "x": -2897,
+      "y": -150
+     },
+     {
+      "x": -2013,
+      "y": -160
+     },
+     {
+      "x": -1037,
+      "y": -63
+     },
+     {
+      "x": -50,
+      "y": 105
+     },
+     {
+      "x": 630,
+      "y": 241
+     },
+     {
+      "x": 1110,
+      "y": 405
+     },
+     {
+      "x": 1290,
+      "y": -125
+     },
+     {
+      "x": 770,
+      "y": -301
+     },
+     {
+      "x": 50,
+      "y": -445
+     },
+     {
+      "x": -963,
+      "y": -617
+     },
+     {
+      "x": -1987,
+      "y": -720
+     },
+     {
+      "x": -2903,
+      "y": -710
+     }
+    ]
+   },
+   {
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "wand",
+    "material": "metall",
+    "quelle": "L3",
+    "art": "vieleck",
+    "legende": "Weg zur nächsten Fläche",
+    "anschluss": true,
+    "punkte": [
+     {
+      "x": 1158,
+      "y": 2109
+     },
+     {
+      "x": 793,
+      "y": 2738
+     },
+     {
+      "x": 631,
+      "y": 3323
+     },
+     {
+      "x": 466,
+      "y": 3882
+     },
+     {
+      "x": 251,
+      "y": 4207
+     },
+     {
+      "x": -172,
+      "y": 4349
+     },
+     {
+      "x": -643,
+      "y": 4423
+     },
+     {
+      "x": -1293,
+      "y": 4523
+     },
+     {
+      "x": -1207,
+      "y": 5077
+     },
+     {
+      "x": -557,
+      "y": 4977
+     },
+     {
+      "x": -28,
+      "y": 4891
+     },
+     {
+      "x": 589,
+      "y": 4653
+     },
+     {
+      "x": 974,
+      "y": 4118
+     },
+     {
+      "x": 1169,
+      "y": 3477
+     },
+     {
+      "x": 1307,
+      "y": 2962
+     },
+     {
+      "x": 1642,
+      "y": 2391
+     }
+    ]
+   }
+  ],
+  "orte": {
+   "mitte": {
+    "x": -1720,
+    "y": 1890,
+    "quelle": "Q4"
+   },
+   "mitte_1": {
+    "x": -3942,
+    "y": 67,
+    "quelle": "L3",
+    "messung": "flaechen/eins"
+   },
+   "mitte_2": {
+    "x": 2114,
+    "y": 1290,
+    "quelle": "L3",
+    "messung": "flaechen/zwei"
+   },
+   "h_ank": {
+    "x": -3576,
+    "y": -274,
+    "quelle": "L3",
+    "messung": "hand_nm/ankka"
+   },
+   "h_g_1": {
+    "x": -3625,
+    "y": -255,
+    "quelle": "L3",
+    "messung": "hand_nm/gruppe/0"
+   },
+   "h_a_0": {
+    "x": -3682,
+    "y": -269,
+    "quelle": "L3",
+    "messung": "hand_nm/traeger/2/0"
+   },
+   "h_a_2": {
+    "x": -3633,
+    "y": -385,
+    "quelle": "L3",
+    "messung": "hand_nm/traeger/2/2"
+   },
+   "h_a_4": {
+    "x": -3418,
+    "y": -860,
+    "quelle": "L3",
+    "messung": "hand_nm/traeger/2/4"
+   },
+   "h_a_5": {
+    "x": -3394,
+    "y": -954,
+    "quelle": "L3",
+    "messung": "hand_nm/traeger/2/5"
+   },
+   "h_a_6": {
+    "x": -3509,
+    "y": -452,
+    "quelle": "L3",
+    "messung": "hand_nm/traeger/2/6"
+   },
+   "h_a_7": {
+    "x": -3666,
+    "y": -241,
+    "quelle": "L3",
+    "messung": "hand_nm/traeger/2/7"
+   },
+   "h_b_0": {
+    "x": -3646,
+    "y": -328,
+    "quelle": "L3",
+    "messung": "hand_nm/traeger/0/0"
+   },
+   "h_b_2": {
+    "x": -3765,
+    "y": -534,
+    "quelle": "L3",
+    "messung": "hand_nm/traeger/0/2"
+   },
+   "h_b_3": {
+    "x": -3793,
+    "y": -769,
+    "quelle": "L3",
+    "messung": "hand_nm/traeger/0/3"
+   },
+   "h_b_5": {
+    "x": -3935,
+    "y": -713,
+    "quelle": "L3",
+    "messung": "hand_nm/traeger/0/5"
+   },
+   "h_b_7": {
+    "x": -3711,
+    "y": -367,
+    "quelle": "L3",
+    "messung": "hand_nm/traeger/0/7"
+   },
+   "h_c_0": {
+    "x": -3568,
+    "y": -367,
+    "quelle": "L3",
+    "messung": "hand_nm/traeger/1/0"
+   },
+   "h_c_2": {
+    "x": -3260,
+    "y": -345,
+    "quelle": "L3",
+    "messung": "hand_nm/traeger/1/2"
+   },
+   "h_c_3": {
+    "x": -2995,
+    "y": -264,
+    "quelle": "L3",
+    "messung": "hand_nm/traeger/1/3"
+   },
+   "h_c_4": {
+    "x": -2816,
+    "y": -171,
+    "quelle": "L3",
+    "messung": "hand_nm/traeger/1/4"
+   },
+   "h_c_5": {
+    "x": -2898,
+    "y": 5,
+    "quelle": "L3",
+    "messung": "hand_nm/traeger/1/5"
+   },
+   "h_c_7": {
+    "x": -3508,
+    "y": -203,
+    "quelle": "L3",
+    "messung": "hand_nm/traeger/1/7"
+   },
+   "h_f0": {
+    "x": -2890,
+    "y": 0,
+    "quelle": "L3",
+    "messung": "hand_nm/felder/0"
+   },
+   "h_f1": {
+    "x": -3930,
+    "y": -720,
+    "quelle": "L3",
+    "messung": "hand_nm/felder/1"
+   },
+   "h_f2": {
+    "x": -3410,
+    "y": -960,
+    "quelle": "L3",
+    "messung": "hand_nm/felder/2"
+   },
+   "h_in": {
+    "x": -3650,
+    "y": -150,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "hc_ank": {
+    "x": -3536,
+    "y": 359,
+    "quelle": "L3",
+    "messung": "hand_cm/ankka"
+   },
+   "hc_g_1": {
+    "x": -3604,
+    "y": 266,
+    "quelle": "L3",
+    "messung": "hand_cm/gruppe/0"
+   },
+   "hc_a_0": {
+    "x": -3650,
+    "y": 225,
+    "quelle": "L3",
+    "messung": "hand_cm/traeger/0/0"
+   },
+   "hc_a_1": {
+    "x": -3669,
+    "y": 167,
+    "quelle": "L3",
+    "messung": "hand_cm/traeger/0/1"
+   },
+   "hc_a_2": {
+    "x": -3626,
+    "y": -172,
+    "quelle": "L3",
+    "messung": "hand_cm/traeger/0/2"
+   },
+   "hc_a_3": {
+    "x": -3668,
+    "y": -556,
+    "quelle": "L3",
+    "messung": "hand_cm/traeger/0/3"
+   },
+   "hc_a_4": {
+    "x": -3721,
+    "y": -946,
+    "quelle": "L3",
+    "messung": "hand_cm/traeger/0/4"
+   },
+   "hc_a_5": {
+    "x": -3738,
+    "y": -1077,
+    "quelle": "L3",
+    "messung": "hand_cm/traeger/0/5"
+   },
+   "hc_a_6": {
+    "x": -3706,
+    "y": -851,
+    "quelle": "L3",
+    "messung": "hand_cm/traeger/0/6"
+   },
+   "hc_a_7": {
+    "x": -3675,
+    "y": -578,
+    "quelle": "L3",
+    "messung": "hand_cm/traeger/0/7"
+   },
+   "hc_a_9": {
+    "x": -3544,
+    "y": 311,
+    "quelle": "L3",
+    "messung": "hand_cm/traeger/0/9"
+   },
+   "hc_b_0": {
+    "x": -3735,
+    "y": 219,
+    "quelle": "L3",
+    "messung": "hand_cm/traeger/1/0"
+   },
+   "hc_b_1": {
+    "x": -3668,
+    "y": 279,
+    "quelle": "L3",
+    "messung": "hand_cm/traeger/1/1"
+   },
+   "hc_b_2": {
+    "x": -3532,
+    "y": 606,
+    "quelle": "L3",
+    "messung": "hand_cm/traeger/1/2"
+   },
+   "hc_b_3": {
+    "x": -3526,
+    "y": 999,
+    "quelle": "L3",
+    "messung": "hand_cm/traeger/1/3"
+   },
+   "hc_b_4": {
+    "x": -3513,
+    "y": 1241,
+    "quelle": "L3",
+    "messung": "hand_cm/traeger/1/4"
+   },
+   "hc_b_5": {
+    "x": -3530,
+    "y": 1349,
+    "quelle": "L3",
+    "messung": "hand_cm/traeger/1/5"
+   },
+   "hc_b_6": {
+    "x": -3541,
+    "y": 1241,
+    "quelle": "L3",
+    "messung": "hand_cm/traeger/1/6"
+   },
+   "hc_b_7": {
+    "x": -3586,
+    "y": 897,
+    "quelle": "L3",
+    "messung": "hand_cm/traeger/1/7"
+   },
+   "hc_b_9": {
+    "x": -3597,
+    "y": 299,
+    "quelle": "L3",
+    "messung": "hand_cm/traeger/1/9"
+   },
+   "hc_c_0": {
+    "x": -3599,
+    "y": 167,
+    "quelle": "L3",
+    "messung": "hand_cm/traeger/2/0"
+   },
+   "hc_c_1": {
+    "x": -3513,
+    "y": 232,
+    "quelle": "L3",
+    "messung": "hand_cm/traeger/2/1"
+   },
+   "hc_c_2": {
+    "x": -3203,
+    "y": 93,
+    "quelle": "L3",
+    "messung": "hand_cm/traeger/2/2"
+   },
+   "hc_c_3": {
+    "x": -2957,
+    "y": 7,
+    "quelle": "L3",
+    "messung": "hand_cm/traeger/2/3"
+   },
+   "hc_c_4": {
+    "x": -2753,
+    "y": 29,
+    "quelle": "L3",
+    "messung": "hand_cm/traeger/2/4"
+   },
+   "hc_c_5": {
+    "x": -2595,
+    "y": 90,
+    "quelle": "L3",
+    "messung": "hand_cm/traeger/2/5"
+   },
+   "hc_c_7": {
+    "x": -2749,
+    "y": -68,
+    "quelle": "L3",
+    "messung": "hand_cm/traeger/2/7"
+   },
+   "hc_c_9": {
+    "x": -3180,
+    "y": -85,
+    "quelle": "L3",
+    "messung": "hand_cm/traeger/2/9"
+   },
+   "hc_c_11": {
+    "x": -3486,
+    "y": 273,
+    "quelle": "L3",
+    "messung": "hand_cm/traeger/2/11"
+   },
+   "hc_f0": {
+    "x": -2590,
+    "y": 100,
+    "quelle": "L3",
+    "messung": "hand_cm/felder/0"
+   },
+   "hc_f1": {
+    "x": -3740,
+    "y": -1080,
+    "quelle": "L3",
+    "messung": "hand_cm/felder/1"
+   },
+   "hc_f2": {
+    "x": -3530,
+    "y": 1350,
+    "quelle": "L3",
+    "messung": "hand_cm/felder/2"
+   },
+   "hc_x5": {
+    "x": -3500,
+    "y": -1010,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "p1_a_1": {
+    "x": -4214,
+    "y": 281,
+    "quelle": "L3",
+    "messung": "pull_eins/ankka/0"
+   },
+   "p1_a_2": {
+    "x": -4123,
+    "y": 210,
+    "quelle": "L3",
+    "messung": "pull_eins/ankka/10"
+   },
+   "p1_a_3": {
+    "x": -3942,
+    "y": 67,
+    "quelle": "L3",
+    "messung": "pull_eins/ankka/11"
+   },
+   "p1_g_1": {
+    "x": -4204,
+    "y": 188,
+    "quelle": "L3",
+    "messung": "pull_eins/gruppe/0"
+   },
+   "p1_g_2": {
+    "x": -4373,
+    "y": 254,
+    "quelle": "L3",
+    "messung": "pull_eins/gruppe/2"
+   },
+   "p1_g_3": {
+    "x": -4534,
+    "y": 306,
+    "quelle": "L3",
+    "messung": "pull_eins/gruppe/3"
+   },
+   "p1_g_4": {
+    "x": -4625,
+    "y": 316,
+    "quelle": "L3",
+    "messung": "pull_eins/gruppe/5"
+   },
+   "p1_g_5": {
+    "x": -4474,
+    "y": 306,
+    "quelle": "L3",
+    "messung": "pull_eins/gruppe/7"
+   },
+   "p1_g_6": {
+    "x": -4521,
+    "y": 395,
+    "quelle": "L3",
+    "messung": "pull_eins/gruppe/9"
+   },
+   "p1_g_7": {
+    "x": -4427,
+    "y": 482,
+    "quelle": "L3",
+    "messung": "pull_eins/gruppe/10"
+   },
+   "p1_g_8": {
+    "x": -4291,
+    "y": 514,
+    "quelle": "L3",
+    "messung": "pull_eins/gruppe/11"
+   },
+   "p1_du0": {
+    "x": -4060,
+    "y": 150,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "p1_du1": {
+    "x": -4560,
+    "y": 440,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "p1_in": {
+    "x": -3990,
+    "y": 140,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "p3_ol": {
+    "x": -2548,
+    "y": 5466,
+    "quelle": "L3",
+    "messung": "pull_drei/kreise/ol"
+   },
+   "p3_or": {
+    "x": -1648,
+    "y": 5466,
+    "quelle": "L3",
+    "messung": "pull_drei/kreise/or"
+   },
+   "p3_ul": {
+    "x": -2548,
+    "y": 4566,
+    "quelle": "L3",
+    "messung": "pull_drei/kreise/ul"
+   },
+   "p3_ur": {
+    "x": -1648,
+    "y": 4566,
+    "quelle": "L3",
+    "messung": "pull_drei/kreise/ur"
+   },
+   "p3_a_1": {
+    "x": -2031,
+    "y": 4561,
+    "quelle": "L3",
+    "messung": "pull_drei/ankka/0"
+   },
+   "p3_a_2": {
+    "x": -1926,
+    "y": 4809,
+    "quelle": "L3",
+    "messung": "pull_drei/ankka/10"
+   },
+   "p3_a_3": {
+    "x": -1648,
+    "y": 5466,
+    "quelle": "L3",
+    "messung": "pull_drei/ankka/11"
+   },
+   "p3_a_4": {
+    "x": -1648,
+    "y": 4566,
+    "quelle": "L3",
+    "messung": "pull_drei/ankka/15"
+   },
+   "p3_a_5": {
+    "x": -1648,
+    "y": 5466,
+    "quelle": "L3",
+    "messung": "pull_drei/ankka/19"
+   },
+   "p3_g_1": {
+    "x": -2038,
+    "y": 4654,
+    "quelle": "L3",
+    "messung": "pull_drei/gruppe/0"
+   },
+   "p3_g_2": {
+    "x": -2074,
+    "y": 4545,
+    "quelle": "L3",
+    "messung": "pull_drei/gruppe/2"
+   },
+   "p3_g_3": {
+    "x": -2034,
+    "y": 4846,
+    "quelle": "L3",
+    "messung": "pull_drei/gruppe/7"
+   },
+   "p3_g_4": {
+    "x": -1976,
+    "y": 5050,
+    "quelle": "L3",
+    "messung": "pull_drei/gruppe/10"
+   },
+   "p3_du0": {
+    "x": -2020,
+    "y": 4760,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "p3_du1": {
+    "x": -2098,
+    "y": 4430,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "li_ank": {
+    "x": -4441,
+    "y": 49,
+    "quelle": "L3",
+    "messung": "lich/ankka"
+   },
+   "li_0": {
+    "x": -5132,
+    "y": 995,
+    "quelle": "L3",
+    "messung": "lich/lich/0"
+   },
+   "li_5": {
+    "x": -4862,
+    "y": 702,
+    "quelle": "L3",
+    "messung": "lich/lich/5"
+   },
+   "li_9": {
+    "x": -4644,
+    "y": 479,
+    "quelle": "L3",
+    "messung": "lich/lich/9"
+   },
+   "li_13": {
+    "x": -4329,
+    "y": 453,
+    "quelle": "L3",
+    "messung": "lich/lich/13"
+   },
+   "li_17": {
+    "x": -4013,
+    "y": 417,
+    "quelle": "L3",
+    "messung": "lich/lich/17"
+   },
+   "lz_0": {
+    "x": -4215,
+    "y": 73,
+    "quelle": "L3",
+    "messung": "lich/ziel/0"
+   },
+   "lz_6": {
+    "x": -4370,
+    "y": 11,
+    "quelle": "L3",
+    "messung": "lich/ziel/6"
+   },
+   "lz_8": {
+    "x": -4324,
+    "y": 312,
+    "quelle": "L3",
+    "messung": "lich/ziel/8"
+   },
+   "lz_10": {
+    "x": -4115,
+    "y": 466,
+    "quelle": "L3",
+    "messung": "lich/ziel/10"
+   },
+   "lz_14": {
+    "x": -3759,
+    "y": 434,
+    "quelle": "L3",
+    "messung": "lich/ziel/14"
+   },
+   "lz_16": {
+    "x": -3353,
+    "y": 306,
+    "quelle": "L3",
+    "messung": "lich/ziel/16"
+   },
+   "lg_1": {
+    "x": -4421,
+    "y": 52,
+    "quelle": "L3",
+    "messung": "lich/gruppe/0"
+   },
+   "lg_2": {
+    "x": -4547,
+    "y": -20,
+    "quelle": "L3",
+    "messung": "lich/gruppe/5"
+   },
+   "lg_3": {
+    "x": -4295,
+    "y": -316,
+    "quelle": "L3",
+    "messung": "lich/gruppe/9"
+   },
+   "kr_ank": {
+    "x": -4384,
+    "y": -167,
+    "quelle": "L3",
+    "messung": "krait/ankka"
+   },
+   "kb_k1_a": {
+    "x": -5128,
+    "y": -1010,
+    "quelle": "L3",
+    "messung": "krait/bahnen/K1/0"
+   },
+   "kb_k1_m": {
+    "x": -5128,
+    "y": -1010,
+    "quelle": "L3",
+    "messung": "krait/bahnen/K1/1"
+   },
+   "kb_k1_e": {
+    "x": -5128,
+    "y": 968,
+    "quelle": "L3",
+    "messung": "krait/bahnen/K1/14"
+   },
+   "kb_k2_a": {
+    "x": -3997,
+    "y": -1106,
+    "quelle": "L3",
+    "messung": "krait/bahnen/K2/0"
+   },
+   "kb_k2_m": {
+    "x": -3997,
+    "y": -1106,
+    "quelle": "L3",
+    "messung": "krait/bahnen/K2/1"
+   },
+   "kb_k2_e": {
+    "x": -3997,
+    "y": 889,
+    "quelle": "L3",
+    "messung": "krait/bahnen/K2/14"
+   },
+   "kb_k3_a": {
+    "x": -2848,
+    "y": -1114,
+    "quelle": "L3",
+    "messung": "krait/bahnen/K3/0"
+   },
+   "kb_k3_m": {
+    "x": -2848,
+    "y": -1114,
+    "quelle": "L3",
+    "messung": "krait/bahnen/K3/1"
+   },
+   "kb_k3_e": {
+    "x": -2848,
+    "y": 871,
+    "quelle": "L3",
+    "messung": "krait/bahnen/K3/14"
+   },
+   "kr_du0": {
+    "x": -4330,
+    "y": -60,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "kr_du1": {
+    "x": -4560,
+    "y": -120,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "kr_in": {
+    "x": -4010,
+    "y": -150,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "quaggan_ank": {
+    "x": -3576,
+    "y": -274,
+    "quelle": "L3",
+    "messung": "quaggan_nm/ankka"
+   },
+   "quaggan_1": {
+    "x": -3712,
+    "y": -451,
+    "quelle": "L3",
+    "messung": "quaggan_nm/quaggan/0"
+   },
+   "quaggan_2": {
+    "x": -3705,
+    "y": -231,
+    "quelle": "L3",
+    "messung": "quaggan_nm/quaggan/1"
+   },
+   "quaggan_3": {
+    "x": -3565,
+    "y": 31,
+    "quelle": "L3",
+    "messung": "quaggan_nm/quaggan/2"
+   },
+   "quaggan_4": {
+    "x": -3496,
+    "y": -77,
+    "quelle": "L3",
+    "messung": "quaggan_nm/quaggan/3"
+   },
+   "quaggan_5": {
+    "x": -3422,
+    "y": 143,
+    "quelle": "L3",
+    "messung": "quaggan_nm/quaggan/4"
+   },
+   "quaggan_6": {
+    "x": -3450,
+    "y": -237,
+    "quelle": "L3",
+    "messung": "quaggan_nm/quaggan/5"
+   },
+   "quaggan_7": {
+    "x": -3194,
+    "y": 524,
+    "quelle": "L3",
+    "messung": "quaggan_nm/quaggan/6"
+   },
+   "quaggan_du1": {
+    "x": -3636,
+    "y": -214,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "quaggan_du2": {
+    "x": -3636,
+    "y": -214,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "quaggan_du3": {
+    "x": -3936,
+    "y": 86,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "quaggan_du4": {
+    "x": -3936,
+    "y": 86,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "quaggan_cm_ank": {
+    "x": -3942,
+    "y": 67,
+    "quelle": "L3",
+    "messung": "quaggan_cm/ankka"
+   },
+   "quaggan_cm_1": {
+    "x": -3945,
+    "y": 382,
+    "quelle": "L3",
+    "messung": "quaggan_cm/quaggan/0"
+   },
+   "quaggan_cm_2": {
+    "x": -3773,
+    "y": -86,
+    "quelle": "L3",
+    "messung": "quaggan_cm/quaggan/1"
+   },
+   "quaggan_cm_3": {
+    "x": -3731,
+    "y": -78,
+    "quelle": "L3",
+    "messung": "quaggan_cm/quaggan/2"
+   },
+   "quaggan_cm_4": {
+    "x": -3994,
+    "y": 92,
+    "quelle": "L3",
+    "messung": "quaggan_cm/quaggan/3"
+   },
+   "quaggan_cm_5": {
+    "x": -3331,
+    "y": 414,
+    "quelle": "L3",
+    "messung": "quaggan_cm/quaggan/4"
+   },
+   "quaggan_cm_du1": {
+    "x": -3882,
+    "y": 307,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "quaggan_cm_du2": {
+    "x": -3942,
+    "y": 247,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "quaggan_cm_du3": {
+    "x": -4422,
+    "y": 247,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "quaggan_cm_du4": {
+    "x": -4510,
+    "y": 247,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "sp_links": {
+    "x": 747,
+    "y": 1602,
+    "quelle": "L3",
+    "messung": "ritual/spites/links"
+   },
+   "sp_unten": {
+    "x": 2138,
+    "y": -165,
+    "quelle": "L3",
+    "messung": "ritual/spites/unten"
+   },
+   "sp_rechts": {
+    "x": 3477,
+    "y": 1483,
+    "quelle": "L3",
+    "messung": "ritual/spites/rechts"
+   },
+   "rw2_0": {
+    "x": -329,
+    "y": -297,
+    "quelle": "L3",
+    "messung": "ritual/wege/w2/0"
+   },
+   "rw2_2": {
+    "x": 173,
+    "y": -104,
+    "quelle": "L3",
+    "messung": "ritual/wege/w2/2"
+   },
+   "rw2_6": {
+    "x": 2078,
+    "y": -145,
+    "quelle": "L3",
+    "messung": "ritual/wege/w2/6"
+   },
+   "rw2_8": {
+    "x": 2278,
+    "y": -227,
+    "quelle": "L3",
+    "messung": "ritual/wege/w2/8"
+   },
+   "rw2_12": {
+    "x": 1869,
+    "y": 547,
+    "quelle": "L3",
+    "messung": "ritual/wege/w2/12"
+   },
+   "rw1_0": {
+    "x": 271,
+    "y": -70,
+    "quelle": "L3",
+    "messung": "ritual/wege/w1/0"
+   },
+   "rw1_2": {
+    "x": 736,
+    "y": 215,
+    "quelle": "L3",
+    "messung": "ritual/wege/w1/2"
+   },
+   "rw1_3": {
+    "x": 914,
+    "y": 429,
+    "quelle": "L3",
+    "messung": "ritual/wege/w1/3"
+   },
+   "rw1_5": {
+    "x": 774,
+    "y": 1381,
+    "quelle": "L3",
+    "messung": "ritual/wege/w1/5"
+   },
+   "rw1_7": {
+    "x": 777,
+    "y": 1515,
+    "quelle": "L3",
+    "messung": "ritual/wege/w1/7"
+   },
+   "rw1_9": {
+    "x": 1225,
+    "y": 1424,
+    "quelle": "L3",
+    "messung": "ritual/wege/w1/9"
+   },
+   "rw1_11": {
+    "x": 1755,
+    "y": 1262,
+    "quelle": "L3",
+    "messung": "ritual/wege/w1/11"
+   },
+   "rw3_0": {
+    "x": 903,
+    "y": 105,
+    "quelle": "L3",
+    "messung": "ritual/wege/w3/0"
+   },
+   "rw3_3": {
+    "x": 1731,
+    "y": 370,
+    "quelle": "L3",
+    "messung": "ritual/wege/w3/3"
+   },
+   "rw3_6": {
+    "x": 2470,
+    "y": 750,
+    "quelle": "L3",
+    "messung": "ritual/wege/w3/6"
+   },
+   "rw3_9": {
+    "x": 2997,
+    "y": 1155,
+    "quelle": "L3",
+    "messung": "ritual/wege/w3/9"
+   },
+   "rw3_11": {
+    "x": 3190,
+    "y": 1501,
+    "quelle": "L3",
+    "messung": "ritual/wege/w3/11"
+   },
+   "rw3_13": {
+    "x": 2672,
+    "y": 1290,
+    "quelle": "L3",
+    "messung": "ritual/wege/w3/13"
+   },
+   "rn_1": {
+    "x": 1515,
+    "y": 2318,
+    "quelle": "L3",
+    "messung": "reach_nm/koepfe/R1"
+   },
+   "rn_2": {
+    "x": 1663,
+    "y": 1289,
+    "quelle": "L3",
+    "messung": "reach_nm/koepfe/R2"
+   },
+   "rn_3": {
+    "x": 1401,
+    "y": 467,
+    "quelle": "L3",
+    "messung": "reach_nm/koepfe/R3"
+   },
+   "rn_4": {
+    "x": 2113,
+    "y": 839,
+    "quelle": "L3",
+    "messung": "reach_nm/koepfe/R4"
+   },
+   "rn_5": {
+    "x": 2770,
+    "y": 493,
+    "quelle": "L3",
+    "messung": "reach_nm/koepfe/R5"
+   },
+   "rn_6": {
+    "x": 2113,
+    "y": 1739,
+    "quelle": "L3",
+    "messung": "reach_nm/koepfe/R6"
+   },
+   "rn_7": {
+    "x": 2802,
+    "y": 2011,
+    "quelle": "L3",
+    "messung": "reach_nm/koepfe/R7"
+   },
+   "rn_ank": {
+    "x": 2592,
+    "y": 1433,
+    "quelle": "L3",
+    "messung": "reach_nm/ankka"
+   },
+   "rn_du0": {
+    "x": 2370,
+    "y": 1560,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "rn_du": {
+    "x": 2620,
+    "y": 1310,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "rn_nah": {
+    "x": 2440,
+    "y": 1500,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "rn_zug": {
+    "x": 2190,
+    "y": 1690,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "rn_flug": {
+    "x": 2560,
+    "y": 1500,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ue_h1": {
+    "x": -1250,
+    "y": -600,
+    "quelle": "L3",
+    "messung": "uebergang/haende/0"
+   },
+   "ue_h2": {
+    "x": 550,
+    "y": -100,
+    "quelle": "L3",
+    "messung": "uebergang/haende/1"
+   },
+   "ue_h3": {
+    "x": -30,
+    "y": -380,
+    "quelle": "L3",
+    "messung": "uebergang/haende/2"
+   },
+   "ue_h4": {
+    "x": -600,
+    "y": -590,
+    "quelle": "L3",
+    "messung": "uebergang/haende/3"
+   },
+   "ue_h5": {
+    "x": -1250,
+    "y": -600,
+    "quelle": "L3",
+    "messung": "uebergang/haende/4"
+   },
+   "ue_h6": {
+    "x": 550,
+    "y": -100,
+    "quelle": "L3",
+    "messung": "uebergang/haende/5"
+   },
+   "ue_start": {
+    "x": -3381,
+    "y": -330,
+    "quelle": "L3",
+    "messung": "uebergang/weg/5"
+   },
+   "ue_1": {
+    "x": -2073,
+    "y": -300,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ue_2": {
+    "x": -1250,
+    "y": -110,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ue_3": {
+    "x": -600,
+    "y": -90,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ue_4": {
+    "x": -150,
+    "y": 30,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ue_5": {
+    "x": 200,
+    "y": 150,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ue_6": {
+    "x": 760,
+    "y": 250,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ue_7": {
+    "x": 1522,
+    "y": 420,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ue_8": {
+    "x": 1900,
+    "y": 600,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ha_0": {
+    "x": -1663,
+    "y": 4785,
+    "quelle": "L3",
+    "messung": "hatred_drei/hatred/0"
+   },
+   "ha_2": {
+    "x": -1790,
+    "y": 4816,
+    "quelle": "L3",
+    "messung": "hatred_drei/hatred/2"
+   },
+   "ha_4": {
+    "x": -2057,
+    "y": 4989,
+    "quelle": "L3",
+    "messung": "hatred_drei/hatred/4"
+   },
+   "ha_6": {
+    "x": -2328,
+    "y": 5167,
+    "quelle": "L3",
+    "messung": "hatred_drei/hatred/6"
+   },
+   "ha_7": {
+    "x": -2457,
+    "y": 5254,
+    "quelle": "L3",
+    "messung": "hatred_drei/hatred/7"
+   },
+   "hz_0": {
+    "x": -2352,
+    "y": 5346,
+    "quelle": "L3",
+    "messung": "hatred_drei/ziel/0"
+   },
+   "hz_2": {
+    "x": -2895,
+    "y": 5315,
+    "quelle": "L3",
+    "messung": "hatred_drei/ziel/2"
+   },
+   "hz_7": {
+    "x": -2992,
+    "y": 5314,
+    "quelle": "L3",
+    "messung": "hatred_drei/ziel/7"
+   },
+   "ha_ank": {
+    "x": -1579,
+    "y": 4780,
+    "quelle": "L3",
+    "messung": "hatred_drei/ankka"
+   },
+   "pr_links": {
+    "x": -3220,
+    "y": 5017,
+    "quelle": "L3",
+    "messung": "prismen/links"
+   },
+   "pr_rechts": {
+    "x": -1049,
+    "y": 5066,
+    "quelle": "L3",
+    "messung": "prismen/rechts"
+   },
+   "pr_unten": {
+    "x": -2112,
+    "y": 3924,
+    "quelle": "L3",
+    "messung": "prismen/unten"
+   },
+   "pr_oben": {
+    "x": -2107,
+    "y": 6146,
+    "quelle": "L3",
+    "messung": "prismen/oben"
+   },
+   "kr_a": {
+    "x": -2050,
+    "y": 4200,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "kr_b": {
+    "x": -1950,
+    "y": 5850,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "kr_m": {
+    "x": -2090,
+    "y": 4960,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "kr_ankka": {
+    "x": -1848,
+    "y": 4583,
+    "quelle": "L3",
+    "messung": "stehen_cm/ankka/0"
+   },
+   "an_platz": {
+    "x": -3020,
+    "y": 5017,
+    "quelle": "L3",
+    "messung": "antipathy/antipathy/2"
+   },
+   "an_start": {
+    "x": -1876,
+    "y": 4334,
+    "quelle": "L3",
+    "messung": "antipathy/antipathy/0"
+   },
+   "an_ank": {
+    "x": -1675,
+    "y": 4114,
+    "quelle": "L3",
+    "messung": "antipathy/ankka/0"
+   },
+   "ag_0": {
+    "x": -1966,
+    "y": 4182,
+    "quelle": "L3",
+    "messung": "antipathy/gruppe/0"
+   },
+   "ag_5": {
+    "x": -2075,
+    "y": 4593,
+    "quelle": "L3",
+    "messung": "antipathy/gruppe/5"
+   },
+   "ag_10": {
+    "x": -2394,
+    "y": 5047,
+    "quelle": "L3",
+    "messung": "antipathy/gruppe/10"
+   },
+   "ag_15": {
+    "x": -2877,
+    "y": 5028,
+    "quelle": "L3",
+    "messung": "antipathy/gruppe/15"
+   },
+   "an_du": {
+    "x": -2830,
+    "y": 4900,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "g1": {
+    "x": -4354,
+    "y": -77,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Phase 100-75%/gruppe"
+   },
+   "g1_b": {
+    "x": -4376,
+    "y": -180,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Phase 100-75%/boss/Ankka"
+   },
+   "g2": {
+    "x": 1904,
+    "y": 862,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Phase 75-40%/gruppe"
+   },
+   "g2_b": {
+    "x": 1990,
+    "y": 978,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Phase 75-40%/boss/Ankka"
+   },
+   "g3": {
+    "x": -1914,
+    "y": 4990,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Phase 40-0%/gruppe"
+   },
+   "g3_b": {
+    "x": -1936,
+    "y": 5013,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Phase 40-0%/boss/Ankka"
+   },
+   "g1_cm": {
+    "x": -4032,
+    "y": -46,
+    "quelle": "L2",
+    "messung": "cm/alle/phasen/Phase 100-75%/gruppe"
+   },
+   "g1_b_cm": {
+    "x": -3982,
+    "y": 62,
+    "quelle": "L2",
+    "messung": "cm/alle/phasen/Phase 100-75%/boss/Ankka"
+   },
+   "g2_cm": {
+    "x": 2242,
+    "y": 1188,
+    "quelle": "L2",
+    "messung": "cm/alle/phasen/Phase 75-40%/gruppe"
+   },
+   "g2_b_cm": {
+    "x": 2184,
+    "y": 1212,
+    "quelle": "L2",
+    "messung": "cm/alle/phasen/Phase 75-40%/boss/Ankka"
+   },
+   "g3_cm": {
+    "x": -2386,
+    "y": 4998,
+    "quelle": "L2",
+    "messung": "cm/alle/phasen/Phase 40-0%/gruppe"
+   },
+   "g3_b_cm": {
+    "x": -2328,
+    "y": 4944,
+    "quelle": "L2",
+    "messung": "cm/alle/phasen/Phase 40-0%/boss/Ankka"
+   },
+   "ro_rand1": {
+    "x": -5050,
+    "y": 560,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_m1": {
+    "x": -3942,
+    "y": 67,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "ro3_ol": {
+    "x": -2548,
+    "y": 5466,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "ro3_or": {
+    "x": -1648,
+    "y": 5466,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "ro3_ul": {
+    "x": -2548,
+    "y": 4566,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "ro3_ur": {
+    "x": -1648,
+    "y": 4566,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "ro2_ol": {
+    "x": 1664,
+    "y": 1740,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "ro2_or": {
+    "x": 2564,
+    "y": 1740,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "ro2_ul": {
+    "x": 1664,
+    "y": 840,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "ro2_ur": {
+    "x": 2564,
+    "y": 840,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "ro_s2l": {
+    "x": 747,
+    "y": 1602,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_s2u": {
+    "x": 2138,
+    "y": -165,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_s2r": {
+    "x": 3477,
+    "y": 1483,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_s3u": {
+    "x": -1770,
+    "y": 4247,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_s3l": {
+    "x": -3096,
+    "y": 5358,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_s3o": {
+    "x": -1663,
+    "y": 5955,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_kl": {
+    "x": -3220,
+    "y": 5017,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_kr": {
+    "x": -1049,
+    "y": 5066,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_ku": {
+    "x": -2112,
+    "y": 3924,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_ko": {
+    "x": -2107,
+    "y": 6146,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_u1z": {
+    "x": 1300,
+    "y": 300,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_h1": {
+    "x": -30,
+    "y": -380,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "ro_u2": {
+    "x": 850,
+    "y": 3000,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_h2": {
+    "x": 960,
+    "y": 4070,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "ro_an2": {
+    "x": 2114,
+    "y": 1290,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_an3": {
+    "x": -2098,
+    "y": 5016,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_u1s": {
+    "x": -2600,
+    "y": -420,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_u2s": {
+    "x": 1250,
+    "y": 2350,
+    "quelle": "Q1",
+    "beispiel": true
+   }
+  }
+ },
+ "rollen": [
+  {
+   "id": "dps",
+   "name": "DPS",
+   "kurz": "Mach Schaden und bring CC mit."
+  },
+  {
+   "id": "heiler",
+   "name": "Heiler",
+   "kurz": "Heil und reinige die Gruppe."
+  }
+ ],
+ "modi": {
+  "normal": {
+   "enrage_s": null,
+   "quelle": "Q1"
+  },
+  "cm": {
+   "enrage_s": 600,
+   "quelle": "Q1",
+   "unterschiede": [
+    "Death's Hand ist größer, das Feld liegt 30 Sekunden und tötet.",
+    "Lich, Krait und Quaggan schicken dich mit einem Treffer down.",
+    "In jeder Fläche steht ein Ring aus Schlangenköpfen, bis ihr sie tötet.",
+    "Hatred kommt schon in Fläche 2.",
+    "In Fläche 3 überlebt ihr nur in den Kreisen der vier Kristalle.",
+    "Je Fläche habt ihr etwa sechs Minuten, dann wütet Ankka."
+   ]
+  }
+ },
+ "sonderaufgaben": "Kreis, Lich oder Hatred auf dir: Lauf von der Gruppe weg und komm danach zurück.",
+ "schritte": [
+  {
+   "id": "flaeche_1",
+   "titel": "Fläche 1",
+   "hp": "100 bis 75 %",
+   "hp_bereich": [
+    100,
+    75
+   ],
+   "ei_phasen": [
+    "Phase 100-75%"
+   ],
+   "mechaniken": [
+    "ankka",
+    "Hands.H",
+    "Sprd.AoE.B",
+    "Sprd.AoE.H",
+    "hand_cm",
+    "feld_cm",
+    "Imm.Death.H",
+    "Imm.Death.B",
+    "Hallu",
+    "Lich.H.F",
+    "Lich.H",
+    "Krait.H",
+    "Quaggan.H",
+    "quaggan_cm",
+    "AnkkaPull.H",
+    "AnkkaPull.C",
+    "ankka_leiste",
+    "reach_cm",
+    "Inev.Death.C"
+   ],
+   "was": "Erst kommen Hände, dann Halluzinationen, dann der Pull in die Mitte.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh eng an Ankka. Bekommst du den orangen Kreis, lauf an den Rand. Beim Pull lauf sofort aus dem großen Kreis.",
+     "kurz": "Steh eng an Ankka, bring Hände an den Rand, lauf aus dem Pull.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "g1_b",
+       "text": "Ankka"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "AnkkaPull.H",
+       "ort": "ro_m1",
+       "text": "Pull: raus"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Sprd.AoE.B",
+       "ort": "ro_rand1",
+       "text": "Hand: an den Rand"
+      },
+      {
+       "art": "du",
+       "ort": "g1"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Steh mit der Gruppe eng an Ankka. Reinige Gift und Pein, so oft es geht. Heil die Träger, wenn sie zurückkommen.",
+     "kurz": "Heil die Gruppe, reinige Gift und Pein."
+    }
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "was": "Größere Hände, tödliche Felder und ein Ring aus Schlangenköpfen am Rand.",
+     "szenen": {
+      "dps": {
+       "satz": "Steh eng an Ankka. Bekommst du den großen Kreis, lauf auf eine freie Seite. Leg deine Hand nie auf eine andere.",
+       "kurz": "Steh eng an Ankka, leg Hände auf drei verschiedene Seiten.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "g1_b_cm",
+         "text": "Ankka"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "AnkkaPull.H",
+         "ort": "ro_m1",
+         "text": "Pull: raus"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "hand_cm",
+         "ort": "ro_rand1",
+         "text": "Hand: an den Rand"
+        },
+        {
+         "art": "du",
+         "ort": "g1_cm"
+        }
+       ]
+      }
+     },
+     "alles": {
+      "satz": "Alle eng an Ankka, die drei Träger auf drei Seiten.",
+      "objekte": [
+       {
+        "art": "boss",
+        "ort": "g1_b_cm",
+        "text": "Ankka"
+       },
+       {
+        "art": "kreis",
+        "mechanik": "AnkkaPull.H",
+        "ort": "ro_m1",
+        "text": "Pull: raus"
+       },
+       {
+        "art": "kreis",
+        "mechanik": "hand_cm",
+        "ort": "ro_rand1",
+        "text": "Hand: an den Rand"
+       },
+       {
+        "art": "gruppe",
+        "ort": "g1_cm",
+        "text": "Gruppe"
+       }
+      ]
+     }
+    }
+   },
+   "alles": {
+    "satz": "Alle eng an Ankka, nur die drei Träger laufen zum Rand.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "g1_b",
+      "text": "Ankka"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "AnkkaPull.H",
+      "ort": "ro_m1",
+      "text": "Pull: raus"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "Sprd.AoE.B",
+      "ort": "ro_rand1",
+      "text": "Hand: an den Rand"
+     },
+     {
+      "art": "gruppe",
+      "ort": "g1",
+      "text": "Gruppe"
+     }
+    ]
+   },
+   "ausschnitt": [
+    -5892,
+    -1450,
+    -1992,
+    1450
+   ]
+  },
+  {
+   "id": "uebergang_1",
+   "titel": "Weg zu Fläche 2",
+   "hp": "bei 75 %",
+   "ei_phasen": [
+    "Transition 1"
+   ],
+   "mechaniken": [
+    "Sctn.AoE.H"
+   ],
+   "was": "Ankka springt weiter, ihr lauft hinterher.",
+   "szenen": {
+    "dps": {
+     "satz": "Lauf Ankka hinterher, nach rechts. Weich den Händen auf dem Weg aus.",
+     "kurz": "Lauf zur nächsten Fläche, weich Händen aus.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "ro_an2",
+       "text": "Ankka",
+       "beispiel": true
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Sctn.AoE.H",
+       "ort": "ro_h1",
+       "text": "Hand: außen herum"
+      },
+      {
+       "art": "pfeil",
+       "von": "ro_u1s",
+       "nach": "ro_u1z",
+       "text": "Weg"
+      },
+      {
+       "art": "du",
+       "ort": "ro_u1s",
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Lauf mit der Gruppe und gib ihr Swiftness. Heil alle, die von Händen getroffen sind.",
+     "kurz": "Lauf mit, gib Swiftness und heil."
+    }
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal"
+    }
+   },
+   "alles": {
+    "satz": "Alle laufen zusammen zur nächsten Fläche.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "ro_an2",
+      "text": "Ankka",
+      "beispiel": true
+     },
+     {
+      "art": "kreis",
+      "mechanik": "Sctn.AoE.H",
+      "ort": "ro_h1",
+      "text": "Hand: außen herum"
+     },
+     {
+      "art": "pfeil",
+      "von": "ro_u1s",
+      "nach": "ro_u1z",
+      "text": "Weg"
+     },
+     {
+      "art": "gruppe",
+      "ort": "ro_u1s",
+      "text": "Gruppe",
+      "beispiel": true
+     }
+    ]
+   },
+   "ausschnitt": [
+    -4200,
+    -1950,
+    2400,
+    2350
+   ]
+  },
+  {
+   "id": "flaeche_2",
+   "titel": "Fläche 2: Ritual zuerst",
+   "hp": "75 bis 40 %",
+   "hp_bereich": [
+    75,
+    40
+   ],
+   "ei_phasen": [
+    "Phase 75-40%",
+    "Necrotic Ritual 1"
+   ],
+   "mechaniken": [
+    "Hands.H",
+    "Sprd.AoE.B",
+    "Sprd.AoE.H",
+    "hand_cm",
+    "feld_cm",
+    "Imm.Death.H",
+    "Imm.Death.B",
+    "Hallu",
+    "Lich.H.F",
+    "Lich.H",
+    "Krait.H",
+    "Quaggan.H",
+    "quaggan_cm",
+    "pull_vier",
+    "ankka_leiste",
+    "spite",
+    "Pwrd.Up",
+    "ZhtRch.Pull",
+    "ZhtRch.Knck",
+    "reach_cm",
+    "Fxt.Hatred",
+    "Inev.Death.C"
+   ],
+   "was": "Zuerst das Ritual, dann Halluzinationen, Schlangenköpfe und vier Pull-Kreise.",
+   "szenen": {
+    "dps": {
+     "satz": "Lauf gleich zu deinem Spite und töte ihn. Steh danach eng an Ankka. Beim Pull lauf in die Lücke zwischen den Kreisen.",
+     "kurz": "Töte deinen Spite, steh dann eng an Ankka.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "g2_b",
+       "text": "Ankka"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "pull_vier",
+       "r": 340,
+       "ort": "ro2_ul",
+       "text": "Pull-Kreise: raus"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "pull_vier",
+       "r": 340,
+       "ort": "ro2_ol",
+       "rang": "neben"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "pull_vier",
+       "r": 340,
+       "ort": "ro2_or",
+       "rang": "neben"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "pull_vier",
+       "r": 340,
+       "ort": "ro2_ur",
+       "rang": "neben"
+      },
+      {
+       "art": "add",
+       "mechanik": "spite",
+       "ort": "ro_s2l",
+       "text": "Spite: töten",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "add",
+       "mechanik": "spite",
+       "ort": "ro_s2u",
+       "text": "Spite: töten",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "add",
+       "mechanik": "spite",
+       "ort": "ro_s2r",
+       "text": "Spite: töten",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "du",
+       "ort": "g2"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Geh mit einem Team zu seinem Spite. Reinige danach Gift und Pein der ganzen Gruppe.",
+     "kurz": "Begleite ein Team, reinige danach die Gruppe."
+    }
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "was": "Dazu kommen Hatred und ein Ring aus Schlangenköpfen.",
+     "szenen": {
+      "dps": {
+       "satz": "Lauf gleich zu deinem Spite und töte ihn. Verfolgt dich Hatred, halt Abstand. Steh sonst eng an Ankka.",
+       "kurz": "Töte deinen Spite, halt Abstand zu Hatred.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "g2_b_cm",
+         "text": "Ankka"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "pull_vier",
+         "r": 340,
+         "ort": "ro2_ul",
+         "text": "Pull-Kreise: raus"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "pull_vier",
+         "r": 340,
+         "ort": "ro2_ol",
+         "rang": "neben"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "pull_vier",
+         "r": 340,
+         "ort": "ro2_or",
+         "rang": "neben"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "pull_vier",
+         "r": 340,
+         "ort": "ro2_ur",
+         "rang": "neben"
+        },
+        {
+         "art": "add",
+         "mechanik": "spite",
+         "ort": "ro_s2l",
+         "text": "Spite: töten",
+         "silhouette": "humanoid"
+        },
+        {
+         "art": "add",
+         "mechanik": "spite",
+         "ort": "ro_s2u",
+         "text": "Spite: töten",
+         "silhouette": "humanoid"
+        },
+        {
+         "art": "add",
+         "mechanik": "spite",
+         "ort": "ro_s2r",
+         "text": "Spite: töten",
+         "silhouette": "humanoid"
+        },
+        {
+         "art": "du",
+         "ort": "g2_cm"
+        }
+       ]
+      }
+     },
+     "alles": {
+      "satz": "Drei Teams zu den drei Spites, danach alle eng an Ankka.",
+      "objekte": [
+       {
+        "art": "boss",
+        "ort": "g2_b_cm",
+        "text": "Ankka"
+       },
+       {
+        "art": "kreis",
+        "mechanik": "pull_vier",
+        "r": 340,
+        "ort": "ro2_ul",
+        "text": "Pull-Kreise: raus"
+       },
+       {
+        "art": "kreis",
+        "mechanik": "pull_vier",
+        "r": 340,
+        "ort": "ro2_ol",
+        "rang": "neben"
+       },
+       {
+        "art": "kreis",
+        "mechanik": "pull_vier",
+        "r": 340,
+        "ort": "ro2_or",
+        "rang": "neben"
+       },
+       {
+        "art": "kreis",
+        "mechanik": "pull_vier",
+        "r": 340,
+        "ort": "ro2_ur",
+        "rang": "neben"
+       },
+       {
+        "art": "add",
+        "mechanik": "spite",
+        "ort": "ro_s2l",
+        "text": "Spite: töten",
+        "silhouette": "humanoid"
+       },
+       {
+        "art": "add",
+        "mechanik": "spite",
+        "ort": "ro_s2u",
+        "text": "Spite: töten",
+        "silhouette": "humanoid"
+       },
+       {
+        "art": "add",
+        "mechanik": "spite",
+        "ort": "ro_s2r",
+        "text": "Spite: töten",
+        "silhouette": "humanoid"
+       },
+       {
+        "art": "gruppe",
+        "ort": "g2_cm",
+        "text": "Gruppe"
+       }
+      ]
+     }
+    }
+   },
+   "alles": {
+    "satz": "Drei Teams zu den drei Spites, danach alle eng an Ankka.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "g2_b",
+      "text": "Ankka"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "pull_vier",
+      "r": 340,
+      "ort": "ro2_ul",
+      "text": "Pull-Kreise: raus"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "pull_vier",
+      "r": 340,
+      "ort": "ro2_ol",
+      "rang": "neben"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "pull_vier",
+      "r": 340,
+      "ort": "ro2_or",
+      "rang": "neben"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "pull_vier",
+      "r": 340,
+      "ort": "ro2_ur",
+      "rang": "neben"
+     },
+     {
+      "art": "add",
+      "mechanik": "spite",
+      "ort": "ro_s2l",
+      "text": "Spite: töten",
+      "silhouette": "humanoid"
+     },
+     {
+      "art": "add",
+      "mechanik": "spite",
+      "ort": "ro_s2u",
+      "text": "Spite: töten",
+      "silhouette": "humanoid"
+     },
+     {
+      "art": "add",
+      "mechanik": "spite",
+      "ort": "ro_s2r",
+      "text": "Spite: töten",
+      "silhouette": "humanoid"
+     },
+     {
+      "art": "gruppe",
+      "ort": "g2",
+      "text": "Gruppe"
+     }
+    ]
+   },
+   "ausschnitt": [
+    0,
+    -1000,
+    4200,
+    2300
+   ]
+  },
+  {
+   "id": "uebergang_2",
+   "titel": "Weg zu Fläche 3",
+   "hp": "bei 40 %",
+   "ei_phasen": [
+    "Transition 2"
+   ],
+   "mechaniken": [
+    "Sctn.AoE.H"
+   ],
+   "was": "Ankka springt weiter, ihr lauft hinterher.",
+   "szenen": {
+    "dps": {
+     "satz": "Lauf Ankka hinterher, nach oben und dann nach links. Weich den Händen auf dem Weg aus.",
+     "kurz": "Lauf zur nächsten Fläche, weich Händen aus.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "ro_an3",
+       "text": "Ankka",
+       "beispiel": true
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Sctn.AoE.H",
+       "ort": "ro_h2",
+       "text": "Hand: außen herum"
+      },
+      {
+       "art": "pfeil",
+       "von": "ro_u2s",
+       "nach": "ro_u2",
+       "text": "Weg"
+      },
+      {
+       "art": "du",
+       "ort": "ro_u2s",
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Lauf mit der Gruppe und gib ihr Swiftness. Heil alle, die von Händen getroffen sind.",
+     "kurz": "Lauf mit, gib Swiftness und heil."
+    }
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal"
+    }
+   },
+   "alles": {
+    "satz": "Alle laufen zusammen zur nächsten Fläche.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "ro_an3",
+      "text": "Ankka",
+      "beispiel": true
+     },
+     {
+      "art": "kreis",
+      "mechanik": "Sctn.AoE.H",
+      "ort": "ro_h2",
+      "text": "Hand: außen herum"
+     },
+     {
+      "art": "pfeil",
+      "von": "ro_u2s",
+      "nach": "ro_u2",
+      "text": "Weg"
+     },
+     {
+      "art": "gruppe",
+      "ort": "ro_u2s",
+      "text": "Gruppe",
+      "beispiel": true
+     }
+    ]
+   },
+   "ausschnitt": [
+    -2800,
+    1850,
+    2400,
+    5550
+   ]
+  },
+  {
+   "id": "flaeche_3",
+   "titel": "Fläche 3: letzter Kampf",
+   "hp": "40 bis 0 %",
+   "hp_bereich": [
+    40,
+    0
+   ],
+   "ei_phasen": [
+    "Phase 40-0%",
+    "Necrotic Ritual 2",
+    "Necrotic Ritual 3",
+    "Necrotic Ritual 4"
+   ],
+   "mechaniken": [
+    "Hands.H",
+    "Sprd.AoE.B",
+    "Sprd.AoE.H",
+    "hand_cm",
+    "feld_cm",
+    "Imm.Death.H",
+    "Imm.Death.B",
+    "Hallu",
+    "Lich.H.F",
+    "Lich.H",
+    "Krait.H",
+    "Quaggan.H",
+    "quaggan_cm",
+    "pull_vier",
+    "ankka_leiste",
+    "spite",
+    "Pwrd.Up",
+    "reach_cm",
+    "Fxt.Hatred",
+    "DevVoid.B",
+    "sanctuary",
+    "antipathy",
+    "Inev.Death.C"
+   ],
+   "was": "Alles wie vorher auf kleinerem Platz, das Ritual kommt mitten im Kampf.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh eng an Ankka. Kommt das Ritual, lauf zu deinem Spite. Verfolgt dich Hatred, halt Abstand zu ihm.",
+     "kurz": "Steh eng an Ankka, töte beim Ritual deinen Spite.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "g3_b",
+       "text": "Ankka"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "pull_vier",
+       "ort": "ro3_ul",
+       "text": "Pull-Kreise: raus"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "pull_vier",
+       "ort": "ro3_ol",
+       "rang": "neben"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "pull_vier",
+       "ort": "ro3_or",
+       "rang": "neben"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "pull_vier",
+       "ort": "ro3_ur",
+       "rang": "neben"
+      },
+      {
+       "art": "add",
+       "mechanik": "spite",
+       "ort": "ro_s3u",
+       "text": "Spite: töten",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "add",
+       "mechanik": "spite",
+       "ort": "ro_s3l",
+       "text": "Spite: töten",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "add",
+       "mechanik": "spite",
+       "ort": "ro_s3o",
+       "text": "Spite: töten",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "du",
+       "ort": "g3"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Steh mit der Gruppe eng an Ankka. Reinige Gift und Pein. Geh beim Ritual mit einem Team mit.",
+     "kurz": "Heil und reinige die Gruppe eng an Ankka."
+    }
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "was": "Vier Kristalle schützen euch, draußen steigt der Schaden immer weiter.",
+     "szenen": {
+      "dps": {
+       "satz": "Kämpf im Schutzkreis eines Kristalls. Kommt das Ritual, hol zuerst das Auge vom Kristall. Töte dann die Spites.",
+       "kurz": "Bleib im Schutzkreis, töte beim Ritual das Auge.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "g3_b_cm",
+         "text": "Ankka"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "sanctuary",
+         "ort": "ro_kl",
+         "text": "Schutzkreis"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "sanctuary",
+         "ort": "ro_kr",
+         "rang": "neben"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "sanctuary",
+         "ort": "ro_ku",
+         "rang": "neben"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "sanctuary",
+         "ort": "ro_ko",
+         "rang": "neben"
+        },
+        {
+         "art": "add",
+         "mechanik": "spite",
+         "ort": "ro_s3u",
+         "text": "Spite: töten",
+         "silhouette": "humanoid"
+        },
+        {
+         "art": "add",
+         "mechanik": "spite",
+         "ort": "ro_s3l",
+         "text": "Spite: töten",
+         "silhouette": "humanoid"
+        },
+        {
+         "art": "add",
+         "mechanik": "spite",
+         "ort": "ro_s3o",
+         "text": "Spite: töten",
+         "silhouette": "humanoid"
+        },
+        {
+         "art": "du",
+         "ort": "g3_cm"
+        }
+       ]
+      }
+     },
+     "alles": {
+      "satz": "Alle an einem Kristall, Ankka daneben.",
+      "objekte": [
+       {
+        "art": "boss",
+        "ort": "g3_b_cm",
+        "text": "Ankka"
+       },
+       {
+        "art": "kreis",
+        "mechanik": "sanctuary",
+        "ort": "ro_kl",
+        "text": "Schutzkreis"
+       },
+       {
+        "art": "kreis",
+        "mechanik": "sanctuary",
+        "ort": "ro_kr",
+        "rang": "neben"
+       },
+       {
+        "art": "kreis",
+        "mechanik": "sanctuary",
+        "ort": "ro_ku",
+        "rang": "neben"
+       },
+       {
+        "art": "kreis",
+        "mechanik": "sanctuary",
+        "ort": "ro_ko",
+        "rang": "neben"
+       },
+       {
+        "art": "add",
+        "mechanik": "spite",
+        "ort": "ro_s3u",
+        "text": "Spite: töten",
+        "silhouette": "humanoid"
+       },
+       {
+        "art": "add",
+        "mechanik": "spite",
+        "ort": "ro_s3l",
+        "text": "Spite: töten",
+        "silhouette": "humanoid"
+       },
+       {
+        "art": "add",
+        "mechanik": "spite",
+        "ort": "ro_s3o",
+        "text": "Spite: töten",
+        "silhouette": "humanoid"
+       },
+       {
+        "art": "gruppe",
+        "ort": "g3_cm",
+        "text": "Gruppe"
+       }
+      ]
+     }
+    }
+   },
+   "alles": {
+    "satz": "Alle eng an Ankka, beim Ritual drei Teams.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "g3_b",
+      "text": "Ankka"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "pull_vier",
+      "ort": "ro3_ul",
+      "text": "Pull-Kreise: raus"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "pull_vier",
+      "ort": "ro3_ol",
+      "rang": "neben"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "pull_vier",
+      "ort": "ro3_or",
+      "rang": "neben"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "pull_vier",
+      "ort": "ro3_ur",
+      "rang": "neben"
+     },
+     {
+      "art": "add",
+      "mechanik": "spite",
+      "ort": "ro_s3u",
+      "text": "Spite: töten",
+      "silhouette": "humanoid"
+     },
+     {
+      "art": "add",
+      "mechanik": "spite",
+      "ort": "ro_s3l",
+      "text": "Spite: töten",
+      "silhouette": "humanoid"
+     },
+     {
+      "art": "add",
+      "mechanik": "spite",
+      "ort": "ro_s3o",
+      "text": "Spite: töten",
+      "silhouette": "humanoid"
+     },
+     {
+      "art": "gruppe",
+      "ort": "g3",
+      "text": "Gruppe"
+     }
+    ]
+   },
+   "ausschnitt": [
+    -4080,
+    3560,
+    -180,
+    6510
+   ]
+  }
+ ],
+ "mechaniken": [
+  {
+   "id": "ankka",
+   "form": "boss",
+   "text": {
+    "name": "Ankka",
+    "was": "Nekromantin. Sie wechselt zweimal die Fläche. Ihre Angriffe machen viel Gift und Pein."
+   },
+   "art": "wissen",
+   "info": "Ankka wechselt bei 75 und 40 % auf die nächste Fläche.",
+   "tun": "Steh eng an ihr, außer etwas zielt auf dich."
+  },
+  {
+   "ei_name": "Hands.H",
+   "form": "symbol",
+   "symbol": "hand",
+   "art": "ausweichen",
+   "info": "Hände greifen aus drei Feldern bei Ankka und unter jedem weit weg.",
+   "tun": "Steh eng an Ankka und tritt aus den Händen."
+  },
+  {
+   "ei_name": "Sprd.AoE.B",
+   "form": "kreis",
+   "r": 300,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "anzahl": "jeder",
+   "zuweisung": "zufall",
+   "art": "raus",
+   "info": "Drei Spieler bekommen einen orangen Kreis, nach fünf Sekunden fällt eine Hand.",
+   "tun": "Lauf an den Rand und lass sie dort fallen.",
+   "legende": "Kreis auf dir",
+   "verhalten": {
+    "art": "folgt",
+    "beleg": "Der Kreis folgt dem Spieler und füllt sich fünf Sekunden lang.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "erstes": 12500,
+    "laedt": 5000,
+    "lebt": 5000,
+    "quelle": "L3",
+    "beleg": "8 Logs: erster Kreis nach 12,5 bis 13,9 s, 5,0 s lang."
+   }
+  },
+  {
+   "ei_name": "Sprd.AoE.H",
+   "material": "gift",
+   "form": "bodenfeld",
+   "r": 300,
+   "farbe": "gruen",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Wo die Hand fällt, liegt zehn Sekunden ein Giftfeld.",
+   "tun": "Geh aus dem Feld heraus.",
+   "legende": "Giftfeld",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Der Kreis am Boden füllt sich drei Sekunden lang, dann liegt dort Gift.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "laedt": 3000,
+    "lebt": 13000,
+    "quelle": "L3",
+    "beleg": "Normal-Logs: 3,0 s Anzeige, 10,0 s Feld."
+   }
+  },
+  {
+   "id": "hand_cm",
+   "form": "kreis",
+   "text": {
+    "name": "Death's Hand im CM",
+    "was": "Der Kreis ist größer als im Normalmodus."
+   },
+   "nur_cm": true,
+   "anzahl": "jeder",
+   "zuweisung": "zufall",
+   "r": 380,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "raus",
+   "info": "Im CM ist der Kreis deutlich größer.",
+   "tun": "Lauf auf eine Seite, auf der sonst keiner ist.",
+   "legende": "Großer Kreis",
+   "verhalten": {
+    "art": "folgt",
+    "beleg": "Der Kreis folgt dem Spieler und füllt sich fünf Sekunden lang.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "erstes": 12600,
+    "laedt": 5000,
+    "lebt": 5000,
+    "quelle": "L3",
+    "beleg": "4 CM-Logs: erster Kreis nach 12,6 bis 13,0 s, 5,0 s lang."
+   }
+  },
+  {
+   "id": "feld_cm",
+   "form": "bodenfeld",
+   "text": {
+    "name": "Giftfeld 30 Sekunden",
+    "was": "Im CM liegt das Giftfeld dreimal so lange und tötet."
+   },
+   "nur_cm": true,
+   "material": "gift",
+   "r": 380,
+   "farbe": "gruen",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Im CM liegt das Giftfeld 30 Sekunden und ist tödlich.",
+   "tun": "Meide jedes Giftfeld.",
+   "legende": "Giftfeld",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Der Kreis am Boden füllt sich drei Sekunden lang, dann liegt dort Gift.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "laedt": 3000,
+    "lebt": 33000,
+    "quelle": "L3",
+    "beleg": "CM-Logs: 3,0 s Anzeige, 30,0 s Feld."
+   }
+  },
+  {
+   "ei_name": "Imm.Death.H",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Fallen zwei Hände übereinander, stirbst du sofort.",
+   "tun": "Leg deine Hand auf einer freien Seite ab."
+  },
+  {
+   "ei_name": "Imm.Death.B",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Beim Ablegen hast du zwei Sekunden lang Imminent Death.",
+   "tun": "Halt in dem Moment Abstand zu allen anderen Kreisen."
+  },
+  {
+   "ei_name": "AnkkaPull.H",
+   "form": "kreis",
+   "r": 500,
+   "farbe": "rot",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "In Fläche 1 zieht Ankka alle in den großen Kreis in der Mitte.",
+   "tun": "Lauf sofort hinaus und bleib draußen.",
+   "legende": "Pull-Kreis",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Der Kreis füllt sich drei Sekunden lang und trifft dann sieben Sekunden.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "laedt": 3000,
+    "lebt": 10143,
+    "quelle": "L3",
+    "beleg": "Replays: 3,0 s Anzeige, Treffer 3,5 bis 11,3 s nach Beginn."
+   }
+  },
+  {
+   "ei_name": "AnkkaPull.C",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Ankka beginnt Death's Embrace, den großen Pull.",
+   "tun": "Lauf los, sobald du den Kreis siehst."
+  },
+  {
+   "id": "pull_vier",
+   "form": "kreis",
+   "text": {
+    "name": "Vier Pull-Kreise",
+    "was": "In Fläche 2 und 3 erscheinen vier Kreise. Ankka springt hinein und zieht euch zu sich."
+   },
+   "r": 380,
+   "farbe": "rot",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "In Fläche 2 und 3 springt Ankka durch vier Kreise.",
+   "tun": "Steh in einer Lücke zwischen den Kreisen.",
+   "legende": "Pull-Kreis",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Die Kreise füllen sich drei Sekunden lang und treffen dann sieben Sekunden.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "laedt": 3000,
+    "lebt": 10143,
+    "quelle": "L3",
+    "beleg": "Replays: 3,0 s Anzeige, rot bis 10,1 s nach Beginn."
+   }
+  },
+  {
+   "id": "ankka_leiste",
+   "form": "symbol",
+   "text": {
+    "name": "Breakbar",
+    "was": "Nach dem Pull ist Ankkas Breakbar offen."
+   },
+   "art": "cc",
+   "info": "Brecht ihr die Breakbar nach dem Pull, ist Ankka kurz wehrlos.",
+   "tun": "Setz nach jedem Pull sofort CC ein."
+  },
+  {
+   "ei_name": "Lich.H.F",
+   "form": "faden",
+   "farbe": "tuerkis",
+   "quelle": "Q4",
+   "anzahl": {
+    "min": 1,
+    "max": 1
+   },
+   "art": "aufgabe",
+   "zuweisung": "zufall",
+   "info": "Ein Lich verfolgt einen Spieler 18 Sekunden lang.",
+   "tun": "Führ ihn von der Gruppe weg.",
+   "legende": "Linie zum Lich",
+   "verhalten": {
+    "art": "folgt",
+    "beleg": "Eine Linie verbindet den Lich mit dem Verfolgten, nur er sieht sie.",
+    "quelle": "Q1"
+   },
+   "zeit": {
+    "lebt": 18120,
+    "quelle": "L3",
+    "beleg": "5 Logs: 18,0 s je Lich."
+   }
+  },
+  {
+   "ei_name": "Lich.H",
+   "form": "kreis",
+   "r": 280,
+   "farbe": "rot",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Der Lich trifft jeden in seiner Nähe, im CM sofort down.",
+   "tun": "Bleib aus dem Kreis um den Lich.",
+   "legende": "Kreis des Lichs",
+   "verhalten": {
+    "art": "bewegt",
+    "beleg": "Der Kreis wandert mit dem Lich auf den Verfolgten zu.",
+    "quelle": "L3"
+   },
+   "zeit": {
+    "lebt": 18120,
+    "quelle": "Q4",
+    "beleg": "Elite Insights: nach 1,0 s aktiv, 18,1 s lang."
+   }
+  },
+  {
+   "ei_name": "Krait.H",
+   "form": "kreis",
+   "r": 420,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Krait laufen auf festen Bahnen durch die Fläche und ziehen euch an.",
+   "tun": "Steh in der Lücke zwischen zwei Bahnen.",
+   "legende": "Kreis eines Krait",
+   "verhalten": {
+    "art": "bewegt",
+    "beleg": "Die Krait warten 2,5 Sekunden und laufen dann geradeaus durch die Fläche.",
+    "quelle": "L3"
+   },
+   "zeit": {
+    "lebt": 16000,
+    "quelle": "L3",
+    "beleg": "Replays: 2,55 s Warten, dann gut 12 s Lauf."
+   }
+  },
+  {
+   "ei_name": "Quaggan.H",
+   "form": "kreis",
+   "r": 300,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Quaggan erscheinen neben euch und explodieren nach knapp drei Sekunden.",
+   "tun": "Lauf mit der Gruppe langsam weiter.",
+   "legende": "Quaggan-Kreis",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Der Kreis um den Quaggan füllt sich und explodiert dann.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "laedt": 2800,
+    "lebt": 2800,
+    "quelle": "L3",
+    "beleg": "Replays: jede Sekunde einer, Kreis 2,8 s."
+   }
+  },
+  {
+   "id": "quaggan_cm",
+   "form": "kreis",
+   "text": {
+    "name": "Quaggan im CM",
+    "was": "Fünf Quaggan mit viel größeren Kreisen, alle 2,5 Sekunden einer."
+   },
+   "nur_cm": true,
+   "r": 450,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Im CM kommen fünf Quaggan mit viel größeren Kreisen.",
+   "tun": "Lauf mit der Gruppe langsam im Bogen um Ankka.",
+   "legende": "Quaggan-Kreis",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Der Kreis um den Quaggan füllt sich und explodiert dann.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "laedt": 5600,
+    "lebt": 5600,
+    "quelle": "L3",
+    "beleg": "CM-Replays: alle 2,5 s einer, Kreis 5,6 s."
+   }
+  },
+  {
+   "ei_name": "Hallu",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Ein Schuss, dem keiner ausweicht, kündigt Halluzinationen an.",
+   "tun": "Schau dich um: Gleich kommt Lich, Krait oder Quaggan."
+  },
+  {
+   "id": "spite",
+   "form": "add",
+   "text": {
+    "name": "Reanimated Spite",
+    "was": "Drei Gegner am Rand, mit gekreuzten Schwertern markiert."
+   },
+   "art": "aufgabe",
+   "info": "Beim Ritual stehen drei Spites am Rand, Ankka ist unverwundbar.",
+   "tun": "Töte deinen Spite oder brich seine Breakbar.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Spites stehen in allen 8 Logs auf denselben Plätzen.",
+    "quelle": "L3"
+   },
+   "zeit": {
+    "lebt": 20000,
+    "quelle": "Q1",
+    "beleg": "Wiki: 20 Sekunden Zeit für alle drei."
+   }
+  },
+  {
+   "ei_name": "Pwrd.Up",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Jeder lebende Spite macht Ankka 25 % stärker.",
+   "tun": "Lauf zu einem Spite, bei dem noch keiner ist."
+  },
+  {
+   "ei_name": "ZhtRch.Pull",
+   "form": "ring",
+   "r": 500,
+   "r_innen": 300,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Schlangenköpfe ziehen jeden heran, der ein paar Schritte entfernt steht.",
+   "tun": "Steh weiter als einen Ring von jedem Kopf weg.",
+   "legende": "Ring: zieht heran",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Der Ring füllt sich in knapp zwei Sekunden, innen ist es sicher.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "laedt": 1900,
+    "lebt": 1900,
+    "quelle": "Q4",
+    "beleg": "Elite Insights: 1900 ms."
+   }
+  },
+  {
+   "ei_name": "ZhtRch.Knck",
+   "form": "kreis",
+   "r": 400,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Dann schleudern die Köpfe alle im Kreis weg.",
+   "tun": "Geh ganz aus dem Kreis oder nutz Stability.",
+   "legende": "Kreis: schleudert weg",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Der Kreis füllt sich in 0,8 Sekunden.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "laedt": 800,
+    "lebt": 800,
+    "quelle": "Q4",
+    "beleg": "Elite Insights: 800 ms."
+   }
+  },
+  {
+   "id": "reach_cm",
+   "form": "symbol",
+   "text": {
+    "name": "Zhaitan's Reach im CM",
+    "was": "Im CM stehen acht Köpfe im Ring. Sie bleiben, bis ihr sie tötet."
+   },
+   "nur_cm": true,
+   "art": "ausweichen",
+   "info": "Im CM steht in jeder Fläche ein Ring aus acht Köpfen.",
+   "tun": "Steh in der Mitte, tötet Köpfe, die im Weg stehen."
+  },
+  {
+   "ei_name": "Sctn.AoE.H",
+   "form": "kreis",
+   "r": 380,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Auf dem Weg zur nächsten Fläche fallen Hände auf vier feste Stellen.",
+   "tun": "Lauf um die Kreise herum.",
+   "legende": "Hand fällt",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Jeder Kreis füllt sich drei Sekunden lang, dann fällt die Hand.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "laedt": 3000,
+    "lebt": 4000,
+    "quelle": "L3",
+    "beleg": "8 Logs: alle 1,75 s eine, 3,0 s Anzeige, 1,0 s Schaden."
+   }
+  },
+  {
+   "ei_name": "Fxt.Hatred",
+   "form": "faden",
+   "farbe": "lila",
+   "quelle": "Q4",
+   "art": "aufgabe",
+   "info": "Reanimated Hatred verfolgt den, der am weitesten weg steht.",
+   "tun": "Halt Abstand und halt es mit CC fest.",
+   "legende": "Verfolgung",
+   "verhalten": {
+    "art": "folgt",
+    "beleg": "Die Linie verbindet Hatred mit dem Verfolgten.",
+    "quelle": "Q4"
+   }
+  },
+  {
+   "ei_name": "DevVoid.B",
+   "form": "symbol",
+   "art": "sicher",
+   "info": "Außerhalb der Kreise bekommst du in Fläche 3 Schaden, der immer weiter steigt.",
+   "tun": "Bleib nie länger als zehn Sekunden draußen."
+  },
+  {
+   "id": "sanctuary",
+   "form": "kreis",
+   "text": {
+    "name": "Schutzkreis",
+    "was": "Der Kreis um einen Kristall schützt euch vor Devouring Void."
+   },
+   "nur_cm": true,
+   "r": 500,
+   "farbe": "weiss",
+   "quelle": "L3",
+   "art": "sicher",
+   "info": "Vier Kristalle schützen euch, der Schutz hält draußen zehn Sekunden.",
+   "tun": "Macht euren Schaden im Kreis eines Kristalls.",
+   "legende": "Schutzkreis",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Kreise bleiben stehen, bis ihr Kristall zerstört ist.",
+    "quelle": "Q1"
+   }
+  },
+  {
+   "id": "antipathy",
+   "form": "add",
+   "text": {
+    "name": "Reanimated Antipathy",
+    "was": "Ein schwebendes Auge. Es greift beim Ritual einen Kristall an, zuerst den linken."
+   },
+   "nur_cm": true,
+   "art": "aufgabe",
+   "info": "Beim Ritual in Fläche 3 greift ein Auge einen Kristall an, zuerst links.",
+   "tun": "Lauf sofort hin, setz CC ein und töte es.",
+   "verhalten": {
+    "art": "bewegt",
+    "beleg": "Es erscheint, springt zum Kristall und bleibt dort stehen.",
+    "quelle": "L3"
+   },
+   "zeit": {
+    "lebt": 10000,
+    "quelle": "L3",
+    "beleg": "4 CM-Logs: nach 2,6 bis 10,1 s tot, bei 10,1 s war der Kristall weg."
+   }
+  },
+  {
+   "ei_name": "Inev.Death.C",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Im CM wütet Ankka nach etwa sechs Minuten je Fläche.",
+   "tun": "Bringt sie vorher zur nächsten Fläche."
+  }
+ ],
+ "geplant_gespielt": {
+  "geplant": "Die Gruppe steht eng an Ankka. Im Normalmodus legen die Träger ihre Hände am Rand übereinander.",
+  "quelle": "Q1",
+  "punkte": [
+   {
+    "thema": "Hände",
+    "heute": "Top-Gruppen legen die drei Hände auch im Normalmodus einzeln ab.",
+    "quelle": "L3",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Pull mit vier Kreisen",
+    "heute": "Viele bleiben in der Lücke und laufen gegen den Sog.",
+    "quelle": "L3",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Ritual",
+    "heute": "In schnellen Logs sind alle drei Spites nach etwa zehn Sekunden weg.",
+    "quelle": "L3",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Schlangenköpfe",
+    "heute": "In einem Log stand die ganze Gruppe weit weg von jedem Kopf. Kein Angriff traf.",
+    "quelle": "L3",
+    "sicherheit": "sicher"
+   }
+  ]
+ },
+ "cheese": [],
+ "videos": [
+  {
+   "titel": "XUNLAI JADE SCHROTTPLATZ Guide - Guild Wars 2 Strike Guide",
+   "kanal": "Waldorn GW2",
+   "datum": "2022-03-20",
+   "url": "https://www.youtube.com/watch?v=0Lg6CjVJo30",
+   "art": "erklaerung",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  },
+  {
+   "titel": "Xunlai Jade Schrottplatz CHALLENGE MODE Guide",
+   "kanal": "Waldorn GW2",
+   "datum": "2022-05-14",
+   "url": "https://www.youtube.com/watch?v=lvFgWbLVdZc",
+   "art": "erklaerung",
+   "modus": "cm",
+   "zeitmarke_s": 22
+  },
+  {
+   "titel": "Condition Antiquary | Xunlai Jade Junkyard CM",
+   "kanal": "Baronoke",
+   "datum": "2025-11-10",
+   "url": "https://www.youtube.com/watch?v=rhTWA73RjkQ",
+   "art": "pov",
+   "modus": "cm",
+   "zeitmarke_s": 0
+  }
+ ],
+ "unklar": [
+  {
+   "id": "haende-groesse",
+   "thema": "Größe der kleinen Hände",
+   "text": "Keine Quelle nennt den Radius, und die Logs zeigen keine Fläche. Darum gibt es dazu keine Szene.",
+   "quellen": [
+    "Q1",
+    "Q4"
+   ],
+   "bezug": [
+    "mechanik:Hands.H"
+   ]
+  },
+  {
+   "id": "flaechen-rand",
+   "thema": "Rand der drei Flächen",
+   "text": "Der Umriss folgt den Wegen aus acht Logs. Die Wand selbst steht in keinem Log, darum kann er leicht abweichen.",
+   "quellen": [
+    "L3"
+   ],
+   "bezug": [
+    "kopf"
+   ]
+  },
+  {
+   "id": "antipathy-reihenfolge",
+   "thema": "Welcher Kristall nach dem linken",
+   "text": "Das Wiki nennt links, oben, unten, rechts. Gemessen sind links (vier Logs), dann oben und unten (ein Log).",
+   "quellen": [
+    "Q1",
+    "L3"
+   ],
+   "bezug": [
+    "mechanik:antipathy"
+   ]
+  }
+ ],
+ "geklaert": [
+  {
+   "id": "kopf-stehen",
+   "text": "GuildJen rät, direkt auf einem Kopf zu stehen. Der Ring trifft dort nicht (0 von 32), der Stoß aber schon: in 33 von 54 Fällen (acht Logs).",
+   "quellen": [
+    "Q3",
+    "L3"
+   ]
+  },
+  {
+   "id": "kristall-orte",
+   "text": "Die vier Kristalle stehen in allen vier CM-Logs an den Seitenmitten: links, rechts, oben, unten. GuildJen nennt sie vier Ecken.",
+   "quellen": [
+    "L3",
+    "Q1",
+    "Q3"
+   ]
+  },
+  {
+   "id": "schutz-dauer",
+   "text": "Der Schutz hält draußen genau zehn Sekunden (373 Messungen in vier CM-Logs, nie länger). GuildJen nennt 15.",
+   "quellen": [
+    "L3",
+    "Q1",
+    "Q3"
+   ]
+  },
+  {
+   "id": "schutzkreis-radius",
+   "text": "Der Schutzkreis hat Radius 500, gemessen am Effekt Sanctuary in vier CM-Logs.",
+   "quellen": [
+    "L3"
+   ]
+  }
+ ],
+ "mechanik_liste": [
+  {
+   "id": "haende",
+   "name": "Kleine Hände: eng stehen",
+   "karten": [
+    "Hands.H"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "flaeche_1",
+     "flaeche_2",
+     "flaeche_3"
+    ]
+   }
+  },
+  {
+   "id": "hand",
+   "name": "Death's Hand rausbringen",
+   "karten": [
+    "Sprd.AoE.B",
+    "Sprd.AoE.H"
+   ],
+   "modi": [
+    "normal"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "flaeche_1",
+     "flaeche_2",
+     "flaeche_3"
+    ]
+   },
+   "szene": {
+    "dauer": 12000,
+    "zeitachse": {
+     "start": 12524
+    },
+    "ausschnitt": [
+     -5892,
+     -1450,
+     -1992,
+     1450
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Ankka",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "h_ank"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "h_g_1"
+       },
+       {
+        "t": 11000,
+        "ort": "h_g_1"
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "rand"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "h_b_0"
+       },
+       {
+        "t": 2000,
+        "ort": "h_b_2"
+       },
+       {
+        "t": 3000,
+        "ort": "h_b_3"
+       },
+       {
+        "t": 5000,
+        "ort": "h_b_5"
+       },
+       {
+        "t": 7000,
+        "ort": "h_b_7"
+       }
+      ]
+     },
+     {
+      "id": "c",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "rand"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "h_c_0"
+       },
+       {
+        "t": 2000,
+        "ort": "h_c_2"
+       },
+       {
+        "t": 3000,
+        "ort": "h_c_3"
+       },
+       {
+        "t": 4000,
+        "ort": "h_c_4"
+       },
+       {
+        "t": 5000,
+        "ort": "h_c_5"
+       },
+       {
+        "t": 7000,
+        "ort": "h_c_7"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "rand"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "h_a_0"
+       },
+       {
+        "t": 800,
+        "ort": "h_a_0"
+       },
+       {
+        "t": 2000,
+        "ort": "h_a_2"
+       },
+       {
+        "t": 4000,
+        "ort": "h_a_4"
+       },
+       {
+        "t": 5000,
+        "ort": "h_a_5"
+       },
+       {
+        "t": 6000,
+        "ort": "h_a_6",
+        "superspeed": true
+       },
+       {
+        "t": 7000,
+        "ort": "h_a_7"
+       }
+      ]
+     },
+     {
+      "id": "du_in",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "gruppe"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "h_a_0"
+       },
+       {
+        "t": 1500,
+        "ort": "h_in"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "kreis_du",
+      "art": "kreis",
+      "mechanik": "Sprd.AoE.B",
+      "von": 0,
+      "bis": 5000,
+      "an": "du",
+      "hinein": true,
+      "nur_in": [
+       "rand"
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "kreis_b",
+      "art": "kreis",
+      "mechanik": "Sprd.AoE.B",
+      "von": 0,
+      "bis": 5000,
+      "an": "b",
+      "hinein": true,
+      "nur_in": [
+       "rand"
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "kreis_c",
+      "art": "kreis",
+      "mechanik": "Sprd.AoE.B",
+      "von": 0,
+      "bis": 5000,
+      "an": "c",
+      "hinein": true,
+      "nur_in": [
+       "rand"
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "kreis_in",
+      "art": "kreis",
+      "mechanik": "Sprd.AoE.B",
+      "von": 0,
+      "bis": 5000,
+      "an": "du_in",
+      "hinein": true,
+      "nur_in": [
+       "gruppe"
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "feld_0",
+      "art": "kreis",
+      "mechanik": "Sprd.AoE.H",
+      "von": 5000,
+      "boden": "gift",
+      "ort": "h_f0",
+      "beispiel": true,
+      "nur_in": [
+       "rand"
+      ]
+     },
+     {
+      "id": "feld_1",
+      "art": "kreis",
+      "mechanik": "Sprd.AoE.H",
+      "von": 5000,
+      "boden": "gift",
+      "ort": "h_f1",
+      "beispiel": true,
+      "nur_in": [
+       "rand"
+      ]
+     },
+     {
+      "id": "feld_2",
+      "art": "kreis",
+      "mechanik": "Sprd.AoE.H",
+      "von": 5000,
+      "boden": "gift",
+      "ort": "h_f2",
+      "beispiel": true,
+      "nur_in": [
+       "rand"
+      ]
+     },
+     {
+      "id": "feld_in",
+      "art": "kreis",
+      "mechanik": "Sprd.AoE.H",
+      "von": 5000,
+      "boden": "gift",
+      "ort": "h_in",
+      "beispiel": true,
+      "nur_in": [
+       "gruppe"
+      ]
+     },
+     {
+      "id": "ziel_rand",
+      "art": "ziel",
+      "von": 0,
+      "bis": 5000,
+      "ort": "h_a_5",
+      "beispiel": true,
+      "nur_in": [
+       "rand"
+      ]
+     },
+     {
+      "id": "in_du",
+      "art": "marke",
+      "von": 8000,
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "an": "du_in",
+      "beispiel": true,
+      "nur_in": [
+       "gruppe"
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Das Feld macht nach 3 s Schaden."
+      }
+     },
+     {
+      "id": "in_gr",
+      "art": "marke",
+      "von": 8000,
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "an": "gruppe",
+      "beispiel": true,
+      "nur_in": [
+       "gruppe"
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Das Feld macht nach 3 s Schaden."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "kreis",
+      "t": 0,
+      "bild": 2500,
+      "ansage": "Oranger Kreis auf dir",
+      "text": "Such dir einen freien Platz weit weg von der Gruppe.",
+      "befehl": "Lauf sofort Richtung Rand.",
+      "nur_in": [
+       "rand"
+      ]
+     },
+     {
+      "id": "ablegen",
+      "t": 4000,
+      "bild": 5900,
+      "ansage": "Hand fällt abseits",
+      "text": "Geh los, sobald der Kreis am Boden bleibt.",
+      "befehl": "Lauf zurück zur Gruppe.",
+      "nur_in": [
+       "rand"
+      ]
+     },
+     {
+      "id": "feld",
+      "t": 8000,
+      "bild": 9000,
+      "ansage": "Giftfeld liegt abseits",
+      "text": "Geh nicht zurück ins Feld, es liegt zehn Sekunden.",
+      "befehl": "Mach weiter Schaden an Ankka.",
+      "nur_in": [
+       "rand"
+      ]
+     },
+     {
+      "id": "in_lauf",
+      "t": 0,
+      "bild": 2500,
+      "ansage": "Du bleibst bei der Gruppe",
+      "text": "Bring den Kreis nie zu den anderen.",
+      "befehl": "Lauf Richtung Rand.",
+      "nur_in": [
+       "gruppe"
+      ]
+     },
+     {
+      "id": "in_feld",
+      "t": 5000,
+      "bild": 7500,
+      "ansage": "Hand fällt auf die Gruppe",
+      "text": "Weich aus, der Kreis füllt sich drei Sekunden lang.",
+      "befehl": "Geh sofort aus dem Kreis.",
+      "nur_in": [
+       "gruppe"
+      ]
+     },
+     {
+      "id": "in_gift",
+      "t": 8000,
+      "bild": 9000,
+      "ansage": "Giftfeld unter der Gruppe",
+      "text": "Merk dir: Jetzt ist euer Platz zehn Sekunden vergiftet.",
+      "befehl": "Lauf nächstes Mal nach außen.",
+      "nur_in": [
+       "gruppe"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "rand",
+      "art": "richtig",
+      "name": "Richtung Rand"
+     },
+     {
+      "id": "gruppe",
+      "art": "falsch",
+      "name": "In der Gruppe"
+     }
+    ]
+   }
+  },
+  {
+   "id": "hand_cm",
+   "name": "Death's Hand im CM",
+   "karten": [
+    "Imm.Death.H",
+    "Imm.Death.B",
+    "hand_cm",
+    "feld_cm"
+   ],
+   "modi": [
+    "cm"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "flaeche_1",
+     "flaeche_2",
+     "flaeche_3"
+    ]
+   },
+   "szene": {
+    "dauer": 12000,
+    "zeitachse": {
+     "start": 12596
+    },
+    "ausschnitt": [
+     -5892,
+     -1375,
+     -1992,
+     1575
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Ankka",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "hc_ank"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "hc_g_1"
+       },
+       {
+        "t": 11000,
+        "ort": "hc_g_1"
+       }
+      ]
+     },
+     {
+      "id": "a",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "hc_a_0"
+       },
+       {
+        "t": 1000,
+        "ort": "hc_a_1"
+       },
+       {
+        "t": 2000,
+        "ort": "hc_a_2"
+       },
+       {
+        "t": 3000,
+        "ort": "hc_a_3"
+       },
+       {
+        "t": 4000,
+        "ort": "hc_a_4"
+       },
+       {
+        "t": 5000,
+        "ort": "hc_a_5"
+       },
+       {
+        "t": 6000,
+        "ort": "hc_a_6"
+       },
+       {
+        "t": 7000,
+        "ort": "hc_a_7"
+       },
+       {
+        "t": 9000,
+        "ort": "hc_a_9",
+        "superspeed": true
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "hc_b_0"
+       },
+       {
+        "t": 1000,
+        "ort": "hc_b_1"
+       },
+       {
+        "t": 2000,
+        "ort": "hc_b_2"
+       },
+       {
+        "t": 3000,
+        "ort": "hc_b_3"
+       },
+       {
+        "t": 4000,
+        "ort": "hc_b_4"
+       },
+       {
+        "t": 5000,
+        "ort": "hc_b_5"
+       },
+       {
+        "t": 6000,
+        "ort": "hc_b_6"
+       },
+       {
+        "t": 7000,
+        "ort": "hc_b_7"
+       },
+       {
+        "t": 9000,
+        "ort": "hc_b_9"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "weit"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "hc_c_0"
+       },
+       {
+        "t": 1000,
+        "ort": "hc_c_1"
+       },
+       {
+        "t": 2000,
+        "ort": "hc_c_2"
+       },
+       {
+        "t": 3000,
+        "ort": "hc_c_3"
+       },
+       {
+        "t": 4000,
+        "ort": "hc_c_4"
+       },
+       {
+        "t": 5000,
+        "ort": "hc_c_5"
+       },
+       {
+        "t": 7000,
+        "ort": "hc_c_7"
+       },
+       {
+        "t": 9000,
+        "ort": "hc_c_9"
+       },
+       {
+        "t": 11000,
+        "ort": "hc_c_11"
+       }
+      ]
+     },
+     {
+      "id": "du_x",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "stapel"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "hc_c_0"
+       },
+       {
+        "t": 1000,
+        "ort": "hc_c_1"
+       },
+       {
+        "t": 5000,
+        "ort": "hc_x5"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "kreis_du",
+      "art": "kreis",
+      "mechanik": "hand_cm",
+      "von": 0,
+      "bis": 5000,
+      "an": "du",
+      "hinein": true,
+      "nur_in": [
+       "weit"
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "kreis_a",
+      "art": "kreis",
+      "mechanik": "hand_cm",
+      "von": 0,
+      "bis": 5000,
+      "an": "a",
+      "hinein": true,
+      "beispiel": true
+     },
+     {
+      "id": "kreis_b",
+      "art": "kreis",
+      "mechanik": "hand_cm",
+      "von": 0,
+      "bis": 5000,
+      "an": "b",
+      "hinein": true,
+      "beispiel": true
+     },
+     {
+      "id": "kreis_du_x",
+      "art": "kreis",
+      "mechanik": "hand_cm",
+      "von": 0,
+      "bis": 5000,
+      "an": "du_x",
+      "hinein": true,
+      "nur_in": [
+       "stapel"
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "feld_0",
+      "art": "kreis",
+      "mechanik": "feld_cm",
+      "von": 5000,
+      "boden": "gift",
+      "ort": "hc_f0",
+      "beispiel": true,
+      "nur_in": [
+       "weit"
+      ]
+     },
+     {
+      "id": "feld_1",
+      "art": "kreis",
+      "mechanik": "feld_cm",
+      "von": 5000,
+      "boden": "gift",
+      "ort": "hc_f1",
+      "beispiel": true
+     },
+     {
+      "id": "feld_2",
+      "art": "kreis",
+      "mechanik": "feld_cm",
+      "von": 5000,
+      "boden": "gift",
+      "ort": "hc_f2",
+      "beispiel": true
+     },
+     {
+      "id": "feld_3",
+      "art": "kreis",
+      "mechanik": "feld_cm",
+      "von": 5000,
+      "boden": "gift",
+      "ort": "hc_x5",
+      "beispiel": true,
+      "nur_in": [
+       "stapel"
+      ]
+     },
+     {
+      "id": "ziel_rand",
+      "art": "ziel",
+      "von": 0,
+      "bis": 5000,
+      "ort": "hc_c_5",
+      "beispiel": true,
+      "nur_in": [
+       "weit"
+      ]
+     },
+     {
+      "id": "tot",
+      "art": "marke",
+      "mechanik": "Imm.Death.H",
+      "von": 5000,
+      "symbol": "tot",
+      "legende": "Tot",
+      "an": "du_x",
+      "beispiel": true,
+      "nur_in": [
+       "stapel"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "kreis",
+      "t": 0,
+      "bild": 2800,
+      "ansage": "Großer Kreis auf dir",
+      "text": "Nehmt drei verschiedene Seiten, das macht ihr vorher aus.",
+      "befehl": "Lauf weg von den anderen Kreisen.",
+      "nur_in": [
+       "weit"
+      ]
+     },
+     {
+      "id": "ablegen",
+      "t": 4000,
+      "bild": 6000,
+      "ansage": "Hand fällt am Rand",
+      "text": "Mach einen Bogen um alle Giftfelder.",
+      "befehl": "Lauf zurück zur Gruppe.",
+      "nur_in": [
+       "weit"
+      ]
+     },
+     {
+      "id": "feld",
+      "t": 8000,
+      "bild": 9000,
+      "ansage": "Felder liegen 30 Sekunden",
+      "text": "Bleib in der freien Mitte, die Felder sind tödlich.",
+      "befehl": "Mach weiter Schaden an Ankka.",
+      "nur_in": [
+       "weit"
+      ]
+     },
+     {
+      "id": "x_lauf",
+      "t": 0,
+      "bild": 3000,
+      "ansage": "Du läufst jemandem nach",
+      "text": "Lauf nie zu einem anderen Kreis.",
+      "befehl": "Such dir eine freie Seite.",
+      "nur_in": [
+       "stapel"
+      ]
+     },
+     {
+      "id": "x_tot",
+      "t": 5000,
+      "bild": 6000,
+      "ansage": "Zwei Hände übereinander",
+      "text": "Merk dir: Fallen zwei Hände übereinander, stirbst du sofort.",
+      "befehl": "Leg deine Hand allein ab.",
+      "nur_in": [
+       "stapel"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "weit",
+      "art": "richtig",
+      "name": "Drei Seiten"
+     },
+     {
+      "id": "stapel",
+      "art": "falsch",
+      "name": "Übereinander"
+     }
+    ]
+   }
+  },
+  {
+   "id": "pull",
+   "name": "Pull: raus aus dem Kreis",
+   "karten": [
+    "AnkkaPull.H",
+    "AnkkaPull.C"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "flaeche_1"
+    ]
+   },
+   "szene": {
+    "dauer": 12500,
+    "zeitachse": {
+     "start": 45800
+    },
+    "ausschnitt": [
+     -5892,
+     -1450,
+     -1992,
+     1450
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Ankka",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "p1_a_1"
+       },
+       {
+        "t": 4500,
+        "ort": "p1_a_1"
+       },
+       {
+        "t": 5000,
+        "ort": "p1_a_2"
+       },
+       {
+        "t": 5500,
+        "ort": "p1_a_3",
+        "superspeed": true
+       },
+       {
+        "t": 12000,
+        "ort": "p1_a_3"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L3"
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "p1_g_1"
+       },
+       {
+        "t": 1000,
+        "ort": "p1_g_1"
+       },
+       {
+        "t": 2000,
+        "ort": "p1_g_2"
+       },
+       {
+        "t": 3000,
+        "ort": "p1_g_3"
+       },
+       {
+        "t": 4000,
+        "ort": "p1_g_3"
+       },
+       {
+        "t": 5000,
+        "ort": "p1_g_4"
+       },
+       {
+        "t": 6000,
+        "ort": "p1_g_4"
+       },
+       {
+        "t": 7000,
+        "ort": "p1_g_5"
+       },
+       {
+        "t": 8000,
+        "ort": "p1_g_5"
+       },
+       {
+        "t": 9000,
+        "ort": "p1_g_6"
+       },
+       {
+        "t": 10000,
+        "ort": "p1_g_7"
+       },
+       {
+        "t": 11000,
+        "ort": "p1_g_8"
+       },
+       {
+        "t": 12000,
+        "ort": "p1_g_8"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "raus"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "p1_du0"
+       },
+       {
+        "t": 600,
+        "ort": "p1_du0"
+       },
+       {
+        "t": 3000,
+        "ort": "p1_du1"
+       }
+      ]
+     },
+     {
+      "id": "du_in",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "drin"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "p1_du0"
+       },
+       {
+        "t": 6000,
+        "ort": "p1_du0"
+       },
+       {
+        "t": 6600,
+        "ort": "p1_in"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "kreis",
+      "art": "kreis",
+      "mechanik": "AnkkaPull.H",
+      "von": 0,
+      "ort": "mitte_1",
+      "beispiel": true
+     },
+     {
+      "id": "sog",
+      "art": "kreis",
+      "mechanik": "AnkkaPull.H",
+      "von": 5500,
+      "bis": 10143,
+      "ort": "mitte_1",
+      "effekt": "sog",
+      "material": "keins",
+      "hinein": true,
+      "beispiel": true
+     },
+     {
+      "id": "ziel_raus",
+      "art": "ziel",
+      "von": 0,
+      "bis": 3000,
+      "ort": "p1_du1",
+      "beispiel": true,
+      "nur_in": [
+       "raus"
+      ]
+     },
+     {
+      "id": "in_treffer",
+      "art": "marke",
+      "mechanik": "AnkkaPull.H",
+      "von": 3500,
+      "bis": 10143,
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "an": "du_in",
+      "beispiel": true,
+      "nur_in": [
+       "drin"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "kreis",
+      "t": 0,
+      "bild": 1800,
+      "ansage": "Großer Kreis in der Mitte",
+      "text": "Nutz Swiftness oder einen Sprung, du hast drei Sekunden.",
+      "befehl": "Lauf sofort aus dem Kreis.",
+      "nur_in": [
+       "raus"
+      ]
+     },
+     {
+      "id": "sog",
+      "t": 4000,
+      "bild": 8000,
+      "ansage": "Ankka zieht euch heran",
+      "text": "Lauf weiter nach außen, sonst zieht sie dich hinein.",
+      "befehl": "Lauf vom Kreis weg.",
+      "nur_in": [
+       "raus"
+      ]
+     },
+     {
+      "id": "vorbei",
+      "t": 10400,
+      "ansage": "Pull ist vorbei",
+      "text": "Brich jetzt Ankkas Breakbar.",
+      "befehl": "Lauf zurück und setz CC ein.",
+      "nur_in": [
+       "raus"
+      ]
+     },
+     {
+      "id": "in_steh",
+      "t": 0,
+      "bild": 2000,
+      "ansage": "Du bleibst im Kreis",
+      "text": "Bleib nicht für ein paar Schläge mehr stehen.",
+      "befehl": "Lauf sofort hinaus.",
+      "nur_in": [
+       "drin"
+      ]
+     },
+     {
+      "id": "in_hit",
+      "t": 3000,
+      "bild": 7000,
+      "ansage": "Der Kreis trifft dich",
+      "text": "Merk dir: Jeder weitere Treffer tut mehr weh.",
+      "befehl": "Lauf trotzdem noch hinaus.",
+      "nur_in": [
+       "drin"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "raus",
+      "art": "richtig",
+      "name": "Hinauslaufen"
+     },
+     {
+      "id": "drin",
+      "art": "falsch",
+      "name": "Drin bleiben"
+     }
+    ]
+   }
+  },
+  {
+   "id": "pull_vier",
+   "name": "Pull: vier Kreise",
+   "karten": [
+    "pull_vier"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "flaeche_2",
+     "flaeche_3"
+    ]
+   },
+   "szene": {
+    "dauer": 12500,
+    "zeitachse": {
+     "start": 307982
+    },
+    "ausschnitt": [
+     -3748,
+     3780,
+     -448,
+     6280
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Ankka",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "p3_a_1"
+       },
+       {
+        "t": 4500,
+        "ort": "p3_a_1"
+       },
+       {
+        "t": 5000,
+        "ort": "p3_a_2",
+        "superspeed": true
+       },
+       {
+        "t": 5500,
+        "ort": "p3_a_3",
+        "art": "flug"
+       },
+       {
+        "t": 7000,
+        "ort": "p3_a_3"
+       },
+       {
+        "t": 7500,
+        "ort": "p3_a_4",
+        "art": "flug"
+       },
+       {
+        "t": 9000,
+        "ort": "p3_a_4"
+       },
+       {
+        "t": 9500,
+        "ort": "p3_a_5",
+        "art": "flug"
+       },
+       {
+        "t": 12000,
+        "ort": "p3_a_5"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L3"
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "p3_g_1"
+       },
+       {
+        "t": 1000,
+        "ort": "p3_g_1"
+       },
+       {
+        "t": 2000,
+        "ort": "p3_g_2"
+       },
+       {
+        "t": 6000,
+        "ort": "p3_g_2"
+       },
+       {
+        "t": 7000,
+        "ort": "p3_g_3"
+       },
+       {
+        "t": 9000,
+        "ort": "p3_g_3"
+       },
+       {
+        "t": 10000,
+        "ort": "p3_g_4"
+       },
+       {
+        "t": 12000,
+        "ort": "p3_g_4"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "p3_du0"
+       },
+       {
+        "t": 500,
+        "ort": "p3_du0"
+       },
+       {
+        "t": 2300,
+        "ort": "p3_du1"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "kreis_ol",
+      "art": "kreis",
+      "mechanik": "pull_vier",
+      "von": 0,
+      "ort": "p3_ol",
+      "beispiel": true
+     },
+     {
+      "id": "kreis_or",
+      "art": "kreis",
+      "mechanik": "pull_vier",
+      "von": 0,
+      "ort": "p3_or",
+      "beispiel": true
+     },
+     {
+      "id": "kreis_ul",
+      "art": "kreis",
+      "mechanik": "pull_vier",
+      "von": 0,
+      "ort": "p3_ul",
+      "beispiel": true
+     },
+     {
+      "id": "kreis_ur",
+      "art": "kreis",
+      "mechanik": "pull_vier",
+      "von": 0,
+      "ort": "p3_ur",
+      "beispiel": true
+     },
+     {
+      "id": "ziel_luecke",
+      "art": "ziel",
+      "von": 0,
+      "bis": 3000,
+      "ort": "p3_du1",
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "kreise",
+      "t": 0,
+      "bild": 1700,
+      "ansage": "Vier Kreise",
+      "text": "Such dir den Platz zwischen zwei Kreisen oder ganz außen.",
+      "befehl": "Lauf in eine Lücke dazwischen."
+     },
+     {
+      "id": "sprung",
+      "t": 4500,
+      "bild": 6600,
+      "ansage": "Ankka springt hinein",
+      "text": "Bleib in der Lücke, sie zieht euch zu ihrem Kreis.",
+      "befehl": "Lauf gegen den Sog."
+     },
+     {
+      "id": "naechster",
+      "t": 7400,
+      "bild": 9000,
+      "ansage": "Sie springt weiter",
+      "text": "Schau, wo sie landet, und lauf von dort weg.",
+      "befehl": "Bleib zwischen den Kreisen."
+     },
+     {
+      "id": "vorbei",
+      "t": 10400,
+      "ansage": "Pull ist vorbei",
+      "text": "Brich jetzt Ankkas Breakbar.",
+      "befehl": "Lauf zurück und setz CC ein."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lich",
+   "name": "Lich wegführen",
+   "karten": [
+    "Lich.H.F",
+    "Lich.H"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "flaeche_1",
+     "flaeche_2",
+     "flaeche_3"
+    ]
+   },
+   "szene": {
+    "dauer": 10000,
+    "zeitachse": {
+     "start": 23228,
+     "raffung": [
+      {
+       "von": 0,
+       "bis": 10000,
+       "faktor": 2
+      }
+     ]
+    },
+    "ausschnitt": [
+     -5892,
+     -1450,
+     -1992,
+     1450
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Ankka",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "li_ank"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "lg_1"
+       },
+       {
+        "t": 4000,
+        "ort": "lg_1"
+       },
+       {
+        "t": 5000,
+        "ort": "lg_2"
+       },
+       {
+        "t": 8000,
+        "ort": "lg_2"
+       },
+       {
+        "t": 9000,
+        "ort": "lg_3"
+       }
+      ]
+     },
+     {
+      "id": "lich",
+      "art": "add",
+      "text": "Lich",
+      "legende": "Lich",
+      "silhouette": "geist",
+      "quelle": "L3",
+      "beispiel": true,
+      "bis": 9060,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "li_0"
+       },
+       {
+        "t": 2500,
+        "ort": "li_5"
+       },
+       {
+        "t": 4500,
+        "ort": "li_9"
+       },
+       {
+        "t": 6500,
+        "ort": "li_13"
+       },
+       {
+        "t": 8500,
+        "ort": "li_17"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "lz_0"
+       },
+       {
+        "t": 3000,
+        "ort": "lz_6"
+       },
+       {
+        "t": 4000,
+        "ort": "lz_8"
+       },
+       {
+        "t": 5000,
+        "ort": "lz_10"
+       },
+       {
+        "t": 7000,
+        "ort": "lz_14"
+       },
+       {
+        "t": 8000,
+        "ort": "lz_16"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "beruehrung",
+      "art": "kreis",
+      "mechanik": "Lich.H",
+      "von": 500,
+      "bis": 9060,
+      "an": "lich",
+      "beispiel": true
+     },
+     {
+      "id": "faden",
+      "art": "faden",
+      "mechanik": "Lich.H.F",
+      "von": 0,
+      "bis": 9060,
+      "an": "lich",
+      "zu": "du",
+      "beispiel": true
+     },
+     {
+      "id": "stern",
+      "art": "marke",
+      "mechanik": "Lich.H.F",
+      "von": 0,
+      "bis": 9060,
+      "symbol": "stern",
+      "farbe": "lila",
+      "legende": "Lich verfolgt dich",
+      "an": "du",
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "verfolgt",
+      "t": 0,
+      "bild": 2000,
+      "ansage": "Der Lich verfolgt dich",
+      "text": "Achte auf die Linie, nur du siehst sie.",
+      "befehl": "Lauf weg von der Gruppe."
+     },
+     {
+      "id": "bogen",
+      "t": 4000,
+      "bild": 6800,
+      "ansage": "Lich in deiner Nähe",
+      "text": "Halt mehr als eine Kreisbreite Abstand zu ihm.",
+      "befehl": "Lauf im Bogen um ihn herum."
+     },
+     {
+      "id": "weg",
+      "t": 8400,
+      "bild": 9000,
+      "ansage": "Nach 18 Sekunden weg",
+      "text": "Halt durch, bis er verschwindet.",
+      "befehl": "Lauf zurück zur Gruppe."
+     }
+    ]
+   }
+  },
+  {
+   "id": "krait",
+   "name": "Krait: in die Lücke",
+   "karten": [
+    "Krait.H"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "flaeche_1",
+     "flaeche_2",
+     "flaeche_3"
+    ]
+   },
+   "szene": {
+    "dauer": 15000,
+    "zeitachse": {
+     "start": 22887
+    },
+    "ausschnitt": [
+     -5942,
+     -1500,
+     -1942,
+     1500
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Ankka",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kr_ank"
+       }
+      ]
+     },
+     {
+      "id": "k1",
+      "art": "add",
+      "text": "Krait",
+      "legende": "Krait",
+      "silhouette": "bestie",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kb_k1_a"
+       },
+       {
+        "t": 2550,
+        "ort": "kb_k1_m"
+       },
+       {
+        "t": 15000,
+        "ort": "kb_k1_e"
+       }
+      ]
+     },
+     {
+      "id": "k2",
+      "art": "add",
+      "text": "Krait",
+      "legende": "Krait",
+      "silhouette": "bestie",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kb_k2_a"
+       },
+       {
+        "t": 2550,
+        "ort": "kb_k2_m"
+       },
+       {
+        "t": 15000,
+        "ort": "kb_k2_e"
+       }
+      ]
+     },
+     {
+      "id": "k3",
+      "art": "add",
+      "text": "Krait",
+      "legende": "Krait",
+      "silhouette": "bestie",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kb_k3_a"
+       },
+       {
+        "t": 2550,
+        "ort": "kb_k3_m"
+       },
+       {
+        "t": 15000,
+        "ort": "kb_k3_e"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "luecke"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kr_du0"
+       },
+       {
+        "t": 700,
+        "ort": "kr_du0"
+       },
+       {
+        "t": 2000,
+        "ort": "kr_du1"
+       }
+      ]
+     },
+     {
+      "id": "du_bahn",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "bahn"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kr_du0"
+       },
+       {
+        "t": 2500,
+        "ort": "kr_in"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "kreis_k1",
+      "art": "kreis",
+      "mechanik": "Krait.H",
+      "von": 0,
+      "an": "k1"
+     },
+     {
+      "id": "kreis_k2",
+      "art": "kreis",
+      "mechanik": "Krait.H",
+      "von": 0,
+      "an": "k2"
+     },
+     {
+      "id": "kreis_k3",
+      "art": "kreis",
+      "mechanik": "Krait.H",
+      "von": 0,
+      "an": "k3"
+     },
+     {
+      "id": "ziel_luecke",
+      "art": "ziel",
+      "von": 0,
+      "bis": 2500,
+      "ort": "kr_du1",
+      "beispiel": true,
+      "nur_in": [
+       "luecke"
+      ]
+     },
+     {
+      "id": "bahn_treffer",
+      "art": "marke",
+      "von": 6200,
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "an": "du_bahn",
+      "beispiel": true,
+      "nur_in": [
+       "bahn"
+      ],
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Wiki: Krait ziehen Spieler an und treffen sie, im CM sofort down."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "reihe",
+      "t": 0,
+      "bild": 1800,
+      "ansage": "Drei Krait in einer Reihe",
+      "text": "Stell dich genau zwischen zwei Krait.",
+      "befehl": "Lauf in die Lücke.",
+      "nur_in": [
+       "luecke"
+      ]
+     },
+     {
+      "id": "laufen",
+      "t": 2550,
+      "bild": 7000,
+      "ansage": "Krait laufen los",
+      "text": "Halt gegen den Sog, sie laufen langsam geradeaus.",
+      "befehl": "Bleib in der Lücke.",
+      "nur_in": [
+       "luecke"
+      ]
+     },
+     {
+      "id": "vorbei",
+      "t": 11500,
+      "ansage": "Krait sind vorbei",
+      "text": "Merk dir die Bahnen, sie sind jedes Mal gleich.",
+      "befehl": "Mach weiter Schaden an Ankka.",
+      "nur_in": [
+       "luecke"
+      ]
+     },
+     {
+      "id": "bahn",
+      "t": 0,
+      "bild": 2300,
+      "ansage": "Du stehst in der Bahn",
+      "text": "Schau, von welcher Seite sie kommen.",
+      "befehl": "Lauf in die Lücke.",
+      "nur_in": [
+       "bahn"
+      ]
+     },
+     {
+      "id": "bahn_hit",
+      "t": 5000,
+      "bild": 7000,
+      "ansage": "Krait trifft dich",
+      "text": "Merk dir: Im CM bist du nach einem Treffer sofort down.",
+      "befehl": "Steh nächstes Mal in der Lücke.",
+      "nur_in": [
+       "bahn"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "luecke",
+      "art": "richtig",
+      "name": "In der Lücke"
+     },
+     {
+      "id": "bahn",
+      "art": "falsch",
+      "name": "In der Bahn"
+     }
+    ]
+   }
+  },
+  {
+   "id": "quaggan",
+   "name": "Quaggan: weiterlaufen",
+   "karten": [
+    "Quaggan.H"
+   ],
+   "modi": [
+    "normal"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "flaeche_1",
+     "flaeche_2",
+     "flaeche_3"
+    ]
+   },
+   "szene": {
+    "dauer": 9000,
+    "zeitachse": {
+     "start": 24253
+    },
+    "ausschnitt": [
+     -4850,
+     -1000,
+     -2150,
+     1000
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Ankka",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "quaggan_ank"
+       }
+      ]
+     },
+     {
+      "id": "q1",
+      "art": "add",
+      "text": "Quaggan",
+      "legende": "Quaggan",
+      "silhouette": "klein",
+      "quelle": "L3",
+      "beispiel": true,
+      "groesse": "klein",
+      "von": 0,
+      "bis": 2800,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "quaggan_1"
+       }
+      ]
+     },
+     {
+      "id": "q2",
+      "art": "add",
+      "legende": "Quaggan",
+      "silhouette": "klein",
+      "quelle": "L3",
+      "beispiel": true,
+      "groesse": "klein",
+      "von": 1000,
+      "bis": 3800,
+      "weg": [
+       {
+        "t": 1000,
+        "ort": "quaggan_2"
+       }
+      ]
+     },
+     {
+      "id": "q3",
+      "art": "add",
+      "legende": "Quaggan",
+      "silhouette": "klein",
+      "quelle": "L3",
+      "beispiel": true,
+      "groesse": "klein",
+      "von": 2002,
+      "bis": 4802,
+      "weg": [
+       {
+        "t": 2002,
+        "ort": "quaggan_3"
+       }
+      ]
+     },
+     {
+      "id": "q4",
+      "art": "add",
+      "legende": "Quaggan",
+      "silhouette": "klein",
+      "quelle": "L3",
+      "beispiel": true,
+      "groesse": "klein",
+      "von": 3002,
+      "bis": 5802,
+      "weg": [
+       {
+        "t": 3002,
+        "ort": "quaggan_4"
+       }
+      ]
+     },
+     {
+      "id": "q5",
+      "art": "add",
+      "legende": "Quaggan",
+      "silhouette": "klein",
+      "quelle": "L3",
+      "beispiel": true,
+      "groesse": "klein",
+      "von": 4018,
+      "bis": 6818,
+      "weg": [
+       {
+        "t": 4018,
+        "ort": "quaggan_5"
+       }
+      ]
+     },
+     {
+      "id": "q6",
+      "art": "add",
+      "legende": "Quaggan",
+      "silhouette": "klein",
+      "quelle": "L3",
+      "beispiel": true,
+      "groesse": "klein",
+      "von": 5002,
+      "bis": 7802,
+      "weg": [
+       {
+        "t": 5002,
+        "ort": "quaggan_6"
+       }
+      ]
+     },
+     {
+      "id": "q7",
+      "art": "add",
+      "legende": "Quaggan",
+      "silhouette": "klein",
+      "quelle": "L3",
+      "beispiel": true,
+      "groesse": "klein",
+      "von": 6020,
+      "bis": 8820,
+      "weg": [
+       {
+        "t": 6020,
+        "ort": "quaggan_7"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "quaggan_du1"
+       },
+       {
+        "t": 1500,
+        "ort": "quaggan_du2"
+       },
+       {
+        "t": 4000,
+        "ort": "quaggan_du3"
+       },
+       {
+        "t": 9000,
+        "ort": "quaggan_du4"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "k1",
+      "art": "kreis",
+      "mechanik": "Quaggan.H",
+      "von": 0,
+      "an": "q1"
+     },
+     {
+      "id": "k2",
+      "art": "kreis",
+      "mechanik": "Quaggan.H",
+      "von": 1000,
+      "an": "q2"
+     },
+     {
+      "id": "k3",
+      "art": "kreis",
+      "mechanik": "Quaggan.H",
+      "von": 2002,
+      "an": "q3"
+     },
+     {
+      "id": "k4",
+      "art": "kreis",
+      "mechanik": "Quaggan.H",
+      "von": 3002,
+      "an": "q4"
+     },
+     {
+      "id": "k5",
+      "art": "kreis",
+      "mechanik": "Quaggan.H",
+      "von": 4018,
+      "an": "q5"
+     },
+     {
+      "id": "k6",
+      "art": "kreis",
+      "mechanik": "Quaggan.H",
+      "von": 5002,
+      "an": "q6"
+     },
+     {
+      "id": "k7",
+      "art": "kreis",
+      "mechanik": "Quaggan.H",
+      "von": 6020,
+      "an": "q7"
+     }
+    ],
+    "schritte": [
+     {
+      "id": "erscheinen",
+      "t": 0,
+      "bild": 2750,
+      "ansage": "Quaggan bei euch",
+      "text": "Geh aus dem ersten Kreis, sie erscheinen neben euch.",
+      "befehl": "Lauf zusammen langsam weiter."
+     },
+     {
+      "id": "weiter",
+      "t": 3500,
+      "bild": 6200,
+      "ansage": "Jede Sekunde einer",
+      "text": "Lauf mit der Gruppe im Bogen, dann liegen die Kreise hinter dir.",
+      "befehl": "Bleib in Bewegung."
+     },
+     {
+      "id": "frei",
+      "t": 6500,
+      "bild": 8500,
+      "ansage": "Freier Platz",
+      "text": "Schau zuerst hin, bevor du zurück an Ankka gehst.",
+      "befehl": "Bleib außerhalb der Kreise."
+     }
+    ]
+   }
+  },
+  {
+   "id": "quaggan_cm",
+   "name": "Quaggan im CM",
+   "karten": [
+    "quaggan_cm"
+   ],
+   "modi": [
+    "cm"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "flaeche_1",
+     "flaeche_2",
+     "flaeche_3"
+    ]
+   },
+   "szene": {
+    "dauer": 16500,
+    "zeitachse": {
+     "start": 66327
+    },
+    "ausschnitt": [
+     -5592,
+     -1125,
+     -2292,
+     1325
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Ankka",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "quaggan_cm_ank"
+       }
+      ]
+     },
+     {
+      "id": "q1",
+      "art": "add",
+      "text": "Quaggan",
+      "legende": "Quaggan",
+      "silhouette": "klein",
+      "quelle": "L3",
+      "beispiel": true,
+      "groesse": "klein",
+      "von": 0,
+      "bis": 5600,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "quaggan_cm_1"
+       }
+      ]
+     },
+     {
+      "id": "q2",
+      "art": "add",
+      "legende": "Quaggan",
+      "silhouette": "klein",
+      "quelle": "L3",
+      "beispiel": true,
+      "groesse": "klein",
+      "von": 2476,
+      "bis": 8076,
+      "weg": [
+       {
+        "t": 2476,
+        "ort": "quaggan_cm_2"
+       }
+      ]
+     },
+     {
+      "id": "q3",
+      "art": "add",
+      "legende": "Quaggan",
+      "silhouette": "klein",
+      "quelle": "L3",
+      "beispiel": true,
+      "groesse": "klein",
+      "von": 4954,
+      "bis": 10554,
+      "weg": [
+       {
+        "t": 4954,
+        "ort": "quaggan_cm_3"
+       }
+      ]
+     },
+     {
+      "id": "q4",
+      "art": "add",
+      "legende": "Quaggan",
+      "silhouette": "klein",
+      "quelle": "L3",
+      "beispiel": true,
+      "groesse": "klein",
+      "von": 7476,
+      "bis": 13076,
+      "weg": [
+       {
+        "t": 7476,
+        "ort": "quaggan_cm_4"
+       }
+      ]
+     },
+     {
+      "id": "q5",
+      "art": "add",
+      "legende": "Quaggan",
+      "silhouette": "klein",
+      "quelle": "L3",
+      "beispiel": true,
+      "groesse": "klein",
+      "von": 9960,
+      "bis": 15560,
+      "weg": [
+       {
+        "t": 9960,
+        "ort": "quaggan_cm_5"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "quaggan_cm_du1"
+       },
+       {
+        "t": 1500,
+        "ort": "quaggan_cm_du2"
+       },
+       {
+        "t": 5400,
+        "ort": "quaggan_cm_du3"
+       },
+       {
+        "t": 6200,
+        "ort": "quaggan_cm_du4"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "k1",
+      "art": "kreis",
+      "mechanik": "quaggan_cm",
+      "von": 0,
+      "an": "q1"
+     },
+     {
+      "id": "k2",
+      "art": "kreis",
+      "mechanik": "quaggan_cm",
+      "von": 2476,
+      "an": "q2"
+     },
+     {
+      "id": "k3",
+      "art": "kreis",
+      "mechanik": "quaggan_cm",
+      "von": 4954,
+      "an": "q3"
+     },
+     {
+      "id": "k4",
+      "art": "kreis",
+      "mechanik": "quaggan_cm",
+      "von": 7476,
+      "an": "q4"
+     },
+     {
+      "id": "k5",
+      "art": "kreis",
+      "mechanik": "quaggan_cm",
+      "von": 9960,
+      "an": "q5"
+     }
+    ],
+    "schritte": [
+     {
+      "id": "erscheinen",
+      "t": 0,
+      "bild": 5100,
+      "ansage": "Große Kreise",
+      "text": "Mach einen Bogen um Ankka, alle 2,5 Sekunden kommt ein Quaggan.",
+      "befehl": "Lauf zusammen langsam weiter."
+     },
+     {
+      "id": "raus",
+      "t": 5600,
+      "bild": 7800,
+      "ansage": "Erster Kreis ist voll",
+      "text": "Merk dir: Im CM bist du nach einem Treffer sofort down.",
+      "befehl": "Bleib aus allen Kreisen."
+     },
+     {
+      "id": "warten",
+      "t": 9000,
+      "bild": 11000,
+      "ansage": "Noch drei Kreise",
+      "text": "Bleib draußen, bis der letzte Quaggan explodiert ist.",
+      "befehl": "Warte außerhalb."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ritual",
+   "name": "Ritual: drei Spites töten",
+   "karten": [
+    "spite",
+    "Pwrd.Up"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "flaeche_2",
+     "flaeche_3"
+    ]
+   },
+   "szene": {
+    "dauer": 12000,
+    "zeitachse": {
+     "start": 53700,
+     "raffung": [
+      {
+       "von": 0,
+       "bis": 12000,
+       "faktor": 2
+      }
+     ]
+    },
+    "ausschnitt": [
+     -350,
+     -925,
+     3850,
+     2225
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Ankka",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mitte_2"
+       }
+      ]
+     },
+     {
+      "id": "s_links",
+      "art": "add",
+      "text": "Spite",
+      "legende": "Reanimated Spite",
+      "silhouette": "humanoid",
+      "quelle": "L3",
+      "beispiel": true,
+      "von": 1252,
+      "bis": {
+       "teilen": 3450
+      },
+      "weg": [
+       {
+        "t": 1252,
+        "ort": "sp_links"
+       }
+      ]
+     },
+     {
+      "id": "s_unten",
+      "art": "add",
+      "text": "Spite",
+      "legende": "Reanimated Spite",
+      "silhouette": "humanoid",
+      "quelle": "L3",
+      "beispiel": true,
+      "von": 1252,
+      "bis": {
+       "teilen": 3950,
+       "alle": 6000
+      },
+      "weg": [
+       {
+        "t": 1252,
+        "ort": "sp_unten"
+       }
+      ]
+     },
+     {
+      "id": "s_rechts",
+      "art": "add",
+      "text": "Spite",
+      "legende": "Reanimated Spite",
+      "silhouette": "humanoid",
+      "quelle": "L3",
+      "beispiel": true,
+      "von": 1252,
+      "bis": {
+       "teilen": 5200
+      },
+      "weg": [
+       {
+        "t": 1252,
+        "ort": "sp_rechts"
+       }
+      ]
+     },
+     {
+      "id": "g_links",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "teilen"
+      ],
+      "text": "Team links",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rw1_0"
+       },
+       {
+        "t": 1000,
+        "ort": "rw1_2"
+       },
+       {
+        "t": 1500,
+        "ort": "rw1_3"
+       },
+       {
+        "t": 2500,
+        "ort": "rw1_5",
+        "superspeed": true
+       },
+       {
+        "t": 3500,
+        "ort": "rw1_7"
+       },
+       {
+        "t": 4500,
+        "ort": "rw1_9"
+       },
+       {
+        "t": 5500,
+        "ort": "rw1_11"
+       }
+      ]
+     },
+     {
+      "id": "g_rechts",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "teilen"
+      ],
+      "text": "Team rechts",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rw3_0"
+       },
+       {
+        "t": 1500,
+        "ort": "rw3_3"
+       },
+       {
+        "t": 3000,
+        "ort": "rw3_6"
+       },
+       {
+        "t": 4500,
+        "ort": "rw3_9"
+       },
+       {
+        "t": 5500,
+        "ort": "rw3_11"
+       },
+       {
+        "t": 6500,
+        "ort": "rw3_13"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "teilen"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rw2_0"
+       },
+       {
+        "t": 1000,
+        "ort": "rw2_2"
+       },
+       {
+        "t": 3000,
+        "ort": "rw2_6",
+        "superspeed": true
+       },
+       {
+        "t": 4000,
+        "ort": "rw2_8"
+       },
+       {
+        "t": 6000,
+        "ort": "rw2_12"
+       }
+      ]
+     },
+     {
+      "id": "g_alle",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "alle"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rw2_0"
+       },
+       {
+        "t": 1000,
+        "ort": "rw2_2"
+       },
+       {
+        "t": 3000,
+        "ort": "rw2_6",
+        "superspeed": true
+       }
+      ]
+     },
+     {
+      "id": "du_alle",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "alle"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rw2_0"
+       },
+       {
+        "t": 1000,
+        "ort": "rw2_2"
+       },
+       {
+        "t": 3000,
+        "ort": "rw2_6",
+        "superspeed": true
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "schutz",
+      "art": "kreis",
+      "von": 0,
+      "bis": 10000,
+      "an": "boss",
+      "r": 160,
+      "farbe": "lila",
+      "legende": "Ankka unverwundbar",
+      "hinein": true,
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Wiki: Ankka ist während des Rituals unverwundbar."
+      }
+     },
+     {
+      "id": "ziel_unten",
+      "art": "ziel",
+      "von": 0,
+      "bis": 3950,
+      "ort": "sp_unten",
+      "beispiel": true,
+      "nur_in": [
+       "teilen"
+      ]
+     },
+     {
+      "id": "gestaerkt",
+      "art": "marke",
+      "mechanik": "Pwrd.Up",
+      "von": 10000,
+      "symbol": "gestaerkt",
+      "legende": "Ankka gestärkt",
+      "an": "boss",
+      "beispiel": true,
+      "nur_in": [
+       "alle"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "teilen",
+      "t": 0,
+      "bild": 2300,
+      "ansage": "Ankka ist unverwundbar",
+      "text": "Teilt euch auf: links, unten und rechts steht je ein Spite.",
+      "befehl": "Lauf zu deinem Spite.",
+      "nur_in": [
+       "teilen"
+      ]
+     },
+     {
+      "id": "toeten",
+      "t": 3000,
+      "bild": 3400,
+      "ansage": "Drei Spites gleichzeitig",
+      "text": "Mach vollen Schaden, ihr habt 20 Sekunden.",
+      "befehl": "Töte ihn oder brich die Breakbar.",
+      "nur_in": [
+       "teilen"
+      ]
+     },
+     {
+      "id": "zurueck",
+      "t": 5200,
+      "bild": 7000,
+      "ansage": "Alle drei sind weg",
+      "text": "Mach sofort wieder Schaden an ihr.",
+      "befehl": "Lauf zurück zu Ankka.",
+      "nur_in": [
+       "teilen"
+      ]
+     },
+     {
+      "id": "alle",
+      "t": 0,
+      "bild": 3000,
+      "ansage": "Alle laufen nach unten",
+      "text": "Zähl vor dem Kampf ab, wer wohin geht.",
+      "befehl": "Lauf zu einem freien Spite.",
+      "nur_in": [
+       "alle"
+      ]
+     },
+     {
+      "id": "alle_ende",
+      "t": 9000,
+      "bild": 11000,
+      "ansage": "Zwei Spites leben noch",
+      "text": "Merk dir: Jeder lebende Spite macht Ankka 25 % stärker.",
+      "befehl": "Geh nächstes Mal zu einem anderen.",
+      "nur_in": [
+       "alle"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "teilen",
+      "art": "richtig",
+      "name": "Drei Teams"
+     },
+     {
+      "id": "alle",
+      "art": "falsch",
+      "name": "Alle an einem"
+     }
+    ]
+   }
+  },
+  {
+   "id": "reach",
+   "name": "Zhaitan's Reach: Abstand",
+   "karten": [
+    "ZhtRch.Pull",
+    "ZhtRch.Knck"
+   ],
+   "modi": [
+    "normal"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "flaeche_2"
+    ]
+   },
+   "szene": {
+    "dauer": 12500,
+    "zeitachse": {
+     "start": 83175
+    },
+    "ausschnitt": [
+     450,
+     50,
+     3750,
+     2550
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Ankka",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rn_ank"
+       }
+      ]
+     },
+     {
+      "id": "r1",
+      "art": "add",
+      "text": "Zhaitan's Reach",
+      "legende": "Zhaitan's Reach",
+      "silhouette": "wurm",
+      "quelle": "L3",
+      "beispiel": true,
+      "bis": 12000,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rn_1"
+       }
+      ]
+     },
+     {
+      "id": "r2",
+      "art": "add",
+      "text": "Kopf",
+      "legende": "Zhaitan's Reach",
+      "silhouette": "wurm",
+      "quelle": "L3",
+      "beispiel": true,
+      "bis": 12000,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rn_2"
+       }
+      ]
+     },
+     {
+      "id": "r3",
+      "art": "add",
+      "text": "Kopf",
+      "legende": "Zhaitan's Reach",
+      "silhouette": "wurm",
+      "quelle": "L3",
+      "beispiel": true,
+      "bis": 12000,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rn_3"
+       }
+      ]
+     },
+     {
+      "id": "r4",
+      "art": "add",
+      "text": "Kopf",
+      "legende": "Zhaitan's Reach",
+      "silhouette": "wurm",
+      "quelle": "L3",
+      "beispiel": true,
+      "bis": 12000,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rn_4"
+       }
+      ]
+     },
+     {
+      "id": "r5",
+      "art": "add",
+      "text": "Kopf",
+      "legende": "Zhaitan's Reach",
+      "silhouette": "wurm",
+      "quelle": "L3",
+      "beispiel": true,
+      "bis": 12000,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rn_5"
+       }
+      ]
+     },
+     {
+      "id": "r6",
+      "art": "add",
+      "text": "Kopf",
+      "legende": "Zhaitan's Reach",
+      "silhouette": "wurm",
+      "quelle": "L3",
+      "beispiel": true,
+      "bis": 12000,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rn_6"
+       }
+      ]
+     },
+     {
+      "id": "r7",
+      "art": "add",
+      "text": "Kopf",
+      "legende": "Zhaitan's Reach",
+      "silhouette": "wurm",
+      "quelle": "L3",
+      "beispiel": true,
+      "bis": 12000,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rn_7"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "abstand"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rn_du0"
+       },
+       {
+        "t": 1000,
+        "ort": "rn_du0"
+       },
+       {
+        "t": 2600,
+        "ort": "rn_du"
+       }
+      ]
+     },
+     {
+      "id": "du_nah",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "nah"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rn_du0"
+       },
+       {
+        "t": 1500,
+        "ort": "rn_nah"
+       },
+       {
+        "t": 6000,
+        "ort": "rn_nah"
+       },
+       {
+        "t": 6300,
+        "ort": "rn_zug",
+        "art": "stoss"
+       },
+       {
+        "t": 8300,
+        "ort": "rn_zug"
+       },
+       {
+        "t": 8700,
+        "ort": "rn_flug",
+        "art": "stoss"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "ring_1",
+      "art": "ring",
+      "mechanik": "ZhtRch.Pull",
+      "von": 4300,
+      "an": "r1"
+     },
+     {
+      "id": "ring_2",
+      "art": "ring",
+      "mechanik": "ZhtRch.Pull",
+      "von": 4300,
+      "an": "r2"
+     },
+     {
+      "id": "ring_3",
+      "art": "ring",
+      "mechanik": "ZhtRch.Pull",
+      "von": 4300,
+      "an": "r3"
+     },
+     {
+      "id": "ring_4",
+      "art": "ring",
+      "mechanik": "ZhtRch.Pull",
+      "von": 4300,
+      "an": "r4"
+     },
+     {
+      "id": "ring_5",
+      "art": "ring",
+      "mechanik": "ZhtRch.Pull",
+      "von": 4300,
+      "an": "r5"
+     },
+     {
+      "id": "ring_6",
+      "art": "ring",
+      "mechanik": "ZhtRch.Pull",
+      "von": 4300,
+      "an": "r6"
+     },
+     {
+      "id": "ring_7",
+      "art": "ring",
+      "mechanik": "ZhtRch.Pull",
+      "von": 4300,
+      "an": "r7"
+     },
+     {
+      "id": "stoss_1",
+      "art": "kreis",
+      "mechanik": "ZhtRch.Knck",
+      "von": 7500,
+      "an": "r1"
+     },
+     {
+      "id": "stoss_2",
+      "art": "kreis",
+      "mechanik": "ZhtRch.Knck",
+      "von": 7500,
+      "an": "r2"
+     },
+     {
+      "id": "stoss_3",
+      "art": "kreis",
+      "mechanik": "ZhtRch.Knck",
+      "von": 7500,
+      "an": "r3"
+     },
+     {
+      "id": "stoss_4",
+      "art": "kreis",
+      "mechanik": "ZhtRch.Knck",
+      "von": 7500,
+      "an": "r4"
+     },
+     {
+      "id": "stoss_5",
+      "art": "kreis",
+      "mechanik": "ZhtRch.Knck",
+      "von": 7500,
+      "an": "r5"
+     },
+     {
+      "id": "stoss_6",
+      "art": "kreis",
+      "mechanik": "ZhtRch.Knck",
+      "von": 7500,
+      "an": "r6"
+     },
+     {
+      "id": "stoss_7",
+      "art": "kreis",
+      "mechanik": "ZhtRch.Knck",
+      "von": 7500,
+      "an": "r7"
+     },
+     {
+      "id": "ringb_1",
+      "art": "ring",
+      "mechanik": "ZhtRch.Pull",
+      "von": 8900,
+      "an": "r1"
+     },
+     {
+      "id": "ringb_2",
+      "art": "ring",
+      "mechanik": "ZhtRch.Pull",
+      "von": 8900,
+      "an": "r2"
+     },
+     {
+      "id": "ringb_3",
+      "art": "ring",
+      "mechanik": "ZhtRch.Pull",
+      "von": 8900,
+      "an": "r3"
+     },
+     {
+      "id": "ringb_4",
+      "art": "ring",
+      "mechanik": "ZhtRch.Pull",
+      "von": 8900,
+      "an": "r4"
+     },
+     {
+      "id": "ringb_5",
+      "art": "ring",
+      "mechanik": "ZhtRch.Pull",
+      "von": 8900,
+      "an": "r5"
+     },
+     {
+      "id": "ringb_6",
+      "art": "ring",
+      "mechanik": "ZhtRch.Pull",
+      "von": 8900,
+      "an": "r6"
+     },
+     {
+      "id": "ringb_7",
+      "art": "ring",
+      "mechanik": "ZhtRch.Pull",
+      "von": 8900,
+      "an": "r7"
+     },
+     {
+      "id": "ziel_frei",
+      "art": "ziel",
+      "von": 0,
+      "bis": 4200,
+      "ort": "rn_du",
+      "beispiel": true,
+      "nur_in": [
+       "abstand"
+      ]
+     },
+     {
+      "id": "gezogen",
+      "art": "marke",
+      "von": 6200,
+      "bis": 8290,
+      "symbol": "getroffen",
+      "legende": "Herangezogen",
+      "an": "du_nah",
+      "beispiel": true,
+      "nur_in": [
+       "nah"
+      ],
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Wiki: Die Köpfe ziehen, schleudern und ziehen wieder."
+      }
+     },
+     {
+      "id": "geschleudert",
+      "art": "marke",
+      "von": 8300,
+      "symbol": "niedergeschlagen",
+      "legende": "Weggeschleudert",
+      "an": "du_nah",
+      "beispiel": true,
+      "nur_in": [
+       "nah"
+      ],
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Wiki: Die Köpfe ziehen, schleudern und ziehen wieder."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "koepfe",
+      "t": 0,
+      "bild": 2400,
+      "ansage": "Schlangenköpfe am Boden",
+      "text": "Geh weit weg von jedem Kopf, am besten neben Ankka.",
+      "befehl": "Such dir eine freie Stelle.",
+      "nur_in": [
+       "abstand"
+      ]
+     },
+     {
+      "id": "ziehen",
+      "t": 4000,
+      "bild": 5800,
+      "ansage": "Ringe ziehen heran",
+      "text": "Mach weiter Schaden, hier trifft dich nichts.",
+      "befehl": "Bleib außerhalb der Ringe.",
+      "nur_in": [
+       "abstand"
+      ]
+     },
+     {
+      "id": "stoss",
+      "t": 7300,
+      "bild": 8200,
+      "ansage": "Kreise schleudern weg",
+      "text": "Nutz Stability, wenn du keinen freien Platz findest.",
+      "befehl": "Bleib außerhalb der Kreise.",
+      "nur_in": [
+       "abstand"
+      ]
+     },
+     {
+      "id": "ziehen2",
+      "t": 8900,
+      "bild": 10500,
+      "ansage": "Ringe ziehen noch einmal",
+      "text": "Warte, nach zwölf Sekunden sind die Köpfe weg.",
+      "befehl": "Bleib auf deinem Platz.",
+      "nur_in": [
+       "abstand"
+      ]
+     },
+     {
+      "id": "nah",
+      "t": 0,
+      "bild": 3000,
+      "ansage": "Du stehst nah an einem Kopf",
+      "text": "Schau auf den Boden, bevor die Ringe kommen.",
+      "befehl": "Geh weiter weg.",
+      "nur_in": [
+       "nah"
+      ]
+     },
+     {
+      "id": "nah_zug",
+      "t": 4000,
+      "bild": 6190,
+      "ansage": "Ring zieht dich heran",
+      "text": "Beeil dich, der Stoß folgt nach gut einer Sekunde.",
+      "befehl": "Lauf sofort wieder hinaus.",
+      "nur_in": [
+       "nah"
+      ]
+     },
+     {
+      "id": "nah_stoss",
+      "t": 7300,
+      "bild": 8800,
+      "ansage": "Kreis schleudert dich weg",
+      "text": "Merk dir: Erst ziehen sie, dann schleudern sie.",
+      "befehl": "Halt nächstes Mal Abstand.",
+      "nur_in": [
+       "nah"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "abstand",
+      "art": "richtig",
+      "name": "Freie Stelle"
+     },
+     {
+      "id": "nah",
+      "art": "falsch",
+      "name": "Zu nah am Kopf"
+     }
+    ]
+   }
+  },
+  {
+   "id": "reach_cm",
+   "name": "Zhaitan's Reach im CM",
+   "karten": [
+    "reach_cm"
+   ],
+   "modi": [
+    "cm"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "flaeche_1",
+     "flaeche_2",
+     "flaeche_3"
+    ]
+   }
+  },
+  {
+   "id": "uebergang",
+   "name": "Zur nächsten Fläche laufen",
+   "karten": [
+    "Sctn.AoE.H"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "uebergang_1",
+     "uebergang_2"
+    ]
+   },
+   "szene": {
+    "dauer": 12000,
+    "zeitachse": {
+     "start": 41200,
+     "raffung": [
+      {
+       "von": 0,
+       "bis": 12000,
+       "faktor": 2
+      }
+     ]
+    },
+    "ausschnitt": [
+     -4200,
+     -1950,
+     2400,
+     2350
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Ankka",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mitte_2"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ue_start"
+       },
+       {
+        "t": 2500,
+        "ort": "ue_1"
+       },
+       {
+        "t": 4250,
+        "ort": "ue_2"
+       },
+       {
+        "t": 5500,
+        "ort": "ue_3"
+       },
+       {
+        "t": 6250,
+        "ort": "ue_4"
+       },
+       {
+        "t": 7000,
+        "ort": "ue_5"
+       },
+       {
+        "t": 8000,
+        "ort": "ue_6"
+       },
+       {
+        "t": 9300,
+        "ort": "ue_7"
+       },
+       {
+        "t": 10000,
+        "ort": "ue_8"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "hand_1",
+      "art": "kreis",
+      "mechanik": "Sctn.AoE.H",
+      "von": 601,
+      "ort": "ue_h1",
+      "beispiel": true
+     },
+     {
+      "id": "hand_2",
+      "art": "kreis",
+      "mechanik": "Sctn.AoE.H",
+      "von": 1484,
+      "ort": "ue_h2",
+      "beispiel": true
+     },
+     {
+      "id": "hand_3",
+      "art": "kreis",
+      "mechanik": "Sctn.AoE.H",
+      "von": 2367,
+      "ort": "ue_h3",
+      "beispiel": true
+     },
+     {
+      "id": "hand_4",
+      "art": "kreis",
+      "mechanik": "Sctn.AoE.H",
+      "von": 3242,
+      "ort": "ue_h4",
+      "beispiel": true
+     },
+     {
+      "id": "hand_5",
+      "art": "kreis",
+      "mechanik": "Sctn.AoE.H",
+      "von": 4126,
+      "ort": "ue_h5",
+      "beispiel": true
+     },
+     {
+      "id": "hand_6",
+      "art": "kreis",
+      "mechanik": "Sctn.AoE.H",
+      "von": 5001,
+      "ort": "ue_h6",
+      "beispiel": true
+     },
+     {
+      "id": "ziel_zwei",
+      "art": "ziel",
+      "von": 0,
+      "bis": 11000,
+      "ort": "mitte_2",
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "los",
+      "t": 0,
+      "bild": 2450,
+      "ansage": "Ankka springt weiter",
+      "text": "Folg dem Weg nach rechts zur nächsten Fläche.",
+      "befehl": "Lauf ihr hinterher."
+     },
+     {
+      "id": "haende",
+      "t": 3100,
+      "bild": 5150,
+      "ansage": "Hände auf dem Weg",
+      "text": "Achte auf die vier festen Stellen, sie sind immer gleich.",
+      "befehl": "Lauf um die Kreise herum."
+     },
+     {
+      "id": "da",
+      "t": 9500,
+      "bild": 11500,
+      "ansage": "Alle bei Ankka",
+      "text": "Merk dir: Nachzügler landen oft von selbst bei ihr.",
+      "befehl": "Lauf bis zu ihr durch."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hatred",
+   "name": "Hatred festhalten",
+   "karten": [
+    "Fxt.Hatred"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "flaeche_2",
+     "flaeche_3"
+    ]
+   },
+   "szene": {
+    "dauer": 8500,
+    "ausschnitt": [
+     -3748,
+     3780,
+     -448,
+     6280
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Ankka",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ha_ank"
+       }
+      ]
+     },
+     {
+      "id": "hatred",
+      "art": "add",
+      "text": "Reanimated Hatred",
+      "legende": "Reanimated Hatred",
+      "silhouette": "bestie",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ha_0"
+       },
+       {
+        "t": 1000,
+        "ort": "ha_0"
+       },
+       {
+        "t": 2000,
+        "ort": "ha_2"
+       },
+       {
+        "t": 4000,
+        "ort": "ha_4"
+       },
+       {
+        "t": 6000,
+        "ort": "ha_6"
+       },
+       {
+        "t": 7000,
+        "ort": "ha_7"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "hz_0"
+       },
+       {
+        "t": 2000,
+        "ort": "hz_2"
+       },
+       {
+        "t": 7000,
+        "ort": "hz_7"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "faden",
+      "art": "faden",
+      "mechanik": "Fxt.Hatred",
+      "von": 0,
+      "bis": 8500,
+      "an": "hatred",
+      "zu": "du",
+      "beispiel": true
+     },
+     {
+      "id": "stern",
+      "art": "marke",
+      "mechanik": "Fxt.Hatred",
+      "von": 0,
+      "bis": 8500,
+      "symbol": "stern",
+      "farbe": "lila",
+      "legende": "Hatred verfolgt dich",
+      "an": "du",
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "verfolgt",
+      "t": 0,
+      "bild": 3000,
+      "ansage": "Hatred verfolgt dich",
+      "text": "Halt Abstand, es nimmt den Entferntesten.",
+      "befehl": "Lauf von ihm weg."
+     },
+     {
+      "id": "halten",
+      "t": 4500,
+      "bild": 6500,
+      "ansage": "Weiter Abstand halten",
+      "text": "Bleib auf Abstand: Holt es dich ein, kommst du nicht weg.",
+      "befehl": "Halt es mit CC fest."
+     }
+    ]
+   }
+  },
+  {
+   "id": "kristalle",
+   "name": "Kristalle: im Kreis bleiben",
+   "karten": [
+    "DevVoid.B",
+    "sanctuary"
+   ],
+   "modi": [
+    "cm"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "flaeche_3"
+    ]
+   },
+   "szene": {
+    "dauer": 12500,
+    "ausschnitt": [
+     -4080,
+     3555,
+     -180,
+     6505
+    ],
+    "akteure": [
+     {
+      "id": "pr_links",
+      "art": "objekt",
+      "symbol": "saeule",
+      "farbe": "weiss",
+      "text": "Kristall",
+      "legende": "Kristall (Sanctuary Prism)",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "pr_links"
+       }
+      ]
+     },
+     {
+      "id": "pr_rechts",
+      "art": "objekt",
+      "symbol": "saeule",
+      "farbe": "weiss",
+      "text": "Kristall",
+      "legende": "Kristall (Sanctuary Prism)",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "pr_rechts"
+       }
+      ]
+     },
+     {
+      "id": "pr_unten",
+      "art": "objekt",
+      "symbol": "saeule",
+      "farbe": "weiss",
+      "text": "Kristall",
+      "legende": "Kristall (Sanctuary Prism)",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "pr_unten"
+       }
+      ]
+     },
+     {
+      "id": "pr_oben",
+      "art": "objekt",
+      "symbol": "saeule",
+      "farbe": "weiss",
+      "text": "Kristall",
+      "legende": "Kristall (Sanctuary Prism)",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "pr_oben"
+       }
+      ]
+     },
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Ankka",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kr_ankka"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "wechsel"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kr_a"
+       },
+       {
+        "t": 1800,
+        "ort": "kr_a"
+       },
+       {
+        "t": 7600,
+        "ort": "kr_b"
+       }
+      ]
+     },
+     {
+      "id": "du_mitte",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "mitte"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kr_a"
+       },
+       {
+        "t": 1800,
+        "ort": "kr_a"
+       },
+       {
+        "t": 4500,
+        "ort": "kr_m"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "schutz_links",
+      "art": "kreis",
+      "mechanik": "sanctuary",
+      "von": 0,
+      "an": "pr_links",
+      "hinein": true,
+      "bis_wand": true,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "4 CM-Logs: Kristalle stehen ab Kampfbeginn, Schutzkreis Radius 500."
+      }
+     },
+     {
+      "id": "schutz_rechts",
+      "art": "kreis",
+      "mechanik": "sanctuary",
+      "von": 0,
+      "an": "pr_rechts",
+      "hinein": true,
+      "bis_wand": true,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "4 CM-Logs: Kristalle stehen ab Kampfbeginn, Schutzkreis Radius 500."
+      }
+     },
+     {
+      "id": "schutz_unten",
+      "art": "kreis",
+      "mechanik": "sanctuary",
+      "von": 0,
+      "an": "pr_unten",
+      "hinein": true,
+      "bis_wand": true,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "4 CM-Logs: Kristalle stehen ab Kampfbeginn, Schutzkreis Radius 500."
+      }
+     },
+     {
+      "id": "schutz_oben",
+      "art": "kreis",
+      "mechanik": "sanctuary",
+      "von": 0,
+      "an": "pr_oben",
+      "hinein": true,
+      "bis_wand": true,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "4 CM-Logs: Kristalle stehen ab Kampfbeginn, Schutzkreis Radius 500."
+      }
+     },
+     {
+      "id": "ziel_kristall",
+      "art": "ziel",
+      "von": 1800,
+      "bis": 7600,
+      "ort": "kr_b",
+      "beispiel": true,
+      "nur_in": [
+       "wechsel"
+      ]
+     },
+     {
+      "id": "void",
+      "art": "marke",
+      "mechanik": "DevVoid.B",
+      "von": 11800,
+      "symbol": "getroffen",
+      "legende": "Devouring Void",
+      "an": "du_mitte",
+      "beispiel": true,
+      "nur_in": [
+       "mitte"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "kreis",
+      "t": 0,
+      "bild": 1700,
+      "ansage": "Vier Kristalle, vier Kreise",
+      "text": "Macht dort gemeinsam Schaden an Ankka.",
+      "befehl": "Bleib im Kreis eines Kristalls.",
+      "nur_in": [
+       "wechsel"
+      ]
+     },
+     {
+      "id": "wechsel",
+      "t": 1800,
+      "bild": 5000,
+      "ansage": "Raus aus dem Kreis",
+      "text": "Beeil dich, der Schutz hält draußen zehn Sekunden.",
+      "befehl": "Lauf direkt zum nächsten Kreis.",
+      "nur_in": [
+       "wechsel"
+      ]
+     },
+     {
+      "id": "da",
+      "t": 7600,
+      "bild": 9000,
+      "ansage": "Wieder im Schutz",
+      "text": "Merk dir: Auch die drei Spites stehen in Schutzkreisen.",
+      "befehl": "Bleib in diesem Kreis.",
+      "nur_in": [
+       "wechsel"
+      ]
+     },
+     {
+      "id": "mitte",
+      "t": 0,
+      "bild": 1700,
+      "ansage": "Du willst in die Mitte",
+      "text": "Lauf nicht einfach hinter Ankka her.",
+      "befehl": "Bleib im Kreis.",
+      "nur_in": [
+       "mitte"
+      ]
+     },
+     {
+      "id": "mitte_steh",
+      "t": 4000,
+      "bild": 7000,
+      "ansage": "Kein Schutz in der Mitte",
+      "text": "Zähl mit, nach zehn Sekunden ist der Schutz weg.",
+      "befehl": "Lauf zum nächsten Kristall.",
+      "nur_in": [
+       "mitte"
+      ]
+     },
+     {
+      "id": "mitte_void",
+      "t": 10300,
+      "bild": 12100,
+      "ansage": "Devouring Void trifft dich",
+      "text": "Merk dir: Der Schaden steigt, solange du draußen bist.",
+      "befehl": "Lauf sofort in einen Kreis.",
+      "nur_in": [
+       "mitte"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "wechsel",
+      "art": "richtig",
+      "name": "Von Kreis zu Kreis"
+     },
+     {
+      "id": "mitte",
+      "art": "falsch",
+      "name": "In der Mitte"
+     }
+    ]
+   }
+  },
+  {
+   "id": "antipathy",
+   "name": "Antipathy vom Kristall holen",
+   "karten": [
+    "antipathy"
+   ],
+   "modi": [
+    "cm"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "flaeche_3"
+    ]
+   },
+   "szene": {
+    "dauer": 17000,
+    "zeitachse": {
+     "start": 318200
+    },
+    "ausschnitt": [
+     -4080,
+     3555,
+     -180,
+     6505
+    ],
+    "akteure": [
+     {
+      "id": "pr_links",
+      "art": "objekt",
+      "symbol": "saeule",
+      "farbe": "weiss",
+      "text": "Kristall",
+      "legende": "Kristall (Sanctuary Prism)",
+      "quelle": "L3",
+      "beispiel": true,
+      "bis": {
+       "spaet": 14300
+      },
+      "weg": [
+       {
+        "t": 0,
+        "ort": "pr_links"
+       }
+      ]
+     },
+     {
+      "id": "pr_rechts",
+      "art": "objekt",
+      "symbol": "saeule",
+      "farbe": "weiss",
+      "text": "Kristall",
+      "legende": "Kristall (Sanctuary Prism)",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "pr_rechts"
+       }
+      ]
+     },
+     {
+      "id": "pr_unten",
+      "art": "objekt",
+      "symbol": "saeule",
+      "farbe": "weiss",
+      "text": "Kristall",
+      "legende": "Kristall (Sanctuary Prism)",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "pr_unten"
+       }
+      ]
+     },
+     {
+      "id": "pr_oben",
+      "art": "objekt",
+      "symbol": "saeule",
+      "farbe": "weiss",
+      "text": "Kristall",
+      "legende": "Kristall (Sanctuary Prism)",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "pr_oben"
+       }
+      ]
+     },
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Ankka",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "an_ank"
+       }
+      ]
+     },
+     {
+      "id": "anti",
+      "art": "add",
+      "text": "Reanimated Antipathy",
+      "legende": "Reanimated Antipathy",
+      "silhouette": "geist",
+      "quelle": "L3",
+      "beispiel": true,
+      "farbe": "rot",
+      "von": 4300,
+      "bis": {
+       "schnell": 13238
+      },
+      "weg": [
+       {
+        "t": 4300,
+        "ort": "an_start"
+       },
+       {
+        "t": 5300,
+        "ort": "an_platz",
+        "art": "sprung"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "schnell"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ag_0"
+       },
+       {
+        "t": 4300,
+        "ort": "ag_5"
+       },
+       {
+        "t": 9000,
+        "ort": "ag_10"
+       },
+       {
+        "t": 12500,
+        "ort": "ag_15"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "schnell"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ag_0"
+       },
+       {
+        "t": 4300,
+        "ort": "ag_5"
+       },
+       {
+        "t": 9500,
+        "ort": "an_du"
+       }
+      ]
+     },
+     {
+      "id": "g_spaet",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "spaet"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ag_0"
+       }
+      ]
+     },
+     {
+      "id": "du_spaet",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": false,
+      "nur_in": [
+       "spaet"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ag_0"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "schutz_links",
+      "art": "kreis",
+      "mechanik": "sanctuary",
+      "von": 0,
+      "an": "pr_links",
+      "hinein": true,
+      "bis_wand": true,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "4 CM-Logs: Kristalle stehen ab Kampfbeginn, Schutzkreis Radius 500."
+      }
+     },
+     {
+      "id": "schutz_rechts",
+      "art": "kreis",
+      "mechanik": "sanctuary",
+      "von": 0,
+      "an": "pr_rechts",
+      "hinein": true,
+      "bis_wand": true,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "4 CM-Logs: Kristalle stehen ab Kampfbeginn, Schutzkreis Radius 500."
+      }
+     },
+     {
+      "id": "schutz_unten",
+      "art": "kreis",
+      "mechanik": "sanctuary",
+      "von": 0,
+      "an": "pr_unten",
+      "hinein": true,
+      "bis_wand": true,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "4 CM-Logs: Kristalle stehen ab Kampfbeginn, Schutzkreis Radius 500."
+      }
+     },
+     {
+      "id": "schutz_oben",
+      "art": "kreis",
+      "mechanik": "sanctuary",
+      "von": 0,
+      "an": "pr_oben",
+      "hinein": true,
+      "bis_wand": true,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "4 CM-Logs: Kristalle stehen ab Kampfbeginn, Schutzkreis Radius 500."
+      }
+     },
+     {
+      "id": "ziel_links",
+      "art": "ziel",
+      "von": 4300,
+      "bis": 9500,
+      "ort": "pr_links",
+      "beispiel": true,
+      "nur_in": [
+       "schnell"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "ritual",
+      "t": 0,
+      "bild": 2500,
+      "ansage": "Ritual in Fläche 3",
+      "text": "Achte auf das Auge, es erscheint beim ersten Ritual links.",
+      "befehl": "Schau zum linken Kristall.",
+      "nur_in": [
+       "schnell"
+      ]
+     },
+     {
+      "id": "auge",
+      "t": 4300,
+      "bild": 7500,
+      "ansage": "Auge am linken Kristall",
+      "text": "Nehmt viel CC und vollen Schaden mit.",
+      "befehl": "Lauf sofort dorthin.",
+      "nur_in": [
+       "schnell"
+      ]
+     },
+     {
+      "id": "toeten",
+      "t": 9500,
+      "bild": 12000,
+      "ansage": "Zehn Sekunden Zeit",
+      "text": "Setz alles ein, sonst fehlt euch ein Schutzkreis.",
+      "befehl": "Töte es, bevor der Kristall bricht.",
+      "nur_in": [
+       "schnell"
+      ]
+     },
+     {
+      "id": "fertig",
+      "t": 13300,
+      "ansage": "Kristall gerettet",
+      "text": "Merk dir: Fällt ein Kristall, nimmt es den nächsten.",
+      "befehl": "Lauf zurück zu Ankka.",
+      "nur_in": [
+       "schnell"
+      ]
+     },
+     {
+      "id": "spaet",
+      "t": 0,
+      "bild": 8000,
+      "ansage": "Ihr bleibt bei Ankka",
+      "text": "Bleib nicht stehen, wenn das Auge erscheint.",
+      "befehl": "Lauf zum linken Kristall.",
+      "nur_in": [
+       "spaet"
+      ]
+     },
+     {
+      "id": "weg",
+      "t": 14300,
+      "bild": 15500,
+      "ansage": "Kristall ist zerstört",
+      "text": "Merk dir: Ohne Kristalle habt ihr keinen Schutz mehr.",
+      "befehl": "Lauf nächstes Mal sofort los.",
+      "nur_in": [
+       "spaet"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "schnell",
+      "art": "richtig",
+      "name": "Sofort hin"
+     },
+     {
+      "id": "spaet",
+      "art": "falsch",
+      "name": "Zu spät"
+     }
+    ]
+   }
+  },
+  {
+   "id": "breakbar",
+   "name": "Breakbar nach dem Pull",
+   "karten": [
+    "ankka_leiste"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "flaeche_1",
+     "flaeche_2",
+     "flaeche_3"
+    ]
+   }
+  },
+  {
+   "id": "enrage",
+   "name": "Leiste läuft voll",
+   "karten": [
+    "Inev.Death.C"
+   ],
+   "modi": [
+    "cm"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "flaeche_1",
+     "flaeche_2",
+     "flaeche_3"
+    ]
+   }
+  }
+ ],
+ "ohne_szene": []
+}

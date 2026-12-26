@@ -1,0 +1,27 @@
+{
+  "eintraege": [
+    {
+      "id": 4,
+      "mitglied_id": 2,
+      "zeit": "2026-12-11T20:00:00Z",
+      "art": "admin:freigabe",
+      "sv": 1,
+      "daten": {
+        "rolle": "mitglied",
+        "durch": "leitstand",
+        "admin_id": 1,
+        "gilde_id": 1
+      }
+    },
+    {
+      "id": 2,
+      "mitglied_id": 2,
+      "zeit": "2026-12-11T20:00:00Z",
+      "art": "anmeldung",
+      "sv": 1,
+      "daten": {}
+    }
+  ],
+  "gesamt": 2,
+  "seite": 0
+}

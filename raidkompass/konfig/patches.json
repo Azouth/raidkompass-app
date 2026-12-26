@@ -1,0 +1,19 @@
+{
+ "hinweis": "Marker fuer den Verlauf. art `balance`: nur ein Strich im Diagramm (Werte sind bis zum naechsten Patch eingeschraenkt vergleichbar). art `bruch`: die Reihe wird getrennt, Werte davor zaehlen nicht mehr fuer Median, Band und Trend; `kategorien` nennt, fuer welche Kategorien (bosse.json) das gilt, `build` ist der erste betroffene gW2Build. Daten der Balance-Patches nach der Wingman-Eraliste und Snow Crows, der Bruch beim Golem nach den eigenen Logs (Abschnitt Golem-Leben und Hitbox).",
+ "patches": [
+  {"datum": "2025-10-28", "name": "VoE Release", "art": "balance"},
+  {"datum": "2025-12-09", "name": "Balance-Patch Dezember 2025", "art": "balance"},
+  {"datum": "2026-01-13", "name": "Balance-Patch Januar 2026", "art": "balance"},
+  {"datum": "2026-02-24", "name": "Steamshrieker Era Februar 2026", "art": "balance"},
+  {"datum": "2026-04-14", "name": "The Great Equalizer Patch April 2026", "art": "balance"},
+  {"datum": "2026-07-15", "name": "Balance-Patch Juli 2026", "art": "balance"},
+  {"datum": "2026-11-10", "name": "Balance-Patch November 2026", "art": "balance"},
+  {
+   "datum": "2026-11-12",
+   "build": 210286,
+   "name": "Golem-Zaehigkeit verdoppelt (Build 210286)",
+   "art": "bruch",
+   "kategorien": ["Golem"]
+  }
+ ]
+}

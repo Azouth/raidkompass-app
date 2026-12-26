@@ -1,0 +1,4784 @@
+{
+ "stand": 8,
+ "slug": "river-of-souls",
+ "trigger_ids": [
+  19828
+ ],
+ "nr": 2,
+ "sicherheit": "entwurf",
+ "pruefung": {
+  "mess": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "sicht": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "fakten": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  }
+ },
+ "einleitung": "Du begleitest Desmina sicher zum Ausgang.",
+ "spielbuild": {
+  "build": 210914,
+  "datum": "2026-12-07",
+  "quelle": "Q5",
+  "hinweis": "Desminas Weg stammt aus diesem Top-Log; eigene Logs (2) liegen im Spielstand 197490."
+ },
+ "quellen": {
+  "Q1": {
+   "titel": "Snow Crows: River of Souls",
+   "url": "https://snowcrows.com/guides/raids/hall-of-chains/river-of-souls",
+   "datum": "2023-08-24",
+   "abruf": "2026-12-13"
+  },
+  "Q2": {
+   "titel": "Hardstuck: River of Souls",
+   "url": "https://hardstuck.gg/gw2/guides/w5-hall-of-chains/river-of-souls/",
+   "abruf": "2026-12-13"
+  },
+  "Q3": {
+   "titel": "GuildJen: Hall of Chains (Wing 5) Raid Guide",
+   "url": "https://guildjen.com/hall-of-chains-wing-5-raid-guide/",
+   "datum": "2025-08-24",
+   "abruf": "2026-12-13"
+  },
+  "Q4": {
+   "titel": "Elite Insights: River.cs (Start, Radien, Kuppel)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidWings/W5/Bosses/River.cs",
+   "abruf": "2026-12-12"
+  },
+  "Q5": {
+   "titel": "dps.report: Top-Log 2:52, Desminas Weg alle 10 Sekunden",
+   "url": "https://dps.report (Log ohne Link)",
+   "datum": "2026-12-07",
+   "abruf": "2026-12-12"
+  },
+  "Q6": {
+   "titel": "Silhouette Gaming: Wing 5 erklärt, River ab 7:05 (Video)",
+   "url": "https://www.youtube.com/watch?v=ktYU6ljhnyc",
+   "datum": "2025-10-24",
+   "abruf": "2026-12-13"
+  },
+  "Q7": {
+   "titel": "Wingman: Kampfzeiten (Median und Bestzeit)",
+   "url": "https://gw2wingman.nevermindcreations.de/",
+   "abruf": "2026-12-12"
+  },
+  "Q8": {
+   "titel": "Elite Insights: Kartenbild River (nur Lage abgelesen)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/ParserHelpers/Images/LogImages.cs",
+   "abruf": "2026-12-17"
+  },
+  "Q9": {
+   "titel": "Guild Wars 2 Wiki (deutsch): Schakal",
+   "url": "https://wiki-de.guildwars2.com/wiki/Schakal",
+   "abruf": "2026-12-18"
+  },
+  "L1": {
+   "titel": "Messung Szenen: 2 Replays und 2 eigene Logs",
+   "log": "guide-messung/river-of-souls-szenen.json",
+   "modus": "normal",
+   "abruf": "2026-12-20"
+  },
+  "Q10": {
+   "titel": "Guild Wars 2 Wiki: Hall of Chains (River of Souls)",
+   "url": "https://wiki.guildwars2.com/wiki/Hall_of_Chains",
+   "abruf": "2026-12-21"
+  }
+ },
+ "begriffe": [
+  {
+   "wort": "Desmina",
+   "erklaerung": "Eure Begleiterin. Sie läuft den Fluss entlang, und ihr haltet sie am Leben."
+  },
+  {
+   "wort": "Kuppel",
+   "erklaerung": "Desminas Schutzkuppel um sie herum. Wer darin steht, nimmt keinen Schaden vom Fluss."
+  },
+  {
+   "wort": "Vorgruppe",
+   "erklaerung": "Die meisten Spieler. Sie laufen voraus und töten Gegner, bevor Desmina sie erreicht."
+  },
+  {
+   "wort": "Begleitung",
+   "erklaerung": "Zwei bis vier Spieler, die immer bei Desmina bleiben, sie heilen und Bomber aufhalten."
+  },
+  {
+   "wort": "Enervator",
+   "erklaerung": "Ein Geist am Weg, der sich mit einer Kette an Desmina hängt. Er schaltet ihre Kuppel aus und friert sie ein: Töte ihn vorher."
+  },
+  {
+   "wort": "Hollowed Bomber",
+   "erklaerung": "Ein Geist, der zu Desmina läuft. Um ihn wächst ein großer Kreis. Explodiert er neben ihr, verliert sie ein Fünftel ihres Lebens."
+  },
+  {
+   "wort": "Zeitbombe",
+   "erklaerung": "Bombe auf einem Spieler. Erreicht der wachsende Kreis den inneren Ring, bleibt sie liegen und platzt kurz danach. Sie betäubt alle in der Nähe 2 Sekunden lang."
+  },
+  {
+   "wort": "Aegis",
+   "erklaerung": "Ein Boon, der den nächsten Treffer blockt."
+  },
+  {
+   "wort": "Superspeed",
+   "erklaerung": "Ein Boon, der sehr schnell laufen lässt."
+  },
+  {
+   "wort": "Schakal",
+   "erklaerung": "Ein Reittier, das weite Sprünge macht. Damit ist die Vorgruppe schneller am ersten Gegner."
+  },
+  {
+   "wort": "Welle",
+   "erklaerung": "Eine Wand aus Seelen, die quer über den Weg läuft. Wer sie berührt, geht sofort down. Lauf seitlich um sie herum oder teleportier dich hindurch."
+  },
+  {
+   "wort": "Riss",
+   "erklaerung": "Ein Loch am Weg. Es schließt sich nach zehn Treffern, egal wie stark."
+  },
+  {
+   "wort": "Ausgang",
+   "erklaerung": "Das Ziel rechts oben. Erreicht Desmina den Ausgang, ist der Kampf gewonnen."
+  }
+ ],
+ "arena": {
+  "gelaende": {
+   "art": "prozedural",
+   "stil": "eisschlucht",
+   "umgebung": "fels"
+  },
+  "rechteck": [
+   -12201,
+   -4866,
+   7742,
+   2851
+  ],
+  "drehung": 0,
+  "r": 10000,
+  "r_quelle": "Q4",
+  "legende": "Norden ist oben, ihr kommt links aus der Arena von Soulless Horror. Desmina läuft den Fluss entlang, unten macht sie einen Bogen. Rechts oben ist der Ausgang.",
+  "formen": [
+   {
+    "art": "kreis",
+    "mitte": "sh_arena",
+    "r": 1580,
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "kante",
+    "quelle": "Q8",
+    "material": "stein"
+   },
+   {
+    "art": "weg",
+    "punkte": [
+     "start",
+     {
+      "x": -9024,
+      "y": 607
+     },
+     {
+      "x": -8223,
+      "y": 600
+     },
+     {
+      "x": -7241,
+      "y": 563
+     },
+     {
+      "x": -6877,
+      "y": 557
+     },
+     {
+      "x": -6100,
+      "y": 617
+     },
+     {
+      "x": -5169,
+      "y": 824
+     },
+     {
+      "x": -4253,
+      "y": 1155
+     },
+     {
+      "x": -3990,
+      "y": 1199
+     },
+     {
+      "x": -3726,
+      "y": 1244
+     },
+     {
+      "x": -3015,
+      "y": 1090
+     },
+     {
+      "x": -2723,
+      "y": 953
+     },
+     {
+      "x": -2159,
+      "y": 548
+     },
+     {
+      "x": -1615,
+      "y": -107
+     },
+     {
+      "x": -1326,
+      "y": -688
+     },
+     {
+      "x": -1109,
+      "y": -1485
+     },
+     {
+      "x": -883,
+      "y": -2430
+     },
+     {
+      "x": -458,
+      "y": -3322
+     },
+     {
+      "x": -378,
+      "y": -3446
+     },
+     {
+      "x": -105,
+      "y": -3762
+     },
+     {
+      "x": 356,
+      "y": -4108
+     },
+     {
+      "x": 1164,
+      "y": -4297
+     },
+     {
+      "x": 1974,
+      "y": -4099
+     },
+     {
+      "x": 2310,
+      "y": -3946
+     },
+     {
+      "x": 2717,
+      "y": -3447
+     },
+     {
+      "x": 3206,
+      "y": -2673
+     },
+     {
+      "x": 3289,
+      "y": -2519
+     },
+     {
+      "x": 3382,
+      "y": -2347
+     },
+     {
+      "x": 3600,
+      "y": -1461
+     },
+     {
+      "x": 3723,
+      "y": -741
+     },
+     {
+      "x": 3798,
+      "y": -137
+     },
+     {
+      "x": 4103,
+      "y": 436
+     },
+     {
+      "x": 4619,
+      "y": 894
+     },
+     {
+      "x": 5385,
+      "y": 1106
+     },
+     {
+      "x": 6347,
+      "y": 1168
+     },
+     {
+      "x": 6723,
+      "y": 1170
+     },
+     {
+      "x": 7300,
+      "y": 1050
+     },
+     {
+      "x": 7700,
+      "y": 1040
+     }
+    ],
+    "breite": 900,
+    "quelle": "L1",
+    "legende": "Fluss",
+    "material": "wasser"
+   }
+  ],
+  "orte": {
+   "mitte": {
+    "x": -2229.5,
+    "y": -1007.5,
+    "quelle": "Q4"
+   },
+   "start": {
+    "x": -9240,
+    "y": 643,
+    "quelle": "Q4"
+   },
+   "desmina_anfang": {
+    "x": -6877,
+    "y": 557,
+    "quelle": "Q5"
+   },
+   "desmina_bogen": {
+    "x": -914,
+    "y": -2278,
+    "quelle": "Q5"
+   },
+   "desmina_ende": {
+    "x": 3551,
+    "y": -1713,
+    "quelle": "Q5"
+   },
+   "ausgang": {
+    "x": 6013,
+    "y": 1166,
+    "quelle": "Q5"
+   },
+   "vorgruppe_anfang": {
+    "x": -3990,
+    "y": 1199,
+    "quelle": "Q5",
+    "beispiel": true
+   },
+   "vorgruppe_bogen": {
+    "x": 1791,
+    "y": -4169,
+    "quelle": "Q5",
+    "beispiel": true
+   },
+   "vorgruppe_ende": {
+    "x": 4478,
+    "y": 772,
+    "quelle": "Q5",
+    "beispiel": true
+   },
+   "bombe_ablage": {
+    "x": -8700,
+    "y": -1000,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "begleitung_anfang": {
+    "x": -6877,
+    "y": -700,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "begleitung_bogen": {
+    "x": -600,
+    "y": -3500,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "begleitung_ende": {
+    "x": 2300,
+    "y": -2600,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "sh_arena": {
+    "x": -10580,
+    "y": 830,
+    "quelle": "Q8"
+   },
+   "flussanfang": {
+    "x": -9000,
+    "y": 650,
+    "quelle": "Q8"
+   },
+   "b_desmina_1": {
+    "x": -9240,
+    "y": 643,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_desmina_1",
+    "beispiel": true
+   },
+   "b_desmina_2": {
+    "x": -9240,
+    "y": 643,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_desmina_2",
+    "beispiel": true
+   },
+   "b_desmina_3": {
+    "x": -8223,
+    "y": 600,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_desmina_3",
+    "beispiel": true
+   },
+   "b_desmina_4": {
+    "x": -6877,
+    "y": 557,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_desmina_4",
+    "beispiel": true
+   },
+   "b_desmina_5": {
+    "x": -5169,
+    "y": 824,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_desmina_5",
+    "beispiel": true
+   },
+   "b_desmina_6": {
+    "x": -3990,
+    "y": 1199,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_desmina_6",
+    "beispiel": true
+   },
+   "b_desmina_7": {
+    "x": -3015,
+    "y": 1090,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_desmina_7",
+    "beispiel": true
+   },
+   "b_desmina_8": {
+    "x": -2159,
+    "y": 548,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_desmina_8",
+    "beispiel": true
+   },
+   "b_desmina_9": {
+    "x": -1326,
+    "y": -688,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_desmina_9",
+    "beispiel": true
+   },
+   "b_desmina_10": {
+    "x": -883,
+    "y": -2430,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_desmina_10",
+    "beispiel": true
+   },
+   "b_desmina_11": {
+    "x": -378,
+    "y": -3446,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_desmina_11",
+    "beispiel": true
+   },
+   "b_desmina_12": {
+    "x": 356,
+    "y": -4108,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_desmina_12",
+    "beispiel": true
+   },
+   "b_desmina_13": {
+    "x": 1974,
+    "y": -4099,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_desmina_13",
+    "beispiel": true
+   },
+   "b_desmina_14": {
+    "x": 2717,
+    "y": -3447,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_desmina_14",
+    "beispiel": true
+   },
+   "b_desmina_15": {
+    "x": 3289,
+    "y": -2519,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_desmina_15",
+    "beispiel": true
+   },
+   "b_desmina_16": {
+    "x": 3600,
+    "y": -1461,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_desmina_16",
+    "beispiel": true
+   },
+   "b_desmina_17": {
+    "x": 3798,
+    "y": -137,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_desmina_17",
+    "beispiel": true
+   },
+   "b_desmina_18": {
+    "x": 4619,
+    "y": 894,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_desmina_18",
+    "beispiel": true
+   },
+   "b_desmina_19": {
+    "x": 6347,
+    "y": 1168,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_desmina_19",
+    "beispiel": true
+   },
+   "b_du_1": {
+    "x": -9262,
+    "y": 737,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_du_1",
+    "beispiel": true
+   },
+   "b_du_2": {
+    "x": -9262,
+    "y": 737,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_du_2",
+    "beispiel": true
+   },
+   "b_du_3": {
+    "x": -8312,
+    "y": 650,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_du_3",
+    "beispiel": true
+   },
+   "b_du_4": {
+    "x": -6462,
+    "y": 725,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_du_4",
+    "beispiel": true
+   },
+   "b_du_5": {
+    "x": -5947,
+    "y": 640,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_du_5",
+    "beispiel": true
+   },
+   "b_du_6": {
+    "x": -3992,
+    "y": 1213,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_du_6",
+    "beispiel": true
+   },
+   "b_du_7": {
+    "x": -4088,
+    "y": 1145,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_du_7",
+    "beispiel": true
+   },
+   "b_du_8": {
+    "x": -2251,
+    "y": 691,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_du_8",
+    "beispiel": true
+   },
+   "b_du_9": {
+    "x": -1366,
+    "y": -778,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_du_9",
+    "beispiel": true
+   },
+   "b_du_10": {
+    "x": -774,
+    "y": -2438,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_du_10",
+    "beispiel": true
+   },
+   "b_du_11": {
+    "x": -419,
+    "y": -3328,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_du_11",
+    "beispiel": true
+   },
+   "b_du_12": {
+    "x": 326,
+    "y": -4109,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_du_12",
+    "beispiel": true
+   },
+   "b_du_13": {
+    "x": 1928,
+    "y": -4161,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_du_13",
+    "beispiel": true
+   },
+   "b_du_14": {
+    "x": 2491,
+    "y": -3700,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_du_14",
+    "beispiel": true
+   },
+   "b_du_15": {
+    "x": 3207,
+    "y": -2696,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_du_15",
+    "beispiel": true
+   },
+   "b_du_16": {
+    "x": 3735,
+    "y": -1455,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_du_16",
+    "beispiel": true
+   },
+   "b_du_17": {
+    "x": 3862,
+    "y": 37,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_du_17",
+    "beispiel": true
+   },
+   "b_du_18": {
+    "x": 4542,
+    "y": 814,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_du_18",
+    "beispiel": true
+   },
+   "b_du_19": {
+    "x": 6266,
+    "y": 1167,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_du_19",
+    "beispiel": true
+   },
+   "b_vorgruppe_1": {
+    "x": -9304,
+    "y": 625,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_vorgruppe_1",
+    "beispiel": true
+   },
+   "b_vorgruppe_2": {
+    "x": -9270,
+    "y": 621,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_vorgruppe_2",
+    "beispiel": true
+   },
+   "b_vorgruppe_3": {
+    "x": -6584,
+    "y": 701,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_vorgruppe_3",
+    "beispiel": true
+   },
+   "b_vorgruppe_4": {
+    "x": -3664,
+    "y": 1112,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_vorgruppe_4",
+    "beispiel": true
+   },
+   "b_vorgruppe_5": {
+    "x": -1910,
+    "y": 198,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_vorgruppe_5",
+    "beispiel": true
+   },
+   "b_vorgruppe_6": {
+    "x": -616,
+    "y": -2876,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_vorgruppe_6",
+    "beispiel": true
+   },
+   "b_vorgruppe_7": {
+    "x": 921,
+    "y": -4112,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_vorgruppe_7",
+    "beispiel": true
+   },
+   "b_vorgruppe_8": {
+    "x": 3420,
+    "y": -2900,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_vorgruppe_8",
+    "beispiel": true
+   },
+   "b_vorgruppe_9": {
+    "x": 3455,
+    "y": -2710,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_vorgruppe_9",
+    "beispiel": true
+   },
+   "b_vorgruppe_10": {
+    "x": 3416,
+    "y": -2740,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_vorgruppe_10",
+    "beispiel": true
+   },
+   "b_vorgruppe_11": {
+    "x": 3606,
+    "y": -1819,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_vorgruppe_11",
+    "beispiel": true
+   },
+   "b_vorgruppe_12": {
+    "x": 3858,
+    "y": -543,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_vorgruppe_12",
+    "beispiel": true
+   },
+   "b_vorgruppe_13": {
+    "x": 3962,
+    "y": -179,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_vorgruppe_13",
+    "beispiel": true
+   },
+   "b_vorgruppe_14": {
+    "x": 4347,
+    "y": 385,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_vorgruppe_14",
+    "beispiel": true
+   },
+   "b_vorgruppe_15": {
+    "x": 5549,
+    "y": 1017,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_vorgruppe_15",
+    "beispiel": true
+   },
+   "b_vorgruppe_16": {
+    "x": 7261,
+    "y": 1216,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_vorgruppe_16",
+    "beispiel": true
+   },
+   "b_vorgruppe_17": {
+    "x": 7400,
+    "y": 1204,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_vorgruppe_17",
+    "beispiel": true
+   },
+   "b_vorgruppe_18": {
+    "x": 7400,
+    "y": 1204,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_vorgruppe_18",
+    "beispiel": true
+   },
+   "b_vorgruppe_19": {
+    "x": 7400,
+    "y": 1182,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_vorgruppe_19",
+    "beispiel": true
+   },
+   "b_vorgruppe_20": {
+    "x": 7400,
+    "y": 1220,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_vorgruppe_20",
+    "beispiel": true
+   },
+   "b_vorgruppe_21": {
+    "x": 7400,
+    "y": 1220,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_vorgruppe_21",
+    "beispiel": true
+   },
+   "b_vorgruppe_22": {
+    "x": 7400,
+    "y": 1220,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_vorgruppe_22",
+    "beispiel": true
+   },
+   "b_vorgruppe_23": {
+    "x": 7400,
+    "y": 1176,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_vorgruppe_23",
+    "beispiel": true
+   },
+   "b_vorgruppe_24": {
+    "x": 7400,
+    "y": 1266,
+    "quelle": "L1",
+    "messung": "begleiten/orte/b_vorgruppe_24",
+    "beispiel": true
+   },
+   "enervator_1": {
+    "x": -5705,
+    "y": 1042,
+    "quelle": "L1",
+    "messung": "enervatoren/orte/0"
+   },
+   "enervator_2": {
+    "x": -2527,
+    "y": 963,
+    "quelle": "L1",
+    "messung": "enervatoren/orte/2"
+   },
+   "enervator_3": {
+    "x": 906,
+    "y": -3992,
+    "quelle": "L1",
+    "messung": "enervatoren/orte/4"
+   },
+   "enervator_4": {
+    "x": 3631,
+    "y": -2806,
+    "quelle": "L1",
+    "messung": "enervatoren/orte/1"
+   },
+   "enervator_5": {
+    "x": 4062,
+    "y": -115,
+    "quelle": "L1",
+    "messung": "enervatoren/orte/3"
+   },
+   "e_desmina_1": {
+    "x": -9222,
+    "y": 626,
+    "quelle": "L1",
+    "messung": "enervator_lauf/orte/e_desmina_1",
+    "beispiel": true
+   },
+   "e_desmina_2": {
+    "x": -8924,
+    "y": 597,
+    "quelle": "L1",
+    "messung": "enervator_lauf/orte/e_desmina_2",
+    "beispiel": true
+   },
+   "e_desmina_3": {
+    "x": -8420,
+    "y": 596,
+    "quelle": "L1",
+    "messung": "enervator_lauf/orte/e_desmina_3",
+    "beispiel": true
+   },
+   "e_desmina_4": {
+    "x": -7825,
+    "y": 605,
+    "quelle": "L1",
+    "messung": "enervator_lauf/orte/e_desmina_4",
+    "beispiel": true
+   },
+   "e_desmina_5": {
+    "x": -7632,
+    "y": 591,
+    "quelle": "L1",
+    "messung": "enervator_lauf/orte/e_desmina_5",
+    "beispiel": true
+   },
+   "e_desmina_6": {
+    "x": -7241,
+    "y": 563,
+    "quelle": "L1",
+    "messung": "enervator_lauf/orte/e_desmina_6",
+    "beispiel": true
+   },
+   "e_desmina_7": {
+    "x": -6953,
+    "y": 551,
+    "quelle": "L1",
+    "messung": "enervator_lauf/orte/e_desmina_7",
+    "beispiel": true
+   },
+   "e_desmina_8": {
+    "x": -6877,
+    "y": 557,
+    "quelle": "L1",
+    "messung": "enervator_lauf/orte/e_desmina_8",
+    "beispiel": true
+   },
+   "e_desmina_9": {
+    "x": -6877,
+    "y": 557,
+    "quelle": "L1",
+    "messung": "enervator_lauf/orte/e_desmina_9",
+    "beispiel": true
+   },
+   "e_desmina_10": {
+    "x": -6855,
+    "y": 559,
+    "quelle": "L1",
+    "messung": "enervator_lauf/orte/e_desmina_10",
+    "beispiel": true
+   },
+   "e_desmina_11": {
+    "x": -6479,
+    "y": 588,
+    "quelle": "L1",
+    "messung": "enervator_lauf/orte/e_desmina_11",
+    "beispiel": true
+   },
+   "e_desmina_12": {
+    "x": -6100,
+    "y": 617,
+    "quelle": "L1",
+    "messung": "enervator_lauf/orte/e_desmina_12",
+    "beispiel": true
+   },
+   "e_desmina_13": {
+    "x": -5911,
+    "y": 631,
+    "quelle": "L1",
+    "messung": "enervator_lauf/orte/e_desmina_13",
+    "beispiel": true
+   },
+   "e_du_1": {
+    "x": -9270,
+    "y": 621,
+    "quelle": "L1",
+    "messung": "enervator_lauf/orte/e_du_1",
+    "beispiel": true
+   },
+   "e_du_2": {
+    "x": -8459,
+    "y": 633,
+    "quelle": "L1",
+    "messung": "enervator_lauf/orte/e_du_2",
+    "beispiel": true
+   },
+   "e_du_3": {
+    "x": -7690,
+    "y": 464,
+    "quelle": "L1",
+    "messung": "enervator_lauf/orte/e_du_3",
+    "beispiel": true
+   },
+   "e_du_4": {
+    "x": -6625,
+    "y": 651,
+    "quelle": "L1",
+    "messung": "enervator_lauf/orte/e_du_4",
+    "beispiel": true
+   },
+   "e_du_5": {
+    "x": -5737,
+    "y": 819,
+    "quelle": "L1",
+    "messung": "enervator_lauf/orte/e_du_5",
+    "beispiel": true
+   },
+   "e_du_6": {
+    "x": -5760,
+    "y": 883,
+    "quelle": "L1",
+    "messung": "enervator_lauf/orte/e_du_6",
+    "beispiel": true
+   },
+   "e_du_7": {
+    "x": -5420,
+    "y": 922,
+    "quelle": "L1",
+    "messung": "enervator_lauf/orte/e_du_7",
+    "beispiel": true
+   },
+   "e_du_8": {
+    "x": -5594,
+    "y": 956,
+    "quelle": "L1",
+    "messung": "enervator_lauf/orte/e_du_8",
+    "beispiel": true
+   },
+   "e_du_9": {
+    "x": -3898,
+    "y": 1090,
+    "quelle": "L1",
+    "messung": "enervator_lauf/orte/e_du_9",
+    "beispiel": true
+   },
+   "e_du_10": {
+    "x": -3139,
+    "y": 1039,
+    "quelle": "L1",
+    "messung": "enervator_lauf/orte/e_du_10",
+    "beispiel": true
+   },
+   "e_du_11": {
+    "x": -2636,
+    "y": 932,
+    "quelle": "L1",
+    "messung": "enervator_lauf/orte/e_du_11",
+    "beispiel": true
+   },
+   "e_du_12": {
+    "x": -2612,
+    "y": 937,
+    "quelle": "L1",
+    "messung": "enervator_lauf/orte/e_du_12",
+    "beispiel": true
+   },
+   "e_du_13": {
+    "x": -2639,
+    "y": 927,
+    "quelle": "L1",
+    "messung": "enervator_lauf/orte/e_du_13",
+    "beispiel": true
+   },
+   "e_vorgruppe_1": {
+    "x": -9142,
+    "y": 621,
+    "quelle": "L1",
+    "messung": "enervator_lauf/orte/e_vorgruppe_1",
+    "beispiel": true
+   },
+   "e_vorgruppe_2": {
+    "x": -8034,
+    "y": 633,
+    "quelle": "L1",
+    "messung": "enervator_lauf/orte/e_vorgruppe_2",
+    "beispiel": true
+   },
+   "e_vorgruppe_3": {
+    "x": -6964,
+    "y": 666,
+    "quelle": "L1",
+    "messung": "enervator_lauf/orte/e_vorgruppe_3",
+    "beispiel": true
+   },
+   "e_vorgruppe_4": {
+    "x": -5941,
+    "y": 826,
+    "quelle": "L1",
+    "messung": "enervator_lauf/orte/e_vorgruppe_4",
+    "beispiel": true
+   },
+   "e_vorgruppe_5": {
+    "x": -5830,
+    "y": 867,
+    "quelle": "L1",
+    "messung": "enervator_lauf/orte/e_vorgruppe_5",
+    "beispiel": true
+   },
+   "e_vorgruppe_6": {
+    "x": -5760,
+    "y": 883,
+    "quelle": "L1",
+    "messung": "enervator_lauf/orte/e_vorgruppe_6",
+    "beispiel": true
+   },
+   "e_vorgruppe_7": {
+    "x": -5200,
+    "y": 922,
+    "quelle": "L1",
+    "messung": "enervator_lauf/orte/e_vorgruppe_7",
+    "beispiel": true
+   },
+   "e_vorgruppe_8": {
+    "x": -4627,
+    "y": 1001,
+    "quelle": "L1",
+    "messung": "enervator_lauf/orte/e_vorgruppe_8",
+    "beispiel": true
+   },
+   "e_vorgruppe_9": {
+    "x": -4259,
+    "y": 1049,
+    "quelle": "L1",
+    "messung": "enervator_lauf/orte/e_vorgruppe_9",
+    "beispiel": true
+   },
+   "e_vorgruppe_10": {
+    "x": -3378,
+    "y": 1039,
+    "quelle": "L1",
+    "messung": "enervator_lauf/orte/e_vorgruppe_10",
+    "beispiel": true
+   },
+   "e_vorgruppe_11": {
+    "x": -2696,
+    "y": 1021,
+    "quelle": "L1",
+    "messung": "enervator_lauf/orte/e_vorgruppe_11",
+    "beispiel": true
+   },
+   "e_vorgruppe_12": {
+    "x": -2612,
+    "y": 963,
+    "quelle": "L1",
+    "messung": "enervator_lauf/orte/e_vorgruppe_12",
+    "beispiel": true
+   },
+   "e_vorgruppe_13": {
+    "x": -2616,
+    "y": 941,
+    "quelle": "L1",
+    "messung": "enervator_lauf/orte/e_vorgruppe_13",
+    "beispiel": true
+   },
+   "bo_bomber_1": {
+    "x": -6495,
+    "y": 491,
+    "quelle": "L1",
+    "messung": "bomber_beispiel/orte/bo_bomber_1"
+   },
+   "bo_bomber_2": {
+    "x": -6607,
+    "y": 502,
+    "quelle": "L1",
+    "messung": "bomber_beispiel/orte/bo_bomber_2"
+   },
+   "bo_desmina_1": {
+    "x": -7320,
+    "y": 569,
+    "quelle": "L1",
+    "messung": "bomber_beispiel/orte/bo_desmina_1",
+    "beispiel": true
+   },
+   "bo_desmina_2": {
+    "x": -7241,
+    "y": 563,
+    "quelle": "L1",
+    "messung": "bomber_beispiel/orte/bo_desmina_2",
+    "beispiel": true
+   },
+   "bo_desmina_3": {
+    "x": -7048,
+    "y": 550,
+    "quelle": "L1",
+    "messung": "bomber_beispiel/orte/bo_desmina_3",
+    "beispiel": true
+   },
+   "bo_desmina_4": {
+    "x": -6884,
+    "y": 557,
+    "quelle": "L1",
+    "messung": "bomber_beispiel/orte/bo_desmina_4",
+    "beispiel": true
+   },
+   "bo_desmina_5": {
+    "x": -6877,
+    "y": 557,
+    "quelle": "L1",
+    "messung": "bomber_beispiel/orte/bo_desmina_5",
+    "beispiel": true
+   },
+   "bo_desmina_6": {
+    "x": -6877,
+    "y": 557,
+    "quelle": "L1",
+    "messung": "bomber_beispiel/orte/bo_desmina_6",
+    "beispiel": true
+   },
+   "bo_desmina_7": {
+    "x": -6855,
+    "y": 559,
+    "quelle": "L1",
+    "messung": "bomber_beispiel/orte/bo_desmina_7",
+    "beispiel": true
+   },
+   "bo_desmina_8": {
+    "x": -6742,
+    "y": 568,
+    "quelle": "L1",
+    "messung": "bomber_beispiel/orte/bo_desmina_8",
+    "beispiel": true
+   },
+   "bo_du_1": {
+    "x": -7710,
+    "y": 530,
+    "quelle": "L1",
+    "messung": "bomber_beispiel/orte/bo_du_1",
+    "beispiel": true
+   },
+   "bo_du_2": {
+    "x": -7473,
+    "y": 589,
+    "quelle": "L1",
+    "messung": "bomber_beispiel/orte/bo_du_2",
+    "beispiel": true
+   },
+   "bo_du_3": {
+    "x": -7134,
+    "y": 634,
+    "quelle": "L1",
+    "messung": "bomber_beispiel/orte/bo_du_3",
+    "beispiel": true
+   },
+   "bo_du_4": {
+    "x": -6977,
+    "y": 642,
+    "quelle": "L1",
+    "messung": "bomber_beispiel/orte/bo_du_4",
+    "beispiel": true
+   },
+   "bo_du_raus": {
+    "x": -7150,
+    "y": 585,
+    "quelle": "L1",
+    "messung": "bomber_beispiel/orte/bo_du_raus",
+    "beispiel": true
+   },
+   "bo_du_falsch_1": {
+    "x": -7710,
+    "y": 530,
+    "quelle": "L1",
+    "messung": "bomber_beispiel/orte/bo_du_falsch_1",
+    "beispiel": true
+   },
+   "bo_du_falsch_2": {
+    "x": -7473,
+    "y": 589,
+    "quelle": "L1",
+    "messung": "bomber_beispiel/orte/bo_du_falsch_2",
+    "beispiel": true
+   },
+   "bo_du_falsch_3": {
+    "x": -7134,
+    "y": 634,
+    "quelle": "L1",
+    "messung": "bomber_beispiel/orte/bo_du_falsch_3",
+    "beispiel": true
+   },
+   "bo_du_falsch_4": {
+    "x": -6749,
+    "y": 652,
+    "quelle": "L1",
+    "messung": "bomber_beispiel/orte/bo_du_falsch_4",
+    "beispiel": true
+   },
+   "bo_du_falsch_5": {
+    "x": -6485,
+    "y": 726,
+    "quelle": "L1",
+    "messung": "bomber_beispiel/orte/bo_du_falsch_5",
+    "beispiel": true
+   },
+   "z_bombe": {
+    "x": -7280,
+    "y": 610,
+    "quelle": "L1",
+    "messung": "zeitbombe_beispiel/orte/z_bombe"
+   },
+   "z_du_1": {
+    "x": -7530,
+    "y": 580,
+    "quelle": "L1",
+    "messung": "zeitbombe_beispiel/orte/z_du_1",
+    "beispiel": true
+   },
+   "z_du_2": {
+    "x": -7304,
+    "y": 621,
+    "quelle": "L1",
+    "messung": "zeitbombe_beispiel/orte/z_du_2",
+    "beispiel": true
+   },
+   "z_du_3": {
+    "x": -7314,
+    "y": 620,
+    "quelle": "L1",
+    "messung": "zeitbombe_beispiel/orte/z_du_3",
+    "beispiel": true
+   },
+   "z_du_4": {
+    "x": -7271,
+    "y": 607,
+    "quelle": "L1",
+    "messung": "zeitbombe_beispiel/orte/z_du_4",
+    "beispiel": true
+   },
+   "z_du_5": {
+    "x": -7207,
+    "y": 522,
+    "quelle": "L1",
+    "messung": "zeitbombe_beispiel/orte/z_du_5",
+    "beispiel": true
+   },
+   "z_du_6": {
+    "x": -7149,
+    "y": 428,
+    "quelle": "L1",
+    "messung": "zeitbombe_beispiel/orte/z_du_6",
+    "beispiel": true
+   },
+   "z_du_7": {
+    "x": -7051,
+    "y": 437,
+    "quelle": "L1",
+    "messung": "zeitbombe_beispiel/orte/z_du_7",
+    "beispiel": true
+   },
+   "z_desmina_1": {
+    "x": -7268,
+    "y": 565,
+    "quelle": "L1",
+    "messung": "zeitbombe_beispiel/orte/z_desmina_1",
+    "beispiel": true
+   },
+   "z_desmina_2": {
+    "x": -6877,
+    "y": 557,
+    "quelle": "L1",
+    "messung": "zeitbombe_beispiel/orte/z_desmina_2",
+    "beispiel": true
+   },
+   "z_desmina_3": {
+    "x": -6865,
+    "y": 558,
+    "quelle": "L1",
+    "messung": "zeitbombe_beispiel/orte/z_desmina_3",
+    "beispiel": true
+   },
+   "z_mitspieler_1": {
+    "x": -7343,
+    "y": 525,
+    "quelle": "L1",
+    "messung": "zeitbombe_beispiel/orte/z_mitspieler_1",
+    "beispiel": true
+   },
+   "z_mitspieler_2": {
+    "x": -7083,
+    "y": 515,
+    "quelle": "L1",
+    "messung": "zeitbombe_beispiel/orte/z_mitspieler_2",
+    "beispiel": true
+   },
+   "z_mitspieler_3": {
+    "x": -7013,
+    "y": 457,
+    "quelle": "L1",
+    "messung": "zeitbombe_beispiel/orte/z_mitspieler_3",
+    "beispiel": true
+   },
+   "z_mitspieler_4": {
+    "x": -6913,
+    "y": 451,
+    "quelle": "L1",
+    "messung": "zeitbombe_beispiel/orte/z_mitspieler_4",
+    "beispiel": true
+   },
+   "z_mitspieler_5": {
+    "x": -6836,
+    "y": 435,
+    "quelle": "L1",
+    "messung": "zeitbombe_beispiel/orte/z_mitspieler_5",
+    "beispiel": true
+   },
+   "z_du_falsch_1": {
+    "x": -7303,
+    "y": 575,
+    "quelle": "L1",
+    "messung": "zeitbombe_beispiel/orte/z_du_falsch_1",
+    "beispiel": true
+   },
+   "z_du_falsch_2": {
+    "x": -7043,
+    "y": 565,
+    "quelle": "L1",
+    "messung": "zeitbombe_beispiel/orte/z_du_falsch_2",
+    "beispiel": true
+   },
+   "z_du_falsch_3": {
+    "x": -6973,
+    "y": 507,
+    "quelle": "L1",
+    "messung": "zeitbombe_beispiel/orte/z_du_falsch_3",
+    "beispiel": true
+   },
+   "wl_wand_1": {
+    "x": 590,
+    "y": -4638,
+    "quelle": "L1",
+    "messung": "wellen_beispiel/orte/wl_wand_1"
+   },
+   "wl_wand_2": {
+    "x": 760,
+    "y": -4242,
+    "quelle": "L1",
+    "messung": "wellen_beispiel/orte/wl_wand_2"
+   },
+   "wl_des_2": {
+    "x": 532,
+    "y": -4184,
+    "quelle": "L1",
+    "messung": "wellen_beispiel/orte/wl_des_2"
+   },
+   "wl_des_3": {
+    "x": 825,
+    "y": -4310,
+    "quelle": "L1",
+    "messung": "wellen_beispiel/orte/wl_des_3"
+   },
+   "wl_des_4": {
+    "x": 1114,
+    "y": -4301,
+    "quelle": "L1",
+    "messung": "wellen_beispiel/orte/wl_des_4"
+   },
+   "wl_des_5": {
+    "x": 1395,
+    "y": -4278,
+    "quelle": "L1",
+    "messung": "wellen_beispiel/orte/wl_des_5"
+   },
+   "wl_des_6": {
+    "x": 1843,
+    "y": -4149,
+    "quelle": "L1",
+    "messung": "wellen_beispiel/orte/wl_des_6"
+   },
+   "wl_du_2": {
+    "x": 340,
+    "y": -4144,
+    "quelle": "L1",
+    "messung": "wellen_beispiel/orte/wl_du_2"
+   },
+   "wl_du_3": {
+    "x": 819,
+    "y": -4252,
+    "quelle": "L1",
+    "messung": "wellen_beispiel/orte/wl_du_3"
+   },
+   "wl_du_4": {
+    "x": 1053,
+    "y": -4415,
+    "quelle": "L1",
+    "messung": "wellen_beispiel/orte/wl_du_4"
+   },
+   "wl_du_5": {
+    "x": 1194,
+    "y": -4303,
+    "quelle": "L1",
+    "messung": "wellen_beispiel/orte/wl_du_5"
+   },
+   "wl_du_6": {
+    "x": 1714,
+    "y": -4072,
+    "quelle": "L1",
+    "messung": "wellen_beispiel/orte/wl_du_6"
+   },
+   "rs_riss_1": {
+    "x": 1152,
+    "y": -3796,
+    "quelle": "L1",
+    "messung": "risse/orte/riss_1"
+   },
+   "rs_riss_2": {
+    "x": 1488,
+    "y": -3694,
+    "quelle": "L1",
+    "messung": "risse/orte/riss_2"
+   },
+   "rs_geist_1_1": {
+    "x": -246,
+    "y": -3655,
+    "quelle": "L1",
+    "messung": "risse/orte/geist_1_1"
+   },
+   "rs_geist_1_2": {
+    "x": -171,
+    "y": -3705,
+    "quelle": "L1",
+    "messung": "risse/orte/geist_1_2"
+   },
+   "rs_geist_1_3": {
+    "x": -178,
+    "y": -3693,
+    "quelle": "L1",
+    "messung": "risse/orte/geist_1_3"
+   },
+   "rs_geist_2_1": {
+    "x": -351,
+    "y": -2847,
+    "quelle": "L1",
+    "messung": "risse/orte/geist_2_1"
+   },
+   "rs_geist_2_2": {
+    "x": -268,
+    "y": -3108,
+    "quelle": "L1",
+    "messung": "risse/orte/geist_2_2"
+   },
+   "rs_geist_2_3": {
+    "x": -159,
+    "y": -3447,
+    "quelle": "L1",
+    "messung": "risse/orte/geist_2_3"
+   },
+   "rs_geist_2_4": {
+    "x": 17,
+    "y": -3731,
+    "quelle": "L1",
+    "messung": "risse/orte/geist_2_4"
+   },
+   "rs_geist_2_5": {
+    "x": 272,
+    "y": -3968,
+    "quelle": "L1",
+    "messung": "risse/orte/geist_2_5"
+   },
+   "rs_geist_2_6": {
+    "x": 540,
+    "y": -4147,
+    "quelle": "L1",
+    "messung": "risse/orte/geist_2_6"
+   },
+   "rs_geist_3_1": {
+    "x": 1488,
+    "y": -3694,
+    "quelle": "L1",
+    "messung": "risse/orte/geist_3_1"
+   },
+   "rs_geist_3_2": {
+    "x": 1488,
+    "y": -3694,
+    "quelle": "L1",
+    "messung": "risse/orte/geist_3_2"
+   },
+   "rs_desmina_1": {
+    "x": -66,
+    "y": -3804,
+    "quelle": "L1",
+    "messung": "risse/orte/desmina_1"
+   },
+   "rs_du_1": {
+    "x": -107,
+    "y": -3747,
+    "quelle": "L1",
+    "messung": "risse/orte/du_1"
+   },
+   "rs_mit_1": {
+    "x": -271,
+    "y": -3756,
+    "quelle": "L1",
+    "messung": "risse/orte/mit_1"
+   },
+   "rs_desmina_2": {
+    "x": 91,
+    "y": -3974,
+    "quelle": "L1",
+    "messung": "risse/orte/desmina_2"
+   },
+   "rs_du_2": {
+    "x": 235,
+    "y": -3992,
+    "quelle": "L1",
+    "messung": "risse/orte/du_2"
+   },
+   "rs_mit_2": {
+    "x": -78,
+    "y": -3762,
+    "quelle": "L1",
+    "messung": "risse/orte/mit_2"
+   },
+   "rs_desmina_3": {
+    "x": 338,
+    "y": -4100,
+    "quelle": "L1",
+    "messung": "risse/orte/desmina_3"
+   },
+   "rs_du_3": {
+    "x": 305,
+    "y": -4095,
+    "quelle": "L1",
+    "messung": "risse/orte/du_3"
+   },
+   "rs_mit_3": {
+    "x": 60,
+    "y": -3922,
+    "quelle": "L1",
+    "messung": "risse/orte/mit_3"
+   },
+   "rs_desmina_4": {
+    "x": 583,
+    "y": -4206,
+    "quelle": "L1",
+    "messung": "risse/orte/desmina_4"
+   },
+   "rs_du_4": {
+    "x": 552,
+    "y": -4192,
+    "quelle": "L1",
+    "messung": "risse/orte/du_4"
+   },
+   "rs_mit_4": {
+    "x": 440,
+    "y": -4168,
+    "quelle": "L1",
+    "messung": "risse/orte/mit_4"
+   },
+   "rs_desmina_5": {
+    "x": 825,
+    "y": -4310,
+    "quelle": "L1",
+    "messung": "risse/orte/desmina_5"
+   },
+   "rs_du_5": {
+    "x": 859,
+    "y": -4281,
+    "quelle": "L1",
+    "messung": "risse/orte/du_5"
+   },
+   "rs_mit_5": {
+    "x": 819,
+    "y": -4252,
+    "quelle": "L1",
+    "messung": "risse/orte/mit_5"
+   },
+   "rs_desmina_6": {
+    "x": 1071,
+    "y": -4305,
+    "quelle": "L1",
+    "messung": "risse/orte/desmina_6"
+   },
+   "rs_du_6": {
+    "x": 860,
+    "y": -4325,
+    "quelle": "L1",
+    "messung": "risse/orte/du_6"
+   },
+   "rs_mit_6": {
+    "x": 1053,
+    "y": -4415,
+    "quelle": "L1",
+    "messung": "risse/orte/mit_6"
+   },
+   "rs_du_riss": {
+    "x": 1027,
+    "y": -3879,
+    "quelle": "Q10",
+    "beispiel": true
+   }
+  },
+  "orientierung": {
+   "eingang": {
+    "ort": "flussanfang",
+    "richtung": 180,
+    "text": "Von Soulless Horror her",
+    "quelle": "Q8"
+   }
+  }
+ },
+ "rollen": [
+  {
+   "id": "dps",
+   "name": "DPS",
+   "kurz": "Töte die Gegner vor Desmina."
+  },
+  {
+   "id": "heiler",
+   "name": "Heiler",
+   "kurz": "Bleib bei Desmina und heil sie."
+  },
+  {
+   "id": "begleitung",
+   "name": "Desmina-Begleitung",
+   "kurz": "Bleib bei Desmina, brich die Bomber.",
+   "ueber": "dps"
+  }
+ ],
+ "modi": {
+  "normal": {
+   "enrage_s": "unbekannt",
+   "quelle": "Q1"
+  }
+ },
+ "sonderaufgaben": "Sprich vor dem Start ab, wer bei Desmina bleibt: zwei Heiler, bei Bedarf vier.",
+ "schritte": [
+  {
+   "id": "start",
+   "titel": "Start: Vorgruppe läuft voraus",
+   "hp": "erstes Drittel des Wegs",
+   "ei_phasen": [],
+   "abschnitte": [
+    "Zeit 1 von 3"
+   ],
+   "mechaniken": [
+    "desmina",
+    "enervator",
+    "Tether Desmina",
+    "Stun Bomb",
+    "fluss",
+    "kuppel"
+   ],
+   "was": "Gleich am Anfang warten die ersten Gegner weiter vorn am Weg.",
+   "szenen": {
+    "dps": {
+     "satz": "Lauf sofort voraus zum ersten Enervator und töte ihn, bevor er sich an Desmina kettet. Bleib auf dem Weg, der Fluss daneben ist tödlich.",
+     "kurz": "Lauf voraus zum ersten Enervator, töte ihn, bevor er Desmina erreicht.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "desmina_anfang",
+       "text": "Desmina",
+       "silhouette": "humanoid",
+       "farbe": "blau",
+       "mechanik": "desmina",
+       "nach": "vorgruppe_anfang",
+       "verhalten": {
+        "art": "bewegt",
+        "beleg": "Desmina läuft den Fluss entlang: dem Weg entlang, auf dem die Vorgruppe vorausläuft (Messpunkte aus dem Top-Log).",
+        "quelle": "Q5"
+       }
+      },
+      {
+       "art": "add",
+       "ort": {
+        "x": -2216,
+        "y": 900
+       },
+       "text": "Enervator: zuerst töten",
+       "silhouette": "geist",
+       "farbe": "rot",
+       "mechanik": "enervator",
+       "nach": {
+        "x": -4300,
+        "y": 1150
+       },
+       "verhalten": {
+        "art": "bewegt",
+        "beleg": "Der Enervator läuft zu Desmina und kettet sich an sie.",
+        "quelle": "Q1"
+       }
+      },
+      {
+       "art": "pfeil",
+       "von": "desmina_anfang",
+       "nach": "vorgruppe_anfang",
+       "text": "Voraus"
+      },
+      {
+       "art": "du",
+       "ort": "vorgruppe_anfang"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib in Desminas Kuppel und heil sie. Gib Swiftness (Eile) oder Superspeed, damit die Vorgruppe nicht zu spät kommt.",
+     "kurz": "Bleib in Desminas Kuppel, heil sie, gib Swiftness oder Superspeed.",
+     "objekte": [
+      {
+       "art": "kugel",
+       "ort": "desmina_anfang",
+       "r": 300,
+       "farbe": "blau",
+       "text": "Kuppel: darin bleiben",
+       "mechanik": "kuppel",
+       "nach": "vorgruppe_anfang",
+       "verhalten": {
+        "art": "folgt",
+        "beleg": "Die Kuppel liegt um Desmina und läuft mit ihr.",
+        "quelle": "Q4"
+       }
+      },
+      {
+       "art": "add",
+       "ort": "desmina_anfang",
+       "text": "Desmina",
+       "silhouette": "humanoid",
+       "farbe": "blau",
+       "mechanik": "desmina",
+       "nach": "vorgruppe_anfang",
+       "verhalten": {
+        "art": "bewegt",
+        "beleg": "Desmina läuft den Fluss entlang: dem Weg entlang, auf dem die Vorgruppe vorausläuft (Messpunkte aus dem Top-Log).",
+        "quelle": "Q5"
+       }
+      },
+      {
+       "art": "gruppe",
+       "ort": "vorgruppe_anfang",
+       "text": "Vorgruppe"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": -6877,
+        "y": 1500
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "begleitung": {
+     "satz": "Bleib bei Desmina. Hast du eine Zeitbombe, lauf hinter Desmina nach links, gern auf verfolgende Geister. Bleibt die Bombe am Boden liegen, lauf sofort aus ihrem Kreis.",
+     "kurz": "Bleib bei Desmina, leg Zeitbomben hinter ihr ab.",
+     "objekte": [
+      {
+       "art": "kugel",
+       "ort": "desmina_anfang",
+       "r": 300,
+       "farbe": "blau",
+       "text": "Kuppel: darin bleiben",
+       "mechanik": "kuppel",
+       "nach": "vorgruppe_anfang",
+       "verhalten": {
+        "art": "folgt",
+        "beleg": "Die Kuppel liegt um Desmina und läuft mit ihr.",
+        "quelle": "Q4"
+       }
+      },
+      {
+       "art": "add",
+       "ort": "desmina_anfang",
+       "text": "Desmina",
+       "silhouette": "humanoid",
+       "farbe": "blau",
+       "mechanik": "desmina",
+       "nach": "vorgruppe_anfang",
+       "verhalten": {
+        "art": "bewegt",
+        "beleg": "Desmina läuft den Fluss entlang: dem Weg entlang, auf dem die Vorgruppe vorausläuft (Messpunkte aus dem Top-Log).",
+        "quelle": "Q5"
+       }
+      },
+      {
+       "art": "ziel",
+       "ort": "bombe_ablage",
+       "text": "Zeitbombe hier ablegen"
+      },
+      {
+       "art": "pfeil",
+       "von": "du",
+       "nach": "bombe_ablage"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": -6000,
+        "y": -600
+       },
+       "beispiel": true
+      }
+     ]
+    }
+   },
+   "alles": {
+    "satz": "Die Vorgruppe läuft voraus, Heiler und Begleitung bleiben bei Desmina.",
+    "objekte": [
+     {
+      "art": "kugel",
+      "ort": "desmina_anfang",
+      "r": 300,
+      "farbe": "blau",
+      "text": "Kuppel: darin bleiben",
+      "mechanik": "kuppel",
+      "nach": "vorgruppe_anfang",
+      "verhalten": {
+       "art": "folgt",
+       "beleg": "Die Kuppel liegt um Desmina und läuft mit ihr.",
+       "quelle": "Q4"
+      }
+     },
+     {
+      "art": "add",
+      "ort": "desmina_anfang",
+      "text": "Desmina",
+      "silhouette": "humanoid",
+      "farbe": "blau",
+      "mechanik": "desmina",
+      "nach": "vorgruppe_anfang",
+      "verhalten": {
+       "art": "bewegt",
+       "beleg": "Desmina läuft den Fluss entlang: dem Weg entlang, auf dem die Vorgruppe vorausläuft (Messpunkte aus dem Top-Log).",
+       "quelle": "Q5"
+      }
+     },
+     {
+      "art": "gruppe",
+      "ort": "begleitung_anfang",
+      "text": "Heiler und Begleitung",
+      "begriff": "Begleitung"
+     },
+     {
+      "art": "pfeil",
+      "von": "desmina_anfang",
+      "nach": "vorgruppe_anfang"
+     },
+     {
+      "art": "gruppe",
+      "ort": "vorgruppe_anfang",
+      "text": "Vorgruppe"
+     },
+     {
+      "art": "add",
+      "ort": {
+       "x": -2216,
+       "y": 900
+      },
+      "text": "Enervator",
+      "silhouette": "geist",
+      "farbe": "rot",
+      "mechanik": "enervator"
+     },
+     {
+      "art": "ziel",
+      "ort": "bombe_ablage",
+      "text": "Zeitbombe ablegen"
+     }
+    ]
+   },
+   "ausschnitt": [
+    -10100,
+    -2200,
+    2300,
+    2400
+   ]
+  },
+  {
+   "id": "bogen",
+   "titel": "Bogen nach unten: Bomber und Wellen",
+   "hp": "zweites Drittel des Wegs",
+   "ei_phasen": [],
+   "abschnitte": [
+    "Zeit 2 von 3"
+   ],
+   "mechaniken": [
+    "Bomb Hit",
+    "Bomb Hit Desmina",
+    "welle",
+    "torrent",
+    "kugeln",
+    "kuppel"
+   ],
+   "was": "Der Weg biegt nach unten ab, Bomber laufen auf Desmina zu.",
+   "szenen": {
+    "dps": {
+     "satz": "Lauf voraus durch den Bogen und töte Enervators und andere Gegner. Weich Wellen und Kreisen aus.",
+     "kurz": "Lauf voraus durch den Bogen, töte Enervators und andere Gegner, weich Wellen aus.",
+     "objekte": [
+      {
+       "art": "wand",
+       "mechanik": "welle",
+       "von": {
+        "x": 2289,
+        "y": -3590
+       },
+       "nach": {
+        "x": 2511,
+        "y": -3910
+       },
+       "text": "Welle: drumherum laufen"
+      },
+      {
+       "art": "pfeil",
+       "von": {
+        "x": 2250,
+        "y": -3850
+       },
+       "nach": {
+        "x": 1250,
+        "y": -4200
+       },
+       "bewegung": "gegner"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "torrent",
+       "ort": {
+        "x": 700,
+        "y": -4100
+       },
+       "text": "Warnkreis: raus",
+       "boden": "warnung"
+      },
+      {
+       "art": "add",
+       "ort": "desmina_bogen",
+       "text": "Desmina",
+       "silhouette": "humanoid",
+       "farbe": "blau",
+       "mechanik": "desmina",
+       "nach": "vorgruppe_bogen",
+       "verhalten": {
+        "art": "bewegt",
+        "beleg": "Desmina läuft den Fluss entlang: dem Weg entlang, auf dem die Vorgruppe vorausläuft (Messpunkte aus dem Top-Log).",
+        "quelle": "Q5"
+       }
+      },
+      {
+       "art": "add",
+       "ort": {
+        "x": 3229,
+        "y": -2629
+       },
+       "text": "Enervator: töten",
+       "silhouette": "geist",
+       "farbe": "rot",
+       "mechanik": "enervator"
+      },
+      {
+       "art": "du",
+       "ort": "vorgruppe_bogen"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib in Desminas Kuppel und heil sie nach jeder Explosion. Gib vor einem Bomber Aegis auf Desmina, dann blockt sie die Explosion. Sie bekommt Aegis nur, wenn unter fünf Spieler in Reichweite sind.",
+     "kurz": "Heil in der Kuppel, gib vor Bombern Aegis auf Desmina.",
+     "objekte": [
+      {
+       "art": "kugel",
+       "ort": "desmina_bogen",
+       "r": 300,
+       "farbe": "blau",
+       "text": "Kuppel: darin bleiben",
+       "mechanik": "kuppel",
+       "nach": "vorgruppe_bogen",
+       "verhalten": {
+        "art": "folgt",
+        "beleg": "Die Kuppel liegt um Desmina und läuft mit ihr.",
+        "quelle": "Q4"
+       }
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Bomb Hit",
+       "ort": {
+        "x": -1250,
+        "y": -2280
+       },
+       "text": "Explosion: raus",
+       "r": 120,
+       "r_ende": 480,
+       "verhalten": {
+        "art": "waechst",
+        "beleg": "Um den Bomber wächst ein Kreis bis Radius 480; die Startgröße ist nur schematisch.",
+        "quelle": "Q4"
+       },
+       "farbe": "orange"
+      },
+      {
+       "art": "add",
+       "ort": "desmina_bogen",
+       "text": "Desmina",
+       "silhouette": "humanoid",
+       "farbe": "blau",
+       "mechanik": "desmina",
+       "nach": "vorgruppe_bogen",
+       "verhalten": {
+        "art": "bewegt",
+        "beleg": "Desmina läuft den Fluss entlang: dem Weg entlang, auf dem die Vorgruppe vorausläuft (Messpunkte aus dem Top-Log).",
+        "quelle": "Q5"
+       }
+      },
+      {
+       "art": "add",
+       "ort": {
+        "x": -2300,
+        "y": -2300
+       },
+       "text": "Bomber",
+       "silhouette": "geist",
+       "farbe": "orange",
+       "mechanik": "Bomb Hit",
+       "nach": {
+        "x": -1250,
+        "y": -2280
+       },
+       "verhalten": {
+        "art": "bewegt",
+        "beleg": "Der Bomber läuft zu Desmina und explodiert neben ihr.",
+        "quelle": "Q1"
+       }
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": -300,
+        "y": -1500
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "begleitung": {
+     "satz": "Halt Kontrollfähigkeiten bereit. Brich die Breakbar des Bombers, sobald er an Desmina lädt. Lauf aus seinem Kreis.",
+     "kurz": "Brich die Bomber-Breakbar, sobald er an Desmina lädt, lauf dann raus.",
+     "objekte": [
+      {
+       "art": "kugel",
+       "ort": "desmina_bogen",
+       "r": 300,
+       "farbe": "blau",
+       "text": "Kuppel: darin bleiben",
+       "mechanik": "kuppel",
+       "nach": "vorgruppe_bogen",
+       "verhalten": {
+        "art": "folgt",
+        "beleg": "Die Kuppel liegt um Desmina und läuft mit ihr.",
+        "quelle": "Q4"
+       }
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Bomb Hit",
+       "ort": {
+        "x": -1250,
+        "y": -2280
+       },
+       "text": "Explosion: raus",
+       "r": 120,
+       "r_ende": 480,
+       "verhalten": {
+        "art": "waechst",
+        "beleg": "Um den Bomber wächst ein Kreis bis Radius 480; die Startgröße ist nur schematisch.",
+        "quelle": "Q4"
+       },
+       "farbe": "orange"
+      },
+      {
+       "art": "add",
+       "ort": "desmina_bogen",
+       "text": "Desmina",
+       "silhouette": "humanoid",
+       "farbe": "blau",
+       "mechanik": "desmina",
+       "nach": "vorgruppe_bogen",
+       "verhalten": {
+        "art": "bewegt",
+        "beleg": "Desmina läuft den Fluss entlang: dem Weg entlang, auf dem die Vorgruppe vorausläuft (Messpunkte aus dem Top-Log).",
+        "quelle": "Q5"
+       }
+      },
+      {
+       "art": "add",
+       "ort": {
+        "x": -2300,
+        "y": -2300
+       },
+       "text": "Bomber",
+       "silhouette": "geist",
+       "farbe": "orange",
+       "mechanik": "Bomb Hit",
+       "nach": {
+        "x": -1250,
+        "y": -2280
+       },
+       "verhalten": {
+        "art": "bewegt",
+        "beleg": "Der Bomber läuft zu Desmina und explodiert neben ihr.",
+        "quelle": "Q1"
+       }
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": -2000,
+        "y": -3400
+       },
+       "beispiel": true
+      }
+     ]
+    }
+   },
+   "alles": {
+    "satz": "Die Vorgruppe räumt den Bogen frei. Die Begleitung bricht die Bomber.",
+    "objekte": [
+     {
+      "art": "kugel",
+      "ort": "desmina_bogen",
+      "r": 300,
+      "farbe": "blau",
+      "text": "Kuppel: darin bleiben",
+      "mechanik": "kuppel",
+      "nach": "vorgruppe_bogen",
+      "verhalten": {
+       "art": "folgt",
+       "beleg": "Die Kuppel liegt um Desmina und läuft mit ihr.",
+       "quelle": "Q4"
+      }
+     },
+     {
+      "art": "kreis",
+      "mechanik": "Bomb Hit",
+      "ort": {
+       "x": -1600,
+       "y": -2300
+      },
+      "text": "Explosion: raus",
+      "r": 120,
+      "r_ende": 480,
+      "verhalten": {
+       "art": "waechst",
+       "beleg": "Um den Bomber wächst ein Kreis bis Radius 480; die Startgröße ist nur schematisch.",
+       "quelle": "Q4"
+      },
+      "farbe": "orange"
+     },
+     {
+      "art": "wand",
+      "mechanik": "welle",
+      "von": {
+       "x": 2289,
+       "y": -3590
+      },
+      "nach": {
+       "x": 2511,
+       "y": -3910
+      },
+      "text": "Welle: drumherum laufen"
+     },
+     {
+      "art": "add",
+      "ort": "desmina_bogen",
+      "text": "Desmina",
+      "silhouette": "humanoid",
+      "farbe": "blau",
+      "mechanik": "desmina",
+      "nach": "vorgruppe_bogen",
+      "verhalten": {
+       "art": "bewegt",
+       "beleg": "Desmina läuft den Fluss entlang: dem Weg entlang, auf dem die Vorgruppe vorausläuft (Messpunkte aus dem Top-Log).",
+       "quelle": "Q5"
+      }
+     },
+     {
+      "art": "gruppe",
+      "ort": "begleitung_bogen",
+      "text": "Heiler und Begleitung",
+      "begriff": "Begleitung"
+     },
+     {
+      "art": "add",
+      "ort": {
+       "x": -2600,
+       "y": -2300
+      },
+      "text": "Bomber",
+      "silhouette": "geist",
+      "farbe": "orange",
+      "mechanik": "Bomb Hit",
+      "nach": {
+       "x": -1600,
+       "y": -2300
+      },
+      "verhalten": {
+       "art": "bewegt",
+       "beleg": "Der Bomber läuft zu Desmina und explodiert neben ihr.",
+       "quelle": "Q1"
+      }
+     },
+     {
+      "art": "gruppe",
+      "ort": "vorgruppe_bogen",
+      "text": "Vorgruppe"
+     },
+     {
+      "art": "add",
+      "ort": {
+       "x": 3229,
+       "y": -2629
+      },
+      "text": "Enervator",
+      "silhouette": "geist",
+      "farbe": "rot",
+      "mechanik": "enervator"
+     }
+    ]
+   },
+   "ausschnitt": [
+    -4300,
+    -4866,
+    4200,
+    -700
+   ]
+  },
+  {
+   "id": "ende",
+   "titel": "Ende: hoch zum Ausgang rechts",
+   "hp": "letztes Drittel des Wegs",
+   "ei_phasen": [],
+   "abschnitte": [
+    "Zeit 3 von 3"
+   ],
+   "mechaniken": [
+    "risse",
+    "Bomb Hit",
+    "enervator",
+    "kuppel"
+   ],
+   "was": "Desmina läuft nach oben zum Ausgang, Risse öffnen sich.",
+   "szenen": {
+    "dps": {
+     "satz": "Lauf voraus zum Ausgang. Schließ Risse mit vielen schnellen Treffern, nicht mit viel Schaden.",
+     "kurz": "Lauf voraus zum Ausgang, schließ Risse mit vielen schnellen Treffern.",
+     "objekte": [
+      {
+       "art": "objekt",
+       "symbol": "portal",
+       "farbe": "lila",
+       "ort": {
+        "x": 3900,
+        "y": -500
+       },
+       "text": "Riss: viele Treffer"
+      },
+      {
+       "art": "add",
+       "ort": "desmina_ende",
+       "text": "Desmina",
+       "silhouette": "humanoid",
+       "farbe": "blau",
+       "mechanik": "desmina",
+       "nach": "vorgruppe_ende",
+       "verhalten": {
+        "art": "bewegt",
+        "beleg": "Desmina läuft den Fluss entlang: dem Weg entlang, auf dem die Vorgruppe vorausläuft (Messpunkte aus dem Top-Log).",
+        "quelle": "Q5"
+       }
+      },
+      {
+       "art": "objekt",
+       "symbol": "portal",
+       "ort": "ausgang",
+       "text": "Ausgang"
+      },
+      {
+       "art": "du",
+       "ort": "vorgruppe_ende"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib bis zum Ausgang in Desminas Kuppel und heil sie weiter. Gib Aegis vor jedem Bomber.",
+     "kurz": "Heil bis zum Ausgang in der Kuppel, gib Aegis vor Bombern.",
+     "objekte": [
+      {
+       "art": "kugel",
+       "ort": "desmina_ende",
+       "r": 300,
+       "farbe": "blau",
+       "text": "Kuppel: darin bleiben",
+       "mechanik": "kuppel",
+       "nach": "vorgruppe_ende",
+       "verhalten": {
+        "art": "folgt",
+        "beleg": "Die Kuppel liegt um Desmina und läuft mit ihr.",
+        "quelle": "Q4"
+       }
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Bomb Hit",
+       "ort": {
+        "x": 3250,
+        "y": -1550
+       },
+       "text": "Explosion: raus",
+       "r": 120,
+       "r_ende": 480,
+       "verhalten": {
+        "art": "waechst",
+        "beleg": "Um den Bomber wächst ein Kreis bis Radius 480; die Startgröße ist nur schematisch.",
+        "quelle": "Q4"
+       },
+       "farbe": "orange"
+      },
+      {
+       "art": "add",
+       "ort": {
+        "x": 2500,
+        "y": -1000
+       },
+       "text": "Bomber",
+       "silhouette": "geist",
+       "farbe": "orange",
+       "mechanik": "Bomb Hit",
+       "nach": {
+        "x": 3250,
+        "y": -1550
+       },
+       "verhalten": {
+        "art": "bewegt",
+        "beleg": "Der Bomber läuft zu Desmina und explodiert neben ihr.",
+        "quelle": "Q1"
+       }
+      },
+      {
+       "art": "add",
+       "ort": "desmina_ende",
+       "text": "Desmina",
+       "silhouette": "humanoid",
+       "farbe": "blau",
+       "mechanik": "desmina",
+       "nach": "vorgruppe_ende",
+       "verhalten": {
+        "art": "bewegt",
+        "beleg": "Desmina läuft den Fluss entlang: dem Weg entlang, auf dem die Vorgruppe vorausläuft (Messpunkte aus dem Top-Log).",
+        "quelle": "Q5"
+       }
+      },
+      {
+       "art": "objekt",
+       "symbol": "portal",
+       "ort": "ausgang",
+       "text": "Ausgang"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": 2600,
+        "y": -2700
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "begleitung": {
+     "satz": "Bleib bei Desmina bis zum Ausgang und brich weiter jeden Bomber. Lauf nicht zur Vorgruppe vor.",
+     "kurz": "Bleib bei Desmina, brich Bomber, lauf nicht vor.",
+     "objekte": [
+      {
+       "art": "kugel",
+       "ort": "desmina_ende",
+       "r": 300,
+       "farbe": "blau",
+       "text": "Kuppel: darin bleiben",
+       "mechanik": "kuppel",
+       "nach": "vorgruppe_ende",
+       "verhalten": {
+        "art": "folgt",
+        "beleg": "Die Kuppel liegt um Desmina und läuft mit ihr.",
+        "quelle": "Q4"
+       }
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Bomb Hit",
+       "ort": {
+        "x": 3250,
+        "y": -1550
+       },
+       "text": "Explosion: raus",
+       "r": 120,
+       "r_ende": 480,
+       "verhalten": {
+        "art": "waechst",
+        "beleg": "Um den Bomber wächst ein Kreis bis Radius 480; die Startgröße ist nur schematisch.",
+        "quelle": "Q4"
+       },
+       "farbe": "orange"
+      },
+      {
+       "art": "add",
+       "ort": {
+        "x": 2500,
+        "y": -1000
+       },
+       "text": "Bomber",
+       "silhouette": "geist",
+       "farbe": "orange",
+       "mechanik": "Bomb Hit",
+       "nach": {
+        "x": 3250,
+        "y": -1550
+       },
+       "verhalten": {
+        "art": "bewegt",
+        "beleg": "Der Bomber läuft zu Desmina und explodiert neben ihr.",
+        "quelle": "Q1"
+       }
+      },
+      {
+       "art": "add",
+       "ort": "desmina_ende",
+       "text": "Desmina",
+       "silhouette": "humanoid",
+       "farbe": "blau",
+       "mechanik": "desmina",
+       "nach": "vorgruppe_ende",
+       "verhalten": {
+        "art": "bewegt",
+        "beleg": "Desmina läuft den Fluss entlang: dem Weg entlang, auf dem die Vorgruppe vorausläuft (Messpunkte aus dem Top-Log).",
+        "quelle": "Q5"
+       }
+      },
+      {
+       "art": "objekt",
+       "symbol": "portal",
+       "ort": "ausgang",
+       "text": "Ausgang"
+      },
+      {
+       "art": "du",
+       "ort": "begleitung_ende"
+      }
+     ]
+    }
+   },
+   "alles": {
+    "satz": "Die Vorgruppe erreicht den Ausgang zuerst, die Begleitung bringt Desmina nach.",
+    "objekte": [
+     {
+      "art": "kugel",
+      "ort": "desmina_ende",
+      "r": 300,
+      "farbe": "blau",
+      "text": "Kuppel: darin bleiben",
+      "mechanik": "kuppel",
+      "nach": "vorgruppe_ende",
+      "verhalten": {
+       "art": "folgt",
+       "beleg": "Die Kuppel liegt um Desmina und läuft mit ihr.",
+       "quelle": "Q4"
+      }
+     },
+     {
+      "art": "objekt",
+      "symbol": "portal",
+      "farbe": "lila",
+      "ort": {
+       "x": 3900,
+       "y": -500
+      },
+      "text": "Riss: viele Treffer"
+     },
+     {
+      "art": "add",
+      "ort": "desmina_ende",
+      "text": "Desmina",
+      "silhouette": "humanoid",
+      "farbe": "blau",
+      "mechanik": "desmina",
+      "nach": "vorgruppe_ende",
+      "verhalten": {
+       "art": "bewegt",
+       "beleg": "Desmina läuft den Fluss entlang: dem Weg entlang, auf dem die Vorgruppe vorausläuft (Messpunkte aus dem Top-Log).",
+       "quelle": "Q5"
+      }
+     },
+     {
+      "art": "gruppe",
+      "ort": "begleitung_ende",
+      "text": "Heiler und Begleitung",
+      "begriff": "Begleitung"
+     },
+     {
+      "art": "gruppe",
+      "ort": "vorgruppe_ende",
+      "text": "Vorgruppe"
+     },
+     {
+      "art": "objekt",
+      "symbol": "portal",
+      "ort": "ausgang",
+      "text": "Ausgang"
+     }
+    ]
+   },
+   "ausschnitt": [
+    1500,
+    -3300,
+    7742,
+    2000
+   ]
+  }
+ ],
+ "mechaniken": [
+  {
+   "id": "desmina",
+   "form": "add",
+   "text": {
+    "name": "Desmina",
+    "was": "Desmina ist eure Begleiterin und läuft den Fluss entlang. Ihre Kuppel schützt sie. Bring sie zum Ausgang."
+   },
+   "art": "aufgabe",
+   "info": "Desmina läuft den Fluss entlang, ihre Kuppel schützt sie.",
+   "tun": "Bring Desmina zum Ausgang.",
+   "verhalten": {
+    "art": "bewegt",
+    "beleg": "Desmina läuft den Fluss entlang: dem Weg entlang, auf dem die Vorgruppe vorausläuft (Messpunkte aus dem Top-Log).",
+    "quelle": "Q5"
+   }
+  },
+  {
+   "id": "kuppel",
+   "form": "kreis",
+   "r": 300,
+   "farbe": "blau",
+   "quelle": "Q4",
+   "text": {
+    "name": "Desminas Kuppel",
+    "was": "Eine hellblaue Kuppel um Desmina, die sie vor dem Fluss schützt. Die Begleitung bleibt darin bei ihr.",
+    "ausweichen": "Bleib als Begleitung in der Kuppel; die Vorgruppe läuft voraus."
+   },
+   "anzahl": {
+    "min": 2,
+    "max": 4
+   },
+   "zuweisung": "gruppe",
+   "art": "sicher",
+   "info": "Wer in Desminas Kuppel steht, nimmt keinen Schaden vom Fluss.",
+   "tun": "Bleib als Begleitung in der Kuppel.",
+   "verhalten": {
+    "art": "folgt",
+    "beleg": "Die Kuppel liegt um Desmina und läuft mit ihr.",
+    "quelle": "Q4"
+   }
+  },
+  {
+   "id": "enervator",
+   "form": "add",
+   "text": {
+    "name": "Enervators",
+    "was": "Gegner, die sich mit einer Kette an Desmina hängen. Sie schalten ihre Kuppel aus und frieren sie ein.",
+    "ausweichen": "Die Vorgruppe tötet sie, bevor sie Desmina erreichen."
+   },
+   "art": "aufgabe",
+   "info": "Enervators ketten sich an Desmina und schalten ihre Kuppel aus.",
+   "tun": "Töte sie, bevor sie Desmina erreichen.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Enervators stehen am Weg, bis sie sich an Desmina ketten; die Skizze zeigt Beispielorte.",
+    "quelle": "Q1"
+   }
+  },
+  {
+   "id": "fluss",
+   "form": "bodenfeld",
+   "text": {
+    "name": "Der Fluss",
+    "was": "Auf dem Weg macht der Fluss außerhalb von Desminas Kuppel dauernd Schaden. Neben dem Weg stirbst du.",
+    "ausweichen": "Bleib in Desminas Kuppel, sonst brauchst du ständig Heilung."
+   },
+   "art": "wissen",
+   "info": "Der Fluss macht außerhalb von Desminas Kuppel dauernd Schaden.",
+   "tun": "Bleib in Desminas Kuppel, sonst brauchst du ständig Heilung.",
+   "material": "wasser"
+  },
+  {
+   "id": "welle",
+   "form": "wand",
+   "text": {
+    "name": "Wellen",
+    "was": "Wände aus Seelen laufen über den Weg. Wer sie berührt, geht sofort down.",
+    "ausweichen": "Lauf seitlich um sie herum oder teleportier dich hindurch. Eine Ausweichrolle schützt nicht sicher."
+   },
+   "art": "ausweichen",
+   "info": "Wellen laufen quer über den Weg und schicken dich sofort down.",
+   "tun": "Lauf seitlich um sie herum.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Wand aus Seelen läuft quer über den Weg; der Pfeil zeigt die Richtung.",
+    "quelle": "Q1"
+   },
+   "legende": "Welle"
+  },
+  {
+   "id": "torrent",
+   "form": "kreis",
+   "r": 100,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "text": {
+    "name": "Soulless Torrent",
+    "was": "Kleine Kreise am Boden, die kurz danach einschlagen.",
+    "ausweichen": "Geh aus dem Kreis."
+   },
+   "art": "ausweichen",
+   "info": "Kleine Kreise erscheinen am Boden und schlagen kurz darauf ein.",
+   "tun": "Verlass den Kreis sofort.",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Der kleine Kreis liegt am Boden und schlägt nach kurzer Warnung ein (Radius 100).",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "takt": 5000,
+    "lebt": 5000,
+    "quelle": "L1",
+    "beleg": "Etwa alle 5 s eine Bombe; sie schlägt 4 s nach dem Aufbringen ein."
+   }
+  },
+  {
+   "id": "kugeln",
+   "form": "kugel",
+   "farbe": "lila",
+   "text": {
+    "name": "Zurück ins Leben",
+    "was": "Wer erstmals stirbt, sammelt im Fluss fünf Kugeln und lebt wieder.",
+    "ausweichen": "Hol die letzte Kugel nahe an Desminas Kuppel."
+   },
+   "art": "wissen",
+   "info": "Wer zum ersten Mal stirbt, sammelt fünf Kugeln und lebt wieder.",
+   "tun": "Hol die letzte Kugel nahe an Desminas Kuppel."
+  },
+  {
+   "id": "risse",
+   "form": "kreis",
+   "quelle": "Q10",
+   "text": {
+    "name": "Risse",
+    "was": "Risse am Weg ziehen dich langsam an. Aus offenen Rissen kommen Geister, die Desmina die Aegis nehmen. Es braucht 10 Treffer, die Art des Schadens ist egal.",
+    "ausweichen": "Viele kleine Treffer schließen sie schneller als wenige große."
+   },
+   "art": "aufgabe",
+   "info": "Aus offenen Rissen kommen Geister, die Desmina die Aegis nehmen.",
+   "tun": "Triff oft und schnell, die Stärke ist egal."
+  },
+  {
+   "ei_name": "Bomb Hit",
+   "form": "kreis",
+   "r": 480,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Ein Bomber explodiert mit großem Kreis um sich.",
+   "tun": "Halt Abstand zu explodierenden Bombern.",
+   "verhalten": {
+    "art": "waechst",
+    "beleg": "Um den Bomber wächst ein Kreis bis Radius 480; die Startgröße ist nur schematisch.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "laedt": 3000,
+    "lebt": 3000,
+    "quelle": "L1",
+    "beleg": "Der Kreis füllt sich, nach 3,0 s explodiert der Bomber (3 Treffer in H1)."
+   }
+  },
+  {
+   "ei_name": "Bomb Hit Desmina",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Trifft ein Bomber Desmina, verliert sie ein Fünftel ihres Lebens.",
+   "tun": "Brich die Bomber-Breakbar oder gib Desmina Aegis."
+  },
+  {
+   "ei_name": "Tether Desmina",
+   "form": "faden",
+   "art": "aufgabe",
+   "info": "Ein Enervator ist an Desmina gekettet und schadet ihr.",
+   "tun": "Töte Enervators, bevor sie Desmina erreichen."
+  },
+  {
+   "ei_name": "Stun Bomb",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Eine platzende Zeitbombe betäubt dich, wenn du keine Stability hast.",
+   "tun": "Weich aus oder nutz Stability."
+  }
+ ],
+ "geplant_gespielt": {
+  "geplant": "Die Vorgruppe tötet Enervators vor Desmina. Die Begleitung hält Desmina am Leben. Bomber nehmen ihr je ein Fünftel ihres Lebens.",
+  "quelle": "Q2",
+  "punkte": [
+   {
+    "thema": "Aufteilung",
+    "heute": "Acht Spieler laufen voraus, zwei Heiler mit Aegis und Superspeed bleiben bei Desmina. Wenig Schaden ist nötig.",
+    "quelle": "Q1",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Tempo",
+    "heute": "Gruppen brauchen im Median 2:36, die schnellsten 2:02. Schneller geht es kaum, weil Desmina ihr eigenes Tempo hat.",
+    "quelle": "Q7",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Ablauf",
+    "heute": "Die Vorgruppe tötet die Gegner am Weg. Die Begleitung heilt und gibt Swiftness (Eile).",
+    "quelle": "Q6",
+    "sicherheit": "wahrscheinlich"
+   }
+  ]
+ },
+ "cheese": [
+  {
+   "titel": "Mit dem Schakal zum ersten Enervator",
+   "text": "Die Vorgruppe springt mit dem Schakal zum ersten Enervator. So ist sie früher dort und nimmt weniger Schaden vom Fluss.",
+   "wer": "Alle, die den Schakal haben",
+   "risiko": "Gering: Wer daneben springt, landet im Fluss.",
+   "voraussetzungen": [
+    "Schakal freigeschaltet"
+   ],
+   "ausloeser": "Desmina läuft los.",
+   "abbruch": "Fehlt der Schakal, lauft ihr sofort zu Fuß.",
+   "rueckfall": "Lauft zu Fuß voraus, mit Swiftness oder Superspeed von der Begleitung.",
+   "quelle": "Q1",
+   "modus": "normal"
+  },
+  {
+   "titel": "Dauerhaft Quickness auf Desmina",
+   "text": "Die Begleitung hält Quickness auf Desmina, damit sie schneller läuft. Die Vorgruppe muss dann früher am Ziel sein.",
+   "wer": "Eingespielte Gruppen mit Quickness-Gebern",
+   "risiko": "Kommt die Vorgruppe zu spät, erreichen Enervators Desmina.",
+   "voraussetzungen": [
+    "Ein Quickness-Geber in der Begleitung",
+    "Die Vorgruppe läuft zügig"
+   ],
+   "ausloeser": "Desmina läuft los.",
+   "abbruch": "Sobald ein Enervator Desmina erreicht.",
+   "rueckfall": "Quickness weglassen, Desmina läuft wieder normal schnell.",
+   "quelle": "Q2",
+   "modus": "normal"
+  }
+ ],
+ "videos": [
+  {
+   "titel": "Guild Wars 2 Raids: Wing 5 River of Souls - Condi Mechanist",
+   "kanal": "PupTetris",
+   "datum": "2025-11-08",
+   "url": "https://www.youtube.com/watch?v=6Mmr2KpZ3P8",
+   "art": "pov",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  },
+  {
+   "titel": "CONQUOUR The Hall of Chains! All Wing 5 Roles and Mechanics",
+   "kanal": "Silhouette Gaming",
+   "datum": "2025-10-24",
+   "url": "https://www.youtube.com/watch?v=ktYU6ljhnyc",
+   "art": "erklaerung",
+   "modus": "normal",
+   "zeitmarke_s": 425
+  }
+ ],
+ "unklar": [
+  {
+   "id": "begleitung-zahl",
+   "thema": "Wie viele bleiben bei Desmina",
+   "text": "Snow Crows nennt zwei Heiler, GuildJen bis zu vier Spieler.",
+   "quellen": [
+    "Q1",
+    "Q3"
+   ],
+   "bezug": [
+    "schritt:start"
+   ]
+  },
+  {
+   "id": "strecke-breite",
+   "thema": "Breite des Wegs",
+   "text": "Der Weg stammt aus einem Top-Log. Breite und Flussbeginn sind nicht gemessen.",
+   "quellen": [
+    "Q5"
+   ],
+   "bezug": [
+    "schritt:start"
+   ]
+  },
+  {
+   "id": "ab-wann",
+   "thema": "Wann Wände und Horden kommen",
+   "text": "Hardstuck nennt Wände ab 33 % und Geisterhorden ab 25 %. Worauf sich das bezieht, steht nicht da.",
+   "quellen": [
+    "Q2"
+   ],
+   "bezug": [
+    "schritt:bogen",
+    "mechanik:welle"
+   ]
+  },
+  {
+   "id": "enervator-ort",
+   "thema": "Wo die Enervators stehen",
+   "text": "Enervators sind keine Ziele im Log, ihre Orte sind nicht belegt. Die Skizze zeigt Beispiele am Weg.",
+   "quellen": [
+    "Q5"
+   ],
+   "bezug": [
+    "mechanik:enervator"
+   ]
+  },
+  {
+   "id": "zeitlimit",
+   "thema": "Zeitlimit",
+   "text": "Keine unserer Quellen nennt ein Zeitlimit. Ob es eins gibt, ist nicht belegt.",
+   "quellen": [
+    "Q1",
+    "Q7"
+   ],
+   "bezug": [
+    "kopf"
+   ]
+  },
+  {
+   "id": "wand-farbe",
+   "thema": "Farbe der Wände",
+   "text": "Snow Crows beschreibt Flammenwände. Die Skizze zeigt Wellen quer über den Weg.",
+   "quellen": [
+    "Q1"
+   ],
+   "bezug": [
+    "mechanik:welle"
+   ]
+  }
+ ],
+ "mechanik_liste": [
+  {
+   "id": "begleiten",
+   "name": "Desmina begleiten",
+   "karten": [
+    "desmina",
+    "kuppel"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "begleitung": null,
+     "heiler": null
+    },
+    "schritte": [
+     "start",
+     "bogen",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 24000,
+    "zeitachse": {
+     "start": 0,
+     "raffung": [
+      {
+       "von": 2000,
+       "bis": 24000,
+       "faktor": 7.64
+      }
+     ]
+    },
+    "akteure": [
+     {
+      "id": "desmina",
+      "art": "verbuendet",
+      "text": "Desmina",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "b_desmina_1"
+       },
+       {
+        "t": 2000,
+        "ort": "b_desmina_2"
+       },
+       {
+        "t": 3047,
+        "ort": "b_desmina_3"
+       },
+       {
+        "t": 4356,
+        "ort": "b_desmina_4"
+       },
+       {
+        "t": 5665,
+        "ort": "b_desmina_5"
+       },
+       {
+        "t": 6974,
+        "ort": "b_desmina_6"
+       },
+       {
+        "t": 8283,
+        "ort": "b_desmina_7"
+       },
+       {
+        "t": 9592,
+        "ort": "b_desmina_8"
+       },
+       {
+        "t": 10901,
+        "ort": "b_desmina_9"
+       },
+       {
+        "t": 12209,
+        "ort": "b_desmina_10"
+       },
+       {
+        "t": 13518,
+        "ort": "b_desmina_11"
+       },
+       {
+        "t": 14827,
+        "ort": "b_desmina_12"
+       },
+       {
+        "t": 16136,
+        "ort": "b_desmina_13"
+       },
+       {
+        "t": 17445,
+        "ort": "b_desmina_14"
+       },
+       {
+        "t": 18754,
+        "ort": "b_desmina_15"
+       },
+       {
+        "t": 20063,
+        "ort": "b_desmina_16"
+       },
+       {
+        "t": 21372,
+        "ort": "b_desmina_17"
+       },
+       {
+        "t": 22681,
+        "ort": "b_desmina_18"
+       },
+       {
+        "t": 23990,
+        "ort": "b_desmina_19"
+       }
+      ]
+     },
+     {
+      "id": "vorgruppe",
+      "art": "gruppe",
+      "text": "Vorgruppe",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "b_vorgruppe_1"
+       },
+       {
+        "t": 2000,
+        "ort": "b_vorgruppe_2"
+       },
+       {
+        "t": 3047,
+        "ort": "b_vorgruppe_3"
+       },
+       {
+        "t": 4356,
+        "ort": "b_vorgruppe_4"
+       },
+       {
+        "t": 5665,
+        "ort": "b_vorgruppe_5"
+       },
+       {
+        "t": 6974,
+        "ort": "b_vorgruppe_6"
+       },
+       {
+        "t": 8283,
+        "ort": "b_vorgruppe_7"
+       },
+       {
+        "t": 8937,
+        "ort": "b_vorgruppe_8",
+        "art": "flug"
+       },
+       {
+        "t": 9592,
+        "ort": "b_vorgruppe_9"
+       },
+       {
+        "t": 10246,
+        "ort": "b_vorgruppe_10"
+       },
+       {
+        "t": 10901,
+        "ort": "b_vorgruppe_11"
+       },
+       {
+        "t": 11555,
+        "ort": "b_vorgruppe_12"
+       },
+       {
+        "t": 12209,
+        "ort": "b_vorgruppe_13"
+       },
+       {
+        "t": 12864,
+        "ort": "b_vorgruppe_14"
+       },
+       {
+        "t": 13518,
+        "ort": "b_vorgruppe_15"
+       },
+       {
+        "t": 14173,
+        "ort": "b_vorgruppe_16"
+       },
+       {
+        "t": 14827,
+        "ort": "b_vorgruppe_17"
+       },
+       {
+        "t": 16136,
+        "ort": "b_vorgruppe_18"
+       },
+       {
+        "t": 17445,
+        "ort": "b_vorgruppe_19"
+       },
+       {
+        "t": 18754,
+        "ort": "b_vorgruppe_20"
+       },
+       {
+        "t": 20063,
+        "ort": "b_vorgruppe_21"
+       },
+       {
+        "t": 21372,
+        "ort": "b_vorgruppe_22"
+       },
+       {
+        "t": 22681,
+        "ort": "b_vorgruppe_23"
+       },
+       {
+        "t": 23990,
+        "ort": "b_vorgruppe_24"
+       }
+      ],
+      "legende": "Vorgruppe"
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "b_du_1"
+       },
+       {
+        "t": 2000,
+        "ort": "b_du_2"
+       },
+       {
+        "t": 3047,
+        "ort": "b_du_3"
+       },
+       {
+        "t": 4356,
+        "ort": "b_du_4"
+       },
+       {
+        "t": 5665,
+        "ort": "b_du_5"
+       },
+       {
+        "t": 6974,
+        "ort": "b_du_6"
+       },
+       {
+        "t": 8283,
+        "ort": "b_du_7"
+       },
+       {
+        "t": 9592,
+        "ort": "b_du_8"
+       },
+       {
+        "t": 10901,
+        "ort": "b_du_9"
+       },
+       {
+        "t": 12209,
+        "ort": "b_du_10"
+       },
+       {
+        "t": 13518,
+        "ort": "b_du_11"
+       },
+       {
+        "t": 14827,
+        "ort": "b_du_12"
+       },
+       {
+        "t": 16136,
+        "ort": "b_du_13"
+       },
+       {
+        "t": 17445,
+        "ort": "b_du_14"
+       },
+       {
+        "t": 18754,
+        "ort": "b_du_15"
+       },
+       {
+        "t": 20063,
+        "ort": "b_du_16"
+       },
+       {
+        "t": 21372,
+        "ort": "b_du_17"
+       },
+       {
+        "t": 22681,
+        "ort": "b_du_18"
+       },
+       {
+        "t": 23990,
+        "ort": "b_du_19"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "kuppel",
+      "art": "kreis",
+      "mechanik": "kuppel",
+      "an": "desmina",
+      "von": 0,
+      "legende": "Kuppel",
+      "beleg": {
+       "quelle": "L1",
+       "satz": "Die Kuppel liegt den ganzen Weg um Desmina."
+      },
+      "anzahl": "keine"
+     },
+     {
+      "id": "ziel_ausgang",
+      "art": "ziel",
+      "ort": "b_desmina_19",
+      "von": 16791
+     }
+    ],
+    "schritte": [
+     {
+      "id": "los",
+      "t": 0,
+      "ansage": "Desmina läuft los",
+      "text": "Bleib in ihrer Kuppel, die Vorgruppe rennt voraus.",
+      "bild": 1500,
+      "befehl": "Bleib in Desminas Kuppel."
+     },
+     {
+      "id": "voraus",
+      "t": 2000,
+      "ansage": "Vorgruppe weit voraus",
+      "text": "Lass die Vorgruppe ziehen und bleib bei Desmina.",
+      "bild": 6712,
+      "befehl": "Bleib bei Desmina."
+     },
+     {
+      "id": "bogen",
+      "t": 9592,
+      "ansage": "Bogen nach unten",
+      "text": "Folge Desmina in den großen Bogen nach unten.",
+      "bild": 14173,
+      "befehl": "Folge Desmina."
+     },
+     {
+      "id": "ziel",
+      "t": 16791,
+      "ansage": "Hoch zum Ausgang",
+      "text": "Bring Desmina nach rechts oben bis zum Ausgang.",
+      "bild": 20063,
+      "befehl": "Bring Desmina zum Ausgang."
+     }
+    ]
+   }
+  },
+  {
+   "id": "enervatoren",
+   "name": "Enervators töten",
+   "karten": [
+    "enervator",
+    "Tether Desmina"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null
+    },
+    "schritte": [
+     "start",
+     "bogen",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 12500,
+    "ausschnitt": [
+     -10500,
+     -300,
+     -2100,
+     1900
+    ],
+    "zeitachse": {
+     "start": 3000,
+     "raffung": [
+      {
+       "von": 0,
+       "bis": 4000,
+       "faktor": 2.5
+      },
+      {
+       "von": 6500,
+       "bis": 9500,
+       "faktor": 2.5
+      }
+     ]
+    },
+    "akteure": [
+     {
+      "id": "enervator_1",
+      "art": "add",
+      "text": "Enervator 1",
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "enervator_1"
+       }
+      ],
+      "legende": "Enervator",
+      "silhouette": "enervator"
+     },
+     {
+      "id": "enervator_2",
+      "art": "add",
+      "text": "Enervator 2",
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "enervator_2"
+       }
+      ],
+      "legende": "Enervator",
+      "silhouette": "enervator"
+     },
+     {
+      "id": "desmina",
+      "art": "verbuendet",
+      "text": "Desmina",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "e_desmina_1"
+       },
+       {
+        "t": 1200,
+        "ort": "e_desmina_2"
+       },
+       {
+        "t": 2400,
+        "ort": "e_desmina_3"
+       },
+       {
+        "t": 3600,
+        "ort": "e_desmina_4"
+       },
+       {
+        "t": 4000,
+        "ort": "e_desmina_5"
+       },
+       {
+        "t": 6000,
+        "ort": "e_desmina_6"
+       },
+       {
+        "t": 6900,
+        "ort": "e_desmina_7"
+       },
+       {
+        "t": 7500,
+        "ort": "e_desmina_8"
+       },
+       {
+        "t": 7900,
+        "ort": "e_desmina_9"
+       },
+       {
+        "t": 8700,
+        "ort": "e_desmina_10"
+       },
+       {
+        "t": 9500,
+        "ort": "e_desmina_11"
+       },
+       {
+        "t": 11500,
+        "ort": "e_desmina_12"
+       },
+       {
+        "t": 12500,
+        "ort": "e_desmina_13"
+       }
+      ]
+     },
+     {
+      "id": "vorgruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "e_vorgruppe_1"
+       },
+       {
+        "t": 1200,
+        "ort": "e_vorgruppe_2"
+       },
+       {
+        "t": 2400,
+        "ort": "e_vorgruppe_3"
+       },
+       {
+        "t": 3600,
+        "ort": "e_vorgruppe_4"
+       },
+       {
+        "t": 4000,
+        "ort": "e_vorgruppe_5"
+       },
+       {
+        "t": 6000,
+        "ort": "e_vorgruppe_6"
+       },
+       {
+        "t": 6900,
+        "ort": "e_vorgruppe_7"
+       },
+       {
+        "t": 7500,
+        "ort": "e_vorgruppe_8"
+       },
+       {
+        "t": 7900,
+        "ort": "e_vorgruppe_9"
+       },
+       {
+        "t": 8700,
+        "ort": "e_vorgruppe_10",
+        "art": "flug"
+       },
+       {
+        "t": 9500,
+        "ort": "e_vorgruppe_11"
+       },
+       {
+        "t": 11500,
+        "ort": "e_vorgruppe_12"
+       },
+       {
+        "t": 12500,
+        "ort": "e_vorgruppe_13"
+       }
+      ],
+      "legende": "Vorgruppe"
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "e_du_1"
+       },
+       {
+        "t": 1200,
+        "ort": "e_du_2"
+       },
+       {
+        "t": 2400,
+        "ort": "e_du_3"
+       },
+       {
+        "t": 3600,
+        "ort": "e_du_4"
+       },
+       {
+        "t": 4000,
+        "ort": "e_du_5",
+        "art": "flug"
+       },
+       {
+        "t": 6000,
+        "ort": "e_du_6"
+       },
+       {
+        "t": 6900,
+        "ort": "e_du_7"
+       },
+       {
+        "t": 7500,
+        "ort": "e_du_8"
+       },
+       {
+        "t": 7900,
+        "ort": "e_du_9",
+        "art": "flug"
+       },
+       {
+        "t": 8700,
+        "ort": "e_du_10"
+       },
+       {
+        "t": 9500,
+        "ort": "e_du_11"
+       },
+       {
+        "t": 11500,
+        "ort": "e_du_12"
+       },
+       {
+        "t": 12500,
+        "ort": "e_du_13"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "kuppel",
+      "art": "kreis",
+      "mechanik": "kuppel",
+      "an": "desmina",
+      "von": 0,
+      "legende": "Kuppel",
+      "beleg": {
+       "quelle": "L1",
+       "satz": "Die Kuppel liegt den ganzen Weg um Desmina."
+      },
+      "anzahl": "keine"
+     },
+     {
+      "id": "ziel_1",
+      "art": "ziel",
+      "an": "enervator_1",
+      "von": 0,
+      "bis": 4000,
+      "beispiel": true
+     },
+     {
+      "id": "ziel_2",
+      "art": "ziel",
+      "an": "enervator_2",
+      "von": 6500,
+      "bis": 9500,
+      "beispiel": true
+     },
+     {
+      "id": "enervator_1_tot",
+      "art": "marke",
+      "symbol": "erledigt",
+      "mechanik": "enervator",
+      "an": "enervator_1",
+      "von": 5866,
+      "beispiel": true,
+      "legende": "Erledigt"
+     },
+     {
+      "id": "enervator_2_tot",
+      "art": "marke",
+      "symbol": "erledigt",
+      "mechanik": "enervator",
+      "an": "enervator_2",
+      "von": 11844,
+      "beispiel": true,
+      "legende": "Erledigt"
+     }
+    ],
+    "schritte": [
+     {
+      "id": "hin_1",
+      "t": 0,
+      "ansage": "Voraus zu Enervator 1",
+      "text": "Lauf mit der Vorgruppe sofort zum ersten Enervator.",
+      "bild": 3950,
+      "befehl": "Lauf zum ersten Enervator."
+     },
+     {
+      "id": "toeten_1",
+      "t": 4000,
+      "ansage": "Enervator 1 töten",
+      "text": "Töte ihn, lange bevor Desmina in seine Nähe kommt.",
+      "bild": 6100,
+      "befehl": "Töte den Enervator."
+     },
+     {
+      "id": "hin_2",
+      "t": 6500,
+      "ansage": "Weiter zu Enervator 2",
+      "text": "Lauf gleich weiter zum nächsten Enervator.",
+      "bild": 9000,
+      "befehl": "Lauf zum nächsten Enervator."
+     },
+     {
+      "id": "toeten_2",
+      "t": 9500,
+      "ansage": "Enervator 2 töten",
+      "text": "Töte auch ihn, Desmina ist noch weit hinten.",
+      "bild": 12100,
+      "befehl": "Töte auch diesen Enervator."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bomber",
+   "name": "Bomber aufhalten",
+   "karten": [
+    "Bomb Hit",
+    "Bomb Hit Desmina"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "begleitung": null,
+     "heiler": null
+    },
+    "schritte": [
+     "start",
+     "bogen",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 7000,
+    "ausschnitt": [
+     -7800,
+     -150,
+     -5900,
+     1350
+    ],
+    "zeitachse": {
+     "start": 14600
+    },
+    "akteure": [
+     {
+      "id": "bomber",
+      "art": "add",
+      "text": "Bomber",
+      "beispiel": true,
+      "quelle": "L1",
+      "von": 63,
+      "bis": 5826,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bo_bomber_1"
+       },
+       {
+        "t": 1000,
+        "ort": "bo_bomber_1"
+       },
+       {
+        "t": 2300,
+        "ort": "bo_bomber_2"
+       }
+      ],
+      "legende": "Bomber",
+      "symbol": "bombe",
+      "breakbar": {
+       "von": 2300,
+       "bis": 5300,
+       "ende": 1,
+       "beleg": {
+        "quelle": "Q10",
+        "satz": "Bomber bekommen beim kurzen Laden eine Breakbar; wer sie bricht, stoppt die Explosion."
+       }
+      }
+     },
+     {
+      "id": "desmina",
+      "art": "verbuendet",
+      "text": "Desmina",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bo_desmina_1"
+       },
+       {
+        "t": 400,
+        "ort": "bo_desmina_2"
+       },
+       {
+        "t": 1400,
+        "ort": "bo_desmina_3"
+       },
+       {
+        "t": 2400,
+        "ort": "bo_desmina_4"
+       },
+       {
+        "t": 2900,
+        "ort": "bo_desmina_5"
+       },
+       {
+        "t": 5900,
+        "ort": "bo_desmina_6"
+       },
+       {
+        "t": 6400,
+        "ort": "bo_desmina_7"
+       },
+       {
+        "t": 7000,
+        "ort": "bo_desmina_8"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bo_du_1"
+       },
+       {
+        "t": 900,
+        "ort": "bo_du_2"
+       },
+       {
+        "t": 1900,
+        "ort": "bo_du_3"
+       },
+       {
+        "t": 2300,
+        "ort": "bo_du_4"
+       },
+       {
+        "t": 3700,
+        "ort": "bo_du_raus"
+       },
+       {
+        "t": 7000,
+        "ort": "bo_du_raus"
+       }
+      ],
+      "nur_in": [
+       "aegis"
+      ]
+     },
+     {
+      "id": "du_falsch",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bo_du_falsch_1"
+       },
+       {
+        "t": 900,
+        "ort": "bo_du_falsch_2"
+       },
+       {
+        "t": 1900,
+        "ort": "bo_du_falsch_3"
+       },
+       {
+        "t": 2900,
+        "ort": "bo_du_falsch_4"
+       },
+       {
+        "t": 3900,
+        "ort": "bo_du_falsch_5"
+       }
+      ],
+      "nur_in": [
+       "ohne"
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "kuppel",
+      "art": "kreis",
+      "mechanik": "kuppel",
+      "an": "desmina",
+      "von": 0,
+      "legende": "Kuppel",
+      "beleg": {
+       "quelle": "L1",
+       "satz": "Die Kuppel liegt den ganzen Weg um Desmina."
+      },
+      "anzahl": "keine"
+     },
+     {
+      "id": "bombe",
+      "art": "kreis",
+      "mechanik": "Bomb Hit",
+      "an": "bomber",
+      "von": 2300,
+      "legende": "Explosion"
+     },
+     {
+      "id": "treffer_desmina",
+      "art": "marke",
+      "symbol": "getroffen",
+      "farbe": "rot",
+      "legende": "Getroffen",
+      "mechanik": "Bomb Hit Desmina",
+      "an": "desmina",
+      "von": 5300,
+      "beispiel": true,
+      "nur_in": [
+       "ohne"
+      ]
+     },
+     {
+      "id": "treffer_du",
+      "art": "marke",
+      "symbol": "getroffen",
+      "farbe": "rot",
+      "legende": "Getroffen",
+      "mechanik": "Bomb Hit",
+      "an": "du_falsch",
+      "von": 5300,
+      "beispiel": true,
+      "nur_in": [
+       "ohne"
+      ]
+     },
+     {
+      "id": "aegis",
+      "art": "marke",
+      "symbol": "aegis",
+      "legende": "Aegis",
+      "mechanik": "Bomb Hit Desmina",
+      "an": "desmina",
+      "von": 3700,
+      "nur_in": [
+       "aegis"
+      ],
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Aegis auf Desmina blockt die Explosion des Bombers."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "kommt",
+      "t": 0,
+      "ansage": "Bomber vor Desmina",
+      "text": "Achte auf den Bomber, der vor Desmina erscheint.",
+      "bild": 1000,
+      "befehl": "Behalt den Bomber im Blick."
+     },
+     {
+      "id": "laedt",
+      "t": 2300,
+      "ansage": "Bomber lädt: raus da",
+      "text": "Lauf aus dem Kreis und gib Desmina Aegis.",
+      "bild": 3700,
+      "nur_in": [
+       "aegis"
+      ],
+      "befehl": "Lauf aus dem Kreis."
+     },
+     {
+      "id": "explosion",
+      "t": 4200,
+      "ansage": "Explosion nach 3 s",
+      "text": "Bleib draußen, mit Aegis blockt Desmina den Treffer.",
+      "bild": 5100,
+      "nur_in": [
+       "aegis"
+      ],
+      "befehl": "Bleib draußen."
+     },
+     {
+      "id": "niemand",
+      "t": 2300,
+      "ansage": "Niemand reagiert",
+      "text": "Lass den Bomber nie ungestört neben Desmina laden.",
+      "bild": 4200,
+      "nur_in": [
+       "ohne"
+      ],
+      "befehl": "Brich die Breakbar des Bombers."
+     },
+     {
+      "id": "getroffen",
+      "t": 5300,
+      "ansage": "Desmina getroffen",
+      "text": "Merk dir: Sie verliert ein Fünftel ihres Lebens.",
+      "bild": 5500,
+      "nur_in": [
+       "ohne"
+      ],
+      "befehl": "Heil Desmina sofort."
+     }
+    ],
+    "varianten": [
+     {
+      "id": "aegis",
+      "art": "richtig",
+      "name": "Aegis und raus"
+     },
+     {
+      "id": "ohne",
+      "art": "falsch",
+      "name": "Niemand reagiert"
+     }
+    ]
+   }
+  },
+  {
+   "id": "zeitbombe",
+   "name": "Zeitbombe ablegen",
+   "karten": [
+    "Stun Bomb",
+    "torrent"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "begleitung": null,
+     "heiler": null
+    },
+    "schritte": [
+     "start",
+     "bogen",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 7000,
+    "ausschnitt": [
+     -7700,
+     150,
+     -6650,
+     900
+    ],
+    "zeitachse": {
+     "start": 14866,
+     "raffung": [
+      {
+       "von": 3000,
+       "bis": 5000,
+       "faktor": 0.5
+      }
+     ]
+    },
+    "akteure": [
+     {
+      "id": "desmina",
+      "art": "verbuendet",
+      "text": "Desmina",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "z_desmina_1"
+       },
+       {
+        "t": 2700,
+        "ort": "z_desmina_2"
+       },
+       {
+        "t": 7000,
+        "ort": "z_desmina_3"
+       }
+      ]
+     },
+     {
+      "id": "mitspieler",
+      "art": "spieler",
+      "text": "Mitspieler",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "z_mitspieler_1"
+       },
+       {
+        "t": 1500,
+        "ort": "z_mitspieler_2"
+       },
+       {
+        "t": 3000,
+        "ort": "z_mitspieler_3"
+       },
+       {
+        "t": 5000,
+        "ort": "z_mitspieler_4"
+       },
+       {
+        "t": 7000,
+        "ort": "z_mitspieler_5"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "z_du_1"
+       },
+       {
+        "t": 1000,
+        "ort": "z_du_2"
+       },
+       {
+        "t": 2000,
+        "ort": "z_du_3"
+       },
+       {
+        "t": 3000,
+        "ort": "z_du_4"
+       },
+       {
+        "t": 4000,
+        "ort": "z_du_5"
+       },
+       {
+        "t": 5000,
+        "ort": "z_du_6"
+       },
+       {
+        "t": 7000,
+        "ort": "z_du_7"
+       }
+      ],
+      "nur_in": [
+       "weg"
+      ]
+     },
+     {
+      "id": "du_falsch",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "z_du_falsch_1"
+       },
+       {
+        "t": 1500,
+        "ort": "z_du_falsch_2"
+       },
+       {
+        "t": 3000,
+        "ort": "z_du_falsch_3"
+       },
+       {
+        "t": 7000,
+        "ort": "z_du_falsch_3"
+       }
+      ],
+      "nur_in": [
+       "drin"
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "kuppel",
+      "art": "kreis",
+      "mechanik": "kuppel",
+      "an": "desmina",
+      "von": 0,
+      "legende": "Kuppel",
+      "beleg": {
+       "quelle": "L1",
+       "satz": "Die Kuppel liegt den ganzen Weg um Desmina."
+      },
+      "anzahl": "keine"
+     },
+     {
+      "id": "bombe",
+      "art": "kreis",
+      "mechanik": "torrent",
+      "an": "du",
+      "von": 0,
+      "bis": 3000,
+      "legende": "Zeitbombe",
+      "nur_in": [
+       "weg"
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Der Kreis bleibt 3 s am Spieler."
+      }
+     },
+     {
+      "id": "liegt",
+      "art": "kreis",
+      "mechanik": "torrent",
+      "ort": "z_bombe",
+      "von": 3000,
+      "bis": 5000,
+      "nur_in": [
+       "weg"
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Danach liegt er 1 s am Boden."
+      },
+      "legende": "Zeitbombe liegt",
+      "boden": "warnung"
+     },
+     {
+      "id": "blitz",
+      "art": "kreis",
+      "mechanik": "torrent",
+      "ort": "z_bombe",
+      "von": 5000,
+      "bis": 6000,
+      "farbe": "gelb",
+      "legende": "Blitz",
+      "nur_in": [
+       "weg"
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Dann schlägt 1 s der Blitz ein."
+      },
+      "material": "blitz"
+     },
+     {
+      "id": "bombe_falsch",
+      "art": "kreis",
+      "mechanik": "torrent",
+      "an": "du_falsch",
+      "von": 0,
+      "bis": 3000,
+      "legende": "Zeitbombe",
+      "nur_in": [
+       "drin"
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Der Kreis bleibt 3 s am Spieler."
+      }
+     },
+     {
+      "id": "liegt_falsch",
+      "art": "kreis",
+      "mechanik": "torrent",
+      "ort": "z_du_falsch_3",
+      "von": 3000,
+      "bis": 5000,
+      "nur_in": [
+       "drin"
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Danach liegt er 1 s am Boden."
+      },
+      "legende": "Zeitbombe liegt",
+      "boden": "warnung"
+     },
+     {
+      "id": "blitz_falsch",
+      "art": "kreis",
+      "mechanik": "torrent",
+      "ort": "z_du_falsch_3",
+      "von": 5000,
+      "bis": 6000,
+      "farbe": "gelb",
+      "legende": "Blitz",
+      "nur_in": [
+       "drin"
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Dann schlägt 1 s der Blitz ein."
+      },
+      "material": "blitz"
+     },
+     {
+      "id": "betaeubt_du",
+      "art": "marke",
+      "symbol": "betaeubt",
+      "farbe": "rot",
+      "legende": "Betäubt",
+      "mechanik": "Stun Bomb",
+      "an": "du_falsch",
+      "von": 5000,
+      "beispiel": true,
+      "nur_in": [
+       "drin"
+      ]
+     },
+     {
+      "id": "betaeubt_mit",
+      "art": "marke",
+      "symbol": "betaeubt",
+      "farbe": "rot",
+      "legende": "Betäubt",
+      "mechanik": "Stun Bomb",
+      "an": "mitspieler",
+      "von": 5000,
+      "beispiel": true,
+      "nur_in": [
+       "drin"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "auf_dir",
+      "t": 0,
+      "ansage": "Zeitbombe auf dir",
+      "text": "Lauf mit der Bombe weg von der Gruppe.",
+      "bild": 2000,
+      "nur_in": [
+       "weg"
+      ],
+      "befehl": "Lauf von der Gruppe weg."
+     },
+     {
+      "id": "faellt",
+      "t": 3000,
+      "ansage": "Bombe fällt zu Boden",
+      "text": "Lauf sofort aus dem Kreis, er schlägt gleich ein.",
+      "bild": 4200,
+      "nur_in": [
+       "weg"
+      ],
+      "befehl": "Lauf aus dem Kreis."
+     },
+     {
+      "id": "blitz",
+      "t": 5000,
+      "ansage": "Blitz schlägt ein",
+      "text": "Bleib weg, bis der Blitz vorbei ist.",
+      "bild": 5300,
+      "nur_in": [
+       "weg"
+      ],
+      "befehl": "Bleib weg vom Kreis."
+     },
+     {
+      "id": "bleibt",
+      "t": 0,
+      "ansage": "Bombe bleibt in der Gruppe",
+      "text": "Trag die Bombe nie zu Desmina und der Gruppe.",
+      "bild": 2000,
+      "nur_in": [
+       "drin"
+      ],
+      "befehl": "Trag die Bombe weg von der Gruppe."
+     },
+     {
+      "id": "faellt_drin",
+      "t": 3000,
+      "ansage": "Bombe fällt in die Gruppe",
+      "text": "Merk dir: Sie liegt jetzt mitten zwischen euch.",
+      "bild": 4200,
+      "nur_in": [
+       "drin"
+      ],
+      "befehl": "Lauf mit der Bombe aus der Gruppe."
+     },
+     {
+      "id": "betaeubt",
+      "t": 5000,
+      "ansage": "Alle im Kreis betäubt",
+      "text": "Merk dir: Jeder im Kreis ist kurz betäubt.",
+      "bild": 5300,
+      "nur_in": [
+       "drin"
+      ],
+      "befehl": "Leg die Bombe weit weg ab."
+     }
+    ],
+    "varianten": [
+     {
+      "id": "weg",
+      "art": "richtig",
+      "name": "Weg von der Gruppe"
+     },
+     {
+      "id": "drin",
+      "art": "falsch",
+      "name": "In der Gruppe"
+     }
+    ]
+   }
+  },
+  {
+   "id": "wellen",
+   "name": "Wellen ausweichen",
+   "karten": [
+    "welle"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "bogen"
+    ]
+   },
+   "szene": {
+    "dauer": 8100,
+    "zeitachse": {
+     "start": 101300
+    },
+    "akteure": [
+     {
+      "id": "desmina",
+      "art": "verbuendet",
+      "text": "Desmina",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wl_des_2"
+       },
+       {
+        "t": 1800,
+        "ort": "wl_des_3"
+       },
+       {
+        "t": 3600,
+        "ort": "wl_des_4"
+       },
+       {
+        "t": 5400,
+        "ort": "wl_des_5"
+       },
+       {
+        "t": 8100,
+        "ort": "wl_des_6"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wl_du_2"
+       },
+       {
+        "t": 1800,
+        "ort": "wl_du_3"
+       },
+       {
+        "t": 3600,
+        "ort": "wl_du_4"
+       },
+       {
+        "t": 5400,
+        "ort": "wl_du_5"
+       },
+       {
+        "t": 8100,
+        "ort": "wl_du_6"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "kuppel",
+      "art": "kreis",
+      "mechanik": "kuppel",
+      "an": "desmina",
+      "von": 0,
+      "legende": "Kuppel",
+      "anzahl": "keine",
+      "beleg": {
+       "quelle": "L1",
+       "satz": "Die Kuppel liegt den ganzen Weg um Desmina."
+      }
+     },
+     {
+      "id": "wand",
+      "art": "rechteck",
+      "mechanik": "welle",
+      "ort": "wl_wand_1",
+      "nach": "wl_wand_2",
+      "von": 900,
+      "bis": 8100,
+      "richtung": 67,
+      "rechteck": [
+       160,
+       390
+      ],
+      "beleg": {
+       "quelle": "L1",
+       "satz": "Replay: Wand läuft 57 je Sekunde; Rechteck 160 x 390 wie Elite Insights."
+      },
+      "farbe": "orange"
+     },
+     {
+      "id": "ziel_sicher",
+      "art": "ziel",
+      "ort": "wl_du_4",
+      "von": 0,
+      "bis": 3600,
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "kommt",
+      "t": 0,
+      "ansage": "Welle kommt",
+      "text": "Behalt die Welle im Blick, sie läuft quer über den Weg.",
+      "bild": 1400,
+      "befehl": "Behalt die Welle im Blick."
+     },
+     {
+      "id": "vorbei",
+      "t": 1800,
+      "ansage": "Seitlich vor ihr vorbei",
+      "text": "Lauf mit Desmina seitlich vor der Welle vorbei, nie zu Fuß hindurch.",
+      "bild": 2200,
+      "befehl": "Lauf seitlich vor der Welle vorbei."
+     },
+     {
+      "id": "weiter",
+      "t": 4500,
+      "ansage": "Welle hinter euch",
+      "text": "Folg Desmina weiter, die Welle zieht hinter euch durch.",
+      "befehl": "Folge Desmina weiter."
+     }
+    ],
+    "ausschnitt": [
+     -250,
+     -5000,
+     2150,
+     -3600
+    ]
+   }
+  },
+  {
+   "id": "risse",
+   "name": "Risse schließen",
+   "karten": [
+    "risse"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null
+    },
+    "schritte": [
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 7500,
+    "zeitachse": {
+     "start": 96900
+    },
+    "akteure": [
+     {
+      "id": "riss_1",
+      "art": "objekt",
+      "symbol": "wirbel",
+      "text": "Riss",
+      "legende": "Riss",
+      "farbe": "lila",
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rs_riss_1"
+       }
+      ],
+      "groesse": "gross"
+     },
+     {
+      "id": "riss_2",
+      "art": "objekt",
+      "symbol": "wirbel",
+      "text": "Riss",
+      "legende": "Riss",
+      "farbe": "lila",
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rs_riss_2"
+       }
+      ],
+      "groesse": "gross"
+     },
+     {
+      "id": "desmina",
+      "art": "verbuendet",
+      "text": "Desmina",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rs_desmina_1"
+       },
+       {
+        "t": 1500,
+        "ort": "rs_desmina_2"
+       },
+       {
+        "t": 3000,
+        "ort": "rs_desmina_3"
+       },
+       {
+        "t": 4500,
+        "ort": "rs_desmina_4"
+       },
+       {
+        "t": 6000,
+        "ort": "rs_desmina_5"
+       },
+       {
+        "t": 7500,
+        "ort": "rs_desmina_6"
+       }
+      ]
+     },
+     {
+      "id": "mitspieler",
+      "art": "spieler",
+      "text": "Mitspieler",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rs_mit_1"
+       },
+       {
+        "t": 1500,
+        "ort": "rs_mit_2"
+       },
+       {
+        "t": 3000,
+        "ort": "rs_mit_3"
+       },
+       {
+        "t": 4500,
+        "ort": "rs_mit_4"
+       },
+       {
+        "t": 6000,
+        "ort": "rs_mit_5"
+       },
+       {
+        "t": 7500,
+        "ort": "rs_mit_6"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rs_du_1"
+       },
+       {
+        "t": 1500,
+        "ort": "rs_du_2"
+       },
+       {
+        "t": 3000,
+        "ort": "rs_du_3"
+       },
+       {
+        "t": 4500,
+        "ort": "rs_du_4"
+       },
+       {
+        "t": 6800,
+        "ort": "rs_du_riss"
+       },
+       {
+        "t": 7500,
+        "ort": "rs_du_riss"
+       }
+      ]
+     },
+     {
+      "id": "geist_1",
+      "art": "add",
+      "text": "Geister",
+      "legende": "Geister-Horde",
+      "silhouette": "geist",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rs_geist_1_1"
+       },
+       {
+        "t": 600,
+        "ort": "rs_geist_1_2"
+       },
+       {
+        "t": 2100,
+        "ort": "rs_geist_1_3"
+       }
+      ],
+      "bis": 3400,
+      "groesse": "klein"
+     },
+     {
+      "id": "geist_2",
+      "art": "add",
+      "text": "Geister",
+      "legende": "Geister-Horde",
+      "silhouette": "geist",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rs_geist_2_1"
+       },
+       {
+        "t": 1500,
+        "ort": "rs_geist_2_2"
+       },
+       {
+        "t": 3000,
+        "ort": "rs_geist_2_3"
+       },
+       {
+        "t": 4500,
+        "ort": "rs_geist_2_4"
+       },
+       {
+        "t": 6000,
+        "ort": "rs_geist_2_5"
+       },
+       {
+        "t": 7500,
+        "ort": "rs_geist_2_6"
+       }
+      ],
+      "groesse": "klein"
+     },
+     {
+      "id": "geist_3",
+      "art": "add",
+      "text": "Geister",
+      "legende": "Geister-Horde",
+      "silhouette": "geist",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 1500,
+        "ort": "rs_geist_3_1"
+       },
+       {
+        "t": 7400,
+        "ort": "rs_geist_3_2"
+       }
+      ],
+      "von": 1500,
+      "groesse": "klein"
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "ziel_riss",
+      "art": "ziel",
+      "an": "riss_1",
+      "von": 4500,
+      "bis": 7500,
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "riss",
+      "t": 0,
+      "bild": 700,
+      "ansage": "Riss am Weg",
+      "text": "Merk dir: Ein Riss am Weg zieht dich langsam zu sich.",
+      "befehl": "Achte auf Risse am Weg."
+     },
+     {
+      "id": "geister",
+      "t": 1500,
+      "bild": 3500,
+      "ansage": "Geister kommen",
+      "text": "Merk dir: Aus offenen Rissen kommen Geister und jagen die Gruppe.",
+      "befehl": "Halt die Geister von Desmina fern."
+     },
+     {
+      "id": "zerstoeren",
+      "t": 4500,
+      "bild": 7000,
+      "ansage": "Riss schließen",
+      "text": "Schließ den Riss schnell, sonst kommen immer neue Geister.",
+      "befehl": "Schließ den Riss mit vielen kleinen Treffern."
+     }
+    ],
+    "ausschnitt": [
+     -700,
+     -4650,
+     1900,
+     -2650
+    ]
+   }
+  }
+ ]
+}

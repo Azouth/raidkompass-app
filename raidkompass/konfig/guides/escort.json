@@ -1,0 +1,3967 @@
+{
+ "stand": 20,
+ "slug": "escort",
+ "trigger_ids": [
+  16253
+ ],
+ "nr": 1,
+ "sicherheit": "entwurf",
+ "einleitung": "Du bringst Glenna sicher durch fünf Türme zum Burghof und besiegst McLeod.",
+ "spielbuild": {
+  "build": 208039,
+  "datum": "2026-10-05",
+  "quelle": "L3",
+  "hinweis": "McLeod und Klone aus diesem Top-Log. Weg, Wargs und Türme auch aus einem normalen Log vom 2026-12-14."
+ },
+ "quellen": {
+  "Q1": {
+   "titel": "Hardstuck: Escort",
+   "url": "https://hardstuck.gg/gw2/guides/w3-stronghold-of-the-faithful/escort/",
+   "abruf": "2026-12-13"
+  },
+  "Q2": {
+   "titel": "GuildJen: Stronghold of the Faithful (Wing 3) Raid Guide",
+   "url": "https://guildjen.com/stronghold-of-the-faithful-wing-3-raid-guide/",
+   "datum": "2025-08-24",
+   "abruf": "2026-12-13"
+  },
+  "Q3": {
+   "titel": "Elite Insights: Escort.cs (Karte, Glenna-Start)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidWings/W3/Bosses/Escort.cs",
+   "abruf": "2026-12-12"
+  },
+  "Q4": {
+   "titel": "Elite Insights: Kartenbild Escort (Umriss, Türme)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/ParserHelpers/Images/LogImages.cs",
+   "abruf": "2026-12-12"
+  },
+  "Q5": {
+   "titel": "dps.report: Escort-Log, Orte der Klone und Wargs",
+   "url": "https://dps.report (Log ohne Link)",
+   "datum": "2026-10-05",
+   "abruf": "2026-12-12"
+  },
+  "Q6": {
+   "titel": "Areki Mirai: Escort Comprehensive Speedrun Guide (Video)",
+   "url": "https://www.youtube.com/watch?v=qfR-D7Ps5Fo",
+   "datum": "2026-01-13",
+   "abruf": "2026-12-13"
+  },
+  "Q7": {
+   "titel": "Snow Crows: Siege the Stronghold",
+   "url": "https://snowcrows.com/guides/raids/stronghold-faithful/siege-the-stronghold",
+   "abruf": "2026-12-13"
+  },
+  "Q8": {
+   "titel": "Guild Wars 2 Wiki: Stronghold of the Faithful",
+   "url": "https://wiki.guildwars2.com/wiki/Stronghold_of_the_Faithful",
+   "abruf": "2026-12-12"
+  },
+  "Q9": {
+   "titel": "speedrun.com: Regeln Guild Wars 2",
+   "url": "https://www.speedrun.com/gw2/forums/57itz",
+   "abruf": "2026-12-13"
+  },
+  "L1": {
+   "titel": "Eigenes Log E7 der Messung: Weg der Gruppe",
+   "log": "guide-messung/escort.json logs E7",
+   "modus": "normal",
+   "datum": "2026-04-30",
+   "abruf": "2026-12-13"
+  },
+  "L2": {
+   "titel": "Messung Escort Normal: 9 eigene Logs, 1 Top-Log (Median)",
+   "log": "guide-messung/escort.json",
+   "modus": "normal",
+   "abruf": "2026-12-13"
+  },
+  "L4": {
+   "titel": "Messung Escort Normal, Phasen nur nach Top-Gruppen gemessen",
+   "log": "guide-messung/escort.json",
+   "modus": "normal",
+   "abruf": "2026-12-13"
+  },
+  "L3": {
+   "titel": "Top-Log Normal (2:56), nach Top-Gruppen gemessen",
+   "log": "dps.report (Log ohne Link)",
+   "modus": "normal",
+   "datum": "2026-10-05",
+   "abruf": "2026-12-13"
+  },
+  "Q10": {
+   "titel": "Guild Wars 2 Wiki (deutsch): Konfusion",
+   "url": "https://wiki-de.guildwars2.com/wiki/Konfusion",
+   "abruf": "2026-12-18"
+  },
+  "Q11": {
+   "titel": "Guild Wars 2 Wiki (deutsch): Massenunsichtbarkeit",
+   "url": "https://wiki-de.guildwars2.com/wiki/Massenunsichtbarkeit",
+   "abruf": "2026-12-18"
+  },
+  "L5": {
+   "titel": "Messung Szenen: 9 eigene Logs, Top-Log und 2 Replays",
+   "log": "guide-messung/escort-szenen.json",
+   "modus": "normal",
+   "abruf": "2026-12-20"
+  }
+ },
+ "begriffe": [
+  {
+   "wort": "Escort",
+   "erklaerung": "Ein Begleit-Kampf: Du bringst eine Figur sicher ans Ziel, statt nur einen Boss zu besiegen."
+  },
+  {
+   "wort": "Glenna",
+   "erklaerung": "Deine Begleiterin. Sie läuft den Weg zum Burghof und darf nicht sterben."
+  },
+  {
+   "wort": "Ley-Linie",
+   "erklaerung": "Eine leuchtende Bahn, über die du schnell zum nächsten Ort gleitest."
+  },
+  {
+   "wort": "Over Here",
+   "erklaerung": "Eine Spezialaktion: Glenna läuft zu dem Spieler, der sie ruft."
+  },
+  {
+   "wort": "Surveilled",
+   "erklaerung": "Ein Zähler über Glenna. Er sinkt, wenn niemand bei ihr ist."
+  },
+  {
+   "wort": "Warg",
+   "erklaerung": "Ein großer Hund, der Spieler nicht beachtet und direkt zu Glenna rennt. Erreicht er sie, tötet er sie mit ein bis zwei Bissen."
+  },
+  {
+   "wort": "Float",
+   "erklaerung": "Ein CC, der Gegner kurz schweben lässt. Gegen Wargs wirkt von allen CC nur Float."
+  },
+  {
+   "wort": "CC",
+   "erklaerung": "Crowd Control: Fähigkeiten, die Gegner kurz außer Gefecht setzen, etwa Betäuben oder Umwerfen."
+  },
+  {
+   "wort": "Portal",
+   "erklaerung": "Eine Mesmer-Fähigkeit: zwei verbundene Tore, durch die die Gruppe springt."
+  },
+  {
+   "wort": "Konfusion",
+   "erklaerung": "Ein Zustand, der dir Schaden macht, sobald du Fähigkeiten einsetzt."
+  },
+  {
+   "wort": "Klon",
+   "erklaerung": "Eine Kopie von McLeod. Er hat eigenes Leben und eine eigene Farbe."
+  },
+  {
+   "wort": "Minen",
+   "erklaerung": "Sprengfallen überall, mit weißem Außenkreis und rotem Innenkreis. Erst wenn jemand im weißen Kreis steht, kannst du sie treffen. Der rote Kreis tötet dich und Glenna sofort. Sie kommen wieder."
+  },
+  {
+   "wort": "Mörser",
+   "erklaerung": "Geschütze auf den Türmen. Wo ihr Schuss landet, erscheint vorher ein lila Kreis am Boden."
+  },
+  {
+   "wort": "Turm-Team",
+   "erklaerung": "Die Spieler, die gemeinsam die Türme erobern."
+  },
+  {
+   "wort": "White Mantle Seeker",
+   "erklaerung": "Gegner, die kommen, wenn Glennas Zähler leer ist. Fünf davon töten sie schnell."
+  }
+ ],
+ "arena": {
+  "gelaende": {
+   "art": "prozedural",
+   "stil": "wiese",
+               "umgebung": "moos"
+  },
+  "rechteck": [
+   -6081.86,
+   13624.72,
+   8956.86,
+   23099.28
+  ],
+  "drehung": 0,
+  "r": 7520,
+  "r_quelle": "Q3",
+  "legende": "Norden ist oben, ihr startet rechts oben bei Glenna. Der Weg führt über die Zugbrücke und dann oben zu den Türmen. Unten links: der Burghof vergrößert.",
+  "formen": [
+   {
+    "art": "vieleck",
+    "ebene": "boden",
+    "punkte": [
+     {
+      "x": 3868,
+      "y": 14175
+     },
+     {
+      "x": 4018,
+      "y": 14125
+     },
+     {
+      "x": 4168,
+      "y": 14225
+     },
+     {
+      "x": 4118,
+      "y": 14525
+     },
+     {
+      "x": 4218,
+      "y": 14825
+     },
+     {
+      "x": 4518,
+      "y": 15425
+     },
+     {
+      "x": 4918,
+      "y": 15825
+     },
+     {
+      "x": 5318,
+      "y": 15675
+     },
+     {
+      "x": 5418,
+      "y": 15725
+     },
+     {
+      "x": 5468,
+      "y": 15925
+     },
+     {
+      "x": 5618,
+      "y": 15925
+     },
+     {
+      "x": 6668,
+      "y": 15225
+     },
+     {
+      "x": 7268,
+      "y": 15275
+     },
+     {
+      "x": 7618,
+      "y": 15625
+     },
+     {
+      "x": 7668,
+      "y": 16025
+     },
+     {
+      "x": 7368,
+      "y": 16575
+     },
+     {
+      "x": 7268,
+      "y": 17325
+     },
+     {
+      "x": 7268,
+      "y": 17525
+     },
+     {
+      "x": 7468,
+      "y": 17575
+     },
+     {
+      "x": 7418,
+      "y": 17975
+     },
+     {
+      "x": 7368,
+      "y": 18075
+     },
+     {
+      "x": 7168,
+      "y": 18075
+     },
+     {
+      "x": 7118,
+      "y": 18525
+     },
+     {
+      "x": 6918,
+      "y": 18525
+     },
+     {
+      "x": 6668,
+      "y": 19775
+     },
+     {
+      "x": 7418,
+      "y": 19775
+     },
+     {
+      "x": 7768,
+      "y": 19675
+     },
+     {
+      "x": 7818,
+      "y": 19525
+     },
+     {
+      "x": 7918,
+      "y": 19525
+     },
+     {
+      "x": 8168,
+      "y": 19575
+     },
+     {
+      "x": 8168,
+      "y": 19925
+     },
+     {
+      "x": 6668,
+      "y": 19925
+     },
+     {
+      "x": 6668,
+      "y": 20375
+     },
+     {
+      "x": 6818,
+      "y": 20575
+     },
+     {
+      "x": 7418,
+      "y": 20575
+     },
+     {
+      "x": 7668,
+      "y": 21025
+     },
+     {
+      "x": 8018,
+      "y": 21125
+     },
+     {
+      "x": 8168,
+      "y": 21125
+     },
+     {
+      "x": 8168,
+      "y": 20775
+     },
+     {
+      "x": 8918,
+      "y": 20775
+     },
+     {
+      "x": 8918,
+      "y": 23075
+     },
+     {
+      "x": 8168,
+      "y": 23075
+     },
+     {
+      "x": 8168,
+      "y": 22625
+     },
+     {
+      "x": 7818,
+      "y": 22425
+     },
+     {
+      "x": 7618,
+      "y": 22425
+     },
+     {
+      "x": 7318,
+      "y": 22725
+     },
+     {
+      "x": 6768,
+      "y": 22725
+     },
+     {
+      "x": 5968,
+      "y": 21625
+     },
+     {
+      "x": 5568,
+      "y": 20425
+     },
+     {
+      "x": 5868,
+      "y": 20125
+     },
+     {
+      "x": 5918,
+      "y": 19825
+     },
+     {
+      "x": 5818,
+      "y": 19675
+     },
+     {
+      "x": 6118,
+      "y": 19575
+     },
+     {
+      "x": 6268,
+      "y": 18625
+     },
+     {
+      "x": 6418,
+      "y": 18225
+     },
+     {
+      "x": 6368,
+      "y": 17975
+     },
+     {
+      "x": 6218,
+      "y": 17825
+     },
+     {
+      "x": 6118,
+      "y": 17925
+     },
+     {
+      "x": 6118,
+      "y": 18125
+     },
+     {
+      "x": 5968,
+      "y": 18125
+     },
+     {
+      "x": 5968,
+      "y": 18725
+     },
+     {
+      "x": 5868,
+      "y": 18825
+     },
+     {
+      "x": 5868,
+      "y": 19275
+     },
+     {
+      "x": 6068,
+      "y": 19525
+     },
+     {
+      "x": 5768,
+      "y": 19625
+     },
+     {
+      "x": 5618,
+      "y": 19475
+     },
+     {
+      "x": 5418,
+      "y": 20125
+     },
+     {
+      "x": 5168,
+      "y": 20125
+     },
+     {
+      "x": 4818,
+      "y": 19975
+     },
+     {
+      "x": 4618,
+      "y": 20075
+     },
+     {
+      "x": 4618,
+      "y": 20325
+     },
+     {
+      "x": 4818,
+      "y": 20525
+     },
+     {
+      "x": 5018,
+      "y": 20575
+     },
+     {
+      "x": 5018,
+      "y": 21125
+     },
+     {
+      "x": 4818,
+      "y": 21325
+     },
+     {
+      "x": 4468,
+      "y": 21325
+     },
+     {
+      "x": 4318,
+      "y": 21225
+     },
+     {
+      "x": 3968,
+      "y": 21275
+     },
+     {
+      "x": 3818,
+      "y": 21225
+     },
+     {
+      "x": 3568,
+      "y": 20925
+     },
+     {
+      "x": 3168,
+      "y": 20925
+     },
+     {
+      "x": 2918,
+      "y": 21125
+     },
+     {
+      "x": 2868,
+      "y": 21275
+     },
+     {
+      "x": 2518,
+      "y": 21375
+     },
+     {
+      "x": 2218,
+      "y": 21625
+     },
+     {
+      "x": 1868,
+      "y": 22325
+     },
+     {
+      "x": 1668,
+      "y": 22525
+     },
+     {
+      "x": 168,
+      "y": 22575
+     },
+     {
+      "x": -32,
+      "y": 22425
+     },
+     {
+      "x": -282,
+      "y": 22425
+     },
+     {
+      "x": -632,
+      "y": 22725
+     },
+     {
+      "x": -782,
+      "y": 22725
+     },
+     {
+      "x": -1232,
+      "y": 22325
+     },
+     {
+      "x": -1482,
+      "y": 22325
+     },
+     {
+      "x": -1732,
+      "y": 22475
+     },
+     {
+      "x": -2232,
+      "y": 22475
+     },
+     {
+      "x": -2832,
+      "y": 22125
+     },
+     {
+      "x": -3532,
+      "y": 21975
+     },
+     {
+      "x": -3682,
+      "y": 21775
+     },
+     {
+      "x": -3832,
+      "y": 21725
+     },
+     {
+      "x": -3832,
+      "y": 21575
+     },
+     {
+      "x": -4332,
+      "y": 20675
+     },
+     {
+      "x": -4632,
+      "y": 19825
+     },
+     {
+      "x": -4632,
+      "y": 19375
+     },
+     {
+      "x": -4332,
+      "y": 18775
+     },
+     {
+      "x": -4032,
+      "y": 18525
+     },
+     {
+      "x": -3632,
+      "y": 18675
+     },
+     {
+      "x": -3282,
+      "y": 18375
+     },
+     {
+      "x": -3282,
+      "y": 17675
+     },
+     {
+      "x": -3932,
+      "y": 17675
+     },
+     {
+      "x": -4132,
+      "y": 17675
+     },
+     {
+      "x": -4032,
+      "y": 17975
+     },
+     {
+      "x": -4282,
+      "y": 18325
+     },
+     {
+      "x": -4732,
+      "y": 18275
+     },
+     {
+      "x": -4882,
+      "y": 17975
+     },
+     {
+      "x": -5482,
+      "y": 17975
+     },
+     {
+      "x": -5482,
+      "y": 16925
+     },
+     {
+      "x": -5082,
+      "y": 16725
+     },
+     {
+      "x": -5082,
+      "y": 16575
+     },
+     {
+      "x": -5482,
+      "y": 16575
+     },
+     {
+      "x": -5432,
+      "y": 16075
+     },
+     {
+      "x": -5132,
+      "y": 16075
+     },
+     {
+      "x": -5132,
+      "y": 14925
+     },
+     {
+      "x": -3432,
+      "y": 15025
+     },
+     {
+      "x": -3432,
+      "y": 14875
+     },
+     {
+      "x": -2582,
+      "y": 14875
+     },
+     {
+      "x": -2482,
+      "y": 14925
+     },
+     {
+      "x": -2482,
+      "y": 15925
+     },
+     {
+      "x": -1082,
+      "y": 15925
+     },
+     {
+      "x": -1082,
+      "y": 15075
+     },
+     {
+      "x": -582,
+      "y": 15075
+     },
+     {
+      "x": -532,
+      "y": 15925
+     },
+     {
+      "x": 718,
+      "y": 15925
+     },
+     {
+      "x": 718,
+      "y": 18225
+     },
+     {
+      "x": 68,
+      "y": 18225
+     },
+     {
+      "x": 68,
+      "y": 19675
+     },
+     {
+      "x": 718,
+      "y": 19675
+     },
+     {
+      "x": 1168,
+      "y": 20025
+     },
+     {
+      "x": 1518,
+      "y": 19925
+     },
+     {
+      "x": 2018,
+      "y": 20225
+     },
+     {
+      "x": 2068,
+      "y": 20625
+     },
+     {
+      "x": 2268,
+      "y": 20625
+     },
+     {
+      "x": 2818,
+      "y": 19925
+     },
+     {
+      "x": 3018,
+      "y": 19925
+     },
+     {
+      "x": 3118,
+      "y": 20125
+     },
+     {
+      "x": 3368,
+      "y": 20275
+     },
+     {
+      "x": 3618,
+      "y": 20275
+     },
+     {
+      "x": 4018,
+      "y": 19875
+     },
+     {
+      "x": 3968,
+      "y": 19725
+     },
+     {
+      "x": 3718,
+      "y": 19675
+     },
+     {
+      "x": 3718,
+      "y": 19425
+     },
+     {
+      "x": 4218,
+      "y": 17625
+     },
+     {
+      "x": 4268,
+      "y": 17525
+     },
+     {
+      "x": 4718,
+      "y": 17625
+     },
+     {
+      "x": 5018,
+      "y": 17225
+     },
+     {
+      "x": 5218,
+      "y": 16675
+     },
+     {
+      "x": 5168,
+      "y": 16275
+     },
+     {
+      "x": 4968,
+      "y": 16175
+     },
+     {
+      "x": 4768,
+      "y": 15925
+     },
+     {
+      "x": 4618,
+      "y": 15925
+     },
+     {
+      "x": 4418,
+      "y": 16175
+     },
+     {
+      "x": 4168,
+      "y": 16075
+     },
+     {
+      "x": 4268,
+      "y": 15525
+     },
+     {
+      "x": 3868,
+      "y": 15325
+     },
+     {
+      "x": 3568,
+      "y": 15325
+     },
+     {
+      "x": 3318,
+      "y": 15525
+     },
+     {
+      "x": 3368,
+      "y": 15925
+     },
+     {
+      "x": 4118,
+      "y": 16625
+     },
+     {
+      "x": 4168,
+      "y": 17225
+     },
+     {
+      "x": 3918,
+      "y": 17575
+     },
+     {
+      "x": 3518,
+      "y": 17775
+     },
+     {
+      "x": 3618,
+      "y": 18275
+     },
+     {
+      "x": 3218,
+      "y": 18525
+     },
+     {
+      "x": 3168,
+      "y": 18975
+     },
+     {
+      "x": 2918,
+      "y": 19225
+     },
+     {
+      "x": 2668,
+      "y": 19325
+     },
+     {
+      "x": 2318,
+      "y": 19325
+     },
+     {
+      "x": 2018,
+      "y": 19025
+     },
+     {
+      "x": 1818,
+      "y": 19025
+     },
+     {
+      "x": 1718,
+      "y": 19125
+     },
+     {
+      "x": 1718,
+      "y": 19575
+     },
+     {
+      "x": 1818,
+      "y": 19625
+     },
+     {
+      "x": 1818,
+      "y": 19875
+     },
+     {
+      "x": 1718,
+      "y": 19875
+     },
+     {
+      "x": 1668,
+      "y": 19975
+     },
+     {
+      "x": 1518,
+      "y": 19875
+     },
+     {
+      "x": 1468,
+      "y": 19575
+     },
+     {
+      "x": 1068,
+      "y": 19275
+     },
+     {
+      "x": 1068,
+      "y": 19025
+     },
+     {
+      "x": 1218,
+      "y": 18925
+     },
+     {
+      "x": 1268,
+      "y": 18675
+     },
+     {
+      "x": 1068,
+      "y": 18575
+     },
+     {
+      "x": 918,
+      "y": 18325
+     },
+     {
+      "x": 1068,
+      "y": 18175
+     },
+     {
+      "x": 1368,
+      "y": 18175
+     },
+     {
+      "x": 1368,
+      "y": 18275
+     },
+     {
+      "x": 1668,
+      "y": 18525
+     },
+     {
+      "x": 1968,
+      "y": 18475
+     },
+     {
+      "x": 2018,
+      "y": 18025
+     },
+     {
+      "x": 1618,
+      "y": 17625
+     },
+     {
+      "x": 1618,
+      "y": 17175
+     },
+     {
+      "x": 1868,
+      "y": 17125
+     },
+     {
+      "x": 2168,
+      "y": 17475
+     },
+     {
+      "x": 2318,
+      "y": 17525
+     },
+     {
+      "x": 2618,
+      "y": 17525
+     },
+     {
+      "x": 2718,
+      "y": 17375
+     },
+     {
+      "x": 2668,
+      "y": 16725
+     },
+     {
+      "x": 2568,
+      "y": 16525
+     },
+     {
+      "x": 2318,
+      "y": 16175
+     },
+     {
+      "x": 1968,
+      "y": 16125
+     },
+     {
+      "x": 1868,
+      "y": 15775
+     },
+     {
+      "x": 1918,
+      "y": 15325
+     },
+     {
+      "x": 2318,
+      "y": 14425
+     },
+     {
+      "x": 2418,
+      "y": 14325
+     },
+     {
+      "x": 2568,
+      "y": 14325
+     },
+     {
+      "x": 2768,
+      "y": 14575
+     },
+     {
+      "x": 3218,
+      "y": 14675
+     }
+    ],
+    "quelle": "Q4",
+    "material": "stein",
+    "rand": "kante"
+   },
+   {
+    "art": "weg",
+    "legende": "Glennas Weg",
+    "titel": "Glennas Weg",
+    "punkte": [
+     {
+      "x": 9093,
+      "y": 21477
+     },
+     {
+      "x": 7969,
+      "y": 20661
+     },
+     {
+      "x": 6912,
+      "y": 20434
+     },
+     {
+      "x": 6401,
+      "y": 19884
+     },
+     {
+      "x": 6803,
+      "y": 17750
+     },
+     {
+      "x": 6709,
+      "y": 17016
+     },
+     {
+      "x": 6143,
+      "y": 16997
+     },
+     {
+      "x": 5172,
+      "y": 18072
+     },
+     {
+      "x": 4733,
+      "y": 19802
+     },
+     {
+      "x": 4852,
+      "y": 20752
+     },
+     {
+      "x": 3117,
+      "y": 21040
+     },
+     {
+      "x": 1701,
+      "y": 21696
+     },
+     {
+      "x": 1430,
+      "y": 21195
+     },
+     {
+      "x": -450,
+      "y": 21680
+     },
+     {
+      "x": -649,
+      "y": 21333
+     },
+     {
+      "x": -1023,
+      "y": 21250
+     },
+     {
+      "x": -1686,
+      "y": 21549
+     },
+     {
+      "x": -2717,
+      "y": 21227
+     },
+     {
+      "x": -3103,
+      "y": 20074
+     },
+     {
+      "x": -2968,
+      "y": 19626
+     },
+     {
+      "x": -2473,
+      "y": 19050
+     },
+     {
+      "x": -866,
+      "y": 18978
+     },
+     {
+      "x": -699,
+      "y": 18097
+     },
+     {
+      "x": -891,
+      "y": 17298
+     },
+     {
+      "x": -2511,
+      "y": 17064
+     },
+     {
+      "x": -2811,
+      "y": 16778
+     },
+     {
+      "x": -3805,
+      "y": 15559
+     }
+    ],
+    "breite": 260,
+    "quelle": "L5"
+   },
+   {
+    "art": "einschub",
+    "titel": "Burghof (McLeod)",
+    "mitte": "mcleod_gruppe",
+    "r": 500,
+    "ecke": "unten_links",
+    "quelle": "geschaetzt"
+   }
+  ],
+  "objekte": [
+   {
+    "art": "objekt",
+    "ort": "turm_1",
+    "symbol": "turm",
+    "nummer": "1",
+    "legende": "Turm",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "ort": "turm_2",
+    "symbol": "turm",
+    "nummer": "2",
+    "legende": "Turm",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "ort": "turm_3",
+    "symbol": "turm",
+    "nummer": "3",
+    "legende": "Turm",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "ort": "turm_4",
+    "symbol": "turm",
+    "nummer": "4",
+    "legende": "Turm",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "ort": "turm_5",
+    "symbol": "turm",
+    "nummer": "5",
+    "legende": "Turm",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "ort": "mine_01",
+    "symbol": "mine",
+    "legende": "Mine",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "ort": "mine_02",
+    "symbol": "mine",
+    "legende": "Mine",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "ort": "mine_03",
+    "symbol": "mine",
+    "legende": "Mine",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "ort": "mine_04",
+    "symbol": "mine",
+    "legende": "Mine",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "ort": "mine_05",
+    "symbol": "mine",
+    "legende": "Mine",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "ort": "mine_06",
+    "symbol": "mine",
+    "legende": "Mine",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "ort": "mine_07",
+    "symbol": "mine",
+    "legende": "Mine",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "ort": "mine_08",
+    "symbol": "mine",
+    "legende": "Mine",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "ort": "mine_09",
+    "symbol": "mine",
+    "legende": "Mine",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "ort": "mine_10",
+    "symbol": "mine",
+    "legende": "Mine",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "ort": "mine_11",
+    "symbol": "mine",
+    "legende": "Mine",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "ort": "mine_12",
+    "symbol": "mine",
+    "legende": "Mine",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "ort": "mine_13",
+    "symbol": "mine",
+    "legende": "Mine",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "ort": "mine_14",
+    "symbol": "mine",
+    "legende": "Mine",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "ort": "mine_15",
+    "symbol": "mine",
+    "legende": "Mine",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "ort": "mine_16",
+    "symbol": "mine",
+    "legende": "Mine",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "ort": "mine_17",
+    "symbol": "mine",
+    "legende": "Mine",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "ort": "mine_18",
+    "symbol": "mine",
+    "legende": "Mine",
+    "rang": "neben"
+   }
+  ],
+  "orte": {
+   "mc_klon_rot": {
+    "x": -3380,
+    "y": 16330,
+    "quelle": "L5",
+    "messung": "mcleod/orte/klon_rot"
+   },
+   "mc_klon_weiss": {
+    "x": -3929,
+    "y": 16803,
+    "quelle": "L5",
+    "messung": "mcleod/orte/klon_weiss"
+   },
+   "mine_18": {
+    "x": -3899,
+    "y": 19518,
+    "quelle": "L5",
+    "messung": "minen/orte/mine_18"
+   },
+   "mine_17": {
+    "x": -4004,
+    "y": 19907,
+    "quelle": "L5",
+    "messung": "minen/orte/mine_17"
+   },
+   "mine_16": {
+    "x": -3671,
+    "y": 20750,
+    "quelle": "L5",
+    "messung": "minen/orte/mine_16"
+   },
+   "mine_15": {
+    "x": -3372,
+    "y": 21085,
+    "quelle": "L5",
+    "messung": "minen/orte/mine_15"
+   },
+   "mine_14": {
+    "x": -2661,
+    "y": 21646,
+    "quelle": "L5",
+    "messung": "minen/orte/mine_14"
+   },
+   "mine_13": {
+    "x": -1397,
+    "y": 18769,
+    "quelle": "L5",
+    "messung": "minen/orte/mine_13"
+   },
+   "mine_12": {
+    "x": -983,
+    "y": 18724,
+    "quelle": "L5",
+    "messung": "minen/orte/mine_12"
+   },
+   "mine_11": {
+    "x": -553,
+    "y": 18530,
+    "quelle": "L5",
+    "messung": "minen/orte/mine_11"
+   },
+   "mine_10": {
+    "x": -503,
+    "y": 17108,
+    "quelle": "L5",
+    "messung": "minen/orte/mine_10"
+   },
+   "mine_09": {
+    "x": -477,
+    "y": 17547,
+    "quelle": "L5",
+    "messung": "minen/orte/mine_09"
+   },
+   "mine_08": {
+    "x": 437,
+    "y": 21640,
+    "quelle": "L5",
+    "messung": "minen/orte/mine_08"
+   },
+   "mine_07": {
+    "x": 869,
+    "y": 21600,
+    "quelle": "L5",
+    "messung": "minen/orte/mine_07"
+   },
+   "mine_06": {
+    "x": 1279,
+    "y": 21834,
+    "quelle": "L5",
+    "messung": "minen/orte/mine_06"
+   },
+   "mine_05": {
+    "x": 5062,
+    "y": 17732,
+    "quelle": "L5",
+    "messung": "minen/orte/mine_05"
+   },
+   "mine_04": {
+    "x": 5429,
+    "y": 17841,
+    "quelle": "L5",
+    "messung": "minen/orte/mine_04"
+   },
+   "mine_03": {
+    "x": 4184,
+    "y": 20484,
+    "quelle": "L5",
+    "messung": "minen/orte/mine_03"
+   },
+   "mine_02": {
+    "x": 3093,
+    "y": 20614,
+    "quelle": "L5",
+    "messung": "minen/orte/mine_02"
+   },
+   "mine_01": {
+    "x": 2146,
+    "y": 21330,
+    "quelle": "L5",
+    "messung": "minen/orte/mine_01"
+   },
+   "mitte": {
+    "x": 1437.5,
+    "y": 18362,
+    "quelle": "Q3"
+   },
+   "glenna_start": {
+    "x": 9093,
+    "y": 21477,
+    "quelle": "Q3"
+   },
+   "tor": {
+    "x": 6173,
+    "y": 16604,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "turm_1": {
+    "x": 1666,
+    "y": 20494,
+    "quelle": "Q4"
+   },
+   "turm_2": {
+    "x": 14,
+    "y": 20766,
+    "quelle": "Q4"
+   },
+   "turm_3": {
+    "x": -2338,
+    "y": 20705,
+    "quelle": "Q4"
+   },
+   "turm_4": {
+    "x": -1552,
+    "y": 18012,
+    "quelle": "Q4"
+   },
+   "turm_5": {
+    "x": -4485,
+    "y": 17946,
+    "quelle": "Q4"
+   },
+   "weg_turm": {
+    "x": 2372,
+    "y": 20686,
+    "quelle": "geschaetzt"
+   },
+   "warg_hinten": {
+    "x": 4884,
+    "y": 18279,
+    "quelle": "Q5"
+   },
+   "warg_vorn": {
+    "x": -2300,
+    "y": 17150,
+    "quelle": "Q5"
+   },
+   "mcleod": {
+    "x": -3486,
+    "y": 16817,
+    "quelle": "L2",
+    "messung": "normal/alle/boss_start/McLeod the Silent"
+   },
+   "mcleod_gruppe": {
+    "x": -3559,
+    "y": 16584,
+    "quelle": "L4",
+    "messung": "normal/top/phasen/McLeod The Silent/gruppe"
+   },
+   "klon_weiss": {
+    "x": -3929,
+    "y": 16803,
+    "quelle": "Q5"
+   },
+   "klon_rot": {
+    "x": -3380,
+    "y": 16330,
+    "quelle": "Q5"
+   },
+   "zugbruecke": {
+    "x": 6530,
+    "y": 19110,
+    "quelle": "Q4"
+   },
+   "gl_a": {
+    "x": 1430,
+    "y": 21195,
+    "quelle": "L5",
+    "messung": "glenna/orte/gl_a"
+   },
+   "gl_b": {
+    "x": 803,
+    "y": 21357,
+    "quelle": "L5",
+    "messung": "glenna/orte/gl_b"
+   },
+   "gl_c": {
+    "x": 177,
+    "y": 21518,
+    "quelle": "L5",
+    "messung": "glenna/orte/gl_c"
+   },
+   "gl_du_a": {
+    "x": 1480,
+    "y": 21389,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "gl_du_b": {
+    "x": 843,
+    "y": 21512,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "gl_du_c": {
+    "x": 217,
+    "y": 21673,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "gl_du_turm": {
+    "x": 180,
+    "y": 20990,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "tu_gruppe_drin": {
+    "x": 1674,
+    "y": 20330,
+    "quelle": "L5",
+    "messung": "tuerme/orte/tu_gruppe_drin"
+   },
+   "tu_gruppe_weg": {
+    "x": 2373,
+    "y": 21201,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "tu_du_weg": {
+    "x": 2485,
+    "y": 21068,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "tu_du_drin": {
+    "x": 1560,
+    "y": 20440,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "tu_gruppe_rand": {
+    "x": 1956,
+    "y": 20997,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "tu_du_rand": {
+    "x": 2125,
+    "y": 20879,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "wa_ecke": {
+    "x": -3471,
+    "y": 17179,
+    "quelle": "L5",
+    "messung": "wargs/orte/wa_ecke"
+   },
+   "wa_ost": {
+    "x": -1087,
+    "y": 17188,
+    "quelle": "L5",
+    "messung": "wargs/orte/wa_ost"
+   },
+   "wa_halt": {
+    "x": -868,
+    "y": 17466,
+    "quelle": "L5",
+    "messung": "wargs/orte/wa_halt"
+   },
+   "wg_s": {
+    "x": -2727,
+    "y": 19292,
+    "quelle": "L5",
+    "messung": "wargs/orte/wg_s"
+   },
+   "wg_2": {
+    "x": -2678,
+    "y": 19224,
+    "quelle": "L5",
+    "messung": "wargs/orte/wg_2"
+   },
+   "wg_3": {
+    "x": -2254,
+    "y": 19015,
+    "quelle": "L5",
+    "messung": "wargs/orte/wg_3"
+   },
+   "wg_4": {
+    "x": -1519,
+    "y": 19053,
+    "quelle": "L5",
+    "messung": "wargs/orte/wg_4"
+   },
+   "wg_5": {
+    "x": -807,
+    "y": 18813,
+    "quelle": "L5",
+    "messung": "wargs/orte/wg_5"
+   },
+   "wg_6": {
+    "x": -701,
+    "y": 18123,
+    "quelle": "L5",
+    "messung": "wargs/orte/wg_6"
+   },
+   "wa_biss": {
+    "x": -950,
+    "y": 18150,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "wn_s": {
+    "x": -2787,
+    "y": 19552,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "wn_4": {
+    "x": -1579,
+    "y": 19313,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "wn_5": {
+    "x": -867,
+    "y": 19073,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "wn_6": {
+    "x": -470,
+    "y": 18200,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "wd_s": {
+    "x": -2877,
+    "y": 19292,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "wd_4": {
+    "x": -1669,
+    "y": 19053,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "wd_halt": {
+    "x": -600,
+    "y": 17520,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "mc_du_weiss": {
+    "x": -3817,
+    "y": 16737,
+    "quelle": "Q1",
+    "beispiel": true
+   }
+  },
+  "orientierung": {
+   "merkpunkte": [
+    {
+     "ort": "zugbruecke",
+     "text": "Zugbrücke",
+     "quelle": "Q4"
+    }
+   ]
+  }
+ },
+ "rollen": [
+  {
+   "id": "dps",
+   "name": "DPS",
+   "kurz": "Greif Gegner und McLeod an."
+  },
+  {
+   "id": "heiler",
+   "name": "Heiler",
+   "kurz": "Halt beide Gruppen am Leben."
+  },
+  {
+   "id": "glenna",
+   "name": "Glenna-Begleitung",
+   "kurz": "Bleib bei Glenna.",
+   "aufgabe": "over_here_cast",
+   "ueber": "dps"
+  },
+  {
+   "id": "turm",
+   "name": "Turm-Team",
+   "kurz": "Erobere die Türme.",
+   "ueber": "dps"
+  },
+  {
+   "id": "warg",
+   "name": "Warg-Jäger",
+   "kurz": "Töte die Wargs.",
+   "ueber": "dps"
+  },
+  {
+   "id": "portal",
+   "name": "Portal-Mesmer",
+   "kurz": "Setz Portale für das Turm-Team.",
+   "ueber": "dps"
+  }
+ ],
+ "modi": {
+  "normal": {
+   "enrage_s": null,
+   "quelle": "L3"
+  }
+ },
+ "sonderaufgaben": "Aufteilung: Vier bleiben bei Glenna, sechs erobern Türme, je Gruppe ein Heiler.",
+ "schritte": [
+  {
+   "id": "anfang",
+   "titel": "Anfang: Glenna zum Tor bringen",
+   "hp": "Start bis Turm 1",
+   "ei_phasen": [
+    "Escort"
+   ],
+   "mechaniken": [
+    "glenna",
+    "ueberwacht",
+    "OverHere.C",
+    "Bomb.H"
+   ],
+   "was": "Die Gruppe öffnet die Zugbrücke und geht durch die Höhle zu Turm 1.",
+   "szenen": {
+    "dps": {
+     "satz": "Lauf mit Glenna zum Tor, halt Gegner von ihr fern. Öffne die Zugbrücke über eine Ley-Linie. Heil dich in der Höhle an den Brunnen.",
+     "kurz": "Lauf mit Glenna zum Tor, halt Gegner fern, nutz die Brunnen.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": {
+        "x": 8850,
+        "y": 21470
+       },
+       "text": "Glenna geht zum Tor",
+       "silhouette": "humanoid",
+       "mechanik": "glenna",
+       "nach": "tor"
+      },
+      {
+       "art": "ziel",
+       "ort": "tor",
+       "text": "Tor"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": 7900,
+        "y": 20900
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib bei der Gruppe und heil gegen die Giftsporen in der Höhle.",
+     "kurz": "Bleib bei der Gruppe, heil gegen Giftsporen."
+    },
+    "glenna": {
+     "satz": "Bleib immer nah bei Glenna, damit ihr Zähler nicht auf 0 fällt. Nur du rufst sie mit Over Here zu dir.",
+     "kurz": "Bleib bei Glenna, nur du rufst sie.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": {
+        "x": 8850,
+        "y": 21470
+       },
+       "text": "Glenna geht zum Tor",
+       "silhouette": "humanoid",
+       "mechanik": "glenna",
+       "nach": "tor"
+      },
+      {
+       "art": "ziel",
+       "ort": "tor",
+       "text": "Tor"
+      },
+      {
+       "art": "objekt",
+       "symbol": "bombe",
+       "ort": {
+        "x": 9000,
+        "y": 20300
+       },
+       "text": "Bombe: Abstand",
+       "mechanik": "Bomb.H"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": 8500,
+        "y": 21000
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "turm": {
+     "satz": "Lauf mit der Gruppe zum ersten Turm, halt dich bereit.",
+     "kurz": "Lauf zum ersten Turm, halt dich bereit."
+    },
+    "warg": {
+     "satz": "Bleib zuerst bei Glenna. Der erste Warg kommt später vom Eingang hinter der Gruppe.",
+     "kurz": "Bleib bei Glenna, ein Warg kommt später von hinten."
+    },
+    "portal": {
+     "satz": "Lauf mit der Gruppe zum ersten Turm. Spar dein Portal für den Turm auf.",
+     "kurz": "Lauf zum ersten Turm, spar dein Portal."
+    }
+   },
+   "alles": {
+    "satz": "Gesamtansicht: Alle laufen mit Glenna zum Tor, die Glenna-Begleitung direkt neben ihr.",
+    "objekte": [
+     {
+      "art": "add",
+      "ort": {
+       "x": 8850,
+       "y": 21470
+      },
+      "text": "Glenna geht zum Tor",
+      "silhouette": "humanoid",
+      "mechanik": "glenna",
+      "nach": "tor"
+     },
+     {
+      "art": "ziel",
+      "ort": "tor",
+      "text": "Tor"
+     },
+     {
+      "art": "spieler",
+      "ort": {
+       "x": 7600,
+       "y": 19600
+      },
+      "text": "Glenna-Begleitung",
+      "beispiel": true
+     },
+     {
+      "art": "spieler",
+      "ort": {
+       "x": 7000,
+       "y": 18800
+      },
+      "text": "DPS und Heiler",
+      "beispiel": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "tuerme",
+   "titel": "Türme 1 bis 5 erobern",
+   "hp": "Turm 1 bis 5",
+   "ei_phasen": [
+    "Escort"
+   ],
+   "mechaniken": [
+    "turm",
+    "Shrd.H",
+    "Mine.H",
+    "warg",
+    "ueberwacht",
+    "OverHere.C"
+   ],
+   "was": "Glenna wartet am Turm, Mörser schießen, Minen liegen, zwei Wargs rennen los.",
+   "szenen": {
+    "dps": {
+     "satz": "Geh mit dem Turm-Team auf den Turm, stell dich in den Eroberungskreis. Zerstör Minen vom weißen Außenkreis aus, nie im roten Innenkreis.",
+     "kurz": "Geh in den Kreis, zerstör Minen vom weißen Außenkreis aus.",
+     "objekte": [
+      {
+       "art": "objekt",
+       "symbol": "turm",
+       "farbe": "rot",
+       "ort": "turm_1",
+       "text": "Turm 1",
+       "mechanik": "turm"
+      },
+      {
+       "art": "objekt",
+       "symbol": "turm",
+       "farbe": "rot",
+       "ort": "turm_2",
+       "text": "Turm 2",
+       "mechanik": "turm"
+      },
+      {
+       "art": "objekt",
+       "symbol": "turm",
+       "farbe": "rot",
+       "ort": "turm_3",
+       "text": "Turm 3",
+       "mechanik": "turm"
+      },
+      {
+       "art": "objekt",
+       "symbol": "turm",
+       "farbe": "rot",
+       "ort": "turm_4",
+       "text": "Turm 4",
+       "mechanik": "turm"
+      },
+      {
+       "art": "objekt",
+       "symbol": "turm",
+       "farbe": "rot",
+       "ort": "turm_5",
+       "text": "Turm 5",
+       "mechanik": "turm"
+      },
+      {
+       "art": "add",
+       "ort": "weg_turm",
+       "text": "Glenna wartet",
+       "silhouette": "humanoid",
+       "rang": "neben"
+      },
+      {
+       "art": "pfeil",
+       "von": "turm_1",
+       "nach": "turm_2",
+       "rang": "neben"
+      },
+      {
+       "art": "pfeil",
+       "von": "turm_2",
+       "nach": "turm_3",
+       "rang": "neben"
+      },
+      {
+       "art": "pfeil",
+       "von": "turm_3",
+       "nach": "turm_4",
+       "rang": "neben"
+      },
+      {
+       "art": "pfeil",
+       "von": "turm_4",
+       "nach": "turm_5",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "symbol": "mine",
+       "ort": {
+        "x": 900,
+        "y": 19700
+       },
+       "text": "Mine: Innenkreis tötet",
+       "begriff": "Minen"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": 1666,
+        "y": 20100
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Sprich ab: Ein Heiler geht mit dem Turm-Team, einer bleibt bei Glenna.",
+     "kurz": "Sprich ab, wer zum Turm geht und wer bei Glenna bleibt."
+    },
+    "glenna": {
+     "satz": "Bleib bei Glenna, während die anderen die Türme erobern. Schau auch nach hinten, denn Minen kommen wieder.",
+     "kurz": "Bleib bei Glenna, schau nach hinten auf neue Minen.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "weg_turm",
+       "text": "Glenna wartet",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "objekt",
+       "symbol": "mine",
+       "ort": {
+        "x": 900,
+        "y": 19700
+       },
+       "text": "Mine: Innenkreis tötet",
+       "begriff": "Minen"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": 2700,
+        "y": 20300
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "turm": {
+     "satz": "Stell dich in den Eroberungskreis: Stehen mehr Spieler als Gegner darin, gehört der Turm der Gruppe. Schieb Gegner mit Furcht oder Rückstoß hinaus.",
+     "kurz": "Steh im Kreis, schieb Gegner hinaus."
+    },
+    "warg": {
+     "satz": "Töte die Wargs, bevor sie Glenna erreichen. Brems sie mit Kühle, Verkrüppelung, Immobilisieren oder Float. Anderer CC wirkt nicht.",
+     "kurz": "Brems und töte Wargs, bevor sie Glenna erreichen.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "weg_turm",
+       "text": "Glenna",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "add",
+       "ort": "warg_hinten",
+       "text": "Warg hinten: rennt zu Glenna",
+       "silhouette": "bestie",
+       "farbe": "rot",
+       "mechanik": "warg",
+       "nach": "weg_turm"
+      },
+      {
+       "art": "add",
+       "ort": "warg_vorn",
+       "text": "Warg vorn: rennt zu Glenna",
+       "silhouette": "bestie",
+       "farbe": "rot",
+       "mechanik": "warg",
+       "nach": "weg_turm"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": 3600,
+        "y": 19300
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "portal": {
+     "satz": "Mach das Turm-Team unsichtbar und setz dein Portal auf den Turm. Mach danach Schaden mit.",
+     "kurz": "Mach alle unsichtbar, setz das Portal auf den Turm."
+    }
+   },
+   "alles": {
+    "satz": "Gesamtansicht: Turm-Team und DPS erobern Türme, Begleitung bleibt bei Glenna, Warg-Jäger töten Wargs.",
+    "objekte": [
+     {
+      "art": "objekt",
+      "symbol": "turm",
+      "farbe": "rot",
+      "ort": "turm_1",
+      "text": "Turm 1",
+      "mechanik": "turm",
+      "rang": "neben"
+     },
+     {
+      "art": "objekt",
+      "symbol": "turm",
+      "farbe": "rot",
+      "ort": "turm_2",
+      "text": "Turm 2",
+      "mechanik": "turm",
+      "rang": "neben"
+     },
+     {
+      "art": "objekt",
+      "symbol": "turm",
+      "farbe": "rot",
+      "ort": "turm_3",
+      "text": "Turm 3",
+      "mechanik": "turm",
+      "rang": "neben"
+     },
+     {
+      "art": "objekt",
+      "symbol": "turm",
+      "farbe": "rot",
+      "ort": "turm_4",
+      "text": "Turm 4",
+      "mechanik": "turm",
+      "rang": "neben"
+     },
+     {
+      "art": "objekt",
+      "symbol": "turm",
+      "farbe": "rot",
+      "ort": "turm_5",
+      "text": "Turm 5",
+      "mechanik": "turm",
+      "rang": "neben"
+     },
+     {
+      "art": "add",
+      "ort": "weg_turm",
+      "text": "Glenna wartet",
+      "silhouette": "humanoid"
+     },
+     {
+      "art": "pfeil",
+      "von": "turm_1",
+      "nach": "turm_2",
+      "rang": "neben"
+     },
+     {
+      "art": "pfeil",
+      "von": "turm_2",
+      "nach": "turm_3",
+      "rang": "neben"
+     },
+     {
+      "art": "pfeil",
+      "von": "turm_3",
+      "nach": "turm_4",
+      "rang": "neben"
+     },
+     {
+      "art": "pfeil",
+      "von": "turm_4",
+      "nach": "turm_5",
+      "rang": "neben"
+     },
+     {
+      "art": "add",
+      "ort": "warg_hinten",
+      "text": "Warg hinten: rennt zu Glenna",
+      "silhouette": "bestie",
+      "farbe": "rot",
+      "mechanik": "warg",
+      "nach": "weg_turm"
+     },
+     {
+      "art": "add",
+      "ort": "warg_vorn",
+      "text": "Warg vorn: rennt zu Glenna",
+      "silhouette": "bestie",
+      "farbe": "rot",
+      "mechanik": "warg",
+      "nach": "weg_turm"
+     },
+     {
+      "art": "spieler",
+      "ort": {
+       "x": -3300,
+       "y": 19500
+      },
+      "text": "Turm-Team",
+      "beispiel": true
+     },
+     {
+      "art": "spieler",
+      "ort": {
+       "x": 2700,
+       "y": 20300
+      },
+      "text": "Glenna-Begleitung",
+      "beispiel": true
+     },
+     {
+      "art": "spieler",
+      "ort": {
+       "x": 3900,
+       "y": 19000
+      },
+      "text": "Warg-Jäger",
+      "beispiel": true
+     }
+    ]
+   },
+   "ausschnitt": [
+    -5000,
+    16800,
+    5400,
+    21300
+   ]
+  },
+  {
+   "id": "mcleod",
+   "titel": "McLeod im Burghof",
+   "hp": "100 bis 0 %",
+   "hp_bereich": [
+    100,
+    0
+   ],
+   "ei_phasen": [
+    "McLeod The Silent",
+    "McLeod Phase 1",
+    "McLeod Phase 2",
+    "McLeod Phase 3",
+    "McLeod Phase 4",
+    "McLeod Wargs"
+   ],
+   "mechaniken": [
+    "mcleod",
+    "warg",
+    "Rad.A",
+    "Crim.A"
+   ],
+   "was": "Nach Turm 5 erscheint McLeod im Burghof und springt zum entferntesten Spieler.",
+   "szenen": {
+    "dps": {
+     "satz": "Stell dich mit der Gruppe in die Hofmitte, steh nie vor McLeod. Bleibt einer weit weg, springt McLeod zu ihm.",
+     "kurz": "Geh in die Hofmitte, steh nie vor McLeod.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "mcleod",
+       "text": "McLeod",
+       "mechanik": "mcleod"
+      },
+      {
+       "art": "kegel",
+       "ort": "mcleod",
+       "richtung": 0,
+       "breite": 80,
+       "r": 300,
+       "farbe": "rot",
+       "text": "Schlag",
+       "mechanik": "mcleod",
+       "verhalten": {
+        "art": "fest",
+        "beleg": "McLeod schlägt in einen Kegel nach vorn, deshalb steht niemand vor ihm.",
+        "quelle": "Q7"
+       }
+      },
+      {
+       "art": "spieler",
+       "ort": {
+        "x": -3960,
+        "y": 16420
+       },
+       "beispiel": true
+      },
+      {
+       "art": "pfeil",
+       "bewegung": "teleport",
+       "von": "mcleod",
+       "nach": {
+        "x": -3960,
+        "y": 16420
+       },
+       "text": "springt zum Entferntesten"
+      },
+      {
+       "art": "gruppe",
+       "ort": "mcleod_gruppe"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib in der Hofmitte bei der Gruppe und heil. Lauf nicht weit weg.",
+     "kurz": "Heil in der Hofmitte, lauf nicht weit weg."
+    },
+    "glenna": {
+     "satz": "Stell Glenna ein paar Stufen tiefer hinter die Mauer. Dann laufen die Wargs zuerst zur Hofmitte.",
+     "kurz": "Stell Glenna hinter die Mauer, komm zur Gruppe."
+    },
+    "turm": {
+     "satz": "Komm nach Turm 5 zügig in den Burghof, sonst springt McLeod zu dir.",
+     "kurz": "Lauf nach Turm 5 schnell in den Burghof."
+    },
+    "warg": {
+     "satz": "Töte die Wargs im Burghof, bevor sie Glenna erreichen.",
+     "kurz": "Töte die Wargs im Burghof."
+    },
+    "portal": {
+     "satz": "Stell dich mit der Gruppe in die Hofmitte, steh nie vor McLeod.",
+     "kurz": "Geh in die Hofmitte, steh nie vor McLeod."
+    }
+   }
+  },
+  {
+   "id": "klone",
+   "titel": "Klone: nur die eigene Farbe",
+   "hp": "75, 50 und 25 %",
+   "ei_phasen": [
+    "McLeod Split 1",
+    "McLeod Split 2",
+    "McLeod Split 3"
+   ],
+   "mechaniken": [
+    "Rad.A",
+    "Crim.A",
+    "mcleod"
+   ],
+   "was": "McLeod teilt sich in einen weißen und einen roten Klon: Dein Zeichen zeigt deine Farbe.",
+   "szenen": {
+    "dps": {
+     "satz": "Schau auf das Zeichen über deinem Kopf, greif nur den Klon dieser Farbe an. Triffst du den anderen, bekommst du Konfusion.",
+     "kurz": "Konzentrier dich auf den Klon in der Farbe deines Zeichens.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "klon_weiss",
+       "text": "Weiß",
+       "silhouette": "humanoid",
+       "farbe": "weiss",
+       "begriff": "Klon"
+      },
+      {
+       "art": "add",
+       "ort": "klon_rot",
+       "text": "Rot",
+       "silhouette": "humanoid",
+       "farbe": "rot",
+       "begriff": "Klon"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Mach nur Schaden auf den Klon deiner Farbe, heil dazwischen die Gruppe.",
+     "kurz": "DPS auf den Klon deiner Farbe, heil dazwischen."
+    },
+    "glenna": {
+     "satz": "Lass Glenna hinter der Mauer, greif nur den Klon deiner Farbe an.",
+     "kurz": "Lass Glenna stehen, greif den Klon deiner Farbe an."
+    },
+    "turm": {
+     "satz": "Konzentrier dich auf den Klon in der Farbe deines Zeichens.",
+     "kurz": "Greif den Klon deiner Farbe an."
+    },
+    "warg": {
+     "satz": "Greif den Klon deiner Farbe an, töte den Warg, bevor er Glenna erreicht.",
+     "kurz": "Greif zuerst deinen Klon an, töte dann den Warg."
+    },
+    "portal": {
+     "satz": "Konzentrier dich auf den Klon in der Farbe deines Zeichens.",
+     "kurz": "Greif den Klon deiner Farbe an."
+    }
+   }
+  }
+ ],
+ "mechaniken": [
+  {
+   "id": "glenna",
+   "form": "add",
+   "text": {
+    "name": "Glenna",
+    "was": "Deine Begleiterin. Sie läuft zum Burghof, wartet an jedem Turm und darf nicht sterben."
+   },
+   "art": "aufgabe",
+   "info": "Glenna läuft zum Burghof und darf nicht sterben.",
+   "tun": "Bleib in ihrer Nähe, bis sie den Hof erreicht.",
+   "verhalten": {
+    "art": "bewegt",
+    "beleg": "Glenna läuft den Weg bis zum Burghof entlang und folgt den Spielern, die sie herrufen.",
+    "quelle": "Q1"
+   }
+  },
+  {
+   "id": "ueberwacht",
+   "form": "symbol",
+   "text": {
+    "name": "Surveilled",
+    "was": "Ein Zähler über Glenna mit 15 Stufen. Ist niemand bei ihr, sinkt er jede Sekunde um eine Stufe. Bei 0 kommen fünf White Mantle Seeker und töten sie schnell.",
+    "ausweichen": "Bleib immer in Glennas Nähe."
+   },
+   "art": "aufgabe",
+   "info": "Surveilled: Ein Zähler über Glenna sinkt, wenn niemand bei ihr ist.",
+   "tun": "Bleib immer in Glennas Nähe."
+  },
+  {
+   "id": "turm",
+   "form": "zone",
+   "text": {
+    "name": "Turm",
+    "was": "Erhöhter Platz mit Mörser. Stehen im Eroberungskreis mehr Spieler als Gegner, erobert ihr ihn. Je größer der Unterschied, desto schneller."
+   },
+   "art": "aufgabe",
+   "info": "Im Eroberungskreis müssen mehr Spieler als Gegner stehen.",
+   "tun": "Stell dich in den Kreis, schieb Gegner hinaus.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Elite Insights zeichnet den Kreis rot, kurz weiß und nach der Eroberung blau.",
+    "quelle": "L5"
+   },
+   "r": 333,
+   "quelle": "L5"
+  },
+  {
+   "id": "warg",
+   "form": "add",
+   "text": {
+    "name": "Warg Bloodhound",
+    "was": "Ein Hund, der Spieler ignoriert und direkt zu Glenna rennt. Ein bis zwei Treffer von ihm töten sie.",
+    "ausweichen": "Brems ihn mit Kühle, Verkrüppelung oder Immobilisieren. Von allen CC wirkt nur Float."
+   },
+   "art": "aufgabe",
+   "info": "Ein Warg rennt zu Glenna und tötet sie schnell.",
+   "tun": "Brems ihn mit Kühle, Verkrüppelung oder Immobilisieren, töte ihn.",
+   "verhalten": {
+    "art": "bewegt",
+    "beleg": "Je ein Warg erscheint vorn und hinten an der Strecke und rennt zu Glenna.",
+    "quelle": "Q1"
+   }
+  },
+  {
+   "id": "mcleod",
+   "form": "boss",
+   "text": {
+    "name": "McLeod the Silent",
+    "was": "Der Gegner im Burghof. Er springt zum entferntesten Spieler und schlägt nach vorn."
+   },
+   "art": "wissen",
+   "info": "McLeod springt zum entferntesten Spieler und schlägt nach vorn.",
+   "tun": "Steh in der Hofmitte, nie vor ihm.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "McLeod erscheint in der Hofmitte und bleibt dort stehen, bis er zum Fernsten springt.",
+    "quelle": "L2"
+   }
+  },
+  {
+   "ei_name": "Mine.H",
+   "form": "kreis",
+   "farbe": "rot",
+   "art": "ausweichen",
+   "info": "Minen am Weg explodieren im roten Innenkreis und töten sofort.",
+   "tun": "Zerstör Minen vom weißen Außenkreis aus, nie im roten Innenkreis.",
+   "symbol": "mine",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "In zwei Logs lagen 18 Minen an denselben Orten am Weg.",
+    "quelle": "L5"
+   }
+  },
+  {
+   "ei_name": "Shrd.H",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Mörser auf den Türmen beschießen euch.",
+   "tun": "Geh aus den Einschlägen und erober den Turm schnell.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Geschütze stehen auf den Türmen und schweigen, sobald ihr den Turm erobert.",
+    "quelle": "Q8"
+   },
+   "symbol": "kanone"
+  },
+  {
+   "ei_name": "Bomb.H",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Glenna legt Bomben, die dich treffen können.",
+   "tun": "Halt Abstand, wenn Glenna eine Bombe legt.",
+   "symbol": "bombe",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Glenna legt die Bombe am Tor, sie liegt dort bis zur Sprengung.",
+    "quelle": "Q1"
+   }
+  },
+  {
+   "ei_name": "OverHere.C",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Mit Over Here rufst du Glenna zu dir.",
+   "tun": "Ruf Glenna nur, wenn du dafür eingeteilt bist."
+  },
+  {
+   "ei_name": "Rad.A",
+   "form": "symbol",
+   "farbe": "weiss",
+   "art": "wissen",
+   "info": "Dein Zeichen über dem Kopf ist jetzt weiß.",
+   "tun": "Konzentrier dich auf den Klon deiner Farbe."
+  },
+  {
+   "ei_name": "Crim.A",
+   "form": "symbol",
+   "farbe": "rot",
+   "art": "wissen",
+   "info": "Dein Zeichen über dem Kopf ist jetzt rot.",
+   "tun": "Konzentrier dich auf den Klon deiner Farbe."
+  }
+ ],
+ "geplant_gespielt": {
+  "geplant": "Die Gruppe teilt sich: Einer passt auf Glenna auf, einer jagt Wargs, der Rest erobert Türme. Alle Teams arbeiten gleichzeitig.",
+  "quelle": "Q2",
+  "punkte": [
+   {
+    "thema": "Türme",
+    "heute": "Die meisten Gruppen holen das Turm-Team per Mesmer-Portal hinauf.",
+    "quelle": "Q1",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Aufteilung",
+    "heute": "Schnelle Gruppen schicken vier mit Glenna, sechs an die Türme.",
+    "quelle": "Q6",
+    "sicherheit": "wahrscheinlich"
+   },
+   {
+    "thema": "McLeod",
+    "heute": "Neuere Guides stellen die Gruppe in die Hofmitte. Glenna wartet hinter der Mauer.",
+    "quelle": "Q6",
+    "sicherheit": "wahrscheinlich"
+   },
+   {
+    "thema": "Tempo",
+    "heute": "Top-Gruppen schaffen den Escort in etwa 3 Minuten. In unseren Logs dauert er im Mittel gut 9 Minuten.",
+    "quelle": "L2",
+    "sicherheit": "wahrscheinlich"
+   }
+  ]
+ },
+ "cheese": [
+  {
+   "titel": "Turm per Mesmer-Portal",
+   "text": "Ein Mesmer macht alle unsichtbar und setzt ein Portal auf den Turm.",
+   "wer": "Gruppen mit Mesmer",
+   "risiko": "Greift jemand an, solange alle unsichtbar sind, bricht die Tarnung.",
+   "voraussetzungen": [
+    "Ein Mesmer mit Portal und Massenunsichtbarkeit"
+   ],
+   "rueckfall": "Erobere den Turm wie gewohnt zu Fuß.",
+   "quelle": "Q1",
+   "ausloeser": "Glenna wartet am Turm, der Mesmer hat sein Portal bereit.",
+   "abbruch": "Die Tarnung endet, bevor das Team oben steht."
+  },
+  {
+   "titel": "Turm allein erobern",
+   "text": "Ein Mesmer schiebt Gegner allein aus dem Kreis und erobert den Turm.",
+   "wer": "Geübte Mesmer",
+   "risiko": "Unzuverlässig; scheitert er, verliert die Gruppe Zeit.",
+   "voraussetzungen": [
+    "Mesmer mit Fokus und Großschwert",
+    "Ein zweites Portal als Reserve"
+   ],
+   "rueckfall": "Das Reserve-Portal holt die Gruppe nach, dann erobert sie gemeinsam.",
+   "quelle": "Q1",
+   "ausloeser": "Gegner stehen im Eroberungskreis, der Mesmer steht neben dem Turm.",
+   "abbruch": "Die Gegner bleiben trotz mehrerer Versuche im Kreis."
+  },
+  {
+   "titel": "Über die Ley-Linien gleiten",
+   "text": "Spieler gleiten über die Ley-Linien direkt hinter die Türme.",
+   "wer": "Stammgruppen",
+   "risiko": "Wer abstürzt, fehlt am Turm.",
+   "voraussetzungen": [
+    "Alle kennen die Gleitwege"
+   ],
+   "rueckfall": "Wer abstürzt, läuft den normalen Weg nach.",
+   "quelle": "Q2",
+   "ausloeser": "Die Gruppe startet an der Ley-Linie vor den Türmen.",
+   "abbruch": "Ein Spieler fällt von der Linie."
+  },
+  {
+   "titel": "Gespräche mit /gg überspringen",
+   "text": "Die Gruppe wipet absichtlich nach dem Start. Danach beginnt der Lauf mit offener Zugbrücke und offenem Tor.",
+   "wer": "Nur Speedrun-Gruppen",
+   "risiko": "Kommt /gg zu früh, ist die Instanz verloren.",
+   "voraussetzungen": [
+    "Jemand kennt den genauen Zeitpunkt"
+   ],
+   "rueckfall": "Ist die Instanz weg, starte von vorn.",
+   "quelle": "Q6",
+   "ausloeser": "Der Lead nennt den Zeitpunkt für das absichtliche Wipen.",
+   "abbruch": "Der Lead verpasst den Zeitpunkt."
+  },
+  {
+   "titel": "Höhle mit dem Dieb überspringen",
+   "text": "Ein Dieb springt mit Infiltrator's Signet auf einen Gegner und kürzt ab.",
+   "wer": "Speedrun-Gruppen mit Dieb",
+   "risiko": "Der Dieb muss seine Klasse genau kennen; ein Fehlversuch kostet Zeit.",
+   "voraussetzungen": [
+    "Dieb mit Infiltrator's Signet"
+   ],
+   "rueckfall": "Misslingt der Sprung, läuft der Dieb mit der Gruppe durch die Höhle.",
+   "quelle": "Q6",
+   "ausloeser": "Der Dieb steht am Höhleneingang bereit.",
+   "abbruch": "Der Sprung trifft nicht."
+  }
+ ],
+ "videos": [
+  {
+   "titel": "Escort (Siege the Stronghold) – Comprehensive Speedrun Guide",
+   "kanal": "Areki Mirai",
+   "datum": "2026-01-13",
+   "url": "https://www.youtube.com/watch?v=qfR-D7Ps5Fo",
+   "art": "erklaerung",
+   "modus": "normal",
+   "zeitmarke_s": 1216
+  },
+  {
+   "titel": "[GW2] Infallible Stronghold of the Faithful | Mesmer PoV",
+   "kanal": "Luthi",
+   "datum": "2026-04-13",
+   "url": "https://www.youtube.com/watch?v=yzxy2Q9fxAI",
+   "art": "pov",
+   "modus": "normal",
+   "zeitmarke_s": 6
+  }
+ ],
+ "unklar": [
+  {
+   "id": "verfolger-zahl",
+   "thema": "White Mantle Seeker bei Zähler 0",
+   "text": "Snow Crows nennt vier White Mantle Seeker, das Wiki fünf.",
+   "quellen": [
+    "Q7",
+    "Q8"
+   ],
+   "bezug": [
+    "mechanik:ueberwacht"
+   ]
+  },
+  {
+   "id": "mcleod-platz",
+   "thema": "Platz bei McLeod",
+   "text": "Snow Crows: am Tor für Anfänger, in der Hofmitte schneller. Areki Mirai: Hofmitte, die Regel mit dem Tor ist überholt.",
+   "quellen": [
+    "Q7",
+    "Q6"
+   ],
+   "bezug": [
+    "schritt:mcleod"
+   ]
+  },
+  {
+   "id": "zeitlimit",
+   "thema": "Zeitlimit",
+   "text": "Unsere Quellen nennen kein Zeitlimit für den Escort. Im Spiel ist das ungeprüft.",
+   "quellen": [
+    "Q8"
+   ],
+   "bezug": [
+    "kopf"
+   ]
+  },
+  {
+   "id": "skip-sperre",
+   "thema": "Sperre für Skips",
+   "text": "Ob ArenaNet Skips bestraft, ist nicht belegt. Speedrun.com trennt Läufe mit und ohne Glitches.",
+   "quellen": [
+    "Q9"
+   ],
+   "bezug": [
+    "cheese:3"
+   ]
+  },
+  {
+   "id": "kreis-groesse",
+   "thema": "Größe der Kreise",
+   "text": "Den Eroberungskreis zeichnet Elite Insights mit Radius 333. Wie groß die Minenkreise sind, sagt keine Quelle.",
+   "quellen": [
+    "L5",
+    "Q3"
+   ],
+   "bezug": [
+    "schritt:tuerme"
+   ]
+  }
+ ],
+ "pruefung": {
+  "fakten": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "mess": {
+   "datum": "2026-12-20",
+   "beleg": "eigene Auswertung"
+  },
+  "sicht": {
+   "datum": "2026-12-20",
+   "beleg": "eigene Auswertung"
+  }
+ },
+ "geklaert": [
+  {
+   "id": "hoehle-lage",
+   "text": "Der Umriss folgt dem Kartenbild mit der Höhle unten in der Mitte. 98,6 % der Spielerorte aus 11 Logs liegen darauf.",
+   "quellen": [
+    "Q4",
+    "L5"
+   ]
+  }
+ ],
+ "mechanik_liste": [
+  {
+   "id": "glenna",
+   "name": "Glenna: begleiten und rufen",
+   "karten": [
+    "glenna",
+    "ueberwacht",
+    "OverHere.C"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "glenna": null,
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "anfang",
+     "tuerme"
+    ]
+   },
+   "szene": {
+    "dauer": 21000,
+    "varianten": [
+     {
+      "id": "rufen",
+      "art": "richtig",
+      "name": "Bei ihr bleiben"
+     },
+     {
+      "id": "allein",
+      "art": "falsch",
+      "name": "Allein lassen"
+     }
+    ],
+    "akteure": [
+     {
+      "anzeige": [
+       {
+        "art": "stapel",
+        "von": 0,
+        "bis": 21000,
+        "wert": 15,
+        "maximum": 15,
+        "legende": "Zähler (Surveilled)",
+        "beleg": {
+         "quelle": "Q8",
+         "satz": "Ist ein Spieler in der Nähe, füllt sich der Zähler bis 15 auf."
+        }
+       }
+      ],
+      "id": "glenna",
+      "art": "verbuendet",
+      "text": "Glenna",
+      "quelle": "L5",
+      "beispiel": true,
+      "nur_in": [
+       "rufen"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gl_a"
+       },
+       {
+        "t": 2700,
+        "ort": "gl_a"
+       },
+       {
+        "t": 5502,
+        "ort": "gl_b"
+       },
+       {
+        "t": 8400,
+        "ort": "gl_b"
+       },
+       {
+        "t": 11202,
+        "ort": "gl_c"
+       }
+      ]
+     },
+     {
+      "anzeige": [
+       {
+        "art": "stapel",
+        "von": 0,
+        "bis": 4300,
+        "wert": 15,
+        "maximum": 15,
+        "legende": "Zähler (Surveilled)"
+       },
+       {
+        "art": "stapel",
+        "von": 4300,
+        "bis": 19300,
+        "start": 15,
+        "schritt": -1,
+        "takt": 1000,
+        "maximum": 15,
+        "legende": "Zähler (Surveilled)",
+        "beleg": {
+         "quelle": "Q8",
+         "satz": "Ohne Spieler sinkt der Zähler jede Sekunde um eine Stufe."
+        }
+       }
+      ],
+      "id": "glenna_allein",
+      "art": "verbuendet",
+      "text": "Glenna",
+      "quelle": "L5",
+      "beispiel": true,
+      "nur_in": [
+       "allein"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gl_a"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q1",
+      "beispiel": true,
+      "zeige_weg": true,
+      "nur_in": [
+       "rufen"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gl_du_a"
+       },
+       {
+        "t": 2400,
+        "ort": "gl_du_b"
+       },
+       {
+        "t": 5500,
+        "ort": "gl_du_b"
+       },
+       {
+        "t": 8100,
+        "ort": "gl_du_c"
+       }
+      ]
+     },
+     {
+      "id": "du_weg",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q1",
+      "beispiel": true,
+      "zeige_weg": true,
+      "nur_in": [
+       "allein"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gl_du_a"
+       },
+       {
+        "t": 5400,
+        "ort": "gl_du_turm"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "verfolger",
+      "gegnerzahl": 5,
+      "art": "marke",
+      "von": 19300,
+      "an": "glenna_allein",
+      "symbol": "seeker",
+      "mechanik": "ueberwacht",
+      "legende": "White Mantle Seeker",
+      "nur_in": [
+       "allein"
+      ],
+      "beleg": {
+       "quelle": "Q8",
+       "satz": "Bei null Stufen erscheinen fünf White Mantle Seeker."
+      }
+     },
+     {
+      "id": "ziel_vor_1",
+      "art": "ziel",
+      "bis": 2500,
+      "ort": "gl_du_b",
+      "von": 0,
+      "nur_in": [
+       "rufen"
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "ziel_vor_2",
+      "art": "ziel",
+      "bis": 8200,
+      "ort": "gl_du_c",
+      "von": 5500,
+      "nur_in": [
+       "rufen"
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "glenna_getroffen",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "ueberwacht",
+      "an": "glenna_allein",
+      "von": 19800,
+      "beispiel": true,
+      "nur_in": [
+       "allein"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "start",
+      "t": 0,
+      "ansage": "Glenna steht",
+      "text": "Bleib nah bei Glenna, sonst sinkt ihr Zähler.",
+      "befehl": "Halt dich an Glenna."
+     },
+     {
+      "id": "ruf",
+      "t": 2500,
+      "ansage": "Over Here",
+      "text": "Geh ein Stück vor und ruf Glenna mit Over Here.",
+      "befehl": "Ruf Glenna zu dir.",
+      "nur_in": [
+       "rufen"
+      ]
+     },
+     {
+      "id": "ruf_wieder",
+      "t": 8200,
+      "ansage": "Wieder rufen",
+      "text": "Geh weiter vor und ruf sie erneut.",
+      "befehl": "Geh vor und ruf erneut.",
+      "nur_in": [
+       "rufen"
+      ]
+     },
+     {
+      "id": "bei_dir",
+      "t": 12000,
+      "ansage": "Glenna ist bei dir",
+      "text": "Bleib bei ihr, dann sinkt der Zähler nicht.",
+      "befehl": "Bleib in ihrer Nähe.",
+      "nur_in": [
+       "rufen"
+      ]
+     },
+     {
+      "id": "einer",
+      "t": 16000,
+      "ansage": "Nur einer ruft",
+      "text": "Ruf nur als Glenna-Begleitung, hier bist du das.",
+      "befehl": "Ruf nur als Glenna-Begleitung.",
+      "nur_in": [
+       "rufen"
+      ]
+     },
+     {
+      "id": "weg",
+      "t": 2500,
+      "ansage": "Du läufst zum Turm",
+      "text": "Lass Glenna nie allein, ihr Zähler sinkt jede Sekunde.",
+      "befehl": "Bleib bei Glenna statt am Turm.",
+      "nur_in": [
+       "allein"
+      ]
+     },
+     {
+      "id": "sinkt",
+      "t": 8200,
+      "ansage": "Zähler sinkt",
+      "text": "Geh zurück zu Glenna, bevor er 0 erreicht.",
+      "befehl": "Lauf zurück zu Glenna.",
+      "nur_in": [
+       "allein"
+      ]
+     },
+     {
+      "id": "fast_leer",
+      "t": 16000,
+      "ansage": "Zähler fast leer",
+      "text": "Lauf sofort zurück zu ihr.",
+      "befehl": "Renn sofort zu Glenna.",
+      "nur_in": [
+       "allein"
+      ]
+     },
+     {
+      "id": "verfolger",
+      "t": 19300,
+      "ansage": "White Mantle Seeker kommen",
+      "text": "Bleib bei Glenna, sonst kommen bei 0 fünf White Mantle Seeker.",
+      "befehl": "Lass Glenna nie allein.",
+      "nur_in": [
+       "allein"
+      ]
+     }
+    ],
+    "ohne_objekte": [
+     "mine_01",
+     "mine_02",
+     "mine_03",
+     "mine_04",
+     "mine_05",
+     "mine_06",
+     "mine_07",
+     "mine_08",
+     "mine_09",
+     "mine_10",
+     "mine_11",
+     "mine_12",
+     "mine_13",
+     "mine_14",
+     "mine_15",
+     "mine_16",
+     "mine_17",
+     "mine_18"
+    ]
+   }
+  },
+  {
+   "id": "turm",
+   "name": "Turm erobern",
+   "karten": [
+    "turm"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "turm": null,
+     "portal": null,
+     "dps": null
+    },
+    "schritte": [
+     "tuerme"
+    ]
+   },
+   "szene": {
+    "dauer": 13500,
+    "zeitachse": {
+     "start": 13500,
+     "raffung": [
+      {
+       "von": 7500,
+       "bis": 9500,
+       "faktor": 0.5
+      }
+     ]
+    },
+    "varianten": [
+     {
+      "id": "drin",
+      "art": "richtig",
+      "name": "In den Kreis"
+     },
+     {
+      "id": "rand",
+      "art": "falsch",
+      "name": "Am Rand bleiben"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "text": "Turm-Team",
+      "quelle": "L5",
+      "beispiel": true,
+      "nur_in": [
+       "drin"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "tu_gruppe_weg"
+       },
+       {
+        "t": 4500,
+        "ort": "tu_gruppe_drin"
+       }
+      ],
+      "legende": "Turm-Team"
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q1",
+      "beispiel": true,
+      "zeige_weg": true,
+      "nur_in": [
+       "drin"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "tu_du_weg"
+       },
+       {
+        "t": 4500,
+        "ort": "tu_du_drin"
+       },
+       {
+        "t": 9500,
+        "ort": "tu_du_drin"
+       },
+       {
+        "t": 13500,
+        "ort": "tu_du_weg"
+       }
+      ]
+     },
+     {
+      "id": "gruppe_rand",
+      "art": "gruppe",
+      "text": "Turm-Team (draußen)",
+      "quelle": "Q1",
+      "beispiel": true,
+      "nur_in": [
+       "rand"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "tu_gruppe_weg"
+       },
+       {
+        "t": 3500,
+        "ort": "tu_gruppe_rand"
+       }
+      ],
+      "legende": "Turm-Team"
+     },
+     {
+      "id": "du_rand",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q1",
+      "beispiel": true,
+      "zeige_weg": true,
+      "nur_in": [
+       "rand"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "tu_du_weg"
+       },
+       {
+        "t": 3500,
+        "ort": "tu_du_rand"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "rot",
+      "art": "kreis",
+      "von": 0,
+      "ort": "turm_1",
+      "bis": 7500,
+      "r": 333,
+      "farbe": "rot",
+      "mechanik": "turm",
+      "legende": "Gegner halten den Turm",
+      "beleg": {
+       "quelle": "L5",
+       "satz": "Elite Insights zeichnet den Kreis um Turm 1 mit Radius 333."
+      },
+      "nur_in": [
+       "drin"
+      ],
+      "hinein": true
+     },
+     {
+      "id": "weiss",
+      "art": "kreis",
+      "von": 7500,
+      "ort": "turm_1",
+      "bis": 9500,
+      "r": 333,
+      "farbe": "weiss",
+      "mechanik": "turm",
+      "legende": "Gleich erobert",
+      "beleg": {
+       "quelle": "L5",
+       "satz": "Vor dem Blau ist der Kreis 1 s weiß, in 10 Fällen."
+      },
+      "nur_in": [
+       "drin"
+      ],
+      "hinein": true
+     },
+     {
+      "id": "blau",
+      "art": "kreis",
+      "von": 9500,
+      "ort": "turm_1",
+      "r": 333,
+      "farbe": "blau",
+      "mechanik": "turm",
+      "legende": "Turm gehört euch",
+      "beleg": {
+       "quelle": "L5",
+       "satz": "Mit der Gruppe im Kreis dauerte es 2 bis 5 s, in 8 Fällen."
+      },
+      "nur_in": [
+       "drin"
+      ],
+      "hinein": true
+     },
+     {
+      "id": "rot_bleibt",
+      "art": "kreis",
+      "von": 0,
+      "ort": "turm_1",
+      "r": 333,
+      "farbe": "rot",
+      "mechanik": "turm",
+      "legende": "Gegner halten den Turm",
+      "beleg": {
+       "quelle": "L5",
+       "satz": "Elite Insights zeichnet den Kreis um Turm 1 mit Radius 333."
+      },
+      "nur_in": [
+       "rand"
+      ],
+      "hinein": true
+     },
+     {
+      "id": "ziel_kreis",
+      "art": "ziel",
+      "ort": "tu_du_drin",
+      "von": 0,
+      "bis": 4500,
+      "beispiel": true,
+      "nur_in": [
+       "drin"
+      ]
+     },
+     {
+      "id": "ziel_zurueck",
+      "art": "ziel",
+      "ort": "tu_du_weg",
+      "von": 9500,
+      "bis": 13500,
+      "nur_in": [
+       "drin"
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "du_rand_getroffen",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "Shrd.H",
+      "an": "du_rand",
+      "von": 9500,
+      "beispiel": true,
+      "nur_in": [
+       "rand"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "kreis",
+      "t": 0,
+      "ansage": "Roter Kreis am Turm",
+      "text": "Lauf mit dem Turm-Team in den roten Eroberungskreis.",
+      "befehl": "Geh mit dem Turm-Team hinein."
+     },
+     {
+      "id": "drin",
+      "t": 4500,
+      "ansage": "Alle im Kreis",
+      "text": "Bleib im Kreis, bis er weiß und dann blau wird.",
+      "befehl": "Bleib drin, bis er blau ist.",
+      "nur_in": [
+       "drin"
+      ],
+      "bild": 6500
+     },
+     {
+      "id": "weiss",
+      "t": 7500,
+      "bild": 8500,
+      "ansage": "Kreis wird weiß",
+      "text": "Bleib drin: Weiß heißt, der Turm ist gleich euer.",
+      "befehl": "Bleib im Kreis.",
+      "nur_in": [
+       "drin"
+      ]
+     },
+     {
+      "id": "blau",
+      "t": 9500,
+      "ansage": "Turm gehört euch",
+      "text": "Geh zurück zu Glenna, die Geschütze sind jetzt aus.",
+      "befehl": "Lauf zurück zu Glenna.",
+      "nur_in": [
+       "drin"
+      ]
+     },
+     {
+      "id": "rand",
+      "t": 4500,
+      "ansage": "Ihr bleibt am Rand",
+      "text": "Geh ganz in den Kreis, draußen zählst du nicht.",
+      "befehl": "Stell dich ganz in den Kreis.",
+      "nur_in": [
+       "rand"
+      ]
+     },
+     {
+      "id": "rot",
+      "t": 9500,
+      "ansage": "Kreis bleibt rot",
+      "text": "Erober den Turm, sonst wartet Glenna weiter.",
+      "befehl": "Stell dich in den Kreis.",
+      "nur_in": [
+       "rand"
+      ]
+     }
+    ],
+    "ohne_objekte": [
+     "mine_01",
+     "mine_02",
+     "mine_03",
+     "mine_04",
+     "mine_05",
+     "mine_06",
+     "mine_07",
+     "mine_08",
+     "mine_09",
+     "mine_10",
+     "mine_11",
+     "mine_12",
+     "mine_13",
+     "mine_14",
+     "mine_15",
+     "mine_16",
+     "mine_17",
+     "mine_18"
+    ]
+   }
+  },
+  {
+   "id": "warg",
+   "name": "Warg abfangen",
+   "karten": [
+    "warg"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "warg": null
+    },
+    "schritte": [
+     "tuerme"
+    ]
+   },
+   "szene": {
+    "dauer": 20700,
+    "zeitachse": {
+     "start": 278300,
+     "raffung": [
+      {
+       "von": 2000,
+       "bis": 7000,
+       "faktor": 2
+      }
+     ]
+    },
+    "varianten": [
+     {
+      "id": "abfangen",
+      "art": "richtig",
+      "name": "Abfangen"
+     },
+     {
+      "id": "laufen",
+      "art": "falsch",
+      "name": "Laufen lassen"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "glenna",
+      "art": "verbuendet",
+      "text": "Glenna",
+      "quelle": "L5",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wg_s"
+       },
+       {
+        "t": 1700,
+        "ort": "wg_2"
+       },
+       {
+        "t": 4850,
+        "ort": "wg_3"
+       },
+       {
+        "t": 6850,
+        "ort": "wg_4"
+       },
+       {
+        "t": 12700,
+        "ort": "wg_5"
+       },
+       {
+        "t": 18700,
+        "ort": "wg_6"
+       }
+      ],
+      "groesse": "klein"
+     },
+     {
+      "id": "warg",
+      "art": "objekt",
+      "text": "Warg",
+      "legende": "Warg",
+      "symbol": "warg",
+      "quelle": "L5",
+      "beispiel": true,
+      "nur_in": [
+       "abfangen"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wa_ecke"
+       },
+       {
+        "t": 12100,
+        "ort": "wa_ost"
+       },
+       {
+        "t": 13900,
+        "ort": "wa_halt"
+       }
+      ],
+      "bis": 19300
+     },
+     {
+      "id": "warg_lauf",
+      "art": "objekt",
+      "text": "Warg",
+      "legende": "Warg",
+      "symbol": "warg",
+      "quelle": "L5",
+      "beispiel": true,
+      "nur_in": [
+       "laufen"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wa_ecke"
+       },
+       {
+        "t": 12100,
+        "ort": "wa_ost"
+       },
+       {
+        "t": 13900,
+        "ort": "wa_halt"
+       },
+       {
+        "t": 18300,
+        "ort": "wa_biss"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q1",
+      "beispiel": true,
+      "zeige_weg": true,
+      "nur_in": [
+       "abfangen"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wd_s"
+       },
+       {
+        "t": 6850,
+        "ort": "wd_4"
+       },
+       {
+        "t": 13600,
+        "ort": "wd_halt"
+       }
+      ]
+     },
+     {
+      "id": "du_bleibt",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q1",
+      "beispiel": true,
+      "zeige_weg": true,
+      "nur_in": [
+       "laufen"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wn_s"
+       },
+       {
+        "t": 6850,
+        "ort": "wn_4"
+       },
+       {
+        "t": 12700,
+        "ort": "wn_5"
+       },
+       {
+        "t": 18700,
+        "ort": "wn_6"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "ziel_abfangen",
+      "art": "ziel",
+      "bis": 13900,
+      "ort": "wd_halt",
+      "von": 7000,
+      "nur_in": [
+       "abfangen"
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "glenna_getroffen",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "warg",
+      "an": "glenna",
+      "von": 18300,
+      "beispiel": true,
+      "nur_in": [
+       "laufen"
+      ]
+     },
+     {
+      "id": "warg_kuehle",
+      "art": "marke",
+      "symbol": "eingefroren",
+      "legende": "Kühle (bremst)",
+      "mechanik": "warg",
+      "an": "warg",
+      "von": 13900,
+      "beispiel": true,
+      "nur_in": [
+       "abfangen"
+      ],
+      "beleg": {
+       "quelle": "Q8",
+       "satz": "Wargs lassen sich mit Kühle, Bewegungsunfähigkeit oder Verkrüppelung bremsen."
+      }
+     },
+     {
+      "id": "warg_tot",
+      "art": "marke",
+      "symbol": "erledigt",
+      "legende": "Besiegt",
+      "mechanik": "warg",
+      "an": "warg",
+      "von": 18300,
+      "beispiel": true,
+      "nur_in": [
+       "abfangen"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "hof",
+      "t": 0,
+      "ansage": "Warg nach Turm 4",
+      "text": "Schau nach links unten zum Burghof, von dort rennt er zu Glenna.",
+      "befehl": "Schau zum Burghof."
+     },
+     {
+      "id": "rennt",
+      "t": 2000,
+      "ansage": "Warg rennt zu Glenna",
+      "text": "Bleib bei Glenna und behalt den Warg im Blick.",
+      "befehl": "Behalt den Warg im Blick."
+     },
+     {
+      "id": "los",
+      "t": 7000,
+      "ansage": "Warg kommt näher",
+      "text": "Lauf ihm entgegen, bevor er Glenna erreicht.",
+      "befehl": "Lauf dem Warg entgegen.",
+      "nur_in": [
+       "abfangen"
+      ]
+     },
+     {
+      "id": "bremsen",
+      "t": 13900,
+      "ansage": "Warg bremsen",
+      "text": "Brems ihn mit Kühle oder Verkrüppelung und töte ihn.",
+      "befehl": "Setz Kühle oder Verkrüppelung ein.",
+      "nur_in": [
+       "abfangen"
+      ]
+     },
+     {
+      "id": "zurueck",
+      "t": 18300,
+      "ansage": "Warg erledigt",
+      "text": "Geh danach zurück zu Glenna.",
+      "befehl": "Lauf zurück zu Glenna.",
+      "nur_in": [
+       "abfangen"
+      ]
+     },
+     {
+      "id": "niemand",
+      "t": 7000,
+      "ansage": "Niemand läuft los",
+      "text": "Lass den Warg nie bis zu Glenna laufen.",
+      "befehl": "Lauf dem Warg entgegen.",
+      "nur_in": [
+       "laufen"
+      ]
+     },
+     {
+      "id": "weiter",
+      "t": 13900,
+      "ansage": "Warg rennt weiter",
+      "text": "Fang ihn ab, er ignoriert alle Spieler.",
+      "befehl": "Fang den Warg sofort ab.",
+      "nur_in": [
+       "laufen"
+      ],
+      "bild": 14800
+     },
+     {
+      "id": "biss",
+      "t": 18300,
+      "ansage": "Warg bei Glenna",
+      "text": "Fang ihn früher ab, ein bis zwei Treffer töten sie.",
+      "befehl": "Fang ihn vor Glenna ab.",
+      "nur_in": [
+       "laufen"
+      ]
+     }
+    ],
+    "ohne_objekte": [
+     "mine_01",
+     "mine_02",
+     "mine_03",
+     "mine_04",
+     "mine_05",
+     "mine_06",
+     "mine_07",
+     "mine_08",
+     "mine_09",
+     "mine_10",
+     "mine_11",
+     "mine_12",
+     "mine_13",
+     "mine_14",
+     "mine_15",
+     "mine_16",
+     "mine_17",
+     "mine_18"
+    ]
+   }
+  },
+  {
+   "id": "mcleod",
+   "name": "McLeod: Klon deiner Farbe",
+   "karten": [
+    "mcleod",
+    "Rad.A",
+    "Crim.A"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "glenna": null
+    },
+    "schritte": [
+     "mcleod",
+     "klone"
+    ]
+   },
+   "szene": {
+    "dauer": 9000,
+    "zeitachse": {
+     "start": 112400
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "McLeod",
+      "quelle": "L2",
+      "bis": 3000,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mcleod"
+       }
+      ]
+     },
+     {
+      "beispiel": true,
+      "id": "gruppe",
+      "art": "gruppe",
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mcleod_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "quelle": "L4",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mcleod_gruppe"
+       },
+       {
+        "t": 5500,
+        "ort": "mcleod_gruppe"
+       },
+       {
+        "t": 7000,
+        "ort": "mc_du_weiss"
+       }
+      ],
+      "zeige_weg": true
+     },
+     {
+      "id": "klon_weiss",
+      "art": "add",
+      "text": "Klon Weiß",
+      "legende": "Klon Weiß",
+      "silhouette": "humanoid",
+      "quelle": "L5",
+      "von": 3000,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mc_klon_weiss"
+       }
+      ],
+      "farbe": "weiss",
+      "groesse": "klein"
+     },
+     {
+      "id": "klon_rot",
+      "art": "add",
+      "text": "Klon Rot",
+      "legende": "Klon Rot",
+      "farbe": "rot",
+      "silhouette": "humanoid",
+      "quelle": "L5",
+      "von": 3000,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mc_klon_rot"
+       }
+      ],
+      "groesse": "klein"
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "farbe_du",
+      "art": "marke",
+      "symbol": "farbe",
+      "farbe": "weiss",
+      "an": "du",
+      "von": 3000,
+      "legende": "Deine Farbe",
+      "mechanik": "Rad.A",
+      "beispiel": true
+     },
+     {
+      "id": "ziel_klon",
+      "art": "ziel",
+      "ort": "mc_du_weiss",
+      "von": 5500,
+      "bis": 7000,
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "hof",
+      "t": 0,
+      "ansage": "McLeod im Burghof",
+      "text": "Bleib mit der Gruppe dicht bei McLeod.",
+      "befehl": "Bleib bei der Gruppe."
+     },
+     {
+      "id": "klone",
+      "t": 3000,
+      "ansage": "Zwei Klone erscheinen",
+      "text": "Schau auf dein Zeichen über dem Kopf, rot oder weiß.",
+      "befehl": "Prüf deine Farbe."
+     },
+     {
+      "id": "farbe",
+      "t": 5500,
+      "ansage": "Nur deine Farbe",
+      "text": "Greif den Klon deiner Farbe an, nur ihn kannst du verletzen.",
+      "befehl": "Greif deinen Farb-Klon an."
+     }
+    ],
+    "ohne_objekte": [
+     "mine_01",
+     "mine_02",
+     "mine_03",
+     "mine_04",
+     "mine_05",
+     "mine_06",
+     "mine_07",
+     "mine_08",
+     "mine_09",
+     "mine_10",
+     "mine_11",
+     "mine_12",
+     "mine_13",
+     "mine_14",
+     "mine_15",
+     "mine_16",
+     "mine_17",
+     "mine_18"
+    ],
+    "ohne_einschub": true
+   }
+  }
+ ],
+ "ohne_szene": [
+  {
+   "karte": "Mine.H",
+   "grund": "Wie groß Außen- und Innenkreis der Minen sind, sagt keine Quelle."
+  },
+  {
+   "karte": "Shrd.H",
+   "grund": "Form, Größe und Farbe der Mörser-Einschläge nennt keine Quelle."
+  },
+  {
+   "karte": "Bomb.H",
+   "grund": "Wo Glenna die Bombe legt und wie weit sie trifft, nennt keine Quelle."
+  }
+ ]
+}

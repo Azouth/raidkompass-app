@@ -1,0 +1,3080 @@
+{
+ "stand": 14,
+ "slug": "matthias",
+ "trigger_ids": [
+  16115
+ ],
+ "nr": 3,
+ "sicherheit": "entwurf",
+ "einleitung": "Ein abtrünniger Priester in einem runden Saal. Er wechselt das Wetter und schützt sich mit einem Blood Shield.",
+ "pruefung": {
+  "mess": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "sicht": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "fakten": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  }
+ },
+ "spielbuild": {
+  "build": 207318,
+  "datum": "2026-09-25",
+  "quelle": "L1",
+  "hinweis": "Positionen überlagert aus 10 eigenen Logs der Spielstände 200967 bis 207318; das ist der neueste."
+ },
+ "quellen": {
+  "Q1": {
+   "titel": "Hardstuck: Matthias Gabrel",
+   "url": "https://hardstuck.gg/gw2/guides/w2-salvation-pass/matthias-gabrel",
+   "abruf": "2026-12-13"
+  },
+  "Q2": {
+   "titel": "GuildJen: Salvation Pass (Wing 2) Raid Guide",
+   "url": "https://guildjen.com/salvation-pass-wing-2-raid-guide/",
+   "datum": "2026-04-12",
+   "abruf": "2026-12-13"
+  },
+  "Q3": {
+   "titel": "Snow Crows: Matthias Gabrel",
+   "url": "https://snowcrows.com/guides/raids/salvation-pass/matthias-gabrel",
+   "datum": "2023-08-03",
+   "abruf": "2026-12-13"
+  },
+  "Q4": {
+   "titel": "Elite Insights: Matthias.cs (Mitte, Brunnen, Radien)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidWings/W2/Bosses/Matthias.cs",
+   "abruf": "2026-12-12"
+  },
+  "Q5": {
+   "titel": "Guild Wars 2 Wiki: Matthias Gabrel",
+   "url": "https://wiki.guildwars2.com/wiki/Matthias_Gabrel",
+   "abruf": "2026-12-12"
+  },
+  "Q6": {
+   "titel": "Elite Insights: Kartenbild Matthias (Saal vermessen)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/ParserHelpers/Images/LogImages.cs",
+   "abruf": "2026-12-12"
+  },
+  "L1": {
+   "titel": "Messung Matthias Normal: 10 eigene, 1 Top-Log (Median)",
+   "log": "guide-messung/matthias.json",
+   "modus": "normal",
+   "abruf": "2026-12-13"
+  },
+  "L2": {
+   "titel": "Top-Log Normal (2:56), nach Top-Gruppen gemessen",
+   "log": "dps.report (Log ohne Link)",
+   "modus": "normal",
+   "datum": "2026-12-07",
+   "abruf": "2026-12-13"
+  },
+  "L3": {
+   "titel": "Messung Szenen: 12 Logs und 2 Replays",
+   "log": "guide-messung/matthias-szenen.json",
+   "modus": "normal",
+   "abruf": "2026-12-20"
+  }
+ },
+ "begriffe": [
+  {
+   "wort": "Blood Shield",
+   "erklaerung": "Eine rosa Blase um Matthias. Solange sie steht, nimmt er keinen Schaden. Zurückgeworfene Blood Shards bauen sie ab."
+  },
+  {
+   "wort": "Blood Shards",
+   "erklaerung": "Viele kleine Splitter, die Matthias aus dem Blood Shield schießt. Deutsch: Blutscherben."
+  },
+  {
+   "wort": "Reflexion",
+   "erklaerung": "Fähigkeiten, die Geschosse zum Werfer zurückschicken, etwa eine Reflexionswand."
+  },
+  {
+   "wort": "verdorben",
+   "erklaerung": "Ein oranger Kreis um dich schadet allen in der Nähe. Ein freier Brunnen am Rand reinigt dich. Im Spiel: Corruption (deutsch Verderbnis)."
+  },
+  {
+   "wort": "Brunnen",
+   "erklaerung": "Vier Reinigungsbrunnen am Rand. Ein benutzter Brunnen ist 100 s gesperrt. Ohne die Beherrschung Forsaken Thicket Waters wirft er dich um. Sag das vorher den Heilern."
+  },
+  {
+   "wort": "geopfert",
+   "erklaerung": "Matthias zieht einen Spieler in die Mitte. Die Gruppe muss dessen Breakbar in 10 Sekunden mit CC brechen, sonst stirbt er."
+  },
+  {
+   "wort": "Gift",
+   "erklaerung": "Unstable Blood Magic: Spätestens nach 8 Sekunden fällt unter dir ein großes rotes Giftfeld. Es bleibt 90 Sekunden liegen."
+  },
+  {
+   "wort": "Unbalanced",
+   "erklaerung": "Ein Zustand im Sturm: Läufst du damit weiter, fällst du um. Bleib kurz stehen."
+  },
+  {
+   "wort": "Abomination",
+   "erklaerung": "Matthias' Gestalt ab 40 % (im deutschen Spiel: Abscheulichkeit). Jetzt wechseln sich alle Wetter ab, dazu kommen Bomben."
+  },
+  {
+   "wort": "Bombe",
+   "erklaerung": "Fünf Spieler bekommen je einen Kreis. Er füllt sich in 5 Sekunden und explodiert dann. Der Träger nimmt wenig Schaden, alle anderen im Kreis viel."
+  },
+  {
+   "wort": "CC",
+   "erklaerung": "Crowd Control: Fähigkeiten wie Betäuben, Wegstoßen oder Umwerfen. Sie leeren die Breakbar."
+  },
+  {
+   "wort": "Stability",
+   "erklaerung": "Ein Boon (im deutschen Spiel: Stabilität), der vor Umwerfen schützt."
+  },
+  {
+   "wort": "Opfer",
+   "erklaerung": "Der Spieler, den Matthias in die Mitte zieht."
+  },
+  {
+   "wort": "Energiekugel",
+   "erklaerung": "Oppressive Gaze: Ein langer roter Streifen zeigt die Bahn, dann fliegt eine rote Kugel quer durch den ganzen Raum. Sie fliegt in Matthias' Blickrichtung."
+  },
+  {
+   "wort": "Eisflächen",
+   "erklaerung": "Hellblaue Flecken am Boden, solange es schneit. Wer darüberläuft, rutscht aus und fällt um."
+  },
+  {
+   "wort": "Tornados",
+   "erklaerung": "Kleine orange Feuertornados, die bei Hitze langsam durch den Raum wandern. Ihr Sog-Kreis zieht dich herein und schleudert dich herum."
+  },
+  {
+   "wort": "Gewitterwolken",
+   "erklaerung": "Eine Wolke, die langsam durch den Saal kreist. Wer in ihrem Kreis steht, nimmt viel Schaden."
+  },
+  {
+   "wort": "Geister",
+   "erklaerung": "Erst ab 40 %: blasse Gestalten mit orangem Kreis laufen vom Rand langsam durch den Saal. Wer ihnen zu nahe kommt, nimmt Schaden. Mit hohem Modell-Limit (Grafikoptionen) siehst du sie."
+  },
+  {
+   "wort": "Gruppe an Matthias",
+   "erklaerung": "Die Spieler, die dicht an Matthias stehen und Schaden machen oder heilen."
+  }
+ ],
+ "arena": {
+  "gelaende": {
+   "art": "prozedural",
+   "stil": "saal",
+               "umgebung": "halle"
+  },
+  "rechteck": [
+   -7300,
+   4530,
+   -4570,
+   7260
+  ],
+  "drehung": 0,
+  "r": 1310,
+  "r_quelle": "Q6",
+  "legende": "Ein runder Saal mit drei Ringlinien und vier Brunnen am Rand. Die Brunnen stehen in hellen Nischen, jeder mit einem Zeichen. Die dunkle Scheibe in der Mitte ist der Altar.",
+  "formen": [
+   {
+    "material": "stein",
+    "art": "kreis",
+    "mitte": "mitte",
+    "r": 1310,
+    "ebene": "boden",
+    "muster": "keins",
+    "rand": "wand",
+    "quelle": "Q6"
+   },
+   {
+    "art": "kreis",
+    "legende": "Mitte",
+    "mitte": "mitte",
+    "r": 275,
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "kante",
+    "quelle": "Q6"
+   },
+   {
+    "art": "ring",
+    "legende": "Bodenring",
+    "mitte": "mitte",
+    "r": 550,
+    "r_innen": 520,
+    "ebene": "boden",
+    "muster": "keins",
+    "farbe": "grau",
+    "quelle": "Q6"
+   },
+   {
+    "art": "ring",
+    "legende": "Bodenring",
+    "mitte": "mitte",
+    "r": 830,
+    "r_innen": 800,
+    "ebene": "boden",
+    "muster": "keins",
+    "farbe": "grau",
+    "quelle": "Q6"
+   },
+   {
+    "art": "ring",
+    "legende": "Bodenring",
+    "mitte": "mitte",
+    "r": 1100,
+    "r_innen": 1070,
+    "ebene": "boden",
+    "muster": "keins",
+    "farbe": "grau",
+    "quelle": "Q6"
+   },
+   {
+    "art": "sichel",
+    "legende": "Brunnen-Nische",
+    "mitte": "mitte",
+    "r": 1300,
+    "r_innen": 1112,
+    "von": 37,
+    "bis": 53,
+    "ebene": "boden",
+    "muster": "keins",
+    "rand": "kante",
+    "quelle": "Q6"
+   },
+   {
+    "art": "sichel",
+    "legende": "Brunnen-Nische",
+    "mitte": "mitte",
+    "r": 1300,
+    "r_innen": 1112,
+    "von": 127,
+    "bis": 143,
+    "ebene": "boden",
+    "muster": "keins",
+    "rand": "kante",
+    "quelle": "Q6"
+   },
+   {
+    "art": "sichel",
+    "legende": "Brunnen-Nische",
+    "mitte": "mitte",
+    "r": 1300,
+    "r_innen": 1112,
+    "von": 217,
+    "bis": 233,
+    "ebene": "boden",
+    "muster": "keins",
+    "rand": "kante",
+    "quelle": "Q6"
+   },
+   {
+    "art": "sichel",
+    "legende": "Brunnen-Nische",
+    "mitte": "mitte",
+    "r": 1300,
+    "r_innen": 1112,
+    "von": 307,
+    "bis": 323,
+    "ebene": "boden",
+    "muster": "keins",
+    "rand": "kante",
+    "quelle": "Q6"
+   }
+  ],
+  "objekte": [
+   {
+    "art": "marker",
+    "zeichen": "quadrat",
+    "ort": "brunnen_so",
+    "rang": "neben"
+   },
+   {
+    "art": "marker",
+    "zeichen": "pfeil",
+    "ort": "brunnen_sw",
+    "rang": "neben"
+   },
+   {
+    "art": "marker",
+    "zeichen": "kreis",
+    "ort": "brunnen_nw",
+    "rang": "neben"
+   },
+   {
+    "art": "marker",
+    "zeichen": "herz",
+    "ort": "brunnen_no",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "symbol": "brunnen",
+    "ort": "brunnen_so",
+    "text": "Brunnen",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "symbol": "brunnen",
+    "ort": "brunnen_sw",
+    "text": "Brunnen",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "symbol": "brunnen",
+    "ort": "brunnen_nw",
+    "text": "Brunnen",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "symbol": "brunnen",
+    "ort": "brunnen_no",
+    "text": "Brunnen",
+    "rang": "neben"
+   }
+  ],
+  "orte": {
+   "mitte": {
+    "x": -5936,
+    "y": 5896,
+    "quelle": "Q4"
+   },
+   "brunnen_so": {
+    "x": -5002,
+    "y": 4977,
+    "quelle": "Q4"
+   },
+   "brunnen_sw": {
+    "x": -6859,
+    "y": 4966,
+    "quelle": "Q4"
+   },
+   "brunnen_nw": {
+    "x": -6872,
+    "y": 6824,
+    "quelle": "Q4"
+   },
+   "brunnen_no": {
+    "x": -5012,
+    "y": 6835,
+    "quelle": "Q4"
+   },
+   "boss_1": {
+    "x": -5786,
+    "y": 5904,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 80 %/boss/Matthias Gabrel"
+   },
+   "gruppe_1": {
+    "x": -5863,
+    "y": 5917,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 80 %/gruppe"
+   },
+   "tank_1": {
+    "x": -5909,
+    "y": 5940,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 80 %/rollen/tank"
+   },
+   "boss_2": {
+    "x": -5836,
+    "y": 5958,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 80 bis 60 %/boss/Matthias Gabrel"
+   },
+   "gruppe_2": {
+    "x": -5908,
+    "y": 5969,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 80 bis 60 %/gruppe"
+   },
+   "tank_2": {
+    "x": -5757,
+    "y": 5928,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 80 bis 60 %/rollen/tank"
+   },
+   "boss_3": {
+    "x": -5846,
+    "y": 5886,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 60 bis 40 %/boss/Matthias Gabrel"
+   },
+   "gruppe_3": {
+    "x": -5926,
+    "y": 5960,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 60 bis 40 %/gruppe"
+   },
+   "tank_3": {
+    "x": -5964,
+    "y": 5882,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 60 bis 40 %/rollen/tank"
+   },
+   "boss_4": {
+    "x": -5904,
+    "y": 5973,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 40 bis 0 %/boss/Matthias Gabrel"
+   },
+   "gruppe_4": {
+    "x": -5922,
+    "y": 5931,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 40 bis 0 %/gruppe"
+   },
+   "tank_4": {
+    "x": -6008,
+    "y": 5864,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 40 bis 0 %/rollen/tank"
+   },
+   "altar": {
+    "x": -5937,
+    "y": 5901,
+    "quelle": "L3",
+    "messung": "opfer/altar"
+   },
+   "korr_start": {
+    "x": -5743,
+    "y": 5997,
+    "quelle": "L3",
+    "messung": "korruption/beispiel/punkte/0/ort",
+    "beispiel": true
+   },
+   "korr_mitte": {
+    "x": -5770,
+    "y": 5551,
+    "quelle": "L3",
+    "messung": "korruption/beispiel/punkte/3/ort",
+    "beispiel": true
+   },
+   "korr_ende": {
+    "x": -5138,
+    "y": 5091,
+    "quelle": "L3",
+    "messung": "korruption/beispiel/gereinigt_ort",
+    "beispiel": true
+   },
+   "gift_start": {
+    "x": -5797,
+    "y": 6014,
+    "quelle": "L3",
+    "messung": "gift/beispiel/start/ort",
+    "beispiel": true
+   },
+   "gift_ende": {
+    "x": -4749,
+    "y": 5969,
+    "quelle": "L3",
+    "messung": "gift/beispiel/ende/ort",
+    "beispiel": true
+   },
+   "gift_feld": {
+    "x": -4720,
+    "y": 5970,
+    "quelle": "L3",
+    "messung": "gift/beispiel/feld"
+   },
+   "bombe_start": {
+    "x": -5884,
+    "y": 5830,
+    "quelle": "L3",
+    "messung": "bomben/beispiel/start/ort",
+    "beispiel": true
+   },
+   "bombe_ende": {
+    "x": -5795,
+    "y": 5180,
+    "quelle": "L3",
+    "messung": "bomben/beispiel/ende/ort",
+    "beispiel": true
+   },
+   "torn_west": {
+    "x": -7067,
+    "y": 5869,
+    "quelle": "L3",
+    "messung": "tornados/spawns/west"
+   },
+   "torn_west_2": {
+    "x": -6568,
+    "y": 5926,
+    "quelle": "L3",
+    "messung": "tornados/beispiel/punkte/1/ort"
+   },
+   "torn_west_3": {
+    "x": -5948,
+    "y": 5998,
+    "quelle": "L3",
+    "messung": "tornados/beispiel/punkte/2/ort"
+   },
+   "torn_ost": {
+    "x": -4812,
+    "y": 5897,
+    "quelle": "L3",
+    "messung": "tornados/spawns/ost"
+   },
+   "torn_ost_2": {
+    "x": -5310,
+    "y": 5837,
+    "quelle": "L3",
+    "messung": "tornados/beispiel_ost/punkte/1/ort"
+   },
+   "torn_ost_3": {
+    "x": -5410,
+    "y": 6091,
+    "quelle": "L3",
+    "messung": "tornados/beispiel_ost/punkte/2/ort"
+   },
+   "ausweichen_nord": {
+    "x": -5900,
+    "y": 6300,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "hadouken_ende": {
+    "x": -7178,
+    "y": 6312,
+    "quelle": "L3",
+    "messung": "hadouken/ende"
+   },
+   "hadouken_du": {
+    "x": -6458,
+    "y": 6101,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "hadouken_seite": {
+    "x": -6542,
+    "y": 5813,
+    "quelle": "Q3",
+    "beispiel": true
+   }
+  }
+ },
+ "rollen": [
+  {
+   "id": "dps",
+   "name": "DPS",
+   "kurz": "Mach Schaden."
+  },
+  {
+   "id": "reflektor",
+   "name": "Reflektor",
+   "kurz": "Wirf Blood Shards zurück.",
+   "aufgabe": "reflected_rapid_fire",
+   "ueber": "dps"
+  },
+  {
+   "id": "opfer",
+   "name": "Opfer",
+   "kurz": "Halt still, wenn Matthias dich opfert.",
+   "ueber": "dps"
+  },
+  {
+   "id": "tank",
+   "name": "Tank",
+   "kurz": "Geh als Erster rein, zieh seine Schüsse auf dich."
+  },
+  {
+   "id": "heiler",
+   "name": "Heiler",
+   "kurz": "Halt die Gruppe am Leben."
+  }
+ ],
+ "modi": {
+  "normal": {
+   "enrage_s": 600,
+   "quelle": "Q5"
+  }
+ },
+ "sonderaufgaben": "Brunnen: Verdorbene nutzen sie im Uhrzeigersinn, zuerst den mit dem Quadrat.",
+ "schritte": [
+  {
+   "id": "eis",
+   "titel": "Eis: Blood Shield und Opfer",
+   "hp": "100 bis 80 %",
+   "hp_bereich": [
+    100,
+    80
+   ],
+   "ei_phasen": [
+    "Ice Phase"
+   ],
+   "mechaniken": [
+    "Shoot Shards",
+    "Refl.Shards",
+    "N.Refl.Shards",
+    "Rmv.Sh.Stck",
+    "Bubble",
+    "Hadouken",
+    "Jump Shards",
+    "Corruption",
+    "Corr. dmg",
+    "Icy KD",
+    "Sacrifice",
+    "CC.End",
+    "CC.Fail"
+   ],
+   "was": "Es schneit: Eisflächen werfen dich um, Matthias hebt den Blood Shield und opfert Spieler.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh dicht an Matthias und lauf um Eisflächen herum. Bist du verdorben, lauf zum nächsten freien Brunnen am Rand und reinige dich.",
+     "kurz": "Steh an Matthias, geh verdorben zum Brunnen.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_1"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "Icy KD",
+       "ort": {
+        "winkel": 150,
+        "anteil": 0.45
+       },
+       "text": "Eisfläche: drumherum",
+       "r": 200,
+       "boden": "pfuetze"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "Icy KD",
+       "ort": {
+        "winkel": 235,
+        "anteil": 0.5
+       },
+       "text": "Eisfläche",
+       "r": 200,
+       "boden": "pfuetze"
+      },
+      {
+       "art": "strahl",
+       "mechanik": "Hadouken",
+       "von": "boss",
+       "nach": {
+        "winkel": 350,
+        "anteil": 0.95
+       },
+       "breite": 130,
+       "text": "Energiekugel"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Corruption",
+       "ort": "du",
+       "text": "verdorben"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_1"
+      },
+      {
+       "art": "pfeil",
+       "von": "du",
+       "nach": "brunnen_so",
+       "text": "verdorben: zum Brunnen"
+      }
+     ]
+    },
+    "reflektor": {
+     "satz": "Hebt Matthias den Blood Shield, wirf seine Blood Shards mit Reflexion zurück: mindestens 18 müssen zurückkommen. Zerstör sie nicht und fang sie nicht mit dem Körper ab. Springt er, reflektiere nichts.",
+     "kurz": "Reflektiere Blood Shards, nie Sprung-Splitter.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_1"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Bubble",
+       "ort": "boss_1",
+       "text": "Blood Shield"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Jump Shards",
+       "fuellung": "umriss",
+       "ort": {
+        "winkel": 60,
+        "anteil": 0.35
+       },
+       "text": "Sprung: nicht reflektieren"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_1"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Geh als Erster in die Arena: Blood Shards und Energiekugel zielen dann auf dich. Dreh Matthias von der Gruppe weg. Matthias läuft zum entferntesten Spieler, darum bleiben alle dicht an ihm.",
+     "kurz": "Zieh Schüsse auf dich, dreh Matthias von der Gruppe weg.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_1"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_1",
+       "text": "Gruppe",
+       "begriff": "Gruppe an Matthias"
+      },
+      {
+       "art": "strahl",
+       "mechanik": "Hadouken",
+       "von": "boss",
+       "nach": {
+        "winkel": 350,
+        "anteil": 0.95
+       },
+       "breite": 130,
+       "text": "Energiekugel: von Gruppe weg"
+      },
+      {
+       "art": "du",
+       "ort": "tank_1"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib bei der Gruppe an Matthias und heile sie. Halte Stability für den Wetterwechsel bereit.",
+     "kurz": "Heil die Gruppe, halt Stability bereit."
+    },
+    "opfer": {
+     "satz": "Wirst du geopfert, zieht Matthias dich in die Mitte. Du kannst nichts tun. Die anderen brechen deine Breakbar mit CC, nicht mit Schaden.",
+     "kurz": "Halt still, die Gruppe bricht dich frei.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_1"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_1",
+       "text": "Gruppe: CC aufs Opfer",
+       "begriff": "Gruppe an Matthias"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 200,
+        "anteil": 0.12
+       },
+       "beispiel": true
+      }
+     ]
+    }
+   },
+   "alles": {
+    "satz": "So stehen alle: dicht an Matthias nahe der Mitte. Wer verdorben ist, läuft zum Brunnen Quadrat.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "boss_1"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "Bubble",
+      "ort": "boss_1",
+      "text": "Blood Shield"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_1",
+      "text": "Gruppe mit Tank",
+      "begriff": "Gruppe an Matthias"
+     },
+     {
+      "art": "spieler",
+      "ort": "brunnen_so",
+      "text": "Verdorbener",
+      "beispiel": true,
+      "begriff": "verdorben"
+     },
+     {
+      "art": "bodenfeld",
+      "mechanik": "Icy KD",
+      "ort": {
+       "winkel": 150,
+       "anteil": 0.45
+      },
+      "text": "Eisfläche: drumherum",
+      "r": 200,
+      "boden": "pfuetze"
+     },
+     {
+      "art": "bodenfeld",
+      "mechanik": "Icy KD",
+      "ort": {
+       "winkel": 235,
+       "anteil": 0.5
+      },
+      "text": "Eisfläche",
+      "r": 200,
+      "boden": "pfuetze"
+     },
+     {
+      "art": "strahl",
+      "mechanik": "Hadouken",
+      "von": "boss",
+      "nach": {
+       "winkel": 350,
+       "anteil": 0.95
+      },
+      "breite": 130,
+      "text": "Energiekugel"
+     }
+    ]
+   }
+  },
+  {
+   "id": "feuer",
+   "titel": "Feuer: Gift und Tornados",
+   "hp": "80 bis 60 %",
+   "hp_bereich": [
+    80,
+    60
+   ],
+   "ei_phasen": [
+    "Fire Phase"
+   ],
+   "mechaniken": [
+    "Shoot Shards",
+    "Refl.Shards",
+    "N.Refl.Shards",
+    "Rmv.Sh.Stck",
+    "Bubble",
+    "Hadouken",
+    "Jump Shards",
+    "Corruption",
+    "Corr. dmg",
+    "Well",
+    "Well dmg",
+    "Tornado.M",
+    "Sacrifice",
+    "CC.End",
+    "CC.Fail"
+   ],
+   "was": "Feuertornados wandern durch den Raum, Gift fällt als rotes Giftfeld zu Boden.",
+   "szenen": {
+    "dps": {
+     "satz": "Bleib beweglich und meide die Tornados. Hast du Gift, leg es an der Wand zwischen zwei Brunnen ab.",
+     "kurz": "Meide Tornados, leg Gift an der Wand ab.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_2"
+      },
+      {
+       "art": "ziel",
+       "ort": {
+        "winkel": 270,
+        "anteil": 0.85
+       },
+       "text": "Gift ablegen",
+       "beispiel": true
+      },
+      {
+       "art": "kugel",
+       "mechanik": "Tornado.M",
+       "ort": {
+        "winkel": 120,
+        "anteil": 0.45
+       },
+       "text": "Feuertornado: Abstand",
+       "nach": {
+        "winkel": 150,
+        "anteil": 0.62
+       }
+      },
+      {
+       "art": "kugel",
+       "mechanik": "Tornado.M",
+       "ort": {
+        "winkel": 300,
+        "anteil": 0.5
+       },
+       "nach": {
+        "winkel": 330,
+        "anteil": 0.32
+       },
+       "rang": "neben"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Well",
+       "ort": {
+        "winkel": 270,
+        "anteil": 0.85
+       }
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "Well dmg",
+       "ort": {
+        "winkel": 0,
+        "anteil": 0.72
+       },
+       "text": "Giftfeld: raus",
+       "r": 300,
+       "boden": "gift"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_2"
+      },
+      {
+       "art": "pfeil",
+       "von": "du",
+       "nach": "brunnen_sw",
+       "text": "verdorben: zum Brunnen"
+      },
+      {
+       "art": "pfeil",
+       "von": "du",
+       "nach": {
+        "winkel": 270,
+        "anteil": 0.85
+       },
+       "text": "mit Gift"
+      }
+     ]
+    },
+    "reflektor": {
+     "satz": "Hebt Matthias den Blood Shield, wirf seine Blood Shards mit Reflexion zurück: mindestens 18 müssen zurückkommen. Zerstör sie nicht und fang sie nicht mit dem Körper ab. Springt er, reflektiere nichts.",
+     "kurz": "Reflektiere Blood Shards, nie Sprung-Splitter.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_2"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Bubble",
+       "ort": "boss_2",
+       "text": "Blood Shield"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_2"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Geh als Erster in die Arena: Blood Shards und Energiekugel zielen dann auf dich. Dreh Matthias von der Gruppe weg. Matthias läuft zum entferntesten Spieler, darum bleiben alle dicht an ihm.",
+     "kurz": "Zieh Schüsse auf dich, dreh Matthias von der Gruppe weg.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_2"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_2",
+       "text": "Gruppe",
+       "begriff": "Gruppe an Matthias"
+      },
+      {
+       "art": "strahl",
+       "mechanik": "Hadouken",
+       "von": "boss",
+       "nach": {
+        "winkel": 351,
+        "anteil": 0.95
+       },
+       "breite": 130,
+       "text": "Energiekugel: von Gruppe weg"
+      },
+      {
+       "art": "du",
+       "ort": "tank_2"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib bei der Gruppe an Matthias und heile sie. Halte Stability für den Wetterwechsel bereit.",
+     "kurz": "Heil die Gruppe, halt Stability bereit."
+    },
+    "opfer": {
+     "satz": "Wirst du geopfert, zieht Matthias dich in die Mitte. Du kannst nichts tun. Die anderen brechen deine Breakbar mit CC, nicht mit Schaden.",
+     "kurz": "Halt still, die Gruppe bricht dich frei.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_2"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_2",
+       "text": "Gruppe: CC aufs Opfer",
+       "begriff": "Gruppe an Matthias"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 200,
+        "anteil": 0.12
+       },
+       "beispiel": true
+      }
+     ]
+    }
+   },
+   "alles": {
+    "satz": "So stehen alle: dicht an Matthias nahe der Mitte. Wer verdorben ist, läuft zum Brunnen Pfeil.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "boss_2"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "Bubble",
+      "ort": "boss_2",
+      "text": "Blood Shield"
+     },
+     {
+      "art": "ziel",
+      "ort": {
+       "winkel": 270,
+       "anteil": 0.85
+      },
+      "text": "Gift ablegen",
+      "beispiel": true
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_2",
+      "text": "Gruppe mit Tank",
+      "begriff": "Gruppe an Matthias"
+     },
+     {
+      "art": "spieler",
+      "ort": "brunnen_sw",
+      "text": "Verdorbener",
+      "beispiel": true,
+      "begriff": "verdorben"
+     },
+     {
+      "art": "kugel",
+      "mechanik": "Tornado.M",
+      "ort": {
+       "winkel": 120,
+       "anteil": 0.45
+      },
+      "text": "Feuertornado: Abstand",
+      "nach": {
+       "winkel": 150,
+       "anteil": 0.62
+      }
+     },
+     {
+      "art": "kugel",
+      "mechanik": "Tornado.M",
+      "ort": {
+       "winkel": 300,
+       "anteil": 0.5
+      },
+      "nach": {
+       "winkel": 330,
+       "anteil": 0.32
+      },
+      "rang": "neben"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "Well",
+      "ort": {
+       "winkel": 270,
+       "anteil": 0.85
+      }
+     },
+     {
+      "art": "bodenfeld",
+      "mechanik": "Well dmg",
+      "ort": {
+       "winkel": 0,
+       "anteil": 0.72
+      },
+      "text": "Giftfeld: raus",
+      "r": 300,
+      "boden": "gift"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sturm",
+   "titel": "Sturm: stillhalten",
+   "hp": "60 bis 40 %",
+   "hp_bereich": [
+    60,
+    40
+   ],
+   "ei_phasen": [
+    "Storm Phase"
+   ],
+   "mechaniken": [
+    "Shoot Shards",
+    "Refl.Shards",
+    "N.Refl.Shards",
+    "Rmv.Sh.Stck",
+    "Bubble",
+    "Hadouken",
+    "Jump Shards",
+    "Corruption",
+    "Corr. dmg",
+    "Storm",
+    "KD",
+    "Well",
+    "Well dmg",
+    "Sacrifice",
+    "CC.End",
+    "CC.Fail"
+   ],
+   "was": "Es regnet: Gewitterwolken wandern, mit Unbalanced fällst du beim Laufen um.",
+   "szenen": {
+    "dps": {
+     "satz": "Beweg dich nur wenig und geh aus den Gewitterwolken. Hast du Unbalanced, bleib kurz stehen. Leg Gift weiter an der Wand ab.",
+     "kurz": "Beweg dich wenig, meide Wolken.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_3"
+      },
+      {
+       "art": "ziel",
+       "ort": {
+        "winkel": 270,
+        "anteil": 0.85
+       },
+       "text": "Gift ablegen",
+       "beispiel": true
+      },
+      {
+       "art": "kugel",
+       "mechanik": "Storm",
+       "ort": {
+        "winkel": 200,
+        "anteil": 0.45
+       },
+       "text": "Gewitterwolke: raus",
+       "nach": {
+        "winkel": 235,
+        "anteil": 0.55
+       }
+      },
+      {
+       "art": "kugel",
+       "mechanik": "Storm",
+       "ort": {
+        "winkel": 40,
+        "anteil": 0.5
+       },
+       "nach": {
+        "winkel": 10,
+        "anteil": 0.55
+       }
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "Well dmg",
+       "ort": {
+        "winkel": 0,
+        "anteil": 0.72
+       },
+       "text": "Giftfeld: raus",
+       "r": 300,
+       "boden": "gift"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_3"
+      },
+      {
+       "art": "pfeil",
+       "von": "du",
+       "nach": "brunnen_nw",
+       "text": "verdorben: zum Brunnen"
+      }
+     ]
+    },
+    "reflektor": {
+     "satz": "Hebt Matthias den Blood Shield, wirf seine Blood Shards mit Reflexion zurück: mindestens 18 müssen zurückkommen. Zerstör sie nicht und fang sie nicht mit dem Körper ab. Springt er, reflektiere nichts.",
+     "kurz": "Reflektiere Blood Shards, nie Sprung-Splitter.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_3"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Bubble",
+       "ort": "boss_3",
+       "text": "Blood Shield"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_3"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Geh als Erster in die Arena: Blood Shards und Energiekugel zielen dann auf dich. Dreh Matthias von der Gruppe weg. Matthias läuft zum entferntesten Spieler, darum bleiben alle dicht an ihm.",
+     "kurz": "Zieh Schüsse auf dich, dreh Matthias von der Gruppe weg.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_3"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_3",
+       "text": "Gruppe",
+       "begriff": "Gruppe an Matthias"
+      },
+      {
+       "art": "strahl",
+       "mechanik": "Hadouken",
+       "von": "boss",
+       "nach": {
+        "winkel": 317,
+        "anteil": 0.95
+       },
+       "breite": 130,
+       "text": "Energiekugel: von Gruppe weg"
+      },
+      {
+       "art": "du",
+       "ort": "tank_3"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib bei der Gruppe an Matthias und heile sie. Halte Stability für den Wetterwechsel bereit.",
+     "kurz": "Heil die Gruppe, halt Stability bereit."
+    },
+    "opfer": {
+     "satz": "Wirst du geopfert, zieht Matthias dich in die Mitte. Du kannst nichts tun. Die anderen brechen deine Breakbar mit CC, nicht mit Schaden.",
+     "kurz": "Halt still, die Gruppe bricht dich frei.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_3"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_3",
+       "text": "Gruppe: CC aufs Opfer",
+       "begriff": "Gruppe an Matthias"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 200,
+        "anteil": 0.12
+       },
+       "beispiel": true
+      }
+     ]
+    }
+   },
+   "alles": {
+    "satz": "So stehen alle: dicht an Matthias nahe der Mitte. Wer verdorben ist, läuft zum Brunnen Kreis.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "boss_3"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "Bubble",
+      "ort": "boss_3",
+      "text": "Blood Shield"
+     },
+     {
+      "art": "ziel",
+      "ort": {
+       "winkel": 270,
+       "anteil": 0.85
+      },
+      "text": "Gift ablegen",
+      "beispiel": true
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_3",
+      "text": "Gruppe mit Tank",
+      "begriff": "Gruppe an Matthias"
+     },
+     {
+      "art": "spieler",
+      "ort": "brunnen_nw",
+      "text": "Verdorbener",
+      "beispiel": true,
+      "begriff": "verdorben"
+     },
+     {
+      "art": "kugel",
+      "mechanik": "Storm",
+      "ort": {
+       "winkel": 200,
+       "anteil": 0.45
+      },
+      "text": "Gewitterwolke: raus",
+      "nach": {
+       "winkel": 235,
+       "anteil": 0.55
+      }
+     },
+     {
+      "art": "kugel",
+      "mechanik": "Storm",
+      "ort": {
+       "winkel": 40,
+       "anteil": 0.5
+      },
+      "nach": {
+       "winkel": 10,
+       "anteil": 0.55
+      }
+     },
+     {
+      "art": "bodenfeld",
+      "mechanik": "Well dmg",
+      "ort": {
+       "winkel": 0,
+       "anteil": 0.72
+      },
+      "text": "Giftfeld: raus",
+      "r": 300,
+      "boden": "gift"
+     }
+    ]
+   }
+  },
+  {
+   "id": "abscheulichkeit",
+   "titel": "Ab 40 %: Abomination",
+   "hp": "40 bis 0 %",
+   "hp_bereich": [
+    40,
+    0
+   ],
+   "ei_phasen": [
+    "Abomination Phase"
+   ],
+   "mechaniken": [
+    "Shoot Shards",
+    "Refl.Shards",
+    "N.Refl.Shards",
+    "Rmv.Sh.Stck",
+    "Bubble",
+    "Hadouken",
+    "Jump Shards",
+    "Corruption",
+    "Corr. dmg",
+    "Bombs",
+    "Storm",
+    "KD",
+    "Tornado.M",
+    "Icy KD",
+    "Well",
+    "Well dmg",
+    "Spirit"
+   ],
+   "was": "Matthias wird zur Abomination: Alle bekommen eine Bombe, das Wetter wechselt alle 30 s.",
+   "szenen": {
+    "dps": {
+     "satz": "Achte auf das Wetter, es wechselt alle 30 Sekunden. Gleich zu Beginn hat jeder eine Bombe: Lauf von den anderen weg, bis sie platzt. Hast du später eine Bombe, geh kurz aus der Gruppe.",
+     "kurz": "Achte aufs Wetter, geh mit Bombe raus.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_4"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Bombs",
+       "ort": {
+        "winkel": 135,
+        "anteil": 0.35
+       },
+       "text": "mit Bombe hierhin",
+       "boden": "warnung"
+      },
+      {
+       "art": "kugel",
+       "mechanik": "Storm",
+       "ort": {
+        "winkel": 200,
+        "anteil": 0.5
+       },
+       "text": "Gewitterwolke",
+       "nach": {
+        "winkel": 235,
+        "anteil": 0.58
+       }
+      },
+      {
+       "art": "kugel",
+       "mechanik": "Tornado.M",
+       "ort": {
+        "winkel": 300,
+        "anteil": 0.5
+       },
+       "text": "Feuertornado",
+       "nach": {
+        "winkel": 330,
+        "anteil": 0.32
+       }
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "Icy KD",
+       "ort": {
+        "winkel": 330,
+        "anteil": 0.55
+       },
+       "text": "Eisfläche",
+       "r": 200,
+       "boden": "pfuetze"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_4"
+      },
+      {
+       "art": "pfeil",
+       "von": "du",
+       "nach": "brunnen_no",
+       "text": "verdorben: zum Brunnen"
+      },
+      {
+       "art": "add",
+       "mechanik": "Spirit",
+       "silhouette": "geist",
+       "farbe": "orange",
+       "ort": {
+        "winkel": 30,
+        "anteil": 0.9
+       },
+       "nach": {
+        "winkel": 200,
+        "anteil": 0.9
+       },
+       "text": "Geist: Abstand"
+      }
+     ]
+    },
+    "reflektor": {
+     "satz": "Hebt Matthias den Blood Shield, wirf seine Blood Shards mit Reflexion zurück: mindestens 18 müssen zurückkommen. Zerstör sie nicht und fang sie nicht mit dem Körper ab. Springt er, reflektiere nichts.",
+     "kurz": "Reflektiere Blood Shards, nie Sprung-Splitter.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_4"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Bubble",
+       "ort": "boss_4",
+       "text": "Blood Shield"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_4"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Geh als Erster in die Arena: Blood Shards und Energiekugel zielen dann auf dich. Dreh Matthias von der Gruppe weg. Matthias läuft zum entferntesten Spieler, darum bleiben alle dicht an ihm.",
+     "kurz": "Zieh Schüsse auf dich, dreh Matthias von der Gruppe weg.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_4"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_4",
+       "text": "Gruppe",
+       "begriff": "Gruppe an Matthias"
+      },
+      {
+       "art": "strahl",
+       "mechanik": "Hadouken",
+       "von": "boss",
+       "nach": {
+        "winkel": 67,
+        "anteil": 0.95
+       },
+       "breite": 130,
+       "text": "Energiekugel: von Gruppe weg"
+      },
+      {
+       "art": "du",
+       "ort": "tank_4"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib bei der Gruppe an Matthias und heile sie. Halte Stability für den Wetterwechsel bereit.",
+     "kurz": "Heil die Gruppe, halt Stability bereit."
+    },
+    "opfer": {
+     "satz": "In dieser Phase gibt es keine Opfer mehr. Mach Schaden wie alle anderen.",
+     "kurz": "Mach Schaden, Opfer gibt es nicht mehr."
+    }
+   },
+   "alles": {
+    "satz": "So stehen alle: dicht an Matthias nahe der Mitte. Wer verdorben ist, läuft zum Brunnen Herz.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "boss_4"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "Bubble",
+      "ort": "boss_4",
+      "text": "Blood Shield"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_4",
+      "text": "Gruppe mit Tank",
+      "begriff": "Gruppe an Matthias"
+     },
+     {
+      "art": "spieler",
+      "ort": "brunnen_no",
+      "text": "Verdorbener",
+      "beispiel": true,
+      "begriff": "verdorben"
+     },
+     {
+      "art": "kugel",
+      "mechanik": "Storm",
+      "ort": {
+       "winkel": 200,
+       "anteil": 0.5
+      },
+      "text": "Gewitterwolke",
+      "nach": {
+       "winkel": 235,
+       "anteil": 0.58
+      }
+     },
+     {
+      "art": "kugel",
+      "mechanik": "Tornado.M",
+      "ort": {
+       "winkel": 300,
+       "anteil": 0.5
+      },
+      "text": "Feuertornado",
+      "nach": {
+       "winkel": 330,
+       "anteil": 0.32
+      }
+     },
+     {
+      "art": "bodenfeld",
+      "mechanik": "Icy KD",
+      "ort": {
+       "winkel": 330,
+       "anteil": 0.55
+      },
+      "text": "Eisfläche",
+      "r": 200,
+      "boden": "pfuetze"
+     },
+     {
+      "art": "add",
+      "mechanik": "Spirit",
+      "silhouette": "geist",
+      "farbe": "orange",
+      "ort": {
+       "winkel": 30,
+       "anteil": 0.9
+      },
+      "nach": {
+       "winkel": 200,
+       "anteil": 0.9
+      },
+      "text": "Geist: Abstand"
+     }
+    ]
+   }
+  }
+ ],
+ "mechaniken": [
+  {
+   "id": "matthias",
+   "form": "boss",
+   "text": {
+    "name": "Matthias",
+    "was": "Abtrünniger Priester in der Mitte des Saals. Ab 40 % verwandelt er sich."
+   },
+   "art": "wissen",
+   "info": "Matthias steht in der Mitte und verwandelt sich ab 40 %.",
+   "tun": "Steh dicht an ihm und mach Schaden."
+  },
+  {
+   "ei_name": "Bubble",
+   "form": "kreis",
+   "r": 250,
+   "farbe": "rosa",
+   "quelle": "Q4",
+   "art": "aufgabe",
+   "info": "Matthias schützt sich mit einem Blood Shield.",
+   "tun": "Reflektiere seine Blood Shards.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Der Blood Shield sitzt um Matthias, der in der Mitte stehen bleibt; er hält, bis genug Splitter zurückkommen.",
+    "quelle": "Q4"
+   }
+  },
+  {
+   "ei_name": "Shoot Shards",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Im Blood Shield schießt Matthias Blood Shards auf die Gruppe.",
+   "tun": "Reflektiere die Splitter, zerstör sie nicht.",
+   "legende": "Blood Shards"
+  },
+  {
+   "ei_name": "Refl.Shards",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Zurückgeworfene Blood Shards nehmen dem Blood Shield Stacks.",
+   "tun": "Reflektiere weiter Splitter."
+  },
+  {
+   "ei_name": "N.Refl.Shards",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Nicht reflektierte Blood Shards treffen die Gruppe.",
+   "tun": "Halt Reflexion bereit, wenn der Blood Shield kommt."
+  },
+  {
+   "ei_name": "Rmv.Sh.Stck",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Ein Stack des Blood Shields ist weg.",
+   "tun": "Reflektiere weiter Splitter."
+  },
+  {
+   "ei_name": "Hadouken",
+   "form": "strahl",
+   "farbe": "rot",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Hadouken: Matthias schießt eine Energiekugel zum Tank, quer durch den Raum.",
+   "tun": "Steh neben dem roten Streifen oder hinter Matthias.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Ein roter Streifen zeigt die Bahn der Energiekugel, bevor sie in Blickrichtung des Bosses fliegt; die Karte zeigt den Streifen.",
+    "quelle": "Q3"
+   }
+  },
+  {
+   "ei_name": "Jump Shards",
+   "form": "kreis",
+   "r": 300,
+   "farbe": "rot",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Beim Sprung von Matthias schießen Splitter in einem Kreis ab.",
+   "tun": "Weich aus und reflektiere nichts.",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Nach Matthias' Sprung füllt sich der Ring bis zum Rand, dann fliegen die Splitter.",
+    "quelle": "Q4"
+   }
+  },
+  {
+   "ei_name": "Refl.Jump Shards",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Zurückgeworfene Sprung-Splitter machen Matthias stärker.",
+   "tun": "Reflektiere bei seinem Sprung nichts."
+  },
+  {
+   "material": "eis",
+   "ei_name": "Icy KD",
+   "form": "bodenfeld",
+   "r": 200,
+   "farbe": "blau",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Eisflächen am Boden werfen dich um.",
+   "tun": "Lauf um die Eisflächen herum.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Eisflächen entstehen im Schneesturm und bleiben dann am Boden liegen.",
+    "quelle": "Q3"
+   }
+  },
+  {
+   "material": "feuer",
+   "ei_name": "Tornado.M",
+   "form": "kugel",
+   "r": 90,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Feuertornados ziehen dich herein und schleudern dich herum.",
+   "tun": "Halt Abstand zu den Tornados.",
+   "verhalten": {
+    "art": "bewegt",
+    "beleg": "Die Feuertornados erscheinen bei Hitze und bewegen sich frei durch den Raum.",
+    "quelle": "Q3"
+   },
+   "zeit": {
+    "lebt": 30000,
+    "quelle": "L3",
+    "beleg": "Replay JT: Die Tornados leben 30 s (32,1 bis 61,8 s und 127,4 bis 157,4 s); in GC enden zwei früher."
+   }
+  },
+  {
+   "ei_name": "Spirit",
+   "form": "kreis",
+   "r": 180,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Wandernde Geister schaden jedem in ihrer Nähe.",
+   "tun": "Halt Abstand zu den Geistern.",
+   "verhalten": {
+    "art": "bewegt",
+    "beleg": "Die Geister erscheinen am Rand und laufen langsam zur anderen Seite des Saals.",
+    "quelle": "Q3"
+   }
+  },
+  {
+   "ei_name": "Storm",
+   "form": "kugel",
+   "r": 260,
+   "farbe": "blau",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Gewitterwolken wandern durch den Raum.",
+   "tun": "Geh aus der Wolke.",
+   "verhalten": {
+    "art": "bewegt",
+    "beleg": "Die Gewitterwolke kreist langsam um die Mitte des Saals.",
+    "quelle": "Q1"
+   }
+  },
+  {
+   "ei_name": "KD",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Mit Unbalanced wirft dich jeder weitere Schritt um.",
+   "tun": "Bleib stehen, sobald du Unbalanced hast."
+  },
+  {
+   "ei_name": "Well",
+   "form": "kreis",
+   "r": 120,
+   "farbe": "gruen",
+   "quelle": "Q4",
+   "anzahl": "jeder",
+   "folge": "Fällt es in der Gruppe, bleibt dort 90 s ein Giftfeld.",
+   "zuweisung": "zufall",
+   "art": "raus",
+   "info": "Spätestens nach 8 Sekunden fällt unter dir ein großes rotes Giftfeld.",
+   "tun": "Lauf an den Rand zwischen zwei Brunnen, lass das Gift dort fallen.",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Der Kreis am Spieler füllt sich in 8 Sekunden, dann fällt das Giftfeld oder der Spieler lässt es früher fallen.",
+    "quelle": "Q3"
+   }
+  },
+  {
+   "ei_name": "Well dmg",
+   "form": "bodenfeld",
+   "r": 300,
+   "farbe": "rot",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Das rote Giftfeld schadet allen darin.",
+   "tun": "Geh aus dem roten Giftfeld.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Elite Insights zeichnet das Giftfeld als festen Kreis mit Radius 300; Snow Crows sagt, es wachse langsam. Die Karte zeigt die Endgröße.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "lebt": 90000,
+    "quelle": "L3",
+    "beleg": "Replay JT: Das Giftfeld liegt 90 s (42,8 bis 132,8 s)."
+   }
+  },
+  {
+   "ei_name": "Corruption",
+   "form": "kreis",
+   "r": 180,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "raus",
+   "info": "Ein Kreis um dich schadet allen in der Nähe.",
+   "tun": "Lauf zu einem freien Brunnen am Rand und reinige dich.",
+   "verhalten": {
+    "art": "folgt",
+    "beleg": "Der Kreis der Verdorbenen folgt dem Spieler, bis ein freier Brunnen ihn reinigt.",
+    "quelle": "Q3"
+   }
+  },
+  {
+   "ei_name": "Corr. dmg",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Der Kreis eines Verdorbenen schadet dir.",
+   "tun": "Halt Abstand zu Verdorbenen."
+  },
+  {
+   "ei_name": "Bombs",
+   "form": "kreis",
+   "r": 180,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "anzahl": "jeder",
+   "zuweisung": "zufall",
+   "art": "raus",
+   "info": "Deine Bombe füllt sich 5 Sekunden und explodiert: Du nimmst wenig Schaden, alle anderen im Kreis viel.",
+   "tun": "Lauf aus der Gruppe, bis die Bombe weg ist.",
+   "symbol": "bombe",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Der Kreis folgt dem Spieler mit der Bombe und füllt sich in 5 Sekunden bis zur Explosion.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "laedt": 5000,
+    "lebt": 5000,
+    "quelle": "L3",
+    "beleg": "Zwei Replays: Jede Bombe hält 5,0 s und explodiert dann (138 Bomben)."
+   }
+  },
+  {
+   "ei_name": "Sacrifice",
+   "form": "symbol",
+   "art": "cc",
+   "info": "Matthias zieht dich in die Mitte, dort bekommst du eine Breakbar.",
+   "tun": "Halt still und lass die Gruppe deine Breakbar brechen."
+  },
+  {
+   "ei_name": "CC.End",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Die Gruppe hat die Breakbar des Opfers rechtzeitig gebrochen.",
+   "tun": "Mach weiter wie bisher."
+  },
+  {
+   "ei_name": "CC.Fail",
+   "form": "symbol",
+   "art": "cc",
+   "info": "Das Opfer stirbt, wenn niemand die Breakbar rechtzeitig bricht.",
+   "tun": "Setz CC auf das Opfer ein, alle gleichzeitig."
+  }
+ ],
+ "geplant_gespielt": {
+  "geplant": "Reflexion und CC, aber kein zäher Tank. Matthias bleibt in der Mitte, Verdorbene reinigen sich der Reihe nach.",
+  "quelle": "Q1",
+  "punkte": [
+   {
+    "thema": "Tempo",
+    "heute": "Im Top-Log von 2:56 gab es nur zwei Opfer.",
+    "quelle": "L2",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Blood Shield",
+    "heute": "Condi-Gruppen machen auch im Blood Shield Schaden, weil Zustände trotzdem wirken.",
+    "quelle": "Q2",
+    "sicherheit": "wahrscheinlich"
+   },
+   {
+    "thema": "Tank",
+    "heute": "Viele Gruppen nehmen trotzdem einen Tank, der Matthias in der Mitte hält.",
+    "quelle": "L1",
+    "sicherheit": "wahrscheinlich"
+   }
+  ]
+ },
+ "cheese": [
+  {
+   "titel": "Reflexionswand direkt auf Matthias",
+   "text": "Solange Matthias Blood Shards schießt, bewegt er sich nicht. Eine Reflexionswand direkt an ihm fängt die Blood Shards sicher ab.",
+   "wer": "Stammgruppen mit Wächter",
+   "risiko": "Steht die Wand falsch, treffen die Blood Shards die Gruppe.",
+   "voraussetzungen": [
+    "Ein Wächter mit Reflexionswand"
+   ],
+   "ausloeser": "Der Blood Shield erscheint.",
+   "abbruch": "Matthias springt statt zu schießen.",
+   "rueckfall": "Ein zweiter Reflektor übernimmt.",
+   "quelle": "Q2",
+   "modus": "normal"
+  },
+  {
+   "titel": "Schnelle Phasen statt vieler Opfer",
+   "text": "Mit hohem Schaden fallen die Phasen schnell, Matthias opfert kaum.",
+   "wer": "Starke Gruppen",
+   "risiko": "Ohne verlässliche Reflexion kippt der Kampf trotzdem.",
+   "voraussetzungen": [
+    "Hoher Schaden",
+    "Zwei Reflektoren"
+   ],
+   "ausloeser": "Kampfbeginn.",
+   "abbruch": "Der Blood Shield hält zu lange.",
+   "rueckfall": "Befrei Opfer wie im Standard mit CC.",
+   "quelle": "L2",
+   "modus": "normal"
+  }
+ ],
+ "videos": [
+  {
+   "titel": "Matthias Gabrel - Condition Conduit - PUG Guild Wars 2 Raids",
+   "kanal": "Xedes",
+   "datum": "2026-01-21",
+   "url": "https://www.youtube.com/watch?v=VKZkFffIY5o",
+   "art": "pov",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  },
+  {
+   "titel": "Heal Paragon | Matthias Gabrel - Raid Wing 2",
+   "kanal": "Baronoke",
+   "datum": "2025-11-10",
+   "url": "https://www.youtube.com/watch?v=ZdHwanC4GEc",
+   "art": "pov",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  },
+  {
+   "titel": "[LN] Slothasor 1:27 & Matthias 1:32 | Patch Record",
+   "kanal": "[LN] Nightmare",
+   "datum": "2024-02-06",
+   "url": "https://www.youtube.com/watch?v=YtwZJ7QCNiE",
+   "art": "rekord",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  }
+ ],
+ "unklar": [
+  {
+   "id": "splitter-bonus",
+   "thema": "Stärke durch Sprung-Splitter",
+   "text": "Snow Crows nennt 150 % mehr Schaden je zurückgeworfenem Sprung-Splitter, Hardstuck 10 % je Splitter bis 250 %.",
+   "quellen": [
+    "Q3",
+    "Q1"
+   ],
+   "bezug": [
+    "mechanik:Refl.Jump Shards"
+   ]
+  },
+  {
+   "id": "tank-rolle",
+   "thema": "Braucht Matthias einen Tank?",
+   "text": "Snow Crows: Der Erste im Raum zieht Geschosse und Energiekugel. Hardstuck: kein zäher Tank nötig. In den Logs hatte die Gruppe meist einen.",
+   "quellen": [
+    "Q3",
+    "Q1",
+    "L1"
+   ],
+   "bezug": [
+    "kopf"
+   ]
+  },
+  {
+   "id": "geister-weg",
+   "thema": "Weg der Geister",
+   "text": "Zwei Replays: Die Geister starten an fünf verschiedenen Orten am Rand. Sie laufen mit etwa 110 Einheiten je Sekunde quer durch den Saal. Eine Regel für den Start ist nicht gemessen.",
+   "quellen": [
+    "Q3",
+    "L3"
+   ],
+   "bezug": [
+    "mechanik:Spirit"
+   ]
+  },
+  {
+   "id": "brunnen-wachstum",
+   "thema": "Größe des Giftfelds",
+   "text": "Snow Crows: Das Giftfeld wächst langsam und bleibt lange liegen. Elite Insights zeichnet es fest mit Radius 300. Startgröße und Wachstumsdauer nennt keine Quelle, die Skizze zeigt die Endgröße.",
+   "quellen": [
+    "Q3",
+    "Q4"
+   ],
+   "bezug": [
+    "mechanik:Well dmg"
+   ]
+  }
+ ],
+ "geklaert": [
+  {
+   "id": "raum-radius",
+   "text": "Der Saal ist rund mit Radius etwa 1310; im Top-Log stand nie ein Spieler weiter als 1276 von der Mitte.",
+   "quellen": [
+    "Q6",
+    "L2"
+   ]
+  },
+  {
+   "id": "opfer-takt",
+   "text": "In allen 12 Logs kommt das erste Opfer nach 19 s, dann alle 45 s (64, 109, 154 s), immer am Altar in der Mitte.",
+   "quellen": [
+    "L3"
+   ]
+  }
+ ],
+ "mechanik_liste": [
+  {
+   "id": "blutblase",
+   "name": "Blood Shield: Shards zurück",
+   "karten": [
+    "Bubble",
+    "Shoot Shards",
+    "N.Refl.Shards"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "reflektor": null,
+     "dps": null
+    },
+    "schritte": [
+     "eis",
+     "feuer",
+     "sturm",
+     "abscheulichkeit"
+    ]
+   },
+   "szene": {
+    "dauer": 9160,
+    "zeitachse": {
+     "start": 1500,
+     "raffung": [
+      {
+       "von": 3400,
+       "bis": 6200,
+       "faktor": 0.05
+      }
+     ]
+    },
+    "akteure": [
+     {
+      "id": "matthias",
+      "art": "boss",
+      "marke": "matthias",
+      "text": "Matthias",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_1"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "text": "Gruppe",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_1"
+       }
+      ]
+     },
+     {
+      "id": "reflektor",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_1"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "blase",
+      "art": "kreis",
+      "mechanik": "Bubble",
+      "an": "matthias",
+      "von": 0,
+      "bis": 7360,
+      "legende": "Blood Shield",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replay JT: Blase 1,5 bis 6,2 s; sie platzt nach 18 zurückgeworfenen Splittern."
+      },
+      "hinein": true
+     },
+     {
+      "id": "splitter_hin",
+      "art": "geschosse",
+      "mechanik": "Shoot Shards",
+      "an": "matthias",
+      "richtung": 170,
+      "stueck": 1,
+      "r_ende": 46,
+      "von": 3800,
+      "bis": 4560,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replay JT: Splitter fliegt 38 ms hin und 76 ms zurück."
+      }
+     },
+     {
+      "id": "splitter_zurueck",
+      "art": "geschosse",
+      "mechanik": "Shoot Shards",
+      "ort": "gruppe_1",
+      "richtung": -10,
+      "stueck": 1,
+      "r_ende": 91,
+      "von": 4560,
+      "bis": 6080,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replay JT: Splitter fliegt 38 ms hin und 76 ms zurück."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "blase_da",
+      "t": 0,
+      "ansage": "Blood Shield steht",
+      "text": "Achte auf das Blood Shield, die rosa Blase: Matthias schießt jetzt.",
+      "befehl": "Halt deine Reflexion bereit."
+     },
+     {
+      "id": "reflexion",
+      "t": 1500,
+      "ansage": "Reflexion auf Matthias",
+      "text": "Leg deine Reflexion direkt auf Matthias, die Gruppe bleibt in der Blase.",
+      "befehl": "Setz deine Reflexion jetzt ein."
+     },
+     {
+      "id": "hin",
+      "t": 3000,
+      "bild": 4200,
+      "ansage": "Splitter fliegt",
+      "text": "Sieh zu: Matthias schießt einen Splitter in die Gruppe.",
+      "befehl": "Bleib mit der Gruppe in der Blase."
+     },
+     {
+      "id": "zurueck",
+      "t": 4560,
+      "bild": 5400,
+      "ansage": "Splitter in Zeitlupe",
+      "text": "Sieh zu: Die Reflexion wirft den Splitter auf Matthias zurück.",
+      "befehl": "Halt die Reflexion auf Matthias."
+     },
+     {
+      "id": "platzt",
+      "t": 7360,
+      "ansage": "Blase platzt",
+      "text": "Merk dir: Nach 18 zurückgeworfenen Splittern ist die Blase weg.",
+      "befehl": "Mach wieder Schaden auf Matthias."
+     }
+    ],
+    "lupe": {
+     "ort": "boss_1",
+     "r": 100,
+     "von": 3400,
+     "bis": 6200
+    }
+   }
+  },
+  {
+   "id": "hadouken",
+   "name": "Hadouken: aus dem Streifen",
+   "karten": [
+    "Hadouken"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "tank": null
+    },
+    "schritte": [
+     "eis",
+     "feuer",
+     "sturm",
+     "abscheulichkeit"
+    ]
+   },
+   "szene": {
+    "dauer": 3500,
+    "zeitachse": {
+     "start": 8400
+    },
+    "akteure": [
+     {
+      "id": "matthias",
+      "art": "boss",
+      "marke": "matthias",
+      "text": "Matthias",
+      "blick": "tank",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_1"
+       }
+      ]
+     },
+     {
+      "id": "tank",
+      "art": "spieler",
+      "text": "Tank",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "tank_1"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L1",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "hadouken_du"
+       },
+       {
+        "t": 1200,
+        "ort": "hadouken_seite",
+        "art": "lauf"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "streifen",
+      "art": "strahl",
+      "mechanik": "Hadouken",
+      "ort": "boss_1",
+      "nach": "hadouken_ende",
+      "von": 0,
+      "bis": 2050,
+      "breite": 130,
+      "legende": "Roter Streifen",
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "EI: Streifen 130 breit in Blickrichtung, Kugel nach 1,3 s."
+      }
+     },
+     {
+      "id": "kugel",
+      "art": "geschosse",
+      "mechanik": "Hadouken",
+      "legende": "Energiekugel",
+      "ort": "boss_1",
+      "blick": "tank",
+      "von": 1350,
+      "bis": 2050,
+      "stueck": 1,
+      "r_ende": 1450,
+      "farbe": "rot",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replay JT: Die Kugel fliegt 0,7 s bis zur Wand."
+      }
+     },
+     {
+      "id": "ziel_seite",
+      "art": "ziel",
+      "bis": 1500,
+      "ort": "hadouken_seite",
+      "von": 0,
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "zielt",
+      "t": 0,
+      "ansage": "Roter Streifen zum Tank",
+      "text": "Geh seitlich aus dem roten Streifen.",
+      "befehl": "Tritt aus dem Streifen."
+     },
+     {
+      "id": "fliegt",
+      "t": 1500,
+      "ansage": "Die Energiekugel fliegt",
+      "bild": 1800,
+      "text": "Merk dir: Sie trifft jeden im Streifen bis zur Wand.",
+      "befehl": "Bleib neben dem Streifen."
+     }
+    ]
+   }
+  },
+  {
+   "id": "korruption",
+   "name": "Verdorben: zum Brunnen",
+   "karten": [
+    "Corruption",
+    "Corr. dmg"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "tank": null
+    },
+    "schritte": [
+     "eis",
+     "feuer",
+     "sturm",
+     "abscheulichkeit"
+    ]
+   },
+   "szene": {
+    "dauer": 7600,
+    "zeitachse": {
+     "start": 66000
+    },
+    "akteure": [
+     {
+      "id": "matthias",
+      "art": "boss",
+      "marke": "matthias",
+      "text": "Matthias",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_3"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "text": "Gruppe",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_3"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "korr_start"
+       },
+       {
+        "t": 3000,
+        "ort": "korr_mitte",
+        "art": "lauf"
+       },
+       {
+        "t": 5600,
+        "ort": "korr_ende",
+        "art": "lauf"
+       }
+      ]
+     },
+     {
+      "id": "brunnen_gesperrt",
+      "anzeige": [
+       {
+        "art": "zeit",
+        "von": 5600,
+        "bis": 105600,
+        "legende": "Brunnensperre"
+       }
+      ],
+      "art": "objekt",
+      "symbol": "brunnen",
+      "farbe": "rot",
+      "legende": "Gesperrter Brunnen",
+      "quelle": "Q5",
+      "von": 5600,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "brunnen_so"
+       }
+      ]
+     },
+     {
+      "id": "brunnen_sw_gesperrt",
+      "anzeige": [
+       {
+        "art": "zeit",
+        "von": 0,
+        "bis": 47100,
+        "legende": "Brunnensperre",
+        "beleg": {
+         "quelle": "L3",
+         "satz": "Replay JT: SW bis 13,1 s und NW bis 41,4 s benutzt, je 100 s gesperrt."
+        }
+       }
+      ],
+      "art": "objekt",
+      "symbol": "brunnen",
+      "farbe": "rot",
+      "legende": "Gesperrter Brunnen",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "brunnen_sw"
+       }
+      ]
+     },
+     {
+      "id": "brunnen_nw_gesperrt",
+      "anzeige": [
+       {
+        "art": "zeit",
+        "von": 0,
+        "bis": 75400,
+        "legende": "Brunnensperre",
+        "beleg": {
+         "quelle": "L3",
+         "satz": "Replay JT: SW bis 13,1 s und NW bis 41,4 s benutzt, je 100 s gesperrt."
+        }
+       }
+      ],
+      "art": "objekt",
+      "symbol": "brunnen",
+      "farbe": "rot",
+      "legende": "Gesperrter Brunnen",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "brunnen_nw"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "korruption_kreis",
+      "art": "kreis",
+      "mechanik": "Corruption",
+      "an": "du",
+      "von": 0,
+      "bis": 5600,
+      "legende": "Corruption",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replay JT 66,0 bis 71,6 s: Der Kreis verschwindet am Brunnen mit dem Quadrat."
+      }
+     },
+     {
+      "id": "ziel_brunnen",
+      "art": "ziel",
+      "ort": "korr_ende",
+      "von": 0,
+      "bis": 5600,
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "verdorben",
+      "t": 0,
+      "ansage": "Du bist verdorben",
+      "text": "Lauf aus der Gruppe zu einem freien Brunnen.",
+      "befehl": "Lauf zum freien Brunnen."
+     },
+     {
+      "id": "brunnen",
+      "t": 3000,
+      "ansage": "Zum freien Brunnen",
+      "text": "Stell dich in den Brunnen mit dem Quadrat, er ist noch frei.",
+      "befehl": "Stell dich in den Brunnen."
+     },
+     {
+      "id": "gesperrt",
+      "t": 5600,
+      "ansage": "Brunnen 100 s gesperrt",
+      "text": "Merk dir: Dieser Brunnen ist jetzt 100 s gesperrt.",
+      "befehl": "Geh zurück zur Gruppe."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gift",
+   "name": "Gift an die Wand",
+   "karten": [
+    "Well",
+    "Well dmg"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "tank": null
+    },
+    "schritte": [
+     "feuer",
+     "sturm",
+     "abscheulichkeit"
+    ]
+   },
+   "szene": {
+    "dauer": 7500,
+    "zeitachse": {
+     "start": 57100
+    },
+    "akteure": [
+     {
+      "id": "matthias",
+      "art": "boss",
+      "marke": "matthias",
+      "text": "Matthias",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_2"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "text": "Gruppe",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_2"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gift_start"
+       },
+       {
+        "t": 3400,
+        "ort": "gift_ende",
+        "art": "lauf"
+       },
+       {
+        "t": 7400,
+        "ort": "gruppe_2",
+        "art": "lauf"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "gift_kreis",
+      "art": "kreis",
+      "mechanik": "Well",
+      "an": "du",
+      "von": 0,
+      "bis": 3400,
+      "legende": "Gift",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replay JT 57,1 bis 60,5 s: Das Feld fällt dort, wo der Träger gerade steht."
+      }
+     },
+     {"id": "gift_feld", "art": "kreis", "mechanik": "Well dmg", "ort": "gift_feld", "von": 3400, "legende": "Giftfeld", "bis_wand": true},
+     {
+      "id": "ziel_wand",
+      "art": "ziel",
+      "ort": "gift_ende",
+      "von": 0,
+      "bis": 3400,
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "gift_an_dir",
+      "t": 0,
+      "ansage": "Gift an dir",
+      "text": "Lauf mit dem grünen Kreis an die Wand zwischen zwei Brunnen.",
+      "befehl": "Bring das Gift an die Wand."
+     },
+     {
+      "id": "an_der_wand",
+      "t": 3400,
+      "ansage": "Gift liegt an der Wand",
+      "text": "Lass es dort fallen und lauf zurück zur Gruppe.",
+      "befehl": "Lauf zurück zur Gruppe."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bomben",
+   "name": "Bombe aus der Gruppe",
+   "karten": [
+    "Bombs"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "tank": null
+    },
+    "schritte": [
+     "sturm",
+     "abscheulichkeit"
+    ]
+   },
+   "szene": {
+    "dauer": 6500,
+    "zeitachse": {
+     "start": 83500
+    },
+    "akteure": [
+     {
+      "id": "matthias",
+      "art": "boss",
+      "marke": "matthias",
+      "text": "Matthias",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_3"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "text": "Gruppe",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_3"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bombe_start"
+       },
+       {
+        "t": 5000,
+        "ort": "bombe_ende",
+        "art": "lauf"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "bombe",
+      "art": "kreis",
+      "mechanik": "Bombs",
+      "an": "du",
+      "von": 0,
+      "legende": "Bombe"
+     },
+     {
+      "id": "ziel_allein",
+      "art": "ziel",
+      "ort": "bombe_ende",
+      "von": 0,
+      "bis": 5000,
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "bombe_an_dir",
+      "t": 0,
+      "ansage": "Bombe an dir",
+      "text": "Lauf mit der Bombe aus der Gruppe.",
+      "befehl": "Lauf aus der Gruppe."
+     },
+     {
+      "id": "allein",
+      "t": 2500,
+      "ansage": "Allein bleiben",
+      "text": "Bleib allein, bis die Bombe nach 5 s explodiert.",
+      "befehl": "Halt Abstand zur Gruppe."
+     },
+     {
+      "id": "explodiert",
+      "t": 4800,
+      "ansage": "Bombe explodiert",
+      "text": "Merk dir: Wer mit in deinem Kreis steht, geht down.",
+      "befehl": "Geh danach zurück zur Gruppe.",
+      "bild": 4950
+     }
+    ]
+   }
+  },
+  {
+   "id": "opfer",
+   "name": "Opfer am Altar",
+   "karten": [
+    "CC.Fail",
+    "Sacrifice"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "opfer": null
+    },
+    "schritte": [
+     "eis",
+     "feuer",
+     "sturm"
+    ]
+   },
+   "szene": {
+    "dauer": 5000,
+    "zeitachse": {
+     "start": 19000
+    },
+    "akteure": [
+     {
+      "id": "matthias",
+      "art": "boss",
+      "marke": "matthias",
+      "text": "Matthias",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_1"
+       }
+      ]
+     },
+     {
+      "breakbar": {
+       "von": 0,
+       "bis": 3200,
+       "beleg": {
+        "quelle": "L3",
+        "satz": "Replays: Gebrochen nach 2,2 bis 3,3 s, ohne CC läuft sie 10 s."
+       }
+      },
+      "id": "opfer",
+      "art": "spieler",
+      "text": "Opfer am Altar",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "altar"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "text": "Gruppe",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_1"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_1"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "opfer_gebrochen",
+      "art": "marke",
+      "symbol": "gebrochen",
+      "an": "opfer",
+      "von": 3200,
+      "legende": "Breakbar gebrochen",
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replays: Gebrochen nach 2,2 bis 3,3 s, ohne CC läuft sie 10 s."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "altar",
+      "t": 0,
+      "ansage": "Opfer am Altar",
+      "text": "Matthias zieht einen Spieler auf den Altar in der Mitte.",
+      "befehl": "Mach dich bereit für CC."
+     },
+     {
+      "id": "cc",
+      "t": 1500,
+      "ansage": "CC auf das Opfer",
+      "text": "Setz CC auf das Opfer, alle gleichzeitig, kein Schaden.",
+      "befehl": "Halt deinen Schaden zurück."
+     },
+     {
+      "id": "frei",
+      "t": 3200,
+      "ansage": "Opfer frei",
+      "text": "Merk dir: Nach 10 s ohne CC stirbt das Opfer.",
+      "befehl": "Mach weiter Schaden."
+     }
+    ]
+   }
+  },
+  {
+   "id": "tornados",
+   "name": "Feuertornados ausweichen",
+   "karten": [
+    "Tornado.M"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "tank": null
+    },
+    "schritte": [
+     "feuer",
+     "abscheulichkeit"
+    ]
+   },
+   "szene": {
+    "dauer": 10000,
+    "zeitachse": {
+     "start": 32100
+    },
+    "akteure": [
+     {
+      "id": "matthias",
+      "art": "boss",
+      "marke": "matthias",
+      "text": "Matthias",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_2"
+       }
+      ]
+     },
+     {
+      "id": "tornado_w",
+      "art": "add",
+      "legende": "Feuertornado",
+      "symbol": "wirbel",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "torn_west"
+       },
+       {
+        "t": 5000,
+        "ort": "torn_west_2",
+        "art": "lauf"
+       },
+       {
+        "t": 10000,
+        "ort": "torn_west_3",
+        "art": "lauf"
+       }
+      ],
+      "farbe": "orange",
+      "zeige_weg": true
+     },
+     {
+      "id": "tornado_o",
+      "art": "add",
+      "text": "Feuertornado",
+      "legende": "Feuertornado",
+      "symbol": "wirbel",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "torn_ost"
+       },
+       {
+        "t": 5000,
+        "ort": "torn_ost_2",
+        "art": "lauf"
+       },
+       {
+        "t": 10000,
+        "ort": "torn_ost_3",
+        "art": "lauf"
+       }
+      ],
+      "farbe": "orange",
+      "zeige_weg": true
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_2"
+       },
+       {
+        "t": 6500,
+        "ort": "gruppe_2"
+       },
+       {
+        "t": 9000,
+        "ort": "ausweichen_nord",
+        "art": "lauf"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "tornado_w_kreis",
+      "art": "kreis",
+      "mechanik": "Tornado.M",
+      "an": "tornado_w",
+      "von": 0,
+      "legende": "Feuertornado",
+      "effekt": "sog",
+      "material": "keins"
+     },
+     {
+      "id": "tornado_o_kreis",
+      "art": "kreis",
+      "mechanik": "Tornado.M",
+      "an": "tornado_o",
+      "von": 0,
+      "legende": "Feuertornado",
+      "effekt": "sog",
+      "material": "keins"
+     },
+     {
+      "id": "ziel_ausweichen",
+      "art": "ziel",
+      "ort": "ausweichen_nord",
+      "von": 5000,
+      "bis": 9000,
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "vom_rand",
+      "t": 0,
+      "ansage": "Tornados vom Rand",
+      "text": "Achte auf die Feuertornados, sie kommen von links und rechts.",
+      "befehl": "Halt Abstand zu den Feuertornados."
+     },
+     {
+      "id": "ausweichen",
+      "t": 5000,
+      "ansage": "Aus dem Weg gehen",
+      "text": "Geh dem Tornado aus dem Weg, er zieht dich sonst herein.",
+      "befehl": "Weich nach oben aus.",
+      "bild": 8000
+     }
+    ]
+   }
+  }
+ ],
+ "ohne_szene": [
+  {
+   "karte": "Jump Shards",
+   "grund": "Zahl und Weite der Sprung-Splitter sind nicht gemessen; das Replay hat keine Effektdaten."
+  },
+  {
+   "karte": "Refl.Jump Shards",
+   "grund": "Beim Sprung heißt es nur: nichts reflektieren. Die Splitter selbst sind nicht gemessen."
+  },
+  {
+   "karte": "Icy KD",
+   "grund": "Die Eisflächen lagen in zwei Replays an 19 verschiedenen Orten; eine Regel dafür ist nicht gemessen."
+  },
+  {
+   "karte": "Spirit",
+   "grund": "Die Geister starten an fünf verschiedenen Orten am Rand; ein einzelnes Beispiel wäre Zufall."
+  },
+  {
+   "karte": "Storm",
+   "grund": "Die Gewitterwolke wandert langsam um die Mitte; das Ausweichen zeigt schon die Szene der Tornados."
+  },
+  {
+   "karte": "KD",
+   "grund": "Unbalanced ist ein Zustand an dir, keine Fläche am Boden."
+  }
+ ]
+}

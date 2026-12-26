@@ -1,0 +1,7637 @@
+{
+ "stand": 1,
+ "slug": "cosmic-observatory",
+ "trigger_ids": [
+  25705
+ ],
+ "nr": 1,
+ "sicherheit": "entwurf",
+ "einleitung": "Dagda steht in der Mitte. Lauft in den grünen Pfeil, geht aus roten Flächen.",
+ "pruefung": {
+  "mess": {
+   "datum": "2026-12-22",
+   "beleg": "eigene Auswertung"
+  },
+  "sicht": {
+   "datum": "2026-12-22",
+   "beleg": "eigene Auswertung"
+  },
+  "fakten": {
+   "datum": "2026-12-20",
+   "beleg": "eigene Auswertung"
+  }
+ },
+ "spielbuild": {
+  "build": 211768,
+  "datum": "2026-12-15",
+  "quelle": "L3",
+  "hinweis": "Sechs öffentliche Logs der Spielstände 210914 bis 211768."
+ },
+ "quellen": {
+  "Q1": {
+   "titel": "Elite Insights: CosmicObservatory.cs (Karte, Radien, Zeiten)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidEncounters/SotO/Bosses/CosmicObservatory.cs",
+   "abruf": "2026-12-20"
+  },
+  "Q2": {
+   "titel": "Guild Wars 2 Wiki: Cosmic Observatory",
+   "url": "https://wiki.guildwars2.com/wiki/Cosmic_Observatory",
+   "abruf": "2026-12-20"
+  },
+  "Q3": {
+   "titel": "Snow Crows: Cosmic Observatory",
+   "url": "https://snowcrows.com/guides/strikes/secrets-of-the-obscure/cosmic-observatory",
+   "datum": "2025-01-06",
+   "abruf": "2026-12-22"
+  },
+  "Q4": {
+   "titel": "Snow Crows: Cosmic Observatory CM",
+   "url": "https://snowcrows.com/guides/strikes/secrets-of-the-obscure/cosmic-observatory-cm",
+   "datum": "2025-12-02",
+   "abruf": "2026-12-22"
+  },
+  "Q5": {
+   "titel": "Snow Crows: Cosmic Observatory Extra Detail",
+   "url": "https://snowcrows.com/guides/strikes/secrets-of-the-obscure/cosmic-observatory-extra-detail",
+   "datum": "2026-11-13",
+   "abruf": "2026-12-22"
+  },
+  "Q6": {
+   "titel": "GuildJen: Cosmic Observatory Raid Guide",
+   "url": "https://guildjen.com/cosmic-observatory-raid-guide/",
+   "datum": "2026-05-30",
+   "abruf": "2026-12-22"
+  },
+  "Q7": {
+   "titel": "GW2 Wingman: Kampfzeiten November 2026",
+   "url": "https://gw2wingman.nevermindcreations.de/",
+   "abruf": "2026-12-20"
+  },
+  "Q8": {
+   "titel": "Elite Insights: Kartenbild (nur Lage abgelesen)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/ParserHelpers/Images/LogImages.cs",
+   "abruf": "2026-12-22"
+  },
+  "L1": {
+   "titel": "Messung Normal: 3 öffentliche Logs (Median)",
+   "log": "guide-messung/cosmic-observatory.json",
+   "modus": "normal",
+   "abruf": "2026-12-22"
+  },
+  "L2": {
+   "titel": "Messung CM: 3 öffentliche Logs (Median)",
+   "log": "guide-messung/cosmic-observatory.json",
+   "modus": "cm",
+   "abruf": "2026-12-22"
+  },
+  "L3": {
+   "titel": "Messung Szenen: 3 Logs Normal, 3 Logs CM mit Replay",
+   "log": "guide-messung/cosmic-observatory-szenen.json",
+   "modus": "normal",
+   "abruf": "2026-12-22"
+  }
+ },
+ "begriffe": [
+  {
+   "wort": "Residual Anxiety",
+   "erklaerung": "Ein Zustand, der sich stapelt. Mit zehn Stacks greifst du kurz deine Gruppe an."
+  },
+  {
+   "wort": "Soul Feast",
+   "erklaerung": "Eine lila Fläche (im deutschen Spiel: Seelenschmaus), die einem Spieler folgt. Wer darin steht, sammelt Stacks."
+  },
+  {
+   "wort": "Purifying Light",
+   "erklaerung": "Die Sonderaktion aus einer weißen Kugel: ein Geschoss, das Soul Feast löscht. Du hast 15 Sekunden Zeit dafür."
+  },
+  {
+   "wort": "Sonderaktion",
+   "erklaerung": "Eine eigene Taste für Kampf-Aktionen (Special Action Key), hier: Purifying Light schießen."
+  },
+  {
+   "wort": "The Tormented",
+   "erklaerung": "Gegner, die im Split am Rand erscheinen. Trifft dich ein roter Kegel, erscheint auch neben dir einer."
+  },
+  {
+   "wort": "Spinning Nebula",
+   "erklaerung": "Dagda dreht sich fünf Sekunden und wirft Geschosse (im deutschen Spiel: Kreisender Nebel)."
+  },
+  {
+   "wort": "Rain of Comets",
+   "erklaerung": "Ein roter Halbkreis über der halben Arena. Nach fünf Sekunden schlagen dort Kometen ein."
+  },
+  {
+   "wort": "Planet Crash",
+   "erklaerung": "Dagda lädt einen großen Einschlag auf. Brecht ihr die Breakbar nicht, trifft er alle."
+  },
+  {
+   "wort": "Demonic Aura",
+   "erklaerung": "Dagdas Schild im CM. Je Stack nimmt sie weniger Schaden, Purifying Light löst fünf Stacks."
+  },
+  {
+   "wort": "Green",
+   "erklaerung": "Ein grüner Kreis um einen Spieler. Stellt euch zu dritt hinein, bevor er abläuft."
+  },
+  {
+   "wort": "Phantome",
+   "erklaerung": "Geister der Champions im CM. Schaden hilft nicht, sie sterben an CC."
+  },
+  {
+   "wort": "Champion",
+   "erklaerung": "Ein besonders starker Gegner. Im CM sind manche The Tormented Champions."
+  },
+  {
+   "wort": "Aegis",
+   "erklaerung": "Ein Boon: Es blockt den nächsten Treffer."
+  },
+  {
+   "wort": "CC",
+   "erklaerung": "Crowd Control: Fähigkeiten wie Betäuben, Wegstoßen oder Umwerfen. Sie leeren die Breakbar."
+  }
+ ],
+ "arena": {
+  "gelaende": {
+   "art": "prozedural",
+   "stil": "ruine",
+   "umgebung": "wolken"
+  },
+  "rechteck": [
+   -1295,
+   -679,
+   1905,
+   2521
+  ],
+  "drehung": 0,
+  "r": 1470,
+  "r_quelle": "Q8",
+  "legende": "Norden ist oben. Die Arena ist rund, Dagda steht in der Mitte. Ihr kommt unten links herein.",
+  "formen": [
+   {
+    "art": "kreis",
+    "mitte": "mitte",
+    "r": 1470,
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "abgrund",
+    "material": "stein",
+    "quelle": "Q8"
+   },
+   {
+    "art": "ring",
+    "mitte": "mitte",
+    "r": 1000,
+    "r_innen": 820,
+    "ebene": "boden",
+    "muster": "keins",
+    "farbe": "grau",
+    "legende": "Bodenring",
+    "quelle": "Q8"
+   }
+  ],
+  "orientierung": {
+   "eingang": {
+    "ort": "eingang",
+    "richtung": 225,
+    "quelle": "Q8"
+   }
+  },
+  "orte": {
+   "mitte": {
+    "x": 305,
+    "y": 921,
+    "quelle": "Q8"
+   },
+   "dagda": {
+    "x": 313,
+    "y": 953,
+    "quelle": "L1",
+    "messung": "normal/alle/boss_start/Dagda"
+   },
+   "dagda_cm": {
+    "x": 313,
+    "y": 953,
+    "quelle": "L2",
+    "messung": "cm/alle/boss_start/Dagda"
+   },
+   "kegel_mitte": {
+    "x": 310,
+    "y": 950,
+    "quelle": "L3",
+    "messung": "normal/orte/kegel_mitte"
+   },
+   "kegel_mitte_cm": {
+    "x": 310,
+    "y": 950,
+    "quelle": "L3",
+    "messung": "cm/orte/kegel_mitte"
+   },
+   "gruppe_1": {
+    "x": 172,
+    "y": 862,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Phase 1/gruppe",
+    "beispiel": true
+   },
+   "gruppe_2": {
+    "x": 258,
+    "y": 1018,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Phase 2/gruppe",
+    "beispiel": true
+   },
+   "gruppe_3": {
+    "x": 171,
+    "y": 937,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Phase 3/gruppe",
+    "beispiel": true
+   },
+   "gruppe_1_cm": {
+    "x": 209,
+    "y": 856,
+    "quelle": "L2",
+    "messung": "cm/alle/phasen/Phase 1/gruppe",
+    "beispiel": true
+   },
+   "gruppe_2_cm": {
+    "x": 383,
+    "y": 885,
+    "quelle": "L2",
+    "messung": "cm/alle/phasen/Phase 2/gruppe",
+    "beispiel": true
+   },
+   "eingang": {
+    "x": -720,
+    "y": -104,
+    "quelle": "Q8"
+   },
+   "pfeil_ziel_start": {
+    "x": 148,
+    "y": 869,
+    "quelle": "L3",
+    "messung": "normal/orte/pfeil_ziel_start"
+   },
+   "pfeil_ziel_ende": {
+    "x": 69,
+    "y": 822,
+    "quelle": "L3",
+    "messung": "normal/orte/pfeil_ziel_ende"
+   },
+   "pfeil_du_start": {
+    "x": 165,
+    "y": 1129,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "pfeil_platz": {
+    "x": 136,
+    "y": 859,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "pfeil_neben": {
+    "x": 114,
+    "y": 1068,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "pfeil_gruppe_neben": {
+    "x": 287,
+    "y": 765,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "pfeil_gruppe": {
+    "x": 208,
+    "y": 895,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "kegel_treffer": {
+    "x": 343,
+    "y": 782,
+    "quelle": "L3",
+    "messung": "normal/orte/kegel_treffer"
+   },
+   "kegel_start": {
+    "x": 373,
+    "y": 636,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "kegel_luecke": {
+    "x": 232,
+    "y": 558,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "kegel_gruppe": {
+    "x": -39,
+    "y": 716,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "tormented_6": {
+    "x": 881,
+    "y": 61,
+    "quelle": "L3",
+    "messung": "normal/orte/tormented_6"
+   },
+   "tormented_1": {
+    "x": 891,
+    "y": 1816,
+    "quelle": "L3",
+    "messung": "normal/orte/tormented_1"
+   },
+   "split_du": {
+    "x": 170,
+    "y": 860,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "split_luecke": {
+    "x": 146,
+    "y": 499,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "split_flug": {
+    "x": -18,
+    "y": 48,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "split_an_1": {
+    "x": 290,
+    "y": -90,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "tot_a": {
+    "x": 444,
+    "y": -65,
+    "quelle": "L3",
+    "messung": "normal/orte/tot_a"
+   },
+   "split_luecke_2": {
+    "x": 474,
+    "y": 1401,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "split_flug_2": {
+    "x": 761,
+    "y": 1798,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "split_an_2": {
+    "x": 900,
+    "y": 1590,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "split_zurueck_2": {
+    "x": 428,
+    "y": 1152,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "split_du_nah": {
+    "x": 245,
+    "y": 765,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "tot_b": {
+    "x": 1039,
+    "y": 1479,
+    "quelle": "L3",
+    "messung": "normal/orte/tot_b"
+   },
+   "fever_1_start": {
+    "x": 217,
+    "y": 995,
+    "quelle": "L3",
+    "messung": "normal/orte/fever_1_start"
+   },
+   "fever_1_ende": {
+    "x": -122,
+    "y": 1056,
+    "quelle": "L3",
+    "messung": "normal/orte/fever_1_ende"
+   },
+   "fever_2_start": {
+    "x": 184,
+    "y": 921,
+    "quelle": "L3",
+    "messung": "normal/orte/fever_2_start"
+   },
+   "fever_2_ende": {
+    "x": 405,
+    "y": 761,
+    "quelle": "L3",
+    "messung": "normal/orte/fever_2_ende"
+   },
+   "fever_3_start": {
+    "x": 117,
+    "y": 902,
+    "quelle": "L3",
+    "messung": "normal/orte/fever_3_start"
+   },
+   "fever_3_ende": {
+    "x": -1,
+    "y": 1463,
+    "quelle": "L3",
+    "messung": "normal/orte/fever_3_ende"
+   },
+   "fever_4_start": {
+    "x": 71,
+    "y": 929,
+    "quelle": "L3",
+    "messung": "normal/orte/fever_4_start"
+   },
+   "fever_4_ende": {
+    "x": -501,
+    "y": 1093,
+    "quelle": "L3",
+    "messung": "normal/orte/fever_4_ende"
+   },
+   "fever_5_start": {
+    "x": 84,
+    "y": 1001,
+    "quelle": "L3",
+    "messung": "normal/orte/fever_5_start"
+   },
+   "fever_5_ende": {
+    "x": 71,
+    "y": 640,
+    "quelle": "L3",
+    "messung": "normal/orte/fever_5_ende"
+   },
+   "fever_6_start": {
+    "x": 74,
+    "y": 897,
+    "quelle": "L3",
+    "messung": "normal/orte/fever_6_start"
+   },
+   "fever_6_ende": {
+    "x": 748,
+    "y": 927,
+    "quelle": "L3",
+    "messung": "normal/orte/fever_6_ende"
+   },
+   "fever_7_start": {
+    "x": 111,
+    "y": 1172,
+    "quelle": "L3",
+    "messung": "normal/orte/fever_7_start"
+   },
+   "fever_7_ende": {
+    "x": 415,
+    "y": 1375,
+    "quelle": "L3",
+    "messung": "normal/orte/fever_7_ende"
+   },
+   "fever_zurueck": {
+    "x": 191,
+    "y": 909,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "fever_falsch": {
+    "x": 114,
+    "y": 957,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "nebel_2": {
+    "x": -263,
+    "y": 405,
+    "quelle": "L3",
+    "messung": "normal/orte/nebel_2"
+   },
+   "nebel_du": {
+    "x": 154,
+    "y": 850,
+    "quelle": "Q5",
+    "beispiel": true
+   },
+   "nebel_raus": {
+    "x": -123,
+    "y": 670,
+    "quelle": "Q5",
+    "beispiel": true
+   },
+   "nebel_seite_du": {
+    "x": 248,
+    "y": 869,
+    "quelle": "Q6",
+    "beispiel": true
+   },
+   "nebel_spur": {
+    "x": 110,
+    "y": 985,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "nebel_gruppe_m": {
+    "x": -77,
+    "y": 1178,
+    "quelle": "Q5",
+    "beispiel": true
+   },
+   "nebel_gruppe_s": {
+    "x": 377,
+    "y": 735,
+    "quelle": "Q6",
+    "beispiel": true
+   },
+   "feast_f0": {
+    "x": 131,
+    "y": 1075,
+    "quelle": "L3",
+    "messung": "soul_feast_weg/werte/s0/feast"
+   },
+   "feast_z1": {
+    "x": 89,
+    "y": 1213,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "feast_z2": {
+    "x": 19,
+    "y": 1442,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "feast_z3": {
+    "x": 56,
+    "y": 1620,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "feast_z4": {
+    "x": 289,
+    "y": 1670,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "feast_f4": {
+    "x": 85,
+    "y": 1228,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "feast_z5": {
+    "x": 525,
+    "y": 1637,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "feast_f5": {
+    "x": 26,
+    "y": 1419,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "feast_z6": {
+    "x": 737,
+    "y": 1529,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "feast_f6": {
+    "x": -4,
+    "y": 1597,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "feast_z7": {
+    "x": 906,
+    "y": 1361,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "feast_f7": {
+    "x": 186,
+    "y": 1658,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "feast_z8": {
+    "x": 1003,
+    "y": 1143,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "feast_f8": {
+    "x": 384,
+    "y": 1664,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "feast_z9": {
+    "x": 1027,
+    "y": 906,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "feast_f9": {
+    "x": 577,
+    "y": 1617,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "feast_z10": {
+    "x": 975,
+    "y": 673,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "feast_f10": {
+    "x": 750,
+    "y": 1520,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "feast_z11": {
+    "x": 843,
+    "y": 474,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "feast_f11": {
+    "x": 890,
+    "y": 1379,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "feast_z12": {
+    "x": 658,
+    "y": 325,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "feast_f12": {
+    "x": 987,
+    "y": 1205,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "feast_z13": {
+    "x": 433,
+    "y": 246,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "feast_f13": {
+    "x": 1029,
+    "y": 1010,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "feast_z14": {
+    "x": 195,
+    "y": 248,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "feast_f14": {
+    "x": 1015,
+    "y": 811,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "feast_z15": {
+    "x": -32,
+    "y": 323,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "feast_f15": {
+    "x": 948,
+    "y": 624,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "feast_gruppe": {
+    "x": 230,
+    "y": 760,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "jagd_ziel_0": {
+    "x": -38,
+    "y": 849,
+    "quelle": "L3",
+    "messung": "normal/orte/jagd_ziel_0"
+   },
+   "jagd_ziel_1": {
+    "x": -45,
+    "y": 842,
+    "quelle": "L3",
+    "messung": "normal/orte/jagd_ziel_1"
+   },
+   "jagd_ziel_2": {
+    "x": -160,
+    "y": 836,
+    "quelle": "L3",
+    "messung": "normal/orte/jagd_ziel_2"
+   },
+   "jagd_ziel_3": {
+    "x": -275,
+    "y": 561,
+    "quelle": "L3",
+    "messung": "normal/orte/jagd_ziel_3"
+   },
+   "jagd_ziel_4": {
+    "x": -115,
+    "y": 356,
+    "quelle": "L3",
+    "messung": "normal/orte/jagd_ziel_4"
+   },
+   "jagd_ziel_5": {
+    "x": 17,
+    "y": 212,
+    "quelle": "L3",
+    "messung": "normal/orte/jagd_ziel_5"
+   },
+   "kugel_boden": {
+    "x": -60,
+    "y": 1130,
+    "quelle": "Q3"
+   },
+   "jagd_du": {
+    "x": 150,
+    "y": 900,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "jagd_schuss": {
+    "x": -190,
+    "y": 1090,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "jagd_gruppe": {
+    "x": 200,
+    "y": 860,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "komet_0": {
+    "x": 127,
+    "y": 778,
+    "quelle": "L3",
+    "messung": "normal/orte/komet_0"
+   },
+   "komet_1": {
+    "x": 127,
+    "y": 778,
+    "quelle": "L3",
+    "messung": "normal/orte/komet_1"
+   },
+   "komet_2": {
+    "x": 173,
+    "y": 766,
+    "quelle": "L3",
+    "messung": "normal/orte/komet_2"
+   },
+   "komet_3": {
+    "x": 386,
+    "y": 965,
+    "quelle": "L3",
+    "messung": "normal/orte/komet_3"
+   },
+   "komet_4": {
+    "x": 457,
+    "y": 1032,
+    "quelle": "L3",
+    "messung": "normal/orte/komet_4"
+   },
+   "komet_gruppe_vor": {
+    "x": 215,
+    "y": 820,
+    "quelle": "L3",
+    "messung": "normal/orte/komet_gruppe_vor",
+    "beispiel": true
+   },
+   "komet_gruppe_nach": {
+    "x": 371,
+    "y": 1046,
+    "quelle": "L3",
+    "messung": "normal/orte/komet_gruppe_nach",
+    "beispiel": true
+   },
+   "crash_du": {
+    "x": 124,
+    "y": 936,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "crash_du_f": {
+    "x": 148,
+    "y": 1048,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "crash_gruppe": {
+    "x": 208,
+    "y": 819,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "kugel_1": {
+    "x": -16,
+    "y": 1256,
+    "quelle": "L3",
+    "messung": "cm/orte/kugel_1"
+   },
+   "kugel_2": {
+    "x": 148,
+    "y": 1178,
+    "quelle": "L3",
+    "messung": "cm/orte/kugel_2"
+   },
+   "kugel_3": {
+    "x": 191,
+    "y": 1278,
+    "quelle": "L3",
+    "messung": "cm/orte/kugel_3"
+   },
+   "kugel_4": {
+    "x": 634,
+    "y": 731,
+    "quelle": "L3",
+    "messung": "cm/orte/kugel_4"
+   },
+   "gruppe_cm_anfang": {
+    "x": 222,
+    "y": 848,
+    "quelle": "L3",
+    "messung": "cm/orte/gruppe_cm_anfang",
+    "beispiel": true
+   },
+   "aura_schuetze_1": {
+    "x": -27,
+    "y": 1300,
+    "quelle": "L3",
+    "messung": "cm/orte/aura_schuetze_1"
+   },
+   "aura_schuetze_2": {
+    "x": 170,
+    "y": 1073,
+    "quelle": "L3",
+    "messung": "cm/orte/aura_schuetze_2"
+   },
+   "aura_du": {
+    "x": 168,
+    "y": 914,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "zahl_1_0": {
+    "x": 262,
+    "y": 1046,
+    "quelle": "L3",
+    "messung": "cm/orte/zahl_1_0"
+   },
+   "zahl_1_1": {
+    "x": 421,
+    "y": 1093,
+    "quelle": "L3",
+    "messung": "cm/orte/zahl_1_1"
+   },
+   "zahl_1_2": {
+    "x": 767,
+    "y": 1236,
+    "quelle": "L3",
+    "messung": "cm/orte/zahl_1_2"
+   },
+   "zahl_1_3": {
+    "x": 898,
+    "y": 1304,
+    "quelle": "L3",
+    "messung": "cm/orte/zahl_1_3"
+   },
+   "zahl_1_treffer": {
+    "x": 901,
+    "y": 1276,
+    "quelle": "L3",
+    "messung": "cm/orte/zahl_1_treffer"
+   },
+   "schuss_1": {
+    "x": 1554,
+    "y": 1639,
+    "quelle": "L3",
+    "messung": "cm/orte/schuss_1"
+   },
+   "zahl_2_0": {
+    "x": 333,
+    "y": 907,
+    "quelle": "L3",
+    "messung": "cm/orte/zahl_2_0"
+   },
+   "zahl_2_1": {
+    "x": 350,
+    "y": 837,
+    "quelle": "L3",
+    "messung": "cm/orte/zahl_2_1"
+   },
+   "zahl_2_2": {
+    "x": 358,
+    "y": 579,
+    "quelle": "L3",
+    "messung": "cm/orte/zahl_2_2"
+   },
+   "zahl_2_3": {
+    "x": 264,
+    "y": 448,
+    "quelle": "L3",
+    "messung": "cm/orte/zahl_2_3"
+   },
+   "zahl_2_treffer": {
+    "x": 353,
+    "y": 617,
+    "quelle": "L3",
+    "messung": "cm/orte/zahl_2_treffer"
+   },
+   "schuss_2": {
+    "x": 615,
+    "y": -439,
+    "quelle": "L3",
+    "messung": "cm/orte/schuss_2"
+   },
+   "zahl_3_0": {
+    "x": 504,
+    "y": 806,
+    "quelle": "L3",
+    "messung": "cm/orte/zahl_3_0"
+   },
+   "zahl_3_1": {
+    "x": 632,
+    "y": 860,
+    "quelle": "L3",
+    "messung": "cm/orte/zahl_3_1"
+   },
+   "zahl_3_2": {
+    "x": 709,
+    "y": 763,
+    "quelle": "L3",
+    "messung": "cm/orte/zahl_3_2"
+   },
+   "zahl_3_3": {
+    "x": 781,
+    "y": 699,
+    "quelle": "L3",
+    "messung": "cm/orte/zahl_3_3"
+   },
+   "zahl_3_treffer": {
+    "x": 796,
+    "y": 672,
+    "quelle": "L3",
+    "messung": "cm/orte/zahl_3_treffer"
+   },
+   "schuss_3": {
+    "x": 1542,
+    "y": 239,
+    "quelle": "L3",
+    "messung": "cm/orte/schuss_3"
+   },
+   "zahl_4_0": {
+    "x": 439,
+    "y": 871,
+    "quelle": "L3",
+    "messung": "cm/orte/zahl_4_0"
+   },
+   "zahl_4_1": {
+    "x": 405,
+    "y": 1122,
+    "quelle": "L3",
+    "messung": "cm/orte/zahl_4_1"
+   },
+   "zahl_4_2": {
+    "x": 574,
+    "y": 1317,
+    "quelle": "L3",
+    "messung": "cm/orte/zahl_4_2"
+   },
+   "zahl_4_3": {
+    "x": 476,
+    "y": 1265,
+    "quelle": "L3",
+    "messung": "cm/orte/zahl_4_3"
+   },
+   "zahl_4_treffer": {
+    "x": 479,
+    "y": 934,
+    "quelle": "L3",
+    "messung": "cm/orte/zahl_4_treffer"
+   },
+   "schuss_4": {
+    "x": 1726,
+    "y": 1062,
+    "quelle": "L3",
+    "messung": "cm/orte/schuss_4"
+   },
+   "zahl_5_0": {
+    "x": 215,
+    "y": 1078,
+    "quelle": "L3",
+    "messung": "cm/orte/zahl_5_0"
+   },
+   "zahl_5_1": {
+    "x": 205,
+    "y": 1392,
+    "quelle": "L3",
+    "messung": "cm/orte/zahl_5_1"
+   },
+   "zahl_5_2": {
+    "x": 81,
+    "y": 1429,
+    "quelle": "L3",
+    "messung": "cm/orte/zahl_5_2"
+   },
+   "zahl_5_3": {
+    "x": 83,
+    "y": 1423,
+    "quelle": "L3",
+    "messung": "cm/orte/zahl_5_3"
+   },
+   "zahl_5_treffer": {
+    "x": -69,
+    "y": 1159,
+    "quelle": "L3",
+    "messung": "cm/orte/zahl_5_treffer"
+   },
+   "schuss_5": {
+    "x": -780,
+    "y": 1861,
+    "quelle": "L3",
+    "messung": "cm/orte/schuss_5"
+   },
+   "zahl_hinten": {
+    "x": 1101,
+    "y": 1388,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "zahl_hinten_start": {
+    "x": 523,
+    "y": 1317,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "green_1": {
+    "x": 291,
+    "y": 859,
+    "quelle": "L3",
+    "messung": "cm/orte/green_1"
+   },
+   "green_2": {
+    "x": 289,
+    "y": 795,
+    "quelle": "L3",
+    "messung": "cm/orte/green_2"
+   },
+   "green_gruppe": {
+    "x": 308,
+    "y": 811,
+    "quelle": "L3",
+    "messung": "cm/orte/green_gruppe",
+    "beispiel": true
+   },
+   "green_du_start": {
+    "x": 523,
+    "y": 1317,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "green_du": {
+    "x": 295,
+    "y": 824,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "rand_1": {
+    "x": 1210,
+    "y": 1040,
+    "quelle": "L3",
+    "messung": "cm/orte/rand_1"
+   },
+   "rand_2": {
+    "x": 880,
+    "y": 1640,
+    "quelle": "L3",
+    "messung": "cm/orte/rand_2"
+   },
+   "rand_3": {
+    "x": 230,
+    "y": 1850,
+    "quelle": "L3",
+    "messung": "cm/orte/rand_3"
+   },
+   "rand_4": {
+    "x": -380,
+    "y": 1520,
+    "quelle": "L3",
+    "messung": "cm/orte/rand_4"
+   },
+   "rand_5": {
+    "x": -580,
+    "y": 870,
+    "quelle": "L3",
+    "messung": "cm/orte/rand_5"
+   },
+   "rand_6": {
+    "x": -250,
+    "y": 260,
+    "quelle": "L3",
+    "messung": "cm/orte/rand_6"
+   },
+   "rand_7": {
+    "x": 400,
+    "y": 60,
+    "quelle": "L3",
+    "messung": "cm/orte/rand_7"
+   },
+   "rand_8": {
+    "x": 1000,
+    "y": 390,
+    "quelle": "L3",
+    "messung": "cm/orte/rand_8"
+   },
+   "rand_du_start": {
+    "x": -412,
+    "y": 615,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "rand_du": {
+    "x": 132,
+    "y": 868,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "rand_raus": {
+    "x": -814,
+    "y": 367,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "feastcm_ziel_0": {
+    "x": 1041,
+    "y": 476,
+    "quelle": "L3",
+    "messung": "cm/orte/feastcm_ziel_0"
+   },
+   "feastcm_ziel_1": {
+    "x": 856,
+    "y": 304,
+    "quelle": "L3",
+    "messung": "cm/orte/feastcm_ziel_1"
+   },
+   "feastcm_ziel_2": {
+    "x": 675,
+    "y": 114,
+    "quelle": "L3",
+    "messung": "cm/orte/feastcm_ziel_2"
+   },
+   "feastcm_ziel_3": {
+    "x": 568,
+    "y": -70,
+    "quelle": "L3",
+    "messung": "cm/orte/feastcm_ziel_3"
+   },
+   "feastcm_ziel_4": {
+    "x": 603,
+    "y": -278,
+    "quelle": "L3",
+    "messung": "cm/orte/feastcm_ziel_4"
+   },
+   "feastcm_ziel_5": {
+    "x": 470,
+    "y": -417,
+    "quelle": "L3",
+    "messung": "cm/orte/feastcm_ziel_5"
+   },
+   "feastcm_ziel_6": {
+    "x": 273,
+    "y": -454,
+    "quelle": "L3",
+    "messung": "cm/orte/feastcm_ziel_6"
+   },
+   "feastcm_ziel_7": {
+    "x": 64,
+    "y": -429,
+    "quelle": "L3",
+    "messung": "cm/orte/feastcm_ziel_7"
+   },
+   "feastcm_ziel_8": {
+    "x": -147,
+    "y": -385,
+    "quelle": "L3",
+    "messung": "cm/orte/feastcm_ziel_8"
+   },
+   "feastcm_ziel_9": {
+    "x": -338,
+    "y": -320,
+    "quelle": "L3",
+    "messung": "cm/orte/feastcm_ziel_9"
+   },
+   "feastcm_ziel_10": {
+    "x": -511,
+    "y": -235,
+    "quelle": "L3",
+    "messung": "cm/orte/feastcm_ziel_10"
+   },
+   "feastcm_ziel_11": {
+    "x": -607,
+    "y": -90,
+    "quelle": "L3",
+    "messung": "cm/orte/feastcm_ziel_11"
+   },
+   "feastcm_ziel_12": {
+    "x": -800,
+    "y": 130,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "feastcm_ziel_13": {
+    "x": -930,
+    "y": 390,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "feastcm_ziel_14": {
+    "x": -955,
+    "y": 510,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "feastcm_1_start": {
+    "x": 1055,
+    "y": 465,
+    "quelle": "L3",
+    "messung": "cm/orte/feastcm_1_start"
+   },
+   "feastcm_1_11": {
+    "x": 755,
+    "y": 318,
+    "quelle": "L3",
+    "messung": "cm/orte/feastcm_1_11"
+   },
+   "feastcm_1_13": {
+    "x": 358,
+    "y": 270,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "feastcm_2_start": {
+    "x": 704,
+    "y": 187,
+    "quelle": "L3",
+    "messung": "cm/orte/feastcm_2_start"
+   },
+   "feastcm_2_11": {
+    "x": 397,
+    "y": 65,
+    "quelle": "L3",
+    "messung": "cm/orte/feastcm_2_11"
+   },
+   "feastcm_2_13": {
+    "x": -2,
+    "y": 87,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "feastcm_3_start": {
+    "x": 565,
+    "y": -85,
+    "quelle": "L3",
+    "messung": "cm/orte/feastcm_3_start"
+   },
+   "feastcm_3_11": {
+    "x": 248,
+    "y": -143,
+    "quelle": "L3",
+    "messung": "cm/orte/feastcm_3_11"
+   },
+   "feastcm_3_13": {
+    "x": -139,
+    "y": -42,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "feastcm_4_start": {
+    "x": 553,
+    "y": -380,
+    "quelle": "L3",
+    "messung": "cm/orte/feastcm_4_start"
+   },
+   "feastcm_4_11": {
+    "x": 237,
+    "y": -347,
+    "quelle": "L3",
+    "messung": "cm/orte/feastcm_4_11"
+   },
+   "feastcm_4_13": {
+    "x": -126,
+    "y": -180,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "feastcm_5_start": {
+    "x": 249,
+    "y": -451,
+    "quelle": "L3",
+    "messung": "cm/orte/feastcm_5_start"
+   },
+   "feastcm_5_11": {
+    "x": -57,
+    "y": -375,
+    "quelle": "L3",
+    "messung": "cm/orte/feastcm_5_11"
+   },
+   "feastcm_5_13": {
+    "x": -388,
+    "y": -150,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "split_cm_t1_0": {
+    "x": 564,
+    "y": -42,
+    "quelle": "L3",
+    "messung": "cm/orte/split_cm_t1_0"
+   },
+   "split_cm_t1_1": {
+    "x": 728,
+    "y": 27,
+    "quelle": "L3",
+    "messung": "cm/orte/split_cm_t1_1"
+   },
+   "split_cm_t1_2": {
+    "x": 1077,
+    "y": 225,
+    "quelle": "L3",
+    "messung": "cm/orte/split_cm_t1_2"
+   },
+   "split_cm_t1_3": {
+    "x": 1180,
+    "y": 284,
+    "quelle": "L3",
+    "messung": "cm/orte/split_cm_t1_3"
+   },
+   "split_cm_t2_0": {
+    "x": 1102,
+    "y": 1377,
+    "quelle": "L3",
+    "messung": "cm/orte/split_cm_t2_0"
+   },
+   "split_cm_t2_1": {
+    "x": 1106,
+    "y": 1185,
+    "quelle": "L3",
+    "messung": "cm/orte/split_cm_t2_1"
+   },
+   "split_cm_t2_2": {
+    "x": 993,
+    "y": 888,
+    "quelle": "L3",
+    "messung": "cm/orte/split_cm_t2_2"
+   },
+   "split_cm_t2_3": {
+    "x": 1109,
+    "y": 466,
+    "quelle": "L3",
+    "messung": "cm/orte/split_cm_t2_3"
+   },
+   "split_cm_t3_0": {
+    "x": 1095,
+    "y": 516,
+    "quelle": "L3",
+    "messung": "cm/orte/split_cm_t3_0"
+   },
+   "split_cm_t3_1": {
+    "x": 1119,
+    "y": 592,
+    "quelle": "L3",
+    "messung": "cm/orte/split_cm_t3_1"
+   },
+   "split_cm_t3_2": {
+    "x": 1119,
+    "y": 592,
+    "quelle": "L3",
+    "messung": "cm/orte/split_cm_t3_2"
+   },
+   "split_cm_t3_3": {
+    "x": 1119,
+    "y": 592,
+    "quelle": "L3",
+    "messung": "cm/orte/split_cm_t3_3"
+   },
+   "split_cm_t4_0": {
+    "x": -482,
+    "y": 1459,
+    "quelle": "L3",
+    "messung": "cm/orte/split_cm_t4_0"
+   },
+   "split_cm_t4_1": {
+    "x": -337,
+    "y": 1552,
+    "quelle": "L3",
+    "messung": "cm/orte/split_cm_t4_1"
+   },
+   "split_cm_t4_2": {
+    "x": -121,
+    "y": 1264,
+    "quelle": "L3",
+    "messung": "cm/orte/split_cm_t4_2"
+   },
+   "split_cm_t4_3": {
+    "x": 254,
+    "y": 752,
+    "quelle": "L3",
+    "messung": "cm/orte/split_cm_t4_3"
+   },
+   "split_cm_t4_4": {
+    "x": 440,
+    "y": 338,
+    "quelle": "L3",
+    "messung": "cm/orte/split_cm_t4_4"
+   },
+   "split_cm_t4_5": {
+    "x": 409,
+    "y": 409,
+    "quelle": "L3",
+    "messung": "cm/orte/split_cm_t4_5"
+   },
+   "split_cm_t4_6": {
+    "x": 586,
+    "y": 230,
+    "quelle": "L3",
+    "messung": "cm/orte/split_cm_t4_6"
+   },
+   "split_cm_t4_7": {
+    "x": 764,
+    "y": 100,
+    "quelle": "L3",
+    "messung": "cm/orte/split_cm_t4_7"
+   },
+   "split_cm_platz": {
+    "x": 1080,
+    "y": 130,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "split_cm_du0": {
+    "x": 698,
+    "y": 668,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "split_cm_du1": {
+    "x": 1096,
+    "y": 399,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "split_cm_du2": {
+    "x": 900,
+    "y": 60,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "du_1": {
+    "x": 144,
+    "y": 938,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "du_2": {
+    "x": 146,
+    "y": 983,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "ziel_1": {
+    "x": 70,
+    "y": 777,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "kreis_a": {
+    "x": -116,
+    "y": 1313,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "kreis_b": {
+    "x": 573,
+    "y": 1403,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "kreis_du": {
+    "x": -178,
+    "y": 609,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "feast_lauf": {
+    "x": 971,
+    "y": 573,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "feast_ort": {
+    "x": 784,
+    "y": 733,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "licht_du": {
+    "x": 623,
+    "y": 1066,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "licht_kugel": {
+    "x": 635,
+    "y": 1223,
+    "quelle": "Q3"
+   },
+   "rand_du_split": {
+    "x": -18,
+    "y": 48,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "rand_gruppe": {
+    "x": 790,
+    "y": 119,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "ende_du": {
+    "x": 413,
+    "y": 1126,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "ende_gruppe": {
+    "x": 460,
+    "y": 1038,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "cm_zahl_a": {
+    "x": 223,
+    "y": 1465,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "cm_zahl_b": {
+    "x": 763,
+    "y": 693,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "cm_du_zahl": {
+    "x": -113,
+    "y": 655,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "cm_kugel": {
+    "x": 138,
+    "y": 1256,
+    "quelle": "Q4",
+    "beispiel": true
+   }
+  }
+ },
+ "rollen": [
+  {
+   "id": "dps",
+   "name": "DPS",
+   "kurz": "Mach Schaden und gib CC."
+  },
+  {
+   "id": "heiler",
+   "name": "Heiler",
+   "kurz": "Halt die Gruppe am Leben."
+  },
+  {
+   "id": "licht",
+   "name": "Purifying Light",
+   "kurz": "Schieß mit den weißen Kugeln.",
+   "aufgabe": "casted_purifying_light",
+   "ueber": "dps"
+  }
+ ],
+ "modi": {
+  "normal": {
+   "enrage_s": null,
+   "quelle": "Q2"
+  },
+  "cm": {
+   "enrage_s": 600,
+   "quelle": "Q2",
+   "unterschiede": [
+    "Dagda hat einen Schild aus zehn Stacks Demonic Aura. Zwei Treffer mit Purifying Light lösen ihn für 20 Sekunden.",
+    "Planet Crash kommt schon beim Start. Bleibt die Breakbar stehen, sterben alle.",
+    "Unter 75 % kommen Zahlen und zwei Greens dazu. Am Rand entstehen acht rote Kreise.",
+    "Soul Feast erscheint fünfmal nacheinander. Purifying Light hebt ihr euch für Dagda auf.",
+    "Im Split kommen vier, fünf und sieben Gegner, manche davon Champions.",
+    "Der grüne Pfeil tötet das Ziel, wenn zu wenige darin stehen."
+   ]
+  }
+ },
+ "sonderaufgaben": "Purifying Light: Sprecht ab, welche zwei Spieler die weißen Kugeln aufheben.",
+ "schritte": [
+  {
+   "id": "anfang",
+   "titel": "Anfang: Pfeil, Kegel, orange Kreise",
+   "hp": "100 bis 75 %",
+   "hp_bereich": [
+    100,
+    75
+   ],
+   "ei_phasen": [
+    "Phase 1"
+   ],
+   "mechaniken": [
+    "dagda",
+    "StarsTarg.A",
+    "Dmn.Blst.H",
+    "DemFev.T",
+    "Spin.Neb.H",
+    "nebel_kreis",
+    "DemAur.R",
+    "Planet Crash"
+   ],
+   "was": "Dagda zeigt hier die Angriffe, die bis zum Ende bleiben.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh mit der Gruppe dicht bei Dagda. Beim grünen Pfeil lauf hinein. Beim orangen Kreis lauf auf einen freien Platz.",
+     "kurz": "Steh bei Dagda, lauf in den Pfeil, verteil dich bei Orange.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "dagda",
+       "text": "Dagda"
+      },
+      {
+       "art": "strahl",
+       "von": "dagda",
+       "nach": "ziel_1",
+       "breite": 100,
+       "mechanik": "StarsTarg.A",
+       "text": "Grüner Pfeil: hinein"
+      },
+      {
+       "art": "spieler",
+       "ort": "ziel_1",
+       "text": "Ziel",
+       "beispiel": true
+      },
+      {
+       "art": "kreis",
+       "ort": "kreis_a",
+       "mechanik": "DemFev.T",
+       "text": "Kreis: verteilen"
+      },
+      {
+       "art": "kreis",
+       "ort": "kreis_b",
+       "mechanik": "DemFev.T",
+       "rang": "neben"
+      },
+      {
+       "art": "du",
+       "ort": "du_1"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib bei der Gruppe und heil sie. Nach den orangen Kreisen brauchen alle Heilung, denn sie standen verteilt.",
+     "kurz": "Heil die Gruppe, vor allem nach den orangen Kreisen."
+    },
+    "licht": {
+     "satz": "Mach Schaden wie die anderen. Deine Sonderaktion brauchst du erst unter 75 %.",
+     "kurz": "Mach Schaden, deine Aufgabe beginnt unter 75 %."
+    }
+   },
+   "alles": {
+    "satz": "Alle stehen bei Dagda. Beim grünen Pfeil laufen mindestens fünf hinein.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "dagda",
+      "text": "Dagda"
+     },
+     {
+      "art": "strahl",
+      "von": "dagda",
+      "nach": "ziel_1",
+      "breite": 100,
+      "mechanik": "StarsTarg.A",
+      "text": "Grüner Pfeil: hinein"
+     },
+     {
+      "art": "spieler",
+      "ort": "ziel_1",
+      "text": "Ziel",
+      "beispiel": true
+     },
+     {
+      "art": "kreis",
+      "ort": "kreis_a",
+      "mechanik": "DemFev.T",
+      "text": "Kreis: verteilen"
+     },
+     {
+      "art": "kreis",
+      "ort": "kreis_b",
+      "mechanik": "DemFev.T"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_1",
+      "text": "Gruppe"
+     }
+    ]
+   },
+   "modi": {
+    "cm": {
+     "was": "Dagda beginnt mit Planet Crash und einem Schild aus zehn Stacks.",
+     "szenen": {
+      "dps": {
+       "satz": "Brich sofort beim Start die Breakbar. Lauf danach in jeden grünen Pfeil und verteil dich bei orangen Kreisen.",
+       "kurz": "Brich die Breakbar beim Start, dann Pfeil und Kreise.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "dagda_cm",
+         "text": "Dagda"
+        },
+        {
+         "art": "strahl",
+         "von": "dagda",
+         "nach": "ziel_1",
+         "breite": 100,
+         "mechanik": "StarsTarg.A",
+         "text": "Grüner Pfeil: hinein"
+        },
+        {
+         "art": "spieler",
+         "ort": "ziel_1",
+         "text": "Ziel",
+         "beispiel": true
+        },
+        {
+         "art": "kreis",
+         "ort": "kreis_a",
+         "mechanik": "DemFev.T",
+         "text": "Kreis: verteilen"
+        },
+        {
+         "art": "objekt",
+         "ort": "cm_kugel",
+         "symbol": "kugel",
+         "text": "Weiße Kugel: aufheben"
+        },
+        {
+         "art": "du",
+         "ort": "du_1"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Gib beim Start CC auf die Breakbar. Heil danach die Gruppe, vor allem nach den orangen Kreisen.",
+       "kurz": "Hilf beim Start mit CC, dann heil die Gruppe."
+      },
+      "licht": {
+       "satz": "Heb eine weiße Kugel auf und schieß auf Dagda. Zwei Treffer lösen ihren Schild für 20 Sekunden.",
+       "kurz": "Heb Kugeln auf, löse mit zwei Treffern den Schild.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "dagda_cm",
+         "text": "Dagda"
+        },
+        {
+         "art": "objekt",
+         "ort": "cm_kugel",
+         "symbol": "kugel",
+         "text": "Weiße Kugel: aufheben"
+        },
+        {
+         "art": "pfeil",
+         "von": "du",
+         "nach": "cm_kugel"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_1_cm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "du",
+         "ort": "du_1"
+        }
+       ]
+      }
+     },
+     "alles": {
+      "satz": "Die Gruppe steht bei Dagda. Zwei Spieler lösen mit Purifying Light ihren Schild.",
+      "objekte": [
+       {
+        "art": "boss",
+        "ort": "dagda_cm",
+        "text": "Dagda"
+       },
+       {
+        "art": "strahl",
+        "von": "dagda",
+        "nach": "ziel_1",
+        "breite": 100,
+        "mechanik": "StarsTarg.A",
+        "text": "Grüner Pfeil: hinein"
+       },
+       {
+        "art": "spieler",
+        "ort": "ziel_1",
+        "text": "Ziel",
+        "beispiel": true
+       },
+       {
+        "art": "objekt",
+        "ort": "cm_kugel",
+        "symbol": "kugel",
+        "text": "Weiße Kugel: aufheben"
+       },
+       {
+        "art": "kreis",
+        "ort": "kreis_a",
+        "mechanik": "DemFev.T",
+        "text": "Kreis: verteilen"
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_1_cm",
+        "text": "Gruppe"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "split",
+   "titel": "Split: The Tormented am Rand",
+   "hp": "bei 75, 50 und 25 %",
+   "ei_phasen": [
+    "Tormenteds 1",
+    "Tormenteds 2",
+    "Tormenteds 3"
+   ],
+   "mechaniken": [
+    "Dmn.Blst.H",
+    "rote_mitte",
+    "tormented",
+    "DemFev.T"
+   ],
+   "was": "Dagda stößt alle weg, am Rand warten zwei, vier oder sechs Gegner.",
+   "szenen": {
+    "dps": {
+     "satz": "Stell dich zuerst zwischen die roten Kegel. Lass dich nach außen stoßen und töte dort The Tormented.",
+     "kurz": "Geh zwischen die Kegel, dann töte die Gegner am Rand.",
+     "objekte": [
+      {
+       "art": "kreis",
+       "ort": "kegel_mitte",
+       "mechanik": "rote_mitte",
+       "text": "Rote Mitte: raus"
+      },
+      {
+       "art": "add",
+       "ort": "tormented_6",
+       "text": "The Tormented: töten",
+       "silhouette": "geist",
+       "mechanik": "tormented"
+      },
+      {
+       "art": "add",
+       "ort": "tormented_1",
+       "text": "The Tormented",
+       "silhouette": "geist",
+       "mechanik": "tormented",
+       "rang": "neben"
+      },
+      {
+       "art": "pfeil",
+       "von": "du",
+       "nach": "tormented_6"
+      },
+      {
+       "art": "du",
+       "ort": "rand_du_split"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Geh mit der Gruppe an den Rand und heil dort. Bleib außerhalb der roten Mitte.",
+     "kurz": "Heil am Rand, bleib aus der roten Mitte."
+    },
+    "licht": {
+     "satz": "Töte wie alle anderen die Gegner am Rand. Geh erst zurück, wenn die Mitte frei ist.",
+     "kurz": "Töte die Gegner am Rand, warte auf die freie Mitte."
+    }
+   },
+   "alles": {
+    "satz": "Alle kämpfen am Rand, bis kein Gegner mehr lebt.",
+    "objekte": [
+     {
+      "art": "kreis",
+      "ort": "kegel_mitte",
+      "mechanik": "rote_mitte",
+      "text": "Rote Mitte: raus"
+     },
+     {
+      "art": "add",
+      "ort": "tormented_6",
+      "text": "The Tormented: töten",
+      "silhouette": "geist",
+      "mechanik": "tormented"
+     },
+     {
+      "art": "add",
+      "ort": "tormented_1",
+      "text": "The Tormented",
+      "silhouette": "geist",
+      "mechanik": "tormented"
+     },
+     {
+      "art": "gruppe",
+      "ort": "rand_gruppe",
+      "text": "Gruppe"
+     }
+    ]
+   },
+   "modi": {
+    "cm": {
+     "was": "Es kommen vier, fünf und sieben Gegner, manche davon Champions.",
+     "szenen": {
+      "dps": {
+       "satz": "Zieh deinen Gegner zum Sammelplatz der Gruppe. Gib CC auf Phantome und töte alle zusammen.",
+       "kurz": "Zieh alle Gegner zusammen, gib CC auf Phantome.",
+       "objekte": [
+        {
+         "art": "kreis",
+         "ort": "kegel_mitte_cm",
+         "mechanik": "rote_mitte",
+         "text": "Rote Mitte: raus"
+        },
+        {
+         "art": "add",
+         "ort": "split_cm_t1_0",
+         "text": "Gegner: herziehen",
+         "silhouette": "geist",
+         "mechanik": "tormented"
+        },
+        {
+         "art": "add",
+         "ort": "split_cm_t3_0",
+         "text": "The Tormented",
+         "silhouette": "geist",
+         "mechanik": "tormented",
+         "rang": "neben"
+        },
+        {
+         "art": "gruppe",
+         "ort": "split_cm_platz",
+         "text": "Gruppe"
+        },
+        {
+         "art": "du",
+         "ort": "split_cm_du2"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Steh am Sammelplatz und heil die Gruppe. Gib Stability gegen das Wegstoßen.",
+       "kurz": "Heil am Sammelplatz und gib Stability."
+      },
+      "licht": {
+       "satz": "Zieh deinen Gegner zum Sammelplatz und töte ihn dort. Heb noch keine Kugel auf.",
+       "kurz": "Töte die Gegner am Sammelplatz, spar dir die Kugeln."
+      }
+     },
+     "alles": {
+      "satz": "Alle Gegner kommen auf einen Platz am Rand.",
+      "objekte": [
+       {
+        "art": "kreis",
+        "ort": "kegel_mitte_cm",
+        "mechanik": "rote_mitte",
+        "text": "Rote Mitte: raus"
+       },
+       {
+        "art": "add",
+        "ort": "split_cm_t1_0",
+        "text": "Gegner: herziehen",
+        "silhouette": "geist",
+        "mechanik": "tormented"
+       },
+       {
+        "art": "add",
+        "ort": "split_cm_t3_0",
+        "text": "The Tormented",
+        "silhouette": "geist",
+        "mechanik": "tormented"
+       },
+       {
+        "art": "gruppe",
+        "ort": "split_cm_platz",
+        "text": "Gruppe"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "mitte",
+   "titel": "Mitte: Soul Feast kommt dazu",
+   "hp": "75 bis 50 %",
+   "hp_bereich": [
+    75,
+    50
+   ],
+   "ei_phasen": [
+    "Phase 2"
+   ],
+   "mechaniken": [
+    "dagda",
+    "StarsTarg.A",
+    "DemFev.T",
+    "Spin.Neb.H",
+    "nebel_kreis",
+    "Sl.Fst.T",
+    "Sl.Fst.H",
+    "PurLight.C",
+    "Rsdl.Anxty",
+    "Lst.Ctrl",
+    "DemAur.R",
+    "Targ.Ord.A",
+    "ChargCons.H",
+    "Shar.Des.T",
+    "randkreise",
+    "feast_cm"
+   ],
+   "was": "Nach jedem Spinning Nebula folgt Soul Feast einem Spieler.",
+   "szenen": {
+    "dps": {
+     "satz": "Erscheint die lila Fläche unter dir, lauf im Bogen weg. Sonst bleib bei Dagda und geh aus dem Weg.",
+     "kurz": "Lauf vor Soul Feast weg, sonst Schaden an Dagda.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "dagda",
+       "text": "Dagda"
+      },
+      {
+       "art": "kreis",
+       "ort": "feast_ort",
+       "mechanik": "Sl.Fst.H",
+       "text": "Soul Feast: weg da"
+      },
+      {
+       "art": "pfeil",
+       "von": "du",
+       "nach": "feast_lauf",
+       "text": "Im Bogen weg"
+      },
+      {
+       "art": "objekt",
+       "ort": "licht_kugel",
+       "symbol": "kugel",
+       "text": "Weiße Kugel"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_2",
+       "text": "Gruppe"
+      },
+      {
+       "art": "du",
+       "ort": "feast_ort"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib bei der Gruppe und heil sie. Folgt dir Soul Feast, lauf im Bogen weg.",
+     "kurz": "Heil die Gruppe, lauf vor Soul Feast weg."
+    },
+    "licht": {
+     "satz": "Heb eine weiße Kugel auf, sobald Soul Feast erscheint. Schieß mit der Sonderaktion darauf, nicht durch Dagda.",
+     "kurz": "Heb eine Kugel auf und lösch Soul Feast.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "dagda",
+       "text": "Dagda"
+      },
+      {
+       "art": "kreis",
+       "ort": "feast_ort",
+       "mechanik": "Sl.Fst.H",
+       "text": "Soul Feast: weg da"
+      },
+      {
+       "art": "objekt",
+       "ort": "licht_kugel",
+       "symbol": "kugel",
+       "text": "Weiße Kugel: aufheben"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_2",
+       "text": "Gruppe"
+      },
+      {
+       "art": "du",
+       "ort": "licht_du"
+      }
+     ]
+    }
+   },
+   "alles": {
+    "satz": "Der Verfolgte läuft im Bogen, ein anderer löscht Soul Feast.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "dagda",
+      "text": "Dagda"
+     },
+     {
+      "art": "kreis",
+      "ort": "feast_ort",
+      "mechanik": "Sl.Fst.H",
+      "text": "Soul Feast: weg da"
+     },
+     {
+      "art": "spieler",
+      "ort": "feast_lauf",
+      "text": "Verfolgter",
+      "beispiel": true
+     },
+     {
+      "art": "objekt",
+      "ort": "licht_kugel",
+      "symbol": "kugel",
+      "text": "Weiße Kugel"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_2",
+      "text": "Gruppe"
+     }
+    ]
+   },
+   "modi": {
+    "cm": {
+     "was": "Neu im CM: Zahlen eins bis fünf, zwei Greens, rote Kreise am Rand und fünf Soul Feasts.",
+     "szenen": {
+      "dps": {
+       "satz": "Hast du eine Zahl, stell dich allein an eine freie Seite. Bei Greens und roten Randkreisen bleib innen bei der Gruppe.",
+       "kurz": "Mit Zahl allein stehen, bei Greens zur Gruppe.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "dagda_cm",
+         "text": "Dagda"
+        },
+        {
+         "art": "spieler",
+         "ort": "cm_zahl_a",
+         "text": "Zahl 1",
+         "beispiel": true
+        },
+        {
+         "art": "spieler",
+         "ort": "cm_zahl_b",
+         "text": "Zahl 2",
+         "beispiel": true
+        },
+        {
+         "art": "strahl",
+         "von": "dagda_cm",
+         "nach": "cm_zahl_a",
+         "breite": 60,
+         "mechanik": "ChargCons.H",
+         "text": "Schussbahn"
+        },
+        {
+         "art": "du",
+         "ort": "cm_du_zahl"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Bleib bei der Gruppe und heil sie. Bei den Greens müssen alle bei dir stehen.",
+       "kurz": "Heil die Gruppe, halt alle bei den Greens zusammen."
+      },
+      "licht": {
+       "satz": "Heb Kugeln erst spät auf, sie halten 15 Sekunden. Schieß auf Dagda, sobald ihr Schild wieder da ist.",
+       "kurz": "Schieß auf Dagda, sobald der Schild zurück ist.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "dagda_cm",
+         "text": "Dagda"
+        },
+        {
+         "art": "objekt",
+         "ort": "cm_kugel",
+         "symbol": "kugel",
+         "text": "Weiße Kugel: aufheben"
+        },
+        {
+         "art": "pfeil",
+         "von": "du",
+         "nach": "cm_kugel"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_2_cm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "du",
+         "ort": "du_2"
+        }
+       ]
+      }
+     },
+     "alles": {
+      "satz": "Spieler mit Zahl stehen einzeln um Dagda, alle anderen bleiben zusammen.",
+      "objekte": [
+       {
+        "art": "boss",
+        "ort": "dagda_cm",
+        "text": "Dagda"
+       },
+       {
+        "art": "spieler",
+        "ort": "cm_zahl_a",
+        "text": "Zahl 1",
+        "beispiel": true
+       },
+       {
+        "art": "spieler",
+        "ort": "cm_zahl_b",
+        "text": "Zahl 2",
+        "beispiel": true
+       },
+       {
+        "art": "objekt",
+        "ort": "cm_kugel",
+        "symbol": "kugel",
+        "text": "Weiße Kugel"
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_2_cm",
+        "text": "Gruppe"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "ende",
+   "titel": "Ende: Kometen und Breakbar",
+   "hp": "50 bis 0 %",
+   "hp_bereich": [
+    50,
+    0
+   ],
+   "ei_phasen": [
+    "Phase 3",
+    "Phase 4"
+   ],
+   "mechaniken": [
+    "dagda",
+    "StarsTarg.A",
+    "DemFev.T",
+    "Spin.Neb.H",
+    "nebel_kreis",
+    "Sl.Fst.T",
+    "Sl.Fst.H",
+    "PurLight.C",
+    "Rsdl.Anxty",
+    "Lst.Ctrl",
+    "kometen",
+    "Planet Crash",
+    "Planet Crash (Land)",
+    "DemAur.R",
+    "Targ.Ord.A",
+    "ChargCons.H",
+    "Shar.Des.T",
+    "randkreise",
+    "feast_cm"
+   ],
+   "was": "Neu sind Rain of Comets und Planet Crash mit Breakbar.",
+   "szenen": {
+    "dps": {
+     "satz": "Wird eine Hälfte rot, lauf auf die andere. Zeigt Dagda eine Breakbar, setz sofort CC ein.",
+     "kurz": "Lauf aus der roten Hälfte, brich die Breakbar.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "dagda",
+       "text": "Dagda"
+      },
+      {
+       "art": "kegel",
+       "ort": "kegel_mitte",
+       "mechanik": "kometen",
+       "richtung": 224,
+       "breite": 180,
+       "text": "Rote Hälfte: raus"
+      },
+      {
+       "art": "pfeil",
+       "von": "gruppe_3",
+       "nach": "ende_du"
+      },
+      {
+       "art": "du",
+       "ort": "ende_du"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Lauf mit der Gruppe auf die freie Hälfte und heil sie. Gib auch du CC auf die Breakbar.",
+     "kurz": "Heil auf der freien Hälfte, hilf mit CC."
+    },
+    "licht": {
+     "satz": "Lösch weiter Soul Feast mit Purifying Light. Gib CC auf die Breakbar.",
+     "kurz": "Lösch Soul Feast, hilf mit CC."
+    }
+   },
+   "alles": {
+    "satz": "Die ganze Gruppe wechselt auf die freie Hälfte.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "dagda",
+      "text": "Dagda"
+     },
+     {
+      "art": "kegel",
+      "ort": "kegel_mitte",
+      "mechanik": "kometen",
+      "richtung": 224,
+      "breite": 180,
+      "text": "Rote Hälfte: raus"
+     },
+     {
+      "art": "gruppe",
+      "ort": "ende_gruppe",
+      "text": "Gruppe"
+     }
+    ]
+   },
+   "modi": {
+    "cm": {
+     "was": "Bleibt die Breakbar bei Planet Crash stehen, sterben alle.",
+     "szenen": {
+      "dps": {
+       "satz": "Heb dir CC für Planet Crash auf. Direkt danach kommen die Zahlen: Dann verteilt euch um Dagda.",
+       "kurz": "Brich die Breakbar, danach kommen sofort die Zahlen.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "dagda_cm",
+         "text": "Dagda"
+        },
+        {
+         "art": "kegel",
+         "ort": "kegel_mitte_cm",
+         "mechanik": "kometen",
+         "richtung": 224,
+         "breite": 180,
+         "text": "Rote Hälfte: raus"
+        },
+        {
+         "art": "du",
+         "ort": "ende_du"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Gib CC auf die Breakbar. Heil danach alle, die eine Zahl haben.",
+       "kurz": "Hilf mit CC, heil nach den Zahlen."
+      },
+      "licht": {
+       "satz": "Lös den Schild vor jeder Schadensphase. Heb danach die nächste Kugel erst spät auf.",
+       "kurz": "Lös den Schild, heb die nächste Kugel spät auf."
+      }
+     },
+     "alles": {
+      "satz": "Die ganze Gruppe wechselt auf die freie Hälfte.",
+      "objekte": [
+       {
+        "art": "boss",
+        "ort": "dagda_cm",
+        "text": "Dagda"
+       },
+       {
+        "art": "kegel",
+        "ort": "kegel_mitte_cm",
+        "mechanik": "kometen",
+        "richtung": 224,
+        "breite": 180,
+        "text": "Rote Hälfte: raus"
+       },
+       {
+        "art": "gruppe",
+        "ort": "ende_gruppe",
+        "text": "Gruppe"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "mechaniken": [
+  {
+   "id": "dagda",
+   "form": "boss",
+   "text": {
+    "name": "Dagda",
+    "was": "Dagda steht in der Mitte und schlägt nach dem nächsten Spieler."
+   },
+   "art": "wissen",
+   "info": "Dagda steht in der Mitte und schlägt nach dem nächsten Spieler.",
+   "tun": "Steh mit der Gruppe dicht bei ihr und mach Schaden."
+  },
+  {
+   "ei_name": "StarsTarg.A",
+   "form": "strahl",
+   "breite": 100,
+   "laenge": 1500,
+   "farbe": "gruen",
+   "quelle": "Q1",
+   "anzahl": {
+    "min": 5
+   },
+   "zuweisung": "zufall",
+   "folge": "Stehen zu wenige im Pfeil, heilt die Gruppe danach schlechter. Im CM stirbt das Ziel.",
+   "art": "teilen",
+   "info": "Ein grüner Pfeil zeigt von Dagda auf einen zufälligen Spieler.",
+   "tun": "Stell dich in den Pfeil, zwischen das Ziel und Dagda.",
+   "legende": "Grüner Pfeil",
+   "verhalten": {
+    "art": "folgt",
+    "beleg": "Der Pfeil dreht mit, wenn das Ziel läuft.",
+    "quelle": "Q1"
+   },
+   "zeit": {
+    "erstes": 7300,
+    "lebt": 6700,
+    "quelle": "L3",
+    "beleg": "6 Logs: der erste bei 7,3 s, im CM bei 17 s. Elite Insights zeichnet ihn 6,7 s."
+   }
+  },
+  {
+   "ei_name": "Dmn.Blst.H",
+   "form": "kegel",
+   "r": 1500,
+   "breite": 30,
+   "farbe": "rot",
+   "quelle": "Q1",
+   "art": "ausweichen",
+   "info": "Bei 90, 75, 50 und 25 % entstehen acht rote Kegel um die Mitte.",
+   "tun": "Stell dich in eine Lücke zwischen zwei Kegeln.",
+   "legende": "Roter Kegel",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Acht Kegel füllen sich zwei Sekunden lang, dann treffen sie.",
+    "quelle": "Q1"
+   },
+   "zeit": {
+    "laedt": 2000,
+    "lebt": 2000,
+    "quelle": "L3",
+    "beleg": "Alle 24 Demonic Blasts in 6 Replays: acht Kegel, 2,0 s bis zum Treffer."
+   }
+  },
+  {
+   "id": "rote_mitte",
+   "form": "kreis",
+   "r": 800,
+   "farbe": "rot",
+   "quelle": "Q1",
+   "text": {
+    "name": "Rote Mitte",
+    "was": "Bei 75, 50 und 25 % bleibt die Mitte rot, bis alle Gegner tot sind."
+   },
+   "art": "raus",
+   "info": "Bei 75, 50 und 25 % stößt Dagda alle weg, die Mitte bleibt rot.",
+   "tun": "Bleib außen, bis alle The Tormented tot sind.",
+   "legende": "Rote Mitte",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Der Kreis liegt fest um die Mitte, bis der Split vorbei ist.",
+    "quelle": "Q1"
+   }
+  },
+  {
+   "id": "tormented",
+   "form": "add",
+   "text": {
+    "name": "The Tormented",
+    "was": "Gegner im Split: im Normalmodus zwei, vier und sechs, im CM vier, fünf und sieben."
+   },
+   "art": "aufgabe",
+   "info": "Erst wenn alle The Tormented tot sind, geht der Kampf weiter.",
+   "tun": "Töte sie am Rand, einen nach dem anderen.",
+   "legende": "The Tormented",
+   "verhalten": {
+    "art": "folgt",
+    "beleg": "Sie erscheinen an sieben festen Plätzen am Rand und laufen zu Spielern.",
+    "quelle": "L3"
+   }
+  },
+  {
+   "ei_name": "DemFev.T",
+   "form": "kreis",
+   "r": 285,
+   "farbe": "orange",
+   "quelle": "Q1",
+   "anzahl": "jeder",
+   "art": "raus",
+   "info": "Die sieben nächsten Spieler bekommen je einen orangen Kreis.",
+   "tun": "Lauf auseinander, bis niemand mehr in deinem Kreis steht.",
+   "legende": "Oranger Kreis",
+   "verhalten": {
+    "art": "folgt",
+    "beleg": "Der Kreis folgt dem Spieler und füllt sich fünf Sekunden lang.",
+    "quelle": "Q1"
+   },
+   "zeit": {
+    "laedt": 5000,
+    "lebt": 5000,
+    "quelle": "L3",
+    "beleg": "18 Wellen in 6 Logs: immer sieben Kreise, 5,0 s bis zum Knall. Zwei Wellen vor 75 %, eine bis 50 %."
+   }
+  },
+  {
+   "ei_name": "Spin.Neb.H",
+   "form": "geschosse",
+   "stueck": 3,
+   "r_ende": 1440,
+   "farbe": "tuerkis",
+   "quelle": "L3",
+   "art": "ausweichen",
+   "info": "Bei Spinning Nebula dreht sich Dagda und wirft viele Geschosse.",
+   "tun": "Geh aus dem hellen Kreis und weich den Geschossen aus.",
+   "legende": "Geschoss",
+   "verhalten": {
+    "art": "bewegt",
+    "beleg": "24 Würfe zu je drei Geschossen, die gerade nach außen fliegen.",
+    "quelle": "L3"
+   },
+   "zeit": {
+    "lebt": 1800,
+    "quelle": "L3",
+    "beleg": "Replays: Würfe von 1,2 bis 4,2 s nach Beginn, 800 Einheiten je Sekunde, 1,8 s Flug."
+   }
+  },
+  {
+   "id": "nebel_kreis",
+   "form": "kreis",
+   "r": 300,
+   "farbe": "tuerkis",
+   "quelle": "Q1",
+   "text": {
+    "name": "Nebelkreis",
+    "was": "Während Spinning Nebula macht der Boden unter Dagda Schaden."
+   },
+   "art": "ausweichen",
+   "info": "Während Spinning Nebula macht der Boden unter Dagda Schaden.",
+   "tun": "Geh ein paar Schritte von Dagda weg.",
+   "legende": "Nebelkreis",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Der Kreis liegt um Dagda, solange sie sich dreht.",
+    "quelle": "Q1"
+   },
+   "zeit": {
+    "lebt": 5480,
+    "quelle": "L3",
+    "beleg": "27 Casts in 6 Logs: je 5,5 s."
+   }
+  },
+  {
+   "ei_name": "Sl.Fst.T",
+   "form": "faden",
+   "farbe": "lila",
+   "quelle": "Q1",
+   "art": "raus",
+   "info": "Soul Feast erscheint unter einem Spieler und folgt ihm 15 Sekunden.",
+   "tun": "Lauf im Bogen vor ihm weg, weg von der Gruppe.",
+   "legende": "Soul Feast folgt",
+   "verhalten": {
+    "art": "folgt",
+    "beleg": "Ein Faden verbindet Soul Feast und den Spieler, dem es folgt.",
+    "quelle": "Q1"
+   },
+   "zeit": {
+    "lebt": 15000,
+    "quelle": "L3",
+    "beleg": "Normal: direkt nach jedem Spinning Nebula unter 75 %, 15,0 s, wenn niemand es löscht."
+   }
+  },
+  {
+   "ei_name": "Sl.Fst.H",
+   "form": "kreis",
+   "r": 130,
+   "farbe": "lila",
+   "quelle": "L3",
+   "art": "ausweichen",
+   "info": "Wer in Soul Feast steht, bekommt jede Sekunde einen Stack.",
+   "tun": "Lauf sofort aus der lila Fläche.",
+   "legende": "Soul Feast",
+   "verhalten": {
+    "art": "folgt",
+    "beleg": "95 % der 238 Treffer lagen höchstens 133 von Soul Feast entfernt.",
+    "quelle": "L3"
+   }
+  },
+  {
+   "ei_name": "PurLight.C",
+   "form": "symbol",
+   "symbol": "kugel",
+   "art": "aufgabe",
+   "info": "Weiße Kugeln am Boden geben dir die Sonderaktion Purifying Light.",
+   "tun": "Heb eine Kugel auf und schieß mit der Sonderaktion auf Soul Feast.",
+   "legende": "Purifying Light"
+  },
+  {
+   "ei_name": "Rsdl.Anxty",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Soul Feast gibt je Treffer einen Stack Residual Anxiety, ein Kegel drei.",
+   "tun": "Bleib unter zehn Stacks.",
+   "legende": "Residual Anxiety"
+  },
+  {
+   "ei_name": "Lst.Ctrl",
+   "form": "symbol",
+   "art": "cc",
+   "info": "Mit zehn Stacks Residual Anxiety wird ein Spieler kurz feindlich.",
+   "tun": "Gib CC auf den feindlichen Mitspieler, das befreit ihn."
+  },
+  {
+   "id": "kometen",
+   "form": "kegel",
+   "r": 1400,
+   "breite": 180,
+   "farbe": "rot",
+   "quelle": "Q1",
+   "text": {
+    "name": "Rain of Comets",
+    "was": "Unter 50 % färbt sich eine Hälfte der Arena rot."
+   },
+   "art": "ausweichen",
+   "info": "Unter 50 % wird bei Rain of Comets eine Hälfte der Arena rot.",
+   "tun": "Lauf an Dagda vorbei auf die freie Hälfte.",
+   "legende": "Rote Hälfte",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Der Halbkreis bleibt liegen, die Richtung wechselt jedes Mal.",
+    "quelle": "L3"
+   },
+   "zeit": {
+    "laedt": 5000,
+    "lebt": 5000,
+    "quelle": "L3",
+    "beleg": "12 Casts in 6 Replays: Halbkreis ab 1,0 s nach Beginn, 5,0 s lang."
+   }
+  },
+  {
+   "ei_name": "Planet Crash",
+   "form": "symbol",
+   "art": "cc",
+   "info": "Dagda lädt Planet Crash auf und zeigt eine Breakbar.",
+   "tun": "Brich die Breakbar sofort mit CC."
+  },
+  {
+   "ei_name": "Planet Crash (Land)",
+   "form": "kreis",
+   "r": 1500,
+   "farbe": "orange",
+   "quelle": "Q1",
+   "art": "cc",
+   "info": "Bricht niemand die Breakbar, trifft Planet Crash die ganze Arena.",
+   "tun": "Heb dir CC für diese Breakbar auf.",
+   "legende": "Planet Crash"
+  },
+  {
+   "ei_name": "DemAur.R",
+   "form": "symbol",
+   "symbol": "kugel",
+   "art": "aufgabe",
+   "info": "Im CM schützen zehn Stacks Demonic Aura Dagda vor Schaden.",
+   "tun": "Schieß Purifying Light zweimal auf Dagda.",
+   "legende": "Demonic Aura"
+  },
+  {
+   "ei_name": "Targ.Ord.A",
+   "form": "symbol",
+   "art": "raus",
+   "info": "Fünf Spieler bekommen eine Zahl von eins bis fünf.",
+   "tun": "Stell dich allein an eine freie Seite von Dagda."
+  },
+  {
+   "ei_name": "ChargCons.H",
+   "form": "strahl",
+   "breite": 60,
+   "farbe": "blau",
+   "quelle": "Q1",
+   "art": "ausweichen",
+   "info": "Dagda schießt nacheinander auf jede Zahl und trifft die ganze Bahn.",
+   "tun": "Weich aus, wenn deine Zahl dran ist.",
+   "legende": "Schussbahn",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Bahn geht von Dagda durch den Spieler bis zum Rand.",
+    "quelle": "L3"
+   },
+   "zeit": {
+    "laeuft": 400,
+    "lebt": 700,
+    "quelle": "L3",
+    "beleg": "Replay 8Z5C: Schüsse 6,7 / 8,0 / 9,3 / 10,6 / 12,0 s nach Beginn, Flug 0,4 s."
+   }
+  },
+  {
+   "ei_name": "Shar.Des.T",
+   "form": "kreis",
+   "r": 160,
+   "farbe": "gruen",
+   "quelle": "Q1",
+   "anzahl": {
+    "min": 3
+   },
+   "zuweisung": "zufall",
+   "folge": "Stehen zu wenige darin, nimmt die ganze Gruppe viel Schaden.",
+   "art": "teilen",
+   "info": "Zwei Spieler bekommen einen Green, in jeden müssen drei hinein.",
+   "tun": "Bleib mit der Gruppe zusammen, dann zählen beide Greens.",
+   "legende": "Green",
+   "verhalten": {
+    "art": "folgt",
+    "beleg": "Der Green folgt dem Spieler und läuft gut sechs Sekunden ab.",
+    "quelle": "Q1"
+   },
+   "zeit": {
+    "leert": 6520,
+    "lebt": 6520,
+    "quelle": "L3",
+    "beleg": "9 Paare in 3 CM-Logs: 6,5 s bis zum Einschlag."
+   }
+  },
+  {
+   "id": "randkreise",
+   "form": "kreis",
+   "r": 300,
+   "farbe": "rot",
+   "quelle": "Q1",
+   "nur_cm": true,
+   "text": {
+    "name": "Demonic Pools",
+    "was": "Acht große Kreise am Rand bleiben zwanzig Sekunden liegen."
+   },
+   "art": "ausweichen",
+   "info": "Acht rote Kreise am Rand bleiben zwanzig Sekunden liegen.",
+   "tun": "Bleib in der Mitte bei Dagda.",
+   "legende": "Roter Randkreis",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die acht Kreise liegen fest auf einem Ring, die Mitte bleibt frei.",
+    "quelle": "L3"
+   },
+   "zeit": {
+    "lebt": 19990,
+    "quelle": "L3",
+    "beleg": "15 Wellen in 3 CM-Replays: 3,0 s orange Warnung, dann 20,0 s Schaden."
+   }
+  },
+  {
+   "id": "feast_cm",
+   "form": "kreis",
+   "r": 130,
+   "farbe": "lila",
+   "quelle": "L3",
+   "nur_cm": true,
+   "text": {
+    "name": "Fünf Soul Feasts",
+    "was": "Im CM erscheinen fünf Soul Feasts nacheinander unter demselben Spieler."
+   },
+   "art": "raus",
+   "info": "Im CM erscheinen fünf Soul Feasts nacheinander unter dir.",
+   "tun": "Zieh sie in einer Linie am Rand entlang.",
+   "legende": "Soul Feast",
+   "verhalten": {
+    "art": "folgt",
+    "beleg": "Jedes bleibt erst einige Sekunden stehen und folgt dann.",
+    "quelle": "L3"
+   },
+   "zeit": {
+    "takt": 1500,
+    "lebt": 15000,
+    "quelle": "L3",
+    "beleg": "Log NAZi: alle 1,5 s eins, jedes lebt 15 s."
+   }
+  },
+  {
+   "id": "champion",
+   "form": "add",
+   "nur_cm": true,
+   "text": {
+    "name": "Champion The Tormented",
+    "was": "Im CM sind manche The Tormented Champions und rufen Phantome."
+   },
+   "art": "aufgabe",
+   "info": "Im CM rufen Champions Phantome, die nur an CC sterben.",
+   "tun": "Zieh alle Gegner an einen Platz und gib CC.",
+   "legende": "The Tormented"
+  }
+ ],
+ "geplant_gespielt": {
+  "geplant": "Gedacht ist ein Kampf rund um Dagda. Mal steht ihr zusammen, mal verteilt ihr euch.",
+  "quelle": "Q2",
+  "punkte": [
+   {
+    "thema": "Einstieg",
+    "heute": "Der Encounter gilt als leicht und kommt im Quickplay vor.",
+    "quelle": "Q2",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Tempo",
+    "heute": "Im Normalmodus dauert der Kampf im Mittel 4:20 (Bestzeit 3:14), im CM 6:59 (Bestzeit 5:05).",
+    "quelle": "Q7",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Geschosse",
+    "heute": "Im Normalmodus blocken zwei Spieler mit Reflexion das ganze Spinning Nebula. Im CM geht das nicht.",
+    "quelle": "Q3",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "CM",
+    "heute": "Viele Gruppen nehmen im CM Fernkampf und Zustandsschaden mit.",
+    "quelle": "Q4",
+    "sicherheit": "sicher"
+   }
+  ]
+ },
+ "cheese": [
+  {
+   "titel": "Spinning Nebula blocken",
+   "text": "Zwei Spieler stellen Reflexion oder Geschossabwehr vor Dagda. Die Gruppe bleibt dann einfach stehen.",
+   "wer": "Eingespielte Gruppen mit fester Absprache",
+   "risiko": "Kommt die Abwehr zu spät, treffen die Geschosse alle auf einmal.",
+   "voraussetzungen": [
+    "Zwei Fähigkeiten, die Geschosse reflektieren oder zerstören",
+    "Eine Ansage, wer dran ist"
+   ],
+   "ausloeser": "Dagda beginnt sich zu drehen oder springt zum Rand.",
+   "abbruch": "Die Abwehr ist noch nicht wieder bereit.",
+   "rueckfall": "Geh aus dem hellen Kreis und weich den Geschossen aus.",
+   "quelle": "Q3",
+   "modus": "normal"
+  }
+ ],
+ "videos": [
+  {
+   "titel": "All Secrets of the Obscure Strikes - Guild Wars 2 GTTP Guide",
+   "kanal": "MuklukYoutube",
+   "datum": "2023-08-30",
+   "url": "https://www.youtube.com/watch?v=VC8WFUVWVbQ",
+   "art": "erklaerung",
+   "modus": "normal",
+   "zeitmarke_s": 7
+  },
+  {
+   "titel": "Get To The Point: Cosmic Observatory Strike Challenge Mode",
+   "kanal": "MuklukYoutube",
+   "datum": "2023-11-23",
+   "url": "https://www.youtube.com/watch?v=TJ4zkibt64k",
+   "art": "erklaerung",
+   "modus": "cm",
+   "zeitmarke_s": 0
+  },
+  {
+   "titel": "GW2 - Cosmic Observatory Challenge Mode Strike Mission Guide",
+   "kanal": "GilGalad Gaming",
+   "datum": "2023-11-10",
+   "url": "https://www.youtube.com/watch?v=u1AwGPFmLac",
+   "art": "erklaerung",
+   "modus": "cm",
+   "zeitmarke_s": 0
+  }
+ ],
+ "unklar": [
+  {
+   "id": "g_pfeil_anzahl",
+   "thema": "Spieler im grünen Pfeil",
+   "text": "Das Wiki nennt mindestens fünf Spieler. Snow Crows nennt für Normal vier zwischen Ziel und Dagda. Der Guide nennt fünf.",
+   "quellen": [
+    "Q2",
+    "Q3"
+   ],
+   "bezug": [
+    "mechanik:StarsTarg.A"
+   ]
+  },
+  {
+   "id": "g_kugel_ort",
+   "thema": "Weiße Kugeln im Normalmodus",
+   "text": "Wo die Kugeln im Normalmodus landen, steht nicht in den Logs. Im CM landeten sie 210 bis 870 von Dagda entfernt.",
+   "quellen": [
+    "Q3",
+    "L3"
+   ],
+   "bezug": [
+    "mechanik:PurLight.C"
+   ]
+  },
+  {
+   "id": "g_zahlen_ausweichen",
+   "thema": "Den Schuss auf die Zahl ausweichen",
+   "text": "Snow Crows hält Block und Aegis für sicher, Ausweichen für wahrscheinlich. In den Logs traf der Schuss etwa jeden zweiten davon.",
+   "quellen": [
+    "Q4",
+    "L3"
+   ],
+   "bezug": [
+    "mechanik:ChargCons.H"
+   ]
+  },
+  {
+   "id": "g_tormented_rang",
+   "thema": "Rang von The Tormented",
+   "text": "Mal erscheinen Veteranen, mal Elite-Gegner, im CM Champions. Wovon das abhängt, steht in keiner Quelle.",
+   "quellen": [
+    "L3",
+    "Q4"
+   ],
+   "bezug": [
+    "mechanik:tormented"
+   ]
+  }
+ ],
+ "geklaert": [
+  {
+   "id": "radius",
+   "text": "Radius 1470: Rand im Kartenbild von Elite Insights in 24 Richtungen abgelesen. Die weitesten Spieler standen 1470 von der Mitte.",
+   "quellen": [
+    "Q8",
+    "L3"
+   ]
+  },
+  {
+   "id": "g_pfeil_ende",
+   "text": "Der grüne Pfeil kommt auch unter 25 %. In allen sechs Logs wirkt Dagda Shooting Stars auch in der letzten Phase, das Wiki nennt nur bis 25 %.",
+   "quellen": [
+    "L3",
+    "Q2"
+   ]
+  },
+  {
+   "id": "g_kegel_stacks",
+   "text": "Ein Treffer durch einen roten Kegel gab in allen acht gemessenen Fällen drei Stacks, auch im Normalmodus. Snow Crows nennt dort einen.",
+   "quellen": [
+    "L3",
+    "Q3"
+   ]
+  },
+  {
+   "id": "g_feast_takt",
+   "text": "Die fünf Soul Feasts im CM erscheinen im Log alle 1,5 Sekunden. Snow Crows nennt eine Sekunde.",
+   "quellen": [
+    "L3",
+    "Q4"
+   ]
+  }
+ ],
+ "mechanik_liste": [
+  {
+   "id": "pfeil",
+   "name": "In den grünen Pfeil",
+   "karten": [
+    "StarsTarg.A"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": {
+      "variante": "helfen"
+     },
+     "heiler": {
+      "variante": "helfen"
+     },
+     "licht": {
+      "variante": "helfen"
+     }
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 9000,
+    "zeitachse": {
+     "start": 7300
+    },
+    "ausschnitt": [
+     -380,
+     430,
+     720,
+     1280
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Dagda",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "dagda"
+       }
+      ]
+     },
+     {
+      "id": "ziel",
+      "art": "spieler",
+      "text": "Ziel",
+      "legende": "Ziel des Pfeils",
+      "quelle": "L3",
+      "nur_in": [
+       "helfen",
+       "leer"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "pfeil_ziel_start"
+       },
+       {
+        "t": 3000,
+        "ort": "pfeil_ziel_start"
+       },
+       {
+        "t": 4000,
+        "ort": "pfeil_ziel_ende"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "quelle": "Q3",
+      "nur_in": [
+       "helfen",
+       "ziel"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "pfeil_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "gruppe_daneben",
+      "art": "gruppe",
+      "quelle": "Q3",
+      "nur_in": [
+       "leer"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "pfeil_gruppe_neben"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q3",
+      "zeige_weg": true,
+      "nur_in": [
+       "helfen"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "pfeil_du_start"
+       },
+       {
+        "t": 300,
+        "ort": "pfeil_du_start"
+       },
+       {
+        "t": 1800,
+        "ort": "pfeil_platz"
+       }
+      ]
+     },
+     {
+      "id": "du_ziel",
+      "art": "du",
+      "text": "Du",
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "ziel"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "pfeil_ziel_start"
+       },
+       {
+        "t": 3000,
+        "ort": "pfeil_ziel_start"
+       },
+       {
+        "t": 4000,
+        "ort": "pfeil_ziel_ende"
+       }
+      ]
+     },
+     {
+      "id": "du_leer",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q3",
+      "nur_in": [
+       "leer"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "pfeil_neben"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "pfeil",
+      "art": "strahl",
+      "von": 0,
+      "mechanik": "StarsTarg.A",
+      "an": "boss",
+      "zu": "ziel",
+      "bis_wand": true,
+      "nur_in": [
+       "helfen",
+       "leer"
+      ]
+     },
+     {
+      "id": "pfeil_du",
+      "art": "strahl",
+      "von": 0,
+      "mechanik": "StarsTarg.A",
+      "an": "boss",
+      "zu": "du_ziel",
+      "bis_wand": true,
+      "nur_in": [
+       "ziel"
+      ]
+     },
+     {
+      "id": "platz",
+      "art": "ziel",
+      "ort": "pfeil_platz",
+      "von": 0,
+      "bis": 1800,
+      "beispiel": true,
+      "nur_in": [
+       "helfen"
+      ]
+     },
+     {
+      "id": "schutz",
+      "art": "marke",
+      "symbol": "geschuetzt",
+      "legende": "Geschützt",
+      "an": "gruppe",
+      "von": 6700,
+      "beispiel": true,
+      "nur_in": [
+       "helfen",
+       "ziel"
+      ],
+      "mechanik": "StarsTarg.A"
+     },
+     {
+      "id": "treffer_gruppe",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "an": "gruppe_daneben",
+      "von": 6700,
+      "beispiel": true,
+      "nur_in": [
+       "leer"
+      ],
+      "mechanik": "StarsTarg.A"
+     },
+     {
+      "id": "treffer_du",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "an": "du_leer",
+      "von": 6700,
+      "beispiel": true,
+      "nur_in": [
+       "leer"
+      ],
+      "mechanik": "StarsTarg.A"
+     }
+    ],
+    "schritte": [
+     {
+      "id": "hinein",
+      "t": 0,
+      "ansage": "Grüner Pfeil",
+      "text": "Stell dich zwischen das Ziel und Dagda.",
+      "befehl": "Lauf in den Pfeil.",
+      "nur_in": [
+       "helfen"
+      ],
+      "bild": 900
+     },
+     {
+      "id": "stehen",
+      "t": 2200,
+      "ansage": "Mindestens fünf im Pfeil",
+      "text": "Warte, bis das Geschoss durch ist.",
+      "befehl": "Bleib im Pfeil stehen.",
+      "nur_in": [
+       "helfen"
+      ],
+      "bild": 5000
+     },
+     {
+      "id": "geschafft",
+      "t": 6700,
+      "ansage": "Geschafft",
+      "text": "Bleib danach bei Dagda.",
+      "befehl": "Mach weiter Schaden.",
+      "nur_in": [
+       "helfen"
+      ]
+     },
+     {
+      "id": "du_bist_ziel",
+      "t": 0,
+      "ansage": "Pfeil zeigt auf dich",
+      "text": "Achte darauf, dass die Gruppe vor dir steht.",
+      "befehl": "Bleib hinter der Gruppe.",
+      "nur_in": [
+       "ziel"
+      ],
+      "bild": 2500
+     },
+     {
+      "id": "schritt_zurueck",
+      "t": 3000,
+      "ansage": "Einen Schritt zurück",
+      "text": "Lauf nicht weiter, sonst dreht der Pfeil mit.",
+      "befehl": "Geh zurück, dann steh still.",
+      "nur_in": [
+       "ziel"
+      ],
+      "bild": 5500
+     },
+     {
+      "id": "ziel_fertig",
+      "t": 6700,
+      "ansage": "Geschafft",
+      "text": "Stell dich zurück zur Gruppe.",
+      "befehl": "Geh wieder zu Dagda.",
+      "nur_in": [
+       "ziel"
+      ]
+     },
+     {
+      "id": "daneben",
+      "t": 0,
+      "ansage": "Pfeil bleibt leer",
+      "text": "Steh nie neben dem Pfeil und warte ab.",
+      "befehl": "Lauf in den Pfeil.",
+      "nur_in": [
+       "leer"
+      ],
+      "bild": 5000
+     },
+     {
+      "id": "folge",
+      "t": 6700,
+      "ansage": "Alle heilen schlechter",
+      "text": "Merk dir: Im CM stirbt sogar das Ziel.",
+      "befehl": "Stell dich nächstes Mal hinein.",
+      "nur_in": [
+       "leer"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "helfen",
+      "art": "richtig",
+      "name": "Im Pfeil stehen"
+     },
+     {
+      "id": "ziel",
+      "art": "wahl",
+      "name": "Du bist das Ziel"
+     },
+     {
+      "id": "leer",
+      "art": "falsch",
+      "name": "Neben dem Pfeil"
+     }
+    ]
+   }
+  },
+  {
+   "id": "kegel",
+   "name": "Zwischen die Kegel (90 %)",
+   "karten": [
+    "Dmn.Blst.H"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": {
+      "variante": "luecke"
+     },
+     "heiler": {
+      "variante": "luecke"
+     },
+     "licht": {
+      "variante": "luecke"
+     }
+    },
+    "schritte": [
+     "anfang"
+    ]
+   },
+   "szene": {
+    "dauer": 7500,
+    "zeitachse": {
+     "start": 17800,
+     "raffung": [
+      {
+       "von": 0,
+       "bis": 4000,
+       "faktor": 0.5
+      }
+     ]
+    },
+    "ausschnitt": [
+     -450,
+     190,
+     1070,
+     1710
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Dagda",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "dagda"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "quelle": "Q3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kegel_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q3",
+      "zeige_weg": true,
+      "nur_in": [
+       "luecke"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kegel_start"
+       },
+       {
+        "t": 300,
+        "ort": "kegel_start"
+       },
+       {
+        "t": 2300,
+        "ort": "kegel_luecke"
+       }
+      ]
+     },
+     {
+      "id": "du_im_kegel",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q3",
+      "nur_in": [
+       "getroffen"
+      ],
+      "anzeige": [
+       {
+        "art": "stapel",
+        "von": 4000,
+        "bis": 7500,
+        "wert": 3,
+        "legende": "Residual Anxiety",
+        "beleg": {
+         "quelle": "L3",
+         "satz": "Jeder Kegel-Treffer gab drei Stacks (8 Fälle in 5 Logs)."
+        }
+       }
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kegel_start"
+       }
+      ]
+     },
+     {
+      "id": "neuer",
+      "art": "add",
+      "von": 4000,
+      "text": "The Tormented",
+      "legende": "The Tormented",
+      "silhouette": "geist",
+      "quelle": "L3",
+      "nur_in": [
+       "getroffen"
+      ],
+      "weg": [
+       {
+        "t": 4000,
+        "ort": "kegel_treffer"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "kegel_1",
+      "art": "kegel",
+      "von": 0,
+      "mechanik": "Dmn.Blst.H",
+      "ort": "kegel_mitte",
+      "richtung": 11.3,
+      "bis_wand": true
+     },
+     {
+      "id": "kegel_2",
+      "art": "kegel",
+      "von": 0,
+      "mechanik": "Dmn.Blst.H",
+      "ort": "kegel_mitte",
+      "richtung": 56.3,
+      "bis_wand": true
+     },
+     {
+      "id": "kegel_3",
+      "art": "kegel",
+      "von": 0,
+      "mechanik": "Dmn.Blst.H",
+      "ort": "kegel_mitte",
+      "richtung": 101.3,
+      "bis_wand": true
+     },
+     {
+      "id": "kegel_4",
+      "art": "kegel",
+      "von": 0,
+      "mechanik": "Dmn.Blst.H",
+      "ort": "kegel_mitte",
+      "richtung": 146.3,
+      "bis_wand": true
+     },
+     {
+      "id": "kegel_5",
+      "art": "kegel",
+      "von": 0,
+      "mechanik": "Dmn.Blst.H",
+      "ort": "kegel_mitte",
+      "richtung": 191.3,
+      "bis_wand": true
+     },
+     {
+      "id": "kegel_6",
+      "art": "kegel",
+      "von": 0,
+      "mechanik": "Dmn.Blst.H",
+      "ort": "kegel_mitte",
+      "richtung": 236.3,
+      "bis_wand": true
+     },
+     {
+      "id": "kegel_7",
+      "art": "kegel",
+      "von": 0,
+      "mechanik": "Dmn.Blst.H",
+      "ort": "kegel_mitte",
+      "richtung": 281.3,
+      "bis_wand": true
+     },
+     {
+      "id": "kegel_8",
+      "art": "kegel",
+      "von": 0,
+      "mechanik": "Dmn.Blst.H",
+      "ort": "kegel_mitte",
+      "richtung": 326.3,
+      "bis_wand": true
+     },
+     {
+      "id": "platz",
+      "art": "ziel",
+      "ort": "kegel_luecke",
+      "von": 0,
+      "bis": 2300,
+      "beispiel": true,
+      "nur_in": [
+       "luecke"
+      ]
+     },
+     {
+      "id": "sicher",
+      "art": "marke",
+      "symbol": "geschuetzt",
+      "legende": "Geschützt",
+      "an": "du",
+      "von": 4000,
+      "beispiel": true,
+      "nur_in": [
+       "luecke"
+      ],
+      "mechanik": "Dmn.Blst.H"
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "an": "du_im_kegel",
+      "von": 4000,
+      "beispiel": true,
+      "nur_in": [
+       "getroffen"
+      ],
+      "mechanik": "Dmn.Blst.H"
+     }
+    ],
+    "schritte": [
+     {
+      "id": "hinein",
+      "t": 0,
+      "ansage": "Acht rote Kegel",
+      "text": "Lauf ein Stück nach außen, dort ist die Lücke breiter.",
+      "befehl": "Geh in die nächste Lücke.",
+      "nur_in": [
+       "luecke"
+      ],
+      "bild": 1200
+     },
+     {
+      "id": "warten",
+      "t": 2300,
+      "ansage": "In der Lücke stehen",
+      "text": "Warte dort, bis die Kegel treffen.",
+      "befehl": "Bleib stehen.",
+      "nur_in": [
+       "luecke"
+      ],
+      "bild": 3600
+     },
+     {
+      "id": "vorbei",
+      "t": 4000,
+      "ansage": "Kegel vorbei",
+      "text": "Geh zurück an deinen Platz.",
+      "befehl": "Mach weiter Schaden.",
+      "nur_in": [
+       "luecke"
+      ]
+     },
+     {
+      "id": "im_kegel",
+      "t": 0,
+      "ansage": "Du stehst im Kegel",
+      "text": "Bleib nie in einem roten Kegel stehen.",
+      "befehl": "Geh in die nächste Lücke.",
+      "nur_in": [
+       "getroffen"
+      ],
+      "bild": 3000
+     },
+     {
+      "id": "folgen",
+      "t": 4000,
+      "ansage": "Drei Stacks und ein Gegner",
+      "text": "Merk dir: Neben dir steht jetzt The Tormented.",
+      "befehl": "Such früher eine Lücke.",
+      "nur_in": [
+       "getroffen"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "luecke",
+      "art": "richtig",
+      "name": "In der Lücke"
+     },
+     {
+      "id": "getroffen",
+      "art": "falsch",
+      "name": "Im Kegel"
+     }
+    ]
+   }
+  },
+  {
+   "id": "split",
+   "name": "Split: nach außen",
+   "karten": [
+    "rote_mitte",
+    "tormented"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "licht": null
+    },
+    "schritte": [
+     "split"
+    ]
+   },
+   "szene": {
+    "dauer": 13500,
+    "zeitachse": {
+     "start": 56400
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Dagda",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "dagda"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q3",
+      "zeige_weg": true,
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "split_du"
+       },
+       {
+        "t": 100,
+        "ort": "split_du"
+       },
+       {
+        "t": 1500,
+        "ort": "split_luecke"
+       },
+       {
+        "t": 1700,
+        "ort": "split_luecke"
+       },
+       {
+        "t": 3400,
+        "ort": "split_flug",
+        "art": "stoss"
+       },
+       {
+        "t": 4800,
+        "ort": "split_an_1"
+       },
+       {
+        "t": 10200,
+        "ort": "split_an_1"
+       },
+       {
+        "t": 13400,
+        "ort": "split_du_nah"
+       }
+      ]
+     },
+     {
+      "id": "haelfte",
+      "art": "gruppe",
+      "quelle": "Q3",
+      "text": "Zweite Hälfte",
+      "legende": "Zweite Hälfte der Gruppe",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "split_luecke_2"
+       },
+       {
+        "t": 1700,
+        "ort": "split_luecke_2"
+       },
+       {
+        "t": 3400,
+        "ort": "split_flug_2",
+        "art": "stoss"
+       },
+       {
+        "t": 4400,
+        "ort": "split_an_2"
+       },
+       {
+        "t": 10200,
+        "ort": "split_an_2"
+       },
+       {
+        "t": 13400,
+        "ort": "split_zurueck_2"
+       }
+      ]
+     },
+     {
+      "id": "gegner_1",
+      "art": "add",
+      "text": "The Tormented",
+      "legende": "The Tormented",
+      "silhouette": "geist",
+      "beispiel": true,
+      "quelle": "L3",
+      "bis": 9900,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "tormented_6"
+       },
+       {
+        "t": 3400,
+        "ort": "tormented_6"
+       },
+       {
+        "t": 4800,
+        "ort": "tot_a"
+       }
+      ]
+     },
+     {
+      "id": "gegner_2",
+      "art": "add",
+      "text": "The Tormented",
+      "legende": "The Tormented",
+      "silhouette": "geist",
+      "beispiel": true,
+      "quelle": "L3",
+      "bis": 8600,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "tormented_1"
+       },
+       {
+        "t": 3400,
+        "ort": "tormented_1"
+       },
+       {
+        "t": 4400,
+        "ort": "tot_b"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "mitte_rot",
+      "art": "kreis",
+      "von": 2000,
+      "mechanik": "rote_mitte",
+      "ort": "kegel_mitte",
+      "bis": 9900,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Rot wird sie nach den Kegeln, bis der letzte Gegner tot ist."
+      }
+     },
+     {
+      "id": "kegel_1",
+      "art": "kegel",
+      "von": 0,
+      "mechanik": "Dmn.Blst.H",
+      "ort": "kegel_mitte",
+      "richtung": 2.5,
+      "bis_wand": true
+     },
+     {
+      "id": "kegel_2",
+      "art": "kegel",
+      "von": 0,
+      "mechanik": "Dmn.Blst.H",
+      "ort": "kegel_mitte",
+      "richtung": 47.5,
+      "bis_wand": true
+     },
+     {
+      "id": "kegel_3",
+      "art": "kegel",
+      "von": 0,
+      "mechanik": "Dmn.Blst.H",
+      "ort": "kegel_mitte",
+      "richtung": 92.5,
+      "bis_wand": true
+     },
+     {
+      "id": "kegel_4",
+      "art": "kegel",
+      "von": 0,
+      "mechanik": "Dmn.Blst.H",
+      "ort": "kegel_mitte",
+      "richtung": 137.5,
+      "bis_wand": true
+     },
+     {
+      "id": "kegel_5",
+      "art": "kegel",
+      "von": 0,
+      "mechanik": "Dmn.Blst.H",
+      "ort": "kegel_mitte",
+      "richtung": 182.5,
+      "bis_wand": true
+     },
+     {
+      "id": "kegel_6",
+      "art": "kegel",
+      "von": 0,
+      "mechanik": "Dmn.Blst.H",
+      "ort": "kegel_mitte",
+      "richtung": 227.5,
+      "bis_wand": true
+     },
+     {
+      "id": "kegel_7",
+      "art": "kegel",
+      "von": 0,
+      "mechanik": "Dmn.Blst.H",
+      "ort": "kegel_mitte",
+      "richtung": 272.5,
+      "bis_wand": true
+     },
+     {
+      "id": "kegel_8",
+      "art": "kegel",
+      "von": 0,
+      "mechanik": "Dmn.Blst.H",
+      "ort": "kegel_mitte",
+      "richtung": 317.5,
+      "bis_wand": true
+     },
+     {
+      "id": "stoss",
+      "art": "pfeil",
+      "von": 1700,
+      "bewegung": "stoss",
+      "mechanik": "rote_mitte",
+      "ort": "split_luecke",
+      "nach": "split_flug",
+      "bis": 3600,
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "luecke",
+      "t": 0,
+      "ansage": "Erst in die Lücke",
+      "text": "Geh in eine Lücke, dort trifft dich kein Kegel.",
+      "befehl": "Stell dich zwischen die Kegel.",
+      "bild": 1450
+     },
+     {
+      "id": "stoss",
+      "t": 1700,
+      "ansage": "Dagda stößt dich weg",
+      "text": "Bleib danach außerhalb der roten Mitte.",
+      "befehl": "Lass dich nach außen stoßen.",
+      "bild": 2300
+     },
+     {
+      "id": "toeten",
+      "t": 4400,
+      "ansage": "The Tormented am Rand",
+      "text": "Kämpf am Rand, bis alle Gegner tot sind.",
+      "befehl": "Töte den Gegner auf deiner Seite.",
+      "bild": 6500
+     },
+     {
+      "id": "zurueck",
+      "t": 9900,
+      "ansage": "Die Mitte ist frei",
+      "text": "Geh erst hinein, wenn das Rot weg ist.",
+      "befehl": "Lauf zurück zu Dagda.",
+      "bild": 12000
+     }
+    ]
+   }
+  },
+  {
+   "id": "orange",
+   "name": "Orange Kreise verteilen",
+   "karten": [
+    "DemFev.T"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": {
+      "variante": "verteilt"
+     },
+     "heiler": {
+      "variante": "verteilt"
+     },
+     "licht": {
+      "variante": "verteilt"
+     }
+    },
+    "schritte": [
+     "anfang",
+     "split",
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 7500,
+    "zeitachse": {
+     "start": 48900
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Dagda",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "dagda"
+       }
+      ]
+     },
+     {
+      "id": "s2",
+      "art": "spieler",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fever_2_start"
+       },
+       {
+        "t": 500,
+        "ort": "fever_2_start"
+       },
+       {
+        "t": 3000,
+        "ort": "fever_2_ende"
+       }
+      ]
+     },
+     {
+      "id": "s3",
+      "art": "spieler",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fever_3_start"
+       },
+       {
+        "t": 500,
+        "ort": "fever_3_start"
+       },
+       {
+        "t": 3000,
+        "ort": "fever_3_ende"
+       }
+      ]
+     },
+     {
+      "id": "s4",
+      "art": "spieler",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fever_4_start"
+       },
+       {
+        "t": 500,
+        "ort": "fever_4_start"
+       },
+       {
+        "t": 3000,
+        "ort": "fever_4_ende"
+       }
+      ]
+     },
+     {
+      "id": "s5",
+      "art": "spieler",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fever_5_start"
+       },
+       {
+        "t": 500,
+        "ort": "fever_5_start"
+       },
+       {
+        "t": 3000,
+        "ort": "fever_5_ende"
+       }
+      ]
+     },
+     {
+      "id": "s6",
+      "art": "spieler",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fever_6_start"
+       },
+       {
+        "t": 500,
+        "ort": "fever_6_start"
+       },
+       {
+        "t": 3000,
+        "ort": "fever_6_ende"
+       }
+      ]
+     },
+     {
+      "id": "s7",
+      "art": "spieler",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fever_7_start"
+       },
+       {
+        "t": 500,
+        "ort": "fever_7_start"
+       },
+       {
+        "t": 3000,
+        "ort": "fever_7_ende"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "verteilt"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fever_1_start"
+       },
+       {
+        "t": 500,
+        "ort": "fever_1_start"
+       },
+       {
+        "t": 3000,
+        "ort": "fever_1_ende"
+       },
+       {
+        "t": 5300,
+        "ort": "fever_1_ende"
+       },
+       {
+        "t": 7200,
+        "ort": "fever_zurueck"
+       }
+      ]
+     },
+     {
+      "id": "du_steht",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q3",
+      "nur_in": [
+       "zusammen"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fever_1_start"
+       }
+      ]
+     },
+     {
+      "id": "nachbar",
+      "art": "spieler",
+      "quelle": "Q3",
+      "nur_in": [
+       "zusammen"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fever_falsch"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "kreis_2",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "DemFev.T",
+      "an": "s2",
+      "anzahl": "keine"
+     },
+     {
+      "id": "kreis_3",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "DemFev.T",
+      "an": "s3",
+      "anzahl": "keine"
+     },
+     {
+      "id": "kreis_4",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "DemFev.T",
+      "an": "s4",
+      "anzahl": "keine"
+     },
+     {
+      "id": "kreis_5",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "DemFev.T",
+      "an": "s5",
+      "anzahl": "keine"
+     },
+     {
+      "id": "kreis_6",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "DemFev.T",
+      "an": "s6",
+      "anzahl": "keine"
+     },
+     {
+      "id": "kreis_7",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "DemFev.T",
+      "an": "s7",
+      "anzahl": "keine"
+     },
+     {
+      "id": "kreis_du",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "DemFev.T",
+      "an": "du",
+      "anzahl": "keine",
+      "nur_in": [
+       "verteilt"
+      ]
+     },
+     {
+      "id": "kreis_steht",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "DemFev.T",
+      "an": "du_steht",
+      "anzahl": "keine",
+      "nur_in": [
+       "zusammen"
+      ]
+     },
+     {
+      "id": "kreis_nachbar",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "DemFev.T",
+      "an": "nachbar",
+      "anzahl": "keine",
+      "nur_in": [
+       "zusammen"
+      ]
+     },
+     {
+      "id": "platz",
+      "art": "ziel",
+      "ort": "fever_1_ende",
+      "von": 0,
+      "bis": 3000,
+      "beispiel": true,
+      "nur_in": [
+       "verteilt"
+      ]
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "an": "du_steht",
+      "von": 5000,
+      "beispiel": true,
+      "nur_in": [
+       "zusammen"
+      ],
+      "mechanik": "DemFev.T"
+     },
+     {
+      "id": "treffer_n",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "an": "nachbar",
+      "von": 5000,
+      "beispiel": true,
+      "nur_in": [
+       "zusammen"
+      ],
+      "mechanik": "DemFev.T"
+     }
+    ],
+    "schritte": [
+     {
+      "id": "los",
+      "t": 0,
+      "ansage": "Oranger Kreis auf dir",
+      "text": "Geh weg von allen anderen Kreisen.",
+      "befehl": "Lauf auf einen freien Platz.",
+      "nur_in": [
+       "verteilt"
+      ],
+      "bild": 1500
+     },
+     {
+      "id": "frei",
+      "t": 3000,
+      "ansage": "Genug Abstand",
+      "text": "Warte, bis dein Kreis voll ist.",
+      "befehl": "Bleib allein stehen.",
+      "nur_in": [
+       "verteilt"
+      ],
+      "bild": 4800
+     },
+     {
+      "id": "zurueck",
+      "t": 5000,
+      "ansage": "Kreise weg",
+      "text": "Lauf wieder zu Dagda.",
+      "befehl": "Geh zurück zur Gruppe.",
+      "nur_in": [
+       "verteilt"
+      ]
+     },
+     {
+      "id": "zusammen",
+      "t": 0,
+      "ansage": "Ihr steht zusammen",
+      "text": "Bleib nie neben einem anderen Kreis stehen.",
+      "befehl": "Lauf auf einen freien Platz.",
+      "nur_in": [
+       "zusammen"
+      ],
+      "bild": 4500
+     },
+     {
+      "id": "doppelt",
+      "t": 5000,
+      "ansage": "Beide Kreise treffen euch",
+      "text": "Merk dir: Jeder Kreis trifft alle, die darin stehen.",
+      "befehl": "Lauf nächstes Mal sofort los.",
+      "nur_in": [
+       "zusammen"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "verteilt",
+      "art": "richtig",
+      "name": "Verteilt"
+     },
+     {
+      "id": "zusammen",
+      "art": "falsch",
+      "name": "Zusammen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "nebel",
+   "name": "Spinning Nebula",
+   "karten": [
+    "Spin.Neb.H",
+    "nebel_kreis"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": {
+      "variante": "mitte"
+     },
+     "heiler": {
+      "variante": "mitte"
+     },
+     "licht": {
+      "variante": "mitte"
+     }
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 8000,
+    "zeitachse": {
+     "start": 42700
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Dagda",
+      "nur_in": [
+       "mitte"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "dagda"
+       }
+      ]
+     },
+     {
+      "id": "boss_seite",
+      "art": "boss",
+      "text": "Dagda",
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "seite"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "dagda"
+       },
+       {
+        "t": 600,
+        "ort": "nebel_2",
+        "art": "sprung"
+       },
+       {
+        "t": 6200,
+        "ort": "dagda",
+        "art": "sprung"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "quelle": "Q5",
+      "nur_in": [
+       "mitte"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "nebel_gruppe_m"
+       }
+      ]
+     },
+     {
+      "id": "gruppe_s",
+      "art": "gruppe",
+      "quelle": "Q6",
+      "nur_in": [
+       "seite"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "nebel_gruppe_s"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q5",
+      "zeige_weg": true,
+      "nur_in": [
+       "mitte"
+      ],
+      "anzeige": [
+       {
+        "art": "ausweichen",
+        "von": 2400,
+        "bis": 3400,
+        "legende": "Ausweichen"
+       }
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "nebel_du"
+       },
+       {
+        "t": 200,
+        "ort": "nebel_du"
+       },
+       {
+        "t": 1500,
+        "ort": "nebel_raus"
+       }
+      ]
+     },
+     {
+      "id": "du_s",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q6",
+      "zeige_weg": true,
+      "nur_in": [
+       "seite"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "nebel_seite_du"
+       },
+       {
+        "t": 800,
+        "ort": "nebel_seite_du"
+       },
+       {
+        "t": 1700,
+        "ort": "nebel_spur"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "kreis",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "nebel_kreis",
+      "an": "boss",
+      "nur_in": [
+       "mitte"
+      ]
+     },
+     {
+      "id": "arme",
+      "art": "geschosse",
+      "von": 1200,
+      "mechanik": "Spin.Neb.H",
+      "an": "boss",
+      "bis": 4200,
+      "wurf_takt": 130,
+      "dreht": 370,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "24 Würfe in 3,0 s, je drei Geschosse (Replays aus 4 Logs)."
+      },
+      "nur_in": [
+       "mitte"
+      ]
+     },
+     {
+      "id": "kreis_s",
+      "art": "kreis",
+      "von": 600,
+      "mechanik": "nebel_kreis",
+      "an": "boss_seite",
+      "bis": 5600,
+      "beispiel": true,
+      "nur_in": [
+       "seite"
+      ]
+     },
+     {
+      "id": "faecher",
+      "art": "geschosse",
+      "von": 1200,
+      "mechanik": "Spin.Neb.H",
+      "an": "boss_seite",
+      "bis": 4200,
+      "wurf_takt": 130,
+      "richtung": 42.3,
+      "breite": 90,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Seite: eins genau zur Arenamitte, zwei je 30, 45 oder 60 Grad daneben."
+      },
+      "nur_in": [
+       "seite"
+      ]
+     },
+     {
+      "id": "platz_s",
+      "art": "ziel",
+      "ort": "nebel_spur",
+      "von": 600,
+      "bis": 1700,
+      "beispiel": true,
+      "nur_in": [
+       "seite"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "kreis",
+      "t": 0,
+      "ansage": "Dagda dreht sich",
+      "text": "Lauf ein Stück nach außen, dort ist mehr Platz.",
+      "befehl": "Geh aus dem hellen Kreis.",
+      "nur_in": [
+       "mitte"
+      ],
+      "bild": 1450
+     },
+     {
+      "id": "geschosse",
+      "t": 1500,
+      "ansage": "Geschosse ringsum",
+      "text": "Geh durch die Lücken oder nutz die Ausweichrolle.",
+      "befehl": "Weich den Geschossen aus.",
+      "nur_in": [
+       "mitte"
+      ],
+      "bild": 2600
+     },
+     {
+      "id": "danach",
+      "t": 5800,
+      "ansage": "Vorbei",
+      "text": "Lauf zurück, sobald sie aufhört.",
+      "befehl": "Geh wieder an Dagda.",
+      "nur_in": [
+       "mitte"
+      ]
+     },
+     {
+      "id": "sprung",
+      "t": 0,
+      "ansage": "Dagda springt zur Seite",
+      "text": "Dreh dich zu ihr, sie zielt zur Mitte.",
+      "befehl": "Schau, wo Dagda steht.",
+      "nur_in": [
+       "seite"
+      ],
+      "bild": 1450
+     },
+     {
+      "id": "luecke",
+      "t": 1500,
+      "ansage": "Neben die mittlere Bahn",
+      "text": "Bleib in der Lücke neben der mittleren Bahn.",
+      "befehl": "Geh ein Stück zur Seite.",
+      "nur_in": [
+       "seite"
+      ],
+      "bild": 3200
+     },
+     {
+      "id": "zurueck",
+      "t": 5800,
+      "ansage": "Dagda kommt zurück",
+      "text": "Lauf ihr nicht nach, sie kommt zurück.",
+      "befehl": "Greif sie wieder in der Mitte an.",
+      "nur_in": [
+       "seite"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "mitte",
+      "art": "wahl",
+      "name": "Dagda in der Mitte"
+     },
+     {
+      "id": "seite",
+      "art": "wahl",
+      "name": "Dagda an der Seite"
+     }
+    ]
+   }
+  },
+  {
+   "id": "soul_feast",
+   "name": "Soul Feast weglocken",
+   "karten": [
+    "Sl.Fst.T",
+    "Sl.Fst.H",
+    "PurLight.C"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": {
+      "variante": "ziel"
+     },
+     "heiler": {
+      "variante": "ziel"
+     },
+     "licht": {
+      "variante": "schuss"
+     }
+    },
+    "schritte": [
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 16500,
+    "zeitachse": {
+     "start": 90100
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Dagda",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "dagda"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "quelle": "Q3",
+      "nur_in": [
+       "ziel",
+       "steht"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "feast_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "gruppe_j",
+      "art": "gruppe",
+      "quelle": "Q3",
+      "nur_in": [
+       "schuss"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "jagd_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q3",
+      "zeige_weg": true,
+      "nur_in": [
+       "ziel"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "feast_f0"
+       },
+       {
+        "t": 400,
+        "ort": "feast_f0"
+       },
+       {
+        "t": 1000,
+        "ort": "feast_z1"
+       },
+       {
+        "t": 2000,
+        "ort": "feast_z2"
+       },
+       {
+        "t": 3000,
+        "ort": "feast_z3"
+       },
+       {
+        "t": 4000,
+        "ort": "feast_z4"
+       },
+       {
+        "t": 5000,
+        "ort": "feast_z5"
+       },
+       {
+        "t": 6000,
+        "ort": "feast_z6"
+       },
+       {
+        "t": 7000,
+        "ort": "feast_z7"
+       },
+       {
+        "t": 8000,
+        "ort": "feast_z8"
+       },
+       {
+        "t": 9000,
+        "ort": "feast_z9"
+       },
+       {
+        "t": 10000,
+        "ort": "feast_z10"
+       },
+       {
+        "t": 11000,
+        "ort": "feast_z11"
+       },
+       {
+        "t": 12000,
+        "ort": "feast_z12"
+       },
+       {
+        "t": 13000,
+        "ort": "feast_z13"
+       },
+       {
+        "t": 14000,
+        "ort": "feast_z14"
+       },
+       {
+        "t": 15000,
+        "ort": "feast_z15"
+       }
+      ]
+     },
+     {
+      "id": "feast",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "lila",
+      "text": "Soul Feast",
+      "legende": "Soul Feast",
+      "quelle": "L3",
+      "beispiel": true,
+      "bis": 15000,
+      "nur_in": [
+       "ziel"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "feast_f0"
+       },
+       {
+        "t": 3200,
+        "ort": "feast_f0"
+       },
+       {
+        "t": 4000,
+        "ort": "feast_f4"
+       },
+       {
+        "t": 5000,
+        "ort": "feast_f5"
+       },
+       {
+        "t": 6000,
+        "ort": "feast_f6"
+       },
+       {
+        "t": 7000,
+        "ort": "feast_f7"
+       },
+       {
+        "t": 8000,
+        "ort": "feast_f8"
+       },
+       {
+        "t": 9000,
+        "ort": "feast_f9"
+       },
+       {
+        "t": 10000,
+        "ort": "feast_f10"
+       },
+       {
+        "t": 11000,
+        "ort": "feast_f11"
+       },
+       {
+        "t": 12000,
+        "ort": "feast_f12"
+       },
+       {
+        "t": 13000,
+        "ort": "feast_f13"
+       },
+       {
+        "t": 14000,
+        "ort": "feast_f14"
+       },
+       {
+        "t": 15000,
+        "ort": "feast_f15"
+       }
+      ]
+     },
+     {
+      "id": "markiert",
+      "art": "spieler",
+      "text": "Ziel",
+      "legende": "Ziel von Soul Feast",
+      "quelle": "L3",
+      "nur_in": [
+       "schuss"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "jagd_ziel_0"
+       },
+       {
+        "t": 1000,
+        "ort": "jagd_ziel_1"
+       },
+       {
+        "t": 2000,
+        "ort": "jagd_ziel_2"
+       },
+       {
+        "t": 3000,
+        "ort": "jagd_ziel_3"
+       },
+       {
+        "t": 4000,
+        "ort": "jagd_ziel_4"
+       },
+       {
+        "t": 5000,
+        "ort": "jagd_ziel_5"
+       },
+       {
+        "t": 7600,
+        "ort": "jagd_ziel_5"
+       },
+       {
+        "t": 11000,
+        "ort": "jagd_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "feast_j",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "lila",
+      "text": "Soul Feast",
+      "legende": "Soul Feast",
+      "quelle": "L3",
+      "beispiel": true,
+      "bis": 6400,
+      "nur_in": [
+       "schuss"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "jagd_ziel_0"
+       }
+      ]
+     },
+     {
+      "id": "kugel",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "weiss",
+      "text": "Weiße Kugel",
+      "legende": "Weiße Kugel",
+      "beispiel": true,
+      "quelle": "Q3",
+      "bis": 2500,
+      "nur_in": [
+       "schuss"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kugel_boden"
+       }
+      ]
+     },
+     {
+      "id": "du_j",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q3",
+      "zeige_weg": true,
+      "nur_in": [
+       "schuss"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "jagd_du"
+       },
+       {
+        "t": 600,
+        "ort": "jagd_du"
+       },
+       {
+        "t": 2500,
+        "ort": "kugel_boden"
+       },
+       {
+        "t": 3400,
+        "ort": "kugel_boden"
+       },
+       {
+        "t": 4200,
+        "ort": "jagd_schuss"
+       },
+       {
+        "t": 7600,
+        "ort": "jagd_schuss"
+       },
+       {
+        "t": 9400,
+        "ort": "jagd_du"
+       }
+      ]
+     },
+     {
+      "id": "feast_s",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "lila",
+      "text": "Soul Feast",
+      "legende": "Soul Feast",
+      "quelle": "L3",
+      "bis": 15000,
+      "nur_in": [
+       "steht"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "feast_f0"
+       }
+      ]
+     },
+     {
+      "id": "du_steht",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q3",
+      "nur_in": [
+       "steht"
+      ],
+      "anzeige": [
+       {
+        "art": "stapel",
+        "von": 1000,
+        "bis": 16500,
+        "start": 1,
+        "schritt": 1,
+        "takt": 1000,
+        "maximum": 10,
+        "legende": "Residual Anxiety",
+        "stufen": [
+         {
+          "ab": 1,
+          "ton": "silber"
+         },
+         {
+          "ab": 7,
+          "ton": "rot"
+         }
+        ],
+        "beleg": {
+         "quelle": "L3",
+         "satz": "Wer in Soul Feast stand, bekam jede Sekunde einen Stack."
+        }
+       }
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "feast_f0"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "feld",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "Sl.Fst.H",
+      "an": "feast",
+      "bis": 15000,
+      "beispiel": true,
+      "nur_in": [
+       "ziel"
+      ]
+     },
+     {
+      "id": "faden",
+      "art": "faden",
+      "von": 0,
+      "mechanik": "Sl.Fst.T",
+      "an": "feast",
+      "zu": "du",
+      "nur_in": [
+       "ziel"
+      ]
+     },
+     {
+      "id": "feld_j",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "Sl.Fst.H",
+      "an": "feast_j",
+      "bis": 6400,
+      "beispiel": true,
+      "nur_in": [
+       "schuss"
+      ]
+     },
+     {
+      "id": "faden_j",
+      "art": "faden",
+      "von": 0,
+      "mechanik": "Sl.Fst.T",
+      "an": "feast_j",
+      "zu": "markiert",
+      "bis": 6400,
+      "beispiel": true,
+      "nur_in": [
+       "schuss"
+      ]
+     },
+     {
+      "id": "schuss",
+      "art": "strahl",
+      "von": 5600,
+      "mechanik": "PurLight.C",
+      "an": "du_j",
+      "zu": "feast_j",
+      "bis": 6400,
+      "breite": 40,
+      "farbe": "weiss",
+      "beleg": {
+       "quelle": "Q3",
+       "satz": "Die Sonderaktion schießt ein Geschoss auf Soul Feast."
+      },
+      "nur_in": [
+       "schuss"
+      ]
+     },
+     {
+      "id": "feld_s",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "Sl.Fst.H",
+      "an": "feast_s",
+      "bis": 15000,
+      "beispiel": true,
+      "nur_in": [
+       "steht"
+      ]
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "an": "du_steht",
+      "von": 1000,
+      "beispiel": true,
+      "nur_in": [
+       "steht"
+      ],
+      "mechanik": "Sl.Fst.H"
+     }
+    ],
+    "schritte": [
+     {
+      "id": "unter_dir",
+      "t": 0,
+      "ansage": "Soul Feast unter dir",
+      "text": "Geh von der Gruppe weg.",
+      "befehl": "Lauf sofort aus der lila Fläche.",
+      "nur_in": [
+       "ziel"
+      ],
+      "bild": 2300
+     },
+     {
+      "id": "bogen",
+      "t": 3200,
+      "ansage": "Im Bogen laufen",
+      "text": "Zieh einen großen Bogen um Dagda.",
+      "befehl": "Lauf weiter, es folgt dir.",
+      "nur_in": [
+       "ziel"
+      ],
+      "bild": 8500
+     },
+     {
+      "id": "ende",
+      "t": 15000,
+      "ansage": "Soul Feast ist weg",
+      "text": "Mach wieder Schaden.",
+      "befehl": "Geh zurück zur Gruppe.",
+      "nur_in": [
+       "ziel"
+      ]
+     },
+     {
+      "id": "kugel_holen",
+      "t": 0,
+      "ansage": "Weiße Kugel holen",
+      "text": "Heb die Kugel auf, solange Soul Feast da ist.",
+      "befehl": "Lauf in eine weiße Kugel.",
+      "nur_in": [
+       "schuss"
+      ],
+      "bild": 1800
+     },
+     {
+      "id": "zielen",
+      "t": 3400,
+      "ansage": "Freie Schusslinie",
+      "text": "Stell dich so, dass Dagda nicht dazwischen steht.",
+      "befehl": "Ziel auf Soul Feast.",
+      "nur_in": [
+       "schuss"
+      ],
+      "bild": 4800
+     },
+     {
+      "id": "schiessen",
+      "t": 5600,
+      "ansage": "Purifying Light",
+      "text": "Schieß, dann ist Soul Feast sofort weg.",
+      "befehl": "Drück die Sonderaktion.",
+      "nur_in": [
+       "schuss"
+      ],
+      "bild": 6000
+     },
+     {
+      "id": "fertig",
+      "t": 7600,
+      "ansage": "Soul Feast gelöscht",
+      "text": "Mach wieder Schaden an Dagda.",
+      "befehl": "Geh zurück zur Gruppe.",
+      "nur_in": [
+       "schuss"
+      ],
+      "bild": 8800
+     },
+     {
+      "id": "stehen",
+      "t": 0,
+      "ansage": "Du bleibst stehen",
+      "text": "Bleib nie in der lila Fläche stehen.",
+      "befehl": "Lauf sofort weg.",
+      "nur_in": [
+       "steht"
+      ],
+      "bild": 4500
+     },
+     {
+      "id": "stacks",
+      "t": 6000,
+      "ansage": "Jede Sekunde ein Stack",
+      "text": "Merk dir: Mit zehn Stacks wirst du feindlich.",
+      "befehl": "Lauf nächstes Mal sofort los.",
+      "nur_in": [
+       "steht"
+      ],
+      "bild": 9500
+     }
+    ],
+    "varianten": [
+     {
+      "id": "ziel",
+      "art": "richtig",
+      "name": "Du bist das Ziel"
+     },
+     {
+      "id": "schuss",
+      "art": "wahl",
+      "name": "Du löschst es"
+     },
+     {
+      "id": "steht",
+      "art": "falsch",
+      "name": "Stehen bleiben"
+     }
+    ]
+   }
+  },
+  {
+   "id": "stacks",
+   "name": "Mitspieler wird feindlich",
+   "karten": [
+    "Lst.Ctrl",
+    "Rsdl.Anxty"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "mitte",
+     "ende"
+    ]
+   }
+  },
+  {
+   "id": "kometen",
+   "name": "Rain of Comets",
+   "karten": [
+    "kometen"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": {
+      "variante": "raus"
+     },
+     "heiler": {
+      "variante": "raus"
+     },
+     "licht": {
+      "variante": "raus"
+     }
+    },
+    "schritte": [
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 7500,
+    "zeitachse": {
+     "start": 158000
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Dagda",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "dagda"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "komet_gruppe_vor"
+       },
+       {
+        "t": 1800,
+        "ort": "komet_gruppe_vor"
+       },
+       {
+        "t": 3000,
+        "ort": "komet_gruppe_nach"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "raus"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "komet_0"
+       },
+       {
+        "t": 1500,
+        "ort": "komet_1"
+       },
+       {
+        "t": 2200,
+        "ort": "komet_2"
+       },
+       {
+        "t": 3300,
+        "ort": "komet_3"
+       },
+       {
+        "t": 3800,
+        "ort": "komet_4"
+       }
+      ]
+     },
+     {
+      "id": "du_steht",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q2",
+      "nur_in": [
+       "steht"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "komet_0"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "haelfte",
+      "art": "kegel",
+      "von": 950,
+      "mechanik": "kometen",
+      "ort": "kegel_mitte",
+      "richtung": 224,
+      "bis_wand": true
+     },
+     {
+      "id": "platz",
+      "art": "ziel",
+      "ort": "komet_4",
+      "von": 950,
+      "bis": 3800,
+      "beispiel": true,
+      "nur_in": [
+       "raus"
+      ]
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "an": "du_steht",
+      "von": 5950,
+      "beispiel": true,
+      "nur_in": [
+       "steht"
+      ],
+      "mechanik": "kometen"
+     }
+    ],
+    "schritte": [
+     {
+      "id": "rot",
+      "t": 0,
+      "ansage": "Eine Hälfte wird rot",
+      "text": "Nimm den kurzen Weg an Dagda vorbei.",
+      "befehl": "Lauf auf die freie Hälfte.",
+      "nur_in": [
+       "raus"
+      ],
+      "bild": 1700
+     },
+     {
+      "id": "sicher",
+      "t": 3800,
+      "ansage": "Freie Hälfte",
+      "text": "Mach von hier weiter Schaden.",
+      "befehl": "Bleib dort bei Dagda.",
+      "nur_in": [
+       "raus"
+      ],
+      "bild": 5500
+     },
+     {
+      "id": "steht",
+      "t": 0,
+      "ansage": "Du bleibst im Rot",
+      "text": "Warte nie, bis der Halbkreis voll ist.",
+      "befehl": "Lauf auf die freie Hälfte.",
+      "nur_in": [
+       "steht"
+      ],
+      "bild": 4500
+     },
+     {
+      "id": "einschlag",
+      "t": 5950,
+      "ansage": "Kometen treffen dich",
+      "text": "Merk dir: Du hast fünf Sekunden Zeit.",
+      "befehl": "Lauf nächstes Mal früher los.",
+      "nur_in": [
+       "steht"
+      ],
+      "bild": 6500
+     }
+    ],
+    "varianten": [
+     {
+      "id": "raus",
+      "art": "richtig",
+      "name": "Auf die freie Hälfte"
+     },
+     {
+      "id": "steht",
+      "art": "falsch",
+      "name": "Im Rot bleiben"
+     }
+    ]
+   }
+  },
+  {
+   "id": "planet_crash",
+   "name": "Breakbar: Planet Crash",
+   "karten": [
+    "Planet Crash",
+    "Planet Crash (Land)"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": {
+      "variante": "gebrochen"
+     },
+     "heiler": {
+      "variante": "gebrochen"
+     },
+     "licht": {
+      "variante": "gebrochen"
+     }
+    },
+    "schritte": [
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 8000,
+    "zeitachse": {
+     "start": 204200,
+     "raffung": [
+      {
+       "von": 2000,
+       "bis": 5000,
+       "faktor": 2.2
+      }
+     ]
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Dagda",
+      "breakbar": {
+       "von": 0,
+       "bis": 2640,
+       "beleg": {
+        "quelle": "L3",
+        "satz": "13 Breakbars in 6 Logs: nach 2,9 bis 6,5 s gebrochen, hier 3,4 s."
+       }
+      },
+      "nur_in": [
+       "gebrochen"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "dagda"
+       }
+      ]
+     },
+     {
+      "id": "boss_f",
+      "art": "boss",
+      "text": "Dagda",
+      "breakbar": {
+       "von": 0,
+       "bis": 6400,
+       "ende": 0.45,
+       "beleg": {
+        "quelle": "Q1",
+        "satz": "Elite Insights zeichnet 10 s bis zum Einschlag."
+       }
+      },
+      "nur_in": [
+       "voll"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "dagda"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "quelle": "Q2",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "crash_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q2",
+      "nur_in": [
+       "gebrochen"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "crash_du"
+       }
+      ]
+     },
+     {
+      "id": "du_f",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q2",
+      "nur_in": [
+       "voll"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "crash_du_f"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "gebrochen",
+      "art": "marke",
+      "symbol": "gebrochen",
+      "legende": "Breakbar gebrochen",
+      "an": "boss",
+      "von": 2640,
+      "beispiel": true,
+      "nur_in": [
+       "gebrochen"
+      ],
+      "mechanik": "Planet Crash"
+     },
+     {
+      "id": "einschlag",
+      "art": "kreis",
+      "von": 6400,
+      "mechanik": "Planet Crash (Land)",
+      "ort": "kegel_mitte",
+      "bis_wand": true,
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Elite Insights: Einschlag 10 s nach Beginn."
+      },
+      "nur_in": [
+       "voll"
+      ]
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "an": "du_f",
+      "von": 6400,
+      "beispiel": true,
+      "nur_in": [
+       "voll"
+      ],
+      "mechanik": "Planet Crash (Land)"
+     },
+     {
+      "id": "treffer_g",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "an": "gruppe",
+      "von": 6400,
+      "beispiel": true,
+      "nur_in": [
+       "voll"
+      ],
+      "mechanik": "Planet Crash (Land)"
+     }
+    ],
+    "schritte": [
+     {
+      "id": "cc",
+      "t": 0,
+      "ansage": "Dagda zeigt eine Breakbar",
+      "text": "Nutz Betäuben, Umwerfen oder Wegstoßen.",
+      "befehl": "Setz sofort CC ein.",
+      "nur_in": [
+       "gebrochen"
+      ],
+      "bild": 1300
+     },
+     {
+      "id": "schaden",
+      "t": 2640,
+      "ansage": "Breakbar gebrochen",
+      "text": "Nutz die fünf Sekunden, in denen sie wehrlos ist.",
+      "befehl": "Mach jetzt vollen Schaden.",
+      "nur_in": [
+       "gebrochen"
+      ],
+      "bild": 4500
+     },
+     {
+      "id": "zu_langsam",
+      "t": 0,
+      "ansage": "Zu wenig CC",
+      "text": "Heb dir für diese Breakbar CC auf.",
+      "befehl": "Setz sofort CC ein.",
+      "nur_in": [
+       "voll"
+      ],
+      "bild": 4000
+     },
+     {
+      "id": "trifft",
+      "t": 6400,
+      "ansage": "Planet Crash trifft alle",
+      "text": "Merk dir: Im CM sterben dabei alle.",
+      "befehl": "Heb dir nächstes Mal CC auf.",
+      "nur_in": [
+       "voll"
+      ],
+      "bild": 6800
+     }
+    ],
+    "varianten": [
+     {
+      "id": "gebrochen",
+      "art": "richtig",
+      "name": "Breakbar gebrochen"
+     },
+     {
+      "id": "voll",
+      "art": "falsch",
+      "name": "Zu wenig CC"
+     }
+    ]
+   }
+  },
+  {
+   "id": "aura",
+   "name": "Schild von Dagda lösen (CM)",
+   "karten": [
+    "DemAur.R"
+   ],
+   "modi": [
+    "cm"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "licht": null,
+     "dps": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 11500,
+    "ausschnitt": [
+     -500,
+     300,
+     1120,
+     1560
+    ],
+    "zeitachse": {
+     "start": 9400,
+     "spruenge": [
+      {
+       "bei": 8000,
+       "ms": 14700
+      }
+     ]
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Dagda",
+      "anzeige": [
+       {
+        "art": "stapel",
+        "von": 0,
+        "bis": 4400,
+        "wert": 10,
+        "legende": "Demonic Aura",
+        "beleg": {
+         "quelle": "L3",
+         "satz": "3 CM-Logs: je Treffer 5 von 10 Stacks weg, nach dem letzten 20,0 s Pause."
+        }
+       },
+       {
+        "art": "stapel",
+        "von": 4400,
+        "bis": 5000,
+        "wert": 5,
+        "legende": "Demonic Aura",
+        "beleg": {
+         "quelle": "L3",
+         "satz": "3 CM-Logs: je Treffer 5 von 10 Stacks weg, nach dem letzten 20,0 s Pause."
+        }
+       },
+       {
+        "art": "stapel",
+        "von": 9600,
+        "bis": 11500,
+        "wert": 10,
+        "legende": "Demonic Aura",
+        "beleg": {
+         "quelle": "L3",
+         "satz": "3 CM-Logs: je Treffer 5 von 10 Stacks weg, nach dem letzten 20,0 s Pause."
+        }
+       }
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "dagda_cm"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_cm_anfang"
+       }
+      ]
+     },
+     {
+      "id": "kugel_1",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "weiss",
+      "legende": "Weiße Kugel",
+      "beispiel": true,
+      "quelle": "L3",
+      "bis": 3300,
+      "weg": [
+       {
+        "t": 300,
+        "ort": "dagda_cm"
+       },
+       {
+        "t": 1580,
+        "ort": "kugel_1"
+       }
+      ]
+     },
+     {
+      "id": "kugel_2",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "weiss",
+      "legende": "Weiße Kugel",
+      "beispiel": true,
+      "quelle": "L3",
+      "bis": 2700,
+      "weg": [
+       {
+        "t": 300,
+        "ort": "dagda_cm"
+       },
+       {
+        "t": 1100,
+        "ort": "kugel_2"
+       }
+      ]
+     },
+     {
+      "id": "kugel_3",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "weiss",
+      "legende": "Weiße Kugel",
+      "beispiel": true,
+      "quelle": "L3",
+      "bis": 8000,
+      "weg": [
+       {
+        "t": 1900,
+        "ort": "dagda_cm"
+       },
+       {
+        "t": 2900,
+        "ort": "kugel_3"
+       }
+      ]
+     },
+     {
+      "id": "kugel_4",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "weiss",
+      "legende": "Weiße Kugel",
+      "beispiel": true,
+      "quelle": "L3",
+      "bis": 8000,
+      "weg": [
+       {
+        "t": 1900,
+        "ort": "dagda_cm"
+       },
+       {
+        "t": 3000,
+        "ort": "kugel_4"
+       }
+      ]
+     },
+     {
+      "id": "kugel_neu",
+      "art": "objekt",
+      "von": 8000,
+      "bis": 10000,
+      "symbol": "kugel",
+      "farbe": "weiss",
+      "legende": "Weiße Kugel",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 8000,
+        "ort": "kugel_3"
+       }
+      ]
+     },
+     {
+      "id": "partner",
+      "art": "spieler",
+      "text": "Mitspieler",
+      "legende": "Zweiter Schütze",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_cm_anfang"
+       },
+       {
+        "t": 1400,
+        "ort": "gruppe_cm_anfang"
+       },
+       {
+        "t": 3300,
+        "ort": "kugel_1"
+       },
+       {
+        "t": 4300,
+        "ort": "aura_schuetze_1"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "quelle": "L3",
+      "zeige_weg": true,
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "aura_du"
+       },
+       {
+        "t": 1000,
+        "ort": "aura_du"
+       },
+       {
+        "t": 2600,
+        "ort": "kugel_2"
+       },
+       {
+        "t": 4000,
+        "ort": "kugel_2"
+       },
+       {
+        "t": 4500,
+        "ort": "aura_schuetze_2"
+       },
+       {
+        "t": 8300,
+        "ort": "aura_schuetze_2"
+       },
+       {
+        "t": 9400,
+        "ort": "kugel_3"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "schuss_1",
+      "art": "strahl",
+      "von": 4000,
+      "mechanik": "DemAur.R",
+      "an": "partner",
+      "zu": "boss",
+      "bis": 4500,
+      "breite": 40,
+      "farbe": "weiss",
+      "legende": "Purifying Light",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Log 8Z5C: Treffer bei 13,4 und 13,9 s."
+      }
+     },
+     {
+      "id": "schuss_2",
+      "art": "strahl",
+      "von": 4600,
+      "mechanik": "DemAur.R",
+      "an": "du",
+      "zu": "boss",
+      "bis": 5100,
+      "breite": 40,
+      "farbe": "weiss",
+      "legende": "Purifying Light",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Log 8Z5C: Treffer bei 13,4 und 13,9 s."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "kugeln",
+      "t": 0,
+      "ansage": "Weiße Kugeln fliegen",
+      "text": "Lauf erst los, wenn sie am Boden liegt.",
+      "befehl": "Schau, wo eine Kugel landet.",
+      "bild": 900
+     },
+     {
+      "id": "holen",
+      "t": 1500,
+      "ansage": "Kugel aufheben",
+      "text": "Heb sie auf, dann hast du 15 Sekunden Zeit.",
+      "befehl": "Lauf in eine Kugel.",
+      "bild": 2300
+     },
+     {
+      "id": "schuss",
+      "t": 3700,
+      "ansage": "Zwei Schüsse auf Dagda",
+      "text": "Schieß zu zweit, jeder Treffer löst fünf Stacks.",
+      "befehl": "Drück die Sonderaktion.",
+      "bild": 4750
+     },
+     {
+      "id": "pause",
+      "t": 5500,
+      "ansage": "20 Sekunden ohne Schild",
+      "text": "Nutz deine stärksten Fähigkeiten in dieser Zeit.",
+      "befehl": "Mach vollen Schaden.",
+      "bild": 7000
+     },
+     {
+      "id": "neu",
+      "t": 8000,
+      "ansage": "Der Schild kommt wieder",
+      "text": "Schieß, sobald der Schild wieder da ist.",
+      "befehl": "Heb spät eine neue Kugel auf.",
+      "bild": 9800
+     }
+    ]
+   }
+  },
+  {
+   "id": "zahlen",
+   "name": "Zahlen 1 bis 5 (CM)",
+   "karten": [
+    "Targ.Ord.A",
+    "ChargCons.H"
+   ],
+   "modi": [
+    "cm"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": {
+      "variante": "allein"
+     },
+     "heiler": {
+      "variante": "allein"
+     },
+     "licht": {
+      "variante": "allein"
+     }
+    },
+    "schritte": [
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 14000,
+    "zeitachse": {
+     "start": 150000
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Dagda",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "dagda_cm"
+       }
+      ]
+     },
+     {
+      "id": "nr_1",
+      "art": "spieler",
+      "text": "Zahl 1",
+      "legende": "Spieler mit Zahl",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "zahl_1_0"
+       },
+       {
+        "t": 1500,
+        "ort": "zahl_1_1"
+       },
+       {
+        "t": 3000,
+        "ort": "zahl_1_2"
+       },
+       {
+        "t": 4500,
+        "ort": "zahl_1_3"
+       },
+       {
+        "t": 6670,
+        "ort": "zahl_1_treffer"
+       }
+      ]
+     },
+     {
+      "id": "nr_2",
+      "art": "spieler",
+      "text": "Zahl 2",
+      "legende": "Spieler mit Zahl",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "zahl_2_0"
+       },
+       {
+        "t": 1500,
+        "ort": "zahl_2_1"
+       },
+       {
+        "t": 3000,
+        "ort": "zahl_2_2"
+       },
+       {
+        "t": 4500,
+        "ort": "zahl_2_3"
+       },
+       {
+        "t": 7990,
+        "ort": "zahl_2_treffer"
+       }
+      ]
+     },
+     {
+      "id": "nr_4",
+      "art": "spieler",
+      "text": "Zahl 4",
+      "legende": "Spieler mit Zahl",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "zahl_4_0"
+       },
+       {
+        "t": 1500,
+        "ort": "zahl_4_1"
+       },
+       {
+        "t": 3000,
+        "ort": "zahl_4_2"
+       },
+       {
+        "t": 4500,
+        "ort": "zahl_4_3"
+       },
+       {
+        "t": 10630,
+        "ort": "zahl_4_treffer"
+       }
+      ]
+     },
+     {
+      "id": "nr_5",
+      "art": "spieler",
+      "text": "Zahl 5",
+      "legende": "Spieler mit Zahl",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "zahl_5_0"
+       },
+       {
+        "t": 1500,
+        "ort": "zahl_5_1"
+       },
+       {
+        "t": 3000,
+        "ort": "zahl_5_2"
+       },
+       {
+        "t": 4500,
+        "ort": "zahl_5_3"
+       },
+       {
+        "t": 11950,
+        "ort": "zahl_5_treffer"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "allein"
+      ],
+      "anzeige": [
+       {
+        "art": "ausweichen",
+        "von": 9000,
+        "bis": 9900,
+        "legende": "Ausweichen"
+       }
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "zahl_3_0"
+       },
+       {
+        "t": 1500,
+        "ort": "zahl_3_1"
+       },
+       {
+        "t": 3000,
+        "ort": "zahl_3_2"
+       },
+       {
+        "t": 4500,
+        "ort": "zahl_3_3"
+       },
+       {
+        "t": 9310,
+        "ort": "zahl_3_treffer"
+       }
+      ]
+     },
+     {
+      "id": "nr_3",
+      "art": "spieler",
+      "text": "Zahl 3",
+      "legende": "Spieler mit Zahl",
+      "quelle": "L3",
+      "nur_in": [
+       "dahinter"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "zahl_3_0"
+       },
+       {
+        "t": 1500,
+        "ort": "zahl_3_1"
+       },
+       {
+        "t": 3000,
+        "ort": "zahl_3_2"
+       },
+       {
+        "t": 4500,
+        "ort": "zahl_3_3"
+       },
+       {
+        "t": 9310,
+        "ort": "zahl_3_treffer"
+       }
+      ]
+     },
+     {
+      "id": "du_h",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q4",
+      "nur_in": [
+       "dahinter"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "zahl_hinten_start"
+       },
+       {
+        "t": 500,
+        "ort": "zahl_hinten_start"
+       },
+       {
+        "t": 3300,
+        "ort": "zahl_hinten"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "schuss_1",
+      "art": "strahl",
+      "von": 6670,
+      "mechanik": "ChargCons.H",
+      "ort": "dagda_cm",
+      "nach": "schuss_1"
+     },
+     {
+      "id": "schuss_2",
+      "art": "strahl",
+      "von": 7990,
+      "mechanik": "ChargCons.H",
+      "ort": "dagda_cm",
+      "nach": "schuss_2"
+     },
+     {
+      "id": "schuss_3",
+      "art": "strahl",
+      "von": 9310,
+      "mechanik": "ChargCons.H",
+      "ort": "dagda_cm",
+      "nach": "schuss_3"
+     },
+     {
+      "id": "schuss_4",
+      "art": "strahl",
+      "von": 10630,
+      "mechanik": "ChargCons.H",
+      "ort": "dagda_cm",
+      "nach": "schuss_4"
+     },
+     {
+      "id": "schuss_5",
+      "art": "strahl",
+      "von": 11950,
+      "mechanik": "ChargCons.H",
+      "ort": "dagda_cm",
+      "nach": "schuss_5"
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "an": "du_h",
+      "von": 7000,
+      "beispiel": true,
+      "nur_in": [
+       "dahinter"
+      ],
+      "mechanik": "ChargCons.H"
+     }
+    ],
+    "schritte": [
+     {
+      "id": "zahl",
+      "t": 0,
+      "ansage": "Du hast die Zahl 3",
+      "text": "Stell dich so hin, dass niemand hinter dir steht.",
+      "befehl": "Lauf auf eine freie Seite.",
+      "nur_in": [
+       "allein"
+      ],
+      "bild": 3000
+     },
+     {
+      "id": "reihe",
+      "t": 4800,
+      "ansage": "Dagda schießt der Reihe nach",
+      "text": "Bleib stehen, bis deine Zahl dran ist.",
+      "befehl": "Zähl mit: eins, zwei, dann du.",
+      "nur_in": [
+       "allein"
+      ],
+      "bild": 6950
+     },
+     {
+      "id": "dran",
+      "t": 8600,
+      "ansage": "Zahl 3 ist dran",
+      "text": "Nutz die Ausweichrolle oder einen Block.",
+      "befehl": "Weich zur Seite aus.",
+      "nur_in": [
+       "allein"
+      ],
+      "bild": 9600
+     },
+     {
+      "id": "fertig",
+      "t": 10600,
+      "ansage": "Zahlen 4 und 5",
+      "text": "Geh erst nach dem fünften Schuss zurück.",
+      "befehl": "Bleib noch auf Abstand.",
+      "nur_in": [
+       "allein"
+      ],
+      "bild": 12250
+     },
+     {
+      "id": "dahinter",
+      "t": 0,
+      "ansage": "Du stehst hinter Zahl 1",
+      "text": "Steh nie in einer Linie mit einer Zahl.",
+      "befehl": "Geh aus der Bahn.",
+      "nur_in": [
+       "dahinter"
+      ],
+      "bild": 5000
+     },
+     {
+      "id": "getroffen",
+      "t": 6500,
+      "ansage": "Schuss trifft euch beide",
+      "text": "Merk dir: Der Schuss fliegt bis zum Rand.",
+      "befehl": "Halt Abstand zu jeder Zahl.",
+      "nur_in": [
+       "dahinter"
+      ],
+      "bild": 7100
+     }
+    ],
+    "varianten": [
+     {
+      "id": "allein",
+      "art": "richtig",
+      "name": "Allein stehen"
+     },
+     {
+      "id": "dahinter",
+      "art": "falsch",
+      "name": "In der Schussbahn"
+     }
+    ]
+   }
+  },
+  {
+   "id": "greens",
+   "name": "Zwei Greens (CM)",
+   "karten": [
+    "Shar.Des.T"
+   ],
+   "modi": [
+    "cm"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 8500,
+    "zeitachse": {
+     "start": 130000
+    },
+    "ausschnitt": [
+     -150,
+     500,
+     850,
+     1500
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Dagda",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "dagda_cm"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "green_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "traeger_1",
+      "art": "spieler",
+      "legende": "Spieler mit Green",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "green_1"
+       }
+      ]
+     },
+     {
+      "id": "traeger_2",
+      "art": "spieler",
+      "legende": "Spieler mit Green",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "green_2"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q4",
+      "zeige_weg": true,
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "green_du_start"
+       },
+       {
+        "t": 400,
+        "ort": "green_du_start"
+       },
+       {
+        "t": 2600,
+        "ort": "green_du"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "green_1",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "Shar.Des.T",
+      "an": "traeger_1"
+     },
+     {
+      "id": "green_2",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "Shar.Des.T",
+      "an": "traeger_2",
+      "anzahl": "keine"
+     },
+     {
+      "id": "platz",
+      "art": "ziel",
+      "ort": "green_du",
+      "von": 0,
+      "bis": 2600,
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "hin",
+      "t": 0,
+      "ansage": "Zwei Greens",
+      "text": "Stell dich mit allen in beide Greens.",
+      "befehl": "Lauf zur Gruppe.",
+      "bild": 1300
+     },
+     {
+      "id": "stehen",
+      "t": 2600,
+      "ansage": "Alle in beiden Greens",
+      "text": "Zähl nicht nach: Mehr als drei sind kein Problem.",
+      "befehl": "Bleib stehen, bis sie ablaufen.",
+      "bild": 5500
+     },
+     {
+      "id": "fertig",
+      "t": 6520,
+      "ansage": "Geschafft",
+      "text": "Bleib danach bei Dagda.",
+      "befehl": "Mach weiter Schaden.",
+      "bild": 7500
+     }
+    ]
+   }
+  },
+  {
+   "id": "rand",
+   "name": "Kreise am Rand (CM)",
+   "karten": [
+    "randkreise"
+   ],
+   "modi": [
+    "cm"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 10500,
+    "zeitachse": {
+     "start": 140200
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Dagda",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "dagda_cm"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "quelle": "L2",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_2_cm"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q4",
+      "zeige_weg": true,
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rand_du_start"
+       },
+       {
+        "t": 300,
+        "ort": "rand_du_start"
+       },
+       {
+        "t": 2800,
+        "ort": "rand_du"
+       },
+       {
+        "t": 6300,
+        "ort": "rand_du"
+       },
+       {
+        "t": 10200,
+        "ort": "rand_raus"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "warnung_1",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "randkreise",
+      "ort": "rand_1",
+      "bis": 3000,
+      "farbe": "orange",
+      "legende": "Warnung",
+      "boden": "warnung",
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Drei Sekunden orange Warnung, erst danach macht der Kreis Schaden."
+      }
+     },
+     {
+      "id": "warnung_2",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "randkreise",
+      "ort": "rand_2",
+      "bis": 3000,
+      "farbe": "orange",
+      "legende": "Warnung",
+      "boden": "warnung",
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Drei Sekunden orange Warnung, erst danach macht der Kreis Schaden."
+      }
+     },
+     {
+      "id": "warnung_3",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "randkreise",
+      "ort": "rand_3",
+      "bis": 3000,
+      "farbe": "orange",
+      "legende": "Warnung",
+      "boden": "warnung",
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Drei Sekunden orange Warnung, erst danach macht der Kreis Schaden."
+      }
+     },
+     {
+      "id": "warnung_4",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "randkreise",
+      "ort": "rand_4",
+      "bis": 3000,
+      "farbe": "orange",
+      "legende": "Warnung",
+      "boden": "warnung",
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Drei Sekunden orange Warnung, erst danach macht der Kreis Schaden."
+      }
+     },
+     {
+      "id": "warnung_5",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "randkreise",
+      "ort": "rand_5",
+      "bis": 3000,
+      "farbe": "orange",
+      "legende": "Warnung",
+      "boden": "warnung",
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Drei Sekunden orange Warnung, erst danach macht der Kreis Schaden."
+      }
+     },
+     {
+      "id": "warnung_6",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "randkreise",
+      "ort": "rand_6",
+      "bis": 3000,
+      "farbe": "orange",
+      "legende": "Warnung",
+      "boden": "warnung",
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Drei Sekunden orange Warnung, erst danach macht der Kreis Schaden."
+      }
+     },
+     {
+      "id": "warnung_7",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "randkreise",
+      "ort": "rand_7",
+      "bis": 3000,
+      "farbe": "orange",
+      "legende": "Warnung",
+      "boden": "warnung",
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Drei Sekunden orange Warnung, erst danach macht der Kreis Schaden."
+      }
+     },
+     {
+      "id": "warnung_8",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "randkreise",
+      "ort": "rand_8",
+      "bis": 3000,
+      "farbe": "orange",
+      "legende": "Warnung",
+      "boden": "warnung",
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Drei Sekunden orange Warnung, erst danach macht der Kreis Schaden."
+      }
+     },
+     {
+      "id": "kreis_1",
+      "art": "kreis",
+      "von": 3000,
+      "mechanik": "randkreise",
+      "ort": "rand_1"
+     },
+     {
+      "id": "kreis_2",
+      "art": "kreis",
+      "von": 3000,
+      "mechanik": "randkreise",
+      "ort": "rand_2"
+     },
+     {
+      "id": "kreis_3",
+      "art": "kreis",
+      "von": 3000,
+      "mechanik": "randkreise",
+      "ort": "rand_3"
+     },
+     {
+      "id": "kreis_4",
+      "art": "kreis",
+      "von": 3000,
+      "mechanik": "randkreise",
+      "ort": "rand_4"
+     },
+     {
+      "id": "kreis_5",
+      "art": "kreis",
+      "von": 3000,
+      "mechanik": "randkreise",
+      "ort": "rand_5"
+     },
+     {
+      "id": "kreis_6",
+      "art": "kreis",
+      "von": 3000,
+      "mechanik": "randkreise",
+      "ort": "rand_6"
+     },
+     {
+      "id": "kreis_7",
+      "art": "kreis",
+      "von": 3000,
+      "mechanik": "randkreise",
+      "ort": "rand_7"
+     },
+     {
+      "id": "kreis_8",
+      "art": "kreis",
+      "von": 3000,
+      "mechanik": "randkreise",
+      "ort": "rand_8"
+     },
+     {
+      "id": "platz",
+      "art": "ziel",
+      "ort": "rand_du",
+      "von": 0,
+      "bis": 2800,
+      "beispiel": true
+     },
+     {
+      "id": "platz_2",
+      "art": "ziel",
+      "ort": "rand_raus",
+      "von": 6000,
+      "bis": 10200,
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "warnung",
+      "t": 0,
+      "ansage": "Acht Kreise am Rand",
+      "text": "Geh nach innen, solange die Kreise orange sind.",
+      "befehl": "Lauf zur Mitte.",
+      "bild": 1400
+     },
+     {
+      "id": "innen",
+      "t": 3000,
+      "ansage": "20 Sekunden Schaden am Rand",
+      "text": "Steh in keinem roten Kreis, er gibt dir Stacks.",
+      "befehl": "Bleib innen bei Dagda.",
+      "bild": 5000
+     },
+     {
+      "id": "luecken",
+      "t": 6000,
+      "ansage": "Musst du raus?",
+      "text": "Nutz die schmalen Lücken zwischen zwei Kreisen.",
+      "befehl": "Geh durch eine Lücke.",
+      "bild": 8300
+     }
+    ]
+   }
+  },
+  {
+   "id": "feast_cm",
+   "name": "Fünf Soul Feasts (CM)",
+   "karten": [
+    "feast_cm"
+   ],
+   "modi": [
+    "cm"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "split",
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 13500,
+    "zeitachse": {
+     "start": 80500
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Dagda",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "dagda_cm"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "quelle": "L3",
+      "zeige_weg": true,
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "feastcm_ziel_0"
+       },
+       {
+        "t": 1000,
+        "ort": "feastcm_ziel_1"
+       },
+       {
+        "t": 2000,
+        "ort": "feastcm_ziel_2"
+       },
+       {
+        "t": 3000,
+        "ort": "feastcm_ziel_3"
+       },
+       {
+        "t": 4000,
+        "ort": "feastcm_ziel_4"
+       },
+       {
+        "t": 5000,
+        "ort": "feastcm_ziel_5"
+       },
+       {
+        "t": 6000,
+        "ort": "feastcm_ziel_6"
+       },
+       {
+        "t": 7000,
+        "ort": "feastcm_ziel_7"
+       },
+       {
+        "t": 8000,
+        "ort": "feastcm_ziel_8"
+       },
+       {
+        "t": 9000,
+        "ort": "feastcm_ziel_9"
+       },
+       {
+        "t": 10000,
+        "ort": "feastcm_ziel_10"
+       },
+       {
+        "t": 11000,
+        "ort": "feastcm_ziel_11"
+       },
+       {
+        "t": 12000,
+        "ort": "feastcm_ziel_12"
+       },
+       {
+        "t": 13000,
+        "ort": "feastcm_ziel_13"
+       },
+       {
+        "t": 13500,
+        "ort": "feastcm_ziel_14"
+       }
+      ]
+     },
+     {
+      "id": "feast_1",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "lila",
+      "legende": "Soul Feast",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "feastcm_1_start"
+       },
+       {
+        "t": 9000,
+        "ort": "feastcm_1_start"
+       },
+       {
+        "t": 11000,
+        "ort": "feastcm_1_11"
+       },
+       {
+        "t": 13000,
+        "ort": "feastcm_1_13"
+       }
+      ]
+     },
+     {
+      "id": "feast_2",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "lila",
+      "legende": "Soul Feast",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 1600,
+        "ort": "feastcm_2_start"
+       },
+       {
+        "t": 9000,
+        "ort": "feastcm_2_start"
+       },
+       {
+        "t": 11000,
+        "ort": "feastcm_2_11"
+       },
+       {
+        "t": 13000,
+        "ort": "feastcm_2_13"
+       }
+      ]
+     },
+     {
+      "id": "feast_3",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "lila",
+      "legende": "Soul Feast",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 3100,
+        "ort": "feastcm_3_start"
+       },
+       {
+        "t": 9000,
+        "ort": "feastcm_3_start"
+       },
+       {
+        "t": 11000,
+        "ort": "feastcm_3_11"
+       },
+       {
+        "t": 13000,
+        "ort": "feastcm_3_13"
+       }
+      ]
+     },
+     {
+      "id": "feast_4",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "lila",
+      "legende": "Soul Feast",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 4600,
+        "ort": "feastcm_4_start"
+       },
+       {
+        "t": 9000,
+        "ort": "feastcm_4_start"
+       },
+       {
+        "t": 11000,
+        "ort": "feastcm_4_11"
+       },
+       {
+        "t": 13000,
+        "ort": "feastcm_4_13"
+       }
+      ]
+     },
+     {
+      "id": "feast_5",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "lila",
+      "legende": "Soul Feast",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 6100,
+        "ort": "feastcm_5_start"
+       },
+       {
+        "t": 9000,
+        "ort": "feastcm_5_start"
+       },
+       {
+        "t": 11000,
+        "ort": "feastcm_5_11"
+       },
+       {
+        "t": 13000,
+        "ort": "feastcm_5_13"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "feld_1",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "feast_cm",
+      "an": "feast_1"
+     },
+     {
+      "id": "feld_2",
+      "art": "kreis",
+      "von": 1600,
+      "mechanik": "feast_cm",
+      "an": "feast_2"
+     },
+     {
+      "id": "feld_3",
+      "art": "kreis",
+      "von": 3100,
+      "mechanik": "feast_cm",
+      "an": "feast_3"
+     },
+     {
+      "id": "feld_4",
+      "art": "kreis",
+      "von": 4600,
+      "mechanik": "feast_cm",
+      "an": "feast_4"
+     },
+     {
+      "id": "feld_5",
+      "art": "kreis",
+      "von": 6100,
+      "mechanik": "feast_cm",
+      "an": "feast_5"
+     }
+    ],
+    "schritte": [
+     {
+      "id": "erstes",
+      "t": 0,
+      "ansage": "Das erste erscheint",
+      "text": "Bleib nicht stehen, vier weitere folgen.",
+      "befehl": "Lauf am Rand entlang los.",
+      "bild": 2500
+     },
+     {
+      "id": "linie",
+      "t": 2700,
+      "ansage": "Alle 1,5 Sekunden eins",
+      "text": "Zieh sie weg von der Gruppe und von Dagda.",
+      "befehl": "Lauf in einer Linie weiter.",
+      "bild": 6600
+     },
+     {
+      "id": "folgen",
+      "t": 8500,
+      "ansage": "Jetzt folgen sie dir",
+      "text": "Dreh nicht um, sie sind dicht hinter dir.",
+      "befehl": "Lauf weiter, bis alle weg sind.",
+      "bild": 11500
+     }
+    ]
+   }
+  },
+  {
+   "id": "split_cm",
+   "name": "Split im CM: ein Platz",
+   "karten": [
+    "champion"
+   ],
+   "modi": [
+    "cm"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "split"
+    ]
+   },
+   "szene": {
+    "dauer": 12000,
+    "zeitachse": {
+     "start": 77500
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Dagda",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "dagda_cm"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "von": 3400,
+      "quelle": "Q4",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 3400,
+        "ort": "split_cm_platz"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q4",
+      "zeige_weg": true,
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "split_cm_du0"
+       },
+       {
+        "t": 1400,
+        "ort": "split_cm_du0"
+       },
+       {
+        "t": 3400,
+        "ort": "split_cm_du1",
+        "art": "stoss"
+       },
+       {
+        "t": 4600,
+        "ort": "split_cm_du2"
+       }
+      ]
+     },
+     {
+      "id": "gegner_1",
+      "art": "add",
+      "legende": "The Tormented",
+      "silhouette": "geist",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "split_cm_t1_0"
+       },
+       {
+        "t": 3000,
+        "ort": "split_cm_t1_1"
+       },
+       {
+        "t": 4500,
+        "ort": "split_cm_t1_2"
+       },
+       {
+        "t": 6000,
+        "ort": "split_cm_t1_3"
+       }
+      ]
+     },
+     {
+      "id": "gegner_2",
+      "art": "add",
+      "legende": "The Tormented",
+      "silhouette": "geist",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "split_cm_t2_0"
+       },
+       {
+        "t": 3000,
+        "ort": "split_cm_t2_1"
+       },
+       {
+        "t": 4500,
+        "ort": "split_cm_t2_2"
+       },
+       {
+        "t": 6000,
+        "ort": "split_cm_t2_3"
+       }
+      ]
+     },
+     {
+      "id": "gegner_3",
+      "art": "add",
+      "legende": "The Tormented",
+      "silhouette": "geist",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "split_cm_t3_0"
+       },
+       {
+        "t": 3000,
+        "ort": "split_cm_t3_1"
+       },
+       {
+        "t": 4500,
+        "ort": "split_cm_t3_2"
+       },
+       {
+        "t": 6000,
+        "ort": "split_cm_t3_3"
+       }
+      ]
+     },
+     {
+      "id": "gegner_4",
+      "art": "add",
+      "legende": "The Tormented",
+      "silhouette": "geist",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "split_cm_t4_0"
+       },
+       {
+        "t": 3000,
+        "ort": "split_cm_t4_1"
+       },
+       {
+        "t": 4500,
+        "ort": "split_cm_t4_2"
+       },
+       {
+        "t": 6000,
+        "ort": "split_cm_t4_3"
+       },
+       {
+        "t": 7500,
+        "ort": "split_cm_t4_4"
+       },
+       {
+        "t": 9000,
+        "ort": "split_cm_t4_5"
+       },
+       {
+        "t": 10500,
+        "ort": "split_cm_t4_6"
+       },
+       {
+        "t": 11900,
+        "ort": "split_cm_t4_7"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "mitte_rot",
+      "art": "kreis",
+      "von": 2000,
+      "mechanik": "rote_mitte",
+      "ort": "kegel_mitte_cm",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Rot wird sie nach den Kegeln, bis der letzte Gegner tot ist."
+      }
+     },
+     {
+      "id": "kegel_1",
+      "art": "kegel",
+      "von": 0,
+      "mechanik": "Dmn.Blst.H",
+      "ort": "kegel_mitte_cm",
+      "richtung": 346.5,
+      "bis_wand": true
+     },
+     {
+      "id": "kegel_2",
+      "art": "kegel",
+      "von": 0,
+      "mechanik": "Dmn.Blst.H",
+      "ort": "kegel_mitte_cm",
+      "richtung": 31.5,
+      "bis_wand": true
+     },
+     {
+      "id": "kegel_3",
+      "art": "kegel",
+      "von": 0,
+      "mechanik": "Dmn.Blst.H",
+      "ort": "kegel_mitte_cm",
+      "richtung": 76.5,
+      "bis_wand": true
+     },
+     {
+      "id": "kegel_4",
+      "art": "kegel",
+      "von": 0,
+      "mechanik": "Dmn.Blst.H",
+      "ort": "kegel_mitte_cm",
+      "richtung": 121.5,
+      "bis_wand": true
+     },
+     {
+      "id": "kegel_5",
+      "art": "kegel",
+      "von": 0,
+      "mechanik": "Dmn.Blst.H",
+      "ort": "kegel_mitte_cm",
+      "richtung": 166.5,
+      "bis_wand": true
+     },
+     {
+      "id": "kegel_6",
+      "art": "kegel",
+      "von": 0,
+      "mechanik": "Dmn.Blst.H",
+      "ort": "kegel_mitte_cm",
+      "richtung": 211.5,
+      "bis_wand": true
+     },
+     {
+      "id": "kegel_7",
+      "art": "kegel",
+      "von": 0,
+      "mechanik": "Dmn.Blst.H",
+      "ort": "kegel_mitte_cm",
+      "richtung": 256.5,
+      "bis_wand": true
+     },
+     {
+      "id": "kegel_8",
+      "art": "kegel",
+      "von": 0,
+      "mechanik": "Dmn.Blst.H",
+      "ort": "kegel_mitte_cm",
+      "richtung": 301.5,
+      "bis_wand": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "raus",
+      "t": 0,
+      "ansage": "Alle auf eine Seite",
+      "text": "Such eine Lücke auf der Seite, die der Lead ansagt.",
+      "befehl": "Lass dich zum Sammelplatz stoßen.",
+      "bild": 1700
+     },
+     {
+      "id": "ziehen",
+      "t": 3400,
+      "ansage": "Vier Gegner kommen",
+      "text": "Bleib eng zusammen, dann trefft ihr alle zugleich.",
+      "befehl": "Zieh deinen Gegner zur Gruppe.",
+      "bild": 5800
+     },
+     {
+      "id": "cc",
+      "t": 7000,
+      "ansage": "Phantome brauchen CC",
+      "text": "Setz CC ein, normaler Schaden tötet sie nicht.",
+      "befehl": "Gib CC auf die Phantome.",
+      "bild": 9500
+     }
+    ]
+   }
+  }
+ ],
+ "ohne_szene": []
+}

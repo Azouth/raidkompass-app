@@ -1,0 +1,134 @@
+/* Reiter "Raid-Builds" (seiten/builds.js) und teile/build_*.js; Praefix bd-. Farben und Groessen nur aus
+   theme.css. Die Zeilen des Abgleichs nutzen die von "Mein Charakter" (ch-aus-*, charakter.css). */
+
+/* Einstieg und Klassenseite */
+.bd-kopf { display: flex; gap: 18px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin: 0 0 16px; }
+.bd-kopf p { margin: 0; }
+.bd-kopf .klein { color: var(--text-gedaempft); font-size: 14px; margin-top: 4px; }
+.bd-satz { margin: 0 0 16px; }
+.bd-klassen { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin-bottom: var(--abstand); }
+.bd-klasse {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  align-items: center;
+  column-gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-kachel);
+  background: var(--karte-stufe);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.bd-klasse:hover { background: var(--flaeche-leicht-hover); border-color: var(--hover-rand); }
+.bd-klasse-text { display: grid; min-width: 0; gap: 2px; overflow-wrap: anywhere; }
+.bd-klasse.ohne-bild { grid-template-columns: 1fr; }
+.bd-klasse .klein { color: var(--text-gedaempft); font-size: 14px; }
+.bd-klasse-name { font-weight: 600; font-size: 16px; }
+.bd-symbol { width: 40px; height: 40px; }
+.bd-leer { display: inline-block; }
+.bd-antworten { margin-bottom: 0; }
+.bd-rollen > summary, .bd-sonder > summary, .bd-fein > summary, .bd-falls > summary {
+  cursor: pointer;
+  width: max-content;
+  max-width: 100%;
+  font-weight: 600;
+}
+.bd-rollen > p { margin: 12px 0; }
+.bd-rollen-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.bd-rolle { display: grid; grid-template-columns: 170px 1fr; gap: 12px; align-items: baseline; }
+.bd-rolle .pill { justify-self: start; }
+.bd-zurueck { margin: 0 0 12px; }
+.bd-liste { display: grid; gap: 8px; }
+.bd-sonder .bd-liste { margin-top: 12px; }
+.bd-zeile {
+  display: grid;
+  /* Die Pills duerfen umbrechen, damit der Name im kleinen Fenster nicht zerquetscht wird. */
+  grid-template-columns: minmax(200px, 1fr) minmax(0, max-content) auto;
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-klein);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.bd-zeile:hover { background: var(--flaeche-leicht-hover); border-color: var(--hover-rand); }
+.bd-zeile:hover .bd-name { color: var(--akzent-hell); }
+.bd-klasse:focus-visible, .bd-zeile:focus-visible { outline: 2px solid var(--akzent-hell); outline-offset: 2px; }
+.bd-name-teil { display: grid; gap: 2px; }
+.bd-name-teil .klein { color: var(--text-gedaempft); font-size: 14px; }
+.bd-name { font-weight: 600; }
+.bd-pfeil { color: var(--text-gedaempft); font-size: 26px; line-height: 1; }
+.bd-marken { display: flex; flex-wrap: wrap; gap: 6px; }
+.bd-zeile .bd-marken { justify-content: flex-end; }
+.bd-gruende { margin: 14px 0; padding-left: 22px; line-height: 1.6; }
+
+/* Kopf der Build-Seite */
+.bd-rolle-satz { margin: 12px 0 0; }
+.bd-stand { margin: 10px 0 0; color: var(--text-gedaempft); font-size: 14px; }
+.bd-banner { margin: 12px 0 0; }
+.bd-reiter { margin: 16px 0; }
+.bd-lizenz, .ch-arenanet { font-size: 14px; }
+.bd-lizenz { color: var(--text-gedaempft); }
+
+/* Unterreiter Build; Titel mit Fachwort ("Linien ? und Traits ?") als Fliesstext statt Flex-Reihe. */
+.bd-teil .karte-titel { display: block; }
+.bd-linien { display: grid; gap: 14px; }
+.bd-linie { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 14px; align-items: center; }
+/* Lange Namen duerfen eine neue Zeile anfangen, auch ohne Trennwoerterbuch im Browser. */
+.bd-traits, .bd-skills { display: flex; flex-wrap: wrap; gap: 12px; }
+.bd-traits { align-items: center; }
+.bd-teil-eintrag { display: flex; gap: 10px; align-items: center; min-width: 0; }
+.bd-trait, .bd-skill { flex: 1 1 170px; min-width: min-content; max-width: 100%; }
+.bd-teil-eintrag > span { display: grid; min-width: 0; }
+/* Lange deutsche Namen ("Drachenschlund") trennen, statt mitten im Wort umzubrechen. */
+.bd-teil-name { overflow-wrap: break-word; hyphens: auto; }
+.bd-spez .bd-teil-name { font-weight: 600; }
+.bd-icon { width: 36px; height: 36px; flex: none; border-radius: 4px; }
+.bd-spez .bd-icon { width: 44px; height: 44px; }
+.bd-skills { align-items: start; }
+.bd-waffen-titel { margin: 18px 0 8px; }
+.bd-chatcode-teil { margin-top: 18px; }
+.bd-chatcode-teil > p { margin: 0 0 8px; }
+.bd-chatcode-reihe { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.bd-chatcode { font-family: var(--schrift-mono); font-size: 14px; overflow-wrap: anywhere; flex: 1 1 260px; min-width: 0; }
+.bd-meldung { margin: 8px 0 0; min-height: 1em; }
+.bd-aus { display: grid; gap: 12px; }
+.bd-aus-zeile { display: grid; grid-template-columns: 200px 1fr; gap: 14px; align-items: center; }
+.bd-aus-inhalt { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.bd-werte { display: grid; }
+.bd-werte .klein, .bd-aus-inhalt > .klein { color: var(--text-gedaempft); font-size: 14px; }
+.bd-fein, .bd-essen { margin-top: 16px; }
+.bd-fein .bd-aus-zeile { margin-top: 12px; }
+.bd-essen > p { margin: 0 0 8px; }
+
+/* Unterreiter Mit meinem Charakter */
+.bd-steuer .klein { margin: 12px 0 0; color: var(--text-gedaempft); font-size: 14px; }
+.bd-bereit { font-weight: 600; font-size: 18px; margin: 0 0 14px; }
+.bd-bereit[data-bereit="ja"] .zeichen { color: var(--gruen); }
+.bd-bereit[data-bereit="fast"] .zeichen { color: var(--akzent-hell); }
+.bd-bereit[data-bereit="nein"] .zeichen { color: var(--rot); }
+.bd-kacheln { margin-bottom: var(--abstand); }
+.bd-kosten { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+.bd-nicht-geprueft { margin: 0 0 12px; color: var(--text-gedaempft); font-size: 14px; }
+.bd-rechte, .bd-andere-spez { margin: 0 0 14px; }
+.bd-fundorte { margin: 6px 0 0; padding-left: 22px; line-height: 1.6; }
+.bd-falls { margin-top: 12px; }
+.bd-passt > summary { cursor: pointer; width: max-content; max-width: 100%; color: var(--text-gedaempft); }
+.bd-passt > .stapel { margin-top: var(--abstand-kacheln); }
+.bd-falls > :not(summary) { margin-top: 12px; }
+
+/* Unterreiter Spielen und ueben */
+.bd-spielen { margin-bottom: 16px; }
+.bd-bestwert { margin: 12px 0 0; color: var(--text-gedaempft); font-size: 14px; }
+
+/* Kleines Fenster: Beschriftung ueber dem Inhalt statt daneben, damit nichts quer rollt. */
+@media (max-width: 1100px) {
+  .bd-linie, .bd-aus-zeile, .bd-rolle { grid-template-columns: 1fr; gap: 8px; }
+}

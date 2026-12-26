@@ -1,0 +1,27 @@
+{
+ "hinweis": "Boons und Zustaende, die man am Test-Golem setzt. Kennung wie in Elite Insights, englischer Name wie an der Arena-Konsole und im Schritt der Uebung (api: Name in der offiziellen API, wo er abweicht); deutsche Namen und Symbole holt werkzeuge/boon_liste.py aus der offiziellen API und schreibt sie in uebungen/test-golem.json.",
+ "boons": [
+  {"id": 740, "name": "Might", "stapel": 25},
+  {"id": 725, "name": "Fury"},
+  {"id": 1187, "name": "Quickness"},
+  {"id": 30328, "name": "Alacrity"},
+  {"id": 717, "name": "Protection"},
+  {"id": 873, "name": "Resolution"},
+  {"id": 743, "name": "Aegis"},
+  {"id": 718, "name": "Regeneration"},
+  {"id": 719, "name": "Swiftness"},
+  {"id": 726, "name": "Vigor"}
+ ],
+ "zustaende": [
+  {"id": 738, "name": "Vulnerability", "stapel": 25},
+  {"id": 742, "name": "Weakness"},
+  {"id": 736, "name": "Bleeding"},
+  {"id": 737, "name": "Burning"},
+  {"id": 861, "name": "Confusion"},
+  {"id": 723, "name": "Poison", "api": "Poisoned"},
+  {"id": 19426, "name": "Torment"},
+  {"id": 722, "name": "Chill", "api": "Chilled"},
+  {"id": 721, "name": "Cripple", "api": "Crippled"},
+  {"id": 26766, "name": "Slow"}
+ ]
+}

@@ -1,0 +1,304 @@
+{
+ "id": "thief-specter-scepter-alac",
+ "klasse": "Thief",
+ "spezialisierung": "Specter",
+ "anzeige_name": "Alacrity Specter",
+ "rolle": "alac_dps",
+ "nur_bosse": [],
+ "einsteiger": false,
+ "empfohlen": false,
+ "schwierigkeit": 2,
+ "leicht": "einfache_rotation",
+ "chatcode": "[&DQUcGyw3RzWFAAAALwEAAAYbAAALAQAAKAAAAAAAAAAAAAAAAAAAAAAAAAADVgAvAAkBAA==]",
+ "build": {
+  "spez": [
+   {
+    "id": 28,
+    "wahl": [
+     3,
+     2,
+     1
+    ],
+    "traits": [
+     1164,
+     1292,
+     1291
+    ]
+   },
+   {
+    "id": 44,
+    "wahl": [
+     3,
+     1,
+     3
+    ],
+    "traits": [
+     1163,
+     1277,
+     1706
+    ]
+   },
+   {
+    "id": 71,
+    "wahl": [
+     1,
+     1,
+     3
+    ],
+    "traits": [
+     2284,
+     2290,
+     2289
+    ]
+   }
+  ],
+  "heal": 13050,
+  "utilities": [
+   13037,
+   63276,
+   13026
+  ],
+  "elite": 13082,
+  "legenden": [],
+  "tiere": [],
+  "waffen": [
+   {
+    "satz": 1,
+    "haupt": "Scepter",
+    "neben": "Dagger"
+   },
+   {
+    "satz": 2,
+    "haupt": "Spear",
+    "neben": null
+   }
+  ]
+ },
+ "pflicht": {
+  "traits": [],
+  "skills": [],
+  "waffen": []
+ },
+ "alternativen": {},
+ "ausruestung": {
+  "werte": [
+   {
+    "plaetze": [
+     "Helm",
+     "Shoulders",
+     "Coat",
+     "Gloves",
+     "Leggings",
+     "Boots",
+     "Accessory1",
+     "Accessory2",
+     "WeaponA2"
+    ],
+    "erlaubt": [
+     1694
+    ]
+   },
+   {
+    "plaetze": [
+     "Backpack",
+     "Amulet",
+     "Ring1",
+     "Ring2",
+     "WeaponA1",
+     "WeaponB1",
+     "WeaponB2"
+    ],
+    "erlaubt": [
+     1268
+    ]
+   }
+  ],
+  "rune": [
+   67339
+  ],
+  "sigille": [
+   {
+    "satz": 1,
+    "erlaubt": [
+     24609,
+     44944
+    ]
+   },
+   {
+    "satz": 2,
+    "erlaubt": [
+     48911,
+     24639
+    ]
+   }
+  ],
+  "relikt": [
+   100153
+  ],
+  "infusionen": [
+   39619
+  ],
+  "essen": [
+   95942
+  ],
+  "verbrauch": [
+   43449
+  ]
+ },
+ "anzeige": {
+  "item:100153": {
+   "name": "Relikt des Fraktals",
+   "icon": "https://render.guildwars2.com/file/B2D409644147BF18935A95A52505ABCB9EECE142/3122351.png"
+  },
+  "item:24609": {
+   "name": "Überlegenes Sigill der Verdammnis",
+   "icon": "https://render.guildwars2.com/file/6CE4D1D6E5392C4CC8BACA595E3393EBF208BEED/220686.png"
+  },
+  "item:24639": {
+   "name": "Überlegenes Sigill der Lähmung",
+   "icon": "https://render.guildwars2.com/file/0C1378BB6AADCB1C157332776C3476EBC66CD2DA/220665.png"
+  },
+  "item:39619": {
+   "name": "Unheilvolle +5 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/110F6F3CCE9129BEA23E0D44754630BCECC90838/511850.png"
+  },
+  "item:43449": {
+   "name": "Wirkungsvoller Meister-Abstimmkristall",
+   "icon": "https://render.guildwars2.com/file/071410D26DC8480BA014C84A05EC7BE4DA0FDA5A/219373.png"
+  },
+  "item:44944": {
+   "name": "Überlegenes Sigill der Explosion",
+   "icon": "https://render.guildwars2.com/file/7ABFCEDF80329157F734FD56B293765D9B940FAD/619703.png"
+  },
+  "item:48911": {
+   "name": "Überlegenes Sigill der Pein",
+   "icon": "https://render.guildwars2.com/file/E42EB6198022E5B4D71C5EE41465DD4EB84A0465/665778.png"
+  },
+  "item:67339": {
+   "name": "Überlegene Rune des Fallenstellers",
+   "icon": "https://render.guildwars2.com/file/4A322301EDD61898193B9B94A0A6A1F1DC06BF24/866844.png"
+  },
+  "item:95942": {
+   "name": "Fleischiger Spargelspieß",
+   "icon": "https://render.guildwars2.com/file/A4D8E658C8D547E0F7602458D00BCADADC62EDFE/2594837.png"
+  },
+  "skill:13026": {
+   "name": "\"Tausend Nadeln\" vorbereiten",
+   "icon": "https://render.guildwars2.com/file/F0A856B0596935DC9BF4FBCA95069D75264B5570/2175070.png"
+  },
+  "skill:13037": {
+   "name": "Spinnengift",
+   "icon": "https://render.guildwars2.com/file/39320C2D4AED963861F4540F59AEBB5E05AD2E1C/103513.png"
+  },
+  "skill:13050": {
+   "name": "Siegel der Bosheit",
+   "icon": "https://render.guildwars2.com/file/D6640348CA7573A86818B9B4B00F0C0CC2FF5FDF/104077.png"
+  },
+  "skill:13082": {
+   "name": "Diebesgilde",
+   "icon": "https://render.guildwars2.com/file/C314B19D687453E02BC5B5BB4137903A12267AF1/104093.png"
+  },
+  "skill:63276": {
+   "name": "Brunnen des Kummers",
+   "icon": "https://render.guildwars2.com/file/494191F4140194C74A1AC0CCF137710290364CA7/2503755.png"
+  },
+  "spez:28": {
+   "name": "Tödliche Künste",
+   "icon": "https://render.guildwars2.com/file/38F6FA9A5D04CEC605AF6E5D994119281A38A9FA/1012026.png"
+  },
+  "spez:44": {
+   "name": "Betrugskunst",
+   "icon": "https://render.guildwars2.com/file/06BF06CDA7150617C5E075265C1E2F15E84B3D64/1012028.png"
+  },
+  "spez:71": {
+   "name": "Phantom",
+   "icon": "https://render.guildwars2.com/file/E915E494C64037C93AB53FB6F2D414B468DBCA48/2503610.png"
+  },
+  "trait:1163": {
+   "name": "Kitzel des Verbrechens",
+   "icon": "https://render.guildwars2.com/file/74C7DDBF73251A15033273763B352B50C8E659A4/1012764.png"
+  },
+  "trait:1164": {
+   "name": "Tödliche Ambition",
+   "icon": "https://render.guildwars2.com/file/27C24EB60E92A72709149FBB42F6FBC8185D3B45/2175052.png"
+  },
+  "trait:1277": {
+   "name": "Ertragreicher Diebstahl",
+   "icon": "https://render.guildwars2.com/file/C1D1E47EA4F66866ECE25FAF5359F54DBC2140B3/1012765.png"
+  },
+  "trait:1291": {
+   "name": "Wirkungsvolles Gift",
+   "icon": "https://render.guildwars2.com/file/2678F1C70CB07E090FC7F4ACCCDCA9750AA0040F/1012744.png"
+  },
+  "trait:1292": {
+   "name": "Panikschlag",
+   "icon": "https://render.guildwars2.com/file/B3C6616D917A63B55B140E1835B709CE95631593/1012742.png"
+  },
+  "trait:1706": {
+   "name": "Tödlicher Überfall",
+   "icon": "https://render.guildwars2.com/file/55FB4EE6F25EEFB23CB0F8317FC16968EF3A5791/1012770.png"
+  },
+  "trait:2284": {
+   "name": "Zweite Meinung",
+   "icon": "https://render.guildwars2.com/file/91D1F2C2D65D18F2F5CB02B43F6CF253F4E12043/2503644.png"
+  },
+  "trait:2289": {
+   "name": "Beschattungsschritt",
+   "icon": "https://render.guildwars2.com/file/5C3F020C08045735BAA12A92A3FF9674EEAE4672/2503652.png"
+  },
+  "trait:2290": {
+   "name": "Diebische Pein",
+   "icon": "https://render.guildwars2.com/file/2E41AD9FAC08F79333EAC791C4B9967EE60E98AA/2503647.png"
+  },
+  "werte:1268": {
+   "name": "Viperhafter",
+   "attribute": [
+    "Power",
+    "Precision",
+    "ConditionDamage",
+    "ConditionDuration"
+   ]
+  },
+  "werte:1694": {
+   "name": "Ritualisten-",
+   "attribute": [
+    "Vitality",
+    "ConditionDamage",
+    "BoonDuration",
+    "ConditionDuration"
+   ]
+  }
+ },
+ "texte": {
+  "kurz": "Du machst Condi-Schaden und gibst deiner Untergruppe im Schattenschleier Alacrity.",
+  "so_spielst_du": [
+   "Steh bei deiner Gruppe, sonst kommt die Alacrity nicht an.",
+   "Leg Brunnen des Kummers unter Boss und Gruppe, sobald er bereit ist.",
+   "Geh mit genug Schattenkraft in den Schattenschleier und nutz dort alle Fertigkeiten.",
+   "Stiehl mit F1, sobald es bereit ist.",
+   "Die genaue Reihenfolge siehst du im Video."
+  ],
+  "ueben": "Spiel die Abfolge aus dem Video am Golem erst langsam nach. Vergleich danach deinen DPS mit dem letzten Mal."
+ },
+ "links": {
+  "rotation": "https://www.youtube.com/watch?v=k-l9OjluaHU",
+  "weitere": [
+   "https://en.gw2skills.net/editor/?PawEsEFtMD2BjlRxGxx26OWD-DSRYmRF6UOS4wOlWECRqAyVE0hEQhHDCSQsHeNyYNCA-e"
+  ]
+ },
+ "quelle": {
+  "art": "video",
+  "ersteller": "MrMystic",
+  "url": "https://www.youtube.com/watch?v=k-l9OjluaHU",
+  "abgerufen": "2026-12-23",
+  "stand_quelle": "Video vom 2026-02-03, Build-Link der Videobeschreibung",
+  "lizenz": null
+ },
+ "balance_stand": "2026-01-13",
+ "pruefung": {
+  "datum": "2026-12-23",
+  "status": "quelle_alt",
+  "faktencheck": "faktencheck-builds-li.md#thief-specter-scepter-alac"
+ },
+ "richtwert": null
+}

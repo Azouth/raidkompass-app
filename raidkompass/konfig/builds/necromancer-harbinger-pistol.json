@@ -1,0 +1,268 @@
+{
+ "id": "necromancer-harbinger-pistol",
+ "klasse": "Necromancer",
+ "spezialisierung": "Harbinger",
+ "anzeige_name": "Pistol Harbinger",
+ "rolle": "condi_dps",
+ "nur_bosse": [],
+ "einsteiger": false,
+ "empfohlen": false,
+ "schwierigkeit": 2,
+ "leicht": "einfache_rotation",
+ "chatcode": "[&DQgnNTI1QB/nGgAAgAAAAPUAAADUGgAA6BoAAAAAAAAAAAAAAAAAAAAAAAACNgBmAAA=]",
+ "build": {
+  "spez": [
+   {
+    "id": 39,
+    "wahl": [
+     1,
+     1,
+     3
+    ],
+    "traits": [
+     1883,
+     816,
+     801
+    ]
+   },
+   {
+    "id": 50,
+    "wahl": [
+     1,
+     1,
+     3
+    ],
+    "traits": [
+     875,
+     894,
+     905
+    ]
+   },
+   {
+    "id": 64,
+    "wahl": [
+     3,
+     3,
+     1
+    ],
+    "traits": [
+     2185,
+     2209,
+     2218
+    ]
+   }
+  ],
+  "heal": 62667,
+  "utilities": [
+   10544,
+   10562,
+   62530
+  ],
+  "elite": 62655,
+  "legenden": [],
+  "tiere": [],
+  "waffen": [
+   {
+    "satz": 1,
+    "haupt": "Pistol",
+    "neben": "Torch"
+   }
+  ]
+ },
+ "pflicht": {
+  "traits": [],
+  "skills": [],
+  "waffen": []
+ },
+ "alternativen": {},
+ "ausruestung": {
+  "werte": [
+   {
+    "plaetze": [
+     "Helm",
+     "Shoulders",
+     "Coat",
+     "Gloves",
+     "Leggings",
+     "Boots",
+     "Backpack",
+     "Amulet",
+     "Accessory1",
+     "Accessory2",
+     "Ring1",
+     "Ring2",
+     "WeaponA1",
+     "WeaponA2",
+     "WeaponB1",
+     "WeaponB2"
+    ],
+    "erlaubt": [
+     1268
+    ]
+   }
+  ],
+  "rune": [
+   67339
+  ],
+  "sigille": [
+   {
+    "satz": 1,
+    "erlaubt": [
+     48911,
+     24583
+    ]
+   }
+  ],
+  "relikt": [
+   100153
+  ],
+  "infusionen": [
+   85971
+  ],
+  "essen": [
+   43361
+  ],
+  "verbrauch": [
+   48917
+  ]
+ },
+ "anzeige": {
+  "item:100153": {
+   "name": "Relikt des Fraktals",
+   "icon": "https://render.guildwars2.com/file/B2D409644147BF18935A95A52505ABCB9EECE142/3122351.png"
+  },
+  "item:24583": {
+   "name": "Überlegenes Sigill der Dämonen",
+   "icon": "https://render.guildwars2.com/file/52D5D9FE5E0B9091415092A9E21DE830010D2E0E/220674.png"
+  },
+  "item:43361": {
+   "name": "Koikuchen",
+   "icon": "https://render.guildwars2.com/file/F8C4AB76DD1168DE7E395AA644D978A294547D20/598588.png"
+  },
+  "item:48911": {
+   "name": "Überlegenes Sigill der Pein",
+   "icon": "https://render.guildwars2.com/file/E42EB6198022E5B4D71C5EE41465DD4EB84A0465/665778.png"
+  },
+  "item:48917": {
+   "name": "Toxischer Abstimmkristall",
+   "icon": "https://render.guildwars2.com/file/CAE216F71766AD4407ECD8C70894792DE41B0366/665781.png"
+  },
+  "item:67339": {
+   "name": "Überlegene Rune des Fallenstellers",
+   "icon": "https://render.guildwars2.com/file/4A322301EDD61898193B9B94A0A6A1F1DC06BF24/866844.png"
+  },
+  "item:85971": {
+   "name": "Gehässige +5 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/110F6F3CCE9129BEA23E0D44754630BCECC90838/511850.png"
+  },
+  "skill:10544": {
+   "name": "Blut ist Kraft",
+   "icon": "https://render.guildwars2.com/file/F26312E5CBFE5CA12261B66E194F21A5D205F314/103795.png"
+  },
+  "skill:10562": {
+   "name": "Siegel der Pest",
+   "icon": "https://render.guildwars2.com/file/7BA4196DCAD2BED2D4E7EF23B1CB4806DABC0C56/103812.png"
+  },
+  "skill:62530": {
+   "name": "Elixier des Risikos",
+   "icon": "https://render.guildwars2.com/file/0022CA7F9E786F947BB0B06B42292C5851B27DD5/2479399.png"
+  },
+  "skill:62655": {
+   "name": "Elixier des Ehrgeizes",
+   "icon": "https://render.guildwars2.com/file/29ABACF1A407D95BD9D1A232F51C6E0003413010/2479394.png"
+  },
+  "skill:62667": {
+   "name": "Elixier des Versprechens",
+   "icon": "https://render.guildwars2.com/file/140E800A089A0CE7487E615006C02AAB9A944DA4/2479398.png"
+  },
+  "spez:39": {
+   "name": "Flüche",
+   "icon": "https://render.guildwars2.com/file/C8E1A81601C3D5AC10285505E9F730621C3357CD/1012007.png"
+  },
+  "spez:50": {
+   "name": "Seelenernte",
+   "icon": "https://render.guildwars2.com/file/A5A95CB5FADD99F59E07400907F0782B659574A9/1012010.png"
+  },
+  "spez:64": {
+   "name": "Vorbote",
+   "icon": "https://render.guildwars2.com/file/75B05DF5ED51D0153838EC134CEFCFC80D97DA0E/2479304.png"
+  },
+  "trait:1883": {
+   "name": "Heimtückische Störung",
+   "icon": "https://render.guildwars2.com/file/130A2FAB4CFC7AECE5557EC0A1A20B039C0C0B9B/2229316.png"
+  },
+  "trait:2185": {
+   "name": "Septische Verderbnis",
+   "icon": "https://render.guildwars2.com/file/4E2E73E9AF1E4A62B5C3AA0818DE383FBFBCFA24/2479340.png"
+  },
+  "trait:2209": {
+   "name": "Dunkler Revolverheld",
+   "icon": "https://render.guildwars2.com/file/FEA2C4067D1E1B4167FEBE0A186F75701E651B5A/2479343.png"
+  },
+  "trait:2218": {
+   "name": "Stürzende Verderbnis",
+   "icon": "https://render.guildwars2.com/file/CDF71E71761E7997794E193A97FFC315E36CF1E7/2479344.png"
+  },
+  "trait:801": {
+   "name": "Bleibender Fluch",
+   "icon": "https://render.guildwars2.com/file/1927954AD4FF7FB85032017CD8B9B67BF87CC0EB/1012554.png"
+  },
+  "trait:816": {
+   "name": "Meister der Verderbnis",
+   "icon": "https://render.guildwars2.com/file/B63DE52ADE559806E0D5BC201F2CDF5F66585F19/1012549.png"
+  },
+  "trait:875": {
+   "name": "Unnachgiebige Entladung",
+   "icon": "https://render.guildwars2.com/file/C161543798EAA41863E26E3250FD534E4C1E357C/1012582.png"
+  },
+  "trait:894": {
+   "name": "Seelenstacheln",
+   "icon": "https://render.guildwars2.com/file/59A0DA7819F43F1B5E689B14CE0D0ABCC0EF3173/1012585.png"
+  },
+  "trait:905": {
+   "name": "Dhuum-Feuer",
+   "icon": "https://render.guildwars2.com/file/A309650463ECED29B2ADB89E0DC402662377BB99/1012590.png"
+  },
+  "werte:1268": {
+   "name": "Viperhafter",
+   "attribute": [
+    "Power",
+    "Precision",
+    "ConditionDamage",
+    "ConditionDuration"
+   ]
+  }
+ },
+ "texte": {
+  "kurz": "Du machst Condi-Schaden mit Pistole, Fackel und Elixieren.",
+  "so_spielst_du": [
+   "Nutz Blut ist Kraft und Elixier des Risikos, sobald sie bereit sind.",
+   "Nutz Waffenfertigkeit 2 bis 5 und geh dann mit F1 in den Schleier.",
+   "Setz im Schleier alle Fertigkeiten ein und geh dann wieder raus.",
+   "Die Waffe musst du nie wechseln.",
+   "Die genaue Reihenfolge siehst du im Video."
+  ],
+  "ueben": "Spiel die Abfolge aus dem Video am Golem erst langsam nach. Vergleich danach deinen DPS mit dem letzten Mal."
+ },
+ "links": {
+  "rotation": "https://www.youtube.com/watch?v=kgi7LbtGfoo",
+  "weitere": [
+   "https://en.gw2skills.net/editor/?PSgAo+lhyAZZMWWLWqX1xPA-DSJYmRz/Z0lEIXFgCPGEkQYD8Wg5sCqA-e"
+  ]
+ },
+ "quelle": {
+  "art": "video",
+  "ersteller": "MrMystic",
+  "url": "https://www.youtube.com/watch?v=kgi7LbtGfoo",
+  "abgerufen": "2026-12-23",
+  "stand_quelle": "Video vom 2026-07-29, Build-Link der Videobeschreibung",
+  "lizenz": null
+ },
+ "balance_stand": "2026-07-15",
+ "pruefung": {
+  "datum": "2026-12-23",
+  "status": "quelle_alt",
+  "faktencheck": "faktencheck-builds-li.md#necromancer-harbinger-pistol"
+ },
+ "richtwert": null
+}

@@ -1,0 +1,283 @@
+{
+ "id": "guardian-firebrand-pistol",
+ "klasse": "Guardian",
+ "spezialisierung": "Firebrand",
+ "anzeige_name": "Pistol Firebrand",
+ "rolle": "condi_dps",
+ "nur_bosse": [],
+ "einsteiger": false,
+ "empfohlen": false,
+ "schwierigkeit": 2,
+ "leicht": "einfache_rotation",
+ "chatcode": "[&DQEqPhAaPhZLFwAAFRcAAEwBAAAxAQAAGBYAAAAAAAAAAAAAAAAAAAAAAAACNgBmAAA=]",
+ "build": {
+  "spez": [
+   {
+    "id": 42,
+    "wahl": [
+     2,
+     3,
+     3
+    ],
+    "traits": [
+     634,
+     1556,
+     2017
+    ]
+   },
+   {
+    "id": 16,
+    "wahl": [
+     2,
+     2,
+     1
+    ],
+    "traits": [
+     566,
+     567,
+     1686
+    ]
+   },
+   {
+    "id": 62,
+    "wahl": [
+     2,
+     1,
+     1
+    ],
+    "traits": [
+     2101,
+     2063,
+     2105
+    ]
+   }
+  ],
+  "heal": 41714,
+  "utilities": [
+   46148,
+   9187,
+   9151
+  ],
+  "elite": 43357,
+  "legenden": [],
+  "tiere": [],
+  "waffen": [
+   {
+    "satz": 1,
+    "haupt": "Pistol",
+    "neben": "Torch"
+   }
+  ]
+ },
+ "pflicht": {
+  "traits": [],
+  "skills": [],
+  "waffen": []
+ },
+ "alternativen": {},
+ "ausruestung": {
+  "werte": [
+   {
+    "plaetze": [
+     "Helm",
+     "Shoulders",
+     "Coat",
+     "Gloves",
+     "Leggings",
+     "Boots",
+     "Ring1",
+     "WeaponA1",
+     "WeaponA2",
+     "WeaponB1",
+     "WeaponB2"
+    ],
+    "erlaubt": [
+     1268
+    ]
+   },
+   {
+    "plaetze": [
+     "Backpack",
+     "Amulet",
+     "Accessory1",
+     "Accessory2",
+     "Ring2"
+    ],
+    "erlaubt": [
+     1067
+    ]
+   }
+  ],
+  "rune": [
+   24765
+  ],
+  "sigille": [
+   {
+    "satz": 1,
+    "erlaubt": [
+     44944,
+     24605
+    ]
+   }
+  ],
+  "relikt": [
+   109942
+  ],
+  "infusionen": [
+   39619
+  ],
+  "essen": [
+   86997
+  ],
+  "verbrauch": [
+   48917
+  ]
+ },
+ "anzeige": {
+  "item:109942": {
+   "name": "Relikt des Letzten Tyrannen",
+   "icon": "https://render.guildwars2.com/file/DC0E5B235AA36102E0A9A9D32AAB24169B2CAE59/3806032.png"
+  },
+  "item:24605": {
+   "name": "Überlegenes Sigill der Geomantie",
+   "icon": "https://render.guildwars2.com/file/B79B430645DDF54E6792909A52F5CA40A4911407/220687.png"
+  },
+  "item:24765": {
+   "name": "Überlegene Rune des Balthasar",
+   "icon": "https://render.guildwars2.com/file/7CEF770BE7E6A5E507B6D98018155CD2395FAD18/220694.png"
+  },
+  "item:39619": {
+   "name": "Unheilvolle +5 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/110F6F3CCE9129BEA23E0D44754630BCECC90838/511850.png"
+  },
+  "item:44944": {
+   "name": "Überlegenes Sigill der Explosion",
+   "icon": "https://render.guildwars2.com/file/7ABFCEDF80329157F734FD56B293765D9B940FAD/619703.png"
+  },
+  "item:48917": {
+   "name": "Toxischer Abstimmkristall",
+   "icon": "https://render.guildwars2.com/file/CAE216F71766AD4407ECD8C70894792DE41B0366/665781.png"
+  },
+  "item:86997": {
+   "name": "Teller mit Rinder-Rendang",
+   "icon": "https://render.guildwars2.com/file/ED54F2CA2B6AEAE258C90A20BB213E60956CDD13/1947191.png"
+  },
+  "skill:41714": {
+   "name": "Mantra des Trostes",
+   "icon": "https://render.guildwars2.com/file/9E64514AF3280620040C0DBC61A7AABB0F765E54/1770463.png"
+  },
+  "skill:43357": {
+   "name": "Mantra der Befreiung",
+   "icon": "https://render.guildwars2.com/file/2BF01DA54BCDCEC209E503774C047E1DC5DAE126/1770460.png"
+  },
+  "skill:46148": {
+   "name": "Mantra der Flamme",
+   "icon": "https://render.guildwars2.com/file/795917A9C66755C96C7AFEA510CA2271E260F3B2/1770484.png"
+  },
+  "skill:9151": {
+   "name": "Siegel des Zorns",
+   "icon": "https://render.guildwars2.com/file/7F660CD006085D42B5A9F16A281D0E15434A2304/103643.png"
+  },
+  "skill:9187": {
+   "name": "Reinigende Flammen",
+   "icon": "https://render.guildwars2.com/file/646CD9EA044A959A0A0D6143B29707EADB31B2B9/103675.png"
+  },
+  "spez:16": {
+   "name": "Ausstrahlung",
+   "icon": "https://render.guildwars2.com/file/16A05D047DFC0828D0E496F46FD8B20F97B42EB3/1011996.png"
+  },
+  "spez:42": {
+   "name": "Eifer",
+   "icon": "https://render.guildwars2.com/file/479676FC6349C7A12D429B685F0D4205ABFF2F94/1011999.png"
+  },
+  "spez:62": {
+   "name": "Aufwiegler",
+   "icon": "https://render.guildwars2.com/file/6D18B2D3EE0BFA0E4BC851A7D3C39D4330250916/1769890.png"
+  },
+  "trait:1556": {
+   "name": "Entfachter Eifer",
+   "icon": "https://render.guildwars2.com/file/18F3380F1F593DF16FBBF7E9F6AABAE96F444E0D/1012455.png"
+  },
+  "trait:1686": {
+   "name": "Verstärkter Zorn",
+   "icon": "https://render.guildwars2.com/file/4677301004B3DF18A27D3141441AF3919AA10E7C/1012420.png"
+  },
+  "trait:2017": {
+   "name": "Wütender Fokus",
+   "icon": "https://render.guildwars2.com/file/7450B5C97FA442E5B85442A4F6EF610DC403E85A/1012453.png"
+  },
+  "trait:2063": {
+   "name": "Hitzige Überzeugung",
+   "icon": "https://render.guildwars2.com/file/2EF42105F7B45367AB72AD737250E014597708A5/1769940.png"
+  },
+  "trait:2101": {
+   "name": "Enthüllung",
+   "icon": "https://render.guildwars2.com/file/3D80FCC2D64D10B566185CFA94CE681FE73BD237/1769942.png"
+  },
+  "trait:2105": {
+   "name": "Gerechte Flammen",
+   "icon": "https://render.guildwars2.com/file/BC32643101E9CEC1D3B4B9709E4969637C283B7A/1769946.png"
+  },
+  "trait:566": {
+   "name": "Starke rechte Hand",
+   "icon": "https://render.guildwars2.com/file/0A3C2448AD693726F62934E660E07B5E04A406AC/1012416.png"
+  },
+  "trait:567": {
+   "name": "Strahlendes Feuer",
+   "icon": "https://render.guildwars2.com/file/0E931C4BC7DD210747C130F2376E68DFA2126359/1012419.png"
+  },
+  "trait:634": {
+   "name": "Feuriger Zorn",
+   "icon": "https://render.guildwars2.com/file/77AF59F6F43203DC1BBC3EBC66153D484AEF084C/1012451.png"
+  },
+  "werte:1067": {
+   "name": "Finsterer",
+   "attribute": [
+    "Power",
+    "Precision",
+    "ConditionDamage"
+   ]
+  },
+  "werte:1268": {
+   "name": "Viperhafter",
+   "attribute": [
+    "Power",
+    "Precision",
+    "ConditionDamage",
+    "ConditionDuration"
+   ]
+  }
+ },
+ "texte": {
+  "kurz": "Du machst Condi-Schaden mit Pistole, Fackel und dem Feuerbuch.",
+  "so_spielst_du": [
+   "Setz Waffenfertigkeit 2, 3 und 4 ein, sobald sie bereit sind.",
+   "Öffne mit F1 dein Buch, wirk darin Fertigkeit 2, 4 und 5 und schließ es wieder.",
+   "Nutz Mantra der Flamme und Reinigende Flammen, wenn sie bereit sind.",
+   "Die Waffe musst du nie wechseln.",
+   "Mechaniken gehen vor: Weich aus und mach danach einfach weiter."
+  ],
+  "ueben": "Spiel die Abfolge aus dem Video am Golem erst langsam nach. Vergleich danach deinen DPS mit dem letzten Mal."
+ },
+ "links": {
+  "rotation": "https://www.youtube.com/watch?v=duMVyMHr9Wc",
+  "weitere": [
+   "https://en.gw2skills.net/editor/?PWwAo+rlRwgYdsKmJO8LaPLA-DSRYfB1bGtfCFSlJQuhQHFgDnOCSQs9fL8eWBVA-e"
+  ]
+ },
+ "quelle": {
+  "art": "video",
+  "ersteller": "MrMystic",
+  "url": "https://www.youtube.com/watch?v=duMVyMHr9Wc",
+  "abgerufen": "2026-12-23",
+  "stand_quelle": "Video vom 2026-11-20, Build-Link der Videobeschreibung",
+  "lizenz": null
+ },
+ "balance_stand": "2026-11-10",
+ "pruefung": {
+  "datum": "2026-12-23",
+  "status": "ok",
+  "faktencheck": "faktencheck-builds-li.md#guardian-firebrand-pistol"
+ },
+ "richtwert": null
+}

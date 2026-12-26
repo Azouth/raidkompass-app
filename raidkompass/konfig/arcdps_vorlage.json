@@ -1,0 +1,98 @@
+{
+ "schema": 1,
+ "eintraege": [
+  {
+   "abschnitt": "session",
+   "schluessel": "boss_encounter_compress2",
+   "soll": "1",
+   "vergleich": "gleich",
+   "code": "vorlage_komprimiert",
+   "stufe": "gelb"
+  },
+  {
+   "abschnitt": "session",
+   "schluessel": "boss_encounter_autolock",
+   "soll": "1",
+   "vergleich": "gleich",
+   "code": "vorlage_ziel_sperre",
+   "stufe": "gelb"
+  },
+  {
+   "abschnitt": "session",
+   "schluessel": "minimum_log_duration_pve",
+   "soll": "10",
+   "vergleich": "hoechstens",
+   "code": "vorlage_mindestdauer",
+   "stufe": "gelb"
+  },
+  {
+   "abschnitt": "session",
+   "schluessel": "boss_encounter_savemap",
+   "soll": "1",
+   "vergleich": "gleich",
+   "code": "vorlage_karten_logs",
+   "stufe": "gelb"
+  },
+  {
+   "abschnitt": "session",
+   "schluessel": "check_version3",
+   "soll": "1",
+   "vergleich": "gleich",
+   "code": "vorlage_update_pruefung",
+   "stufe": "gelb"
+  }
+ ],
+ "standard_profil": "gilde",
+ "profile": {
+  "gilde": {
+   "anzeige": {
+    "gruppe": {
+     "show": "true",
+     "show_players": "true",
+     "show_npcs": "true",
+     "show_subgroups": "true",
+     "show_only_subgroup": "false",
+     "show_total": "true",
+     "show_self_on_top": "false",
+     "max_displayed": "14",
+     "hide_header": "false",
+     "show_label": "false",
+     "show_uptime_as_progress_bar": "false",
+     "show_colored": "Uncolored",
+     "default_bg_coloring": "false",
+     "alternating_row_bg": "true",
+     "show_background": "true",
+     "alignment": "Center",
+     "sizing_policy": "SizeToContent",
+     "boon_column_width": "32.353",
+     "max_player_length": "7",
+     "scrollbar": "true",
+     "table_padding_x": "false"
+    },
+    "eigene": {
+     "show": "true",
+     "show_players": "true",
+     "show_npcs": "true",
+     "show_subgroups": "false",
+     "show_only_subgroup": "false",
+     "show_total": "false",
+     "show_self_on_top": "true",
+     "max_displayed": "1",
+     "hide_header": "true",
+     "show_label": "false",
+     "show_uptime_as_progress_bar": "false",
+     "show_colored": "Uncolored",
+     "default_bg_coloring": "false",
+     "alternating_row_bg": "true",
+     "show_background": "true",
+     "alignment": "Center",
+     "sizing_policy": "SizeToContent",
+     "boon_column_width": "32.353",
+     "max_player_length": "7",
+     "scrollbar": "true",
+     "table_padding_x": "false"
+    }
+   }
+  }
+ }
+}

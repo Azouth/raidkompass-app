@@ -1,0 +1,72 @@
+{
+  "_zweck": "Wochenplan im Reiter Mein Charakter. Gelesen von raidkompass/wochenplan.py. Spielwerte, die sich mit Patches oder Saisons aendern koennen, stehen nur hier.",
+  "_annahmen": "Strikes kennt die API nicht. purchased und purchase_limit in /v2/account/wizardsvault/listings sind Zahlen; daily liefert 5 Aufgaben. Noch nicht belegt: /v2/raids?ids=all und die deutschen Namensmuster der Tagesfraktale; fehlen sie, zeigt der Reiter weniger und sagt es.",
+  "reset": {
+    "_quelle": "Wiki Server reset und Wizard's Vault, abgerufen 2026-12-14",
+    "tag_utc": "00:00",
+    "woche_wochentag": 1,
+    "_woche_wochentag": "ISO-Wochentag: 1 = Montag",
+    "woche_utc": "07:30"
+  },
+  "raids": {
+    "_quelle": "Oeffentliches /v2/raids?ids=all: 8 Fluegel, 30 Ereignisse. Die Slugs weichen von den Namen in bosse.json ab, darum diese Tabelle von Hand.",
+    "begegnungen": {
+      "vale_guardian": [15438],
+      "spirit_woods": [15415],
+      "gorseval": [15429],
+      "sabetha": [15375],
+      "slothasor": [16123],
+      "bandit_trio": [16088],
+      "matthias": [16115],
+      "escort": [16253],
+      "keep_construct": [16235],
+      "twisted_castle": [16247],
+      "xera": [16246],
+      "cairn": [17194],
+      "mursaat_overseer": [17172],
+      "samarog": [17188],
+      "deimos": [17154],
+      "soulless_horror": [19767],
+      "river_of_souls": [19828],
+      "statues_of_grenth": [19691, 19536, 19844],
+      "voice_in_the_void": [19450],
+      "conjured_amalgamate": [43974],
+      "twin_largos": [21105],
+      "qadim": [20934],
+      "adina": [22006],
+      "sabir": [21964],
+      "qadim_the_peerless": [22000],
+      "greer": [26725],
+      "decima": [26774],
+      "ura": [26712]
+    },
+    "_begegnungen": "Slug aus /v2/raids -> triggerIDs aus bosse.json (Name und Fluegel kommen von dort). statues_of_grenth ist ein Ereignis fuer drei Kaempfe.",
+    "ohne_kampf": ["gate", "camp"],
+    "_ohne_kampf": "Checkpoints ohne eigenen Kampf (kein Eintrag in bosse.json); sie stehen nicht in der Liste und zaehlen nicht als unbekannt."
+  },
+  "_kontostand": "Waehrungen, deren Kontostand der Wochenplan zeigt (Namen aus waehrungen.json, dort stehen die IDs)",
+  "kontostand": ["magnetit", "ruhm", "relikte", "makellose_relikte"],
+  "magnetit_wochenlimit": 800,
+  "magnetit_je_begegnung": {"vale_guardian": 10, "spirit_woods": 0, "gorseval": 8, "sabetha": 10, "slothasor": 12, "bandit_trio": 8, "matthias": 12, "escort": 0, "keep_construct": 12, "twisted_castle": 0, "xera": 12, "cairn": 8, "mursaat_overseer": 8, "samarog": 12, "deimos": 14, "soulless_horror": 14, "river_of_souls": 8, "statues_of_grenth": 10, "voice_in_the_void": 16, "conjured_amalgamate": 12, "twin_largos": 12, "qadim": 16, "gate": 0, "adina": 14, "sabir": 8, "qadim_the_peerless": 14, "camp": 0, "greer": 16, "decima": 14, "ura": 14},
+  "_magnetit_je_begegnung": "Direkte Magnetitscherben je erledigter Begegnung beim ersten Abschluss der Woche (Grundwert, ohne CM-Zuschlag, Truhen, Erfolge, Wiederholungen und Fehlversuche; W1 bis W8 zusammen 294). Quelle: Wiki Magnetite Shard und Patch 03.02.2026. Die App zeigt damit nur einen Schaetzwert, nie einen Rest bis zum Limit.",
+  "_magnetit_wochenlimit": "Hoechstens 800 Magnetitscherben je Woche aus Begegnungen (Wiki Magnetite Shard). Das Limit gilt fuer den Verdienst der Woche, nicht fuer den Kontostand. Die API zeigt nur den Kontostand, nicht den Wochenverdienst (Patch 03.02.2026).",
+  "vault": {
+    "_quelle": "Faktencheck R1 (ausruestung-wege.md, Spalte Ergebnis, ruestung_wv_truhe) und Wiki Wizard's Vault, 2026-12-14",
+    "stand": "2026-12-14",
+    "woche_max": 850,
+    "woche_mit_tagen_max": 1305,
+    "truhe_aufgaben": 6,
+    "ruhm_obergrenze": 1300,
+    "_ruhm_obergrenze": "Ab diesem Guthaben an Astralem Ruhm lassen sich keine Belohnungen mehr abholen (Snow Crows, Faktencheck: vorher ausgeben).",
+    "angebote": [20, 21],
+    "_angebote": "Angebote aus /v2/wizardsvault/listings, die der Wochenplan zeigt: 20 Aufgestiegene Ruestungstruhe, 21 Aufgestiegene Waffentruhe (Stand 2026-12-14). Neue Saison: IDs pruefen."
+  },
+  "fraktale": {
+    "_quelle": "Oeffentliches /v2/achievements/categories/88 und /v2/achievements?lang=de, 2026-12-14",
+    "kategorie": 88,
+    "empfohlen_muster": "Schwierigkeitsgrad (\\d+)$",
+    "rang_muster": "^[^:]*: (.+), Rang (\\d)$",
+    "_muster": "Deutsche Namen (lang=de): 'Empfohlenes taegliches Fraktal: Schwierigkeitsgrad 14' und 'Taeglicher Abschluss: Tiefenstein, Rang 3'. Namen, die auf kein Muster passen, werden gezaehlt.",
+    "rang_ab_stufe": {"1": 1, "2": 26, "3": 51, "4": 76}
+  }
+}

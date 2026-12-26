@@ -1,0 +1,4536 @@
+{
+ "stand": 2,
+ "slug": "nexus-of-eternity",
+ "trigger_ids": [28106],
+ "nr": 2,
+ "sicherheit": "entwurf",
+ "einleitung": "Eine runde Plattform im Nichts. Vloxx kämpft erst mit Stab, dann mit Speer und Schwert.",
+ "pruefung": {
+  "mess": {"datum": "2026-12-22", "beleg": "eigene Auswertung"},
+  "sicht": {"datum": "2026-12-22", "beleg": "eigene Auswertung"},
+  "fakten": {"datum": "2026-12-20", "beleg": "eigene Auswertung"}
+ },
+ "spielbuild": {"build": 210914, "datum": "2026-12-01", "quelle": "L1", "hinweis": "Positionen aus öffentlichen Top-Logs der Spielstände 207318 bis 210914."},
+ "quellen": {
+  "Q1": {"titel": "Guild Wars 2 Wiki: Nexus of Eternity", "url": "https://wiki.guildwars2.com/wiki/Nexus_of_Eternity", "abruf": "2026-12-20"},
+  "Q2": {"titel": "Snow Crows: Nexus of Eternity", "url": "https://snowcrows.com/guides/raids/nexus-of-eternity", "datum": "2026-09-16", "abruf": "2026-12-20"},
+  "Q3": {
+   "titel": "Elite Insights: NexusOfEternity.cs (Karte, Radien)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidEncounters/VisionsOfEternity/Bosses/NexusOfEternity.cs",
+   "abruf": "2026-12-20"
+  },
+  "Q4": {"titel": "GW2 Wingman: Vloxx, Zeitraum 26-11", "url": "https://gw2wingman.nevermindcreations.de/api/boss?era=26-11&bossID=28106", "abruf": "2026-12-20"},
+  "Q5": {
+   "titel": "Guild Wars 2 Wiki: Patchnotizen vom 29.09.2026",
+   "url": "https://wiki.guildwars2.com/wiki/Game_updates/2026-09-29",
+   "datum": "2026-09-29",
+   "abruf": "2026-12-20"
+  },
+  "L1": {"titel": "Messung Normal: 3 Top-Logs (Median)", "log": "guide-messung/nexus-of-eternity.json", "modus": "normal", "abruf": "2026-12-22"},
+  "L2": {"titel": "Messung Szenen: 9 Replays (3 je Modus)", "log": "guide-messung/nexus-of-eternity-szenen.json", "abruf": "2026-12-22"},
+  "L3": {"titel": "Messung CM: 3 Top-Logs (Median)", "log": "guide-messung/nexus-of-eternity.json", "modus": "cm", "abruf": "2026-12-22"},
+  "L4": {"titel": "Messung LCM: 3 Top-Logs (Median)", "log": "guide-messung/nexus-of-eternity.json", "modus": "lcm", "abruf": "2026-12-22"}
+ },
+ "begriffe": [
+  {"wort": "Fixiert", "erklaerung": "Vloxx hat dich als Ziel, du siehst eine lila Marke über dir. Seine Angriffe zeigen zu dir."},
+  {"wort": "Fixierte", "erklaerung": "Der Spieler mit der lila Marke. Vloxx greift in seine Richtung an."},
+  {"wort": "Fixierten", "erklaerung": "Der Spieler mit der lila Marke. Vloxx greift in seine Richtung an."},
+  {"wort": "Green", "erklaerung": "Ein grüner Kreis, den mehrere Spieler teilen. Große Greens brauchen drei Spieler, kleine zwei."},
+  {"wort": "Greens", "erklaerung": "Grüne Kreise, die mehrere Spieler teilen. Große Greens brauchen drei Spieler, kleine zwei."},
+  {"wort": "Kette", "erklaerung": "Eine gelbe Linie zwischen dir und Vloxx. Sie zeigt: Dein kleiner Green braucht einen Mitspieler."},
+  {"wort": "Pfütze", "erklaerung": "Eine dunkelblaue Fläche mit Dauerschaden (Probability Distribution). Sie entsteht, wo dein Kreis landet."},
+  {"wort": "Pfützen", "erklaerung": "Dunkelblaue Flächen mit Dauerschaden (Probability Distribution). Im CM bleiben sie bis zum nächsten Split."},
+  {"wort": "Ascension", "erklaerung": "Stacks, mit denen jeder startet (im deutschen Spiel: Aufstieg). Fehler kosten Stacks. Ohne Stacks stirbst du."},
+  {"wort": "Empowered", "erklaerung": "Stacks auf Vloxx (im deutschen Spiel: Gestärkt). Jeder gibt ihm 5 % mehr Schaden."},
+  {"wort": "Aspekt", "erklaerung": "Eine Kopie mit einer Waffe von Vloxx. Lebt sie zu lange, macht sie Vloxx stärker."},
+  {"wort": "Aspekte", "erklaerung": "Kopien mit je einer Waffe von Vloxx. Leben sie zu lange, machen sie Vloxx stärker."},
+  {"wort": "Schockwelle", "erklaerung": "Ein Ring, der nach außen läuft. Spring drüber oder weich durch ihn aus."},
+  {"wort": "Drehschlag", "erklaerung": "Echoing Blade (im deutschen Spiel: Echoklinge): acht Halbkreise nacheinander, jeder ein Stück weiter gedreht."},
+  {"wort": "Champion", "erklaerung": "Ein starker Gegner mit eigener Breakbar."},
+  {"wort": "Elite", "erklaerung": "Ein mittelstarker Gegner ohne eigene Breakbar."},
+  {"wort": "Breakbar", "erklaerung": "Leiste unter dem Lebensbalken. Leert ihr sie mit CC, ist der Gegner kurz wehrlos."},
+  {"wort": "CC", "erklaerung": "Crowd Control: Fähigkeiten wie Betäuben, Wegstoßen oder Umwerfen. Sie leeren die Breakbar."}
+ ],
+ "arena": {
+  "gelaende": {"art": "prozedural", "stil": "glas", "umgebung": "leere", "umgebung_legende": "Leere"},
+  "rechteck": [9718, 12826, 14718, 17826],
+  "drehung": 0,
+  "r": 2480,
+  "r_quelle": "L2",
+  "legende": "Norden ist oben. Vloxx startet in der Mitte. In jedem Split und in der Endphase steht er wieder dort.",
+  "formen": [{"art": "kreis", "mitte": "mitte", "r": 2480, "ebene": "boden", "material": "stein", "rand": "kante", "quelle": "L2"}],
+  "objekte": [],
+  "orte": {
+   "mitte": {"x": 12222, "y": 15327, "quelle": "L1", "messung": "normal/alle/phasen/Split 1/boss/Vloxx"},
+   "boss_stab": {"x": 11763, "y": 15323, "quelle": "L1", "messung": "normal/alle/phasen/Staff Phase/boss/Vloxx"},
+   "gruppe_stab": {"x": 11650, "y": 14895, "quelle": "L1", "messung": "normal/alle/phasen/Staff Phase/gruppe", "beispiel": true},
+   "boss_speer": {"x": 11454, "y": 15174, "quelle": "L1", "messung": "normal/alle/phasen/Spear Phase/boss/Vloxx"},
+   "gruppe_speer": {"x": 11175, "y": 15208, "quelle": "L1", "messung": "normal/alle/phasen/Spear Phase/gruppe", "beispiel": true},
+   "boss_schwert": {"x": 12333, "y": 14734, "quelle": "L1", "messung": "normal/alle/phasen/Sword Phase/boss/Vloxx"},
+   "gruppe_schwert": {"x": 12207, "y": 14768, "quelle": "L1", "messung": "normal/alle/phasen/Sword Phase/gruppe", "beispiel": true},
+   "boss_split": {"x": 12222, "y": 15327, "quelle": "L1", "messung": "normal/alle/phasen/Split 1/boss/Vloxx"},
+   "gruppe_split": {"x": 12221, "y": 15615, "quelle": "L1", "messung": "normal/alle/phasen/Split 1/gruppe", "beispiel": true},
+   "boss_ende": {"x": 12222, "y": 15327, "quelle": "L1", "messung": "normal/alle/phasen/Final Form Phase/boss/Vloxx"},
+   "gruppe_ende": {"x": 12114, "y": 15388, "quelle": "L1", "messung": "normal/alle/phasen/Final Form Phase/gruppe", "beispiel": true},
+   "boss_stab_cm": {"x": 11825, "y": 16713, "quelle": "L3", "messung": "cm/alle/phasen/Staff Phase/boss/Vloxx"},
+   "gruppe_stab_cm": {"x": 12050, "y": 16550, "quelle": "L3", "messung": "cm/alle/phasen/Staff Phase/gruppe", "beispiel": true},
+   "boss_speer_cm": {"x": 12091, "y": 15495, "quelle": "L3", "messung": "cm/alle/phasen/Spear Phase/boss/Vloxx"},
+   "gruppe_speer_cm": {"x": 12045, "y": 15628, "quelle": "L3", "messung": "cm/alle/phasen/Spear Phase/gruppe", "beispiel": true},
+   "boss_schwert_cm": {"x": 12196, "y": 15754, "quelle": "L3", "messung": "cm/alle/phasen/Sword Phase/boss/Vloxx"},
+   "gruppe_schwert_cm": {"x": 12076, "y": 15818, "quelle": "L3", "messung": "cm/alle/phasen/Sword Phase/gruppe", "beispiel": true},
+   "boss_split_cm": {"x": 12222, "y": 15327, "quelle": "L3", "messung": "cm/alle/phasen/Split 1/boss/Vloxx"},
+   "gruppe_split_cm": {"x": 12009, "y": 16113, "quelle": "L3", "messung": "cm/alle/phasen/Split 1/gruppe", "beispiel": true},
+   "boss_ende_cm": {"x": 12222, "y": 15327, "quelle": "L3", "messung": "cm/alle/phasen/Final Form Phase/boss/Vloxx"},
+   "gruppe_ende_cm": {"x": 12225, "y": 15325, "quelle": "L3", "messung": "cm/alle/phasen/Final Form Phase/gruppe", "beispiel": true},
+   "boss_stab_lcm": {"x": 12218, "y": 16661, "quelle": "L4", "messung": "lcm/alle/phasen/Staff Phase/boss/Vloxx"},
+   "gruppe_stab_lcm": {"x": 12021, "y": 16604, "quelle": "L4", "messung": "lcm/alle/phasen/Staff Phase/gruppe", "beispiel": true},
+   "boss_speer_lcm": {"x": 12770, "y": 15327, "quelle": "L4", "messung": "lcm/alle/phasen/Spear Phase/boss/Vloxx"},
+   "gruppe_speer_lcm": {"x": 12551, "y": 15114, "quelle": "L4", "messung": "lcm/alle/phasen/Spear Phase/gruppe", "beispiel": true},
+   "boss_schwert_lcm": {"x": 12219, "y": 15327, "quelle": "L4", "messung": "lcm/alle/phasen/Sword Phase/boss/Vloxx"},
+   "gruppe_schwert_lcm": {"x": 12212, "y": 15538, "quelle": "L4", "messung": "lcm/alle/phasen/Sword Phase/gruppe", "beispiel": true},
+   "boss_split_lcm": {"x": 12222, "y": 15327, "quelle": "L4", "messung": "lcm/alle/phasen/Split 1/boss/Vloxx"},
+   "gruppe_split_lcm": {"x": 11720, "y": 15860, "quelle": "L4", "messung": "lcm/alle/phasen/Split 1/gruppe", "beispiel": true},
+   "boss_ende_lcm": {"x": 12222, "y": 15327, "quelle": "L4", "messung": "lcm/alle/phasen/Final Form Phase/boss/Vloxx"},
+   "gruppe_ende_lcm": {"x": 12160, "y": 15296, "quelle": "L4", "messung": "lcm/alle/phasen/Final Form Phase/gruppe", "beispiel": true},
+   "gr_falsch": {"x": 12190, "y": 15560, "quelle": "Q1", "beispiel": true},
+   "gr_vloxx_1": {"x": 12222, "y": 15327, "quelle": "L2", "messung": "greens_zcsw/orte/gr_vloxx_1"},
+   "gr_a_1": {"x": 12461, "y": 15182, "quelle": "L2", "messung": "greens_zcsw/orte/gr_a_1"},
+   "gr_a_2": {"x": 12505, "y": 15309, "quelle": "L2", "messung": "greens_zcsw/orte/gr_a_2"},
+   "gr_a_3": {"x": 12313, "y": 15443, "quelle": "L2", "messung": "greens_zcsw/orte/gr_a_3"},
+   "gr_a_4": {"x": 12143, "y": 15318, "quelle": "L2", "messung": "greens_zcsw/orte/gr_a_4"},
+   "gr_a_5": {"x": 11982, "y": 15201, "quelle": "L2", "messung": "greens_zcsw/orte/gr_a_5"},
+   "gr_a_6": {"x": 11932, "y": 15179, "quelle": "L2", "messung": "greens_zcsw/orte/gr_a_6"},
+   "gr_b_1": {"x": 12427, "y": 15123, "quelle": "L2", "messung": "greens_zcsw/orte/gr_b_1"},
+   "gr_b_2": {"x": 12401, "y": 15192, "quelle": "L2", "messung": "greens_zcsw/orte/gr_b_2"},
+   "gr_b_3": {"x": 12323, "y": 15204, "quelle": "L2", "messung": "greens_zcsw/orte/gr_b_3"},
+   "gr_b_4": {"x": 11960, "y": 15044, "quelle": "L2", "messung": "greens_zcsw/orte/gr_b_4"},
+   "gr_b_5": {"x": 11782, "y": 15075, "quelle": "L2", "messung": "greens_zcsw/orte/gr_b_5"},
+   "gr_b_6": {"x": 11763, "y": 15058, "quelle": "L2", "messung": "greens_zcsw/orte/gr_b_6"},
+   "gr_c_1": {"x": 12370, "y": 15133, "quelle": "L2", "messung": "greens_zcsw/orte/gr_c_1"},
+   "gr_c_2": {"x": 12291, "y": 15062, "quelle": "L2", "messung": "greens_zcsw/orte/gr_c_2"},
+   "gr_c_3": {"x": 12263, "y": 14774, "quelle": "L2", "messung": "greens_zcsw/orte/gr_c_3"},
+   "gr_c_4": {"x": 12443, "y": 14723, "quelle": "L2", "messung": "greens_zcsw/orte/gr_c_4"},
+   "gr_c_5": {"x": 12372, "y": 15092, "quelle": "L2", "messung": "greens_zcsw/orte/gr_c_5"},
+   "gr_d_1": {"x": 12594, "y": 15328, "quelle": "L2", "messung": "greens_zcsw/orte/gr_d_1"},
+   "gr_d_2": {"x": 12545, "y": 15392, "quelle": "L2", "messung": "greens_zcsw/orte/gr_d_2"},
+   "gr_d_3": {"x": 12433, "y": 15339, "quelle": "L2", "messung": "greens_zcsw/orte/gr_d_3"},
+   "gr_d_5": {"x": 12460, "y": 15299, "quelle": "L2", "messung": "greens_zcsw/orte/gr_d_5"},
+   "gr_d_6": {"x": 12404, "y": 15302, "quelle": "L2", "messung": "greens_zcsw/orte/gr_d_6"},
+   "gr_e_1": {"x": 12520, "y": 15341, "quelle": "L2", "messung": "greens_zcsw/orte/gr_e_1"},
+   "gr_e_2": {"x": 12593, "y": 15386, "quelle": "L2", "messung": "greens_zcsw/orte/gr_e_2"},
+   "gr_e_3": {"x": 12634, "y": 15346, "quelle": "L2", "messung": "greens_zcsw/orte/gr_e_3"},
+   "gr_e_4": {"x": 12540, "y": 15549, "quelle": "L2", "messung": "greens_zcsw/orte/gr_e_4"},
+   "gr_e_5": {"x": 12201, "y": 15722, "quelle": "L2", "messung": "greens_zcsw/orte/gr_e_5"},
+   "gr_e_6": {"x": 12110, "y": 15640, "quelle": "L2", "messung": "greens_zcsw/orte/gr_e_6"},
+   "gr_f_1": {"x": 12397, "y": 15391, "quelle": "L2", "messung": "greens_zcsw/orte/gr_f_1"},
+   "gr_f_2": {"x": 12316, "y": 15469, "quelle": "L2", "messung": "greens_zcsw/orte/gr_f_2"},
+   "gr_f_4": {"x": 12126, "y": 15507, "quelle": "L2", "messung": "greens_zcsw/orte/gr_f_4"},
+   "gr_green_1_1": {"x": 12285, "y": 15201, "quelle": "L2", "messung": "greens_zcsw/orte/gr_green_1_1"},
+   "gr_green_1_3": {"x": 12252, "y": 15173, "quelle": "L2", "messung": "greens_zcsw/orte/gr_green_1_3"},
+   "gr_green_1_4": {"x": 12301, "y": 15125, "quelle": "L2", "messung": "greens_zcsw/orte/gr_green_1_4"},
+   "gr_green_1_5": {"x": 12330, "y": 15187, "quelle": "L2", "messung": "greens_zcsw/orte/gr_green_1_5"},
+   "gr_green_1_6": {"x": 12302, "y": 15221, "quelle": "L2", "messung": "greens_zcsw/orte/gr_green_1_6"},
+   "gr_green_2_1": {"x": 12152, "y": 15376, "quelle": "L2", "messung": "greens_zcsw/orte/gr_green_2_1"},
+   "gr_green_2_2": {"x": 12087, "y": 15419, "quelle": "L2", "messung": "greens_zcsw/orte/gr_green_2_2"},
+   "gr_green_2_3": {"x": 12105, "y": 15466, "quelle": "L2", "messung": "greens_zcsw/orte/gr_green_2_3"},
+   "gr_green_2_4": {"x": 12122, "y": 15529, "quelle": "L2", "messung": "greens_zcsw/orte/gr_green_2_4"},
+   "gr_du_1": {"x": 12455, "y": 15432, "quelle": "L2", "messung": "greens_zcsw/orte/gr_du_1"},
+   "gr_du_2": {"x": 12179, "y": 15327, "quelle": "L2", "messung": "greens_zcsw/orte/gr_du_2"},
+   "gr_du_3": {"x": 11938, "y": 15091, "quelle": "L2", "messung": "greens_zcsw/orte/gr_du_3"},
+   "gr_du_4": {"x": 11880, "y": 15136, "quelle": "L2", "messung": "greens_zcsw/orte/gr_du_4"},
+   "ke_vloxx_1": {"x": 11966, "y": 15658, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_vloxx_1"},
+   "ke_mit_1_1": {"x": 12051, "y": 16079, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_mit_1_1"},
+   "ke_mit_1_3": {"x": 12113, "y": 16039, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_mit_1_3"},
+   "ke_mit_1_4": {"x": 11967, "y": 15992, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_mit_1_4"},
+   "ke_mit_1_5": {"x": 11927, "y": 16002, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_mit_1_5"},
+   "ke_mit_1_6": {"x": 11976, "y": 16021, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_mit_1_6"},
+   "ke_mit_3_1": {"x": 11874, "y": 15849, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_mit_3_1"},
+   "ke_mit_3_4": {"x": 11840, "y": 15833, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_mit_3_4"},
+   "ke_mit_3_5": {"x": 11743, "y": 15669, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_mit_3_5"},
+   "ke_mit_3_6": {"x": 11732, "y": 15627, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_mit_3_6"},
+   "ke_mit_4_1": {"x": 11993, "y": 15929, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_mit_4_1"},
+   "ke_mit_4_2": {"x": 12103, "y": 15807, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_mit_4_2"},
+   "ke_mit_4_3": {"x": 12113, "y": 15699, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_mit_4_3"},
+   "ke_mit_4_4": {"x": 12151, "y": 15783, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_mit_4_4"},
+   "ke_mit_4_6": {"x": 12167, "y": 15747, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_mit_4_6"},
+   "ke_mit_5_1": {"x": 11956, "y": 16034, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_mit_5_1"},
+   "ke_mit_5_3": {"x": 12037, "y": 15994, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_mit_5_3"},
+   "ke_mit_5_4": {"x": 12006, "y": 15894, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_mit_5_4"},
+   "ke_mit_5_5": {"x": 12167, "y": 15833, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_mit_5_5"},
+   "ke_mit_5_6": {"x": 12169, "y": 15780, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_mit_5_6"},
+   "ke_mit_7_1": {"x": 11883, "y": 16074, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_mit_7_1"},
+   "ke_mit_7_2": {"x": 11909, "y": 16126, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_mit_7_2"},
+   "ke_mit_7_3": {"x": 11937, "y": 16078, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_mit_7_3"},
+   "ke_mit_7_4": {"x": 11899, "y": 16010, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_mit_7_4"},
+   "ke_mit_8_1": {"x": 11900, "y": 16090, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_mit_8_1"},
+   "ke_mit_8_2": {"x": 11933, "y": 15874, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_mit_8_2"},
+   "ke_mit_8_3": {"x": 11923, "y": 16010, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_mit_8_3"},
+   "ke_mit_8_5": {"x": 11900, "y": 15967, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_mit_8_5"},
+   "ke_mit_8_6": {"x": 11951, "y": 15897, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_mit_8_6"},
+   "ke_mit_9_1": {"x": 11913, "y": 16079, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_mit_9_1"},
+   "ke_mit_9_2": {"x": 11881, "y": 16095, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_mit_9_2"},
+   "ke_mit_9_3": {"x": 11792, "y": 15906, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_mit_9_3"},
+   "ke_mit_9_4": {"x": 11833, "y": 15681, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_mit_9_4"},
+   "ke_mit_9_5": {"x": 11773, "y": 15682, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_mit_9_5"},
+   "ke_mit_9_6": {"x": 11767, "y": 15826, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_mit_9_6"},
+   "ke_g1_1": {"x": 11828, "y": 15835, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_g1_1"},
+   "ke_g1_3": {"x": 11789, "y": 15750, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_g1_3"},
+   "ke_g1_4": {"x": 11798, "y": 15642, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_g1_4"},
+   "ke_g2_1": {"x": 11950, "y": 15954, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_g2_1"},
+   "ke_g2_2": {"x": 11916, "y": 16072, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_g2_2"},
+   "ke_g2_3": {"x": 11820, "y": 16014, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_g2_3"},
+   "ke_g2_4": {"x": 11896, "y": 15998, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_g2_4"},
+   "ke_du_1": {"x": 11904, "y": 16078, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_du_1"},
+   "ke_du_2": {"x": 11897, "y": 16115, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_du_2"},
+   "ke_du_3": {"x": 11811, "y": 16112, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_du_3"},
+   "ke_du_4": {"x": 12122, "y": 15920, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_du_4"},
+   "ke_du_5": {"x": 12171, "y": 15730, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_du_5"},
+   "ke_du_6": {"x": 12187, "y": 15760, "quelle": "L2", "messung": "ketten_iz7d/orte/ke_du_6"},
+   "pf_platz_1": {"x": 10020, "y": 15850, "quelle": "L2", "messung": "pfuetzen_zcsw/orte/pf_platz_1"},
+   "pf_platz_2": {"x": 10250, "y": 16300, "quelle": "L2", "messung": "pfuetzen_zcsw/orte/pf_platz_2"},
+   "pf_platz_3": {"x": 10980, "y": 16220, "quelle": "L2", "messung": "pfuetzen_zcsw/orte/pf_platz_3"},
+   "pf_drin": {"x": 10330, "y": 15560, "quelle": "Q1", "beispiel": true},
+   "pf_vloxx_1": {"x": 10250, "y": 15648, "quelle": "L2", "messung": "pfuetzen_zcsw/orte/pf_vloxx_1"},
+   "pf_gruppe_1": {"x": 10380, "y": 15548, "quelle": "L2", "messung": "pfuetzen_zcsw/orte/pf_gruppe_1"},
+   "pf_gruppe_2": {"x": 10349, "y": 15548, "quelle": "L2", "messung": "pfuetzen_zcsw/orte/pf_gruppe_2"},
+   "pf_gruppe_3": {"x": 10436, "y": 15531, "quelle": "L2", "messung": "pfuetzen_zcsw/orte/pf_gruppe_3"},
+   "pf_gruppe_4": {"x": 10485, "y": 15557, "quelle": "L2", "messung": "pfuetzen_zcsw/orte/pf_gruppe_4"},
+   "pf_a_1": {"x": 10703, "y": 15623, "quelle": "L2", "messung": "pfuetzen_zcsw/orte/pf_a_1"},
+   "pf_a_2": {"x": 10557, "y": 15847, "quelle": "L2", "messung": "pfuetzen_zcsw/orte/pf_a_2"},
+   "pf_a_3": {"x": 10644, "y": 15927, "quelle": "L2", "messung": "pfuetzen_zcsw/orte/pf_a_3"},
+   "pf_a_4": {"x": 10825, "y": 16108, "quelle": "L2", "messung": "pfuetzen_zcsw/orte/pf_a_4"},
+   "pf_a_5": {"x": 10890, "y": 16235, "quelle": "L2", "messung": "pfuetzen_zcsw/orte/pf_a_5"},
+   "pf_a_6": {"x": 10590, "y": 16161, "quelle": "L2", "messung": "pfuetzen_zcsw/orte/pf_a_6"},
+   "pf_a_7": {"x": 10983, "y": 15823, "quelle": "L2", "messung": "pfuetzen_zcsw/orte/pf_a_7"},
+   "pf_b_1": {"x": 10329, "y": 15811, "quelle": "L2", "messung": "pfuetzen_zcsw/orte/pf_b_1"},
+   "pf_b_2": {"x": 10288, "y": 15825, "quelle": "L2", "messung": "pfuetzen_zcsw/orte/pf_b_2"},
+   "pf_b_3": {"x": 10089, "y": 15823, "quelle": "L2", "messung": "pfuetzen_zcsw/orte/pf_b_3"},
+   "pf_b_4": {"x": 10070, "y": 15768, "quelle": "L2", "messung": "pfuetzen_zcsw/orte/pf_b_4"},
+   "pf_b_5": {"x": 10002, "y": 15885, "quelle": "L2", "messung": "pfuetzen_zcsw/orte/pf_b_5"},
+   "pf_b_6": {"x": 10485, "y": 15762, "quelle": "L2", "messung": "pfuetzen_zcsw/orte/pf_b_6"},
+   "pf_b_7": {"x": 11290, "y": 15541, "quelle": "L2", "messung": "pfuetzen_zcsw/orte/pf_b_7"},
+   "pf_du_1": {"x": 10267, "y": 15866, "quelle": "L2", "messung": "pfuetzen_zcsw/orte/pf_du_1"},
+   "pf_du_3": {"x": 10175, "y": 15975, "quelle": "L2", "messung": "pfuetzen_zcsw/orte/pf_du_3"},
+   "pf_du_4": {"x": 10318, "y": 16205, "quelle": "L2", "messung": "pfuetzen_zcsw/orte/pf_du_4"},
+   "pf_du_5": {"x": 10256, "y": 16299, "quelle": "L2", "messung": "pfuetzen_zcsw/orte/pf_du_5"},
+   "pf_du_aus": {"x": 10580, "y": 15970, "quelle": "Q1", "beispiel": true},
+   "ku_start": {"x": 12220, "y": 15330, "quelle": "L2", "messung": "kugel_zcsw/orte/ku_start"},
+   "ku_ziel": {"x": 10750, "y": 15630, "quelle": "L2", "messung": "kugel_zcsw/orte/ku_ziel"},
+   "ku_pfeil": {"x": 9814, "y": 15828, "quelle": "L2", "messung": "kugel_zcsw/orte/ku_pfeil"},
+   "ku_fix_1": {"x": 12073, "y": 15356, "quelle": "L2", "messung": "kugel_zcsw/orte/ku_fix_1"},
+   "ku_fix_2": {"x": 12075, "y": 15403, "quelle": "L2", "messung": "kugel_zcsw/orte/ku_fix_2"},
+   "ku_fix_3": {"x": 12054, "y": 15621, "quelle": "L2", "messung": "kugel_zcsw/orte/ku_fix_3"},
+   "ku_fix_4": {"x": 11633, "y": 15684, "quelle": "L2", "messung": "kugel_zcsw/orte/ku_fix_4"},
+   "ku_fix_5": {"x": 11255, "y": 15644, "quelle": "L2", "messung": "kugel_zcsw/orte/ku_fix_5"},
+   "ku_fix_6": {"x": 11089, "y": 15735, "quelle": "L2", "messung": "kugel_zcsw/orte/ku_fix_6"},
+   "ku_du_1": {"x": 12216, "y": 15402, "quelle": "L2", "messung": "kugel_zcsw/orte/ku_du_1"},
+   "ku_du_2": {"x": 12130, "y": 15492, "quelle": "L2", "messung": "kugel_zcsw/orte/ku_du_2"},
+   "ku_du_3": {"x": 12082, "y": 15526, "quelle": "L2", "messung": "kugel_zcsw/orte/ku_du_3"},
+   "ku_du_4": {"x": 11809, "y": 15492, "quelle": "L2", "messung": "kugel_zcsw/orte/ku_du_4"},
+   "ku_du_5": {"x": 11529, "y": 15521, "quelle": "L2", "messung": "kugel_zcsw/orte/ku_du_5"},
+   "ku_du_6": {"x": 11081, "y": 15664, "quelle": "L2", "messung": "kugel_zcsw/orte/ku_du_6"},
+   "fk_vloxx_1": {"x": 12025, "y": 15372, "quelle": "L2", "messung": "fluch_x7mn/orte/fk_vloxx_1"},
+   "fk_s0_1": {"x": 11976, "y": 15101, "quelle": "L2", "messung": "fluch_x7mn/orte/fk_s0_1"},
+   "fk_s0_2": {"x": 11969, "y": 15056, "quelle": "L2", "messung": "fluch_x7mn/orte/fk_s0_2"},
+   "fk_s0_5": {"x": 12017, "y": 15096, "quelle": "L2", "messung": "fluch_x7mn/orte/fk_s0_5"},
+   "fk_s1_1": {"x": 12307, "y": 15308, "quelle": "L2", "messung": "fluch_x7mn/orte/fk_s1_1"},
+   "fk_s1_2": {"x": 12418, "y": 15264, "quelle": "L2", "messung": "fluch_x7mn/orte/fk_s1_2"},
+   "fk_s1_3": {"x": 12405, "y": 15296, "quelle": "L2", "messung": "fluch_x7mn/orte/fk_s1_3"},
+   "fk_s2_1": {"x": 12107, "y": 15297, "quelle": "L2", "messung": "fluch_x7mn/orte/fk_s2_1"},
+   "fk_s2_2": {"x": 12047, "y": 15421, "quelle": "L2", "messung": "fluch_x7mn/orte/fk_s2_2"},
+   "fk_s2_3": {"x": 11973, "y": 15474, "quelle": "L2", "messung": "fluch_x7mn/orte/fk_s2_3"},
+   "fk_s3_1": {"x": 12411, "y": 15223, "quelle": "L2", "messung": "fluch_x7mn/orte/fk_s3_1"},
+   "fk_s3_2": {"x": 12463, "y": 15202, "quelle": "L2", "messung": "fluch_x7mn/orte/fk_s3_2"},
+   "fk_s3_5": {"x": 12430, "y": 15333, "quelle": "L2", "messung": "fluch_x7mn/orte/fk_s3_5"},
+   "fk_s4_1": {"x": 12222, "y": 15551, "quelle": "L2", "messung": "fluch_x7mn/orte/fk_s4_1"},
+   "fk_s4_2": {"x": 12041, "y": 15474, "quelle": "L2", "messung": "fluch_x7mn/orte/fk_s4_2"},
+   "fk_s4_3": {"x": 11845, "y": 15552, "quelle": "L2", "messung": "fluch_x7mn/orte/fk_s4_3"},
+   "fk_s4_4": {"x": 11855, "y": 15511, "quelle": "L2", "messung": "fluch_x7mn/orte/fk_s4_4"},
+   "fk_s4_5": {"x": 11917, "y": 15577, "quelle": "L2", "messung": "fluch_x7mn/orte/fk_s4_5"},
+   "fk_s5_1": {"x": 12269, "y": 15226, "quelle": "L2", "messung": "fluch_x7mn/orte/fk_s5_1"},
+   "fk_s5_2": {"x": 12308, "y": 15212, "quelle": "L2", "messung": "fluch_x7mn/orte/fk_s5_2"},
+   "fk_s5_5": {"x": 12350, "y": 15171, "quelle": "L2", "messung": "fluch_x7mn/orte/fk_s5_5"},
+   "fk_s7_1": {"x": 12014, "y": 15534, "quelle": "L2", "messung": "fluch_x7mn/orte/fk_s7_1"},
+   "fk_s7_3": {"x": 12056, "y": 15515, "quelle": "L2", "messung": "fluch_x7mn/orte/fk_s7_3"},
+   "fk_s7_4": {"x": 12066, "y": 15547, "quelle": "L2", "messung": "fluch_x7mn/orte/fk_s7_4"},
+   "fk_s7_5": {"x": 12101, "y": 15559, "quelle": "L2", "messung": "fluch_x7mn/orte/fk_s7_5"},
+   "fk_s9_1": {"x": 12275, "y": 15393, "quelle": "L2", "messung": "fluch_x7mn/orte/fk_s9_1"},
+   "fk_s9_3": {"x": 12199, "y": 15537, "quelle": "L2", "messung": "fluch_x7mn/orte/fk_s9_3"},
+   "fk_s9_4": {"x": 12110, "y": 15581, "quelle": "L2", "messung": "fluch_x7mn/orte/fk_s9_4"},
+   "fk_s9_5": {"x": 12125, "y": 15555, "quelle": "L2", "messung": "fluch_x7mn/orte/fk_s9_5"},
+   "fk_du_1": {"x": 11997, "y": 15244, "quelle": "L2", "messung": "fluch_x7mn/orte/fk_du_1"},
+   "fk_du_3": {"x": 11944, "y": 15195, "quelle": "L2", "messung": "fluch_x7mn/orte/fk_du_3"},
+   "fk_du_4": {"x": 11910, "y": 15113, "quelle": "L2", "messung": "fluch_x7mn/orte/fk_du_4"},
+   "fk_du_5": {"x": 11770, "y": 15046, "quelle": "L2", "messung": "fluch_x7mn/orte/fk_du_5"},
+   "fk_du_6": {"x": 11732, "y": 15026, "quelle": "L2", "messung": "fluch_x7mn/orte/fk_du_6"},
+   "fk_du_7": {"x": 11806, "y": 15066, "quelle": "L2", "messung": "fluch_x7mn/orte/fk_du_7"},
+   "fk_kreis_1": {"x": 12350, "y": 15110, "quelle": "L2", "messung": "fluch_x7mn/orte/fk_kreis_1"},
+   "fk_kreis_2": {"x": 12460, "y": 15200, "quelle": "L2", "messung": "fluch_x7mn/orte/fk_kreis_2"},
+   "fk_kreis_3": {"x": 12000, "y": 15240, "quelle": "L2", "messung": "fluch_x7mn/orte/fk_kreis_3"},
+   "fk_kreis_4": {"x": 12070, "y": 15460, "quelle": "L2", "messung": "fluch_x7mn/orte/fk_kreis_4"},
+   "ge_vorn": {"x": 11168, "y": 15767, "quelle": "Q1", "beispiel": true},
+   "ge_seite": {"x": 10676, "y": 16045, "quelle": "Q1", "beispiel": true},
+   "ge_hinten": {"x": 10363, "y": 15735, "quelle": "Q1", "beispiel": true},
+   "ge_vloxx_1": {"x": 10749, "y": 15631, "quelle": "L2", "messung": "geschosse_zcsw/orte/ge_vloxx_1"},
+   "ge_fix_1": {"x": 11133, "y": 15542, "quelle": "L2", "messung": "geschosse_zcsw/orte/ge_fix_1"},
+   "an_start": {"x": 12220, "y": 15330, "quelle": "L2", "messung": "ansturm_zcsw/orte/an_start"},
+   "an_ziel": {"x": 10833, "y": 15166, "quelle": "L2", "messung": "ansturm_zcsw/orte/an_ziel"},
+   "an_pfeil": {"x": 9778, "y": 15047, "quelle": "L2", "messung": "ansturm_zcsw/orte/an_pfeil"},
+   "an_fix_1": {"x": 11929, "y": 15382, "quelle": "L2", "messung": "ansturm_zcsw/orte/an_fix_1"},
+   "an_fix_2": {"x": 11838, "y": 15301, "quelle": "L2", "messung": "ansturm_zcsw/orte/an_fix_2"},
+   "an_fix_3": {"x": 11735, "y": 15470, "quelle": "L2", "messung": "ansturm_zcsw/orte/an_fix_3"},
+   "an_fix_4": {"x": 11699, "y": 15768, "quelle": "L2", "messung": "ansturm_zcsw/orte/an_fix_4"},
+   "an_fix_5": {"x": 11492, "y": 15669, "quelle": "L2", "messung": "ansturm_zcsw/orte/an_fix_5"},
+   "an_fix_6": {"x": 11190, "y": 15616, "quelle": "L2", "messung": "ansturm_zcsw/orte/an_fix_6"},
+   "an_du_1": {"x": 12119, "y": 15358, "quelle": "L2", "messung": "ansturm_zcsw/orte/an_du_1"},
+   "an_du_2": {"x": 11929, "y": 15274, "quelle": "L2", "messung": "ansturm_zcsw/orte/an_du_2"},
+   "an_du_3": {"x": 11883, "y": 15360, "quelle": "L2", "messung": "ansturm_zcsw/orte/an_du_3"},
+   "an_du_4": {"x": 11686, "y": 15450, "quelle": "L2", "messung": "ansturm_zcsw/orte/an_du_4"},
+   "an_du_5": {"x": 11637, "y": 15660, "quelle": "L2", "messung": "ansturm_zcsw/orte/an_du_5"},
+   "an_du_6": {"x": 11526, "y": 15722, "quelle": "L2", "messung": "ansturm_zcsw/orte/an_du_6"},
+   "an_du_7": {"x": 11151, "y": 15612, "quelle": "L2", "messung": "ansturm_zcsw/orte/an_du_7"},
+   "an_spur_1": {"x": 12220, "y": 15330, "quelle": "L2", "messung": "ansturm_zcsw/orte/an_spur_1"},
+   "an_spur_2": {"x": 11990, "y": 15300, "quelle": "L2", "messung": "ansturm_zcsw/orte/an_spur_2"},
+   "an_spur_3": {"x": 11760, "y": 15270, "quelle": "L2", "messung": "ansturm_zcsw/orte/an_spur_3"},
+   "an_spur_4": {"x": 11530, "y": 15250, "quelle": "L2", "messung": "ansturm_zcsw/orte/an_spur_4"},
+   "an_spur_5": {"x": 11300, "y": 15220, "quelle": "L2", "messung": "ansturm_zcsw/orte/an_spur_5"},
+   "an_spur_6": {"x": 11060, "y": 15190, "quelle": "L2", "messung": "ansturm_zcsw/orte/an_spur_6"},
+   "wa_vloxx": {"x": 10830, "y": 15170, "quelle": "L2", "messung": "waende_zcsw/orte/wa_vloxx"},
+   "wa_n1": {"x": 14094, "y": 13731, "quelle": "L2", "messung": "waende_zcsw/orte/wa_n1"},
+   "wa_n2": {"x": 13715, "y": 17282, "quelle": "L2", "messung": "waende_zcsw/orte/wa_n2"},
+   "wa_n3": {"x": 10611, "y": 17186, "quelle": "L2", "messung": "waende_zcsw/orte/wa_n3"},
+   "wa_c1": {"x": 9781, "y": 15633, "quelle": "L2", "messung": "waende_zcsw/orte/wa_c1"},
+   "wa_c2": {"x": 9907, "y": 14495, "quelle": "L2", "messung": "waende_zcsw/orte/wa_c2"},
+   "wa_c3": {"x": 11048, "y": 13165, "quelle": "L2", "messung": "waende_zcsw/orte/wa_c3"},
+   "wa_du_1": {"x": 11281, "y": 15565, "quelle": "Q1", "beispiel": true},
+   "wa_du_2": {"x": 11088, "y": 15756, "quelle": "Q1", "beispiel": true},
+   "wa_gruppe": {"x": 11193, "y": 15993, "quelle": "Q1", "beispiel": true},
+   "ta_vorn": {"x": 11073, "y": 14810, "quelle": "Q1", "beispiel": true},
+   "ta_seite": {"x": 11263, "y": 15159, "quelle": "Q1", "beispiel": true},
+   "ta_hinten": {"x": 11095, "y": 15468, "quelle": "Q1", "beispiel": true},
+   "ta_vloxx_1": {"x": 10833, "y": 15166, "quelle": "L2", "messung": "tausend_zcsw/orte/ta_vloxx_1"},
+   "ta_fix_1": {"x": 10764, "y": 14789, "quelle": "L2", "messung": "tausend_zcsw/orte/ta_fix_1"},
+   "ta_fix_2": {"x": 10891, "y": 14840, "quelle": "L2", "messung": "tausend_zcsw/orte/ta_fix_2"},
+   "ta_fix_3": {"x": 11024, "y": 14809, "quelle": "L2", "messung": "tausend_zcsw/orte/ta_fix_3"},
+   "ta_gruppe": {"x": 10597, "y": 15198, "quelle": "L2", "messung": "tausend_zcsw/orte/ta_gruppe"},
+   "re_vloxx_1": {"x": 10833, "y": 15166, "quelle": "L2", "messung": "regen_zcsw/orte/re_vloxx_1"},
+   "re_s0_1": {"x": 10953, "y": 15399, "quelle": "L2", "messung": "regen_zcsw/orte/re_s0_1"},
+   "re_s0_2": {"x": 10925, "y": 15349, "quelle": "L2", "messung": "regen_zcsw/orte/re_s0_2"},
+   "re_s0_3": {"x": 10841, "y": 15272, "quelle": "L2", "messung": "regen_zcsw/orte/re_s0_3"},
+   "re_s0_4": {"x": 10674, "y": 15122, "quelle": "L2", "messung": "regen_zcsw/orte/re_s0_4"},
+   "re_s1_1": {"x": 10669, "y": 15305, "quelle": "L2", "messung": "regen_zcsw/orte/re_s1_1"},
+   "re_s1_2": {"x": 10573, "y": 15114, "quelle": "L2", "messung": "regen_zcsw/orte/re_s1_2"},
+   "re_s1_3": {"x": 10568, "y": 15075, "quelle": "L2", "messung": "regen_zcsw/orte/re_s1_3"},
+   "re_s1_4": {"x": 10592, "y": 14942, "quelle": "L2", "messung": "regen_zcsw/orte/re_s1_4"},
+   "re_s1_5": {"x": 10544, "y": 15031, "quelle": "L2", "messung": "regen_zcsw/orte/re_s1_5"},
+   "re_s2_1": {"x": 10715, "y": 15570, "quelle": "L2", "messung": "regen_zcsw/orte/re_s2_1"},
+   "re_s2_2": {"x": 10547, "y": 15324, "quelle": "L2", "messung": "regen_zcsw/orte/re_s2_2"},
+   "re_s2_3": {"x": 10557, "y": 15117, "quelle": "L2", "messung": "regen_zcsw/orte/re_s2_3"},
+   "re_s2_4": {"x": 10648, "y": 14971, "quelle": "L2", "messung": "regen_zcsw/orte/re_s2_4"},
+   "re_s2_5": {"x": 10680, "y": 14945, "quelle": "L2", "messung": "regen_zcsw/orte/re_s2_5"},
+   "re_s4_1": {"x": 10670, "y": 15009, "quelle": "L2", "messung": "regen_zcsw/orte/re_s4_1"},
+   "re_s4_2": {"x": 10638, "y": 15043, "quelle": "L2", "messung": "regen_zcsw/orte/re_s4_2"},
+   "re_s4_3": {"x": 10684, "y": 15098, "quelle": "L2", "messung": "regen_zcsw/orte/re_s4_3"},
+   "re_s4_4": {"x": 10701, "y": 15121, "quelle": "L2", "messung": "regen_zcsw/orte/re_s4_4"},
+   "re_s4_5": {"x": 10742, "y": 15138, "quelle": "L2", "messung": "regen_zcsw/orte/re_s4_5"},
+   "re_s5_1": {"x": 10641, "y": 15360, "quelle": "L2", "messung": "regen_zcsw/orte/re_s5_1"},
+   "re_s5_2": {"x": 10698, "y": 15445, "quelle": "L2", "messung": "regen_zcsw/orte/re_s5_2"},
+   "re_s5_3": {"x": 10598, "y": 15331, "quelle": "L2", "messung": "regen_zcsw/orte/re_s5_3"},
+   "re_s5_4": {"x": 10544, "y": 15272, "quelle": "L2", "messung": "regen_zcsw/orte/re_s5_4"},
+   "re_s5_5": {"x": 10621, "y": 15325, "quelle": "L2", "messung": "regen_zcsw/orte/re_s5_5"},
+   "re_s7_1": {"x": 10740, "y": 15215, "quelle": "L2", "messung": "regen_zcsw/orte/re_s7_1"},
+   "re_s7_3": {"x": 10754, "y": 15158, "quelle": "L2", "messung": "regen_zcsw/orte/re_s7_3"},
+   "re_s7_4": {"x": 10748, "y": 15130, "quelle": "L2", "messung": "regen_zcsw/orte/re_s7_4"},
+   "re_s9_1": {"x": 10628, "y": 15026, "quelle": "L2", "messung": "regen_zcsw/orte/re_s9_1"},
+   "re_s9_2": {"x": 10616, "y": 15071, "quelle": "L2", "messung": "regen_zcsw/orte/re_s9_2"},
+   "re_s9_3": {"x": 10608, "y": 15103, "quelle": "L2", "messung": "regen_zcsw/orte/re_s9_3"},
+   "re_s9_5": {"x": 10620, "y": 15056, "quelle": "L2", "messung": "regen_zcsw/orte/re_s9_5"},
+   "re_du_1": {"x": 11499, "y": 15003, "quelle": "L2", "messung": "regen_zcsw/orte/re_du_1"},
+   "re_du_3": {"x": 11390, "y": 15122, "quelle": "L2", "messung": "regen_zcsw/orte/re_du_3"},
+   "re_du_4": {"x": 11220, "y": 15058, "quelle": "L2", "messung": "regen_zcsw/orte/re_du_4"},
+   "re_du_5": {"x": 10965, "y": 14858, "quelle": "L2", "messung": "regen_zcsw/orte/re_du_5"},
+   "re_du_6": {"x": 10786, "y": 14793, "quelle": "L2", "messung": "regen_zcsw/orte/re_du_6"},
+   "re_du_7": {"x": 10640, "y": 14785, "quelle": "L2", "messung": "regen_zcsw/orte/re_du_7"},
+   "re_du_8": {"x": 10879, "y": 14855, "quelle": "L2", "messung": "regen_zcsw/orte/re_du_8"},
+   "re_kreis_1": {"x": 10670, "y": 15420, "quelle": "L2", "messung": "regen_zcsw/orte/re_kreis_1"},
+   "re_kreis_2": {"x": 10920, "y": 15350, "quelle": "L2", "messung": "regen_zcsw/orte/re_kreis_2"},
+   "re_kreis_3": {"x": 11300, "y": 15140, "quelle": "L2", "messung": "regen_zcsw/orte/re_kreis_3"},
+   "re_kreis_4": {"x": 10650, "y": 15400, "quelle": "L2", "messung": "regen_zcsw/orte/re_kreis_4"},
+   "re_kreis_5": {"x": 10610, "y": 15100, "quelle": "L2", "messung": "regen_zcsw/orte/re_kreis_5"},
+   "re_kreis_6": {"x": 10670, "y": 15120, "quelle": "L2", "messung": "regen_zcsw/orte/re_kreis_6"},
+   "re_kreis_7": {"x": 10680, "y": 14780, "quelle": "L2", "messung": "regen_zcsw/orte/re_kreis_7"},
+   "re_kreis_8": {"x": 10540, "y": 15270, "quelle": "L2", "messung": "regen_zcsw/orte/re_kreis_8"},
+   "re_kreis_9": {"x": 10610, "y": 15100, "quelle": "L2", "messung": "regen_zcsw/orte/re_kreis_9"},
+   "ec_vloxx": {"x": 10459, "y": 14382, "quelle": "L2", "messung": "echo_zcsw/orte/ec_vloxx"},
+   "ec_du_1": {"x": 10987, "y": 14428, "quelle": "Q1", "beispiel": true},
+   "ec_du_2": {"x": 11346, "y": 14538, "quelle": "Q1", "beispiel": true},
+   "ec_du_3": {"x": 10902, "y": 14460, "quelle": "Q1", "beispiel": true},
+   "ec_sw1_a": {"x": 10310, "y": 14860, "quelle": "L2", "messung": "echo_zcsw/orte/ec_sw1_a"},
+   "ec_sw1_b": {"x": 11408, "y": 13416, "quelle": "L2", "messung": "echo_zcsw/orte/ec_sw1_b"},
+   "ec_sw2_a": {"x": 10040, "y": 14650, "quelle": "L2", "messung": "echo_zcsw/orte/ec_sw2_a"},
+   "ec_sw2_b": {"x": 11555, "y": 13892, "quelle": "L2", "messung": "echo_zcsw/orte/ec_sw2_b"},
+   "ec_sw3_a": {"x": 9960, "y": 14320, "quelle": "L2", "messung": "echo_zcsw/orte/ec_sw3_a"},
+   "ec_sw3_b": {"x": 11286, "y": 15167, "quelle": "L2", "messung": "echo_zcsw/orte/ec_sw3_b"},
+   "ec_sw4_a": {"x": 10120, "y": 14020, "quelle": "L2", "messung": "echo_zcsw/orte/ec_sw4_a"},
+   "ec_sw4_b": {"x": 10519, "y": 15416, "quelle": "L2", "messung": "echo_zcsw/orte/ec_sw4_b"},
+   "ec_sw5_a": {"x": 10430, "y": 13880, "quelle": "L2", "messung": "echo_zcsw/orte/ec_sw5_a"},
+   "ec_sw5_b": {"x": 10178, "y": 15190, "quelle": "L2", "messung": "echo_zcsw/orte/ec_sw5_b"},
+   "ec_sw6_a": {"x": 10760, "y": 13980, "quelle": "L2", "messung": "echo_zcsw/orte/ec_sw6_a"},
+   "ec_sw6_b": {"x": 10721, "y": 15191, "quelle": "L2", "messung": "echo_zcsw/orte/ec_sw6_b"},
+   "ec_sw7_a": {"x": 10950, "y": 14270, "quelle": "L2", "messung": "echo_zcsw/orte/ec_sw7_a"},
+   "ec_sw7_b": {"x": 9924, "y": 14631, "quelle": "L2", "messung": "echo_zcsw/orte/ec_sw7_b"},
+   "ec_sw8_a": {"x": 10400, "y": 13890, "quelle": "L2", "messung": "echo_zcsw/orte/ec_sw8_a"},
+   "ec_sw8_b": {"x": 10444, "y": 14865, "quelle": "L2", "messung": "echo_zcsw/orte/ec_sw8_b"},
+   "ex_vloxx_1": {"x": 10459, "y": 14382, "quelle": "L2", "messung": "exzision_zcsw/orte/ex_vloxx_1"},
+   "ex_du_1": {"x": 10792, "y": 14307, "quelle": "L2", "messung": "exzision_zcsw/orte/ex_du_1"},
+   "ex_du_2": {"x": 10732, "y": 14392, "quelle": "L2", "messung": "exzision_zcsw/orte/ex_du_2"},
+   "ex_du_3": {"x": 10681, "y": 14353, "quelle": "L2", "messung": "exzision_zcsw/orte/ex_du_3"},
+   "ex_du_4": {"x": 10553, "y": 14151, "quelle": "L2", "messung": "exzision_zcsw/orte/ex_du_4"},
+   "ex_du_5": {"x": 10464, "y": 14135, "quelle": "L2", "messung": "exzision_zcsw/orte/ex_du_5"},
+   "ex_du_6": {"x": 10456, "y": 14175, "quelle": "L2", "messung": "exzision_zcsw/orte/ex_du_6"},
+   "ex_du_7": {"x": 10377, "y": 14231, "quelle": "L2", "messung": "exzision_zcsw/orte/ex_du_7"},
+   "ex_du_8": {"x": 10346, "y": 14220, "quelle": "L2", "messung": "exzision_zcsw/orte/ex_du_8"},
+   "ex_du_9": {"x": 10568, "y": 14232, "quelle": "L2", "messung": "exzision_zcsw/orte/ex_du_9"},
+   "ex_halb_1": {"x": 10440, "y": 14450, "quelle": "L2", "messung": "exzision_zcsw/orte/ex_halb_1"},
+   "ex_halb_2": {"x": 10700, "y": 14960, "quelle": "L2", "messung": "exzision_zcsw/orte/ex_halb_2"},
+   "ex_halb_3": {"x": 10590, "y": 14470, "quelle": "L2", "messung": "exzision_zcsw/orte/ex_halb_3"},
+   "ex_halb_4": {"x": 10200, "y": 15220, "quelle": "L2", "messung": "exzision_zcsw/orte/ex_halb_4"},
+   "ex_halb_5": {"x": 11150, "y": 14340, "quelle": "L2", "messung": "exzision_zcsw/orte/ex_halb_5"},
+   "ex_halb_6": {"x": 11020, "y": 14340, "quelle": "L2", "messung": "exzision_zcsw/orte/ex_halb_6"},
+   "ex_halb_7": {"x": 11270, "y": 14900, "quelle": "L2", "messung": "exzision_zcsw/orte/ex_halb_7"},
+   "ex_halb_8": {"x": 9930, "y": 14710, "quelle": "L2", "messung": "exzision_zcsw/orte/ex_halb_8"},
+   "ex_halb_9": {"x": 11390, "y": 13910, "quelle": "L2", "messung": "exzision_zcsw/orte/ex_halb_9"},
+   "ex_halb_10": {"x": 10460, "y": 14190, "quelle": "L2", "messung": "exzision_zcsw/orte/ex_halb_10"},
+   "ex_halb_11": {"x": 10720, "y": 15020, "quelle": "L2", "messung": "exzision_zcsw/orte/ex_halb_11"},
+   "ex_halb_12": {"x": 10860, "y": 14590, "quelle": "L2", "messung": "exzision_zcsw/orte/ex_halb_12"},
+   "ex_halb_13": {"x": 11450, "y": 14710, "quelle": "L2", "messung": "exzision_zcsw/orte/ex_halb_13"},
+   "ex_halb_14": {"x": 10450, "y": 14990, "quelle": "L2", "messung": "exzision_zcsw/orte/ex_halb_14"},
+   "ex_halb_15": {"x": 10060, "y": 14590, "quelle": "L2", "messung": "exzision_zcsw/orte/ex_halb_15"},
+   "di_mitte": {"x": 10780, "y": 15540, "quelle": "L2", "messung": "division_zcsw/orte/di_mitte"},
+   "di_vorn": {"x": 10679, "y": 14808, "quelle": "Q1", "beispiel": true},
+   "di_seite": {"x": 11156, "y": 14317, "quelle": "Q1", "beispiel": true},
+   "di_hinten": {"x": 10494, "y": 13963, "quelle": "Q1", "beispiel": true},
+   "di_vloxx_1": {"x": 10459, "y": 14382, "quelle": "L2", "messung": "division_zcsw/orte/di_vloxx_1"},
+   "di_fix_1": {"x": 10567, "y": 14995, "quelle": "L2", "messung": "division_zcsw/orte/di_fix_1"},
+   "di_fix_2": {"x": 10469, "y": 14895, "quelle": "L2", "messung": "division_zcsw/orte/di_fix_2"},
+   "di_fix_3": {"x": 10403, "y": 14503, "quelle": "L2", "messung": "division_zcsw/orte/di_fix_3"},
+   "po_1": {"x": 12220, "y": 15330, "quelle": "L2", "messung": "portale_zcsw/orte/po_1"},
+   "po_2": {"x": 10460, "y": 14380, "quelle": "L2", "messung": "portale_zcsw/orte/po_2"},
+   "po_du_1": {"x": 12041, "y": 15265, "quelle": "Q1", "beispiel": true},
+   "po_du_2": {"x": 11712, "y": 14974, "quelle": "Q1", "beispiel": true},
+   "po_du_3": {"x": 10986, "y": 14572, "quelle": "Q1", "beispiel": true},
+   "sp_vloxx_1": {"x": 12222, "y": 15327, "quelle": "L2", "messung": "split_zcsw/orte/sp_vloxx_1"},
+   "sp_champ_1": {"x": 12180, "y": 15980, "quelle": "L2", "messung": "split_zcsw/orte/sp_champ_1"},
+   "sp_elite1_1": {"x": 11718, "y": 15783, "quelle": "L2", "messung": "split_zcsw/orte/sp_elite1_1"},
+   "sp_elite1_3": {"x": 12762, "y": 16400, "quelle": "L2", "messung": "split_zcsw/orte/sp_elite1_3"},
+   "sp_elite1_5": {"x": 12301, "y": 16087, "quelle": "L2", "messung": "split_zcsw/orte/sp_elite1_5"},
+   "sp_elite2_1": {"x": 11522, "y": 15321, "quelle": "L2", "messung": "split_zcsw/orte/sp_elite2_1"},
+   "sp_elite2_2": {"x": 11614, "y": 14878, "quelle": "L2", "messung": "split_zcsw/orte/sp_elite2_2"},
+   "sp_elite2_3": {"x": 11375, "y": 14486, "quelle": "L2", "messung": "split_zcsw/orte/sp_elite2_3"},
+   "sp_elite2_4": {"x": 11248, "y": 14250, "quelle": "L2", "messung": "split_zcsw/orte/sp_elite2_4"},
+   "sp_elite2_5": {"x": 11477, "y": 14587, "quelle": "L2", "messung": "split_zcsw/orte/sp_elite2_5"},
+   "sp_elite2_6": {"x": 12158, "y": 15574, "quelle": "L2", "messung": "split_zcsw/orte/sp_elite2_6"},
+   "sp_gruppe_1": {"x": 11304, "y": 15657, "quelle": "L2", "messung": "split_zcsw/orte/sp_gruppe_1"},
+   "sp_gruppe_2": {"x": 12026, "y": 15930, "quelle": "L2", "messung": "split_zcsw/orte/sp_gruppe_2"},
+   "sp_gruppe_3": {"x": 12133, "y": 16116, "quelle": "L2", "messung": "split_zcsw/orte/sp_gruppe_3"},
+   "sp_gruppe_4": {"x": 12195, "y": 16085, "quelle": "L2", "messung": "split_zcsw/orte/sp_gruppe_4"},
+   "sp_gruppe_5": {"x": 12120, "y": 15994, "quelle": "L2", "messung": "split_zcsw/orte/sp_gruppe_5"},
+   "sp_gruppe_6": {"x": 12127, "y": 15784, "quelle": "L2", "messung": "split_zcsw/orte/sp_gruppe_6"},
+   "sp_gruppe_7": {"x": 12460, "y": 15525, "quelle": "L2", "messung": "split_zcsw/orte/sp_gruppe_7"},
+   "sp_gruppe_8": {"x": 12465, "y": 15446, "quelle": "L2", "messung": "split_zcsw/orte/sp_gruppe_8"},
+   "sp_gruppe_9": {"x": 12310, "y": 15473, "quelle": "L2", "messung": "split_zcsw/orte/sp_gruppe_9"},
+   "sp_gruppe_10": {"x": 12311, "y": 15420, "quelle": "L2", "messung": "split_zcsw/orte/sp_gruppe_10"},
+   "sp_gruppe_11": {"x": 12297, "y": 15442, "quelle": "L2", "messung": "split_zcsw/orte/sp_gruppe_11"},
+   "sp_du_1": {"x": 11776, "y": 15956, "quelle": "L2", "messung": "split_zcsw/orte/sp_du_1"},
+   "sp_du_2": {"x": 12158, "y": 16059, "quelle": "L2", "messung": "split_zcsw/orte/sp_du_2"},
+   "sp_du_3": {"x": 12205, "y": 16162, "quelle": "L2", "messung": "split_zcsw/orte/sp_du_3"},
+   "sp_du_5": {"x": 12289, "y": 16090, "quelle": "L2", "messung": "split_zcsw/orte/sp_du_5"},
+   "sp_du_6": {"x": 12193, "y": 15541, "quelle": "L2", "messung": "split_zcsw/orte/sp_du_6"},
+   "sp_du_7": {"x": 12474, "y": 15421, "quelle": "L2", "messung": "split_zcsw/orte/sp_du_7"},
+   "sp_du_10": {"x": 12475, "y": 15537, "quelle": "L2", "messung": "split_zcsw/orte/sp_du_10"},
+   "sp_du_11": {"x": 12537, "y": 15451, "quelle": "L2", "messung": "split_zcsw/orte/sp_du_11"},
+   "sp_du_12": {"x": 12851, "y": 15411, "quelle": "L2", "messung": "split_zcsw/orte/sp_du_12"},
+   "sp_du_13": {"x": 13056, "y": 15346, "quelle": "L2", "messung": "split_zcsw/orte/sp_du_13"},
+   "sp_du_14": {"x": 13104, "y": 15139, "quelle": "L2", "messung": "split_zcsw/orte/sp_du_14"},
+   "sp_du_15": {"x": 12900, "y": 15113, "quelle": "L2", "messung": "split_zcsw/orte/sp_du_15"},
+   "sp_kreis_1": {"x": 12120, "y": 16000, "quelle": "L2", "messung": "split_zcsw/orte/sp_kreis_1"},
+   "sp_kreis_2": {"x": 11900, "y": 15680, "quelle": "L2", "messung": "split_zcsw/orte/sp_kreis_2"},
+   "sp_kreis_3": {"x": 12530, "y": 15480, "quelle": "L2", "messung": "split_zcsw/orte/sp_kreis_3"},
+   "sp_kugel_1": {"x": 13108, "y": 15189, "quelle": "L2", "messung": "split_zcsw/orte/sp_kugel_1"},
+   "sp_kugel_2": {"x": 12326, "y": 14710, "quelle": "L2", "messung": "split_zcsw/orte/sp_kugel_2"},
+   "sp_kugel_3": {"x": 12860, "y": 15187, "quelle": "L2", "messung": "split_zcsw/orte/sp_kugel_3"},
+   "sp_kugel_4": {"x": 13137, "y": 15010, "quelle": "L2", "messung": "split_zcsw/orte/sp_kugel_4"},
+   "sp_kugel_5": {"x": 13091, "y": 15411, "quelle": "L2", "messung": "split_zcsw/orte/sp_kugel_5"},
+   "as_aspekt": {"x": 11076, "y": 15238, "quelle": "L2", "messung": "aspekt_zcsw/orte/as_aspekt"},
+   "as_kugel_1": {"x": 11259, "y": 15526, "quelle": "L2", "messung": "aspekt_zcsw/orte/as_kugel_1"},
+   "as_kugel_2": {"x": 10868, "y": 15107, "quelle": "L2", "messung": "aspekt_zcsw/orte/as_kugel_2"},
+   "as_kugel_3": {"x": 11138, "y": 15654, "quelle": "L2", "messung": "aspekt_zcsw/orte/as_kugel_3"},
+   "as_gruppe_1": {"x": 10772, "y": 15328, "quelle": "L2", "messung": "aspekt_zcsw/orte/as_gruppe_1"},
+   "as_gruppe_2": {"x": 10811, "y": 15180, "quelle": "L2", "messung": "aspekt_zcsw/orte/as_gruppe_2"},
+   "as_gruppe_3": {"x": 10932, "y": 15141, "quelle": "L2", "messung": "aspekt_zcsw/orte/as_gruppe_3"},
+   "as_gruppe_4": {"x": 11288, "y": 14970, "quelle": "L2", "messung": "aspekt_zcsw/orte/as_gruppe_4"},
+   "as_du_1": {"x": 10855, "y": 15399, "quelle": "L2", "messung": "aspekt_zcsw/orte/as_du_1"},
+   "as_du_2": {"x": 10829, "y": 15328, "quelle": "L2", "messung": "aspekt_zcsw/orte/as_du_2"},
+   "as_du_3": {"x": 10889, "y": 15306, "quelle": "L2", "messung": "aspekt_zcsw/orte/as_du_3"},
+   "as_du_4": {"x": 11004, "y": 15295, "quelle": "L2", "messung": "aspekt_zcsw/orte/as_du_4"},
+   "as_du_7": {"x": 11138, "y": 15454, "quelle": "L2", "messung": "aspekt_zcsw/orte/as_du_7"},
+   "as_du_8": {"x": 11238, "y": 15452, "quelle": "L2", "messung": "aspekt_zcsw/orte/as_du_8"},
+   "en_vloxx_1": {"x": 12222, "y": 15327, "quelle": "L2", "messung": "ende_l9ur/orte/en_vloxx_1"},
+   "en_s0_1": {"x": 11999, "y": 15699, "quelle": "L2", "messung": "ende_l9ur/orte/en_s0_1"},
+   "en_s0_2": {"x": 12310, "y": 15867, "quelle": "L2", "messung": "ende_l9ur/orte/en_s0_2"},
+   "en_s0_3": {"x": 12815, "y": 15562, "quelle": "L2", "messung": "ende_l9ur/orte/en_s0_3"},
+   "en_s0_4": {"x": 12575, "y": 14894, "quelle": "L2", "messung": "ende_l9ur/orte/en_s0_4"},
+   "en_s0_5": {"x": 12319, "y": 14485, "quelle": "L2", "messung": "ende_l9ur/orte/en_s0_5"},
+   "en_s0_6": {"x": 12284, "y": 14212, "quelle": "L2", "messung": "ende_l9ur/orte/en_s0_6"},
+   "en_s0_7": {"x": 11883, "y": 14862, "quelle": "L2", "messung": "ende_l9ur/orte/en_s0_7"},
+   "en_s0_8": {"x": 11893, "y": 15237, "quelle": "L2", "messung": "ende_l9ur/orte/en_s0_8"},
+   "en_s0_9": {"x": 11667, "y": 15615, "quelle": "L2", "messung": "ende_l9ur/orte/en_s0_9"},
+   "en_s0_10": {"x": 11862, "y": 15884, "quelle": "L2", "messung": "ende_l9ur/orte/en_s0_10"},
+   "en_s0_11": {"x": 12475, "y": 15814, "quelle": "L2", "messung": "ende_l9ur/orte/en_s0_11"},
+   "en_s1_1": {"x": 12062, "y": 15774, "quelle": "L2", "messung": "ende_l9ur/orte/en_s1_1"},
+   "en_s1_2": {"x": 12479, "y": 15708, "quelle": "L2", "messung": "ende_l9ur/orte/en_s1_2"},
+   "en_s1_3": {"x": 12658, "y": 15178, "quelle": "L2", "messung": "ende_l9ur/orte/en_s1_3"},
+   "en_s1_4": {"x": 12498, "y": 14721, "quelle": "L2", "messung": "ende_l9ur/orte/en_s1_4"},
+   "en_s1_5": {"x": 12216, "y": 14502, "quelle": "L2", "messung": "ende_l9ur/orte/en_s1_5"},
+   "en_s1_6": {"x": 12192, "y": 14261, "quelle": "L2", "messung": "ende_l9ur/orte/en_s1_6"},
+   "en_s1_7": {"x": 11859, "y": 14863, "quelle": "L2", "messung": "ende_l9ur/orte/en_s1_7"},
+   "en_s1_8": {"x": 11687, "y": 15179, "quelle": "L2", "messung": "ende_l9ur/orte/en_s1_8"},
+   "en_s1_9": {"x": 11685, "y": 15709, "quelle": "L2", "messung": "ende_l9ur/orte/en_s1_9"},
+   "en_s1_10": {"x": 12187, "y": 15616, "quelle": "L2", "messung": "ende_l9ur/orte/en_s1_10"},
+   "en_s1_11": {"x": 12552, "y": 15336, "quelle": "L2", "messung": "ende_l9ur/orte/en_s1_11"},
+   "en_s3_1": {"x": 12057, "y": 15677, "quelle": "L2", "messung": "ende_l9ur/orte/en_s3_1"},
+   "en_s3_2": {"x": 12392, "y": 15744, "quelle": "L2", "messung": "ende_l9ur/orte/en_s3_2"},
+   "en_s3_3": {"x": 12664, "y": 15306, "quelle": "L2", "messung": "ende_l9ur/orte/en_s3_3"},
+   "en_s3_4": {"x": 12491, "y": 14957, "quelle": "L2", "messung": "ende_l9ur/orte/en_s3_4"},
+   "en_s3_5": {"x": 12280, "y": 14684, "quelle": "L2", "messung": "ende_l9ur/orte/en_s3_5"},
+   "en_s3_6": {"x": 12176, "y": 14441, "quelle": "L2", "messung": "ende_l9ur/orte/en_s3_6"},
+   "en_s3_7": {"x": 11947, "y": 14994, "quelle": "L2", "messung": "ende_l9ur/orte/en_s3_7"},
+   "en_s3_8": {"x": 11798, "y": 15180, "quelle": "L2", "messung": "ende_l9ur/orte/en_s3_8"},
+   "en_s3_9": {"x": 11711, "y": 15780, "quelle": "L2", "messung": "ende_l9ur/orte/en_s3_9"},
+   "en_s3_10": {"x": 11818, "y": 15897, "quelle": "L2", "messung": "ende_l9ur/orte/en_s3_10"},
+   "en_s3_11": {"x": 12443, "y": 15528, "quelle": "L2", "messung": "ende_l9ur/orte/en_s3_11"},
+   "en_s4_1": {"x": 12194, "y": 15539, "quelle": "L2", "messung": "ende_l9ur/orte/en_s4_1"},
+   "en_s4_2": {"x": 12324, "y": 15735, "quelle": "L2", "messung": "ende_l9ur/orte/en_s4_2"},
+   "en_s4_3": {"x": 12804, "y": 15422, "quelle": "L2", "messung": "ende_l9ur/orte/en_s4_3"},
+   "en_s4_4": {"x": 12640, "y": 14869, "quelle": "L2", "messung": "ende_l9ur/orte/en_s4_4"},
+   "en_s4_5": {"x": 12395, "y": 14496, "quelle": "L2", "messung": "ende_l9ur/orte/en_s4_5"},
+   "en_s4_6": {"x": 12230, "y": 14201, "quelle": "L2", "messung": "ende_l9ur/orte/en_s4_6"},
+   "en_s4_7": {"x": 12065, "y": 14955, "quelle": "L2", "messung": "ende_l9ur/orte/en_s4_7"},
+   "en_s4_8": {"x": 12079, "y": 15305, "quelle": "L2", "messung": "ende_l9ur/orte/en_s4_8"},
+   "en_s4_9": {"x": 12106, "y": 15534, "quelle": "L2", "messung": "ende_l9ur/orte/en_s4_9"},
+   "en_s4_11": {"x": 12483, "y": 15347, "quelle": "L2", "messung": "ende_l9ur/orte/en_s4_11"},
+   "en_s5_1": {"x": 12011, "y": 15539, "quelle": "L2", "messung": "ende_l9ur/orte/en_s5_1"},
+   "en_s5_2": {"x": 12340, "y": 15730, "quelle": "L2", "messung": "ende_l9ur/orte/en_s5_2"},
+   "en_s5_3": {"x": 12678, "y": 15275, "quelle": "L2", "messung": "ende_l9ur/orte/en_s5_3"},
+   "en_s5_4": {"x": 12494, "y": 14819, "quelle": "L2", "messung": "ende_l9ur/orte/en_s5_4"},
+   "en_s5_5": {"x": 12258, "y": 14616, "quelle": "L2", "messung": "ende_l9ur/orte/en_s5_5"},
+   "en_s5_6": {"x": 12242, "y": 14273, "quelle": "L2", "messung": "ende_l9ur/orte/en_s5_6"},
+   "en_s5_7": {"x": 11938, "y": 14795, "quelle": "L2", "messung": "ende_l9ur/orte/en_s5_7"},
+   "en_s5_8": {"x": 11943, "y": 15204, "quelle": "L2", "messung": "ende_l9ur/orte/en_s5_8"},
+   "en_s5_9": {"x": 12009, "y": 15414, "quelle": "L2", "messung": "ende_l9ur/orte/en_s5_9"},
+   "en_s5_10": {"x": 11990, "y": 15585, "quelle": "L2", "messung": "ende_l9ur/orte/en_s5_10"},
+   "en_s5_11": {"x": 12485, "y": 15618, "quelle": "L2", "messung": "ende_l9ur/orte/en_s5_11"},
+   "en_s6_1": {"x": 11911, "y": 15604, "quelle": "L2", "messung": "ende_l9ur/orte/en_s6_1"},
+   "en_s6_2": {"x": 12404, "y": 15776, "quelle": "L2", "messung": "ende_l9ur/orte/en_s6_2"},
+   "en_s6_3": {"x": 12684, "y": 15138, "quelle": "L2", "messung": "ende_l9ur/orte/en_s6_3"},
+   "en_s6_4": {"x": 12485, "y": 14775, "quelle": "L2", "messung": "ende_l9ur/orte/en_s6_4"},
+   "en_s6_5": {"x": 12352, "y": 14604, "quelle": "L2", "messung": "ende_l9ur/orte/en_s6_5"},
+   "en_s6_6": {"x": 12215, "y": 14476, "quelle": "L2", "messung": "ende_l9ur/orte/en_s6_6"},
+   "en_s6_7": {"x": 11979, "y": 14640, "quelle": "L2", "messung": "ende_l9ur/orte/en_s6_7"},
+   "en_s6_8": {"x": 11636, "y": 15170, "quelle": "L2", "messung": "ende_l9ur/orte/en_s6_8"},
+   "en_s6_9": {"x": 11653, "y": 15743, "quelle": "L2", "messung": "ende_l9ur/orte/en_s6_9"},
+   "en_s6_10": {"x": 11651, "y": 16163, "quelle": "L2", "messung": "ende_l9ur/orte/en_s6_10"},
+   "en_s6_11": {"x": 12395, "y": 15943, "quelle": "L2", "messung": "ende_l9ur/orte/en_s6_11"},
+   "en_s7_1": {"x": 11999, "y": 15716, "quelle": "L2", "messung": "ende_l9ur/orte/en_s7_1"},
+   "en_s7_2": {"x": 12538, "y": 15834, "quelle": "L2", "messung": "ende_l9ur/orte/en_s7_2"},
+   "en_s7_3": {"x": 12865, "y": 15190, "quelle": "L2", "messung": "ende_l9ur/orte/en_s7_3"},
+   "en_s7_4": {"x": 12531, "y": 14695, "quelle": "L2", "messung": "ende_l9ur/orte/en_s7_4"},
+   "en_s7_5": {"x": 12154, "y": 14483, "quelle": "L2", "messung": "ende_l9ur/orte/en_s7_5"},
+   "en_s7_6": {"x": 12028, "y": 14230, "quelle": "L2", "messung": "ende_l9ur/orte/en_s7_6"},
+   "en_s7_7": {"x": 11717, "y": 14676, "quelle": "L2", "messung": "ende_l9ur/orte/en_s7_7"},
+   "en_s7_8": {"x": 11487, "y": 15207, "quelle": "L2", "messung": "ende_l9ur/orte/en_s7_8"},
+   "en_s7_9": {"x": 11486, "y": 15886, "quelle": "L2", "messung": "ende_l9ur/orte/en_s7_9"},
+   "en_s7_10": {"x": 11688, "y": 16259, "quelle": "L2", "messung": "ende_l9ur/orte/en_s7_10"},
+   "en_s7_11": {"x": 12397, "y": 16111, "quelle": "L2", "messung": "ende_l9ur/orte/en_s7_11"},
+   "en_s8_1": {"x": 11999, "y": 15673, "quelle": "L2", "messung": "ende_l9ur/orte/en_s8_1"},
+   "en_s8_2": {"x": 12569, "y": 15768, "quelle": "L2", "messung": "ende_l9ur/orte/en_s8_2"},
+   "en_s8_3": {"x": 12866, "y": 15130, "quelle": "L2", "messung": "ende_l9ur/orte/en_s8_3"},
+   "en_s8_4": {"x": 12422, "y": 14747, "quelle": "L2", "messung": "ende_l9ur/orte/en_s8_4"},
+   "en_s8_5": {"x": 12358, "y": 14469, "quelle": "L2", "messung": "ende_l9ur/orte/en_s8_5"},
+   "en_s8_6": {"x": 12175, "y": 14205, "quelle": "L2", "messung": "ende_l9ur/orte/en_s8_6"},
+   "en_s8_7": {"x": 11738, "y": 14657, "quelle": "L2", "messung": "ende_l9ur/orte/en_s8_7"},
+   "en_s8_8": {"x": 11616, "y": 15165, "quelle": "L2", "messung": "ende_l9ur/orte/en_s8_8"},
+   "en_s8_9": {"x": 11703, "y": 15889, "quelle": "L2", "messung": "ende_l9ur/orte/en_s8_9"},
+   "en_s8_10": {"x": 11880, "y": 15719, "quelle": "L2", "messung": "ende_l9ur/orte/en_s8_10"},
+   "en_s8_11": {"x": 12474, "y": 15947, "quelle": "L2", "messung": "ende_l9ur/orte/en_s8_11"},
+   "en_s9_1": {"x": 12082, "y": 15642, "quelle": "L2", "messung": "ende_l9ur/orte/en_s9_1"},
+   "en_s9_2": {"x": 12492, "y": 15766, "quelle": "L2", "messung": "ende_l9ur/orte/en_s9_2"},
+   "en_s9_3": {"x": 12804, "y": 15240, "quelle": "L2", "messung": "ende_l9ur/orte/en_s9_3"},
+   "en_s9_4": {"x": 12380, "y": 14827, "quelle": "L2", "messung": "ende_l9ur/orte/en_s9_4"},
+   "en_s9_5": {"x": 12184, "y": 14472, "quelle": "L2", "messung": "ende_l9ur/orte/en_s9_5"},
+   "en_s9_6": {"x": 12025, "y": 14397, "quelle": "L2", "messung": "ende_l9ur/orte/en_s9_6"},
+   "en_s9_7": {"x": 11728, "y": 14812, "quelle": "L2", "messung": "ende_l9ur/orte/en_s9_7"},
+   "en_s9_8": {"x": 11922, "y": 15293, "quelle": "L2", "messung": "ende_l9ur/orte/en_s9_8"},
+   "en_s9_9": {"x": 11514, "y": 15884, "quelle": "L2", "messung": "ende_l9ur/orte/en_s9_9"},
+   "en_s9_10": {"x": 11721, "y": 16256, "quelle": "L2", "messung": "ende_l9ur/orte/en_s9_10"},
+   "en_s9_11": {"x": 12406, "y": 16216, "quelle": "L2", "messung": "ende_l9ur/orte/en_s9_11"},
+   "en_du_1": {"x": 12005, "y": 15597, "quelle": "L2", "messung": "ende_l9ur/orte/en_du_1"},
+   "en_du_2": {"x": 12383, "y": 15772, "quelle": "L2", "messung": "ende_l9ur/orte/en_du_2"},
+   "en_du_3": {"x": 12719, "y": 15399, "quelle": "L2", "messung": "ende_l9ur/orte/en_du_3"},
+   "en_du_4": {"x": 12579, "y": 14949, "quelle": "L2", "messung": "ende_l9ur/orte/en_du_4"},
+   "en_du_5": {"x": 12355, "y": 14663, "quelle": "L2", "messung": "ende_l9ur/orte/en_du_5"},
+   "en_du_6": {"x": 12238, "y": 14334, "quelle": "L2", "messung": "ende_l9ur/orte/en_du_6"},
+   "en_du_7": {"x": 11837, "y": 14831, "quelle": "L2", "messung": "ende_l9ur/orte/en_du_7"},
+   "en_du_8": {"x": 11754, "y": 15179, "quelle": "L2", "messung": "ende_l9ur/orte/en_du_8"},
+   "en_du_9": {"x": 12114, "y": 15562, "quelle": "L2", "messung": "ende_l9ur/orte/en_du_9"},
+   "en_du_11": {"x": 12466, "y": 15330, "quelle": "L2", "messung": "ende_l9ur/orte/en_du_11"},
+   "en_pf_1": {"x": 12230, "y": 14200, "quelle": "L2", "messung": "ende_l9ur/orte/en_pf_1"},
+   "en_pf_2": {"x": 12170, "y": 14250, "quelle": "L2", "messung": "ende_l9ur/orte/en_pf_2"},
+   "en_pf_3": {"x": 12240, "y": 14270, "quelle": "L2", "messung": "ende_l9ur/orte/en_pf_3"}
+  }
+ },
+ "rollen": [{"id": "dps", "name": "DPS", "kurz": "Mach Schaden und gib CC."}, {"id": "heiler", "name": "Heiler", "kurz": "Halt die Gruppe am Leben."}],
+ "modi": {
+  "normal": {"enrage_s": null, "quelle": "Q1"},
+  "cm": {
+   "enrage_s": 600,
+   "quelle": "Q1",
+   "unterschiede": [
+    "Pfützen bleiben liegen, bis die Gegner des nächsten Splits kommen.",
+    "Sechs statt drei Speerwände.",
+    "Aspekte kommen eine Phase früher: Stab ab Beginn, Speer ab 70 %, Schwert ab 40 %.",
+    "Zeitlimit 10 Minuten."
+   ],
+   "legende": "Norden ist oben. Legt Pfützen an den Rand. Im CM bleiben sie bis zum nächsten Split liegen."
+  },
+  "lcm": {
+   "enrage_s": 600,
+   "quelle": "Q1",
+   "unterschiede": [
+    "Alle drei Gegner im Split sind Champions mit eigener Breakbar.",
+    "Vloxx hat mehr Leben, das Zeitlimit bleibt bei 10 Minuten.",
+    "Sonst wie im CM: liegende Pfützen, sechs Speerwände, frühe Aspekte."
+   ],
+   "legende": "Norden ist oben. Legt Pfützen an den Rand. Im LCM bleiben sie bis zum nächsten Split liegen."
+  }
+ },
+ "schritte": [
+  {
+   "id": "stab",
+   "titel": "Stab: Kugel und Greens",
+   "hp": "100 bis 70 %",
+   "hp_bereich": [100, 70],
+   "ei_phasen": ["Staff Phase"],
+   "mechaniken": [
+    "vloxx",
+    "Fixate",
+    "Fixate.L",
+    "JudEter.T",
+    "JudEter.H",
+    "ProbDist.T",
+    "ProbDist.H",
+    "EterRefl.H",
+    "SurrCur.H",
+    "aspekt",
+    "Asp.OrbGen",
+    "Emp.R",
+    "Ascen.A",
+    "Ascen.R",
+    "AscSac.T",
+    "AscSac.H",
+    "AnnOrb.H",
+    "AnnOrb.Shck.H",
+    "AnnOrb.Shck.KD"
+   ],
+   "was": "Vloxx rollt etwa alle 30 Sekunden eine Kugel und springt ihr nach.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh hinter Vloxx. Lauf aus der Pfeilbahn und spring danach über die Welle. Bei Greens stell dich zu dritt oder zu zweit hinein.",
+     "kurz": "Steh hinter Vloxx, weich der Kugel aus, teile Greens.",
+     "objekte": [
+      {"art": "boss", "ort": "boss_stab", "text": "Vloxx", "mechanik": "vloxx", "verhalten": {"art": "folgt", "beleg": "Vloxx läuft dem Fixierten nach.", "quelle": "L2"}},
+      {
+       "art": "strahl",
+       "von": "boss_stab",
+       "nach": {"x": 10263, "y": 15323},
+       "breite": 100,
+       "mechanik": "AnnOrb.H",
+       "verhalten": {"art": "fest", "beleg": "Der Pfeil bleibt liegen, bis die Kugel landet.", "quelle": "Q3"}
+      },
+      {"art": "beschriftung", "ort": {"x": 10613, "y": 15323}, "text": "Kugel: aus der Bahn"},
+      {"art": "kreis", "ort": {"x": 12035, "y": 14309}, "mechanik": "ProbDist.T", "text": "Pfütze ablegen"},
+      {"art": "spieler", "ort": {"x": 11333, "y": 15323}, "text": "Fixierter", "beispiel": true, "begriff": "Fixiert"},
+      {"art": "du", "ort": {"x": 12193, "y": 15323}, "beispiel": true}
+     ]
+    },
+    "heiler": {"satz": "Bleib bei der Gruppe hinter Vloxx. Gib Stability, wenn er landet. Heil Greens und Pfützen durch.", "kurz": "Heil die Gruppe, gib Stability zur Landung."}
+   },
+   "alles": {
+    "satz": "So stehen alle: Gruppe hinter Vloxx, der Fixierte dreht ihn weg.",
+    "objekte": [
+     {"art": "boss", "ort": "boss_stab", "text": "Vloxx", "mechanik": "vloxx", "verhalten": {"art": "folgt", "beleg": "Vloxx läuft dem Fixierten nach.", "quelle": "L2"}},
+     {
+      "art": "strahl",
+      "von": "boss_stab",
+      "nach": {"x": 10263, "y": 15323},
+      "breite": 100,
+      "mechanik": "AnnOrb.H",
+      "verhalten": {"art": "fest", "beleg": "Der Pfeil bleibt liegen, bis die Kugel landet.", "quelle": "Q3"}
+     },
+     {"art": "beschriftung", "ort": {"x": 10613, "y": 15323}, "text": "Kugel: aus der Bahn"},
+     {"art": "kreis", "ort": {"x": 12035, "y": 14309}, "mechanik": "ProbDist.T", "text": "Pfütze ablegen"},
+     {"art": "spieler", "ort": {"x": 11333, "y": 15323}, "text": "Fixierter", "beispiel": true, "begriff": "Fixiert"},
+     {"art": "gruppe", "ort": {"x": 12193, "y": 15323}, "text": "Gruppe", "beispiel": true}
+    ]
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "was": "Der Stab-Aspekt ist ab Kampfbeginn dabei, Pfützen bleiben liegen.",
+     "szenen": {
+      "dps": {
+       "satz": "Steh hinter Vloxx und teile Greens. Legt alle drei Pfützen auf einen Fleck, sie bleiben bis zum Split. Brich den Stab-Aspekt.",
+       "kurz": "Steh hinter Vloxx, leg Pfützen gemeinsam ab.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_stab_cm",
+         "text": "Vloxx",
+         "mechanik": "vloxx",
+         "verhalten": {"art": "folgt", "beleg": "Vloxx läuft dem Fixierten nach.", "quelle": "L2"}
+        },
+        {
+         "art": "strahl",
+         "von": "boss_stab_cm",
+         "nach": {"x": 11490, "y": 17634},
+         "breite": 100,
+         "mechanik": "AnnOrb.H",
+         "verhalten": {"art": "fest", "beleg": "Der Pfeil bleibt liegen, bis die Kugel landet.", "quelle": "Q3"}
+        },
+        {"art": "beschriftung", "ort": {"x": 11486, "y": 17643}, "text": "Kugel: aus der Bahn"},
+        {"art": "kreis", "ort": {"x": 10965, "y": 16111}, "mechanik": "ProbDist.T", "text": "Pfütze ablegen"},
+        {"art": "spieler", "ort": {"x": 11678, "y": 17117}, "text": "Fixierter", "beispiel": true, "begriff": "Fixiert"},
+        {"art": "du", "ort": {"x": 11972, "y": 16309}, "beispiel": true}
+       ]
+      },
+      "heiler": {"satz": "Bleib bei der Gruppe hinter Vloxx. Gib Stability, wenn er landet. Heil Greens und Pfützen durch.", "kurz": "Heil die Gruppe, gib Stability zur Landung."}
+     },
+     "alles": {
+      "satz": "So stehen alle: Gruppe hinter Vloxx, der Fixierte dreht ihn weg.",
+      "objekte": [
+       {
+        "art": "boss",
+        "ort": "boss_stab_cm",
+        "text": "Vloxx",
+        "mechanik": "vloxx",
+        "verhalten": {"art": "folgt", "beleg": "Vloxx läuft dem Fixierten nach.", "quelle": "L2"}
+       },
+       {
+        "art": "strahl",
+        "von": "boss_stab_cm",
+        "nach": {"x": 11490, "y": 17634},
+        "breite": 100,
+        "mechanik": "AnnOrb.H",
+        "verhalten": {"art": "fest", "beleg": "Der Pfeil bleibt liegen, bis die Kugel landet.", "quelle": "Q3"}
+       },
+       {"art": "beschriftung", "ort": {"x": 11486, "y": 17643}, "text": "Kugel: aus der Bahn"},
+       {"art": "kreis", "ort": {"x": 10965, "y": 16111}, "mechanik": "ProbDist.T", "text": "Pfütze ablegen"},
+       {"art": "spieler", "ort": {"x": 11678, "y": 17117}, "text": "Fixierter", "beispiel": true, "begriff": "Fixiert"},
+       {"art": "gruppe", "ort": {"x": 11972, "y": 16309}, "text": "Gruppe", "beispiel": true}
+      ]
+     }
+    },
+    "lcm": {
+     "erbt": "normal",
+     "was": "Wie im CM: Stab-Aspekt ab Beginn, Pfützen bleiben liegen.",
+     "szenen": {
+      "dps": {
+       "satz": "Steh hinter Vloxx und teile Greens. Legt alle drei Pfützen auf einen Fleck, sie bleiben bis zum Split. Brich den Stab-Aspekt.",
+       "kurz": "Steh hinter Vloxx, leg Pfützen gemeinsam ab.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_stab_lcm",
+         "text": "Vloxx",
+         "mechanik": "vloxx",
+         "verhalten": {"art": "folgt", "beleg": "Vloxx läuft dem Fixierten nach.", "quelle": "L2"}
+        },
+        {
+         "art": "strahl",
+         "von": "boss_stab_lcm",
+         "nach": {"x": 12218, "y": 17761},
+         "breite": 100,
+         "mechanik": "AnnOrb.H",
+         "verhalten": {"art": "fest", "beleg": "Der Pfeil bleibt liegen, bis die Kugel landet.", "quelle": "Q3"}
+        },
+        {"art": "beschriftung", "ort": {"x": 12218, "y": 17751}, "text": "Kugel: aus der Bahn"},
+        {"art": "kreis", "ort": {"x": 11204, "y": 16389}, "mechanik": "ProbDist.T", "text": "Pfütze ablegen"},
+        {"art": "spieler", "ort": {"x": 12218, "y": 17091}, "text": "Fixierter", "beispiel": true, "begriff": "Fixiert"},
+        {"art": "du", "ort": {"x": 12218, "y": 16231}, "beispiel": true}
+       ]
+      },
+      "heiler": {"satz": "Bleib bei der Gruppe hinter Vloxx. Gib Stability, wenn er landet. Heil Greens und Pfützen durch.", "kurz": "Heil die Gruppe, gib Stability zur Landung."}
+     },
+     "alles": {
+      "satz": "So stehen alle: Gruppe hinter Vloxx, der Fixierte dreht ihn weg.",
+      "objekte": [
+       {
+        "art": "boss",
+        "ort": "boss_stab_lcm",
+        "text": "Vloxx",
+        "mechanik": "vloxx",
+        "verhalten": {"art": "folgt", "beleg": "Vloxx läuft dem Fixierten nach.", "quelle": "L2"}
+       },
+       {
+        "art": "strahl",
+        "von": "boss_stab_lcm",
+        "nach": {"x": 12218, "y": 17761},
+        "breite": 100,
+        "mechanik": "AnnOrb.H",
+        "verhalten": {"art": "fest", "beleg": "Der Pfeil bleibt liegen, bis die Kugel landet.", "quelle": "Q3"}
+       },
+       {"art": "beschriftung", "ort": {"x": 12218, "y": 17751}, "text": "Kugel: aus der Bahn"},
+       {"art": "kreis", "ort": {"x": 11204, "y": 16389}, "mechanik": "ProbDist.T", "text": "Pfütze ablegen"},
+       {"art": "spieler", "ort": {"x": 12218, "y": 17091}, "text": "Fixierter", "beispiel": true, "begriff": "Fixiert"},
+       {"art": "gruppe", "ort": {"x": 12218, "y": 16231}, "text": "Gruppe", "beispiel": true}
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "split",
+   "titel": "Split: drei Gegner, dann Breakbar",
+   "hp": "bei 70, 40 und 10 %",
+   "ei_phasen": ["Split 1", "Split 2", "Split 3"],
+   "mechaniken": ["vloxx", "splitgegner", "DmgImm.A", "VisEter.H", "Exci.H", "EterRefl.H", "RagStor.H", "CosmChar.H", "Asp.OrbGen", "Emp.R", "Ascen.A", "aspekt"],
+   "was": "Vloxx geht in die Mitte und ist unverwundbar, bis die Gegner sterben.",
+   "szenen": {
+    "dps": {
+     "satz": "Töte die drei Gegner. Lauf aus dem großen Kreis. Brich dann sofort die Breakbar von Vloxx.",
+     "kurz": "Gegner töten, aus dem Kreis laufen, Breakbar brechen.",
+     "objekte": [
+      {"art": "boss", "ort": "boss_split", "text": "Vloxx", "mechanik": "vloxx", "verhalten": {"art": "fest", "beleg": "Vloxx bleibt in der Mitte.", "quelle": "L2"}},
+      {"art": "add", "ort": {"x": 12190, "y": 15980}, "mechanik": "splitgegner", "silhouette": "humanoid", "text": "Champion: töten", "beispiel": true},
+      {"art": "add", "ort": {"x": 11720, "y": 15784}, "mechanik": "splitgegner", "silhouette": "humanoid", "groesse": "klein", "text": "Elite", "beispiel": true},
+      {"art": "add", "ort": {"x": 11520, "y": 15322}, "mechanik": "splitgegner", "silhouette": "humanoid", "groesse": "klein", "text": "Elite", "beispiel": true},
+      {"art": "kreis", "ort": {"x": 12850, "y": 15900}, "mechanik": "VisEter.H", "text": "Großer Kreis: raus"},
+      {"art": "du", "ort": {"x": 11980, "y": 15560}, "beispiel": true}
+     ]
+    },
+    "heiler": {"satz": "Bleib bei der Gruppe an den Gegnern. Hilf mit CC an der Breakbar.", "kurz": "Heil die Gruppe, gib CC auf die Breakbar."}
+   },
+   "alles": {
+    "satz": "So steht ihr im Split: alle an den Gegnern, weg vom großen Kreis.",
+    "objekte": [
+     {"art": "boss", "ort": "boss_split", "text": "Vloxx", "mechanik": "vloxx", "verhalten": {"art": "fest", "beleg": "Vloxx bleibt in der Mitte.", "quelle": "L2"}},
+     {"art": "add", "ort": {"x": 12190, "y": 15980}, "mechanik": "splitgegner", "silhouette": "humanoid", "text": "Champion: töten", "beispiel": true},
+     {"art": "add", "ort": {"x": 11720, "y": 15784}, "mechanik": "splitgegner", "silhouette": "humanoid", "groesse": "klein", "text": "Elite", "beispiel": true},
+     {"art": "add", "ort": {"x": 11520, "y": 15322}, "mechanik": "splitgegner", "silhouette": "humanoid", "groesse": "klein", "text": "Elite", "beispiel": true},
+     {"art": "kreis", "ort": {"x": 12850, "y": 15900}, "mechanik": "VisEter.H", "text": "Großer Kreis: raus"},
+     {"art": "gruppe", "ort": {"x": 11980, "y": 15560}, "text": "Gruppe", "beispiel": true}
+    ]
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "was": "Ein Champion und zwei Elite-Gegner, dazu lebende Aspekte.",
+     "szenen": {
+      "dps": {
+       "satz": "Töte die drei Gegner. Lauf aus dem großen Kreis. Brich dann sofort die Breakbar von Vloxx.",
+       "kurz": "Gegner töten, aus dem Kreis laufen, Breakbar brechen.",
+       "objekte": [
+        {"art": "boss", "ort": "boss_split_cm", "text": "Vloxx", "mechanik": "vloxx", "verhalten": {"art": "fest", "beleg": "Vloxx bleibt in der Mitte.", "quelle": "L2"}},
+        {"art": "add", "ort": {"x": 12190, "y": 15980}, "mechanik": "splitgegner", "silhouette": "humanoid", "text": "Champion: töten", "beispiel": true},
+        {"art": "add", "ort": {"x": 11720, "y": 15784}, "mechanik": "splitgegner", "silhouette": "humanoid", "groesse": "klein", "text": "Elite", "beispiel": true},
+        {"art": "add", "ort": {"x": 11520, "y": 15322}, "mechanik": "splitgegner", "silhouette": "humanoid", "groesse": "klein", "text": "Elite", "beispiel": true},
+        {"art": "kreis", "ort": {"x": 12850, "y": 15900}, "mechanik": "VisEter.H", "text": "Großer Kreis: raus"},
+        {"art": "du", "ort": {"x": 11980, "y": 15560}, "beispiel": true}
+       ]
+      },
+      "heiler": {"satz": "Bleib bei der Gruppe an den Gegnern. Hilf mit CC an der Breakbar.", "kurz": "Heil die Gruppe, gib CC auf die Breakbar."}
+     },
+     "alles": {
+      "satz": "So steht ihr im Split: alle an den Gegnern, weg vom großen Kreis.",
+      "objekte": [
+       {"art": "boss", "ort": "boss_split_cm", "text": "Vloxx", "mechanik": "vloxx", "verhalten": {"art": "fest", "beleg": "Vloxx bleibt in der Mitte.", "quelle": "L2"}},
+       {"art": "add", "ort": {"x": 12190, "y": 15980}, "mechanik": "splitgegner", "silhouette": "humanoid", "text": "Champion: töten", "beispiel": true},
+       {"art": "add", "ort": {"x": 11720, "y": 15784}, "mechanik": "splitgegner", "silhouette": "humanoid", "groesse": "klein", "text": "Elite", "beispiel": true},
+       {"art": "add", "ort": {"x": 11520, "y": 15322}, "mechanik": "splitgegner", "silhouette": "humanoid", "groesse": "klein", "text": "Elite", "beispiel": true},
+       {"art": "kreis", "ort": {"x": 12850, "y": 15900}, "mechanik": "VisEter.H", "text": "Großer Kreis: raus"},
+       {"art": "gruppe", "ort": {"x": 11980, "y": 15560}, "text": "Gruppe", "beispiel": true}
+      ]
+     }
+    },
+    "lcm": {
+     "erbt": "normal",
+     "was": "Alle drei Gegner sind Champions mit eigener Breakbar.",
+     "szenen": {
+      "dps": {
+       "satz": "Töte die drei Gegner. Lauf aus dem großen Kreis. Brich dann sofort die Breakbar von Vloxx.",
+       "kurz": "Gegner töten, aus dem Kreis laufen, Breakbar brechen.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_split_lcm",
+         "text": "Vloxx",
+         "mechanik": "vloxx",
+         "verhalten": {"art": "fest", "beleg": "Vloxx bleibt in der Mitte.", "quelle": "L2"}
+        },
+        {"art": "add", "ort": {"x": 12190, "y": 15980}, "mechanik": "splitgegner", "silhouette": "humanoid", "text": "Champion: töten", "beispiel": true},
+        {"art": "add", "ort": {"x": 11720, "y": 15784}, "mechanik": "splitgegner", "silhouette": "humanoid", "text": "Champion", "beispiel": true},
+        {"art": "add", "ort": {"x": 11520, "y": 15322}, "mechanik": "splitgegner", "silhouette": "humanoid", "text": "Champion", "beispiel": true},
+        {"art": "kreis", "ort": {"x": 12850, "y": 15900}, "mechanik": "VisEter.H", "text": "Großer Kreis: raus"},
+        {"art": "du", "ort": {"x": 11980, "y": 15560}, "beispiel": true}
+       ]
+      },
+      "heiler": {"satz": "Bleib bei der Gruppe an den Gegnern. Hilf mit CC an der Breakbar.", "kurz": "Heil die Gruppe, gib CC auf die Breakbar."}
+     },
+     "alles": {
+      "satz": "So steht ihr im Split: alle an den Gegnern, weg vom großen Kreis.",
+      "objekte": [
+       {"art": "boss", "ort": "boss_split_lcm", "text": "Vloxx", "mechanik": "vloxx", "verhalten": {"art": "fest", "beleg": "Vloxx bleibt in der Mitte.", "quelle": "L2"}},
+       {"art": "add", "ort": {"x": 12190, "y": 15980}, "mechanik": "splitgegner", "silhouette": "humanoid", "text": "Champion: töten", "beispiel": true},
+       {"art": "add", "ort": {"x": 11720, "y": 15784}, "mechanik": "splitgegner", "silhouette": "humanoid", "text": "Champion", "beispiel": true},
+       {"art": "add", "ort": {"x": 11520, "y": 15322}, "mechanik": "splitgegner", "silhouette": "humanoid", "text": "Champion", "beispiel": true},
+       {"art": "kreis", "ort": {"x": 12850, "y": 15900}, "mechanik": "VisEter.H", "text": "Großer Kreis: raus"},
+       {"art": "gruppe", "ort": {"x": 11980, "y": 15560}, "text": "Gruppe", "beispiel": true}
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "speer",
+   "titel": "Speer: Ansturm, Wände, Kegel",
+   "hp": "70 bis 40 %",
+   "hp_bereich": [70, 40],
+   "ei_phasen": ["Spear Phase"],
+   "mechaniken": [
+    "vloxx",
+    "Fixate",
+    "Fixate.L",
+    "JudEter.T",
+    "JudEter.H",
+    "ProbDist.T",
+    "ProbDist.H",
+    "EterRefl.H",
+    "SurrCur.H",
+    "aspekt",
+    "Asp.OrbGen",
+    "Emp.R",
+    "Ascen.A",
+    "Ascen.R",
+    "CosmChar.H",
+    "Worldpier.H",
+    "WorldpierV.K",
+    "ThouStr.H",
+    "RagStor.H"
+   ],
+   "was": "Vloxx stürmt zum Fixierten, wirft Speerwände und stößt in einem riesigen Kegel.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh hinter Vloxx. Lauf aus der Ansturm-Bahn und zwischen die roten Linien. Vom Kegel weg geht es immer hinter ihn.",
+     "kurz": "Steh hinter Vloxx, weich Ansturm, Linien und Kegel aus.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_speer",
+       "text": "Vloxx",
+       "mechanik": "vloxx",
+       "verhalten": {"art": "folgt", "beleg": "Vloxx läuft dem Fixierten nach.", "quelle": "L2"}
+      },
+      {"art": "kegel", "ort": "boss_speer", "mechanik": "ThouStr.H", "richtung": 200, "breite": 135, "text": "Kegel: nie davor"},
+      {"art": "kreis", "ort": {"x": 12363, "y": 14649}, "mechanik": "ProbDist.T", "text": "Pfütze ablegen"},
+      {"art": "spieler", "ort": {"x": 11050, "y": 15027}, "text": "Fixierter", "beispiel": true, "begriff": "Fixiert"},
+      {"art": "du", "ort": {"x": 11858, "y": 15321}, "beispiel": true}
+     ]
+    },
+    "heiler": {"satz": "Bleib bei der Gruppe hinter Vloxx. Heil stark, wenn Speere regnen.", "kurz": "Heil die Gruppe, vor allem im Speerregen."}
+   },
+   "alles": {
+    "satz": "So stehen alle: Gruppe hinter Vloxx, der Fixierte dreht ihn weg.",
+    "objekte": [
+     {"art": "boss", "ort": "boss_speer", "text": "Vloxx", "mechanik": "vloxx", "verhalten": {"art": "folgt", "beleg": "Vloxx läuft dem Fixierten nach.", "quelle": "L2"}},
+     {"art": "kegel", "ort": "boss_speer", "mechanik": "ThouStr.H", "richtung": 200, "breite": 135, "text": "Kegel: nie davor"},
+     {"art": "kreis", "ort": {"x": 12363, "y": 14649}, "mechanik": "ProbDist.T", "text": "Pfütze ablegen"},
+     {"art": "spieler", "ort": {"x": 11050, "y": 15027}, "text": "Fixierter", "beispiel": true, "begriff": "Fixiert"},
+     {"art": "gruppe", "ort": {"x": 11858, "y": 15321}, "text": "Gruppe", "beispiel": true}
+    ]
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "was": "Sechs statt drei Speerwände, dazu Stab- und Speer-Aspekt.",
+     "szenen": {
+      "dps": {
+       "satz": "Steh hinter Vloxx. Such dir eine Lücke zwischen sechs Linien. Legt Pfützen auf einen Fleck, sie bleiben bis zum Split.",
+       "kurz": "Steh hinter Vloxx, leg Pfützen gemeinsam ab.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_speer_cm",
+         "text": "Vloxx",
+         "mechanik": "vloxx",
+         "verhalten": {"art": "folgt", "beleg": "Vloxx läuft dem Fixierten nach.", "quelle": "L2"}
+        },
+        {"art": "kegel", "ort": "boss_speer_cm", "mechanik": "ThouStr.H", "richtung": 300, "breite": 135, "text": "Kegel: nie davor"},
+        {"art": "kreis", "ort": {"x": 12450, "y": 16482}, "mechanik": "ProbDist.T", "text": "Pfütze ablegen"},
+        {"art": "spieler", "ort": {"x": 12306, "y": 15123}, "text": "Fixierter", "beispiel": true, "begriff": "Fixiert"},
+        {"art": "du", "ort": {"x": 11876, "y": 15867}, "beispiel": true}
+       ]
+      },
+      "heiler": {"satz": "Bleib bei der Gruppe hinter Vloxx. Heil stark, wenn Speere regnen.", "kurz": "Heil die Gruppe, vor allem im Speerregen."}
+     },
+     "alles": {
+      "satz": "So stehen alle: Gruppe hinter Vloxx, der Fixierte dreht ihn weg.",
+      "objekte": [
+       {
+        "art": "boss",
+        "ort": "boss_speer_cm",
+        "text": "Vloxx",
+        "mechanik": "vloxx",
+        "verhalten": {"art": "folgt", "beleg": "Vloxx läuft dem Fixierten nach.", "quelle": "L2"}
+       },
+       {"art": "kegel", "ort": "boss_speer_cm", "mechanik": "ThouStr.H", "richtung": 300, "breite": 135, "text": "Kegel: nie davor"},
+       {"art": "kreis", "ort": {"x": 12450, "y": 16482}, "mechanik": "ProbDist.T", "text": "Pfütze ablegen"},
+       {"art": "spieler", "ort": {"x": 12306, "y": 15123}, "text": "Fixierter", "beispiel": true, "begriff": "Fixiert"},
+       {"art": "gruppe", "ort": {"x": 11876, "y": 15867}, "text": "Gruppe", "beispiel": true}
+      ]
+     }
+    },
+    "lcm": {
+     "erbt": "normal",
+     "was": "Sechs statt drei Speerwände, dazu Stab- und Speer-Aspekt.",
+     "szenen": {
+      "dps": {
+       "satz": "Steh hinter Vloxx. Such dir eine Lücke zwischen sechs Linien. Legt Pfützen auf einen Fleck, sie bleiben bis zum Split.",
+       "kurz": "Steh hinter Vloxx, leg Pfützen gemeinsam ab.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_speer_lcm",
+         "text": "Vloxx",
+         "mechanik": "vloxx",
+         "verhalten": {"art": "folgt", "beleg": "Vloxx läuft dem Fixierten nach.", "quelle": "L2"}
+        },
+        {"art": "kegel", "ort": "boss_speer_lcm", "mechanik": "ThouStr.H", "richtung": 200, "breite": 135, "text": "Kegel: nie davor"},
+        {"art": "kreis", "ort": {"x": 13679, "y": 14802}, "mechanik": "ProbDist.T", "text": "Pfütze ablegen"},
+        {"art": "spieler", "ort": {"x": 12366, "y": 15180}, "text": "Fixierter", "beispiel": true, "begriff": "Fixiert"},
+        {"art": "du", "ort": {"x": 13174, "y": 15474}, "beispiel": true}
+       ]
+      },
+      "heiler": {"satz": "Bleib bei der Gruppe hinter Vloxx. Heil stark, wenn Speere regnen.", "kurz": "Heil die Gruppe, vor allem im Speerregen."}
+     },
+     "alles": {
+      "satz": "So stehen alle: Gruppe hinter Vloxx, der Fixierte dreht ihn weg.",
+      "objekte": [
+       {
+        "art": "boss",
+        "ort": "boss_speer_lcm",
+        "text": "Vloxx",
+        "mechanik": "vloxx",
+        "verhalten": {"art": "folgt", "beleg": "Vloxx läuft dem Fixierten nach.", "quelle": "L2"}
+       },
+       {"art": "kegel", "ort": "boss_speer_lcm", "mechanik": "ThouStr.H", "richtung": 200, "breite": 135, "text": "Kegel: nie davor"},
+       {"art": "kreis", "ort": {"x": 13679, "y": 14802}, "mechanik": "ProbDist.T", "text": "Pfütze ablegen"},
+       {"art": "spieler", "ort": {"x": 12366, "y": 15180}, "text": "Fixierter", "beispiel": true, "begriff": "Fixiert"},
+       {"art": "gruppe", "ort": {"x": 13174, "y": 15474}, "text": "Gruppe", "beispiel": true}
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "schwert",
+   "titel": "Schwert: Halbkreise und Portale",
+   "hp": "40 bis 10 %",
+   "hp_bereich": [40, 10],
+   "ei_phasen": ["Sword Phase"],
+   "mechaniken": [
+    "vloxx",
+    "Fixate",
+    "Fixate.L",
+    "JudEter.T",
+    "JudEter.H",
+    "ProbDist.T",
+    "ProbDist.H",
+    "EterRefl.H",
+    "SurrCur.H",
+    "aspekt",
+    "Asp.OrbGen",
+    "Emp.R",
+    "Ascen.A",
+    "Ascen.R",
+    "EchoBlad.H",
+    "ExciExtr.H",
+    "DivEter.H",
+    "SlicReal.H",
+    "ThouStr.H"
+   ],
+   "was": "Vloxx dreht sich mit dem Schwert, schlägt Halbkreise und springt durch Portale.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh hinter Vloxx. Lauf seitlich aus dem Rechteck und auf die freie Seite der Halbkreise. Meide beide Portale.",
+     "kurz": "Steh hinter Vloxx, lauf zur Seite, meide Portale.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_schwert",
+       "text": "Vloxx",
+       "mechanik": "vloxx",
+       "verhalten": {"art": "folgt", "beleg": "Vloxx läuft dem Fixierten nach.", "quelle": "L2"}
+      },
+      {"art": "kreis", "ort": {"x": 12333, "y": 13484}, "mechanik": "SlicReal.H", "text": "Portal: meiden"},
+      {"art": "kegel", "ort": {"x": 11685, "y": 14791}, "mechanik": "ExciExtr.H", "richtung": 175, "breite": 180, "text": "Halbkreis: freie Seite"},
+      {"art": "kreis", "ort": {"x": 13242, "y": 15259}, "mechanik": "ProbDist.T", "text": "Pfütze ablegen"},
+      {"art": "spieler", "ort": {"x": 12333, "y": 14304}, "text": "Fixierter", "beispiel": true, "begriff": "Fixiert"},
+      {"art": "du", "ort": {"x": 12333, "y": 15164}, "beispiel": true}
+     ]
+    },
+    "heiler": {"satz": "Bleib bei der Gruppe. Heil stark, wenn der Drehschlag kommt.", "kurz": "Heil die Gruppe im Drehschlag."}
+   },
+   "alles": {
+    "satz": "So stehen alle: Gruppe hinter Vloxx, der Fixierte dreht ihn weg.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "boss_schwert",
+      "text": "Vloxx",
+      "mechanik": "vloxx",
+      "verhalten": {"art": "folgt", "beleg": "Vloxx läuft dem Fixierten nach.", "quelle": "L2"}
+     },
+     {"art": "kreis", "ort": {"x": 12333, "y": 13484}, "mechanik": "SlicReal.H", "text": "Portal: meiden"},
+     {"art": "kegel", "ort": {"x": 11685, "y": 14791}, "mechanik": "ExciExtr.H", "richtung": 175, "breite": 180, "text": "Halbkreis: freie Seite"},
+     {"art": "kreis", "ort": {"x": 13242, "y": 15259}, "mechanik": "ProbDist.T", "text": "Pfütze ablegen"},
+     {"art": "spieler", "ort": {"x": 12333, "y": 14304}, "text": "Fixierter", "beispiel": true, "begriff": "Fixiert"},
+     {"art": "gruppe", "ort": {"x": 12333, "y": 15164}, "text": "Gruppe", "beispiel": true}
+    ]
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "was": "Alle drei Aspekte sind dabei, Pfützen bleiben liegen.",
+     "szenen": {
+      "dps": {
+       "satz": "Steh hinter Vloxx und lauf zur Seite. Verteilt die Pfützen weit außen, sie bleiben bis zum Split. Brich alle drei Aspekte.",
+       "kurz": "Steh hinter Vloxx, leg Pfützen weit außen ab.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_schwert_cm",
+         "text": "Vloxx",
+         "mechanik": "vloxx",
+         "verhalten": {"art": "folgt", "beleg": "Vloxx läuft dem Fixierten nach.", "quelle": "L2"}
+        },
+        {"art": "kreis", "ort": {"x": 12196, "y": 17004}, "mechanik": "SlicReal.H", "text": "Portal: meiden"},
+        {"art": "kegel", "ort": {"x": 12844, "y": 15697}, "mechanik": "ExciExtr.H", "richtung": 355, "breite": 180, "text": "Halbkreis: freie Seite"},
+        {"art": "kreis", "ort": {"x": 11287, "y": 15229}, "mechanik": "ProbDist.T", "text": "Pfütze ablegen"},
+        {"art": "spieler", "ort": {"x": 12196, "y": 16184}, "text": "Fixierter", "beispiel": true, "begriff": "Fixiert"},
+        {"art": "du", "ort": {"x": 12196, "y": 15324}, "beispiel": true}
+       ]
+      },
+      "heiler": {"satz": "Bleib bei der Gruppe. Heil stark, wenn der Drehschlag kommt.", "kurz": "Heil die Gruppe im Drehschlag."}
+     },
+     "alles": {
+      "satz": "So stehen alle: Gruppe hinter Vloxx, der Fixierte dreht ihn weg.",
+      "objekte": [
+       {
+        "art": "boss",
+        "ort": "boss_schwert_cm",
+        "text": "Vloxx",
+        "mechanik": "vloxx",
+        "verhalten": {"art": "folgt", "beleg": "Vloxx läuft dem Fixierten nach.", "quelle": "L2"}
+       },
+       {"art": "kreis", "ort": {"x": 12196, "y": 17004}, "mechanik": "SlicReal.H", "text": "Portal: meiden"},
+       {"art": "kegel", "ort": {"x": 12844, "y": 15697}, "mechanik": "ExciExtr.H", "richtung": 355, "breite": 180, "text": "Halbkreis: freie Seite"},
+       {"art": "kreis", "ort": {"x": 11287, "y": 15229}, "mechanik": "ProbDist.T", "text": "Pfütze ablegen"},
+       {"art": "spieler", "ort": {"x": 12196, "y": 16184}, "text": "Fixierter", "beispiel": true, "begriff": "Fixiert"},
+       {"art": "gruppe", "ort": {"x": 12196, "y": 15324}, "text": "Gruppe", "beispiel": true}
+      ]
+     }
+    },
+    "lcm": {
+     "erbt": "normal",
+     "was": "Alle drei Aspekte sind dabei, Pfützen bleiben liegen.",
+     "szenen": {
+      "dps": {
+       "satz": "Steh hinter Vloxx und lauf zur Seite. Verteilt die Pfützen weit außen, sie bleiben bis zum Split. Brich alle drei Aspekte.",
+       "kurz": "Steh hinter Vloxx, leg Pfützen weit außen ab.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_schwert_lcm",
+         "text": "Vloxx",
+         "mechanik": "vloxx",
+         "verhalten": {"art": "folgt", "beleg": "Vloxx läuft dem Fixierten nach.", "quelle": "L2"}
+        },
+        {"art": "kreis", "ort": {"x": 12219, "y": 16577}, "mechanik": "SlicReal.H", "text": "Portal: meiden"},
+        {"art": "kegel", "ort": {"x": 12867, "y": 15270}, "mechanik": "ExciExtr.H", "richtung": 355, "breite": 180, "text": "Halbkreis: freie Seite"},
+        {"art": "kreis", "ort": {"x": 11310, "y": 14802}, "mechanik": "ProbDist.T", "text": "Pfütze ablegen"},
+        {"art": "spieler", "ort": {"x": 12219, "y": 15757}, "text": "Fixierter", "beispiel": true, "begriff": "Fixiert"},
+        {"art": "du", "ort": {"x": 12219, "y": 14897}, "beispiel": true}
+       ]
+      },
+      "heiler": {"satz": "Bleib bei der Gruppe. Heil stark, wenn der Drehschlag kommt.", "kurz": "Heil die Gruppe im Drehschlag."}
+     },
+     "alles": {
+      "satz": "So stehen alle: Gruppe hinter Vloxx, der Fixierte dreht ihn weg.",
+      "objekte": [
+       {
+        "art": "boss",
+        "ort": "boss_schwert_lcm",
+        "text": "Vloxx",
+        "mechanik": "vloxx",
+        "verhalten": {"art": "folgt", "beleg": "Vloxx läuft dem Fixierten nach.", "quelle": "L2"}
+       },
+       {"art": "kreis", "ort": {"x": 12219, "y": 16577}, "mechanik": "SlicReal.H", "text": "Portal: meiden"},
+       {"art": "kegel", "ort": {"x": 12867, "y": 15270}, "mechanik": "ExciExtr.H", "richtung": 355, "breite": 180, "text": "Halbkreis: freie Seite"},
+       {"art": "kreis", "ort": {"x": 11310, "y": 14802}, "mechanik": "ProbDist.T", "text": "Pfütze ablegen"},
+       {"art": "spieler", "ort": {"x": 12219, "y": 15757}, "text": "Fixierter", "beispiel": true, "begriff": "Fixiert"},
+       {"art": "gruppe", "ort": {"x": 12219, "y": 14897}, "text": "Gruppe", "beispiel": true}
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "ende",
+   "titel": "Endphase: alles auf einmal",
+   "hp": "10 bis 0 %",
+   "hp_bereich": [10, 0],
+   "ei_phasen": ["Final Form Phase"],
+   "mechaniken": [
+    "vloxx",
+    "Fixate",
+    "Fixate.L",
+    "JudEter.T",
+    "JudEter.H",
+    "ProbDist.T",
+    "ProbDist.H",
+    "EterRefl.H",
+    "SurrCur.H",
+    "aspekt",
+    "Asp.OrbGen",
+    "Emp.R",
+    "Ascen.A",
+    "Ascen.R",
+    "endphase",
+    "RagStor.H",
+    "ThouStr.H",
+    "ExciExtr.H",
+    "DivEter.H"
+   ],
+   "was": "Vloxx bleibt in der Mitte und mischt die Angriffe aller drei Waffen.",
+   "szenen": {
+    "dps": {
+     "satz": "Spiel alle 30 Sekunden den Green. Leg Pfützen weg von Vloxx ab. Burst erst, wenn Vloxx wieder Schaden nimmt.",
+     "kurz": "Greens und Pfützen spielen, dann Burst.",
+     "objekte": [
+      {"art": "boss", "ort": "boss_ende", "text": "Vloxx", "mechanik": "vloxx", "verhalten": {"art": "fest", "beleg": "Vloxx bleibt in der Mitte.", "quelle": "L2"}},
+      {"art": "kreis", "ort": {"x": 12146, "y": 15760}, "mechanik": "JudEter.T", "boden": "teilen", "text": "Green"},
+      {"art": "kreis", "ort": {"x": 11885, "y": 15044}, "mechanik": "JudEter.T", "boden": "teilen", "text": "Green: zu dritt"},
+      {"art": "kreis", "ort": {"x": 12635, "y": 15177}, "mechanik": "JudEter.T", "boden": "teilen", "text": "Green"},
+      {"art": "kreis", "ort": {"x": 10812, "y": 15840}, "mechanik": "ProbDist.T", "text": "Pfütze ablegen"},
+      {"art": "du", "ort": {"x": 11885, "y": 15044}, "beispiel": true}
+     ]
+    },
+    "heiler": {"satz": "Halt die Gruppe am Leben, alle Waffen kommen gleichzeitig. Steh immer in einem Green.", "kurz": "Heil durch und füll die Greens auf."}
+   },
+   "alles": {
+    "satz": "So steht ihr in der Endphase: je drei Spieler in jedem Green.",
+    "objekte": [
+     {"art": "boss", "ort": "boss_ende", "text": "Vloxx", "mechanik": "vloxx", "verhalten": {"art": "fest", "beleg": "Vloxx bleibt in der Mitte.", "quelle": "L2"}},
+     {"art": "kreis", "ort": {"x": 12146, "y": 15760}, "mechanik": "JudEter.T", "boden": "teilen", "text": "Green"},
+     {"art": "kreis", "ort": {"x": 11885, "y": 15044}, "mechanik": "JudEter.T", "boden": "teilen", "text": "Green: zu dritt"},
+     {"art": "kreis", "ort": {"x": 12635, "y": 15177}, "mechanik": "JudEter.T", "boden": "teilen", "text": "Green"},
+     {"art": "kreis", "ort": {"x": 10812, "y": 15840}, "mechanik": "ProbDist.T", "text": "Pfütze ablegen"},
+     {"art": "gruppe", "ort": {"x": 12387, "y": 15613}, "text": "Gruppe", "beispiel": true}
+    ]
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "was": "Pfützen bleiben bis zum Kampfende liegen, alle Aspekte kommen wieder.",
+     "szenen": {
+      "dps": {
+       "satz": "Spiel alle 30 Sekunden den Green. Leg Pfützen weg von Vloxx ab. Burst erst, wenn Vloxx wieder Schaden nimmt.",
+       "kurz": "Greens und Pfützen spielen, dann Burst.",
+       "objekte": [
+        {"art": "boss", "ort": "boss_ende_cm", "text": "Vloxx", "mechanik": "vloxx", "verhalten": {"art": "fest", "beleg": "Vloxx bleibt in der Mitte.", "quelle": "L2"}},
+        {"art": "kreis", "ort": {"x": 12146, "y": 15760}, "mechanik": "JudEter.T", "boden": "teilen", "text": "Green"},
+        {"art": "kreis", "ort": {"x": 11885, "y": 15044}, "mechanik": "JudEter.T", "boden": "teilen", "text": "Green: zu dritt"},
+        {"art": "kreis", "ort": {"x": 12635, "y": 15177}, "mechanik": "JudEter.T", "boden": "teilen", "text": "Green"},
+        {"art": "kreis", "ort": {"x": 10812, "y": 15840}, "mechanik": "ProbDist.T", "text": "Pfütze ablegen"},
+        {"art": "du", "ort": {"x": 11885, "y": 15044}, "beispiel": true}
+       ]
+      },
+      "heiler": {"satz": "Halt die Gruppe am Leben, alle Waffen kommen gleichzeitig. Steh immer in einem Green.", "kurz": "Heil durch und füll die Greens auf."}
+     },
+     "alles": {
+      "satz": "So steht ihr in der Endphase: je drei Spieler in jedem Green.",
+      "objekte": [
+       {"art": "boss", "ort": "boss_ende_cm", "text": "Vloxx", "mechanik": "vloxx", "verhalten": {"art": "fest", "beleg": "Vloxx bleibt in der Mitte.", "quelle": "L2"}},
+       {"art": "kreis", "ort": {"x": 12146, "y": 15760}, "mechanik": "JudEter.T", "boden": "teilen", "text": "Green"},
+       {"art": "kreis", "ort": {"x": 11885, "y": 15044}, "mechanik": "JudEter.T", "boden": "teilen", "text": "Green: zu dritt"},
+       {"art": "kreis", "ort": {"x": 12635, "y": 15177}, "mechanik": "JudEter.T", "boden": "teilen", "text": "Green"},
+       {"art": "kreis", "ort": {"x": 10812, "y": 15840}, "mechanik": "ProbDist.T", "text": "Pfütze ablegen"},
+       {"art": "gruppe", "ort": {"x": 12387, "y": 15613}, "text": "Gruppe", "beispiel": true}
+      ]
+     }
+    },
+    "lcm": {
+     "erbt": "normal",
+     "was": "Pfützen bleiben bis zum Kampfende liegen, alle Aspekte kommen wieder.",
+     "szenen": {
+      "dps": {
+       "satz": "Spiel alle 30 Sekunden den Green. Leg Pfützen weg von Vloxx ab. Burst erst, wenn Vloxx wieder Schaden nimmt.",
+       "kurz": "Greens und Pfützen spielen, dann Burst.",
+       "objekte": [
+        {"art": "boss", "ort": "boss_ende_lcm", "text": "Vloxx", "mechanik": "vloxx", "verhalten": {"art": "fest", "beleg": "Vloxx bleibt in der Mitte.", "quelle": "L2"}},
+        {"art": "kreis", "ort": {"x": 12146, "y": 15760}, "mechanik": "JudEter.T", "boden": "teilen", "text": "Green"},
+        {"art": "kreis", "ort": {"x": 11885, "y": 15044}, "mechanik": "JudEter.T", "boden": "teilen", "text": "Green: zu dritt"},
+        {"art": "kreis", "ort": {"x": 12635, "y": 15177}, "mechanik": "JudEter.T", "boden": "teilen", "text": "Green"},
+        {"art": "kreis", "ort": {"x": 10812, "y": 15840}, "mechanik": "ProbDist.T", "text": "Pfütze ablegen"},
+        {"art": "du", "ort": {"x": 11885, "y": 15044}, "beispiel": true}
+       ]
+      },
+      "heiler": {"satz": "Halt die Gruppe am Leben, alle Waffen kommen gleichzeitig. Steh immer in einem Green.", "kurz": "Heil durch und füll die Greens auf."}
+     },
+     "alles": {
+      "satz": "So steht ihr in der Endphase: je drei Spieler in jedem Green.",
+      "objekte": [
+       {"art": "boss", "ort": "boss_ende_lcm", "text": "Vloxx", "mechanik": "vloxx", "verhalten": {"art": "fest", "beleg": "Vloxx bleibt in der Mitte.", "quelle": "L2"}},
+       {"art": "kreis", "ort": {"x": 12146, "y": 15760}, "mechanik": "JudEter.T", "boden": "teilen", "text": "Green"},
+       {"art": "kreis", "ort": {"x": 11885, "y": 15044}, "mechanik": "JudEter.T", "boden": "teilen", "text": "Green: zu dritt"},
+       {"art": "kreis", "ort": {"x": 12635, "y": 15177}, "mechanik": "JudEter.T", "boden": "teilen", "text": "Green"},
+       {"art": "kreis", "ort": {"x": 10812, "y": 15840}, "mechanik": "ProbDist.T", "text": "Pfütze ablegen"},
+       {"art": "gruppe", "ort": {"x": 12387, "y": 15613}, "text": "Gruppe", "beispiel": true}
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "mechaniken": [
+  {
+   "id": "vloxx",
+   "form": "boss",
+   "art": "wissen",
+   "info": "Vloxx wechselt die Waffe: Stab, Speer, Schwert.",
+   "tun": "Steh hinter ihm und mach Schaden.",
+   "text": {"name": "Vloxx", "was": "Ein Kämpfer mit drei Waffen. Er verfolgt einen Spieler und wechselt nach jedem Split die Waffe."}
+  },
+  {
+   "ei_name": "Fixate",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Eine lila Marke zeigt, wen Vloxx als Ziel hat.",
+   "tun": "Dreh Vloxx von der Gruppe weg.",
+   "farbe": "lila",
+   "quelle": "Q3",
+   "legende": "Fixiert",
+   "anzahl": {"min": 1, "max": 1},
+   "zuweisung": "zufall",
+   "zeit": {"erstes": 0, "lebt": 60000, "quelle": "L2", "beleg": "Jede Fixierung dauert 60 s, die erste ab Kampfbeginn, je Phase ein bis drei."}
+  },
+  {
+   "ei_name": "Fixate.L",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Gehst du down oder wirst unsichtbar, sucht Vloxx ein neues Ziel.",
+   "tun": "Bleib am Leben und sichtbar.",
+   "quelle": "Q3"
+  },
+  {
+   "ei_name": "JudEter.T",
+   "form": "kreis",
+   "art": "teilen",
+   "info": "Drei große grüne Kreise brauchen je drei Spieler.",
+   "tun": "Stell dich zu dritt in einen Kreis.",
+   "r": 240,
+   "farbe": "gruen",
+   "quelle": "Q3",
+   "anzahl": {"min": 3},
+   "zuweisung": "zufall",
+   "legende": "Großer Green",
+   "folge": "Fehlt jemand, trifft der Kreis hart. In der Endphase schwebt ihr hilflos in der Luft.",
+   "verhalten": {"art": "folgt", "beleg": "Der Kreis folgt 8 s dem markierten Spieler.", "quelle": "Q3"},
+   "zeit": {"takt": 45000, "lebt": 8000, "quelle": "L2", "beleg": "77 Wellen: Warnzeit 8,0 s. Im CM etwa alle 45 bis 50 s, in der Endphase alle 30 s."}
+  },
+  {
+   "ei_name": "JudEter.H",
+   "form": "symbol",
+   "art": "teilen",
+   "info": "In einem großen Green standen weniger als drei Spieler.",
+   "tun": "Geh in den Kreis, in dem jemand fehlt.",
+   "quelle": "Q3",
+   "anzahl": {"min": 3},
+   "zuweisung": "zufall"
+  },
+  {
+   "ei_name": "AscSac.T",
+   "form": "kreis",
+   "art": "teilen",
+   "info": "Drei kleine grüne Kreise mit Kette brauchen je zwei Spieler.",
+   "tun": "Stell dich zu zweit in einen Kreis.",
+   "r": 150,
+   "farbe": "gruen",
+   "quelle": "Q3",
+   "anzahl": {"min": 2},
+   "zuweisung": "zufall",
+   "legende": "Kleiner Green",
+   "folge": "Ein Fehler kostet Ascension und stärkt Vloxx. Kreise nie übereinander legen.",
+   "verhalten": {"art": "folgt", "beleg": "Der Kreis folgt 5 s dem markierten Spieler.", "quelle": "Q3"},
+   "zeit": {"erstes": 36000, "lebt": 5000, "quelle": "L2", "beleg": "Nur in der Stabphase, bei 0:36 und 1:23. Warnzeit 5 s."}
+  },
+  {
+   "ei_name": "AscSac.H",
+   "form": "symbol",
+   "art": "teilen",
+   "info": "In einem kleinen Green stand der Markierte allein.",
+   "tun": "Geh in den Kreis, in dem jemand fehlt.",
+   "quelle": "Q3",
+   "anzahl": {"min": 2},
+   "zuweisung": "zufall"
+  },
+  {
+   "ei_name": "ProbDist.T",
+   "form": "kreis",
+   "art": "raus",
+   "info": "Drei orange Kreise werden zu Pfützen.",
+   "tun": "Trag deinen Kreis aus der Gruppe an den Rand.",
+   "r": 280,
+   "farbe": "orange",
+   "quelle": "Q3",
+   "anzahl": "jeder",
+   "zuweisung": "zufall",
+   "legende": "Kreis wird Pfütze",
+   "verhalten": {"art": "folgt", "beleg": "Der Kreis folgt dir 5 s, dann bleibt er 3 s am Boden stehen.", "quelle": "L2"},
+   "zeit": {"erstes": 17900, "lebt": 5000, "quelle": "L2", "beleg": "Kreis 5 s am Spieler, 3 s am Boden, dann die Pfütze."}
+  },
+  {
+   "ei_name": "ProbDist.H",
+   "form": "kreis",
+   "art": "ausweichen",
+   "info": "Pfützen machen Dauerschaden.",
+   "tun": "Geh aus der dunkelblauen Fläche.",
+   "r": 272,
+   "farbe": "blau",
+   "quelle": "Q3",
+   "legende": "Pfütze",
+   "verhalten": {"art": "fest", "beleg": "Die Pfütze bleibt liegen, wo der Kreis landete.", "quelle": "Q3"},
+   "zeit": {"erstes": 25600, "quelle": "L2", "beleg": "Normal 12 s. In CM und LCM bis die Gegner des nächsten Splits kommen."}
+  },
+  {
+   "ei_name": "AnnOrb.H",
+   "form": "kreis",
+   "art": "ausweichen",
+   "info": "Eine Kugel rollt den Pfeil entlang zum Fixierten.",
+   "tun": "Lauf zur Seite aus der Bahn.",
+   "r": 240,
+   "farbe": "orange",
+   "quelle": "Q3",
+   "legende": "Rollende Kugel",
+   "verhalten": {"art": "bewegt", "beleg": "Die Kugel rollt vier Sekunden lang den Pfeil entlang.", "quelle": "L2"},
+   "zeit": {"erstes": 10500, "takt": 30500, "quelle": "L2", "beleg": "Etwa alle 30 s in der Stabphase, Kugel ab 1,1 s nach dem Pfeil."}
+  },
+  {
+   "ei_name": "AnnOrb.Shck.H",
+   "form": "kreis",
+   "art": "ausweichen",
+   "info": "Vloxx landet bei der Kugel, eine Schockwelle läuft nach außen.",
+   "tun": "Spring über die Welle.",
+   "r": 60,
+   "r_ende": 1850,
+   "farbe": "grau",
+   "quelle": "Q3",
+   "legende": "Schockwelle",
+   "verhalten": {"art": "waechst", "beleg": "Die Welle läuft in 3,3 s bis Radius 1850.", "quelle": "Q3"},
+   "zeit": {"waechst": 3333, "lebt": 3333, "quelle": "Q3", "beleg": "Elite Insights: Welle 3,333 s bis Radius 1850."}
+  },
+  {
+   "ei_name": "AnnOrb.Shck.KD",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Ohne Stability wirft dich die Schockwelle um.",
+   "tun": "Spring oder nutz Stability.",
+   "quelle": "Q3"
+  },
+  {
+   "ei_name": "EterRefl.H",
+   "form": "geschosse",
+   "art": "ausweichen",
+   "info": "Zwei Fächer aus Geschossen schwenken vor Vloxx aufeinander zu.",
+   "tun": "Steh hinter Vloxx.",
+   "stueck": 5,
+   "breite": 45,
+   "r": 30,
+   "r_ende": 500,
+   "farbe": "gelb",
+   "quelle": "Q3",
+   "legende": "Geschosse",
+   "verhalten": {"art": "bewegt", "beleg": "Die Geschosse fliegen nach vorn, die Fächer schwenken zur Mitte.", "quelle": "L2"},
+   "zeit": {"lebt": 3000, "waechst": 3000, "quelle": "L2", "beleg": "Je Geschoss 3,0 s Flug, ein Wurf alle 0,32 s."}
+  },
+  {
+   "ei_name": "SurrCur.H",
+   "form": "kreis",
+   "art": "ausweichen",
+   "info": "Kleine Fluchkreise erscheinen an euch und zünden nach 3,5 Sekunden.",
+   "tun": "Lauf aus dem Kreis.",
+   "r": 200,
+   "farbe": "orange",
+   "quelle": "Q3",
+   "legende": "Fluchkreis",
+   "verhalten": {"art": "laedt", "beleg": "Der Kreis bleibt liegen und zündet nach 3,5 s.", "quelle": "Q3"},
+   "zeit": {"erstes": 8400, "laedt": 3500, "lebt": 3500, "quelle": "L2", "beleg": "Zuerst bei 8,4 s, Warnzeit 3,5 s."}
+  },
+  {
+   "ei_name": "CosmChar.H",
+   "form": "kreis",
+   "art": "ausweichen",
+   "info": "Vloxx stürmt den Pfeil entlang und hinterlässt eine blaue Spur.",
+   "tun": "Lauf aus der Bahn, dann um die Spur herum.",
+   "r": 160,
+   "farbe": "blau",
+   "quelle": "Q3",
+   "legende": "Spur",
+   "verhalten": {"art": "fest", "beleg": "Alle 0,5 s bleibt ein Kreis liegen.", "quelle": "L2"},
+   "zeit": {"lebt": 10000, "quelle": "L2", "beleg": "Pfeil 2,5 s vor dem Start, jede Spur bleibt 10 s."}
+  },
+  {
+   "ei_name": "Worldpier.H",
+   "form": "strahl",
+   "art": "ausweichen",
+   "info": "Rote Linien zeigen, wo gleich Wände stehen.",
+   "tun": "Lauf in die Lücke zwischen zwei Linien.",
+   "breite": 100,
+   "farbe": "rot",
+   "quelle": "Q3",
+   "legende": "Speerlinie",
+   "verhalten": {"art": "laedt", "beleg": "Die Linien bleiben 2,7 s liegen, dann kommt der Speer.", "quelle": "Q3"},
+   "zeit": {"lebt": 2666, "quelle": "L2", "beleg": "Linien 2,7 s. Drei als Fächer im Normalmodus, sechs rundum in CM und LCM."}
+  },
+  {
+   "ei_name": "WorldpierV.K",
+   "form": "strahl",
+   "art": "ausweichen",
+   "info": "Die Wände stehen zehn Sekunden bis zum Rand.",
+   "tun": "Fass keine Wand an.",
+   "breite": 60,
+   "farbe": "tuerkis",
+   "quelle": "Q3",
+   "legende": "Speerwand",
+   "verhalten": {"art": "fest", "beleg": "Die Wand steht 10 s.", "quelle": "Q3"},
+   "zeit": {"lebt": 10000, "quelle": "Q3", "beleg": "Elite Insights: Wandstücke stehen 10 s."}
+  },
+  {
+   "ei_name": "ThouStr.H",
+   "form": "kegel",
+   "art": "ausweichen",
+   "info": "Ein riesiger Kegel mit vielen Stößen zeigt zum Fixierten.",
+   "tun": "Lauf hinter Vloxx.",
+   "r": 1650,
+   "breite": 135,
+   "farbe": "orange",
+   "quelle": "Q3",
+   "legende": "Tausend Schläge",
+   "verhalten": {"art": "fest", "beleg": "Der Kegel bleibt vier Sekunden in dieselbe Richtung liegen.", "quelle": "L2"},
+   "zeit": {"lebt": 4000, "quelle": "L2", "beleg": "Vloxx 4,0 s, der Aspekt 2,5 s mit Radius 1150."}
+  },
+  {
+   "ei_name": "RagStor.H",
+   "form": "kreis",
+   "art": "ausweichen",
+   "info": "Speere fallen in kleine orange Kreise auf euch.",
+   "tun": "Lauf aus dem Kreis und bleib in Bewegung.",
+   "r": 150,
+   "farbe": "orange",
+   "quelle": "Q3",
+   "legende": "Speer fällt",
+   "verhalten": {"art": "laedt", "beleg": "Der Kreis bleibt 3 s liegen, dann schlägt der Speer ein.", "quelle": "Q3"},
+   "zeit": {"laedt": 3000, "lebt": 3000, "quelle": "L2", "beleg": "Warnzeit 3,0 s, in den Splits 1,5 s."}
+  },
+  {
+   "ei_name": "EchoBlad.H",
+   "form": "kegel",
+   "art": "ausweichen",
+   "info": "Vloxx schlägt achtmal im Halbkreis und dreht sich dabei.",
+   "tun": "Lauf aus dem Drehschlag.",
+   "r": 600,
+   "breite": 180,
+   "dreht": 66.7,
+   "takt": 600,
+   "farbe": "orange",
+   "quelle": "Q3",
+   "legende": "Drehschlag",
+   "verhalten": {"art": "bewegt", "beleg": "Jeder Schlag liegt 40 Grad weiter gegen den Uhrzeigersinn.", "quelle": "L2"},
+   "zeit": {"quelle": "L2", "beleg": "Acht Schläge in 5 s, alle 0,6 s einer."}
+  },
+  {
+   "ei_name": "ExciExtr.H",
+   "form": "kegel",
+   "art": "ausweichen",
+   "info": "Viele Halbkreise erscheinen kurz nacheinander.",
+   "tun": "Lauf auf die freie Seite.",
+   "r": 500,
+   "breite": 180,
+   "farbe": "orange",
+   "quelle": "Q3",
+   "legende": "Halbkreis",
+   "verhalten": {"art": "laedt", "beleg": "Jeder Halbkreis bleibt 2 s liegen, dann schlägt er zu.", "quelle": "L2"},
+   "zeit": {"laedt": 2000, "quelle": "L2", "beleg": "16 Halbkreise in 3,6 s, Warnzeit je 2,0 s."}
+  },
+  {
+   "ei_name": "Exci.H",
+   "form": "kegel",
+   "art": "ausweichen",
+   "info": "Der Schwert-Gegner im Split schlägt kleinere Halbkreise.",
+   "tun": "Lauf auf die freie Seite.",
+   "r": 400,
+   "breite": 180,
+   "farbe": "orange",
+   "quelle": "Q3",
+   "legende": "Halbkreis"
+  },
+  {
+   "ei_name": "DivEter.H",
+   "form": "rechteck",
+   "art": "ausweichen",
+   "info": "Ein großes Rechteck liegt vor Vloxx.",
+   "tun": "Lauf seitlich hinaus.",
+   "rechteck": [2400, 1200],
+   "farbe": "orange",
+   "quelle": "Q3",
+   "legende": "Division Eternal",
+   "verhalten": {"art": "laedt", "beleg": "Das Rechteck bleibt 3 s liegen, dann kommt der Schlag.", "quelle": "Q3"},
+   "zeit": {"lebt": 3000, "quelle": "L2", "beleg": "Warnzeit 3,0 s."}
+  },
+  {
+   "ei_name": "SlicReal.H",
+   "form": "kreis",
+   "art": "ausweichen",
+   "info": "Zwei Portale ziehen euch an, eins bei Vloxx, eins am Ziel.",
+   "tun": "Bleib aus beiden Kreisen.",
+   "r": 220,
+   "farbe": "lila",
+   "quelle": "Q3",
+   "legende": "Portal mit Sog",
+   "verhalten": {"art": "fest", "beleg": "Beide Portale stehen 10 s an ihrem Platz.", "quelle": "Q3"},
+   "zeit": {"lebt": 10000, "quelle": "L2", "beleg": "Beide Portale 10 s, Vloxx springt nach rund 4 s."}
+  },
+  {
+   "id": "splitgegner",
+   "form": "add",
+   "art": "aufgabe",
+   "info": "Drei Gegner müssen sterben, bevor Vloxx verwundbar wird.",
+   "tun": "Töte sie mit Flächenschaden.",
+   "text": {
+    "name": "Cosmic Piercer, Bulwark und Sunderer",
+    "was": "Drei Gegner je Split, einer davon ein Champion mit Breakbar. Im LCM sind alle drei Champions.",
+    "ausweichen": "Zieh sie zusammen und töte sie zuerst."
+   },
+   "verhalten": {"art": "folgt", "beleg": "Sie laufen der Gruppe nach.", "quelle": "L2"},
+   "zeit": {"quelle": "L2", "beleg": "Sie kommen 6 s vor dem Split bei 70, 40 und 10 %."}
+  },
+  {"ei_name": "DmgImm.A", "form": "symbol", "art": "wissen", "info": "Im Split nimmt Vloxx keinen Schaden.", "tun": "Wechsle auf die drei Gegner.", "quelle": "Q3"},
+  {
+   "ei_name": "VisEter.H",
+   "form": "kreis",
+   "art": "ausweichen",
+   "info": "Im Split fällt alle zehn Sekunden ein riesiger Kreis auf einen Spieler.",
+   "tun": "Lauf aus dem Kreis, er zündet nach acht Sekunden.",
+   "r": 560,
+   "farbe": "orange",
+   "quelle": "Q3",
+   "legende": "Visions of Eternity",
+   "verhalten": {"art": "laedt", "beleg": "Der Kreis bleibt liegen und füllt sich acht Sekunden.", "quelle": "Q3"},
+   "zeit": {"takt": 10000, "laedt": 8000, "lebt": 8000, "quelle": "L2", "beleg": "77 Kreise: erster 5 s nach Beginn des Splits, dann alle 10 s."}
+  },
+  {
+   "id": "aspekt",
+   "form": "add",
+   "art": "cc",
+   "info": "Aspekte kämpfen mit einer Waffe von Vloxx und stärken ihn.",
+   "tun": "Brich ihre Breakbar.",
+   "text": {
+    "name": "Aspekt",
+    "was": "Eine Kopie mit Stab, Speer oder Schwert. Sie kommt 40 Sekunden nach ihrem Tod wieder.",
+    "ausweichen": "Brich die Breakbar und töte sie nebenbei."
+   },
+   "verhalten": {"art": "folgt", "beleg": "Aspekte laufen Vloxx nach.", "quelle": "L2"},
+   "zeit": {"quelle": "L2", "beleg": "Normal: Stab ab 70 %, Speer ab 40 %. CM und LCM: Stab ab Start, Speer ab 70 %, Schwert ab 40 %."}
+  },
+  {
+   "ei_name": "Asp.OrbGen",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Aus einer gebrochenen Breakbar fliegen lila Kugeln.",
+   "tun": "Merk dir, wo sie landen.",
+   "quelle": "Q3",
+   "zeit": {"quelle": "L2", "beleg": "Drei Kugeln je Aspekt, fünf je Welle bei Vloxx im Split."}
+  },
+  {
+   "ei_name": "Emp.R",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Eine lila Kugel nimmt Vloxx einen Stack Empowered.",
+   "tun": "Lauf über die Kugel.",
+   "quelle": "Q3",
+   "legende": "Lila Kugel"
+  },
+  {
+   "ei_name": "Ascen.A",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Lila Kugeln geben dir Ascension zurück.",
+   "tun": "Sammle eine, wenn dir Stacks fehlen.",
+   "quelle": "Q1"
+  },
+  {
+   "ei_name": "Ascen.R",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Fehler kosten Ascension, jeder Stack stärkt Vloxx.",
+   "tun": "Spiel die Greens sauber.",
+   "quelle": "Q1",
+   "folge": "Ohne Stacks stirbst du. Vloxx macht je Stack Empowered 5 % mehr Schaden."
+  },
+  {
+   "id": "endphase",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Unter 10 % bleibt Vloxx in der Mitte und nutzt alle Waffen.",
+   "tun": "Heb Burst auf und spiel Greens weiter.",
+   "text": {"name": "Endphase", "was": "Nach dem dritten Split läuft im Normalmodus ein Zeitlimit von zwei Minuten. Vloxx ist die ersten 15 Sekunden unverwundbar."},
+   "zeit": {"takt": 30000, "quelle": "L2", "beleg": "Greens alle 30 s, Pfützen alle 20 s."}
+  }
+ ],
+ "geplant_gespielt": {
+  "geplant": "Gedacht ist ein Kampf um Stacks. Wer Greens sauber spielt und Kugeln holt, hält Vloxx schwach.",
+  "quelle": "Q1",
+  "punkte": [
+   {
+    "thema": "Pfützen in CM und LCM",
+    "heute": "Mit Stab und Speer legen Gruppen alle drei Pfützen auf einen Fleck. In der Schwertphase verteilen sie die Pfützen weit außen.",
+    "quelle": "L2",
+    "sicherheit": "sicher"
+   },
+   {"thema": "Greens", "heute": "Die drei Markierten bilden ein Dreieck um Vloxx, rund 400 auseinander. Der Rest füllt auf.", "quelle": "L2", "sicherheit": "sicher"},
+   {"thema": "Drehschlag", "heute": "Top-Gruppen bleiben beim Drehschlag am Boss und heilen den Schaden weg.", "quelle": "L2", "sicherheit": "wahrscheinlich"},
+   {"thema": "Tempo", "heute": "Im Normalmodus dauert der Kampf im Mittel 6:33 (Bestzeit 4:46), im CM 9:14 (Bestzeit 8:07).", "quelle": "Q4", "sicherheit": "sicher"}
+  ]
+ },
+ "cheese": [],
+ "videos": [],
+ "unklar": [
+  {
+   "id": "schwert-aspekt-normal",
+   "thema": "Schwert-Aspekt im Normalmodus",
+   "text": "Das Wiki nennt bei 10 % einen Schwert-Aspekt. In drei Normal-Logs kam keiner.",
+   "quellen": ["Q1", "L2"],
+   "bezug": ["mechanik:aspekt"]
+  },
+  {
+   "id": "wand-brennen",
+   "thema": "Brennen an der Speerwand",
+   "text": "Die Wand gibt Brennen und nimmt Stability. Ob das auch im Normalmodus gilt, sagen Wiki und Patchnotizen verschieden.",
+   "quellen": ["Q1", "Q5"],
+   "bezug": ["mechanik:WorldpierV.K"]
+  },
+  {
+   "id": "lcm-abschwaechung",
+   "thema": "LCM abgeschwächt",
+   "text": "Ein Video von November nennt eine Abschwächung des LCM. Die Patchnotizen erwähnen sie nicht, unsere LCM-Logs sind von Oktober.",
+   "quellen": ["Q1", "L4"],
+   "bezug": ["modus:lcm"]
+  }
+ ],
+ "geklaert": [
+  {
+   "id": "radius",
+   "text": "Runde Plattform mit Radius 2480 um (12222, 15327). In 21 von 36 Richtungen standen Spieler am Rand, nur 11 von 149786 Orten liegen weiter draußen.",
+   "quellen": ["L2"]
+  },
+  {"id": "visions-ort", "text": "Der große Kreis im Split liegt nicht an Vloxx. Er fällt auf einen Spieler, alle zehn Sekunden einer.", "quellen": ["L2"]},
+  {"id": "aspekt-wiederkehr", "text": "Ein getöteter Aspekt kommt nach genau 40 Sekunden wieder. So war es in allen 59 Fällen aus 9 Logs.", "quellen": ["Q1", "L2"]},
+  {"id": "echo-schritt", "text": "Der Drehschlag dreht je Schlag 40 Grad weiter, nicht 45. Gemessen an 286 Paaren in 9 Logs.", "quellen": ["L2"]}
+ ],
+ "mechanik_liste": [
+  {
+   "id": "greens",
+   "name": "Große Greens teilen",
+   "karten": ["JudEter.T", "JudEter.H"],
+   "zuordnung": {"rollen": {"dps": null, "heiler": null}, "schritte": ["stab", "speer", "schwert", "ende"]},
+   "szene": {
+    "dauer": 9300,
+    "zeitachse": {"start": 214400, "raffung": [{"von": 3600, "bis": 6300, "faktor": 2}]},
+    "ausschnitt": [11450, 14650, 13000, 16100],
+    "akteure": [
+     {"id": "vloxx", "art": "boss", "text": "Vloxx", "weg": [{"t": 0, "ort": "gr_vloxx_1"}]},
+     {
+      "id": "gr_a",
+      "art": "spieler",
+      "weg": [
+       {"t": 0, "ort": "gr_a_1"},
+       {"t": 2000, "ort": "gr_a_2"},
+       {"t": 3600, "ort": "gr_a_3"},
+       {"t": 4600, "ort": "gr_a_4"},
+       {"t": 5850, "ort": "gr_a_5"},
+       {"t": 9300, "ort": "gr_a_6"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "gr_b",
+      "art": "spieler",
+      "weg": [
+       {"t": 0, "ort": "gr_b_1"},
+       {"t": 2000, "ort": "gr_b_2"},
+       {"t": 3600, "ort": "gr_b_3"},
+       {"t": 4600, "ort": "gr_b_4"},
+       {"t": 5850, "ort": "gr_b_5"},
+       {"t": 9300, "ort": "gr_b_6"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "gr_c",
+      "art": "spieler",
+      "weg": [
+       {"t": 0, "ort": "gr_c_1"},
+       {"t": 2000, "ort": "gr_c_2"},
+       {"t": 3600, "ort": "gr_c_3"},
+       {"t": 4600, "ort": "gr_c_4"},
+       {"t": 5850, "ort": "gr_c_5"},
+       {"t": 9300, "ort": "gr_c_5"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "gr_d",
+      "art": "spieler",
+      "weg": [
+       {"t": 0, "ort": "gr_d_1"},
+       {"t": 2000, "ort": "gr_d_2"},
+       {"t": 3600, "ort": "gr_d_3"},
+       {"t": 4600, "ort": "gr_d_3"},
+       {"t": 5850, "ort": "gr_d_5"},
+       {"t": 9300, "ort": "gr_d_6"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "gr_e",
+      "art": "spieler",
+      "weg": [
+       {"t": 0, "ort": "gr_e_1"},
+       {"t": 2000, "ort": "gr_e_2"},
+       {"t": 3600, "ort": "gr_e_3"},
+       {"t": 4600, "ort": "gr_e_4"},
+       {"t": 5850, "ort": "gr_e_5"},
+       {"t": 9300, "ort": "gr_e_6"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "gr_f",
+      "art": "spieler",
+      "weg": [{"t": 0, "ort": "gr_f_1"}, {"t": 2000, "ort": "gr_f_2"}, {"t": 3600, "ort": "gr_f_2"}, {"t": 4600, "ort": "gr_f_4"}, {"t": 9300, "ort": "gr_f_4"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "gr_green_1",
+      "art": "spieler",
+      "weg": [
+       {"t": 0, "ort": "gr_green_1_1"},
+       {"t": 2000, "ort": "gr_green_1_1"},
+       {"t": 3600, "ort": "gr_green_1_3"},
+       {"t": 4600, "ort": "gr_green_1_4"},
+       {"t": 5850, "ort": "gr_green_1_5"},
+       {"t": 9300, "ort": "gr_green_1_6"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "gr_green_2",
+      "art": "spieler",
+      "weg": [
+       {"t": 0, "ort": "gr_green_2_1"},
+       {"t": 2000, "ort": "gr_green_2_2"},
+       {"t": 3600, "ort": "gr_green_2_3"},
+       {"t": 4600, "ort": "gr_green_2_4"},
+       {"t": 9300, "ort": "gr_green_2_4"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "weg": [{"t": 0, "ort": "gr_du_1"}, {"t": 2000, "ort": "gr_du_2"}, {"t": 3600, "ort": "gr_du_3"}, {"t": 4600, "ort": "gr_du_4"}, {"t": 9300, "ort": "gr_du_4"}],
+      "nur_in": ["frei"],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "du_eng",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q1",
+      "nur_in": ["eng"],
+      "weg": [{"t": 0, "ort": "gr_du_1"}, {"t": 2000, "ort": "gr_du_1"}, {"t": 3900, "ort": "gr_falsch"}]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "green_1",
+      "art": "kreis",
+      "mechanik": "JudEter.T",
+      "an": "gr_green_1",
+      "von": 2000,
+      "bis": 7300,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "green_2",
+      "art": "kreis",
+      "mechanik": "JudEter.T",
+      "an": "gr_green_2",
+      "von": 2000,
+      "bis": 7300,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "green_du",
+      "art": "kreis",
+      "mechanik": "JudEter.T",
+      "an": "du",
+      "von": 2000,
+      "bis": 7300,
+      "nur_in": ["frei"],
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "green_eng",
+      "art": "kreis",
+      "mechanik": "JudEter.T",
+      "an": "du_eng",
+      "von": 2000,
+      "bis": 7300,
+      "nur_in": ["eng"],
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Green verfehlt",
+      "mechanik": "JudEter.H",
+      "an": "du_eng",
+      "von": 7300,
+      "nur_in": ["eng"],
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "markiert",
+      "t": 0,
+      "ansage": "Großer Green auf dir",
+      "text": "Lauf an einen freien Platz neben Vloxx.",
+      "befehl": "Lauf an einen freien Platz.",
+      "nur_in": ["frei"],
+      "bild": 3750
+     },
+     {
+      "id": "stehen",
+      "t": 3800,
+      "ansage": "Drei Kreise, je drei drin",
+      "text": "Bleib stehen, am Rand dürfen sich die Kreise überlappen.",
+      "befehl": "Bleib stehen.",
+      "nur_in": ["frei"],
+      "bild": 5850
+     },
+     {
+      "id": "zu_nah",
+      "t": 0,
+      "ansage": "Du läufst zum anderen Green",
+      "text": "Stell deinen Kreis nie auf einen anderen.",
+      "befehl": "Halt Abstand zu anderen Greens.",
+      "nur_in": ["eng"],
+      "bild": 3600
+     },
+     {
+      "id": "verfehlt",
+      "t": 5800,
+      "ansage": "Kreise liegen übereinander",
+      "text": "Merk dir: Jeder Green braucht drei Spieler für sich.",
+      "befehl": "Nimm beim nächsten Mal einen eigenen Platz.",
+      "nur_in": ["eng"],
+      "bild": 7800
+     }
+    ],
+    "varianten": [{"id": "frei", "art": "richtig", "name": "Eigener Platz"}, {"id": "eng", "art": "falsch", "name": "Greens übereinander"}]
+   }
+  },
+  {
+   "id": "ketten",
+   "name": "Kleine Greens mit Kette",
+   "karten": ["AscSac.T", "AscSac.H"],
+   "zuordnung": {"rollen": {"dps": null, "heiler": null}, "schritte": ["stab"]},
+   "szene": {
+    "dauer": 9200,
+    "zeitachse": {"start": 82800},
+    "ausschnitt": [11400, 15150, 12650, 16400],
+    "akteure": [
+     {"id": "vloxx", "art": "boss", "text": "Vloxx", "weg": [{"t": 0, "ort": "ke_vloxx_1"}]},
+     {
+      "id": "ke_mit_1",
+      "art": "spieler",
+      "weg": [
+       {"t": 0, "ort": "ke_mit_1_1"},
+       {"t": 1500, "ort": "ke_mit_1_1"},
+       {"t": 3200, "ort": "ke_mit_1_3"},
+       {"t": 4700, "ort": "ke_mit_1_4"},
+       {"t": 6200, "ort": "ke_mit_1_5"},
+       {"t": 9200, "ort": "ke_mit_1_6"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "ke_mit_3",
+      "art": "spieler",
+      "weg": [
+       {"t": 0, "ort": "ke_mit_3_1"},
+       {"t": 3200, "ort": "ke_mit_3_1"},
+       {"t": 4700, "ort": "ke_mit_3_4"},
+       {"t": 6200, "ort": "ke_mit_3_5"},
+       {"t": 9200, "ort": "ke_mit_3_6"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "ke_mit_4",
+      "art": "spieler",
+      "weg": [
+       {"t": 0, "ort": "ke_mit_4_1"},
+       {"t": 1500, "ort": "ke_mit_4_2"},
+       {"t": 3200, "ort": "ke_mit_4_3"},
+       {"t": 4700, "ort": "ke_mit_4_4"},
+       {"t": 6200, "ort": "ke_mit_4_4"},
+       {"t": 9200, "ort": "ke_mit_4_6"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "ke_mit_5",
+      "art": "spieler",
+      "weg": [
+       {"t": 0, "ort": "ke_mit_5_1"},
+       {"t": 1500, "ort": "ke_mit_5_1"},
+       {"t": 3200, "ort": "ke_mit_5_3"},
+       {"t": 4700, "ort": "ke_mit_5_4"},
+       {"t": 6200, "ort": "ke_mit_5_5"},
+       {"t": 9200, "ort": "ke_mit_5_6"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "ke_mit_7",
+      "art": "spieler",
+      "weg": [
+       {"t": 0, "ort": "ke_mit_7_1"},
+       {"t": 1500, "ort": "ke_mit_7_2"},
+       {"t": 3200, "ort": "ke_mit_7_3"},
+       {"t": 4700, "ort": "ke_mit_7_4"},
+       {"t": 9200, "ort": "ke_mit_7_4"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "ke_mit_8",
+      "art": "spieler",
+      "weg": [
+       {"t": 0, "ort": "ke_mit_8_1"},
+       {"t": 1500, "ort": "ke_mit_8_2"},
+       {"t": 3200, "ort": "ke_mit_8_3"},
+       {"t": 4700, "ort": "ke_mit_8_3"},
+       {"t": 6200, "ort": "ke_mit_8_5"},
+       {"t": 9200, "ort": "ke_mit_8_6"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "ke_mit_9",
+      "art": "spieler",
+      "weg": [
+       {"t": 0, "ort": "ke_mit_9_1"},
+       {"t": 1500, "ort": "ke_mit_9_2"},
+       {"t": 3200, "ort": "ke_mit_9_3"},
+       {"t": 4700, "ort": "ke_mit_9_4"},
+       {"t": 6200, "ort": "ke_mit_9_5"},
+       {"t": 9200, "ort": "ke_mit_9_6"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "ke_g1",
+      "art": "spieler",
+      "weg": [{"t": 0, "ort": "ke_g1_1"}, {"t": 1500, "ort": "ke_g1_1"}, {"t": 3200, "ort": "ke_g1_3"}, {"t": 4700, "ort": "ke_g1_4"}, {"t": 9200, "ort": "ke_g1_4"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "ke_g2",
+      "art": "spieler",
+      "weg": [{"t": 0, "ort": "ke_g2_1"}, {"t": 1500, "ort": "ke_g2_2"}, {"t": 3200, "ort": "ke_g2_3"}, {"t": 4700, "ort": "ke_g2_4"}, {"t": 9200, "ort": "ke_g2_4"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "weg": [
+       {"t": 0, "ort": "ke_du_1"},
+       {"t": 1500, "ort": "ke_du_2"},
+       {"t": 3200, "ort": "ke_du_3"},
+       {"t": 4700, "ort": "ke_du_4"},
+       {"t": 6200, "ort": "ke_du_5"},
+       {"t": 9200, "ort": "ke_du_6"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "klein_0",
+      "art": "kreis",
+      "mechanik": "AscSac.T",
+      "an": "ke_g1",
+      "von": 1918,
+      "bis": 6918,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "kette_0",
+      "art": "faden",
+      "mechanik": "AscSac.T",
+      "an": "ke_g1",
+      "zu": "vloxx",
+      "farbe": "gelb",
+      "legende": "Kette",
+      "von": 2418,
+      "bis": 6918,
+      "beispiel": true
+     },
+     {
+      "id": "klein_2",
+      "art": "kreis",
+      "mechanik": "AscSac.T",
+      "an": "ke_g2",
+      "von": 562,
+      "bis": 5562,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "kette_2",
+      "art": "faden",
+      "mechanik": "AscSac.T",
+      "an": "ke_g2",
+      "zu": "vloxx",
+      "farbe": "gelb",
+      "legende": "Kette",
+      "von": 1062,
+      "bis": 5562,
+      "beispiel": true
+     },
+     {
+      "id": "klein_6",
+      "art": "kreis",
+      "mechanik": "AscSac.T",
+      "an": "du",
+      "von": 1236,
+      "bis": 6236,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {"id": "kette_6", "art": "faden", "mechanik": "AscSac.T", "an": "du", "zu": "vloxx", "farbe": "gelb", "legende": "Kette", "von": 1736, "bis": 6236, "beispiel": true}
+    ],
+    "schritte": [
+     {
+      "id": "kette",
+      "t": 0,
+      "ansage": "Kleiner Green und Kette",
+      "text": "Lauf neben die Gruppe, weg von den anderen Kreisen.",
+      "befehl": "Lauf an einen eigenen Platz.",
+      "bild": 2800
+     },
+     {"id": "teilen", "t": 3400, "ansage": "Zu zweit im Kreis", "text": "Bleib stehen, mindestens ein Mitspieler kommt zu dir.", "befehl": "Bleib stehen.", "bild": 5200},
+     {"id": "weiter", "t": 6918, "ansage": "Geschafft", "text": "Geh zurück zu Vloxx und mach Schaden.", "befehl": "Greif Vloxx wieder an."}
+    ]
+   }
+  },
+  {
+   "id": "pfuetzen",
+   "name": "Pfützen am Rand ablegen",
+   "karten": ["ProbDist.T", "ProbDist.H"],
+   "zuordnung": {"rollen": {"dps": null, "heiler": null}, "schritte": ["stab", "speer", "schwert", "ende"]},
+   "szene": {
+    "dauer": 11800,
+    "zeitachse": {"start": 61500},
+    "ausschnitt": [9250, 14550, 11550, 16850],
+    "akteure": [
+     {"id": "vloxx", "art": "boss", "text": "Vloxx", "weg": [{"t": 0, "ort": "pf_vloxx_1"}]},
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "weg": [{"t": 0, "ort": "pf_gruppe_1"}, {"t": 2500, "ort": "pf_gruppe_2"}, {"t": 5500, "ort": "pf_gruppe_3"}, {"t": 8500, "ort": "pf_gruppe_4"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "pf_a",
+      "art": "spieler",
+      "weg": [
+       {"t": 0, "ort": "pf_a_1"},
+       {"t": 1500, "ort": "pf_a_2"},
+       {"t": 3500, "ort": "pf_a_3"},
+       {"t": 5000, "ort": "pf_a_4"},
+       {"t": 6500, "ort": "pf_a_5"},
+       {"t": 8500, "ort": "pf_a_6"},
+       {"t": 11500, "ort": "pf_a_7"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "pf_b",
+      "art": "spieler",
+      "weg": [
+       {"t": 0, "ort": "pf_b_1"},
+       {"t": 1500, "ort": "pf_b_2"},
+       {"t": 3500, "ort": "pf_b_3"},
+       {"t": 5000, "ort": "pf_b_4"},
+       {"t": 6500, "ort": "pf_b_5"},
+       {"t": 8500, "ort": "pf_b_6"},
+       {"t": 11500, "ort": "pf_b_7"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "weg": [
+       {"t": 0, "ort": "pf_du_1"},
+       {"t": 2000, "ort": "pf_du_1"},
+       {"t": 3500, "ort": "pf_du_3"},
+       {"t": 4800, "ort": "pf_du_4"},
+       {"t": 6000, "ort": "pf_du_5"},
+       {"t": 6200, "ort": "pf_du_5"},
+       {"t": 8200, "ort": "pf_du_aus"}
+      ],
+      "nur_in": ["raus"],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {"id": "du_drin", "art": "du", "text": "Du", "beispiel": true, "quelle": "Q1", "weg": [{"t": 0, "ort": "pf_drin"}], "nur_in": ["drin"]}
+    ],
+    "flaechen": [
+     {
+      "id": "kreis_a",
+      "art": "kreis",
+      "mechanik": "ProbDist.T",
+      "an": "pf_a",
+      "von": 1040,
+      "bis": 6040,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "kreis_b",
+      "art": "kreis",
+      "mechanik": "ProbDist.T",
+      "an": "pf_b",
+      "von": 1040,
+      "bis": 6040,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "kreis_du",
+      "art": "kreis",
+      "mechanik": "ProbDist.T",
+      "an": "du",
+      "von": 1040,
+      "bis": 6040,
+      "nur_in": ["raus"],
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "kreis_drin",
+      "art": "kreis",
+      "mechanik": "ProbDist.T",
+      "an": "du_drin",
+      "von": 1040,
+      "bis": 6040,
+      "nur_in": ["drin"],
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "ablage_1",
+      "art": "kreis",
+      "mechanik": "ProbDist.T",
+      "ort": "pf_platz_1",
+      "von": 6100,
+      "bis": 9100,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {"id": "pfuetze_1", "art": "kreis", "mechanik": "ProbDist.H", "ort": "pf_platz_1", "von": 9100},
+     {
+      "id": "ablage_2",
+      "art": "kreis",
+      "mechanik": "ProbDist.T",
+      "ort": "pf_platz_2",
+      "von": 6100,
+      "bis": 9100,
+      "nur_in": ["raus"],
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {"id": "pfuetze_2", "art": "kreis", "mechanik": "ProbDist.H", "ort": "pf_platz_2", "von": 9100, "nur_in": ["raus"]},
+     {
+      "id": "ablage_3",
+      "art": "kreis",
+      "mechanik": "ProbDist.T",
+      "ort": "pf_platz_3",
+      "von": 6100,
+      "bis": 9100,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {"id": "pfuetze_3", "art": "kreis", "mechanik": "ProbDist.H", "ort": "pf_platz_3", "von": 9100},
+     {
+      "id": "ablage_drin",
+      "art": "kreis",
+      "mechanik": "ProbDist.T",
+      "ort": "pf_drin",
+      "von": 6100,
+      "bis": 9100,
+      "nur_in": ["drin"],
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {"id": "pfuetze_drin", "art": "kreis", "mechanik": "ProbDist.H", "ort": "pf_drin", "von": 9100, "nur_in": ["drin"]},
+     {
+      "id": "gruppe_treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "ProbDist.H",
+      "an": "gruppe",
+      "von": 9100,
+      "nur_in": ["drin"],
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "kreis",
+      "t": 0,
+      "ansage": "Oranger Kreis auf dir",
+      "text": "Lauf damit aus der Gruppe an den Rand.",
+      "befehl": "Lauf aus der Gruppe hinaus.",
+      "nur_in": ["raus"],
+      "bild": 3500
+     },
+     {
+      "id": "raus",
+      "t": 6040,
+      "ansage": "Kreis bleibt liegen: raus",
+      "text": "Lauf sofort hinaus, nach drei Sekunden liegt dort eine Pfütze.",
+      "befehl": "Lauf aus dem Kreis.",
+      "nur_in": ["raus"],
+      "bild": 9700
+     },
+     {
+      "id": "drin",
+      "t": 0,
+      "ansage": "Du bleibst in der Gruppe",
+      "text": "Bleib nie mit dem Kreis in der Gruppe.",
+      "befehl": "Lauf aus der Gruppe hinaus.",
+      "nur_in": ["drin"],
+      "bild": 3500
+     },
+     {
+      "id": "liegt",
+      "t": 8300,
+      "ansage": "Pfütze mitten im Stack",
+      "text": "Merk dir: Im CM liegt sie bis zum nächsten Split.",
+      "befehl": "Leg sie beim nächsten Mal am Rand ab.",
+      "nur_in": ["drin"],
+      "bild": 10000
+     }
+    ],
+    "varianten": [{"id": "raus", "art": "richtig", "name": "Am Rand ablegen"}, {"id": "drin", "art": "falsch", "name": "In der Gruppe"}]
+   }
+  },
+  {
+   "id": "kugel",
+   "name": "Kugel und Schockwelle",
+   "karten": ["AnnOrb.H", "AnnOrb.Shck.H", "AnnOrb.Shck.KD", "Fixate", "Fixate.L"],
+   "zuordnung": {"rollen": {"dps": null, "heiler": null}, "schritte": ["stab"]},
+   "szene": {
+    "dauer": 10100,
+    "zeitachse": {"start": 9900},
+    "akteure": [
+     {
+      "id": "vloxx",
+      "art": "boss",
+      "text": "Vloxx",
+      "weg": [{"t": 0, "ort": "ku_start"}, {"t": 5659, "ort": "ku_start"}, {"t": 5660, "ort": "ku_ziel", "art": "sprung"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "kugel",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "blau",
+      "text": "Kugel",
+      "legende": "Kugel",
+      "von": 1700,
+      "bis": 5700,
+      "weg": [{"t": 1700, "ort": "ku_start"}, {"t": 5700, "ort": "ku_ziel"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "ku_fix",
+      "art": "spieler",
+      "text": "Fixierter",
+      "weg": [
+       {"t": 0, "ort": "ku_fix_1"},
+       {"t": 2100, "ort": "ku_fix_2"},
+       {"t": 3600, "ort": "ku_fix_3"},
+       {"t": 5600, "ort": "ku_fix_4"},
+       {"t": 7100, "ort": "ku_fix_5"},
+       {"t": 10100, "ort": "ku_fix_6"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "weg": [
+       {"t": 0, "ort": "ku_du_1"},
+       {"t": 2000, "ort": "ku_du_2"},
+       {"t": 6000, "ort": "ku_du_3"},
+       {"t": 7100, "ort": "ku_du_4"},
+       {"t": 8100, "ort": "ku_du_5"},
+       {"t": 10100, "ort": "ku_du_6"}
+      ],
+      "anzeige": [{"art": "springen", "von": 7000, "bis": 7800, "legende": "Springen"}],
+      "quelle": "L2",
+      "beispiel": true
+     }
+    ],
+    "flaechen": [
+     {"id": "marke", "art": "marke", "symbol": "stern", "farbe": "lila", "legende": "Fixiert", "mechanik": "Fixate", "an": "ku_fix", "von": 0},
+     {
+      "id": "pfeil",
+      "art": "strahl",
+      "mechanik": "AnnOrb.H",
+      "ort": "ku_start",
+      "nach": "ku_pfeil",
+      "breite": 100,
+      "von": 600,
+      "bis": 5660,
+      "legende": "Bahn der Kugel",
+      "beleg": {"quelle": "Q3", "satz": "Der Pfeil ist 1850 lang und 100 breit."}
+     },
+     {
+      "id": "rollt",
+      "art": "kreis",
+      "mechanik": "AnnOrb.H",
+      "an": "kugel",
+      "von": 1700,
+      "bis": 5700,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "landung",
+      "art": "ring",
+      "ort": "ku_ziel",
+      "r": 300,
+      "r_innen": 240,
+      "farbe": "rot",
+      "von": 5660,
+      "bis": 9660,
+      "legende": "Landung",
+      "beleg": {"quelle": "Q3", "satz": "Nach der Landung ist ein roter Ring 240 bis 300 gefährlich."}
+     },
+     {
+      "id": "welle",
+      "art": "welle",
+      "mechanik": "AnnOrb.Shck.H",
+      "ort": "ku_ziel",
+      "von": 5660,
+      "bis": 8993,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     }
+    ],
+    "schritte": [
+     {"id": "pfeil", "t": 0, "ansage": "Pfeil zum Fixierten", "text": "Lauf seitlich aus der Bahn der Kugel.", "befehl": "Lauf aus der Pfeilbahn.", "bild": 3100},
+     {
+      "id": "welle",
+      "t": 5660,
+      "ansage": "Vloxx landet: Schockwelle",
+      "text": "Spring über die Welle oder weich hindurch aus.",
+      "befehl": "Spring über die Welle.",
+      "bild": 7400
+     },
+     {"id": "hin", "t": 8400, "ansage": "Zurück an Vloxx", "text": "Lauf zu Vloxx, aber nicht in den roten Ring.", "befehl": "Greif Vloxx wieder an."}
+    ]
+   }
+  },
+  {
+   "id": "fluch",
+   "name": "Fluchkreise verlassen",
+   "karten": ["SurrCur.H"],
+   "zuordnung": {"rollen": {"dps": null, "heiler": null}, "schritte": ["stab", "speer", "schwert"]},
+   "szene": {
+    "dauer": 6200,
+    "zeitachse": {"start": 7600},
+    "ausschnitt": [11300, 14700, 12950, 16000],
+    "akteure": [
+     {"id": "vloxx", "art": "boss", "text": "Vloxx", "weg": [{"t": 0, "ort": "fk_vloxx_1"}]},
+     {
+      "id": "fk_s0",
+      "art": "spieler",
+      "weg": [{"t": 0, "ort": "fk_s0_1"}, {"t": 1400, "ort": "fk_s0_2"}, {"t": 4900, "ort": "fk_s0_2"}, {"t": 6200, "ort": "fk_s0_5"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "fk_s1",
+      "art": "spieler",
+      "weg": [{"t": 0, "ort": "fk_s1_1"}, {"t": 1400, "ort": "fk_s1_2"}, {"t": 2900, "ort": "fk_s1_3"}, {"t": 6200, "ort": "fk_s1_3"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "fk_s2",
+      "art": "spieler",
+      "weg": [{"t": 0, "ort": "fk_s2_1"}, {"t": 1400, "ort": "fk_s2_2"}, {"t": 2900, "ort": "fk_s2_3"}, {"t": 6200, "ort": "fk_s2_3"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "fk_s3",
+      "art": "spieler",
+      "weg": [{"t": 0, "ort": "fk_s3_1"}, {"t": 1400, "ort": "fk_s3_2"}, {"t": 4900, "ort": "fk_s3_2"}, {"t": 6200, "ort": "fk_s3_5"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "fk_s4",
+      "art": "spieler",
+      "weg": [{"t": 0, "ort": "fk_s4_1"}, {"t": 1400, "ort": "fk_s4_2"}, {"t": 2900, "ort": "fk_s4_3"}, {"t": 4900, "ort": "fk_s4_4"}, {"t": 6200, "ort": "fk_s4_5"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "fk_s5",
+      "art": "spieler",
+      "weg": [{"t": 0, "ort": "fk_s5_1"}, {"t": 1400, "ort": "fk_s5_2"}, {"t": 4900, "ort": "fk_s5_2"}, {"t": 6200, "ort": "fk_s5_5"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "fk_s7",
+      "art": "spieler",
+      "weg": [{"t": 0, "ort": "fk_s7_1"}, {"t": 1400, "ort": "fk_s7_1"}, {"t": 2900, "ort": "fk_s7_3"}, {"t": 4900, "ort": "fk_s7_4"}, {"t": 6200, "ort": "fk_s7_5"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "fk_s9",
+      "art": "spieler",
+      "weg": [{"t": 0, "ort": "fk_s9_1"}, {"t": 1400, "ort": "fk_s9_1"}, {"t": 2900, "ort": "fk_s9_3"}, {"t": 4900, "ort": "fk_s9_4"}, {"t": 6200, "ort": "fk_s9_5"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "weg": [
+       {"t": 0, "ort": "fk_du_1"},
+       {"t": 1600, "ort": "fk_du_1"},
+       {"t": 2400, "ort": "fk_du_3"},
+       {"t": 3400, "ort": "fk_du_4"},
+       {"t": 4400, "ort": "fk_du_5"},
+       {"t": 5200, "ort": "fk_du_6"},
+       {"t": 6200, "ort": "fk_du_7"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "fluch_1",
+      "art": "kreis",
+      "mechanik": "SurrCur.H",
+      "ort": "fk_kreis_1",
+      "von": 691,
+      "bis": 4191,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "fluch_2",
+      "art": "kreis",
+      "mechanik": "SurrCur.H",
+      "ort": "fk_kreis_2",
+      "von": 817,
+      "bis": 4317,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "fluch_3",
+      "art": "kreis",
+      "mechanik": "SurrCur.H",
+      "ort": "fk_kreis_3",
+      "von": 931,
+      "bis": 4431,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "fluch_4",
+      "art": "kreis",
+      "mechanik": "SurrCur.H",
+      "ort": "fk_kreis_4",
+      "von": 1050,
+      "bis": 4550,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     }
+    ],
+    "schritte": [
+     {
+      "id": "kreis",
+      "t": 0,
+      "ansage": "Oranger Kreis unter dir",
+      "text": "Lauf hinaus, er zündet nach dreieinhalb Sekunden.",
+      "befehl": "Lauf aus dem Kreis.",
+      "bild": 2700
+     },
+     {"id": "zuendet", "t": 4000, "ansage": "Kreise zünden", "text": "Bleib draußen, bis alle Kreise weg sind.", "befehl": "Bleib außerhalb der Kreise.", "bild": 4300}
+    ]
+   }
+  },
+  {
+   "id": "geschosse",
+   "name": "Geschosse vor Vloxx",
+   "karten": ["EterRefl.H"],
+   "zuordnung": {"rollen": {"dps": null, "heiler": null}, "schritte": ["stab", "speer", "schwert"]},
+   "szene": {
+    "dauer": 7400,
+    "zeitachse": {"start": 18600},
+    "ausschnitt": [9850, 14850, 11750, 16450],
+    "akteure": [
+     {"id": "vloxx", "art": "boss", "text": "Vloxx", "weg": [{"t": 0, "ort": "ge_vloxx_1"}], "blick": "ge_fix"},
+     {"id": "ge_fix", "art": "spieler", "text": "Fixierter", "weg": [{"t": 0, "ort": "ge_fix_1"}], "quelle": "L2", "beispiel": true},
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "Q1",
+      "nur_in": ["weg"],
+      "weg": [{"t": 0, "ort": "ge_vorn"}, {"t": 400, "ort": "ge_vorn"}, {"t": 2200, "ort": "ge_seite"}, {"t": 3900, "ort": "ge_hinten"}]
+     },
+     {"id": "du_vorn", "art": "du", "text": "Du", "beispiel": true, "quelle": "Q1", "weg": [{"t": 0, "ort": "ge_vorn"}], "nur_in": ["vorn"]}
+    ],
+    "flaechen": [
+     {
+      "id": "faecher_1",
+      "art": "geschosse",
+      "mechanik": "EterRefl.H",
+      "an": "vloxx",
+      "richtung": -73,
+      "dreht": 31,
+      "von": 1380,
+      "bis": 4200,
+      "wurf_takt": 320,
+      "beleg": {"quelle": "L2", "satz": "Erster Fächer schwenkt gegen den Uhrzeigersinn, zehn Grad je Wurf."}
+     },
+     {
+      "id": "faecher_2",
+      "art": "geschosse",
+      "mechanik": "EterRefl.H",
+      "an": "vloxx",
+      "richtung": 47,
+      "dreht": -31,
+      "von": 1450,
+      "bis": 4270,
+      "wurf_takt": 320,
+      "beleg": {"quelle": "L2", "satz": "Zweiter Fächer schwenkt im Uhrzeigersinn, zehn Grad je Wurf."}
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "EterRefl.H",
+      "an": "du_vorn",
+      "von": 3700,
+      "nur_in": ["vorn"],
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "seite",
+      "t": 0,
+      "ansage": "Vloxx zielt mit dem Stab",
+      "text": "Lauf zur Seite und hinter Vloxx.",
+      "befehl": "Lauf hinter Vloxx.",
+      "nur_in": ["weg"],
+      "bild": 2100
+     },
+     {
+      "id": "hinten",
+      "t": 3400,
+      "ansage": "Hinter ihm ist es sicher",
+      "text": "Bleib hinter ihm, die Geschosse treffen nur nach vorn.",
+      "befehl": "Bleib hinter Vloxx.",
+      "nur_in": ["weg"],
+      "bild": 4900
+     },
+     {
+      "id": "vorn",
+      "t": 0,
+      "ansage": "Du stehst vor Vloxx",
+      "text": "Steh nie zwischen Vloxx und dem Fixierten.",
+      "befehl": "Lauf zur Seite.",
+      "nur_in": ["vorn"],
+      "bild": 2100
+     },
+     {
+      "id": "trifft",
+      "t": 3400,
+      "ansage": "Geschosse treffen dich",
+      "text": "Merk dir: Beide Fächer treffen sich beim Fixierten.",
+      "befehl": "Steh beim nächsten Mal hinter Vloxx.",
+      "nur_in": ["vorn"],
+      "bild": 4600
+     }
+    ],
+    "varianten": [{"id": "weg", "art": "richtig", "name": "Hinter Vloxx"}, {"id": "vorn", "art": "falsch", "name": "Vor Vloxx"}]
+   }
+  },
+  {
+   "id": "ansturm",
+   "name": "Ansturm ausweichen",
+   "karten": ["CosmChar.H"],
+   "zuordnung": {"rollen": {"dps": null, "heiler": null}, "schritte": ["speer"]},
+   "szene": {
+    "dauer": 10000,
+    "zeitachse": {"start": 108500},
+    "akteure": [
+     {
+      "id": "vloxx",
+      "art": "boss",
+      "text": "Vloxx",
+      "weg": [{"t": 0, "ort": "an_start"}, {"t": 3330, "ort": "an_start"}, {"t": 6400, "ort": "an_ziel"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "an_fix",
+      "art": "spieler",
+      "weg": [
+       {"t": 0, "ort": "an_fix_1"},
+       {"t": 2000, "ort": "an_fix_2"},
+       {"t": 4000, "ort": "an_fix_3"},
+       {"t": 5500, "ort": "an_fix_4"},
+       {"t": 8000, "ort": "an_fix_5"},
+       {"t": 10000, "ort": "an_fix_6"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "weg": [
+       {"t": 0, "ort": "an_du_1"},
+       {"t": 1500, "ort": "an_du_2"},
+       {"t": 2800, "ort": "an_du_3"},
+       {"t": 4000, "ort": "an_du_4"},
+       {"t": 5500, "ort": "an_du_5"},
+       {"t": 7500, "ort": "an_du_6"},
+       {"t": 10000, "ort": "an_du_7"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "pfeil",
+      "art": "strahl",
+      "mechanik": "CosmChar.H",
+      "ort": "an_start",
+      "nach": "an_pfeil",
+      "von": 840,
+      "bis": 6400,
+      "breite": 100,
+      "farbe": "orange",
+      "legende": "Bahn des Ansturms",
+      "beleg": {"quelle": "L2", "satz": "Der Pfeil liegt vor und während des Ansturms am Boden."}
+     },
+     {"id": "spur_1", "art": "kreis", "mechanik": "CosmChar.H", "ort": "an_spur_1", "von": 3349},
+     {"id": "spur_2", "art": "kreis", "mechanik": "CosmChar.H", "ort": "an_spur_2", "von": 3821},
+     {"id": "spur_3", "art": "kreis", "mechanik": "CosmChar.H", "ort": "an_spur_3", "von": 4297},
+     {"id": "spur_4", "art": "kreis", "mechanik": "CosmChar.H", "ort": "an_spur_4", "von": 4767},
+     {"id": "spur_5", "art": "kreis", "mechanik": "CosmChar.H", "ort": "an_spur_5", "von": 5251},
+     {"id": "spur_6", "art": "kreis", "mechanik": "CosmChar.H", "ort": "an_spur_6", "von": 5733}
+    ],
+    "schritte": [
+     {"id": "pfeil", "t": 0, "ansage": "Pfeil am Boden", "text": "Lauf seitlich aus der Bahn.", "befehl": "Lauf aus der Bahn.", "bild": 1700},
+     {"id": "rast", "t": 3330, "ansage": "Vloxx rast los", "text": "Bleib neben der Bahn, bis er vorbei ist.", "befehl": "Bleib neben der Bahn.", "bild": 5900},
+     {
+      "id": "spur",
+      "t": 6500,
+      "ansage": "Blaue Spur bleibt liegen",
+      "text": "Lauf außen um die Spur herum zu Vloxx.",
+      "befehl": "Lauf nicht durch die blaue Spur.",
+      "bild": 9000
+     }
+    ]
+   }
+  },
+  {
+   "id": "speerwaende",
+   "name": "Speerwände",
+   "karten": ["Worldpier.H", "WorldpierV.K"],
+   "zuordnung": {"rollen": {"dps": {"variante": "normal"}, "heiler": {"variante": "normal"}}, "schritte": ["speer"]},
+   "szene": {
+    "dauer": 8000,
+    "zeitachse": {"start": 116300},
+    "akteure": [
+     {"id": "vloxx", "art": "boss", "text": "Vloxx", "weg": [{"t": 0, "ort": "wa_vloxx"}]},
+     {"id": "gruppe", "art": "gruppe", "beispiel": true, "quelle": "Q1", "weg": [{"t": 0, "ort": "wa_gruppe"}]},
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "Q1",
+      "weg": [{"t": 0, "ort": "wa_du_1"}, {"t": 700, "ort": "wa_du_1"}, {"t": 2300, "ort": "wa_du_2"}]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "linie_n1",
+      "art": "strahl",
+      "mechanik": "Worldpier.H",
+      "ort": "wa_vloxx",
+      "nach": "wa_n1",
+      "von": 570,
+      "bis": 3236,
+      "legende": "Speerlinie",
+      "nur_in": ["normal"],
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {"id": "wand_n1", "art": "strahl", "mechanik": "WorldpierV.K", "ort": "wa_vloxx", "nach": "wa_n1", "von": 3430, "nur_in": ["normal"]},
+     {
+      "id": "linie_n2",
+      "art": "strahl",
+      "mechanik": "Worldpier.H",
+      "ort": "wa_vloxx",
+      "nach": "wa_n2",
+      "von": 570,
+      "bis": 3236,
+      "legende": "Speerlinie",
+      "nur_in": ["normal"],
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {"id": "wand_n2", "art": "strahl", "mechanik": "WorldpierV.K", "ort": "wa_vloxx", "nach": "wa_n2", "von": 3430, "nur_in": ["normal"]},
+     {
+      "id": "linie_n3",
+      "art": "strahl",
+      "mechanik": "Worldpier.H",
+      "ort": "wa_vloxx",
+      "nach": "wa_n3",
+      "von": 570,
+      "bis": 3236,
+      "legende": "Speerlinie",
+      "nur_in": ["normal"],
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {"id": "wand_n3", "art": "strahl", "mechanik": "WorldpierV.K", "ort": "wa_vloxx", "nach": "wa_n3", "von": 3430, "nur_in": ["normal"]},
+     {
+      "id": "linie_sn1",
+      "art": "strahl",
+      "mechanik": "Worldpier.H",
+      "ort": "wa_vloxx",
+      "nach": "wa_n1",
+      "von": 570,
+      "bis": 3236,
+      "legende": "Speerlinie",
+      "nur_in": ["schwer"],
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {"id": "wand_sn1", "art": "strahl", "mechanik": "WorldpierV.K", "ort": "wa_vloxx", "nach": "wa_n1", "von": 3430, "nur_in": ["schwer"]},
+     {
+      "id": "linie_sn2",
+      "art": "strahl",
+      "mechanik": "Worldpier.H",
+      "ort": "wa_vloxx",
+      "nach": "wa_n2",
+      "von": 570,
+      "bis": 3236,
+      "legende": "Speerlinie",
+      "nur_in": ["schwer"],
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {"id": "wand_sn2", "art": "strahl", "mechanik": "WorldpierV.K", "ort": "wa_vloxx", "nach": "wa_n2", "von": 3430, "nur_in": ["schwer"]},
+     {
+      "id": "linie_sn3",
+      "art": "strahl",
+      "mechanik": "Worldpier.H",
+      "ort": "wa_vloxx",
+      "nach": "wa_n3",
+      "von": 570,
+      "bis": 3236,
+      "legende": "Speerlinie",
+      "nur_in": ["schwer"],
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {"id": "wand_sn3", "art": "strahl", "mechanik": "WorldpierV.K", "ort": "wa_vloxx", "nach": "wa_n3", "von": 3430, "nur_in": ["schwer"]},
+     {
+      "id": "linie_sc1",
+      "art": "strahl",
+      "mechanik": "Worldpier.H",
+      "ort": "wa_vloxx",
+      "nach": "wa_c1",
+      "von": 570,
+      "bis": 3236,
+      "legende": "Speerlinie",
+      "nur_in": ["schwer"],
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {"id": "wand_sc1", "art": "strahl", "mechanik": "WorldpierV.K", "ort": "wa_vloxx", "nach": "wa_c1", "von": 3430, "nur_in": ["schwer"]},
+     {
+      "id": "linie_sc2",
+      "art": "strahl",
+      "mechanik": "Worldpier.H",
+      "ort": "wa_vloxx",
+      "nach": "wa_c2",
+      "von": 570,
+      "bis": 3236,
+      "legende": "Speerlinie",
+      "nur_in": ["schwer"],
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {"id": "wand_sc2", "art": "strahl", "mechanik": "WorldpierV.K", "ort": "wa_vloxx", "nach": "wa_c2", "von": 3430, "nur_in": ["schwer"]},
+     {
+      "id": "linie_sc3",
+      "art": "strahl",
+      "mechanik": "Worldpier.H",
+      "ort": "wa_vloxx",
+      "nach": "wa_c3",
+      "von": 570,
+      "bis": 3236,
+      "legende": "Speerlinie",
+      "nur_in": ["schwer"],
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {"id": "wand_sc3", "art": "strahl", "mechanik": "WorldpierV.K", "ort": "wa_vloxx", "nach": "wa_c3", "von": 3430, "nur_in": ["schwer"]}
+    ],
+    "schritte": [
+     {"id": "linien", "t": 0, "ansage": "Rote Linien", "text": "Lauf in die Lücke zwischen zwei Linien.", "befehl": "Lauf zwischen die Linien.", "bild": 2900},
+     {
+      "id": "waende",
+      "t": 3430,
+      "ansage": "Wände stehen zehn Sekunden",
+      "text": "Bleib zwischen den Wänden und fass sie nicht an.",
+      "befehl": "Bleib in deiner Lücke.",
+      "bild": 5200
+     }
+    ],
+    "varianten": [{"id": "normal", "art": "wahl", "name": "Normal: drei Wände"}, {"id": "schwer", "art": "wahl", "name": "CM und LCM: sechs Wände"}]
+   }
+  },
+  {
+   "id": "tausend",
+   "name": "Tausend Schläge",
+   "karten": ["ThouStr.H"],
+   "zuordnung": {"rollen": {"dps": null, "heiler": null}, "schritte": ["speer", "schwert", "ende"]},
+   "szene": {
+    "dauer": 6600,
+    "zeitachse": {"start": 131400},
+    "ausschnitt": [9750, 13350, 12650, 15900],
+    "akteure": [
+     {"id": "vloxx", "art": "boss", "text": "Vloxx", "weg": [{"t": 0, "ort": "ta_vloxx_1"}], "blick": "ta_fix"},
+     {
+      "id": "ta_fix",
+      "art": "spieler",
+      "text": "Fixierter",
+      "weg": [{"t": 0, "ort": "ta_fix_1"}, {"t": 1000, "ort": "ta_fix_2"}, {"t": 2100, "ort": "ta_fix_3"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {"id": "gruppe", "art": "gruppe", "beispiel": true, "quelle": "L2", "weg": [{"t": 0, "ort": "ta_gruppe"}]},
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "Q1",
+      "nur_in": ["hinten"],
+      "weg": [{"t": 0, "ort": "ta_vorn"}, {"t": 1000, "ort": "ta_vorn"}, {"t": 2600, "ort": "ta_seite"}, {"t": 3900, "ort": "ta_hinten"}]
+     },
+     {"id": "du_vorn", "art": "du", "text": "Du", "beispiel": true, "quelle": "Q1", "weg": [{"t": 0, "ort": "ta_vorn"}], "nur_in": ["vorn"]}
+    ],
+    "flaechen": [
+     {
+      "id": "kegel",
+      "art": "kegel",
+      "mechanik": "ThouStr.H",
+      "ort": "ta_vloxx_1",
+      "richtung": -101,
+      "von": 990,
+      "bis": 4990,
+      "bis_wand": true,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {"id": "marke", "art": "marke", "symbol": "stern", "farbe": "lila", "legende": "Fixiert", "mechanik": "Fixate", "an": "ta_fix", "von": 0},
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "ThouStr.H",
+      "an": "du_vorn",
+      "von": 2500,
+      "nur_in": ["vorn"],
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "kegel",
+      "t": 0,
+      "ansage": "Riesiger oranger Kegel",
+      "text": "Lauf an der Seite vorbei hinter Vloxx.",
+      "befehl": "Lauf hinter Vloxx.",
+      "nur_in": ["hinten"],
+      "bild": 1700
+     },
+     {
+      "id": "hinten",
+      "t": 3200,
+      "ansage": "Hinter Vloxx ist es sicher",
+      "text": "Greif ihn von hinten an, bis der Kegel weg ist.",
+      "befehl": "Mach von hinten Schaden.",
+      "nur_in": ["hinten"],
+      "bild": 4500
+     },
+     {
+      "id": "vorn",
+      "t": 0,
+      "ansage": "Du stehst im Kegel",
+      "text": "Lauf nicht nach außen, der Kegel reicht zu weit.",
+      "befehl": "Lauf zu Vloxx und an ihm vorbei.",
+      "nur_in": ["vorn"],
+      "bild": 1700
+     },
+     {
+      "id": "treffer",
+      "t": 2400,
+      "ansage": "Viele Treffer hintereinander",
+      "text": "Merk dir: Jeder Treffer macht dich verwundbarer.",
+      "befehl": "Steh beim nächsten Mal hinter Vloxx.",
+      "nur_in": ["vorn"],
+      "bild": 3600
+     }
+    ],
+    "varianten": [{"id": "hinten", "art": "richtig", "name": "Hinter Vloxx"}, {"id": "vorn", "art": "falsch", "name": "Im Kegel bleiben"}]
+   }
+  },
+  {
+   "id": "speerregen",
+   "name": "Speerregen ausweichen",
+   "karten": ["RagStor.H"],
+   "zuordnung": {"rollen": {"dps": null, "heiler": null}, "schritte": ["speer", "ende"]},
+   "szene": {
+    "dauer": 7800,
+    "zeitachse": {"start": 124400},
+    "ausschnitt": [9850, 14350, 11650, 16000],
+    "akteure": [
+     {"id": "vloxx", "art": "boss", "text": "Vloxx", "weg": [{"t": 0, "ort": "re_vloxx_1"}]},
+     {
+      "id": "re_s0",
+      "art": "spieler",
+      "weg": [{"t": 0, "ort": "re_s0_1"}, {"t": 2100, "ort": "re_s0_2"}, {"t": 4100, "ort": "re_s0_3"}, {"t": 6100, "ort": "re_s0_4"}, {"t": 7800, "ort": "re_s0_4"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "re_s1",
+      "art": "spieler",
+      "weg": [{"t": 0, "ort": "re_s1_1"}, {"t": 2100, "ort": "re_s1_2"}, {"t": 4100, "ort": "re_s1_3"}, {"t": 6100, "ort": "re_s1_4"}, {"t": 7800, "ort": "re_s1_5"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "re_s2",
+      "art": "spieler",
+      "weg": [{"t": 0, "ort": "re_s2_1"}, {"t": 2100, "ort": "re_s2_2"}, {"t": 4100, "ort": "re_s2_3"}, {"t": 6100, "ort": "re_s2_4"}, {"t": 7800, "ort": "re_s2_5"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "re_s4",
+      "art": "spieler",
+      "weg": [{"t": 0, "ort": "re_s4_1"}, {"t": 2100, "ort": "re_s4_2"}, {"t": 4100, "ort": "re_s4_3"}, {"t": 6100, "ort": "re_s4_4"}, {"t": 7800, "ort": "re_s4_5"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "re_s5",
+      "art": "spieler",
+      "weg": [{"t": 0, "ort": "re_s5_1"}, {"t": 2100, "ort": "re_s5_2"}, {"t": 4100, "ort": "re_s5_3"}, {"t": 6100, "ort": "re_s5_4"}, {"t": 7800, "ort": "re_s5_5"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "re_s7",
+      "art": "spieler",
+      "weg": [{"t": 0, "ort": "re_s7_1"}, {"t": 2100, "ort": "re_s7_1"}, {"t": 4100, "ort": "re_s7_3"}, {"t": 6100, "ort": "re_s7_4"}, {"t": 7800, "ort": "re_s7_4"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "re_s9",
+      "art": "spieler",
+      "weg": [{"t": 0, "ort": "re_s9_1"}, {"t": 2100, "ort": "re_s9_2"}, {"t": 4100, "ort": "re_s9_3"}, {"t": 6100, "ort": "re_s9_3"}, {"t": 7800, "ort": "re_s9_5"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "weg": [
+       {"t": 0, "ort": "re_du_1"},
+       {"t": 1100, "ort": "re_du_1"},
+       {"t": 2100, "ort": "re_du_3"},
+       {"t": 3100, "ort": "re_du_4"},
+       {"t": 4100, "ort": "re_du_5"},
+       {"t": 5100, "ort": "re_du_6"},
+       {"t": 6100, "ort": "re_du_7"},
+       {"t": 7800, "ort": "re_du_8"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "speer_1",
+      "art": "kreis",
+      "mechanik": "RagStor.H",
+      "ort": "re_kreis_1",
+      "von": 577,
+      "bis": 3577,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "speer_2",
+      "art": "kreis",
+      "mechanik": "RagStor.H",
+      "ort": "re_kreis_2",
+      "von": 1725,
+      "bis": 4725,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "speer_3",
+      "art": "kreis",
+      "mechanik": "RagStor.H",
+      "ort": "re_kreis_3",
+      "von": 2725,
+      "bis": 5725,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "speer_4",
+      "art": "kreis",
+      "mechanik": "RagStor.H",
+      "ort": "re_kreis_4",
+      "von": 3587,
+      "bis": 6587,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "speer_5",
+      "art": "kreis",
+      "mechanik": "RagStor.H",
+      "ort": "re_kreis_5",
+      "von": 3735,
+      "bis": 6735,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "speer_6",
+      "art": "kreis",
+      "mechanik": "RagStor.H",
+      "ort": "re_kreis_6",
+      "von": 4751,
+      "bis": 7751,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "speer_7",
+      "art": "kreis",
+      "mechanik": "RagStor.H",
+      "ort": "re_kreis_7",
+      "von": 5749,
+      "bis": 7800,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "speer_8",
+      "art": "kreis",
+      "mechanik": "RagStor.H",
+      "ort": "re_kreis_8",
+      "von": 6573,
+      "bis": 7800,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "speer_9",
+      "art": "kreis",
+      "mechanik": "RagStor.H",
+      "ort": "re_kreis_9",
+      "von": 6747,
+      "bis": 7800,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     }
+    ],
+    "schritte": [
+     {"id": "kreise", "t": 0, "ansage": "Kleine orange Kreise", "text": "Lauf aus deinem Kreis, du hast drei Sekunden.", "befehl": "Lauf aus dem Kreis.", "bild": 3000},
+     {
+      "id": "weiter",
+      "t": 4000,
+      "ansage": "Neue Kreise kommen nach",
+      "text": "Bleib in Bewegung, bis keine Kreise mehr kommen.",
+      "befehl": "Bleib in Bewegung.",
+      "bild": 6800
+     }
+    ]
+   }
+  },
+  {
+   "id": "echo",
+   "name": "Echoklinge: Drehschlag",
+   "karten": ["EchoBlad.H"],
+   "zuordnung": {"rollen": {"dps": null, "heiler": null}, "schritte": ["schwert"]},
+   "szene": {
+    "dauer": 10700,
+    "zeitachse": {"start": 273300},
+    "ausschnitt": [9250, 13050, 12050, 15650],
+    "akteure": [
+     {"id": "vloxx", "art": "boss", "text": "Vloxx", "weg": [{"t": 0, "ort": "ec_vloxx"}]},
+     {
+      "id": "schwert_1",
+      "art": "objekt",
+      "symbol": "schwert",
+      "farbe": "rot",
+      "legende": "Fliegendes Schwert",
+      "von": 1630,
+      "bis": 10700,
+      "weg": [{"t": 1630, "ort": "ec_sw1_a"}, {"t": 10700, "ort": "ec_sw1_b"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "schwert_2",
+      "art": "objekt",
+      "symbol": "schwert",
+      "farbe": "rot",
+      "legende": "Fliegendes Schwert",
+      "von": 2230,
+      "bis": 10700,
+      "weg": [{"t": 2230, "ort": "ec_sw2_a"}, {"t": 10700, "ort": "ec_sw2_b"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "schwert_3",
+      "art": "objekt",
+      "symbol": "schwert",
+      "farbe": "rot",
+      "legende": "Fliegendes Schwert",
+      "von": 2830,
+      "bis": 10700,
+      "weg": [{"t": 2830, "ort": "ec_sw3_a"}, {"t": 10700, "ort": "ec_sw3_b"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "schwert_4",
+      "art": "objekt",
+      "symbol": "schwert",
+      "farbe": "rot",
+      "legende": "Fliegendes Schwert",
+      "von": 3440,
+      "bis": 10700,
+      "weg": [{"t": 3440, "ort": "ec_sw4_a"}, {"t": 10700, "ort": "ec_sw4_b"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "schwert_5",
+      "art": "objekt",
+      "symbol": "schwert",
+      "farbe": "rot",
+      "legende": "Fliegendes Schwert",
+      "von": 4030,
+      "bis": 10700,
+      "weg": [{"t": 4030, "ort": "ec_sw5_a"}, {"t": 10700, "ort": "ec_sw5_b"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "schwert_6",
+      "art": "objekt",
+      "symbol": "schwert",
+      "farbe": "rot",
+      "legende": "Fliegendes Schwert",
+      "von": 4640,
+      "bis": 10700,
+      "weg": [{"t": 4640, "ort": "ec_sw6_a"}, {"t": 10700, "ort": "ec_sw6_b"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "schwert_7",
+      "art": "objekt",
+      "symbol": "schwert",
+      "farbe": "rot",
+      "legende": "Fliegendes Schwert",
+      "von": 5260,
+      "bis": 10700,
+      "weg": [{"t": 5260, "ort": "ec_sw7_a"}, {"t": 10700, "ort": "ec_sw7_b"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "schwert_8",
+      "art": "objekt",
+      "symbol": "schwert",
+      "farbe": "rot",
+      "legende": "Fliegendes Schwert",
+      "von": 5820,
+      "bis": 10700,
+      "weg": [{"t": 5820, "ort": "ec_sw8_a"}, {"t": 10700, "ort": "ec_sw8_b"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "Q1",
+      "weg": [{"t": 0, "ort": "ec_du_1"}, {"t": 800, "ort": "ec_du_1"}, {"t": 2100, "ort": "ec_du_2"}, {"t": 8500, "ort": "ec_du_2"}, {"t": 10300, "ort": "ec_du_3"}]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "klinge",
+      "art": "kegel",
+      "mechanik": "EchoBlad.H",
+      "ort": "ec_vloxx",
+      "richtung": 107,
+      "von": 880,
+      "bis": 5830,
+      "bis_wand": true,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "schwert_kreis_1",
+      "art": "kreis",
+      "an": "schwert_1",
+      "r": 200,
+      "farbe": "rot",
+      "von": 1630,
+      "bis": 10700,
+      "legende": "Schwert",
+      "beispiel": true,
+      "beleg": {"quelle": "Q3", "satz": "Elite Insights zeichnet jedes Schwert mit Radius 200."}
+     },
+     {
+      "id": "schwert_kreis_2",
+      "art": "kreis",
+      "an": "schwert_2",
+      "r": 200,
+      "farbe": "rot",
+      "von": 2230,
+      "bis": 10700,
+      "legende": "Schwert",
+      "beispiel": true,
+      "beleg": {"quelle": "Q3", "satz": "Elite Insights zeichnet jedes Schwert mit Radius 200."}
+     },
+     {
+      "id": "schwert_kreis_3",
+      "art": "kreis",
+      "an": "schwert_3",
+      "r": 200,
+      "farbe": "rot",
+      "von": 2830,
+      "bis": 10700,
+      "legende": "Schwert",
+      "beispiel": true,
+      "beleg": {"quelle": "Q3", "satz": "Elite Insights zeichnet jedes Schwert mit Radius 200."}
+     },
+     {
+      "id": "schwert_kreis_4",
+      "art": "kreis",
+      "an": "schwert_4",
+      "r": 200,
+      "farbe": "rot",
+      "von": 3440,
+      "bis": 10700,
+      "legende": "Schwert",
+      "beispiel": true,
+      "beleg": {"quelle": "Q3", "satz": "Elite Insights zeichnet jedes Schwert mit Radius 200."}
+     },
+     {
+      "id": "schwert_kreis_5",
+      "art": "kreis",
+      "an": "schwert_5",
+      "r": 200,
+      "farbe": "rot",
+      "von": 4030,
+      "bis": 10700,
+      "legende": "Schwert",
+      "beispiel": true,
+      "beleg": {"quelle": "Q3", "satz": "Elite Insights zeichnet jedes Schwert mit Radius 200."}
+     },
+     {
+      "id": "schwert_kreis_6",
+      "art": "kreis",
+      "an": "schwert_6",
+      "r": 200,
+      "farbe": "rot",
+      "von": 4640,
+      "bis": 10700,
+      "legende": "Schwert",
+      "beispiel": true,
+      "beleg": {"quelle": "Q3", "satz": "Elite Insights zeichnet jedes Schwert mit Radius 200."}
+     },
+     {
+      "id": "schwert_kreis_7",
+      "art": "kreis",
+      "an": "schwert_7",
+      "r": 200,
+      "farbe": "rot",
+      "von": 5260,
+      "bis": 10700,
+      "legende": "Schwert",
+      "beispiel": true,
+      "beleg": {"quelle": "Q3", "satz": "Elite Insights zeichnet jedes Schwert mit Radius 200."}
+     },
+     {
+      "id": "schwert_kreis_8",
+      "art": "kreis",
+      "an": "schwert_8",
+      "r": 200,
+      "farbe": "rot",
+      "von": 5820,
+      "bis": 10700,
+      "legende": "Schwert",
+      "beispiel": true,
+      "beleg": {"quelle": "Q3", "satz": "Elite Insights zeichnet jedes Schwert mit Radius 200."}
+     }
+    ],
+    "schritte": [
+     {
+      "id": "dreht",
+      "t": 0,
+      "ansage": "Halbkreis dreht sich",
+      "text": "Lauf hinaus, der Schlag dreht sich achtmal weiter.",
+      "befehl": "Lauf aus dem Drehschlag.",
+      "bild": 2950
+     },
+     {
+      "id": "schwerter",
+      "t": 3000,
+      "ansage": "Schwerter fliegen los",
+      "text": "Halt Abstand, jedes Schwert fliegt geradeaus über die Plattform.",
+      "befehl": "Weich den Schwertern aus.",
+      "bild": 5870
+     },
+     {"id": "zurueck", "t": 5900, "ansage": "Drehschlag vorbei", "text": "Lauf zwischen den Schwertern zurück zu Vloxx.", "befehl": "Lauf zurück zu Vloxx.", "bild": 9500}
+    ]
+   }
+  },
+  {
+   "id": "halbkreise",
+   "name": "Halbkreise am Boden",
+   "karten": ["ExciExtr.H"],
+   "zuordnung": {"rollen": {"dps": null, "heiler": null}, "schritte": ["schwert", "ende"]},
+   "szene": {
+    "dauer": 7000,
+    "zeitachse": {"start": 232300},
+    "ausschnitt": [9300, 13400, 11900, 15800],
+    "akteure": [
+     {"id": "vloxx", "art": "boss", "text": "Vloxx", "weg": [{"t": 0, "ort": "ex_vloxx_1"}]},
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "weg": [
+       {"t": 0, "ort": "ex_du_1"},
+       {"t": 900, "ort": "ex_du_2"},
+       {"t": 1700, "ort": "ex_du_3"},
+       {"t": 2500, "ort": "ex_du_4"},
+       {"t": 2900, "ort": "ex_du_5"},
+       {"t": 3400, "ort": "ex_du_6"},
+       {"t": 4200, "ort": "ex_du_7"},
+       {"t": 5200, "ort": "ex_du_8"},
+       {"t": 7000, "ort": "ex_du_9"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "halb_1",
+      "art": "kegel",
+      "mechanik": "ExciExtr.H",
+      "ort": "ex_halb_1",
+      "richtung": 30,
+      "von": 677,
+      "bis": 2687,
+      "bis_wand": true,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "halb_2",
+      "art": "kegel",
+      "mechanik": "ExciExtr.H",
+      "ort": "ex_halb_2",
+      "richtung": 120,
+      "von": 1187,
+      "bis": 3201,
+      "bis_wand": true,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "halb_3",
+      "art": "kegel",
+      "mechanik": "ExciExtr.H",
+      "ort": "ex_halb_3",
+      "richtung": 30,
+      "von": 1187,
+      "bis": 3201,
+      "bis_wand": true,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "halb_4",
+      "art": "kegel",
+      "mechanik": "ExciExtr.H",
+      "ort": "ex_halb_4",
+      "richtung": 210,
+      "von": 1726,
+      "bis": 3729,
+      "bis_wand": true,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "halb_5",
+      "art": "kegel",
+      "mechanik": "ExciExtr.H",
+      "ort": "ex_halb_5",
+      "richtung": 120,
+      "von": 1726,
+      "bis": 3729,
+      "bis_wand": true,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "halb_6",
+      "art": "kegel",
+      "mechanik": "ExciExtr.H",
+      "ort": "ex_halb_6",
+      "richtung": 30,
+      "von": 2105,
+      "bis": 4125,
+      "bis_wand": true,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "halb_7",
+      "art": "kegel",
+      "mechanik": "ExciExtr.H",
+      "ort": "ex_halb_7",
+      "richtung": 210,
+      "von": 2223,
+      "bis": 4239,
+      "bis_wand": true,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "halb_8",
+      "art": "kegel",
+      "mechanik": "ExciExtr.H",
+      "ort": "ex_halb_8",
+      "richtung": 300,
+      "von": 2223,
+      "bis": 4237,
+      "bis_wand": true,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "halb_9",
+      "art": "kegel",
+      "mechanik": "ExciExtr.H",
+      "ort": "ex_halb_9",
+      "richtung": 120,
+      "von": 2633,
+      "bis": 4621,
+      "bis_wand": true,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "halb_10",
+      "art": "kegel",
+      "mechanik": "ExciExtr.H",
+      "ort": "ex_halb_10",
+      "richtung": 30,
+      "von": 2741,
+      "bis": 4709,
+      "bis_wand": true,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "halb_11",
+      "art": "kegel",
+      "mechanik": "ExciExtr.H",
+      "ort": "ex_halb_11",
+      "richtung": 300,
+      "von": 2741,
+      "bis": 4771,
+      "bis_wand": true,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "halb_12",
+      "art": "kegel",
+      "mechanik": "ExciExtr.H",
+      "ort": "ex_halb_12",
+      "richtung": 120,
+      "von": 3231,
+      "bis": 5245,
+      "bis_wand": true,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "halb_13",
+      "art": "kegel",
+      "mechanik": "ExciExtr.H",
+      "ort": "ex_halb_13",
+      "richtung": 300,
+      "von": 3667,
+      "bis": 5677,
+      "bis_wand": true,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "halb_14",
+      "art": "kegel",
+      "mechanik": "ExciExtr.H",
+      "ort": "ex_halb_14",
+      "richtung": 210,
+      "von": 3757,
+      "bis": 5767,
+      "bis_wand": true,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "halb_15",
+      "art": "kegel",
+      "mechanik": "ExciExtr.H",
+      "ort": "ex_halb_15",
+      "richtung": 300,
+      "von": 4267,
+      "bis": 6265,
+      "bis_wand": true,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     }
+    ],
+    "schritte": [
+     {
+      "id": "flaechen",
+      "t": 0,
+      "ansage": "Orange Halbkreise",
+      "text": "Lauf auf die offene Seite, jeder Halbkreis hat eine.",
+      "befehl": "Lauf auf die freie Seite.",
+      "bild": 1700
+     },
+     {
+      "id": "weiter",
+      "t": 2900,
+      "ansage": "Es kommen noch mehr",
+      "text": "Such die nächste Lücke, nach vier Sekunden ist Schluss.",
+      "befehl": "Lauf in die nächste Lücke.",
+      "bild": 4300
+     }
+    ]
+   }
+  },
+  {
+   "id": "division",
+   "name": "Großes Rechteck",
+   "karten": ["DivEter.H"],
+   "zuordnung": {"rollen": {"dps": null, "heiler": null}, "schritte": ["schwert", "ende"]},
+   "szene": {
+    "dauer": 6000,
+    "zeitachse": {"start": 241000},
+    "ausschnitt": [9631, 13763, 11921, 17055],
+    "akteure": [
+     {"id": "vloxx", "art": "boss", "text": "Vloxx", "weg": [{"t": 0, "ort": "di_vloxx_1"}]},
+     {
+      "id": "di_fix",
+      "art": "spieler",
+      "text": "Fixierter",
+      "weg": [{"t": 0, "ort": "di_fix_1"}, {"t": 1500, "ort": "di_fix_2"}, {"t": 3500, "ort": "di_fix_3"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "Q1",
+      "nur_in": ["raus"],
+      "weg": [{"t": 0, "ort": "di_vorn"}, {"t": 1200, "ort": "di_vorn"}, {"t": 3500, "ort": "di_seite"}, {"t": 5900, "ort": "di_hinten"}]
+     },
+     {"id": "du_drin", "art": "du", "text": "Du", "beispiel": true, "quelle": "Q1", "weg": [{"t": 0, "ort": "di_vorn"}], "nur_in": ["drin"]}
+    ],
+    "flaechen": [
+     {
+      "id": "feld",
+      "art": "rechteck",
+      "mechanik": "DivEter.H",
+      "ort": "di_mitte",
+      "richtung": 74.7,
+      "von": 1160,
+      "bis": 4160,
+      "bis_wand": true,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "DivEter.H",
+      "an": "du_drin",
+      "von": 4050,
+      "nur_in": ["drin"],
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "feld",
+      "t": 0,
+      "ansage": "Großes Rechteck vor Vloxx",
+      "text": "Lauf seitlich hinaus, du hast drei Sekunden.",
+      "befehl": "Lauf seitlich hinaus.",
+      "nur_in": ["raus"],
+      "bild": 2000
+     },
+     {
+      "id": "hinten",
+      "t": 3700,
+      "ansage": "Weiter hinter Vloxx",
+      "text": "Greif ihn von hinten an.",
+      "befehl": "Stell dich hinter Vloxx.",
+      "nur_in": ["raus"],
+      "bild": 5000
+     },
+     {
+      "id": "drin",
+      "t": 0,
+      "ansage": "Du bleibst im Rechteck",
+      "text": "Lauf nicht nach vorn, das Rechteck ist doppelt so lang wie breit.",
+      "befehl": "Lauf zur Seite.",
+      "nur_in": ["drin"],
+      "bild": 2000
+     },
+     {
+      "id": "treffer",
+      "t": 3600,
+      "ansage": "Schlag trifft dich",
+      "text": "Merk dir: Der kurze Weg geht zur Seite.",
+      "befehl": "Lauf beim nächsten Mal zur Seite.",
+      "nur_in": ["drin"],
+      "bild": 4100
+     }
+    ],
+    "varianten": [{"id": "raus", "art": "richtig", "name": "Zur Seite"}, {"id": "drin", "art": "falsch", "name": "Im Rechteck bleiben"}]
+   }
+  },
+  {
+   "id": "portale",
+   "name": "Portale meiden",
+   "karten": ["SlicReal.H"],
+   "zuordnung": {"rollen": {"dps": null, "heiler": null}, "schritte": ["schwert"]},
+   "szene": {
+    "dauer": 8400,
+    "zeitachse": {"start": 224600},
+    "akteure": [
+     {
+      "id": "vloxx",
+      "art": "boss",
+      "text": "Vloxx",
+      "weg": [{"t": 0, "ort": "po_1"}, {"t": 4599, "ort": "po_1"}, {"t": 4600, "ort": "po_2", "art": "sprung"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "Q1",
+      "weg": [{"t": 0, "ort": "po_du_1"}, {"t": 1600, "ort": "po_du_1"}, {"t": 3500, "ort": "po_du_2"}, {"t": 8000, "ort": "po_du_3"}]
+     }
+    ],
+    "flaechen": [
+     {"id": "portal_1", "art": "kreis", "mechanik": "SlicReal.H", "ort": "po_1", "von": 1500, "effekt": "sog"},
+     {"id": "portal_2", "art": "kreis", "mechanik": "SlicReal.H", "ort": "po_2", "von": 1500, "effekt": "sog"},
+     {
+      "id": "weg",
+      "art": "pfeil",
+      "bewegung": "teleport",
+      "ort": "po_1",
+      "nach": "po_2",
+      "von": 1500,
+      "bis": 4600,
+      "legende": "Vloxx springt hierhin",
+      "beispiel": true,
+      "beleg": {"quelle": "L2", "satz": "Vloxx stand danach am zweiten Portal."}
+     }
+    ],
+    "schritte": [
+     {"id": "sog", "t": 0, "ansage": "Zwei Portale mit Sog", "text": "Lauf weg von Vloxx, das Portal zieht dich hinein.", "befehl": "Lauf weg vom Portal.", "bild": 2600},
+     {
+      "id": "sprung",
+      "t": 3900,
+      "ansage": "Vloxx springt ins zweite",
+      "text": "Lauf hinterher, aber bleib aus beiden Kreisen.",
+      "befehl": "Lauf zu Vloxx, meide die Kreise.",
+      "bild": 7200
+     }
+    ]
+   }
+  },
+  {
+   "id": "split",
+   "name": "Split: drei Gegner",
+   "karten": ["VisEter.H", "DmgImm.A", "splitgegner"],
+   "zuordnung": {"rollen": {"dps": null, "heiler": null}, "schritte": ["split"]},
+   "szene": {
+    "dauer": 20000,
+    "zeitachse": {"start": 73000, "raffung": [{"von": 4000, "bis": 11000, "faktor": 3.571}]},
+    "ausschnitt": [10950, 14050, 13450, 17100],
+    "akteure": [
+     {
+      "id": "vloxx",
+      "art": "boss",
+      "text": "Vloxx",
+      "weg": [{"t": 0, "ort": "sp_vloxx_1"}],
+      "breakbar": {"von": 8648, "bis": 11886, "beleg": {"quelle": "L2", "satz": "Ab dem Tod des letzten Gegners brach die Breakbar in 10 s."}}
+     },
+     {
+      "id": "kugel_5",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "lila",
+      "legende": "Lila Kugel",
+      "von": 12790,
+      "bis": 17341,
+      "weg": [{"t": 12790, "ort": "sp_vloxx_1"}, {"t": 14800, "ort": "sp_kugel_5", "art": "flug"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "kugel_4",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "lila",
+      "legende": "Lila Kugel",
+      "von": 12590,
+      "bis": 18525,
+      "weg": [{"t": 12590, "ort": "sp_vloxx_1"}, {"t": 14600, "ort": "sp_kugel_4", "art": "flug"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "kugel_3",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "lila",
+      "legende": "Lila Kugel",
+      "von": 12390,
+      "bis": 19607,
+      "weg": [{"t": 12390, "ort": "sp_vloxx_1"}, {"t": 14400, "ort": "sp_kugel_3", "art": "flug"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "kugel_2",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "lila",
+      "legende": "Lila Kugel",
+      "von": 12190,
+      "bis": 20000,
+      "weg": [{"t": 12190, "ort": "sp_vloxx_1"}, {"t": 14200, "ort": "sp_kugel_2", "art": "flug"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "kugel_1",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "lila",
+      "legende": "Lila Kugel",
+      "von": 11990,
+      "bis": 17887,
+      "weg": [{"t": 11990, "ort": "sp_vloxx_1"}, {"t": 14000, "ort": "sp_kugel_1", "art": "flug"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "sp_champ",
+      "art": "add",
+      "silhouette": "humanoid",
+      "groesse": "klein",
+      "text": "Champion",
+      "legende": "Champion",
+      "bis": 5875,
+      "weg": [{"t": 0, "ort": "sp_champ_1"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "sp_elite1",
+      "art": "add",
+      "silhouette": "humanoid",
+      "groesse": "klein",
+      "text": "Elite",
+      "legende": "Elite",
+      "bis": 7165,
+      "weg": [
+       {"t": 0, "ort": "sp_elite1_1"},
+       {"t": 4140, "ort": "sp_elite1_1"},
+       {"t": 4980, "ort": "sp_elite1_3"},
+       {"t": 5960, "ort": "sp_elite1_3"},
+       {"t": 7081, "ort": "sp_elite1_5"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "sp_elite2",
+      "art": "add",
+      "silhouette": "humanoid",
+      "groesse": "klein",
+      "text": "Elite",
+      "legende": "Elite",
+      "bis": 8389,
+      "weg": [
+       {"t": 0, "ort": "sp_elite2_1"},
+       {"t": 4140, "ort": "sp_elite2_2"},
+       {"t": 4980, "ort": "sp_elite2_3"},
+       {"t": 5960, "ort": "sp_elite2_4"},
+       {"t": 7080, "ort": "sp_elite2_5"},
+       {"t": 8305, "ort": "sp_elite2_6"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "weg": [
+       {"t": 0, "ort": "sp_gruppe_1"},
+       {"t": 4000, "ort": "sp_gruppe_2"},
+       {"t": 4980, "ort": "sp_gruppe_3"},
+       {"t": 5960, "ort": "sp_gruppe_4"},
+       {"t": 6940, "ort": "sp_gruppe_5"},
+       {"t": 7920, "ort": "sp_gruppe_6"},
+       {"t": 9040, "ort": "sp_gruppe_7"},
+       {"t": 10160, "ort": "sp_gruppe_8"},
+       {"t": 11500, "ort": "sp_gruppe_9"},
+       {"t": 13500, "ort": "sp_gruppe_10"},
+       {"t": 15500, "ort": "sp_gruppe_11"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "weg": [
+       {"t": 0, "ort": "sp_du_1"},
+       {"t": 4000, "ort": "sp_du_2"},
+       {"t": 4980, "ort": "sp_du_3"},
+       {"t": 5960, "ort": "sp_du_3"},
+       {"t": 6940, "ort": "sp_du_5"},
+       {"t": 7920, "ort": "sp_du_6"},
+       {"t": 9040, "ort": "sp_du_7"},
+       {"t": 11500, "ort": "sp_du_7"},
+       {"t": 14000, "ort": "sp_du_10"},
+       {"t": 15500, "ort": "sp_du_11"},
+       {"t": 16700, "ort": "sp_du_12"},
+       {"t": 17500, "ort": "sp_du_13"},
+       {"t": 18300, "ort": "sp_du_14"},
+       {"t": 19600, "ort": "sp_du_15"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "vision_1",
+      "art": "kreis",
+      "mechanik": "VisEter.H",
+      "ort": "sp_kreis_1",
+      "von": 4474,
+      "bis": 6714,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "vision_2",
+      "art": "kreis",
+      "mechanik": "VisEter.H",
+      "ort": "sp_kreis_2",
+      "von": 7276,
+      "bis": 9513,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "vision_3",
+      "art": "kreis",
+      "mechanik": "VisEter.H",
+      "ort": "sp_kreis_3",
+      "von": 10076,
+      "bis": 11873,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "gebrochen",
+      "art": "marke",
+      "symbol": "gebrochen",
+      "legende": "Breakbar gebrochen",
+      "an": "vloxx",
+      "von": 11886,
+      "beispiel": true,
+      "beleg": {"quelle": "L2", "satz": "Breakbar gebrochen bei 102,9 s."}
+     }
+    ],
+    "schritte": [
+     {
+      "id": "gegner",
+      "t": 0,
+      "ansage": "Drei Gegner erscheinen",
+      "text": "Töte sie, Vloxx nimmt so lange keinen Schaden.",
+      "befehl": "Töte die drei Gegner.",
+      "bild": 2500
+     },
+     {
+      "id": "kreis",
+      "t": 4420,
+      "ansage": "Riesiger Kreis bei euch",
+      "text": "Lauf hinaus, er zündet nach acht Sekunden.",
+      "befehl": "Lauf aus dem großen Kreis.",
+      "bild": 7780
+     },
+     {
+      "id": "leiste",
+      "t": 9544,
+      "ansage": "Alle tot: Breakbar",
+      "text": "Setz sofort CC ein, das stoppt auch den nächsten Kreis.",
+      "befehl": "Brich die Breakbar.",
+      "bild": 10580
+     },
+     {
+      "id": "fertig",
+      "t": 11900,
+      "ansage": "Gebrochen: lila Kugeln",
+      "text": "Sammle die Kugeln ein, sie schwächen Vloxx.",
+      "befehl": "Sammle die Kugeln.",
+      "bild": 17000
+     }
+    ]
+   }
+  },
+  {
+   "id": "aspekte",
+   "name": "Aspekt brechen, Kugeln holen",
+   "karten": ["aspekt", "Asp.OrbGen", "Emp.R", "Ascen.A", "Ascen.R"],
+   "zuordnung": {"rollen": {"dps": null, "heiler": null}, "schritte": ["stab", "speer", "schwert", "ende"]},
+   "szene": {
+    "dauer": 11500,
+    "zeitachse": {"start": 161000},
+    "ausschnitt": [10150, 14350, 11950, 16100],
+    "akteure": [
+     {
+      "id": "aspekt",
+      "art": "add",
+      "silhouette": "geist",
+      "text": "Aspekt",
+      "legende": "Aspekt",
+      "weg": [{"t": 0, "ort": "as_aspekt"}],
+      "breakbar": {"von": 300, "bis": 3000, "beleg": {"quelle": "L2", "satz": "Die Breakbar des Aspekts war bei 164,0 s gebrochen."}}
+     },
+     {
+      "id": "kugel_1",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "lila",
+      "legende": "Lila Kugel",
+      "von": 3080,
+      "bis": 10521,
+      "weg": [{"t": 3080, "ort": "as_aspekt"}, {"t": 5090, "ort": "as_kugel_1", "art": "flug"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "kugel_2",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "lila",
+      "legende": "Lila Kugel",
+      "von": 3295,
+      "bis": 11500,
+      "weg": [{"t": 3295, "ort": "as_aspekt"}, {"t": 5305, "ort": "as_kugel_2", "art": "flug"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "kugel_3",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "lila",
+      "legende": "Lila Kugel",
+      "von": 3510,
+      "bis": 10521,
+      "weg": [{"t": 3510, "ort": "as_aspekt"}, {"t": 5520, "ort": "as_kugel_3", "art": "flug"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "weg": [{"t": 0, "ort": "as_gruppe_1"}, {"t": 3000, "ort": "as_gruppe_2"}, {"t": 7000, "ort": "as_gruppe_3"}, {"t": 11500, "ort": "as_gruppe_4"}],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "weg": [
+       {"t": 0, "ort": "as_du_1"},
+       {"t": 2000, "ort": "as_du_2"},
+       {"t": 3500, "ort": "as_du_3"},
+       {"t": 5000, "ort": "as_du_4"},
+       {"t": 8500, "ort": "as_du_4"},
+       {"t": 10000, "ort": "as_du_7"},
+       {"t": 11500, "ort": "as_du_8"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "gebrochen",
+      "art": "marke",
+      "symbol": "gebrochen",
+      "legende": "Breakbar gebrochen",
+      "an": "aspekt",
+      "von": 3000,
+      "beispiel": true,
+      "beleg": {"quelle": "L2", "satz": "Breakbar des Aspekts gebrochen bei 164,0 s."}
+     },
+     {"id": "ziel_kugel", "art": "ziel", "ort": "as_kugel_1", "von": 5300, "bis": 10400}
+    ],
+    "schritte": [
+     {
+      "id": "leiste",
+      "t": 0,
+      "ansage": "Aspekt mit Breakbar",
+      "text": "Brich die Breakbar, sonst macht er Vloxx stärker.",
+      "befehl": "Brich die Breakbar des Aspekts.",
+      "bild": 1500
+     },
+     {
+      "id": "kugeln",
+      "t": 3000,
+      "ansage": "Drei lila Kugeln",
+      "text": "Lauf über eine Kugel, das nimmt Vloxx Kraft weg.",
+      "befehl": "Sammle eine lila Kugel.",
+      "bild": 7000
+     },
+     {"id": "weiter", "t": 10000, "ansage": "Kugel geholt", "text": "Hol liegen gebliebene Kugeln, sie bleiben am Boden.", "befehl": "Hol die nächste Kugel."}
+    ]
+   }
+  },
+  {
+   "id": "endphase",
+   "name": "Endphase unter 10 %",
+   "karten": ["endphase"],
+   "zuordnung": {"rollen": {"dps": null, "heiler": null}, "schritte": ["ende"]},
+   "szene": {
+    "dauer": 14000,
+    "zeitachse": {"start": 519286, "raffung": [{"von": 0, "bis": 4050, "faktor": 2}, {"von": 4050, "bis": 9100, "faktor": 2}, {"von": 9100, "bis": 14000, "faktor": 2}]},
+    "ausschnitt": [10900, 13900, 13500, 16650],
+    "akteure": [
+     {"id": "vloxx", "art": "boss", "text": "Vloxx", "weg": [{"t": 0, "ort": "en_vloxx_1"}]},
+     {
+      "id": "en_s0",
+      "art": "spieler",
+      "weg": [
+       {"t": 0, "ort": "en_s0_1"},
+       {"t": 1250, "ort": "en_s0_2"},
+       {"t": 2500, "ort": "en_s0_3"},
+       {"t": 4000, "ort": "en_s0_4"},
+       {"t": 5250, "ort": "en_s0_5"},
+       {"t": 6500, "ort": "en_s0_6"},
+       {"t": 7750, "ort": "en_s0_7"},
+       {"t": 9000, "ort": "en_s0_8"},
+       {"t": 10500, "ort": "en_s0_9"},
+       {"t": 12000, "ort": "en_s0_10"},
+       {"t": 14000, "ort": "en_s0_11"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "en_s1",
+      "art": "spieler",
+      "weg": [
+       {"t": 0, "ort": "en_s1_1"},
+       {"t": 1250, "ort": "en_s1_2"},
+       {"t": 2500, "ort": "en_s1_3"},
+       {"t": 4000, "ort": "en_s1_4"},
+       {"t": 5250, "ort": "en_s1_5"},
+       {"t": 6500, "ort": "en_s1_6"},
+       {"t": 7750, "ort": "en_s1_7"},
+       {"t": 9000, "ort": "en_s1_8"},
+       {"t": 10500, "ort": "en_s1_9"},
+       {"t": 12000, "ort": "en_s1_10"},
+       {"t": 14000, "ort": "en_s1_11"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "en_s3",
+      "art": "spieler",
+      "weg": [
+       {"t": 0, "ort": "en_s3_1"},
+       {"t": 1250, "ort": "en_s3_2"},
+       {"t": 2500, "ort": "en_s3_3"},
+       {"t": 4000, "ort": "en_s3_4"},
+       {"t": 5250, "ort": "en_s3_5"},
+       {"t": 6500, "ort": "en_s3_6"},
+       {"t": 7750, "ort": "en_s3_7"},
+       {"t": 9000, "ort": "en_s3_8"},
+       {"t": 10500, "ort": "en_s3_9"},
+       {"t": 12000, "ort": "en_s3_10"},
+       {"t": 14000, "ort": "en_s3_11"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "en_s4",
+      "art": "spieler",
+      "weg": [
+       {"t": 0, "ort": "en_s4_1"},
+       {"t": 1250, "ort": "en_s4_2"},
+       {"t": 2500, "ort": "en_s4_3"},
+       {"t": 4000, "ort": "en_s4_4"},
+       {"t": 5250, "ort": "en_s4_5"},
+       {"t": 6500, "ort": "en_s4_6"},
+       {"t": 7750, "ort": "en_s4_7"},
+       {"t": 9000, "ort": "en_s4_8"},
+       {"t": 10500, "ort": "en_s4_9"},
+       {"t": 12000, "ort": "en_s4_9"},
+       {"t": 14000, "ort": "en_s4_11"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "en_s5",
+      "art": "spieler",
+      "weg": [
+       {"t": 0, "ort": "en_s5_1"},
+       {"t": 1250, "ort": "en_s5_2"},
+       {"t": 2500, "ort": "en_s5_3"},
+       {"t": 4000, "ort": "en_s5_4"},
+       {"t": 5250, "ort": "en_s5_5"},
+       {"t": 6500, "ort": "en_s5_6"},
+       {"t": 7750, "ort": "en_s5_7"},
+       {"t": 9000, "ort": "en_s5_8"},
+       {"t": 10500, "ort": "en_s5_9"},
+       {"t": 12000, "ort": "en_s5_10"},
+       {"t": 14000, "ort": "en_s5_11"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "en_s6",
+      "art": "spieler",
+      "weg": [
+       {"t": 0, "ort": "en_s6_1"},
+       {"t": 1250, "ort": "en_s6_2"},
+       {"t": 2500, "ort": "en_s6_3"},
+       {"t": 4000, "ort": "en_s6_4"},
+       {"t": 5250, "ort": "en_s6_5"},
+       {"t": 6500, "ort": "en_s6_6"},
+       {"t": 7750, "ort": "en_s6_7"},
+       {"t": 9000, "ort": "en_s6_8"},
+       {"t": 10500, "ort": "en_s6_9"},
+       {"t": 12000, "ort": "en_s6_10"},
+       {"t": 14000, "ort": "en_s6_11"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "en_s7",
+      "art": "spieler",
+      "weg": [
+       {"t": 0, "ort": "en_s7_1"},
+       {"t": 1250, "ort": "en_s7_2"},
+       {"t": 2500, "ort": "en_s7_3"},
+       {"t": 4000, "ort": "en_s7_4"},
+       {"t": 5250, "ort": "en_s7_5"},
+       {"t": 6500, "ort": "en_s7_6"},
+       {"t": 7750, "ort": "en_s7_7"},
+       {"t": 9000, "ort": "en_s7_8"},
+       {"t": 10500, "ort": "en_s7_9"},
+       {"t": 12000, "ort": "en_s7_10"},
+       {"t": 14000, "ort": "en_s7_11"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "en_s8",
+      "art": "spieler",
+      "weg": [
+       {"t": 0, "ort": "en_s8_1"},
+       {"t": 1250, "ort": "en_s8_2"},
+       {"t": 2500, "ort": "en_s8_3"},
+       {"t": 4000, "ort": "en_s8_4"},
+       {"t": 5250, "ort": "en_s8_5"},
+       {"t": 6500, "ort": "en_s8_6"},
+       {"t": 7750, "ort": "en_s8_7"},
+       {"t": 9000, "ort": "en_s8_8"},
+       {"t": 10500, "ort": "en_s8_9"},
+       {"t": 12000, "ort": "en_s8_10"},
+       {"t": 14000, "ort": "en_s8_11"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "en_s9",
+      "art": "spieler",
+      "weg": [
+       {"t": 0, "ort": "en_s9_1"},
+       {"t": 1250, "ort": "en_s9_2"},
+       {"t": 2500, "ort": "en_s9_3"},
+       {"t": 4000, "ort": "en_s9_4"},
+       {"t": 5250, "ort": "en_s9_5"},
+       {"t": 6500, "ort": "en_s9_6"},
+       {"t": 7750, "ort": "en_s9_7"},
+       {"t": 9000, "ort": "en_s9_8"},
+       {"t": 10500, "ort": "en_s9_9"},
+       {"t": 12000, "ort": "en_s9_10"},
+       {"t": 14000, "ort": "en_s9_11"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "weg": [
+       {"t": 0, "ort": "en_du_1"},
+       {"t": 1250, "ort": "en_du_2"},
+       {"t": 2500, "ort": "en_du_3"},
+       {"t": 4000, "ort": "en_du_4"},
+       {"t": 5250, "ort": "en_du_5"},
+       {"t": 6500, "ort": "en_du_6"},
+       {"t": 7750, "ort": "en_du_7"},
+       {"t": 9000, "ort": "en_du_8"},
+       {"t": 10500, "ort": "en_du_9"},
+       {"t": 12000, "ort": "en_du_9"},
+       {"t": 14000, "ort": "en_du_11"}
+      ],
+      "quelle": "L2",
+      "beispiel": true
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "pf_kreis_1",
+      "art": "kreis",
+      "mechanik": "ProbDist.T",
+      "an": "en_s1",
+      "von": 4050,
+      "bis": 6550,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "pf_kreis_4",
+      "art": "kreis",
+      "mechanik": "ProbDist.T",
+      "an": "en_s4",
+      "von": 4050,
+      "bis": 6550,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "pf_kreis_5",
+      "art": "kreis",
+      "mechanik": "ProbDist.T",
+      "an": "en_s5",
+      "von": 4050,
+      "bis": 6550,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {"id": "pf_1", "art": "kreis", "mechanik": "ProbDist.H", "ort": "en_pf_1", "von": 8050},
+     {"id": "pf_2", "art": "kreis", "mechanik": "ProbDist.H", "ort": "en_pf_2", "von": 8050},
+     {"id": "pf_3", "art": "kreis", "mechanik": "ProbDist.H", "ort": "en_pf_3", "von": 8050},
+     {
+      "id": "green_0",
+      "art": "kreis",
+      "mechanik": "JudEter.T",
+      "an": "en_s0",
+      "von": 9150,
+      "bis": 13100,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "green_1",
+      "art": "kreis",
+      "mechanik": "JudEter.T",
+      "an": "en_s1",
+      "von": 9150,
+      "bis": 13100,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     },
+     {
+      "id": "green_9",
+      "art": "kreis",
+      "mechanik": "JudEter.T",
+      "an": "en_s9",
+      "von": 9150,
+      "bis": 13100,
+      "beleg": {"quelle": "L2", "satz": "Beginn und Ende stehen so im Replay."}
+     }
+    ],
+    "schritte": [
+     {
+      "id": "start",
+      "t": 0,
+      "ansage": "Vloxx bleibt in der Mitte",
+      "text": "Heb Burst auf, er ist die ersten 15 Sekunden unverwundbar.",
+      "befehl": "Warte mit deinem Burst.",
+      "bild": 2000
+     },
+     {
+      "id": "pfuetzen",
+      "t": 4050,
+      "ansage": "Pfützen alle 20 Sekunden",
+      "text": "Legt alle drei nebeneinander, ein Stück weg von Vloxx.",
+      "befehl": "Leg die Pfütze neben die anderen, weg von Vloxx.",
+      "bild": 5750
+     },
+     {
+      "id": "greens",
+      "t": 9100,
+      "ansage": "Greens alle 30 Sekunden",
+      "text": "Stell dich zu dritt in jeden Kreis.",
+      "befehl": "Geh in den Green, der dich braucht.",
+      "bild": 12250
+     }
+    ]
+   }
+  }
+ ],
+ "ohne_szene": [{"karte": "Exci.H", "grund": "Kleine Halbkreise des Schwert-Gegners. Sie funktionieren wie im Eintrag Halbkreise am Boden."}]
+}

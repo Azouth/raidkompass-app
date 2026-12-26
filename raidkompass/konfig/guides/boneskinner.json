@@ -1,0 +1,4700 @@
+{
+ "stand": 1,
+ "slug": "boneskinner",
+ "trigger_ids": [
+  22521
+ ],
+ "nr": 1,
+ "sicherheit": "entwurf",
+ "einleitung": "Ein riesiges Untier in einer runden Arena. Du stehst dicht an ihm und läufst vor seinen Klauen davon.",
+ "pruefung": {
+  "mess": {
+   "datum": "2026-12-22",
+   "beleg": "eigene Auswertung"
+  },
+  "sicht": {
+   "datum": "2026-12-22",
+   "beleg": "eigene Auswertung"
+  },
+  "fakten": {
+   "datum": "2026-12-20",
+   "beleg": "eigene Auswertung"
+  }
+ },
+ "spielbuild": {
+  "build": 211934,
+  "datum": "2026-12-20",
+  "quelle": "L1",
+  "hinweis": "Positionen überlagert aus 4 öffentlichen Logs der Spielstände 210545 bis 211934; das ist der neueste."
+ },
+ "quellen": {
+  "Q1": {
+   "titel": "Hardstuck: Boneskinner",
+   "url": "https://hardstuck.gg/gw2/guides/icebrood-saga/boneskinner/",
+   "abruf": "2026-12-22"
+  },
+  "Q2": {
+   "titel": "GuildJen: Boneskinner Raid Guide",
+   "url": "https://guildjen.com/boneskinner-raid-guide/",
+   "datum": "2026-04-07",
+   "abruf": "2026-12-22"
+  },
+  "Q3": {
+   "titel": "MetaBattle: Boneskinner Strategy Guide",
+   "url": "https://metabattle.com/wiki/Guide:Boneskinner_Raid_Encounter_Strategy_Guide",
+   "datum": "2026-06-07",
+   "abruf": "2026-12-22"
+  },
+  "Q4": {
+   "titel": "Elite Insights: Boneskinner.cs (Radien, Zeiten)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidEncounters/IcebroodSaga/Bjora/Bosses/Boneskinner.cs",
+   "abruf": "2026-12-22"
+  },
+  "Q5": {
+   "titel": "Guild Wars 2 Wiki: Boneskinner",
+   "url": "https://wiki.guildwars2.com/wiki/Boneskinner",
+   "abruf": "2026-12-22"
+  },
+  "L1": {
+   "titel": "Messung Boneskinner Normal: 4 öffentliche Logs (Median)",
+   "log": "guide-messung/boneskinner.json",
+   "modus": "normal",
+   "abruf": "2026-12-22"
+  },
+  "L2": {
+   "titel": "Messung Szenen: 4 öffentliche Logs mit Replay",
+   "log": "guide-messung/boneskinner-szenen.json",
+   "modus": "normal",
+   "abruf": "2026-12-22"
+  }
+ },
+ "begriffe": [
+  {
+   "wort": "Grasp",
+   "erklaerung": "Sein gefährlichster Angriff: Unter jedem Spieler erscheint ein oranger Kreis, dort packen kurz danach Klauen zu."
+  },
+  {
+   "wort": "Klauen",
+   "erklaerung": "Dunkle Klauen am Boden nach einem Grasp. Sie bleiben 30 Sekunden und machen jede Sekunde Schaden."
+  },
+  {
+   "wort": "Cascade",
+   "erklaerung": "Er stampft auf, dann laufen orange Rechtecke von ihm weg. Wer getroffen wird, ist lange betäubt."
+  },
+  {
+   "wort": "Death Wind",
+   "erklaerung": "Ein schmaler oranger Kegel (im deutschen Spiel: Todeswind). Er wirft dich um und löscht eine Fackel."
+  },
+  {
+   "wort": "Fackeln",
+   "erklaerung": "Sechs Feuer am Rand der Arena. Solange sie brennen, bleibt das Schadensfeld um Boneskinner klein."
+  },
+  {
+   "wort": "Fackel",
+   "erklaerung": "Ein Feuer am Rand der Arena. Brennt es, bleibt das Schadensfeld um Boneskinner kleiner."
+  },
+  {
+   "wort": "Schadensfeld",
+   "erklaerung": "Eine dunkle Fläche um Boneskinner. Sie trifft alle darin immer wieder und wächst, wenn Fackeln ausgehen."
+  },
+  {
+   "wort": "Wisps",
+   "erklaerung": "Schwebende Lichtgeister, die mit jeder Breakbar am Rand erscheinen. Sie löschen Fackeln."
+  },
+  {
+   "wort": "Wisp",
+   "erklaerung": "Ein schwebender Lichtgeist. Er fliegt zu einer Fackel und löscht sie."
+  },
+  {
+   "wort": "Ansturm",
+   "erklaerung": "Charge: Er zielt auf eine Fackel und rennt geradeaus hin. Danach springt er zurück in die Mitte."
+  },
+  {
+   "wort": "Sonderaktion",
+   "erklaerung": "Eine eigene Taste (Special Action Key). Bei der Breakbar bekommt sie, wer die passende Meisterschaft der Eisbrut-Saga hat."
+  },
+  {
+   "wort": "Stunbreak",
+   "erklaerung": "Eine Fähigkeit, die eine Betäubung sofort beendet."
+  },
+  {
+   "wort": "Aegis",
+   "erklaerung": "Ein Boon (im deutschen Spiel: Aegis), der den nächsten Treffer blockt."
+  },
+  {
+   "wort": "Breakbar",
+   "erklaerung": "Leiste unter dem Lebensbalken. Leert ihr sie mit CC, ist Boneskinner acht Sekunden betäubt."
+  },
+  {
+   "wort": "CC",
+   "erklaerung": "Crowd Control: Fähigkeiten wie Betäuben, Wegstoßen oder Umwerfen. Sie leeren die Breakbar."
+  },
+  {
+   "wort": "Flächenschaden",
+   "erklaerung": "Schaden, der mehrere Gegner nebeneinander zugleich trifft."
+  }
+ ],
+ "arena": {
+  "gelaende": {
+   "art": "prozedural",
+   "stil": "eis",
+   "umgebung": "fels"
+  },
+  "rechteck": [
+   -737,
+   -1435,
+   1963,
+   1265
+  ],
+  "drehung": 0,
+  "r": 1200,
+  "r_quelle": "L2",
+  "legende": "Norden ist oben. Boneskinner steht in der Mitte, sechs Fackeln stehen am Rand.",
+  "formen": [
+   {
+    "art": "kreis",
+    "mitte": "mitte",
+    "r": 1240,
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "wand",
+    "material": "stein",
+    "quelle": "L2"
+   }
+  ],
+  "objekte": [
+   {
+    "art": "objekt",
+    "symbol": "fackel",
+    "farbe": "orange",
+    "ort": "fackel_oben_links",
+    "rang": "neben",
+    "legende": "Brennende Fackel",
+    "begriff": "Fackel"
+   },
+   {
+    "art": "objekt",
+    "symbol": "fackel",
+    "farbe": "orange",
+    "ort": "fackel_oben_rechts",
+    "rang": "neben",
+    "legende": "Brennende Fackel",
+    "begriff": "Fackel"
+   },
+   {
+    "art": "objekt",
+    "symbol": "fackel",
+    "farbe": "orange",
+    "ort": "fackel_rechts",
+    "rang": "neben",
+    "legende": "Brennende Fackel",
+    "begriff": "Fackel"
+   },
+   {
+    "art": "objekt",
+    "symbol": "fackel",
+    "farbe": "orange",
+    "ort": "fackel_unten_rechts",
+    "rang": "neben",
+    "legende": "Brennende Fackel",
+    "begriff": "Fackel"
+   },
+   {
+    "art": "objekt",
+    "symbol": "fackel",
+    "farbe": "orange",
+    "ort": "fackel_unten_links",
+    "rang": "neben",
+    "legende": "Brennende Fackel",
+    "begriff": "Fackel"
+   },
+   {
+    "art": "objekt",
+    "symbol": "fackel",
+    "farbe": "orange",
+    "ort": "fackel_links",
+    "rang": "neben",
+    "legende": "Brennende Fackel",
+    "begriff": "Fackel"
+   }
+  ],
+  "orte": {
+   "mitte": {
+    "x": 613,
+    "y": -85,
+    "quelle": "Q4"
+   },
+   "fackel_oben_links": {
+    "x": -5,
+    "y": 911,
+    "quelle": "L2",
+    "messung": "fackeln/orte/oben_links"
+   },
+   "fackel_oben_rechts": {
+    "x": 1285,
+    "y": 880,
+    "quelle": "L2",
+    "messung": "fackeln/orte/oben_rechts"
+   },
+   "fackel_rechts": {
+    "x": 1801,
+    "y": -116,
+    "quelle": "L2",
+    "messung": "fackeln/orte/rechts"
+   },
+   "fackel_unten_rechts": {
+    "x": 1302,
+    "y": -1083,
+    "quelle": "L2",
+    "messung": "fackeln/orte/unten_rechts"
+   },
+   "fackel_unten_links": {
+    "x": 123,
+    "y": -1145,
+    "quelle": "L2",
+    "messung": "fackeln/orte/unten_links"
+   },
+   "fackel_links": {
+    "x": -555,
+    "y": -89,
+    "quelle": "L2",
+    "messung": "fackeln/orte/links"
+   },
+   "boss_start": {
+    "x": 609,
+    "y": -92,
+    "quelle": "L2",
+    "messung": "mitte/orte/boss_start"
+   },
+   "landung": {
+    "x": 613,
+    "y": -85,
+    "quelle": "L2",
+    "messung": "mitte/orte/landung"
+   },
+   "gruppe_1": {
+    "x": 525,
+    "y": -252,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Leben 100 bis 75 %/gruppe",
+    "beispiel": true
+   },
+   "boss_1": {
+    "x": 609,
+    "y": -92,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Leben 100 bis 75 %/boss/Boneskinner"
+   },
+   "gruppe_2": {
+    "x": 501,
+    "y": -246,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Leben 75 bis 50 %/gruppe",
+    "beispiel": true
+   },
+   "boss_2": {
+    "x": 609,
+    "y": -92,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Leben 75 bis 50 %/boss/Boneskinner"
+   },
+   "gruppe_3": {
+    "x": 662,
+    "y": -180,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Leben 25 bis 0 %/gruppe",
+    "beispiel": true
+   },
+   "boss_3": {
+    "x": 613,
+    "y": -85,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Leben 25 bis 0 %/boss/Boneskinner"
+   },
+   "grasp_kreis_4": {
+    "x": 750,
+    "y": -200,
+    "quelle": "L2",
+    "messung": "grasp/orte/kreis_4"
+   },
+   "grasp_kreis_1": {
+    "x": 720,
+    "y": -230,
+    "quelle": "L2",
+    "messung": "grasp/orte/kreis_1"
+   },
+   "grasp_kreis_2": {
+    "x": 740,
+    "y": -150,
+    "quelle": "L2",
+    "messung": "grasp/orte/kreis_2"
+   },
+   "grasp_kreis_7": {
+    "x": 800,
+    "y": -230,
+    "quelle": "L2",
+    "messung": "grasp/orte/kreis_7"
+   },
+   "grasp_kreis_10": {
+    "x": 830,
+    "y": -230,
+    "quelle": "L2",
+    "messung": "grasp/orte/kreis_10"
+   },
+   "grasp_verteilt_kreis_1": {
+    "x": 250,
+    "y": -290,
+    "quelle": "L2",
+    "messung": "grasp_verteilt/orte/kreis_1"
+   },
+   "grasp_verteilt_kreis_2": {
+    "x": 310,
+    "y": -230,
+    "quelle": "L2",
+    "messung": "grasp_verteilt/orte/kreis_2"
+   },
+   "grasp_verteilt_kreis_3": {
+    "x": 360,
+    "y": -180,
+    "quelle": "L2",
+    "messung": "grasp_verteilt/orte/kreis_3"
+   },
+   "grasp_verteilt_kreis_4": {
+    "x": 430,
+    "y": -270,
+    "quelle": "L2",
+    "messung": "grasp_verteilt/orte/kreis_4"
+   },
+   "grasp_verteilt_kreis_5": {
+    "x": 470,
+    "y": -150,
+    "quelle": "L2",
+    "messung": "grasp_verteilt/orte/kreis_5"
+   },
+   "grasp_verteilt_kreis_6": {
+    "x": 590,
+    "y": 90,
+    "quelle": "L2",
+    "messung": "grasp_verteilt/orte/kreis_6"
+   },
+   "grasp_verteilt_kreis_7": {
+    "x": 630,
+    "y": 170,
+    "quelle": "L2",
+    "messung": "grasp_verteilt/orte/kreis_7"
+   },
+   "grasp_du_steht": {
+    "x": 780,
+    "y": -200,
+    "quelle": "L2",
+    "messung": "grasp/orte/kreis_5",
+    "beispiel": true
+   },
+   "grasp_gruppe_1": {
+    "x": 778,
+    "y": -213,
+    "quelle": "L2",
+    "messung": "grasp/orte/gruppe_1",
+    "beispiel": true
+   },
+   "grasp_gruppe_2": {
+    "x": 789,
+    "y": -213,
+    "quelle": "L2",
+    "messung": "grasp/orte/gruppe_2",
+    "beispiel": true
+   },
+   "grasp_gruppe_3": {
+    "x": 688,
+    "y": -226,
+    "quelle": "L2",
+    "messung": "grasp/orte/gruppe_3",
+    "beispiel": true
+   },
+   "grasp_gruppe_4": {
+    "x": 593,
+    "y": -236,
+    "quelle": "L2",
+    "messung": "grasp/orte/gruppe_4",
+    "beispiel": true
+   },
+   "grasp_gruppe_5": {
+    "x": 522,
+    "y": -250,
+    "quelle": "L2",
+    "messung": "grasp/orte/gruppe_5",
+    "beispiel": true
+   },
+   "grasp_gruppe_6": {
+    "x": 512,
+    "y": -251,
+    "quelle": "L2",
+    "messung": "grasp/orte/gruppe_6",
+    "beispiel": true
+   },
+   "grasp_du_1": {
+    "x": 790,
+    "y": -228,
+    "quelle": "L2",
+    "messung": "grasp/orte/du_1",
+    "beispiel": true
+   },
+   "grasp_du_2": {
+    "x": 752,
+    "y": -202,
+    "quelle": "L2",
+    "messung": "grasp/orte/du_2",
+    "beispiel": true
+   },
+   "grasp_du_3": {
+    "x": 672,
+    "y": -282,
+    "quelle": "L2",
+    "messung": "grasp/orte/du_3",
+    "beispiel": true
+   },
+   "grasp_du_4": {
+    "x": 599,
+    "y": -319,
+    "quelle": "L2",
+    "messung": "grasp/orte/du_4",
+    "beispiel": true
+   },
+   "grasp_du_5": {
+    "x": 586,
+    "y": -324,
+    "quelle": "L2",
+    "messung": "grasp/orte/du_5",
+    "beispiel": true
+   },
+   "grasp_du_6": {
+    "x": 586,
+    "y": -324,
+    "quelle": "L2",
+    "messung": "grasp/orte/du_6",
+    "beispiel": true
+   },
+   "cascade_bahn_1_1": {
+    "x": 410,
+    "y": -450,
+    "quelle": "L2",
+    "messung": "cascade/orte/bahn_1_1"
+   },
+   "cascade_bahn_1_2": {
+    "x": 420,
+    "y": -650,
+    "quelle": "L2",
+    "messung": "cascade/orte/bahn_1_2"
+   },
+   "cascade_bahn_1_3": {
+    "x": 420,
+    "y": -850,
+    "quelle": "L2",
+    "messung": "cascade/orte/bahn_1_3"
+   },
+   "cascade_bahn_1_4": {
+    "x": 420,
+    "y": -1050,
+    "quelle": "L2",
+    "messung": "cascade/orte/bahn_1_4"
+   },
+   "cascade_bahn_1_5": {
+    "x": 430,
+    "y": -1250,
+    "quelle": "L2",
+    "messung": "cascade/orte/bahn_1_5"
+   },
+   "cascade_bahn_2_1": {
+    "x": 810,
+    "y": -440,
+    "quelle": "L2",
+    "messung": "cascade/orte/bahn_2_1"
+   },
+   "cascade_bahn_2_2": {
+    "x": 820,
+    "y": -640,
+    "quelle": "L2",
+    "messung": "cascade/orte/bahn_2_2"
+   },
+   "cascade_bahn_2_3": {
+    "x": 820,
+    "y": -840,
+    "quelle": "L2",
+    "messung": "cascade/orte/bahn_2_3"
+   },
+   "cascade_bahn_2_4": {
+    "x": 820,
+    "y": -1040,
+    "quelle": "L2",
+    "messung": "cascade/orte/bahn_2_4"
+   },
+   "cascade_bahn_2_5": {
+    "x": 830,
+    "y": -1240,
+    "quelle": "L2",
+    "messung": "cascade/orte/bahn_2_5"
+   },
+   "cascade_fern": {
+    "x": 470,
+    "y": -650,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "cascade_gruppe_1": {
+    "x": 593,
+    "y": -294,
+    "quelle": "L2",
+    "messung": "cascade/orte/gruppe_1",
+    "beispiel": true
+   },
+   "cascade_gruppe_2": {
+    "x": 531,
+    "y": -303,
+    "quelle": "L2",
+    "messung": "cascade/orte/gruppe_2",
+    "beispiel": true
+   },
+   "cascade_gruppe_3": {
+    "x": 524,
+    "y": -315,
+    "quelle": "L2",
+    "messung": "cascade/orte/gruppe_3",
+    "beispiel": true
+   },
+   "cascade_gruppe_4": {
+    "x": 524,
+    "y": -319,
+    "quelle": "L2",
+    "messung": "cascade/orte/gruppe_4",
+    "beispiel": true
+   },
+   "cascade_du_1": {
+    "x": 515,
+    "y": -249,
+    "quelle": "L2",
+    "messung": "cascade/orte/du_1",
+    "beispiel": true
+   },
+   "cascade_du_2": {
+    "x": 516,
+    "y": -249,
+    "quelle": "L2",
+    "messung": "cascade/orte/du_2",
+    "beispiel": true
+   },
+   "cascade_du_3": {
+    "x": 516,
+    "y": -249,
+    "quelle": "L2",
+    "messung": "cascade/orte/du_3",
+    "beispiel": true
+   },
+   "cascade_du_4": {
+    "x": 516,
+    "y": -249,
+    "quelle": "L2",
+    "messung": "cascade/orte/du_4",
+    "beispiel": true
+   },
+   "wind_du_1": {
+    "x": 900,
+    "y": -92,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "wind_du_2": {
+    "x": 820,
+    "y": -330,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "death_wind_gruppe_1": {
+    "x": 397,
+    "y": -268,
+    "quelle": "L2",
+    "messung": "death_wind/orte/gruppe_1",
+    "beispiel": true
+   },
+   "death_wind_gruppe_2": {
+    "x": 346,
+    "y": -142,
+    "quelle": "L2",
+    "messung": "death_wind/orte/gruppe_2",
+    "beispiel": true
+   },
+   "death_wind_gruppe_3": {
+    "x": 390,
+    "y": -126,
+    "quelle": "L2",
+    "messung": "death_wind/orte/gruppe_3",
+    "beispiel": true
+   },
+   "death_wind_gruppe_4": {
+    "x": 368,
+    "y": -115,
+    "quelle": "L2",
+    "messung": "death_wind/orte/gruppe_4",
+    "beispiel": true
+   },
+   "wind_du_3": {
+    "x": 440,
+    "y": -230,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "breakbar_wisp_1_1": {
+    "x": 715,
+    "y": -922,
+    "quelle": "L2",
+    "messung": "breakbar/orte/wisp_1_1"
+   },
+   "breakbar_wisp_1_2": {
+    "x": 857,
+    "y": -955,
+    "quelle": "L2",
+    "messung": "breakbar/orte/wisp_1_2"
+   },
+   "breakbar_wisp_1_3": {
+    "x": 1092,
+    "y": -1011,
+    "quelle": "L2",
+    "messung": "breakbar/orte/wisp_1_3"
+   },
+   "breakbar_wisp_1_5": {
+    "x": 1244,
+    "y": -1035,
+    "quelle": "L2",
+    "messung": "breakbar/orte/wisp_1_5"
+   },
+   "breakbar_wisp_2_1": {
+    "x": 1157,
+    "y": -762,
+    "quelle": "L2",
+    "messung": "breakbar/orte/wisp_2_1"
+   },
+   "breakbar_wisp_2_2": {
+    "x": 1157,
+    "y": -762,
+    "quelle": "L2",
+    "messung": "breakbar/orte/wisp_2_2"
+   },
+   "breakbar_wisp_2_3": {
+    "x": 1155,
+    "y": -920,
+    "quelle": "L2",
+    "messung": "breakbar/orte/wisp_2_3"
+   },
+   "breakbar_wisp_2_4": {
+    "x": 1203,
+    "y": -940,
+    "quelle": "L2",
+    "messung": "breakbar/orte/wisp_2_4"
+   },
+   "breakbar_wisp_2_5": {
+    "x": 1265,
+    "y": -1022,
+    "quelle": "L2",
+    "messung": "breakbar/orte/wisp_2_5"
+   },
+   "breakbar_wisp_3_1": {
+    "x": 549,
+    "y": 776,
+    "quelle": "L2",
+    "messung": "breakbar/orte/wisp_3_1"
+   },
+   "breakbar_wisp_3_2": {
+    "x": 549,
+    "y": 776,
+    "quelle": "L2",
+    "messung": "breakbar/orte/wisp_3_2"
+   },
+   "breakbar_wisp_3_3": {
+    "x": 337,
+    "y": 819,
+    "quelle": "L2",
+    "messung": "breakbar/orte/wisp_3_3"
+   },
+   "breakbar_wisp_3_4": {
+    "x": 170,
+    "y": 853,
+    "quelle": "L2",
+    "messung": "breakbar/orte/wisp_3_4"
+   },
+   "breakbar_wisp_4_1": {
+    "x": 275,
+    "y": -917,
+    "quelle": "L2",
+    "messung": "breakbar/orte/wisp_4_1"
+   },
+   "breakbar_wisp_4_3": {
+    "x": 223,
+    "y": -994,
+    "quelle": "L2",
+    "messung": "breakbar/orte/wisp_4_3"
+   },
+   "breakbar_wisp_4_4": {
+    "x": 161,
+    "y": -1084,
+    "quelle": "L2",
+    "messung": "breakbar/orte/wisp_4_4"
+   },
+   "breakbar_gruppe_1": {
+    "x": 450,
+    "y": -260,
+    "quelle": "L2",
+    "messung": "breakbar/orte/gruppe_1",
+    "beispiel": true
+   },
+   "breakbar_gruppe_2": {
+    "x": 437,
+    "y": -260,
+    "quelle": "L2",
+    "messung": "breakbar/orte/gruppe_2",
+    "beispiel": true
+   },
+   "breakbar_gruppe_3": {
+    "x": 458,
+    "y": -260,
+    "quelle": "L2",
+    "messung": "breakbar/orte/gruppe_3",
+    "beispiel": true
+   },
+   "breakbar_gruppe_4": {
+    "x": 415,
+    "y": -265,
+    "quelle": "L2",
+    "messung": "breakbar/orte/gruppe_4",
+    "beispiel": true
+   },
+   "breakbar_du_1": {
+    "x": 463,
+    "y": -199,
+    "quelle": "L2",
+    "messung": "breakbar/orte/du_1",
+    "beispiel": true
+   },
+   "breakbar_du_2": {
+    "x": 445,
+    "y": -210,
+    "quelle": "L2",
+    "messung": "breakbar/orte/du_2",
+    "beispiel": true
+   },
+   "breakbar_du_3": {
+    "x": 445,
+    "y": -210,
+    "quelle": "L2",
+    "messung": "breakbar/orte/du_3",
+    "beispiel": true
+   },
+   "breakbar_du_4": {
+    "x": 445,
+    "y": -210,
+    "quelle": "L2",
+    "messung": "breakbar/orte/du_4",
+    "beispiel": true
+   },
+   "douse_gruppe_1": {
+    "x": 509,
+    "y": -307,
+    "quelle": "L2",
+    "messung": "douse/orte/gruppe_1",
+    "beispiel": true
+   },
+   "douse_gruppe_2": {
+    "x": 495,
+    "y": -300,
+    "quelle": "L2",
+    "messung": "douse/orte/gruppe_2",
+    "beispiel": true
+   },
+   "douse_gruppe_3": {
+    "x": 575,
+    "y": -161,
+    "quelle": "L2",
+    "messung": "douse/orte/gruppe_3",
+    "beispiel": true
+   },
+   "douse_gruppe_4": {
+    "x": 561,
+    "y": -183,
+    "quelle": "L2",
+    "messung": "douse/orte/gruppe_4",
+    "beispiel": true
+   },
+   "douse_gruppe_5": {
+    "x": 542,
+    "y": -187,
+    "quelle": "L2",
+    "messung": "douse/orte/gruppe_5",
+    "beispiel": true
+   },
+   "douse_gruppe_6": {
+    "x": 519,
+    "y": -246,
+    "quelle": "L2",
+    "messung": "douse/orte/gruppe_6",
+    "beispiel": true
+   },
+   "douse_gruppe_7": {
+    "x": 511,
+    "y": -263,
+    "quelle": "L2",
+    "messung": "douse/orte/gruppe_7",
+    "beispiel": true
+   },
+   "douse_gruppe_8": {
+    "x": 475,
+    "y": -289,
+    "quelle": "L2",
+    "messung": "douse/orte/gruppe_8",
+    "beispiel": true
+   },
+   "douse_du_1": {
+    "x": 464,
+    "y": -231,
+    "quelle": "L2",
+    "messung": "douse/orte/du_1",
+    "beispiel": true
+   },
+   "douse_du_2": {
+    "x": 464,
+    "y": -231,
+    "quelle": "L2",
+    "messung": "douse/orte/du_2",
+    "beispiel": true
+   },
+   "douse_du_3": {
+    "x": 576,
+    "y": -124,
+    "quelle": "L2",
+    "messung": "douse/orte/du_3",
+    "beispiel": true
+   },
+   "douse_du_4": {
+    "x": 542,
+    "y": -167,
+    "quelle": "L2",
+    "messung": "douse/orte/du_4",
+    "beispiel": true
+   },
+   "douse_du_5": {
+    "x": 504,
+    "y": -215,
+    "quelle": "L2",
+    "messung": "douse/orte/du_5",
+    "beispiel": true
+   },
+   "douse_du_6": {
+    "x": 475,
+    "y": -249,
+    "quelle": "L2",
+    "messung": "douse/orte/du_6",
+    "beispiel": true
+   },
+   "douse_du_7": {
+    "x": 481,
+    "y": -242,
+    "quelle": "L2",
+    "messung": "douse/orte/du_7",
+    "beispiel": true
+   },
+   "douse_du_8": {
+    "x": 488,
+    "y": -232,
+    "quelle": "L2",
+    "messung": "douse/orte/du_8",
+    "beispiel": true
+   },
+   "charge_gruppe_1": {
+    "x": 401,
+    "y": 42,
+    "quelle": "L2",
+    "messung": "charge/orte/gruppe_1",
+    "beispiel": true
+   },
+   "charge_gruppe_2": {
+    "x": 448,
+    "y": 135,
+    "quelle": "L2",
+    "messung": "charge/orte/gruppe_2",
+    "beispiel": true
+   },
+   "charge_gruppe_3": {
+    "x": 495,
+    "y": 145,
+    "quelle": "L2",
+    "messung": "charge/orte/gruppe_3",
+    "beispiel": true
+   },
+   "charge_gruppe_4": {
+    "x": 502,
+    "y": 140,
+    "quelle": "L2",
+    "messung": "charge/orte/gruppe_4",
+    "beispiel": true
+   },
+   "charge_gruppe_5": {
+    "x": 530,
+    "y": 105,
+    "quelle": "L2",
+    "messung": "charge/orte/gruppe_5",
+    "beispiel": true
+   },
+   "charge_gruppe_6": {
+    "x": 571,
+    "y": 75,
+    "quelle": "L2",
+    "messung": "charge/orte/gruppe_6",
+    "beispiel": true
+   },
+   "charge_gruppe_7": {
+    "x": 838,
+    "y": 37,
+    "quelle": "L2",
+    "messung": "charge/orte/gruppe_7",
+    "beispiel": true
+   },
+   "charge_gruppe_8": {
+    "x": 945,
+    "y": 2,
+    "quelle": "L2",
+    "messung": "charge/orte/gruppe_8",
+    "beispiel": true
+   },
+   "charge_gruppe_9": {
+    "x": 888,
+    "y": 28,
+    "quelle": "L2",
+    "messung": "charge/orte/gruppe_9",
+    "beispiel": true
+   },
+   "charge_du_1": {
+    "x": 391,
+    "y": 64,
+    "quelle": "L2",
+    "messung": "charge/orte/du_1",
+    "beispiel": true
+   },
+   "charge_du_2": {
+    "x": 423,
+    "y": 66,
+    "quelle": "L2",
+    "messung": "charge/orte/du_2",
+    "beispiel": true
+   },
+   "charge_du_3": {
+    "x": 423,
+    "y": 66,
+    "quelle": "L2",
+    "messung": "charge/orte/du_3",
+    "beispiel": true
+   },
+   "charge_du_4": {
+    "x": 521,
+    "y": 82,
+    "quelle": "L2",
+    "messung": "charge/orte/du_4",
+    "beispiel": true
+   },
+   "charge_du_5": {
+    "x": 502,
+    "y": 44,
+    "quelle": "L2",
+    "messung": "charge/orte/du_5",
+    "beispiel": true
+   },
+   "charge_du_6": {
+    "x": 598,
+    "y": 100,
+    "quelle": "L2",
+    "messung": "charge/orte/du_6",
+    "beispiel": true
+   },
+   "charge_du_7": {
+    "x": 605,
+    "y": 100,
+    "quelle": "L2",
+    "messung": "charge/orte/du_7",
+    "beispiel": true
+   },
+   "charge_du_8": {
+    "x": 605,
+    "y": 100,
+    "quelle": "L2",
+    "messung": "charge/orte/du_8",
+    "beispiel": true
+   },
+   "charge_du_9": {
+    "x": 605,
+    "y": 100,
+    "quelle": "L2",
+    "messung": "charge/orte/du_9",
+    "beispiel": true
+   },
+   "charge_ziel": {
+    "x": 1408,
+    "y": -108,
+    "quelle": "L2",
+    "messung": "charge/orte/ziel"
+   },
+   "charge_lauf_1": {
+    "x": 980,
+    "y": -100,
+    "quelle": "L2",
+    "messung": "charge/orte/lauf_1"
+   },
+   "charge_getroffen_t4": {
+    "x": 775,
+    "y": -7,
+    "quelle": "L2",
+    "messung": "charge/orte/getroffen_t4",
+    "beispiel": true
+   },
+   "fackeln_weg_gruppe_1": {
+    "x": 789,
+    "y": -195,
+    "quelle": "L2",
+    "messung": "fackeln_weg/orte/gruppe_1",
+    "beispiel": true
+   },
+   "fackeln_weg_gruppe_2": {
+    "x": 786,
+    "y": -211,
+    "quelle": "L2",
+    "messung": "fackeln_weg/orte/gruppe_2",
+    "beispiel": true
+   },
+   "fackeln_weg_gruppe_3": {
+    "x": 586,
+    "y": -269,
+    "quelle": "L2",
+    "messung": "fackeln_weg/orte/gruppe_3",
+    "beispiel": true
+   },
+   "fackeln_weg_gruppe_4": {
+    "x": 512,
+    "y": -274,
+    "quelle": "L2",
+    "messung": "fackeln_weg/orte/gruppe_4",
+    "beispiel": true
+   },
+   "fackeln_weg_gruppe_5": {
+    "x": 512,
+    "y": -294,
+    "quelle": "L2",
+    "messung": "fackeln_weg/orte/gruppe_5",
+    "beispiel": true
+   },
+   "fackeln_weg_gruppe_6": {
+    "x": 506,
+    "y": -294,
+    "quelle": "L2",
+    "messung": "fackeln_weg/orte/gruppe_6",
+    "beispiel": true
+   },
+   "fackeln_weg_gruppe_7": {
+    "x": 570,
+    "y": -131,
+    "quelle": "L2",
+    "messung": "fackeln_weg/orte/gruppe_7",
+    "beispiel": true
+   },
+   "fackeln_weg_du_1": {
+    "x": 754,
+    "y": -189,
+    "quelle": "L2",
+    "messung": "fackeln_weg/orte/du_1",
+    "beispiel": true
+   },
+   "fackeln_weg_du_2": {
+    "x": 754,
+    "y": -189,
+    "quelle": "L2",
+    "messung": "fackeln_weg/orte/du_2",
+    "beispiel": true
+   },
+   "fackeln_weg_du_3": {
+    "x": 556,
+    "y": -180,
+    "quelle": "L2",
+    "messung": "fackeln_weg/orte/du_3",
+    "beispiel": true
+   },
+   "fackeln_weg_du_4": {
+    "x": 535,
+    "y": -251,
+    "quelle": "L2",
+    "messung": "fackeln_weg/orte/du_4",
+    "beispiel": true
+   },
+   "fackeln_weg_du_5": {
+    "x": 535,
+    "y": -251,
+    "quelle": "L2",
+    "messung": "fackeln_weg/orte/du_5",
+    "beispiel": true
+   },
+   "fackeln_weg_du_6": {
+    "x": 535,
+    "y": -251,
+    "quelle": "L2",
+    "messung": "fackeln_weg/orte/du_6",
+    "beispiel": true
+   },
+   "fackeln_weg_du_7": {
+    "x": 586,
+    "y": -142,
+    "quelle": "L2",
+    "messung": "fackeln_weg/orte/du_7",
+    "beispiel": true
+   }
+  }
+ },
+ "rollen": [
+  {
+   "id": "dps",
+   "name": "DPS",
+   "kurz": "Mach Schaden."
+  },
+  {
+   "id": "heiler",
+   "name": "Heiler",
+   "kurz": "Halt die Gruppe am Leben."
+  }
+ ],
+ "modi": {
+  "normal": {
+   "enrage_s": 600,
+   "quelle": "Q1"
+  }
+ },
+ "sonderaufgaben": "Feste Sonderrollen gibt es hier nicht, aber nehmt mindestens zwei Heiler mit.",
+ "schritte": [
+  {
+   "id": "anfang",
+   "titel": "Anfang: Grasp, Death Wind, Breakbar",
+   "hp": "100 bis 75 %",
+   "hp_bereich": [
+    100,
+    75
+   ],
+   "ei_phasen": [
+    "Boneskinner Breakbar 1"
+   ],
+   "mechaniken": [
+    "Grasp.H",
+    "grasp_kreis",
+    "Launched",
+    "D.Wind",
+    "Cascade.H",
+    "Breakbar",
+    "Exposed.E",
+    "wisps",
+    "Barrage.H",
+    "fackeln",
+    "UnrelPain.A"
+   ],
+   "was": "Er beginnt mit Death Wind, dann Grasp, unter 90 % kommt die erste Breakbar.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh eng bei der Gruppe, dicht an Boneskinner. Erscheinen orange Kreise, lauf mit allen ein kurzes Stück im Uhrzeigersinn. Brich die Breakbar sofort mit CC.",
+     "kurz": "Steh eng am Boss, lauf bei Grasp mit, brich die Breakbar.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_1"
+      },
+      {
+       "art": "kegel",
+       "mechanik": "Launched",
+       "ort": "boss_1",
+       "richtung": 0,
+       "breite": 30,
+       "text": "Death Wind",
+       "rang": "neben"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "grasp_kreis",
+       "ort": {
+        "x": 780,
+        "y": -200
+       },
+       "text": "Grasp: raus",
+       "beispiel": true
+      },
+      {
+       "art": "pfeil",
+       "von": {
+        "x": 780,
+        "y": -200
+       },
+       "nach": "gruppe_1"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_1",
+       "text": "Gruppe"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": 610,
+        "y": -340
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Steh mit der Gruppe dicht an Boneskinner. Heil durchgehend, sein Schadensfeld trifft alle. Halt eine starke Heilung für Grasp bereit.",
+     "kurz": "Heil durchgehend, spar eine starke Heilung für Grasp."
+    }
+   }
+  },
+  {
+   "id": "mitte",
+   "titel": "Ab 75 %: Sprung und Ansturm",
+   "hp": "75 bis 25 %",
+   "hp_bereich": [
+    75,
+    25
+   ],
+   "ei_phasen": [
+    "Boneskinner Breakbar 2"
+   ],
+   "mechaniken": [
+    "DouseDarkness.H",
+    "D.Darkness",
+    "H.Charge",
+    "D.Torch",
+    "Crush.Cru.H",
+    "Grasp.H",
+    "grasp_kreis",
+    "Launched",
+    "D.Wind",
+    "Cascade.H",
+    "Breakbar",
+    "Exposed.E",
+    "wisps",
+    "Barrage.H",
+    "fackeln",
+    "UnrelPain.A"
+   ],
+   "was": "Dazu kommen der Sprung zur Mitte und der Ansturm auf eine Fackel.",
+   "szenen": {
+    "dps": {
+     "satz": "Spar dir ein Ausweichen für seine Landung. Weich aus, wenn der rote Kreis fast am Rand ist. Steh beim Ansturm hinter ihm.",
+     "kurz": "Weich der Landung spät aus, steh beim Ansturm hinter ihm.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_2"
+      },
+      {
+       "art": "strahl",
+       "mechanik": "H.Charge",
+       "von": "boss_2",
+       "nach": "charge_ziel",
+       "text": "Ansturm"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_2",
+       "text": "Gruppe"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": 400,
+        "y": -90
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Nach dem Sprung sind alle Fackeln aus. Heil dann besonders viel und gib Aegis vor der Landung. Zieh Spieler aus den Klauen, die down sind.",
+     "kurz": "Heil nach dem Sprung mehr, gib Aegis vor der Landung."
+    }
+   }
+  },
+  {
+   "id": "ende",
+   "titel": "Ende: gleiche Angriffe, mehr Schaden",
+   "hp": "25 bis 0 %",
+   "hp_bereich": [
+    25,
+    0
+   ],
+   "ei_phasen": [
+    "Boneskinner Breakbar 3"
+   ],
+   "mechaniken": [
+    "Grasp.H",
+    "grasp_kreis",
+    "Launched",
+    "D.Wind",
+    "Cascade.H",
+    "Breakbar",
+    "Exposed.E",
+    "wisps",
+    "Barrage.H",
+    "fackeln",
+    "UnrelPain.A",
+    "DouseDarkness.H",
+    "D.Darkness",
+    "H.Charge",
+    "D.Torch",
+    "Crush.Cru.H"
+   ],
+   "was": "Alles wiederholt sich, und mit jeder dunklen Fackel steigt der Schaden.",
+   "szenen": {
+    "dps": {
+     "satz": "Bleib eng bei der Gruppe und lauf bei jedem Grasp mit. Mach vollen Schaden, der freie Platz wird immer kleiner.",
+     "kurz": "Lauf bei jedem Grasp mit, mach vollen Schaden.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_3"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Grasp.H",
+       "ort": {
+        "x": 420,
+        "y": -310
+       },
+       "text": "Alte Klauen"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Grasp.H",
+       "ort": {
+        "x": 740,
+        "y": 110
+       },
+       "text": "Alte Klauen"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_3",
+       "text": "Gruppe"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": 740,
+        "y": -330
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Heil durch, die Fackeln sind jetzt meist alle aus. Geht jemand in den Klauen down, hilf ihm sofort auf.",
+     "kurz": "Heil durch, hilf sofort auf, wenn jemand down ist."
+    }
+   }
+  }
+ ],
+ "mechaniken": [
+  {
+   "id": "boneskinner",
+   "form": "boss",
+   "text": {
+    "name": "Boneskinner",
+    "was": "Riesiges Untier. Es steht fast den ganzen Kampf in der Mitte."
+   },
+   "art": "wissen",
+   "info": "Boneskinner steht fast den ganzen Kampf in der Mitte.",
+   "tun": "Steh dicht an ihm und mach Schaden.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "In vier Logs verlässt er die Mitte nur für Charge und den Sprung.",
+    "quelle": "L2"
+   }
+  },
+  {
+   "ei_name": "Grasp.H",
+   "form": "kreis",
+   "r": 100,
+   "farbe": "lila",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Klauen packen jeden, der in ihnen steht, und bleiben 30 Sekunden.",
+   "tun": "Lauf mit der Gruppe ein kurzes Stück im Uhrzeigersinn.",
+   "legende": "Klauen am Boden",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Klauen bleiben 30 s an der Stelle liegen, an der sie erscheinen.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "erstes": 5880,
+    "lebt": 30000,
+    "quelle": "L2",
+    "beleg": "Vier Replays: Klauen r 100 ab 1,8 s nach dem Kreis, 30,0 s lang (147 Stück)."
+   }
+  },
+  {
+   "id": "grasp_kreis",
+   "form": "kreis",
+   "r": 100,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "text": {
+    "name": "Grasp",
+    "was": "Unter jedem Spieler erscheint ein oranger Kreis. Kurz danach packen dort Klauen zu.",
+    "ausweichen": "Lauf mit der Gruppe aus den Kreisen, ihr habt knapp zwei Sekunden."
+   },
+   "anzahl": "jeder",
+   "art": "ausweichen",
+   "info": "Unter jedem Spieler erscheint ein oranger Kreis.",
+   "tun": "Lauf mit der Gruppe aus den Kreisen.",
+   "legende": "Kreis: raus",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Der Kreis bleibt stehen und füllt sich 1,8 s bis zum Einschlag.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "erstes": 4078,
+    "laedt": 1800,
+    "lebt": 1800,
+    "quelle": "L2",
+    "beleg": "Vier Replays: Kreis r 100 unter jedem Spieler, 1,8 s bis zum Einschlag."
+   }
+  },
+  {
+   "ei_name": "Cascade.H",
+   "form": "rechteck",
+   "rechteck": [
+    40,
+    200
+   ],
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Rechtecke laufen vor Boneskinner nach außen und betäuben dich lange.",
+   "tun": "Steh dicht am Boss.",
+   "legende": "Cascade",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Fünf Rechtecke erscheinen nacheinander, jedes weiter außen und größer.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "erstes": 6912,
+    "lebt": 300,
+    "quelle": "L2",
+    "beleg": "Acht Bahnen in drei Replays: je Rechteck 0,3 s, das erste etwa 400 vom Boss."
+   }
+  },
+  {
+   "ei_name": "Launched",
+   "form": "kegel",
+   "r": 1500,
+   "breite": 30,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Death Wind trifft einen schmalen Kegel und löscht dort die Fackel.",
+   "tun": "Steh nie zwischen Boss und brennender Fackel.",
+   "legende": "Death Wind",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Der Kegel füllt sich bis zum Treffer nach 1,2 s und bleibt bis Cast-Ende.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "erstes": 0,
+    "laedt": 1179,
+    "lebt": 3330,
+    "quelle": "Q4",
+    "beleg": "Elite Insights: Kegel 30 Grad, r 1500, Treffer nach 1179 ms, Ende nach 3330 ms."
+   }
+  },
+  {
+   "ei_name": "Breakbar",
+   "form": "symbol",
+   "art": "cc",
+   "info": "Boneskinner stellt sich auf und bekommt eine Breakbar.",
+   "tun": "Brich sie mit CC und deiner Sonderaktion.",
+   "zeit": {
+    "erstes": 8596,
+    "quelle": "L2",
+    "beleg": "Erste Breakbar in vier Logs nach 8,6 bis 21,7 s, bei 81 bis 89 % Leben."
+   }
+  },
+  {
+   "ei_name": "Exposed.E",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Nach der Breakbar ist er acht Sekunden betäubt und nimmt mehr Schaden.",
+   "tun": "Mach in dieser Zeit vollen Schaden."
+  },
+  {
+   "id": "wisps",
+   "form": "add",
+   "text": {
+    "name": "Wisps",
+    "was": "Mit jeder Breakbar erscheinen vier bis sechs Wisps am Rand. Sie löschen Fackeln und schießen auf euch.",
+    "ausweichen": "Zieh sie zur Gruppe und töte sie mit Flächenschaden."
+   },
+   "art": "aufgabe",
+   "info": "Vier bis sechs Wisps löschen Fackeln und schießen auf euch.",
+   "tun": "Zieh sie zur Gruppe und töte sie dort.",
+   "verhalten": {
+    "art": "bewegt",
+    "beleg": "Die Wisps fliegen in vier Replays von ihrem Platz zur nächsten Fackel.",
+    "quelle": "L2"
+   }
+  },
+  {
+   "ei_name": "Barrage.H",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Die Wisps schießen aus der Ferne auf euch.",
+   "tun": "Zieh sie heran und töte sie, dann ist Ruhe."
+  },
+  {
+   "ei_name": "DouseDarkness.H",
+   "form": "kreis",
+   "r": 60,
+   "r_ende": 1240,
+   "farbe": "rot",
+   "quelle": "Q3",
+   "art": "ausweichen",
+   "info": "Er springt weg, zieht euch zur Mitte und landet sehr hart.",
+   "tun": "Warte mit dem Ausweichen, bis der rote Kreis fast am Rand ist.",
+   "legende": "Landung",
+   "verhalten": {
+    "art": "waechst",
+    "beleg": "Ein roter Kreis wächst von der Mitte nach außen, voll heißt Landung.",
+    "quelle": "Q1"
+   },
+   "zeit": {
+    "waechst": 1500,
+    "lebt": 1500,
+    "quelle": "Q4",
+    "beleg": "Elite Insights: Landekreis 1,5 s ab 4,2 s nach Cast-Beginn. In Logs kamen 14 Treffer bei 5,7 s."
+   }
+  },
+  {
+   "ei_name": "H.Charge",
+   "form": "strahl",
+   "breite": 360,
+   "farbe": "rot",
+   "quelle": "L2",
+   "art": "ausweichen",
+   "info": "Boneskinner rennt zu einer Fackel und zerstört sie für immer.",
+   "tun": "Steh hinter ihm oder weit neben der Bahn.",
+   "legende": "Bahn des Ansturms",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Er zielt 2,1 s und rennt gerade zur Fackel. Alle elf Getroffenen standen höchstens 173 daneben.",
+    "quelle": "L2"
+   },
+   "zeit": {
+    "laedt": 2100,
+    "lebt": 3600,
+    "quelle": "L2",
+    "beleg": "Vier Replays: Er läuft 2,1 s nach Cast-Beginn los und steht nach 3,6 s an der Fackel."
+   }
+  },
+  {
+   "ei_name": "Crush.Cru.H",
+   "form": "kreis",
+   "r": 60,
+   "r_ende": 1240,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Nach dem Ansturm springt er zurück und schlägt in der Mitte ein.",
+   "tun": "Weich der Landung in der Mitte aus.",
+   "legende": "Einschlag",
+   "verhalten": {
+    "art": "waechst",
+    "beleg": "Der Kreis wächst von der Mitte, bis er landet.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "waechst": 2833,
+    "lebt": 2833,
+    "quelle": "Q4",
+    "beleg": "Elite Insights: Der Kreis wächst 2833 ms über die ganze Arena, Treffer in Logs nach 2,84 s."
+   }
+  },
+  {
+   "id": "fackeln",
+   "form": "objekt",
+   "text": {
+    "name": "Fackeln",
+    "was": "Sechs Fackeln stehen am Rand. Je mehr aus sind, desto größer und stärker wird das Schadensfeld um Boneskinner."
+   },
+   "art": "aufgabe",
+   "info": "Je mehr Fackeln aus sind, desto mehr Schaden macht das Feld um ihn.",
+   "tun": "Lass sie aus und heil den Schaden weg.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die sechs Fackeln stehen in allen vier Replays an denselben Orten.",
+    "quelle": "L2"
+   }
+  },
+  {
+   "ei_name": "D.Wind",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Jeder Death Wind löscht die Fackel im Kegel.",
+   "tun": "Merk dir: Danach steigt der Schaden etwas."
+  },
+  {
+   "ei_name": "D.Torch",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Eine Fackel, die er umrennt, bleibt für den ganzen Kampf aus.",
+   "tun": "Merk dir: Diese Fackel kann niemand mehr anzünden."
+  },
+  {
+   "ei_name": "D.Darkness",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Der große Sprung löscht alle Fackeln auf einmal.",
+   "tun": "Merk dir: Danach brauchen alle mehr Heilung."
+  },
+  {
+   "ei_name": "UnrelPain.A",
+   "form": "zone",
+   "art": "ausweichen",
+   "info": "Außerhalb der Arena verlierst du jede Sekunde ein Fünftel deines Lebens.",
+   "tun": "Bleib in der Arena."
+  }
+ ],
+ "geplant_gespielt": {
+  "geplant": "Einzelne Spieler laufen zu den Fackeln und zünden sie wieder an. So bleibt das Schadensfeld klein.",
+  "quelle": "Q3",
+  "punkte": [
+   {
+    "thema": "Fackeln",
+    "heute": "Fast keine Gruppe zündet Fackeln an. Zwei bis drei Heiler heilen den Schaden weg.",
+    "quelle": "Q1",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Laufweg",
+    "heute": "Die Gruppe steht eng. Bei jedem Grasp läuft sie ein kurzes Stück, meist nach links.",
+    "quelle": "Q1",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Tempo",
+    "heute": "Schnelle Gruppen brauchen unter 90 Sekunden. Das kürzeste Log dauerte 38 Sekunden.",
+    "quelle": "L2",
+    "sicherheit": "sicher"
+   }
+  ]
+ },
+ "cheese": [],
+ "videos": [
+  {
+   "titel": "Why You Are Doing Boneskinner WRONG! (Guide 2024)",
+   "kanal": "Syrma Gaming",
+   "datum": "2024-12-08",
+   "url": "https://www.youtube.com/watch?v=d0UTO-J39h0",
+   "art": "erklaerung",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  },
+  {
+   "titel": "Healing At Boneskinner Made EASY! (Heal Chrono, Scourge)",
+   "kanal": "Syrma Gaming",
+   "datum": "2025-07-01",
+   "url": "https://www.youtube.com/watch?v=uYaR4RGkPKw",
+   "art": "pov",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  }
+ ],
+ "unklar": [
+  {
+   "id": "g_sprung-grenzen",
+   "thema": "Wann Sprung und Ansturm kommen",
+   "text": "Wiki und MetaBattle nennen 75, 50 und 25 %. In vier Logs kamen sie unter 75 %, aber nicht genau an diesen Grenzen. In einem Log fehlte der Sprung ganz.",
+   "quellen": [
+    "Q5",
+    "Q3",
+    "L2"
+   ],
+   "bezug": [
+    "mechanik:DouseDarkness.H",
+    "mechanik:H.Charge"
+   ]
+  },
+  {
+   "id": "g_einschlag-groesse",
+   "thema": "Größe von Crushing Cruelty",
+   "text": "Elite Insights zeichnet den Einschlag bis 1500, also die ganze Arena. Laut MetaBattle ist man außerhalb der Mitte sicher. In Logs traf er bis 645 von der Mitte.",
+   "quellen": [
+    "Q4",
+    "Q3",
+    "L2"
+   ],
+   "bezug": [
+    "mechanik:Crush.Cru.H"
+   ]
+  },
+  {
+   "id": "g_schadensfeld",
+   "thema": "Größe des Schadensfelds",
+   "text": "Das Feld um Boneskinner wächst mit jeder dunklen Fackel. Wie groß es je Stufe ist, nennt keine Quelle. Darum ist es nicht gezeichnet.",
+   "quellen": [
+    "Q2",
+    "Q3"
+   ],
+   "bezug": [
+    "mechanik:fackeln"
+   ]
+  },
+  {
+   "id": "g_fackel-schutz",
+   "thema": "Schützt die Breakbar eine Fackel",
+   "text": "Nur GuildJen sagt, dass eine gebrochene Breakbar das Zerstören einer Fackel verhindert. In zwei Logs kam der Ansturm trotz gebrochener Breakbar.",
+   "quellen": [
+    "Q2",
+    "L2"
+   ],
+   "bezug": [
+    "mechanik:Breakbar"
+   ]
+  },
+  {
+   "id": "g_sondertaste",
+   "thema": "Wer die Sonderaktion bekommt",
+   "text": "Laut MetaBattle kommt die Sonderaktion nur bei der ersten Breakbar sicher. Danach erscheint sie unregelmäßig.",
+   "quellen": [
+    "Q3"
+   ],
+   "bezug": [
+    "mechanik:Breakbar"
+   ]
+  }
+ ],
+ "geklaert": [
+  {
+   "id": "g_fackel-orte",
+   "text": "Lage der sechs Fackeln: in vier Replays an denselben Orten, 1168 bis 1213 von der Mitte.",
+   "quellen": [
+    "L2"
+   ]
+  },
+  {
+   "id": "g_arenarand",
+   "text": "Der Rand liegt bei den Fackeln, die Karte zeichnet ihn knapp dahinter bei 1240.",
+   "quellen": [
+    "L2",
+    "Q1"
+   ]
+  }
+ ],
+ "mechanik_liste": [
+  {
+   "id": "grasp",
+   "name": "Grasp: zusammen laufen",
+   "karten": [
+    "Grasp.H",
+    "grasp_kreis"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 8000,
+    "ausschnitt": [
+     160,
+     -560,
+     1060,
+     260
+    ],
+    "varianten": [
+     {
+      "id": "laufen",
+      "art": "richtig",
+      "name": "Zusammen laufen"
+     },
+     {
+      "id": "stehen",
+      "art": "falsch",
+      "name": "Stehen bleiben"
+     },
+     {
+      "id": "verteilt",
+      "art": "falsch",
+      "name": "Verteilt stehen"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_start"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "grasp_gruppe_1"
+       },
+       {
+        "t": 2000,
+        "ort": "grasp_gruppe_2"
+       },
+       {
+        "t": 2600,
+        "ort": "grasp_gruppe_3"
+       },
+       {
+        "t": 3200,
+        "ort": "grasp_gruppe_4"
+       },
+       {
+        "t": 4100,
+        "ort": "grasp_gruppe_5"
+       },
+       {
+        "t": 5300,
+        "ort": "grasp_gruppe_6"
+       }
+      ],
+      "nur_in": [
+       "laufen",
+       "stehen"
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "grasp_du_1"
+       },
+       {
+        "t": 2000,
+        "ort": "grasp_du_2"
+       },
+       {
+        "t": 2600,
+        "ort": "grasp_du_3"
+       },
+       {
+        "t": 3200,
+        "ort": "grasp_du_4"
+       },
+       {
+        "t": 4100,
+        "ort": "grasp_du_5"
+       },
+       {
+        "t": 5300,
+        "ort": "grasp_du_6"
+       }
+      ],
+      "zeige_weg": true,
+      "nur_in": [
+       "laufen"
+      ]
+     },
+     {
+      "id": "du_steht",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "grasp_du_steht"
+       }
+      ],
+      "nur_in": [
+       "stehen"
+      ]
+     },
+     {
+      "id": "spieler_1",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "nur_in": [
+       "verteilt"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "grasp_verteilt_kreis_1"
+       }
+      ]
+     },
+     {
+      "id": "spieler_2",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "nur_in": [
+       "verteilt"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "grasp_verteilt_kreis_2"
+       }
+      ]
+     },
+     {
+      "id": "spieler_3",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "nur_in": [
+       "verteilt"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "grasp_verteilt_kreis_3"
+       }
+      ]
+     },
+     {
+      "id": "spieler_5",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "nur_in": [
+       "verteilt"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "grasp_verteilt_kreis_5"
+       }
+      ]
+     },
+     {
+      "id": "spieler_6",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "nur_in": [
+       "verteilt"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "grasp_verteilt_kreis_6"
+       }
+      ]
+     },
+     {
+      "id": "spieler_7",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "nur_in": [
+       "verteilt"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "grasp_verteilt_kreis_7"
+       }
+      ]
+     },
+     {
+      "id": "du_weit",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "grasp_verteilt_kreis_4"
+       }
+      ],
+      "nur_in": [
+       "verteilt"
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "kreis_4",
+      "art": "kreis",
+      "mechanik": "grasp_kreis",
+      "ort": "grasp_kreis_4",
+      "von": 1578,
+      "anzahl": "keine",
+      "nur_in": [
+       "laufen",
+       "stehen"
+      ]
+     },
+     {
+      "id": "klauen_4",
+      "art": "kreis",
+      "mechanik": "Grasp.H",
+      "ort": "grasp_kreis_4",
+      "von": 3380,
+      "nur_in": [
+       "laufen",
+       "stehen"
+      ]
+     },
+     {
+      "id": "kreis_1",
+      "art": "kreis",
+      "mechanik": "grasp_kreis",
+      "ort": "grasp_kreis_1",
+      "von": 1578,
+      "anzahl": "keine",
+      "nur_in": [
+       "laufen",
+       "stehen"
+      ]
+     },
+     {
+      "id": "klauen_1",
+      "art": "kreis",
+      "mechanik": "Grasp.H",
+      "ort": "grasp_kreis_1",
+      "von": 3380,
+      "nur_in": [
+       "laufen",
+       "stehen"
+      ]
+     },
+     {
+      "id": "kreis_2",
+      "art": "kreis",
+      "mechanik": "grasp_kreis",
+      "ort": "grasp_kreis_2",
+      "von": 1578,
+      "anzahl": "keine",
+      "nur_in": [
+       "laufen",
+       "stehen"
+      ]
+     },
+     {
+      "id": "klauen_2",
+      "art": "kreis",
+      "mechanik": "Grasp.H",
+      "ort": "grasp_kreis_2",
+      "von": 3380,
+      "nur_in": [
+       "laufen",
+       "stehen"
+      ]
+     },
+     {
+      "id": "kreis_7",
+      "art": "kreis",
+      "mechanik": "grasp_kreis",
+      "ort": "grasp_kreis_7",
+      "von": 1578,
+      "anzahl": "keine",
+      "nur_in": [
+       "laufen",
+       "stehen"
+      ]
+     },
+     {
+      "id": "klauen_7",
+      "art": "kreis",
+      "mechanik": "Grasp.H",
+      "ort": "grasp_kreis_7",
+      "von": 3380,
+      "nur_in": [
+       "laufen",
+       "stehen"
+      ]
+     },
+     {
+      "id": "kreis_10",
+      "art": "kreis",
+      "mechanik": "grasp_kreis",
+      "ort": "grasp_kreis_10",
+      "von": 1578,
+      "anzahl": "keine",
+      "nur_in": [
+       "laufen",
+       "stehen"
+      ]
+     },
+     {
+      "id": "klauen_10",
+      "art": "kreis",
+      "mechanik": "Grasp.H",
+      "ort": "grasp_kreis_10",
+      "von": 3380,
+      "nur_in": [
+       "laufen",
+       "stehen"
+      ]
+     },
+     {
+      "id": "weit_1",
+      "art": "kreis",
+      "mechanik": "grasp_kreis",
+      "ort": "grasp_verteilt_kreis_1",
+      "von": 1578,
+      "anzahl": "keine",
+      "nur_in": [
+       "verteilt"
+      ]
+     },
+     {
+      "id": "weitklauen_1",
+      "art": "kreis",
+      "mechanik": "Grasp.H",
+      "ort": "grasp_verteilt_kreis_1",
+      "von": 3380,
+      "nur_in": [
+       "verteilt"
+      ]
+     },
+     {
+      "id": "weit_2",
+      "art": "kreis",
+      "mechanik": "grasp_kreis",
+      "ort": "grasp_verteilt_kreis_2",
+      "von": 1578,
+      "anzahl": "keine",
+      "nur_in": [
+       "verteilt"
+      ]
+     },
+     {
+      "id": "weitklauen_2",
+      "art": "kreis",
+      "mechanik": "Grasp.H",
+      "ort": "grasp_verteilt_kreis_2",
+      "von": 3380,
+      "nur_in": [
+       "verteilt"
+      ]
+     },
+     {
+      "id": "weit_3",
+      "art": "kreis",
+      "mechanik": "grasp_kreis",
+      "ort": "grasp_verteilt_kreis_3",
+      "von": 1578,
+      "anzahl": "keine",
+      "nur_in": [
+       "verteilt"
+      ]
+     },
+     {
+      "id": "weitklauen_3",
+      "art": "kreis",
+      "mechanik": "Grasp.H",
+      "ort": "grasp_verteilt_kreis_3",
+      "von": 3380,
+      "nur_in": [
+       "verteilt"
+      ]
+     },
+     {
+      "id": "weit_4",
+      "art": "kreis",
+      "mechanik": "grasp_kreis",
+      "ort": "grasp_verteilt_kreis_4",
+      "von": 1578,
+      "anzahl": "keine",
+      "nur_in": [
+       "verteilt"
+      ]
+     },
+     {
+      "id": "weitklauen_4",
+      "art": "kreis",
+      "mechanik": "Grasp.H",
+      "ort": "grasp_verteilt_kreis_4",
+      "von": 3380,
+      "nur_in": [
+       "verteilt"
+      ]
+     },
+     {
+      "id": "weit_5",
+      "art": "kreis",
+      "mechanik": "grasp_kreis",
+      "ort": "grasp_verteilt_kreis_5",
+      "von": 1578,
+      "anzahl": "keine",
+      "nur_in": [
+       "verteilt"
+      ]
+     },
+     {
+      "id": "weitklauen_5",
+      "art": "kreis",
+      "mechanik": "Grasp.H",
+      "ort": "grasp_verteilt_kreis_5",
+      "von": 3380,
+      "nur_in": [
+       "verteilt"
+      ]
+     },
+     {
+      "id": "weit_6",
+      "art": "kreis",
+      "mechanik": "grasp_kreis",
+      "ort": "grasp_verteilt_kreis_6",
+      "von": 1578,
+      "anzahl": "keine",
+      "nur_in": [
+       "verteilt"
+      ]
+     },
+     {
+      "id": "weitklauen_6",
+      "art": "kreis",
+      "mechanik": "Grasp.H",
+      "ort": "grasp_verteilt_kreis_6",
+      "von": 3380,
+      "nur_in": [
+       "verteilt"
+      ]
+     },
+     {
+      "id": "weit_7",
+      "art": "kreis",
+      "mechanik": "grasp_kreis",
+      "ort": "grasp_verteilt_kreis_7",
+      "von": 1578,
+      "anzahl": "keine",
+      "nur_in": [
+       "verteilt"
+      ]
+     },
+     {
+      "id": "weitklauen_7",
+      "art": "kreis",
+      "mechanik": "Grasp.H",
+      "ort": "grasp_verteilt_kreis_7",
+      "von": 3380,
+      "nur_in": [
+       "verteilt"
+      ]
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "Grasp.H",
+      "an": "du_steht",
+      "von": 3380,
+      "beispiel": true,
+      "nur_in": [
+       "stehen"
+      ]
+     },
+     {
+      "id": "treffer_weit",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "Grasp.H",
+      "an": "du_weit",
+      "von": 3380,
+      "beispiel": true,
+      "nur_in": [
+       "verteilt"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "eng",
+      "t": 0,
+      "ansage": "Alle eng beisammen",
+      "text": "Achte auf seinen rechten Arm, er hebt ihn kurz vorher.",
+      "befehl": "Bleib dicht bei der Gruppe.",
+      "nur_in": [
+       "laufen",
+       "stehen"
+      ]
+     },
+     {
+      "id": "los",
+      "t": 1578,
+      "bild": 2900,
+      "ansage": "Arm hoch: alle nach links",
+      "text": "Folg den anderen im Uhrzeigersinn, ein kurzes Stück reicht.",
+      "befehl": "Lauf mit der Gruppe aus den Kreisen.",
+      "nur_in": [
+       "laufen"
+      ]
+     },
+     {
+      "id": "klauen",
+      "t": 3380,
+      "bild": 5300,
+      "ansage": "Klauen bleiben 30 s liegen",
+      "text": "Steh wieder eng, der nächste Grasp kommt bald.",
+      "befehl": "Bleib neben den Klauen stehen.",
+      "nur_in": [
+       "laufen"
+      ]
+     },
+     {
+      "id": "kreis_steht",
+      "t": 1578,
+      "bild": 3000,
+      "ansage": "Du bleibst im Kreis stehen",
+      "text": "Lauf sofort los, wenn der orange Kreis erscheint.",
+      "befehl": "Geh aus dem orangen Kreis.",
+      "nur_in": [
+       "stehen"
+      ]
+     },
+     {
+      "id": "gepackt",
+      "t": 3380,
+      "bild": 4200,
+      "ansage": "Zehn Klauen treffen dich",
+      "text": "Merk dir: Zehn Klauen übereinander werfen dich sofort down.",
+      "befehl": "Lauf beim nächsten Mal mit.",
+      "nur_in": [
+       "stehen"
+      ]
+     },
+     {
+      "id": "verteilt",
+      "t": 0,
+      "bild": 3000,
+      "ansage": "Jeder steht woanders",
+      "text": "Steh nie allein, jeder Spieler bringt einen eigenen Kreis mit.",
+      "befehl": "Lauf zur Gruppe.",
+      "nur_in": [
+       "verteilt"
+      ]
+     },
+     {
+      "id": "voll",
+      "t": 3380,
+      "bild": 4200,
+      "ansage": "Klauen rund um den Boss",
+      "text": "Merk dir: Jetzt fehlt euch 30 s lang der Platz.",
+      "befehl": "Stell dich vor dem nächsten Grasp eng dazu.",
+      "nur_in": [
+       "verteilt"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "cascade",
+   "name": "Cascade: nah am Boss stehen",
+   "karten": [
+    "Cascade.H"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 8000,
+    "zeitachse": {
+     "start": 6300,
+     "raffung": [
+      {
+       "von": 1500,
+       "bis": 6500,
+       "faktor": 0.5
+      }
+     ]
+    },
+    "ausschnitt": [
+     -110,
+     -1330,
+     1410,
+     190
+    ],
+    "ohne_objekte": [
+     "fackel_unten_links",
+     "fackel_unten_rechts"
+    ],
+    "varianten": [
+     {
+      "id": "nah",
+      "art": "richtig",
+      "name": "Dicht am Boss"
+     },
+     {
+      "id": "fern",
+      "art": "falsch",
+      "name": "Weit weg"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_start"
+       }
+      ],
+      "blick": 270.8
+     },
+     {
+      "id": "aus_unten_links",
+      "art": "objekt",
+      "symbol": "fackel",
+      "legende": "Fackel aus",
+      "quelle": "L2",
+      "von": 0,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_unten_links"
+       }
+      ]
+     },
+     {
+      "id": "fackel_unten_rechts",
+      "art": "objekt",
+      "symbol": "fackel",
+      "farbe": "orange",
+      "legende": "Brennende Fackel",
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_unten_rechts"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "cascade_gruppe_1"
+       },
+       {
+        "t": 2100,
+        "ort": "cascade_gruppe_2"
+       },
+       {
+        "t": 5700,
+        "ort": "cascade_gruppe_3"
+       },
+       {
+        "t": 7300,
+        "ort": "cascade_gruppe_4"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "cascade_du_1"
+       },
+       {
+        "t": 2100,
+        "ort": "cascade_du_2"
+       },
+       {
+        "t": 5700,
+        "ort": "cascade_du_3"
+       },
+       {
+        "t": 7300,
+        "ort": "cascade_du_4"
+       }
+      ],
+      "nur_in": [
+       "nah"
+      ]
+     },
+     {
+      "id": "du_fern",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "cascade_fern"
+       }
+      ],
+      "nur_in": [
+       "fern"
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "bahn_1_1",
+      "art": "rechteck",
+      "mechanik": "Cascade.H",
+      "ort": "cascade_bahn_1_1",
+      "von": 1820,
+      "richtung": 270.8,
+      "rechteck": [
+       40,
+       200
+      ],
+      "bis_wand": true,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Rechteck 1 ist 200 breit und 40 tief und steht 0,3 s."
+      }
+     },
+     {
+      "id": "bahn_1_2",
+      "art": "rechteck",
+      "mechanik": "Cascade.H",
+      "ort": "cascade_bahn_1_2",
+      "von": 2380,
+      "richtung": 270.8,
+      "rechteck": [
+       80,
+       400
+      ],
+      "bis_wand": true,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Rechteck 2 ist 400 breit und 80 tief und steht 0,3 s."
+      }
+     },
+     {
+      "id": "bahn_1_3",
+      "art": "rechteck",
+      "mechanik": "Cascade.H",
+      "ort": "cascade_bahn_1_3",
+      "von": 2940,
+      "richtung": 270.8,
+      "rechteck": [
+       120,
+       600
+      ],
+      "bis_wand": true,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Rechteck 3 ist 600 breit und 120 tief und steht 0,3 s."
+      }
+     },
+     {
+      "id": "bahn_1_4",
+      "art": "rechteck",
+      "mechanik": "Cascade.H",
+      "ort": "cascade_bahn_1_4",
+      "von": 3500,
+      "richtung": 270.8,
+      "rechteck": [
+       160,
+       800
+      ],
+      "bis_wand": true,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Rechteck 4 ist 800 breit und 160 tief und steht 0,3 s."
+      }
+     },
+     {
+      "id": "bahn_1_5",
+      "art": "rechteck",
+      "mechanik": "Cascade.H",
+      "ort": "cascade_bahn_1_5",
+      "von": 4060,
+      "richtung": 270.8,
+      "rechteck": [
+       200,
+       1000
+      ],
+      "bis_wand": true,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Rechteck 5 ist 1000 breit und 200 tief und steht 0,3 s."
+      }
+     },
+     {
+      "id": "bahn_2_1",
+      "art": "rechteck",
+      "mechanik": "Cascade.H",
+      "ort": "cascade_bahn_2_1",
+      "von": 3580,
+      "richtung": 270.8,
+      "rechteck": [
+       40,
+       200
+      ],
+      "bis_wand": true,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Rechteck 1 ist 200 breit und 40 tief und steht 0,3 s."
+      }
+     },
+     {
+      "id": "bahn_2_2",
+      "art": "rechteck",
+      "mechanik": "Cascade.H",
+      "ort": "cascade_bahn_2_2",
+      "von": 4120,
+      "richtung": 270.8,
+      "rechteck": [
+       80,
+       400
+      ],
+      "bis_wand": true,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Rechteck 2 ist 400 breit und 80 tief und steht 0,3 s."
+      }
+     },
+     {
+      "id": "bahn_2_3",
+      "art": "rechteck",
+      "mechanik": "Cascade.H",
+      "ort": "cascade_bahn_2_3",
+      "von": 4680,
+      "richtung": 270.8,
+      "rechteck": [
+       120,
+       600
+      ],
+      "bis_wand": true,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Rechteck 3 ist 600 breit und 120 tief und steht 0,3 s."
+      }
+     },
+     {
+      "id": "bahn_2_4",
+      "art": "rechteck",
+      "mechanik": "Cascade.H",
+      "ort": "cascade_bahn_2_4",
+      "von": 5240,
+      "richtung": 270.8,
+      "rechteck": [
+       160,
+       800
+      ],
+      "bis_wand": true,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Rechteck 4 ist 800 breit und 160 tief und steht 0,3 s."
+      }
+     },
+     {
+      "id": "bahn_2_5",
+      "art": "rechteck",
+      "mechanik": "Cascade.H",
+      "ort": "cascade_bahn_2_5",
+      "von": 5800,
+      "richtung": 270.8,
+      "rechteck": [
+       200,
+       1000
+      ],
+      "bis_wand": true,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Rechteck 5 ist 1000 breit und 200 tief und steht 0,3 s."
+      }
+     },
+     {
+      "id": "betaeubt",
+      "art": "marke",
+      "symbol": "betaeubt",
+      "legende": "Betäubt",
+      "an": "du_fern",
+      "von": 2680,
+      "beispiel": true,
+      "nur_in": [
+       "fern"
+      ],
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Hardstuck: Cascade betäubt lange."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "nah",
+      "t": 0,
+      "ansage": "Dicht an Boneskinner",
+      "text": "Steh so nah, dass du ihn fast berührst.",
+      "befehl": "Bleib dicht am Boss.",
+      "nur_in": [
+       "nah"
+      ]
+     },
+     {
+      "id": "rechtecke",
+      "t": 1800,
+      "bild": 4300,
+      "ansage": "Rechtecke laufen nach außen",
+      "text": "Bleib einfach stehen, sie beginnen erst hinter dir.",
+      "befehl": "Mach weiter Schaden.",
+      "nur_in": [
+       "nah"
+      ]
+     },
+     {
+      "id": "weit_weg",
+      "t": 0,
+      "ansage": "Du stehst zu weit weg",
+      "text": "Lauf zurück zur Gruppe, sobald nichts am Boden liegt.",
+      "befehl": "Geh näher an den Boss.",
+      "nur_in": [
+       "fern"
+      ]
+     },
+     {
+      "id": "getroffen",
+      "t": 1800,
+      "bild": 3140,
+      "ansage": "Cascade betäubt dich",
+      "text": "Weich aus, solange du noch nicht betäubt bist.",
+      "befehl": "Befrei dich mit einem Stunbreak.",
+      "nur_in": [
+       "fern"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "death_wind",
+   "name": "Death Wind ausweichen",
+   "karten": [
+    "Launched"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 7600,
+    "zeitachse": {
+     "start": 13600
+    },
+    "ausschnitt": [
+     100,
+     -760,
+     1963,
+     1103
+    ],
+    "ohne_objekte": [
+     "fackel_rechts",
+     "fackel_oben_rechts"
+    ],
+    "varianten": [
+     {
+      "id": "raus",
+      "art": "richtig",
+      "name": "Zur Seite gehen"
+     },
+     {
+      "id": "drin",
+      "art": "falsch",
+      "name": "Im Kegel stehen"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_start"
+       }
+      ],
+      "blick": "fackel_rechts"
+     },
+     {
+      "id": "fackel_rechts",
+      "art": "objekt",
+      "symbol": "fackel",
+      "farbe": "orange",
+      "legende": "Brennende Fackel",
+      "quelle": "L2",
+      "bis": 3270,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_rechts"
+       }
+      ]
+     },
+     {
+      "id": "aus_rechts",
+      "art": "objekt",
+      "symbol": "fackel",
+      "legende": "Fackel aus",
+      "quelle": "L2",
+      "von": 3270,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_rechts"
+       }
+      ]
+     },
+     {
+      "id": "fackel_oben_rechts",
+      "art": "objekt",
+      "symbol": "fackel",
+      "farbe": "orange",
+      "legende": "Brennende Fackel",
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_oben_rechts"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "death_wind_gruppe_1"
+       },
+       {
+        "t": 2300,
+        "ort": "death_wind_gruppe_2"
+       },
+       {
+        "t": 3500,
+        "ort": "death_wind_gruppe_3"
+       },
+       {
+        "t": 5300,
+        "ort": "death_wind_gruppe_4"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wind_du_1"
+       },
+       {
+        "t": 2164,
+        "ort": "wind_du_1"
+       },
+       {
+        "t": 3114,
+        "ort": "wind_du_2"
+       },
+       {
+        "t": 5464,
+        "ort": "wind_du_2"
+       },
+       {
+        "t": 7264,
+        "ort": "wind_du_3"
+       }
+      ],
+      "zeige_weg": true,
+      "nur_in": [
+       "raus"
+      ]
+     },
+     {
+      "id": "du_drin",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wind_du_1"
+       }
+      ],
+      "nur_in": [
+       "drin"
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "wind",
+      "art": "kegel",
+      "mechanik": "Launched",
+      "an": "boss",
+      "richtung": 358.8,
+      "von": 2064,
+      "bis_wand": true
+     },
+     {
+      "id": "ziel_raus",
+      "art": "ziel",
+      "ort": "wind_du_2",
+      "von": 0,
+      "bis": 3164,
+      "nur_in": [
+       "raus"
+      ]
+     },
+     {
+      "id": "umgeworfen",
+      "art": "marke",
+      "symbol": "niedergeschlagen",
+      "legende": "Umgeworfen",
+      "mechanik": "Launched",
+      "an": "du_drin",
+      "von": 3270,
+      "beispiel": true,
+      "nur_in": [
+       "drin"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "linie",
+      "t": 0,
+      "bild": 1200,
+      "ansage": "Boss schaut zu einer Fackel",
+      "text": "Steh nie zwischen ihm und einer brennenden Fackel.",
+      "befehl": "Geh aus dieser Linie."
+     },
+     {
+      "id": "kegel",
+      "t": 2064,
+      "bild": 3100,
+      "ansage": "Oranger Kegel zur Fackel",
+      "text": "Nimm den kurzen Weg, der Kegel ist am Boss schmal.",
+      "befehl": "Geh zur Seite.",
+      "nur_in": [
+       "raus"
+      ]
+     },
+     {
+      "id": "erloschen",
+      "t": 3800,
+      "bild": 4800,
+      "ansage": "Die Fackel ist aus",
+      "text": "Warte, bis der Kegel weg ist.",
+      "befehl": "Geh wieder zur Gruppe.",
+      "nur_in": [
+       "raus"
+      ]
+     },
+     {
+      "id": "bleiben",
+      "t": 1700,
+      "bild": 3000,
+      "ansage": "Du bleibst im Kegel",
+      "text": "Beeil dich, bis zum Treffer hast du eine Sekunde.",
+      "befehl": "Geh sofort zur Seite.",
+      "nur_in": [
+       "drin"
+      ]
+     },
+     {
+      "id": "umgeworfen",
+      "t": 3270,
+      "bild": 3970,
+      "ansage": "Death Wind wirft dich um",
+      "text": "Merk dir: Am Boden kommst du nicht aus dem nächsten Grasp.",
+      "befehl": "Steh beim nächsten Mal woanders.",
+      "nur_in": [
+       "drin"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "breakbar",
+   "name": "Breakbar und Wisps",
+   "karten": [
+    "Breakbar",
+    "Exposed.E",
+    "wisps",
+    "Barrage.H"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 11300,
+    "zeitachse": {
+     "start": 9680
+    },
+    "ohne_objekte": [
+     "fackel_oben_links",
+     "fackel_oben_rechts",
+     "fackel_rechts",
+     "fackel_unten_rechts",
+     "fackel_unten_links",
+     "fackel_links"
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_start"
+       }
+      ],
+      "breakbar": {
+       "von": 2025,
+       "bis": 6672,
+       "beleg": {
+        "quelle": "L2",
+        "satz": "Log T3: offen bei 11,7 s, gebrochen bei 16,4 s."
+       }
+      }
+     },
+     {
+      "id": "aus_unten_links",
+      "art": "objekt",
+      "symbol": "fackel",
+      "legende": "Fackel aus",
+      "quelle": "L2",
+      "von": 0,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_unten_links"
+       }
+      ]
+     },
+     {
+      "id": "fackel_unten_rechts",
+      "art": "objekt",
+      "symbol": "fackel",
+      "farbe": "orange",
+      "legende": "Brennende Fackel",
+      "quelle": "L2",
+      "bis": 8712,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_unten_rechts"
+       }
+      ]
+     },
+     {
+      "id": "aus_unten_rechts",
+      "art": "objekt",
+      "symbol": "fackel",
+      "legende": "Fackel aus",
+      "quelle": "L2",
+      "von": 8712,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_unten_rechts"
+       }
+      ]
+     },
+     {
+      "id": "fackel_oben_links",
+      "art": "objekt",
+      "symbol": "fackel",
+      "farbe": "orange",
+      "legende": "Brennende Fackel",
+      "quelle": "L2",
+      "bis": 10398,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_oben_links"
+       }
+      ]
+     },
+     {
+      "id": "aus_oben_links",
+      "art": "objekt",
+      "symbol": "fackel",
+      "legende": "Fackel aus",
+      "quelle": "L2",
+      "von": 10398,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_oben_links"
+       }
+      ]
+     },
+     {
+      "id": "fackel_oben_rechts",
+      "art": "objekt",
+      "symbol": "fackel",
+      "farbe": "orange",
+      "legende": "Brennende Fackel",
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_oben_rechts"
+       }
+      ]
+     },
+     {
+      "id": "fackel_rechts",
+      "art": "objekt",
+      "symbol": "fackel",
+      "farbe": "orange",
+      "legende": "Brennende Fackel",
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_rechts"
+       }
+      ]
+     },
+     {
+      "id": "fackel_links",
+      "art": "objekt",
+      "symbol": "fackel",
+      "farbe": "orange",
+      "legende": "Brennende Fackel",
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_links"
+       }
+      ]
+     },
+     {
+      "id": "wisp_1",
+      "art": "add",
+      "text": "Wisp",
+      "legende": "Wisp",
+      "silhouette": "geist",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L2",
+      "von": 5440,
+      "weg": [
+       {
+        "t": 5440,
+        "ort": "breakbar_wisp_1_1"
+       },
+       {
+        "t": 7120,
+        "ort": "breakbar_wisp_1_2"
+       },
+       {
+        "t": 8620,
+        "ort": "breakbar_wisp_1_3"
+       },
+       {
+        "t": 11300,
+        "ort": "breakbar_wisp_1_5"
+       }
+      ]
+     },
+     {
+      "id": "wisp_2",
+      "art": "add",
+      "legende": "Wisp",
+      "silhouette": "geist",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L2",
+      "von": 6010,
+      "weg": [
+       {
+        "t": 6010,
+        "ort": "breakbar_wisp_2_1"
+       },
+       {
+        "t": 7120,
+        "ort": "breakbar_wisp_2_2"
+       },
+       {
+        "t": 8620,
+        "ort": "breakbar_wisp_2_3"
+       },
+       {
+        "t": 10120,
+        "ort": "breakbar_wisp_2_4"
+       },
+       {
+        "t": 11300,
+        "ort": "breakbar_wisp_2_5"
+       }
+      ]
+     },
+     {
+      "id": "wisp_3",
+      "art": "add",
+      "text": "Wisp",
+      "legende": "Wisp",
+      "silhouette": "geist",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L2",
+      "von": 6640,
+      "weg": [
+       {
+        "t": 6640,
+        "ort": "breakbar_wisp_3_1"
+       },
+       {
+        "t": 7120,
+        "ort": "breakbar_wisp_3_2"
+       },
+       {
+        "t": 8620,
+        "ort": "breakbar_wisp_3_3"
+       },
+       {
+        "t": 10120,
+        "ort": "breakbar_wisp_3_4"
+       }
+      ]
+     },
+     {
+      "id": "wisp_4",
+      "art": "add",
+      "legende": "Wisp",
+      "silhouette": "geist",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L2",
+      "von": 7210,
+      "weg": [
+       {
+        "t": 7210,
+        "ort": "breakbar_wisp_4_1"
+       },
+       {
+        "t": 8620,
+        "ort": "breakbar_wisp_4_3"
+       },
+       {
+        "t": 10120,
+        "ort": "breakbar_wisp_4_4"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "breakbar_gruppe_1"
+       },
+       {
+        "t": 2920,
+        "ort": "breakbar_gruppe_2"
+       },
+       {
+        "t": 5920,
+        "ort": "breakbar_gruppe_3"
+       },
+       {
+        "t": 8920,
+        "ort": "breakbar_gruppe_4"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "breakbar_du_1"
+       },
+       {
+        "t": 2920,
+        "ort": "breakbar_du_2"
+       },
+       {
+        "t": 5920,
+        "ort": "breakbar_du_3"
+       },
+       {
+        "t": 8920,
+        "ort": "breakbar_du_4"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "gebrochen",
+      "art": "marke",
+      "symbol": "gebrochen",
+      "legende": "Breakbar gebrochen",
+      "an": "boss",
+      "von": 6672,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Fünf gebrochene Breakbars: danach 8,0 s Betäubung und Exposed."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "leiste",
+      "t": 0,
+      "bild": 4000,
+      "ansage": "Boss steht auf: Breakbar",
+      "text": "Nimm auch deine Sonderaktion, wenn du sie hast.",
+      "befehl": "Brich die Breakbar mit CC."
+     },
+     {
+      "id": "wisps",
+      "t": 4900,
+      "bild": 6500,
+      "ansage": "Wisps kommen trotzdem",
+      "text": "Mach weiter CC, bis die Breakbar leer ist.",
+      "befehl": "Bleib bei der Breakbar."
+     },
+     {
+      "id": "schaden",
+      "t": 6672,
+      "bild": 8000,
+      "ansage": "Gebrochen: voller Schaden",
+      "text": "Nutz die acht Sekunden, er nimmt jetzt mehr Schaden.",
+      "befehl": "Mach jetzt vollen Schaden."
+     },
+     {
+      "id": "loeschen",
+      "t": 8600,
+      "bild": 9800,
+      "ansage": "Wisps löschen Fackeln",
+      "text": "Zieh sie zur Gruppe, damit alle sie treffen.",
+      "befehl": "Töte die Wisps."
+     }
+    ]
+   }
+  },
+  {
+   "id": "douse",
+   "name": "Sprung: spät ausweichen",
+   "karten": [
+    "DouseDarkness.H"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 9500,
+    "zeitachse": {
+     "start": 25838
+    },
+    "ohne_objekte": [
+     "fackel_oben_links",
+     "fackel_oben_rechts",
+     "fackel_rechts",
+     "fackel_unten_rechts",
+     "fackel_unten_links",
+     "fackel_links"
+    ],
+    "varianten": [
+     {
+      "id": "spaet",
+      "art": "richtig",
+      "name": "Spät ausweichen"
+     },
+     {
+      "id": "frueh",
+      "art": "falsch",
+      "name": "Zu früh ausweichen"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_start"
+       }
+      ],
+      "bis": 3516,
+      "quelle": "L2"
+     },
+     {
+      "id": "boss_landet",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_start"
+       }
+      ],
+      "von": 6680,
+      "quelle": "L2"
+     },
+     {
+      "id": "fackel_oben_links",
+      "art": "objekt",
+      "symbol": "fackel",
+      "farbe": "orange",
+      "legende": "Brennende Fackel",
+      "quelle": "L2",
+      "bis": 3516,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_oben_links"
+       }
+      ]
+     },
+     {
+      "id": "aus_oben_links",
+      "art": "objekt",
+      "symbol": "fackel",
+      "legende": "Fackel aus",
+      "quelle": "L2",
+      "von": 3516,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_oben_links"
+       }
+      ]
+     },
+     {
+      "id": "aus_oben_rechts",
+      "art": "objekt",
+      "symbol": "fackel",
+      "legende": "Fackel aus",
+      "quelle": "L2",
+      "von": 0,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_oben_rechts"
+       }
+      ]
+     },
+     {
+      "id": "fackel_rechts",
+      "art": "objekt",
+      "symbol": "fackel",
+      "farbe": "orange",
+      "legende": "Brennende Fackel",
+      "quelle": "L2",
+      "bis": 3516,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_rechts"
+       }
+      ]
+     },
+     {
+      "id": "aus_rechts",
+      "art": "objekt",
+      "symbol": "fackel",
+      "legende": "Fackel aus",
+      "quelle": "L2",
+      "von": 3516,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_rechts"
+       }
+      ]
+     },
+     {
+      "id": "fackel_unten_rechts",
+      "art": "objekt",
+      "symbol": "fackel",
+      "farbe": "orange",
+      "legende": "Brennende Fackel",
+      "quelle": "L2",
+      "bis": 3516,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_unten_rechts"
+       }
+      ]
+     },
+     {
+      "id": "aus_unten_rechts",
+      "art": "objekt",
+      "symbol": "fackel",
+      "legende": "Fackel aus",
+      "quelle": "L2",
+      "von": 3516,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_unten_rechts"
+       }
+      ]
+     },
+     {
+      "id": "aus_unten_links",
+      "art": "objekt",
+      "symbol": "fackel",
+      "legende": "Fackel aus",
+      "quelle": "L2",
+      "von": 0,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_unten_links"
+       }
+      ]
+     },
+     {
+      "id": "aus_links",
+      "art": "objekt",
+      "symbol": "fackel",
+      "legende": "Fackel aus",
+      "quelle": "L2",
+      "von": 0,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_links"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "douse_gruppe_1"
+       },
+       {
+        "t": 3262,
+        "ort": "douse_gruppe_2"
+       },
+       {
+        "t": 3862,
+        "ort": "douse_gruppe_3",
+        "art": "flug"
+       },
+       {
+        "t": 4462,
+        "ort": "douse_gruppe_4"
+       },
+       {
+        "t": 5062,
+        "ort": "douse_gruppe_5"
+       },
+       {
+        "t": 5962,
+        "ort": "douse_gruppe_6"
+       },
+       {
+        "t": 6862,
+        "ort": "douse_gruppe_7"
+       },
+       {
+        "t": 8962,
+        "ort": "douse_gruppe_8"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "douse_du_1"
+       },
+       {
+        "t": 3262,
+        "ort": "douse_du_2"
+       },
+       {
+        "t": 3862,
+        "ort": "douse_du_3",
+        "art": "flug"
+       },
+       {
+        "t": 4462,
+        "ort": "douse_du_4"
+       },
+       {
+        "t": 5062,
+        "ort": "douse_du_5"
+       },
+       {
+        "t": 5962,
+        "ort": "douse_du_6"
+       },
+       {
+        "t": 6862,
+        "ort": "douse_du_7"
+       },
+       {
+        "t": 8962,
+        "ort": "douse_du_8"
+       }
+      ],
+      "nur_in": [
+       "spaet"
+      ],
+      "anzeige": [
+       {
+        "art": "ausweichen",
+        "von": 6230,
+        "bis": 6980,
+        "legende": "Ausweichen"
+       }
+      ]
+     },
+     {
+      "id": "du_frueh",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "douse_du_1"
+       },
+       {
+        "t": 3262,
+        "ort": "douse_du_2"
+       },
+       {
+        "t": 3862,
+        "ort": "douse_du_3",
+        "art": "flug"
+       },
+       {
+        "t": 4462,
+        "ort": "douse_du_4"
+       },
+       {
+        "t": 5062,
+        "ort": "douse_du_5"
+       },
+       {
+        "t": 5962,
+        "ort": "douse_du_6"
+       },
+       {
+        "t": 6862,
+        "ort": "douse_du_7"
+       },
+       {
+        "t": 8962,
+        "ort": "douse_du_8"
+       }
+      ],
+      "nur_in": [
+       "frueh"
+      ],
+      "anzeige": [
+       {
+        "art": "ausweichen",
+        "von": 5300,
+        "bis": 6050,
+        "legende": "Ausweichen"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "sog",
+      "art": "kreis",
+      "ort": "mitte",
+      "von": 3516,
+      "bis": 4416,
+      "r": 1200,
+      "r_ende": 150,
+      "effekt": "sog",
+      "fuellung": "umriss",
+      "farbe": "lila",
+      "legende": "Zug zur Mitte",
+      "bis_wand": true,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Nach dem Sprung ziehen vier Ringe je 0,3 s versetzt zur Mitte."
+      }
+     },
+     {
+      "id": "landung",
+      "art": "kreis",
+      "mechanik": "DouseDarkness.H",
+      "ort": "mitte",
+      "von": 5200,
+      "bis_wand": true
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "DouseDarkness.H",
+      "an": "du_frueh",
+      "von": 6680,
+      "beispiel": true,
+      "nur_in": [
+       "frueh"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "sprung",
+      "t": 0,
+      "bild": 2600,
+      "ansage": "Boneskinner springt hoch",
+      "text": "Heb dir ein Ausweichen für die Landung auf.",
+      "befehl": "Weich noch nicht aus."
+     },
+     {
+      "id": "zug",
+      "t": 3516,
+      "bild": 4016,
+      "ansage": "Zug zur Mitte, Fackeln aus",
+      "text": "Lauf danach gleich zurück an deinen Platz.",
+      "befehl": "Geh zurück zur Gruppe."
+     },
+     {
+      "id": "warten",
+      "t": 5200,
+      "bild": 6380,
+      "ansage": "Roter Kreis wächst",
+      "text": "Warte, bis der rote Kreis fast am Rand ist.",
+      "befehl": "Weich erst ganz am Ende aus.",
+      "nur_in": [
+       "spaet"
+      ]
+     },
+     {
+      "id": "gelandet",
+      "t": 6980,
+      "bild": 8080,
+      "ansage": "Gelandet: wieder eng stehen",
+      "text": "Stell dich eng hin, gleich kommt der nächste Grasp.",
+      "befehl": "Lauf zurück in die Gruppe.",
+      "nur_in": [
+       "spaet"
+      ]
+     },
+     {
+      "id": "zu_frueh",
+      "t": 5160,
+      "bild": 5700,
+      "ansage": "Du weichst zu früh aus",
+      "text": "Warte noch, der Kreis ist erst in der Mitte.",
+      "befehl": "Spar dir das Ausweichen.",
+      "nur_in": [
+       "frueh"
+      ]
+     },
+     {
+      "id": "erwischt",
+      "t": 6700,
+      "bild": 7380,
+      "ansage": "Die Landung trifft dich",
+      "text": "Merk dir: Er landet erst, wenn der Kreis voll ist.",
+      "befehl": "Weich beim nächsten Mal später aus.",
+      "nur_in": [
+       "frueh"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "charge",
+   "name": "Charge: weg von der Bahn",
+   "karten": [
+    "H.Charge",
+    "Crush.Cru.H"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 11500,
+    "zeitachse": {
+     "start": 30600
+    },
+    "ohne_objekte": [
+     "fackel_oben_links",
+     "fackel_oben_rechts",
+     "fackel_rechts",
+     "fackel_unten_rechts",
+     "fackel_unten_links",
+     "fackel_links"
+    ],
+    "varianten": [
+     {
+      "id": "hinten",
+      "art": "richtig",
+      "name": "Hinter ihm stehen"
+     },
+     {
+      "id": "vorn",
+      "art": "falsch",
+      "name": "Vor ihm stehen"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_start"
+       },
+       {
+        "t": 2950,
+        "ort": "boss_start"
+       },
+       {
+        "t": 3650,
+        "ort": "charge_lauf_1"
+       },
+       {
+        "t": 4550,
+        "ort": "charge_ziel"
+       },
+       {
+        "t": 9410,
+        "ort": "charge_ziel"
+       },
+       {
+        "t": 10150,
+        "ort": "landung",
+        "art": "flug"
+       }
+      ],
+      "blick": "fackel_rechts",
+      "beispiel": true,
+      "quelle": "L2"
+     },
+     {
+      "id": "fackel_rechts",
+      "art": "objekt",
+      "symbol": "fackel",
+      "farbe": "orange",
+      "legende": "Brennende Fackel",
+      "quelle": "L2",
+      "bis": 5070,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_rechts"
+       }
+      ]
+     },
+     {
+      "id": "aus_rechts",
+      "art": "objekt",
+      "symbol": "fackel",
+      "legende": "Fackel aus",
+      "quelle": "L2",
+      "von": 5070,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_rechts"
+       }
+      ]
+     },
+     {
+      "id": "fackel_links",
+      "art": "objekt",
+      "symbol": "fackel",
+      "farbe": "orange",
+      "legende": "Brennende Fackel",
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_links"
+       }
+      ]
+     },
+     {
+      "id": "aus_unten_links",
+      "art": "objekt",
+      "symbol": "fackel",
+      "legende": "Fackel aus",
+      "quelle": "L2",
+      "von": 0,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_unten_links"
+       }
+      ]
+     },
+     {
+      "id": "aus_unten_rechts",
+      "art": "objekt",
+      "symbol": "fackel",
+      "legende": "Fackel aus",
+      "quelle": "L2",
+      "von": 0,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_unten_rechts"
+       }
+      ]
+     },
+     {
+      "id": "aus_oben_links",
+      "art": "objekt",
+      "symbol": "fackel",
+      "legende": "Fackel aus",
+      "quelle": "L2",
+      "von": 0,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_oben_links"
+       }
+      ]
+     },
+     {
+      "id": "aus_oben_rechts",
+      "art": "objekt",
+      "symbol": "fackel",
+      "legende": "Fackel aus",
+      "quelle": "L2",
+      "von": 0,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_oben_rechts"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "charge_gruppe_1"
+       },
+       {
+        "t": 2100,
+        "ort": "charge_gruppe_2"
+       },
+       {
+        "t": 3300,
+        "ort": "charge_gruppe_3"
+       },
+       {
+        "t": 4500,
+        "ort": "charge_gruppe_4"
+       },
+       {
+        "t": 5700,
+        "ort": "charge_gruppe_5"
+       },
+       {
+        "t": 6900,
+        "ort": "charge_gruppe_6"
+       },
+       {
+        "t": 8100,
+        "ort": "charge_gruppe_7"
+       },
+       {
+        "t": 9300,
+        "ort": "charge_gruppe_8"
+       },
+       {
+        "t": 10500,
+        "ort": "charge_gruppe_9"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "charge_du_1"
+       },
+       {
+        "t": 2100,
+        "ort": "charge_du_2"
+       },
+       {
+        "t": 3300,
+        "ort": "charge_du_3"
+       },
+       {
+        "t": 4500,
+        "ort": "charge_du_4"
+       },
+       {
+        "t": 5700,
+        "ort": "charge_du_5"
+       },
+       {
+        "t": 6900,
+        "ort": "charge_du_6"
+       },
+       {
+        "t": 8100,
+        "ort": "charge_du_7"
+       },
+       {
+        "t": 9300,
+        "ort": "charge_du_8"
+       },
+       {
+        "t": 10500,
+        "ort": "charge_du_9"
+       }
+      ],
+      "nur_in": [
+       "hinten"
+      ],
+      "anzeige": [
+       {
+        "art": "ausweichen",
+        "von": 9700,
+        "bis": 10450,
+        "legende": "Ausweichen"
+       }
+      ]
+     },
+     {
+      "id": "du_vorn",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "charge_getroffen_t4"
+       }
+      ],
+      "nur_in": [
+       "vorn"
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "bahn",
+      "art": "strahl",
+      "mechanik": "H.Charge",
+      "ort": "boss_start",
+      "nach": "charge_ziel",
+      "von": 950
+     },
+     {
+      "id": "landung",
+      "art": "kreis",
+      "mechanik": "Crush.Cru.H",
+      "ort": "landung",
+      "von": 7310,
+      "bis_wand": true
+     },
+     {
+      "id": "ueberrannt",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "H.Charge",
+      "an": "du_vorn",
+      "von": 3050,
+      "beispiel": true,
+      "nur_in": [
+       "vorn"
+      ]
+     },
+     {
+      "id": "einschlag_trifft",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "Crush.Cru.H",
+      "an": "du_vorn",
+      "von": 10150,
+      "beispiel": true,
+      "nur_in": [
+       "vorn"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "zielt",
+      "t": 0,
+      "bild": 2000,
+      "ansage": "Er zielt auf eine Fackel",
+      "text": "Steh hinter ihm, seine Bahn ist fast so breit wie er.",
+      "befehl": "Geh aus seiner Laufbahn.",
+      "nur_in": [
+       "hinten"
+      ]
+     },
+     {
+      "id": "rennt",
+      "t": 2900,
+      "bild": 3300,
+      "ansage": "Er rennt zur Fackel",
+      "text": "Folg ihm erst, wenn er an der Fackel steht.",
+      "befehl": "Lauf nicht vor ihm her.",
+      "nur_in": [
+       "hinten"
+      ]
+     },
+     {
+      "id": "vor_ihm",
+      "t": 0,
+      "bild": 2000,
+      "ansage": "Du stehst in der Bahn",
+      "text": "Lauf hinter ihn, solange er noch zielt.",
+      "befehl": "Geh sofort aus der Bahn.",
+      "nur_in": [
+       "vorn"
+      ]
+     },
+     {
+      "id": "ueberrannt",
+      "t": 2950,
+      "bild": 3450,
+      "ansage": "Er rennt dich um",
+      "text": "Merk dir: Der Ansturm macht extrem viel Schaden.",
+      "befehl": "Steh beim nächsten Mal hinter ihm.",
+      "nur_in": [
+       "vorn"
+      ]
+     },
+     {
+      "id": "springt",
+      "t": 7310,
+      "bild": 9950,
+      "ansage": "Sprung zurück zur Mitte",
+      "text": "Behalt ihn im Blick, er landet genau in der Mitte.",
+      "befehl": "Weich der Landung aus."
+     }
+    ]
+   }
+  },
+  {
+   "id": "fackeln",
+   "name": "Fackeln aus lassen",
+   "karten": [
+    "fackeln",
+    "D.Wind",
+    "D.Torch",
+    "D.Darkness"
+   ],
+   "symbol": "fackel",
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 11500,
+    "zeitachse": {
+     "start": 0,
+     "raffung": [
+      {
+       "von": 2000,
+       "bis": 11000,
+       "faktor": 3
+      }
+     ]
+    },
+    "ohne_objekte": [
+     "fackel_oben_links",
+     "fackel_oben_rechts",
+     "fackel_rechts",
+     "fackel_unten_rechts",
+     "fackel_unten_links",
+     "fackel_links"
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_start"
+       }
+      ],
+      "bis": 9574,
+      "quelle": "L2",
+      "anzeige": [
+       {
+        "art": "stapel",
+        "von": 1190,
+        "bis": 7250,
+        "wert": 1,
+        "legende": "So viele Fackeln sind aus"
+       },
+       {
+        "art": "stapel",
+        "von": 7404,
+        "bis": 9574,
+        "wert": 4,
+        "legende": "So viele Fackeln sind aus"
+       }
+      ]
+     },
+     {
+      "id": "boss_landet",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_start"
+       }
+      ],
+      "von": 10627,
+      "quelle": "L2",
+      "anzeige": [
+       {
+        "art": "stapel",
+        "von": 10627,
+        "bis": 11500,
+        "wert": 6,
+        "legende": "So viele Fackeln sind aus"
+       }
+      ]
+     },
+     {
+      "id": "fackel_oben_links",
+      "art": "objekt",
+      "symbol": "fackel",
+      "farbe": "orange",
+      "legende": "Brennende Fackel",
+      "quelle": "L2",
+      "bis": 7404,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_oben_links"
+       }
+      ]
+     },
+     {
+      "id": "aus_oben_links",
+      "art": "objekt",
+      "symbol": "fackel",
+      "legende": "Fackel aus",
+      "quelle": "L2",
+      "von": 7404,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_oben_links"
+       }
+      ]
+     },
+     {
+      "id": "fackel_oben_rechts",
+      "art": "objekt",
+      "symbol": "fackel",
+      "farbe": "orange",
+      "legende": "Brennende Fackel",
+      "quelle": "L2",
+      "bis": 9574,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_oben_rechts"
+       }
+      ]
+     },
+     {
+      "id": "aus_oben_rechts",
+      "art": "objekt",
+      "symbol": "fackel",
+      "legende": "Fackel aus",
+      "quelle": "L2",
+      "von": 9574,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_oben_rechts"
+       }
+      ]
+     },
+     {
+      "id": "fackel_rechts",
+      "art": "objekt",
+      "symbol": "fackel",
+      "farbe": "orange",
+      "legende": "Brennende Fackel",
+      "quelle": "L2",
+      "bis": 7250,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_rechts"
+       }
+      ]
+     },
+     {
+      "id": "aus_rechts",
+      "art": "objekt",
+      "symbol": "fackel",
+      "legende": "Fackel aus",
+      "quelle": "L2",
+      "von": 7250,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_rechts"
+       }
+      ]
+     },
+     {
+      "id": "fackel_unten_rechts",
+      "art": "objekt",
+      "symbol": "fackel",
+      "farbe": "orange",
+      "legende": "Brennende Fackel",
+      "quelle": "L2",
+      "bis": 9574,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_unten_rechts"
+       }
+      ]
+     },
+     {
+      "id": "aus_unten_rechts",
+      "art": "objekt",
+      "symbol": "fackel",
+      "legende": "Fackel aus",
+      "quelle": "L2",
+      "von": 9574,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_unten_rechts"
+       }
+      ]
+     },
+     {
+      "id": "fackel_unten_links",
+      "art": "objekt",
+      "symbol": "fackel",
+      "farbe": "orange",
+      "legende": "Brennende Fackel",
+      "quelle": "L2",
+      "bis": 1190,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_unten_links"
+       }
+      ]
+     },
+     {
+      "id": "aus_unten_links",
+      "art": "objekt",
+      "symbol": "fackel",
+      "legende": "Fackel aus",
+      "quelle": "L2",
+      "von": 1190,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_unten_links"
+       }
+      ]
+     },
+     {
+      "id": "fackel_links",
+      "art": "objekt",
+      "symbol": "fackel",
+      "farbe": "orange",
+      "legende": "Brennende Fackel",
+      "quelle": "L2",
+      "bis": 7304,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_links"
+       }
+      ]
+     },
+     {
+      "id": "aus_links",
+      "art": "objekt",
+      "symbol": "fackel",
+      "legende": "Fackel aus",
+      "quelle": "L2",
+      "von": 7304,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackel_links"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackeln_weg_gruppe_1"
+       },
+       {
+        "t": 2334,
+        "ort": "fackeln_weg_gruppe_2"
+       },
+       {
+        "t": 3334,
+        "ort": "fackeln_weg_gruppe_3"
+       },
+       {
+        "t": 4334,
+        "ort": "fackeln_weg_gruppe_4"
+       },
+       {
+        "t": 7334,
+        "ort": "fackeln_weg_gruppe_5"
+       },
+       {
+        "t": 8734,
+        "ort": "fackeln_weg_gruppe_6"
+       },
+       {
+        "t": 9734,
+        "ort": "fackeln_weg_gruppe_7"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fackeln_weg_du_1"
+       },
+       {
+        "t": 2334,
+        "ort": "fackeln_weg_du_2"
+       },
+       {
+        "t": 3334,
+        "ort": "fackeln_weg_du_3"
+       },
+       {
+        "t": 4334,
+        "ort": "fackeln_weg_du_4"
+       },
+       {
+        "t": 7334,
+        "ort": "fackeln_weg_du_5"
+       },
+       {
+        "t": 8734,
+        "ort": "fackeln_weg_du_6"
+       },
+       {
+        "t": 9734,
+        "ort": "fackeln_weg_du_7"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "wind",
+      "art": "kegel",
+      "mechanik": "Launched",
+      "an": "boss",
+      "richtung": 245.2,
+      "von": 0,
+      "bis_wand": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "eine",
+      "t": 0,
+      "bild": 1300,
+      "ansage": "Death Wind löscht eine",
+      "text": "Lauf nicht los, eine Fackel weniger haltet ihr aus.",
+      "befehl": "Bleib bei der Gruppe."
+     },
+     {
+      "id": "mehrere",
+      "t": 2600,
+      "bild": 7604,
+      "ansage": "Wisps löschen mehrere",
+      "text": "Heil jetzt mehr, der Schaden um den Boss steigt.",
+      "befehl": "Bleib eng bei den Heilern."
+     },
+     {
+      "id": "alle",
+      "t": 9574,
+      "bild": 11100,
+      "ansage": "Der Sprung löscht alle",
+      "text": "Spiel weiter, so machen es fast alle Gruppen.",
+      "befehl": "Lass die Fackeln aus."
+     }
+    ]
+   }
+  },
+  {
+   "id": "rand",
+   "name": "Nicht aus der Arena laufen",
+   "karten": [
+    "UnrelPain.A"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "ende"
+    ]
+   }
+  }
+ ],
+ "ohne_szene": []
+}

@@ -1,0 +1,636 @@
+/*
+  Raidkompass: nur, was theme.css (kern) nicht kennt. Farben und Masse kommen aus den
+  Variablen von theme.css, hier steht kein Farbwert ausser in Diagrammen (SVG).
+*/
+
+/* Pill im Akzent (Rollen, "Du") */
+.pill.akzent { background: var(--akzent-flaeche); color: var(--akzent-hell); }
+/* "nur CM" an einer Mechanik (Guide-Karte, Auswertung): kleiner als eine Zustands-Pill, steht neben dem Namen */
+.pill.nur-cm { padding: 1px 8px; font-weight: 600; }
+
+/* In der Huelle haben Karten keinen Aussenabstand, Gitter und Spalten setzen ihn. Karten, die einfach
+   untereinander liegen, bekommen hier denselben Abstand; neue Stapel ohne Gitter hier eintragen. */
+.rumpf :is(.inhalt, .bd-teil, .ch-teil, .ak-huelle) > :is(.karte, .spalten, .addons-unten, .ak-huelle)
+  + :is(.karte, .spalten, .addons-unten, .ak-huelle) {
+  margin-top: var(--abstand-kacheln);
+}
+
+/* ---------- Start ---------- */
+.spalten { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--abstand-kacheln); align-items: start; }
+/* Unter dieser Breite ist die rechte Spalte zu schmal fuer Verlauf und Liste: dann untereinander. */
+@media (max-width: 1180px) { .spalten { grid-template-columns: minmax(0, 1fr); } }
+.spalte { display: grid; gap: var(--abstand-kacheln); }
+.boss { font-size: 34px; font-weight: 700; line-height: 1.1; }
+/* Hauptkarte "Letzter Kampf": Akzentflaeche aus kern (--hero), in beiden Themen dunkel (Klasse thema-dunkel in
+   start.js). Knoepfe als Pillen, der Hauptknopf weiss. */
+.held-karte {
+  /* Das --label des dunklen Themas erreicht auf dem hellsten Fleck der Akzentflaeche nur 4,1:1. */
+  --label: var(--leiste-label);
+  --border-strong: rgba(255, 255, 255, 0.30);
+  --flaeche-leicht: transparent;
+  --flaeche-leicht-hover: rgba(255, 255, 255, 0.12);
+  display: grid; grid-template-columns: 1fr auto; gap: var(--abstand-gruppen); align-items: center;
+  background: var(--hero); border-color: var(--hero-rand); box-shadow: var(--hero-schatten); color: var(--text);
+}
+@supports (backdrop-filter: blur(1px)) { .held-karte { backdrop-filter: none; } }
+.held-karte .pill:not(.gruen, .rot) { background: rgba(25, 5, 35, 0.30); color: var(--text); }
+.held-karte .boss { font-size: 48px; letter-spacing: -0.02em; }
+.held-karte .neben .wert { font-size: 32px; }
+.held-karte .knopf:not(.akzent) { border-color: rgba(255, 255, 255, 0.55); }
+.held-karte .knopf.akzent { background: var(--pille); border-color: transparent; color: var(--pille-text); box-shadow: 0 3px 10px rgba(30, 10, 40, 0.25); }
+.held-karte .knopf.akzent .taste { color: var(--pille-text); border-color: rgba(59, 26, 74, 0.4); }
+.pillen { display: flex; gap: 8px; margin: 8px 0 var(--abstand-kacheln); flex-wrap: wrap; }
+.knoepfe { display: flex; gap: 8px; flex-wrap: wrap; }
+.neben { display: grid; gap: var(--abstand-kacheln); min-width: 150px; }
+.neben .wert { font-size: 26px; font-weight: 700; }
+.mini { display: grid; grid-template-columns: 1fr 190px; gap: var(--abstand-kacheln); align-items: center; }
+.mini svg { display: block; }
+.verlauf-zahl { font-size: 26px; font-weight: 700; color: var(--akzent-hell); }
+.schritte { margin: 0; padding-left: 20px; color: var(--text-gedaempft); line-height: 1.8; }
+
+/* Zeile "Deine Werte": Beschriftung, Spur mit Hinweis, Zahl */
+.wert-zeile { display: grid; grid-template-columns: 190px 1fr auto; gap: 16px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.wert-zeile:last-child { border-bottom: none; padding-bottom: 0; }
+.wert-zeile:first-of-type { padding-top: 0; }
+.wert-label { font-size: 15px; color: var(--text-gedaempft); }
+.wert-label .begriff { white-space: normal; }
+.wert-hinweis { margin-top: 6px; }
+.wert-zahl { text-align: right; font-size: 18px; font-weight: 700; white-space: nowrap; }
+
+/* ---------- Kaempfe ---------- */
+/* Wing-Leiste und Boss-Kachel nutzen den Kasten der Boss-Guides (.gd-boss, .gd-wing in guide_seite.css); hier
+   steht nur, was anders ist: die Leiste liegt quer, offenes ist markiert. */
+/* Kacheln eines offenen Wings ruecken etwas ein, damit man sieht, zu welcher Leiste sie gehoeren. */
+.wing-leiste ~ * { margin-left: 16px; }
+.gd-boss.wing-leiste { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px 16px; min-height: 0; margin-top: var(--abstand-zeilen); }
+.wing-leiste .gd-boss-name { flex: 1; }
+.wing-leiste .aufklapp { color: var(--text-gedaempft); font-size: 22px; line-height: 1; transition: transform 0.15s; }
+.wing-leiste.offen .aufklapp { transform: rotate(90deg); }
+/* Offen wie eine Kachel beim Zeigen (Glas: heller), dazu Rand im Akzent. */
+.gd-boss.offen {
+  background-color: color-mix(in srgb, var(--hover-farbe) var(--hover-anteil), var(--kachel-flaeche));
+  border-color: var(--akzent);
+}
+.boss-kachel { justify-content: flex-start; gap: 8px; }
+.boss-kachel .kp-punkte { margin-top: auto; }
+/* Nebentexte: mindestens 14 px und hell genug fuer dunklen Grund */
+.kp-kachel-text { display: flex; flex-direction: column; gap: 2px; font-size: 14px; color: var(--text-gedaempft); }
+.wing-leiste .kp-kachel-text { flex-direction: row; flex-wrap: wrap; gap: 4px 16px; }
+/* Suchtreffer: Ring statt nur Farbe, damit er auch bei Rot-Gruen-Schwaeche auffaellt. */
+.boss-kachel.treffer { box-shadow: 0 0 0 2px var(--akzent-hell); }
+.kp-liste { display: flex; flex-direction: column; }
+.kp-liste > .gd-gruppe { margin-top: var(--abstand-gruppen); }
+.kp-versuche { margin-top: var(--abstand-kacheln); }
+.kp-versuche > .label { margin: 0 0 4px; }
+.versuche { margin: 6px 0 12px; }
+/* Breite Tabellen scrollen in ihrer Karte quer; ein Satz sagt, dass rechts noch Spalten kommen, und der rechte
+   Rand blendet aus (Darstellung.querHinweise). */
+.quer { overflow-x: auto; scrollbar-color: var(--akzent) var(--spur); }
+.quer.rollt-hinweis:not(.am-ende) { mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); }
+.quer-hinweis { margin: 0 0 8px; color: var(--text); font-size: 14px; }
+.quer-hinweis::before { content: "\2192  "; color: var(--akzent-hell); }
+
+/* ---------- Auswertung ---------- */
+.squad td { vertical-align: middle; }
+/* Koepfe duerfen umbrechen, sonst ragte "Downs / Tode" schon bei 1500 Pixeln aus der Karte. */
+.tabelle.squad th, .tabelle.squad th.sortierbar { white-space: normal; vertical-align: bottom; letter-spacing: 0.06em; }
+.spieler-name { font-weight: 600; }
+.squad td .klein { font-size: 15px; color: var(--text-gedaempft); }
+.leer-text { margin-bottom: 12px; font-size: 15px; line-height: 1.5; color: var(--text); }
+.vergleich { display: grid; grid-template-columns: 1fr 56px; gap: 10px; align-items: center; min-width: 150px; }
+.vergleich .mono { text-align: right; }
+.vergleich-zelle { min-width: 150px; }
+.gross-diagramm { min-height: 200px; }
+
+
+/* Einordnung des Boss-DPS: Pfeil und Wort, ruhig hervorgehoben */
+.einordnung { color: var(--text); font-weight: 600; }
+.einordnung .pfeil { color: var(--akzent-hell); }
+.zeichen { font-weight: 700; }
+.boon-zeile { line-height: 1.5; }
+
+/* Legende mit Symbolen in der echten Form, groesser und heller als zuvor */
+.legende { font-size: 14px; color: var(--text-gedaempft); gap: 8px 22px; }
+.legende svg { display: block; flex: none; }
+.legende .begriff { border-bottom: none; }
+
+/* ---------- Zugang (teile/zugang.js): Overlay ueber dem ganzen Fenster ---------- */
+.zugang-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  /* "safe": ist die Karte hoeher als das Fenster, beginnt sie oben statt oben abgeschnitten zu werden. */
+  place-items: safe center;
+  padding: 24px;
+  background: rgba(10, 9, 14, 0.82);
+  backdrop-filter: blur(6px);
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scrollbar-color: var(--border-strong) transparent;
+}
+.zugang-overlay[hidden] { display: none; }
+.zugang-karte {
+  width: min(600px, 100%);
+  padding: 30px 34px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.5);
+}
+.zugang-marke { display: flex; align-items: center; gap: 10px; color: var(--marke); font-size: 17px; font-weight: 600; }
+.zugang-marke .logo { display: block; flex: none; }
+.zugang-karte h1 { font-size: 26px; font-weight: 600; margin: 20px 0 12px; color: var(--text); }
+.zugang-text { font-size: 16px; line-height: 1.55; color: var(--text-gedaempft); margin: 0 0 14px; }
+/* Neben- und Warntexte: mindestens 14 px und in voller Textfarbe (Design-Regel Nebentext). */
+/* 15 statt 14 px: grau und klein wirkten diese Erklaerungen fuer Neulinge zu klein (anfaenger-pruefer vor Abnahme 2). */
+.zugang-text.klein { font-size: 15px; color: var(--text); }
+/* Ort des Log-Ordners im Assistenten: direkt unter der Zeile, klein, langer Pfad bricht ueberall um. */
+.zugang-text.mit-pfad { margin-bottom: 2px; }
+.zugang-text.assistent-pfad { font-size: 14px; overflow-wrap: anywhere; }
+.zugang-karte .knopf { font-size: 16px; padding: 12px 22px; }
+.zugang-knoepfe { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+.zugang-karte > .knopf.akzent { margin: 6px 0 14px; }
+.zugang-meldung {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--gelb);
+  border-radius: var(--radius-klein);
+  background: var(--gelb-bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.5;
+}
+/* Sperrfenster: Grund und Ende als zwei kurze Zeilen im Kasten. */
+.zugang-sperre-fakten p { margin: 0; }
+.zugang-sperre-fakten p + p { margin-top: 6px; }
+.zugang-code {
+  margin: 8px 0 18px;
+  padding: 18px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--input);
+  color: var(--akzent-hell);
+  font-family: var(--schrift-mono);
+  font-size: 46px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-align: center;
+}
+.zugang-schritte { margin: 0 0 14px; padding-left: 22px; color: var(--text); font-size: 15px; line-height: 1.7; }
+.zugang-warnung { margin: 0 0 14px; padding-left: 12px; border-left: 3px solid var(--rot); color: var(--text); font-size: 15px; line-height: 1.5; }
+.zugang-warten { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; color: var(--text); font-size: 15px; }
+.zugang-warten::before, .zugang-lader {
+  content: "";
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--spur);
+  border-top-color: var(--akzent-hell);
+  border-radius: 50%;
+  animation: zugang-drehen 0.9s linear infinite;
+}
+.zugang-lader { width: 28px; height: 28px; margin: 8px 0 4px; }
+/* Kleine Bildschirme (1024x768): die Pruefcode-Karte muss samt Knopf ohne Scrollen hineinpassen. */
+@media (max-height: 720px) {
+  .zugang-overlay { padding: 12px; }
+  .zugang-karte { padding: 20px 28px; }
+  .zugang-karte h1 { font-size: 23px; margin: 12px 0 8px; }
+  .zugang-text { margin-bottom: 10px; }
+  .zugang-code { font-size: 36px; padding: 8px 10px; margin: 4px 0 12px; }
+  .zugang-schritte { line-height: 1.55; margin-bottom: 10px; }
+  .zugang-warnung { margin-bottom: 10px; }
+  .zugang-knoepfe { margin-top: 12px; }
+}
+@keyframes zugang-drehen { to { transform: rotate(360deg); } }
+/* "Kurz zum Datenschutz" (teile/datenschutz_kurz.js): die zwei Antworten sind gleich, gleiche Klasse und Groesse,
+   keine hervorgehoben. */
+.zugang-karte h1:focus { outline: none; } /* nur Startpunkt fuer die Tastatur, kein Bedienelement */
+.kurz-frage { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+.kurz-frage h2 { margin: 0 0 6px; font-size: 18px; font-weight: 600; color: var(--text); }
+/* Raster mit zwei gleichen Spalten: beide Knoepfe so breit wie der laengere, keiner bricht um. */
+.kurz-wahl { display: grid; grid-template-columns: 1fr 1fr; }
+.kurz-wahl .knopf { width: 100%; white-space: nowrap; text-align: center; justify-content: center; }
+.zugang-fuss .kurz-wahl { margin: 0 0 0 auto; }
+.assistent-karte .zugang-fuss .kurz-wahl .knopf { font-size: 16px; padding: 10px 18px; margin: 0; }
+body.ruhig .zugang-warten::before, body.ruhig .zugang-lader { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .zugang-warten::before, .zugang-lader { animation: none; }
+}
+
+/* Kopfzeile rechts: Live-Verbindung (Punkt und Wort), offline, Name */
+.kopf-zugang { display: flex; align-items: center; gap: 12px; }
+.live-status { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text-gedaempft); }
+.live-punkt { width: 9px; height: 9px; border-radius: 50%; background: var(--label); }
+.live-status.an .live-punkt { background: var(--gruen); box-shadow: 0 0 0 3px var(--gruen-bg); }
+/* Wird es eng (kleines Fenster, Auswertung laeuft), gibt nur die Gildenwahl nach, kein Knopf bricht um. */
+.kopf:has(.kopf-gilde-wahl), .kopf:has(.kopf-gilde-wahl) :is(.rechts, .kopf-zugang, .kopf-gilde-wahl) { min-width: 0; }
+@media (max-width: 1120px) { .kopf:has(.kopf-gilde-wahl) :is(.sub, .kopf-gilde-label) { display: none; } }
+/* Gildenwahl (nur mit mindestens zwei Gilden): Wort "Gilde" und Auswahl in der Groesse der Pills daneben */
+.kopf-gilde-wahl { display: inline-flex; align-items: center; gap: 8px; }
+.kopf-gilde-label { font-size: 14px; color: var(--text-gedaempft); }
+.kopf-gilde {
+  font-family: var(--schrift); font-size: 14px; color: var(--text);
+  background: var(--input); border: 1px solid var(--border); border-radius: var(--radius-klein);
+  padding: 6px 10px; min-width: 90px; max-width: 220px; text-overflow: ellipsis;
+}
+.kopf-gilde:focus { border-color: var(--akzent); outline: none; }
+/* Glocke (teile/glocke.js): Knopf mit Abzeichen der ungelesenen, Liste klappt darunter auf. */
+.glocke { position: relative; display: inline-flex; }
+.glocke-knopf {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-width: 34px; height: 34px; padding: 0 8px; cursor: pointer; color: var(--text-gedaempft);
+  background: var(--input); border: 1px solid var(--border); border-radius: var(--radius-klein);
+}
+.glocke-knopf svg { width: 18px; height: 18px; }
+.glocke-knopf:hover, .glocke-knopf[aria-expanded="true"] { color: var(--text); border-color: var(--border-strong); }
+.glocke-knopf:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }
+.glocke-zahl[hidden] { display: none; }
+.glocke-feld {
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 50; width: 380px; max-height: 70vh; overflow: auto;
+  padding: 14px; background: var(--panel); border: 1px solid var(--border-strong); border-radius: var(--radius);
+  box-shadow: 0 12px 32px var(--akzent-glow);
+}
+.glocke-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.glocke-eintrag { border-radius: var(--radius-klein); padding: 8px 10px; background: var(--input); }
+.glocke-eintrag.neu { box-shadow: inset 3px 0 0 var(--akzent-hell); }
+.glocke-kopf { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.glocke-art { font-weight: 600; font-size: 14px; }
+.glocke-zeit { margin-left: auto; }
+.glocke-text { margin: 4px 0 0; font-size: 14px; overflow-wrap: anywhere; }
+.glocke-ziel { all: unset; display: block; width: 100%; cursor: pointer; }
+.glocke-ziel:hover .glocke-text { color: var(--akzent-hell); }
+.glocke-ziel:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }
+
+/* ---------- Datenschutz (teile/datenschutz.js): Seite, Login-Overlay, Seitenleiste ---------- */
+/* Drei Links passen nicht in eine Zeile der Seitenleiste: umbrechen statt abschneiden. */
+.sidebar-links { display: flex; flex-wrap: wrap; gap: 2px; margin: 0 10px 12px; }
+.sidebar-link {
+  margin: 0;
+  padding: 6px 10px;
+  border: none;
+  border-radius: var(--radius-klein);
+  background: transparent;
+  color: var(--text-gedaempft);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.sidebar-link:hover { color: var(--text); background: var(--panel-hover); }
+.sidebar-link:focus-visible { outline: 2px solid var(--akzent-hell); outline-offset: 2px; }
+/* Eingeklappte Seitenleiste: die Links passen nicht neben die Symbole. Ein "§" unten oeffnet sie als Liste rechts
+   neben der Leiste (coach.js), damit Datenschutz und Impressum immer erreichbar sind. */
+.sidebar-recht { display: none; }
+body.nav-zu .sidebar-recht[aria-expanded="true"] { background: var(--panel); color: var(--text); }
+body.nav-zu .sidebar-recht { display: flex; margin: auto 0 0; font-size: 19px; font-weight: 600; color: var(--text-gedaempft); }
+body.nav-zu .sidebar-links { display: none; }
+body.nav-zu .sidebar-links.offen {
+  display: flex; flex-direction: column; flex-wrap: nowrap; position: fixed; z-index: 1000; margin: 0; padding: 6px;
+  border: 1px solid var(--border-strong); border-radius: var(--radius-klein); background: var(--panel-schwebend);
+  box-shadow: var(--schatten-schwebend);
+}
+.zugang-fuss { display: flex; justify-content: flex-end; margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--border); }
+.zugang-fuss:empty { display: none; }
+.zugang-fuss .knopf { font-size: 14px; padding: 8px 14px; }
+/* Der Hinweis ist lang: im Overlay wird die Karte breiter und der Text scrollt in ihr. */
+.zugang-karte:has(.zugang-datenschutz) { width: min(860px, 100%); }
+.zugang-datenschutz {
+  max-height: calc(100vh - 310px);
+  min-height: 200px;
+  overflow-y: scroll; /* immer sichtbare Leiste: der Text geht unten weiter */
+  padding-right: 10px;
+  scrollbar-color: var(--border-strong) transparent;
+}
+.zugang-datenschutz:focus-visible { outline: 2px solid var(--akzent-hell); outline-offset: 4px; }
+.zugang-haken { display: flex; align-items: center; gap: 12px; margin: 4px 0 8px; color: var(--text); font-size: 16px; cursor: pointer; }
+.zugang-sperre { margin: 4px 0 var(--abstand-zeilen) 38px; color: var(--text); font-size: 14px; }
+.zugang-sperre[hidden] { display: none; }
+.zugang-haken-grund { display: block; margin-top: 2px; color: var(--text-gedaempft); font-size: 14px; }
+.zugang-haken input { width: 20px; height: 20px; accent-color: var(--akzent); cursor: pointer; }
+/* Knopf im Satz, sieht aus wie ein Link (z. B. "Datenschutz lesen") */
+.text-link { padding: 0; border: 0; background: none; color: var(--akzent-hell); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.text-link:hover { color: var(--text); }
+.text-link:focus-visible { outline: 2px solid var(--akzent-hell); outline-offset: 2px; border-radius: 3px; }
+
+.datenschutz, .zugang-datenschutz { color: var(--text-gedaempft); font-size: 15px; line-height: 1.6; max-width: 980px; }
+.datenschutz-stand { margin: 0 0 12px; font-size: 14px; color: var(--label); }
+.datenschutz-rest { margin: 12px 0 4px; color: var(--text); font-size: 15px; font-weight: 600; }
+.datenschutz-kurz { margin: 0 0 18px; padding: 14px 18px; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--input); }
+.datenschutz-kurz ul { margin: 8px 0 0; padding-left: 20px; color: var(--text); }
+.datenschutz-kurz li + li { margin-top: 6px; }
+.datenschutz-abschnitt { margin-top: 18px; }
+.datenschutz-abschnitt h2 { margin: 0 0 6px; color: var(--text); font-size: 17px; font-weight: 600; }
+.datenschutz-abschnitt p { margin: 0 0 8px; }
+.datenschutz-abschnitt ul { margin: 0; padding-left: 20px; }
+.datenschutz-abschnitt li + li { margin-top: 6px; }
+/* Widerspruch muss nach Art. 21 Abs. 4 DSGVO getrennt und hervorgehoben stehen. */
+.datenschutz-abschnitt.hervor { padding: 12px 16px; border-left: 3px solid var(--akzent); border-radius: var(--radius-klein); background: var(--akzent-flaeche); }
+.datenschutz-abschnitt.hervor p { color: var(--text); }
+.datenschutz-tabelle td { vertical-align: top; color: var(--text-gedaempft); font-size: 15px; }
+.datenschutz-tabelle td:first-child { color: var(--text); min-width: 220px; }
+/* Nummer verbindet Haupttabelle und "Rechtliches im Detail"; die Spalte daneben traegt dann den Namen. */
+.datenschutz-tabelle td.nr { min-width: 0; width: 2.5em; color: var(--text-gedaempft); }
+.datenschutz-tabelle td.nr + td { color: var(--text); min-width: 200px; }
+/* Im Overlay ist der Text schmaler (617 px): sonst ragte der Kopf "Wie lange" aus der Tabelle. Die laengsten
+   Woerter ("Nutzungsbedingungen") geben die Breite vor, darum kleinere Schrift statt Umbruch im Wort. */
+.zugang-datenschutz .datenschutz-tabelle td.nr + td { min-width: 100px; }
+.zugang-datenschutz .datenschutz-tabelle :is(th, td) { padding-left: 4px; padding-right: 4px; font-size: 14px; }
+
+/* ---------- Mein Konto und Mitglied-Detail (teile/mitglied.js) ---------- */
+.steckbrief { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px 22px; }
+.steckbrief-feld .label { margin-bottom: 4px; }
+.steckbrief-feld .wert { color: var(--text); font-size: 15px; line-height: 1.45; overflow-wrap: anywhere; }
+.einrichtung-kopf { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.einrichtung-kopf .knopf { margin-left: auto; }
+.einrichtung-liste { display: grid; gap: 2px; }
+.einrichtung-punkt { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; align-items: start; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.einrichtung-punkt:last-child { border-bottom: none; }
+.einrichtung-punkt .pill { justify-self: start; }
+/* Im Assistenten steht der Knopf neben dem Punkt statt darunter: spart im kleinen Fenster (960x570) die Zeile, die ihn
+   am unteren Rand halb abschnitt. */
+.assistent-pruefung .einrichtung-punkt > :has(> .einrichtung-aktion) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; align-items: center; }
+.assistent-pruefung .einrichtung-aktion { grid-area: 1 / 2 / span 3; margin-top: 0; }
+.einrichtung-bereich { font-size: 14px; color: var(--label); text-transform: uppercase; letter-spacing: 0.06em; }
+.einrichtung-titel { color: var(--text); font-size: 15px; font-weight: 600; }
+.einrichtung-beheben { margin-top: 6px; color: var(--text); font-size: 14px; line-height: 1.5; }
+.einrichtung-punkt.rot .einrichtung-beheben { border-left: 3px solid var(--rot); padding-left: 10px; }
+.einrichtung-punkt.gelb .einrichtung-beheben { border-left: 3px solid var(--gelb); padding-left: 10px; }
+.zeitleiste { margin: 10px 0 12px; padding: 0; list-style: none; }
+.zeitleiste li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 15px; color: var(--text); }
+.zeitleiste li:last-child { border-bottom: none; }
+.zeitleiste-zeit { color: var(--text-gedaempft); font-size: 14px; }
+/* Mein Konto: unter der Tabelle "Was an den Server geht" die Liste "Nie", daneben die Freigaben, je eine Zeile mit
+   Zustand, Text und Knopf. */
+.gemeldet-nie { display: flex; align-items: flex-start; gap: 12px; margin-top: 14px; }
+.gemeldet-nie strong { white-space: nowrap; color: var(--text); font-size: 14px; line-height: 1.5; }
+.gemeldet-nie ul { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 2px 0 0; padding: 0; list-style: none; color: var(--text-gedaempft); font-size: 14px; line-height: 1.5; }
+/* Zustimmungstext vor dem Einschalten: ruhig, keine Warnfarbe (es ist eine Wahl, keine Gefahr). */
+.freigabe-zustimmung p { margin: 0; }
+.freigabe-zustimmung ul { margin: 4px 0 6px; padding-left: 20px; }
+.freigabe-zustimmung { flex-basis: 100%; margin: 8px 0 4px; padding-left: 12px; border-left: 3px solid var(--akzent); color: var(--text); font-size: 15px; line-height: 1.5; }
+.freigabe + .freigabe { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+.freigabe-kopf { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+.freigabe .knoepfe { margin-top: 8px; }
+.konto-warnung { flex-basis: 100%; margin: 0 0 6px; padding-left: 12px; border-left: 3px solid var(--rot); color: var(--text); font-size: 15px; line-height: 1.5; }
+.knopf.gefahr { border-color: color-mix(in srgb, var(--rot) 55%, transparent); color: var(--rot); }
+.knopf.gefahr:hover { background: var(--rot-bg); }
+.knopf.akzent.gefahr { background: var(--rot-bg); color: var(--text); }
+
+/* ---------- Leitstand (seiten/admin.js) ---------- */
+.mitglieder-gitter { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; margin-top: 14px; }
+.mitglieder-gitter > .leer { grid-column: 1 / -1; }
+.mitglied-karte {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-kachel);
+  background: var(--karte-stufe);
+  cursor: pointer;
+}
+.mitglied-karte:hover { background: var(--flaeche-leicht-hover); border-color: var(--hover-rand); }
+.mitglied-karte:focus-visible { outline: 2px solid var(--akzent-hell); outline-offset: 2px; }
+.mitglied-karte .pillen { margin: 0; align-items: center; }
+.mk-kopf { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.mk-name { overflow: hidden; color: var(--text); font-size: 17px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.mitglied-karte:hover .mk-name { color: var(--akzent-hell); }
+.mk-zeilen { display: grid; gap: 4px; font-size: 14px; color: var(--text); }
+.mk-zeilen .label { display: inline-block; min-width: 110px; margin-right: 8px; }
+.mitglied-karte .knoepfe { align-items: center; margin-top: 4px; }
+/* Pfeil unten rechts: die ganze Karte oeffnet die Details */
+.mk-fuss { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 2px; }
+.mk-details { margin-left: auto; color: var(--text-gedaempft); font-size: 14px; white-space: nowrap; }
+.mitglied-karte:hover .mk-details { color: var(--akzent-hell); }
+.ls-gruppe { display: flex; align-items: baseline; gap: 12px; margin: 22px 0 0; }
+.ls-gruppe h2 { margin: 0; color: var(--text); font-size: 18px; font-weight: 600; }
+.ls-gruppe .klein { color: var(--text-gedaempft); }
+.ls-raidbeginn { display: flex; gap: 10px; align-items: center; }
+.ls-raidbeginn .knopf { height: 46px; }
+.ls-gilden { margin: 0; color: var(--text-gedaempft); max-width: 40ch; overflow-wrap: anywhere; }
+.gl-ueber { margin: 18px 0 8px; font-size: 16px; font-weight: 600; color: var(--text); }
+.gl-zeile { display: flex; align-items: center; gap: 16px; padding: 10px 0; border-top: 1px solid var(--border); }
+.gl-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.gl-gilde { border-top: 1px solid var(--border); padding: 10px 0; }
+.gl-kopf { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; cursor: pointer; list-style: none; padding: 4px 0; }
+.gl-kopf::-webkit-details-marker { display: none; }
+.gl-kopf::before { content: "▸"; color: var(--text-gedaempft); }
+.gl-gilde[open] > .gl-kopf::before { transform: rotate(90deg); }
+.gl-name { overflow-wrap: anywhere; }
+.gl-gilde .knoepfe { margin: 8px 0; }
+.gl-tabelle { margin-top: 8px; }
+.gl-erledigt { margin: 10px 0 0; color: var(--gruen); }
+/* Ohne Gilde (teile/ohne_gilde.js): Leitsatz, Angebote, "Meine Gilde anmelden", Schalter im Leitstand. */
+.og-leitsatz { margin: 0 0 8px; font-size: 16px; font-weight: 600; line-height: 1.45; color: var(--akzent-hell); }
+.og-wartet { margin: 10px 0 0; color: var(--gelb); }
+.og-angebot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 10px 0; border-top: 1px solid var(--border); }
+.og-angebot p { margin: 0; flex: 1 1 18ch; }
+.og-anmelden { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+.og-anmelden p { margin: 0 0 6px; }
+.og-anmelden.allein { margin-top: 0; padding-top: 0; border-top: 0; }
+.og-rueckmeldung:empty { display: none; }
+.og-schalter { margin: 10px 0 4px; }
+.sperr-formular { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+
+/* ---------- Einfuehrungs-Assistent (assistent.js) ---------- */
+/* Kopf und Fusszeile bleiben stehen, nur der Inhalt dazwischen scrollt: "Weiter" ist immer zu sehen. */
+.zugang-karte.assistent-karte { display: flex; flex-direction: column; width: min(720px, 100%); max-height: calc(100vh - 48px); }
+/* Sichtbare Leiste, wenn der Inhalt weitergeht: die feste Fusszeile sieht sonst wie das Ende aus. */
+.assistent-inhalt { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: 8px; scrollbar-gutter: stable; scrollbar-color: var(--akzent) var(--spur); }
+.assistent-inhalt > * { flex-shrink: 0; }
+.assistent-inhalt > .zugang-datenschutz { flex: 1 1 auto; max-height: none; min-height: 120px; }
+.assistent-inhalt > .zugang-knoepfe { align-self: flex-start; }
+.assistent-kopf { display: flex; align-items: center; gap: 14px; margin-left: auto; font-weight: 400; }
+.assistent-schritt { color: var(--text-gedaempft); font-size: 14px; }
+.assistent-punkte { display: flex; gap: 6px; }
+.assistent-punkte span { width: 22px; height: 4px; border-radius: 2px; background: var(--spur); }
+.assistent-punkte span.an { background: var(--verlauf); }
+.zugang-fuss .knopf + .knopf { margin-left: 8px; }
+.assistent-karte .zugang-fuss { align-items: center; }
+.assistent-karte .zugang-fuss .knopf:first-child:not(:only-child) { margin-right: auto; }
+.assistent-karte .zugang-fuss .knopf.assistent-weiter { font-size: 16px; padding: 10px 22px; }
+.zugang-unter { margin: 14px 0 4px; color: var(--text); font-size: 16px; font-weight: 600; }
+/* Ueberschrift mit Knopf in einer Zeile ("2. arcdps richtig einstellen ... Neu pruefen"): spart im kleinen Fenster eine Zeile. */
+.assistent-abschnitt { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 14px 0 4px; }
+.assistent-abschnitt .zugang-unter { margin: 0; }
+/* Unten geht es weiter: Rand blendet aus, darunter steht, was kommt (assistent.js rollHinweis). */
+.assistent-inhalt.rollt { mask-image: linear-gradient(180deg, #000 calc(100% - 36px), rgba(0, 0, 0, 0.25)); }
+.assistent-weiter-unten { flex: 1 1 auto; min-width: 0; margin: 0 12px 0 0; overflow: hidden; color: var(--text); font-size: 14px; white-space: nowrap; text-overflow: ellipsis; }
+.assistent-karte .zugang-fuss .knopf:first-child:not(:only-child) + .assistent-weiter-unten { margin-left: 4px; }
+.assistent-weiter-unten::before { content: "\2193  "; color: var(--akzent-hell); }
+.assistent-weiter-unten[hidden] { display: none; }
+.assistent-bild { display: flex; align-items: stretch; gap: 10px; margin: 4px 0 18px; }
+.assistent-kasten { flex: 1; display: grid; justify-items: center; align-content: start; gap: 8px; padding: 14px 10px; border: 1px solid var(--border-strong); border-radius: var(--radius-kachel); background: var(--karte-stufe); color: var(--text); font-size: 15px; text-align: center; line-height: 1.35; }
+.assistent-symbol { color: var(--marke); }
+.assistent-symbol svg { width: 34px; height: 34px; }
+.assistent-pfeil { align-self: center; color: var(--akzent-hell); font-size: 22px; }
+.assistent-pruefung { margin: 4px 0 12px; }
+.assistent-pruefung .einrichtung-liste { margin-top: 10px; }
+.assistent-sprache { margin: 0 0 12px; }
+.assistent-sprache .chip { font: inherit; font-size: 14px; }
+.assistent-sprache .zugang-meldung:empty { display: none; }
+.assistent-beispiel { display: grid; gap: 12px; margin: 4px 0 12px; padding: 14px 16px; border: 1px dashed var(--border-strong); border-radius: var(--radius-kachel); background: var(--karte-stufe); }
+.assistent-wert-kopf { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; color: var(--text); font-size: 15px; }
+.assistent-wert-kopf strong { color: var(--akzent-hell); font-size: 22px; }
+.assistent-wert .klein { margin: 2px 0 0; }
+.assistent-saetze { margin: 0 0 12px; padding-left: 20px; color: var(--text); font-size: 16px; line-height: 1.6; }
+.assistent-saetze li + li { margin-top: 6px; }
+
+/* ---------- arcdps einrichten (teile/arcdps.js), im Assistenten und in den Einstellungen ---------- */
+.arcdps .zugang-knoepfe { margin-top: 14px; }
+.arcdps-stand:not(:empty) { margin: 0 0 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+/* Wen die App fragt, als eigene Zeile unter der Karte. */
+.arcdps-quelle { margin: 12px 0 0; }
+/* "Es klappt nicht?" eingeklappt unter dem Hauptweg. */
+.arcdps-klappt-nicht { margin-top: 12px; font-size: 15px; }
+.arcdps-klappt-nicht > summary { cursor: pointer; color: var(--text-gedaempft); }
+.arcdps-klappt-nicht[open] > summary { margin-bottom: 6px; }
+.arcdps-klappt-nicht .zugang-knoepfe { margin-top: 8px; }
+.arcdps-meldung { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.arcdps-meldung.gut { border-left-color: var(--gruen); background: var(--gruen-bg); }
+.arcdps-code { margin-bottom: 4px; }
+.arcdps-logs { margin: 4px 0 8px; }
+.arcdps-liste { margin: 0 0 10px; padding-left: 22px; color: var(--text); font-size: 15px; line-height: 1.45; }
+.arcdps-liste li + li { margin-top: 2px; }
+/* Hinweise und "Bevor du klickst": gelber Kasten mit "!". */
+.arcdps-hinweis, .arcdps-vorher { margin: 10px 0; padding: 10px 14px; border-left: 3px solid var(--gelb); border-radius: var(--radius-klein); background: var(--gelb-bg); color: var(--text); font-size: 15px; line-height: 1.45; }
+.arcdps-hinweis { display: flex; gap: 10px; }
+.arcdps-hinweis-zeichen { color: var(--gelb); font-weight: 700; }
+.arcdps-vorher strong { color: var(--gelb); }
+.arcdps-vorher p { margin: 4px 0 0; }
+.arcdps-auswahl-titel { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.arcdps-schrittliste { margin: 0 0 10px; padding: 0; list-style: none; font-size: 15px; }
+.arcdps-schrittliste li { display: flex; align-items: center; gap: 8px; }
+.arcdps-schrittliste li.fertig { color: var(--gruen); }
+.arcdps-schrittliste li.offen { color: var(--text); font-weight: 600; }
+.arcdps-zurueck { margin-top: var(--abstand-kacheln); padding-top: var(--abstand-zeilen); border-top: 1px solid var(--border); color: var(--text); font-size: 15px; }
+.arcdps-zurueck-zeile { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.arcdps-zurueck-zeile + .arcdps-zurueck-zeile { margin-top: var(--abstand-zeilen); }
+.arcdps-zurueck-zeile > span { flex: 1 1 260px; }
+/* Gesperrte Knoepfe deutlich ausgegraut, waehrend die Einrichtung laeuft. */
+.arcdps .knopf:disabled, .zugang-fuss .knopf:disabled { opacity: 0.45; }
+.assistent-arcdps { white-space: nowrap; }
+/* Ein zweitrangiges "Weiter" ("Ueberspringen", "Ohne Log-Speicherung weiter") ist so klein wie die anderen
+   Knoepfe: so passt die Fusszeile auch im kleinen Fenster in eine Zeile. */
+.assistent-karte .zugang-fuss .knopf.assistent-weiter:not(.akzent) { font-size: 14px; padding: 8px 14px; }
+/* Die Phasen untereinander: nebeneinander brach die Liste um, und "Einrichten" stand allein. */
+.arcdps-schritte { display: grid; gap: 4px; margin: 6px 0 14px; padding: 0; list-style: none; color: var(--text-gedaempft); font-size: 15px; }
+.arcdps-schritte li { display: flex; align-items: center; gap: 6px; }
+.arcdps-schritte li.fertig { color: var(--gruen); }
+.arcdps-schritte li.jetzt { color: var(--text); font-weight: 600; }
+.arcdps-haken { width: 16px; text-align: center; }
+.arcdps-spur { margin: 0 0 8px; }
+.arcdps-spur .fortschritt-fuellung { width: 2%; transition: width 0.4s ease; }
+body.ruhig .arcdps-spur .fortschritt-fuellung { transition: none; }
+@media (prefers-reduced-motion: reduce) { .arcdps-spur .fortschritt-fuellung { transition: none; } }
+.einrichtung-aktion { margin-top: 8px; }
+
+/* Auswahl mit Optionsfeldern (alte Logs) */
+.auswahl-gruppe { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 6px; }
+.auswahl { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-klein); background: var(--input); color: var(--text); font-size: 15px; cursor: pointer; }
+.auswahl:has(input:checked) { border-color: var(--akzent-hell); background: var(--akzent-flaeche); }
+.auswahl input { width: 18px; height: 18px; margin: 0; accent-color: var(--akzent); cursor: pointer; }
+.auswahl:focus-within { outline: 2px solid var(--akzent-hell); outline-offset: 2px; }
+
+/* ---------- Einstellungen (seiten/einstellungen.js) ---------- */
+.einst-wert { margin: 0 0 4px; color: var(--text); font-size: 16px; }
+.einst-meldung { min-height: 1.2em; margin: 8px 0 0; color: var(--gruen); font-size: 14px; }
+.einst-meldung:empty { display: none; }
+.einst-abschnitt { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+.einst-unter { color: var(--text); font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+.einst-lizenztext { max-height: 260px; overflow: auto; margin: 12px 0 0; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-klein); background: var(--input); color: var(--text-gedaempft); font-size: 14px; white-space: pre-wrap; }
+@media (max-height: 720px) {
+  .zugang-karte.assistent-karte { max-height: calc(100vh - 24px); }
+  .assistent-karte .zugang-fuss { margin-top: 10px; padding-top: 8px; }
+  /* Das Schaubild ueber "arcdps einrichten" nahm 118 von 374 px des Rollbereichs (960x570); ein Symbol neben dem
+     Text halbiert das. */
+  .assistent-bild { margin-bottom: 10px; }
+  .assistent-abschnitt { margin-top: 6px; }
+  .assistent-pruefung .einrichtung-kopf { margin-bottom: 6px; }
+  .assistent-kasten { grid-auto-flow: column; justify-content: center; align-items: center; gap: 10px; padding: 8px 10px; }
+  .assistent-symbol :is(svg, img) { display: block; width: 24px; height: 24px; }
+}
+
+/* Logo oben links (index.html): feste Groesse, damit nichts springt, bevor das Bild geladen ist. */
+.kopf .marke-logo { display: block; width: 34px; height: 34px; }
+
+/* Lange Saetze in einer Pill (roter Hinweis der Auswertung) brechen um, statt die Seite quer rollen zu lassen
+   (1024x768). */
+.huelle .pill.lang { white-space: normal; border-radius: var(--radius); line-height: 1.45; }
+
+/* Lange Reiternamen brechen um, statt die Tastenziffer abzuschneiden. */
+.nav-punkt .name { min-width: 0; overflow-wrap: anywhere; }
+
+/* Rechte Spalte "Hilfe holen" (eigene Fragen, Diagnose) und Vorschau der Diagnose. */
+.stapel { display: grid; gap: var(--abstand-kacheln); align-content: start; min-width: 0; }
+.diagnose-vorschau { max-height: 260px; overflow: auto; margin: 12px 0; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-klein); background: var(--input); color: var(--text-gedaempft); font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Squad im Kampf: Trennlinie und "Gruppe n" vor jeder Gruppe, nur solange keine andere Spalte sortiert ist. */
+.kampf-squad:not(:has(th[aria-sort="ascending"], th[aria-sort="descending"])) tr.gruppe-start:not(:first-child) > td {
+  border-top: 2px solid var(--border-strong);
+}
+.kampf-squad:not(:has(th[aria-sort="ascending"], th[aria-sort="descending"])) tr.gruppe-start > td[data-gruppe-titel]::before {
+  content: attr(data-gruppe-titel);
+  display: block;
+  margin: 6px 0 4px;
+  color: var(--text-gedaempft);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Seitenleiste in Gruppen: oben der Raid-Ablauf, abgesetzt darunter Addons, Einstellungen, Mein Konto, ganz unten
+   Admin; eine Haarlinie trennt sie. kern setzt data-seite an jeden Reiter. */
+.nav-punkt { position: relative; }
+.nav-punkt:is([data-seite="addons"], :not([data-seite="addons"]) + [data-seite="einstellungen"], [data-seite="admin"]) {
+  margin-top: 17px;
+}
+.nav-punkt:is([data-seite="addons"], :not([data-seite="addons"]) + [data-seite="einstellungen"], [data-seite="admin"])::before {
+  content: "";
+  position: absolute;
+  inset: -10px 8px auto;
+  border-top: 1px solid var(--border);
+}
+/* Mein Charakter: Auswahlkarte und Kachelreihe darunter lagen ohne Abstand aneinander. */
+.ch-steuer + .ch-teil { margin-top: var(--abstand-kacheln); }
+/* ---------- Gilde verwalten (seiten/gilde.js, teile/rechte.js; auch im Admin-Reiter) ---------- */
+.gilde-regeln { margin: 8px 0 16px; padding-left: 22px; display: grid; gap: 6px; }
+.gilde-regeln-teil { margin: 14px 0 0; font-size: 1rem; }
+.gilde-rolle, .gilde-tabelle select {
+  font-family: var(--schrift); font-size: 14px; color: var(--text);
+  background: var(--input); border: 1px solid var(--border); border-radius: var(--radius-klein); padding: 6px 10px;
+}
+.gilde-rolle:focus { border-color: var(--akzent); outline: none; }
+.gilde-tabelle td { vertical-align: middle; }
+.gilde-tabelle td .pill { margin-left: 6px; }
+.gilde-aktionen { display: flex; flex-wrap: wrap; gap: 8px; }
+.gilde-aktionen .knopf, .gilde-tabelle .knopf { padding: 6px 12px; font-size: 14px; }
+.gilde-pausen { display: flex; flex-wrap: wrap; gap: 6px; }
+.gilde-pausen .pill { margin-left: 0; }
+.gilde-rechte-zeile > td { background: var(--panel-hover); }
+.gilde-rechte { display: grid; gap: 10px; padding: 6px 4px; }
+.gilde-recht { display: grid; grid-template-columns: minmax(220px, auto) 1fr; gap: 4px 16px; align-items: baseline; }
+.gilde-recht .zugang-haken { margin: 0; }
+.gilde-pause-form { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; padding: 10px 0 4px; }
+.gilde-pause-form .feld input { width: 220px; }
+.gilde-pause-form p { flex-basis: 100%; margin: 0; }
+.gilde-rueckfrage { flex-basis: 100%; }
+.gl-nachricht-zeile { margin-top: 12px; align-items: flex-end; }
+.gl-nachricht-zeile .feld { flex: 1 1 360px; }
+.gl-nachricht-zeile input { width: 100%; }
+/* Raid-Termine (seiten/gilde.js): Felder mit Abstand, Auswahl nicht ueber die ganze breite Karte,
+   Discord-Rollen als Haken in Spalten, lange Listen rollen in sich. */
+.gilde-termine .feld, .gilde-termin-feld { margin: 0 0 12px; }
+.gilde-termine .feld select { max-width: 520px; }
+.gilde-termin-feld { display: flex; flex-direction: column; padding: 0; border: 0; min-width: 0; }
+.gilde-termin-rollen {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0 16px;
+  max-height: 232px; overflow-y: auto; margin: 2px 0 4px;
+}
+.gilde-termin-rollen .zugang-haken { margin: 4px 0; overflow-wrap: anywhere; }
+@media (max-width: 1100px) {
+  .gilde-recht { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,55 @@
+/* Stift des Raid-Leads in der Szene (teile/stift.js). Farben nur ueber Theme-Variablen; gelb, tuerkis und pink
+   sind die drei festen Farben aus konfig/lead_plan.json. Feste Strichbreite in Bildpunkten, egal wie gross die
+   Szene ist. */
+
+/* Mit gewaehltem Werkzeug gehoert jeder Druck dem Strich: Fadenkreuz, kein Touch-Scrollen, und die Szenenteile
+   nehmen keine Zeiger an, damit die Huelle keine Erklaerung oeffnet. */
+.st-aktiv { cursor: crosshair; touch-action: none; }
+.st-aktiv * { pointer-events: none; }
+
+/* Strich beim Zeichnen (stift.js) und fertige Zeichnungen des Plans (plan_zeichnung.js) sehen gleich aus. */
+.st-vorschau,
+.pz-strich {
+  fill: none;
+  stroke-width: 3px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.9;
+  /* Dunkle Kontur unter jedem Strich, damit auch Pink auf hellem Boden und bei Farbschwaeche sichtbar bleibt. Zwei
+     schmale Schatten ergeben einen geschlossenen Rand. */
+  filter: drop-shadow(0 0 1px var(--bg)) drop-shadow(0 0 1px var(--bg));
+}
+.st-gelb { stroke: var(--gelb); }
+.st-tuerkis { stroke: var(--cyan); }
+.st-pink { stroke: var(--marke); }
+
+/* Alle Striche einer gemeldeten Mechanik auf der Meldungen-Seite (PlanZeichnung.vorschau). */
+.pz-vorschau {
+  display: block;
+  background: var(--flaeche-tief);
+  border-radius: 6px;
+}
+.pz-vorschau .pz-strich { opacity: 1; }
+
+/* Striche des Leads: anklickbar (nur der Strich selbst), Entwurf gestrichelt, entfernt grau. */
+.pz-strich[tabindex] { pointer-events: stroke; cursor: pointer; outline: none; }
+.pz-strich.ms-marker-entwurf { stroke-dasharray: 8 5; }
+.pz-strich.pz-entfernt { stroke: var(--label); stroke-dasharray: 4 4; opacity: 0.5; }
+.pz-strich.pz-gewaehlt,
+.pz-strich:focus-visible { stroke-width: 6px; opacity: 1; }
+
+/* Werkzeugleiste in der Stempel-Leiste: Werkzeuge und Farben tragen Woerter, die Farben dazu einen Punkt. */
+.ms-stempel .st-leiste { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; flex-basis: 100%; }
+.ms-stempel .st-leiste .chip { width: auto; padding: 4px 12px; }
+.st-farbe::before { content: ""; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; background: currentColor; }
+.st-farbe.st-gelb { color: var(--gelb); }
+.st-farbe.st-tuerkis { color: var(--cyan); }
+.st-farbe.st-pink { color: var(--marke); }
+.ms-stempel-satz .pill { margin-left: 4px; }
+.ms-stempel-satz .knopf { margin-left: 6px; }
+/* Warum Sofort ruht: eigene Zeile ueber der Bedienhilfe (Marke und Knopf aus kern). */
+.lp-sofort-hinweis { flex-basis: 100%; margin: 0; font-size: 14px; color: var(--text); }
+.lp-sofort-hinweis .pill { margin-right: 4px; }
+.lp-sofort-hinweis .knopf { margin-left: 6px; }
+.lp-uebernehmen-satz, .lp-uebernahme { margin: 4px 0 0; }

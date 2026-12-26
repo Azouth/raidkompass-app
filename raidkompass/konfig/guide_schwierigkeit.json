@@ -1,0 +1,449 @@
+{
+ "_zweck": "Geschaetzte Schwierigkeit 1 (leicht) bis 5 (sehr schwer) je Raid-Boss im Normalmodus fuer die Guide-Kacheln. Werte aus Community-Ranglisten und Guides, je Quelle linear auf 1 bis 5 gebracht, gemittelt und gerundet. Die Seite zeigt sie als 'geschaetzt'; spaeter durch eigene Clear-Raten ersetzbar. punkte null = keine Quelle, die Kachel zeigt dann keine Punkte. Gelesen von guides.schwierigkeit, geprueft von guide_gueltig.schwierigkeit_pruefen.",
+ "stand": "2026-12-13",
+ "_unsicher": "Knapp an der Rundungsgrenze: slothasor, matthias, conjured-amalgamate; aeltere Zahlen: twisted-castle, river-of-souls; wenig unabhaengige Daten: greer, decima, ura.",
+ "quellen": {
+  "Q1": {
+   "titel": "Raid Information – Community Difficulty Scores (Mythic Anorak)",
+   "url": "https://docs.google.com/spreadsheets/d/1nFUXFSWiDItPzZ4Q9gMOlymyu0QKrqmiDYgdolt9me0/edit?usp=sharing",
+   "abruf": "2026-12-13",
+   "art": "statistik"
+  },
+  "Q2": {
+   "titel": "Rate raids in terms of difficulty (GW2 Forums)",
+   "url": "https://en-forum.guildwars2.com/topic/61143-rate-raids-in-terms-of-difficulty/",
+   "abruf": "2026-12-13",
+   "art": "rangliste"
+  },
+  "Q3": {
+   "titel": "Raid Guides - Hardstuck",
+   "url": "https://hardstuck.gg/gw2/guides/raids/",
+   "abruf": "2026-12-13",
+   "art": "guide"
+  },
+  "Q4": {
+   "titel": "The Updated Raids System is Great; Let's Make it Better — Guild Wars 2",
+   "url": "https://mythic-anorak.blogspot.com/2026/03/the-updated-raids-system-is-great-lets.html",
+   "abruf": "2026-12-13",
+   "art": "rangliste"
+  },
+  "Q5": {
+   "titel": "Statues of Grenth Guide - Hardstuck",
+   "url": "https://hardstuck.gg/gw2/guides/w5-hall-of-chains/statues-of-grenth/",
+   "abruf": "2026-12-13",
+   "art": "guide"
+  },
+  "Q6": {
+   "titel": "Guild Wars 2 Twisted Castle Guide",
+   "url": "https://www.phoenixuprising.net/gw2-twisted-castle-guide/",
+   "abruf": "2026-12-13",
+   "art": "guide"
+  },
+  "Q7": {
+   "titel": "River of Souls Guide - Hardstuck",
+   "url": "https://hardstuck.gg/gw2/guides/raids/river-of-souls/",
+   "abruf": "2026-12-13",
+   "art": "guide"
+  },
+  "Q8": {
+   "titel": "Keep Construct Guide - Hardstuck",
+   "url": "https://hardstuck.gg/gw2/guides/w3-stronghold-of-the-faithful/keep-construct/",
+   "abruf": "2026-12-13",
+   "art": "guide"
+  },
+  "Q9": {
+   "titel": "Mursaat Overseer Guide - Hardstuck",
+   "url": "https://hardstuck.gg/gw2/guides/w4-bastion-of-the-penitent/mursaat-overseer/",
+   "abruf": "2026-12-13",
+   "art": "guide"
+  },
+  "Q10": {
+   "titel": "Conjured Amalgamate Guide - Hardstuck",
+   "url": "https://hardstuck.gg/gw2/guides/w6-mythwright-gambit/conjured-amalgamate/",
+   "abruf": "2026-12-13",
+   "art": "guide"
+  },
+  "Q11": {
+   "titel": "Twin Largos Guide - Hardstuck",
+   "url": "https://hardstuck.gg/gw2/guides/w6-mythwright-gambit/twin-largos/",
+   "abruf": "2026-12-13",
+   "art": "guide"
+  },
+  "Q12": {
+   "titel": "Cardinal Adina Guide - Hardstuck",
+   "url": "https://hardstuck.gg/gw2/guides/w7-key-of-ahdashim/adina/",
+   "abruf": "2026-12-13",
+   "art": "guide"
+  },
+  "Q13": {
+   "titel": "Qadim the Peerless Guide - Hardstuck",
+   "url": "https://hardstuck.gg/gw2/guides/w7-key-of-ahdashim/qadim-the-peerless/",
+   "abruf": "2026-12-13",
+   "art": "guide"
+  },
+  "Q14": {
+   "titel": "Deimos Guide - Hardstuck",
+   "url": "https://hardstuck.gg/gw2/guides/w4-bastion-of-the-penitent/deimos/",
+   "abruf": "2026-12-13",
+   "art": "guide"
+  },
+  "Q31": {
+   "titel": "Guild Wars 2 Wiki: Raid (Schwierigkeit je Encounter)",
+   "url": "https://wiki.guildwars2.com/wiki/Raid",
+   "abruf": "2026-12-22",
+   "art": "rangliste"
+  }
+ },
+ "bosse": {
+  "vale-guardian": {
+   "punkte": 2,
+   "quelle": [
+    "Q1",
+    "Q2"
+   ],
+   "beleg": "Q1 3.74→2.179, Q2 [4,3.167]→2.383, Q2 “good first timer boss”. Mean 2.281→2."
+  },
+  "gorseval": {
+   "punkte": 2,
+   "quelle": [
+    "Q1",
+    "Q2",
+    "Q3"
+   ],
+   "beleg": "Q1 3.04→1.462, Q2 [3,2.25]→1.815, Q3 “relatively straightforward”→2. Mean 1.759→2."
+  },
+  "sabetha": {
+   "punkte": 3,
+   "quelle": [
+    "Q1",
+    "Q2",
+    "Q3"
+   ],
+   "beleg": "Q1 4.53→2.990, Q2 [4,3.5]→2.481, Q3 “requires solid awareness”. Mean 2.736→3."
+  },
+  "slothasor": {
+   "punkte": 4,
+   "quelle": [
+    "Q1",
+    "Q2",
+    "Q4"
+   ],
+   "beleg": "Q1 5.01→3.482, Q2 [6,3.5]→3.074, Q4 “quite tough for new players”→4. Mean 3.519→4."
+  },
+  "bandit-trio": {
+   "punkte": 1,
+   "quelle": [
+    "Q1",
+    "Q2"
+   ],
+   "beleg": "Q1 2.59→1.000, Q2 [4,2]→2.037, Q2 Beitrag “very easy encounter”→1. Mean 1.346→1."
+  },
+  "matthias": {
+   "punkte": 4,
+   "quelle": [
+    "Q1",
+    "Q2"
+   ],
+   "beleg": "Q1 4.57→3.031, Q2 [6,5]→3.519, Q2 Beitrag “a hard one”→4. Mean 3.516→4."
+  },
+  "escort": {
+   "punkte": 1,
+   "quelle": [
+    "Q1",
+    "Q2"
+   ],
+   "beleg": "Q1 3.60→2.036, Q2 [2,0.5]→1.000, Q2 Beitrag “the easiest Raid encounter”→1. Mean 1.345→1."
+  },
+  "keep-construct": {
+   "punkte": 2,
+   "quelle": [
+    "Q1",
+    "Q2",
+    "Q8"
+   ],
+   "beleg": "Q1 3.67→2.108, Q2 [4,4]→2.630, Q8 “tanking is straightforward”. Mean 2.369→2."
+  },
+  "twisted-castle": {
+   "punkte": 1,
+   "quelle": [
+    "Q2",
+    "Q6"
+   ],
+   "beleg": "Q2 TC=Escort(2)→1.444, Q6 “quick and easy method”. Rounded 1."
+  },
+  "xera": {
+   "punkte": 4,
+   "quelle": [
+    "Q1",
+    "Q2"
+   ],
+   "beleg": "Q1 5.03→3.503, Q2 [6,6.5]→3.963, Q2 Beitrag “a really hard boss”→5. Mean 4.155→4."
+  },
+  "cairn": {
+   "punkte": 1,
+   "quelle": [
+    "Q1",
+    "Q2",
+    "Q3"
+   ],
+   "beleg": "Q1 2.64→1.051, Q2 [4,2]→2.037, Q3 “the easiest raid boss”→1. Mean 1.363→1."
+  },
+  "mursaat-overseer": {
+   "punkte": 1,
+   "quelle": [
+    "Q1",
+    "Q2",
+    "Q9"
+   ],
+   "beleg": "Q1 2.98→1.400, Q2 [3,1]→1.444, Q9 “in experienced groups (on Normal Mode) Protect is often not used at all”. Mean 1.422→1."
+  },
+  "samarog": {
+   "punkte": 2,
+   "quelle": [
+    "Q1",
+    "Q2"
+   ],
+   "beleg": "Q1 3.66→2.097, Q2 [4,1.5]→1.889, Q2 “animations are easy to learn”. Mean 1.993→2."
+  },
+  "deimos": {
+   "punkte": 3,
+   "quelle": [
+    "Q1",
+    "Q2",
+    "Q14"
+   ],
+   "beleg": "Q1 5.20→3.677, Q2 [4.75,5]→3.148, Q14 “a fully expanded Oil often leads to a wipe”. Mean 3.413→3."
+  },
+  "soulless-horror": {
+   "punkte": 4,
+   "quelle": [
+    "Q1",
+    "Q2",
+    "Q4"
+   ],
+   "beleg": "Q1 5.31→3.790, Q2 [7,7]→4.407, Q4 “very punishing, especially for new players”. Mean 4.099→4."
+  },
+  "river-of-souls": {
+   "punkte": 2,
+   "quelle": [
+    "Q2",
+    "Q7"
+   ],
+   "beleg": "Q2 [2,3]→1.741, Q7 “If Desmina dies the encounter fails”. Mean 2.50/10, scaled 1.741→2."
+  },
+  "broken-king": {
+   "punkte": 2,
+   "quelle": [
+    "Q1",
+    "Q5"
+   ],
+   "beleg": "Q1 3.40→1.831, Q5 “avoid taking the fourth green”. Rounded 2."
+  },
+  "eater-of-souls": {
+   "punkte": 2,
+   "quelle": [
+    "Q1",
+    "Q5"
+   ],
+   "beleg": "Q1 3.47→1.903, Q5 “mechanically easy but can be confusing”→2. Mean 1.951→2."
+  },
+  "eyes": {
+   "punkte": 2,
+   "quelle": [
+    "Q1",
+    "Q5"
+   ],
+   "beleg": "Q1 3.82→2.262, Q5 “The Eyes must die within 8 seconds of each other”. Rounded 2."
+  },
+  "dhuum": {
+   "punkte": 5,
+   "quelle": [
+    "Q1",
+    "Q2",
+    "Q3"
+   ],
+   "beleg": "Q1 6.40→4.908, Q2 [7,9]→5.000, Q3 “one of the most difficult bosses”→5. Mean 4.969→5."
+  },
+  "conjured-amalgamate": {
+   "punkte": 3,
+   "quelle": [
+    "Q1",
+    "Q2",
+    "Q10"
+   ],
+   "beleg": "Q1 4.28→2.733, Q2 [4,3]→2.333, Q10 “difficult for the first-timer”. Mean 2.533→3."
+  },
+  "twin-largos": {
+   "punkte": 4,
+   "quelle": [
+    "Q1",
+    "Q2",
+    "Q11"
+   ],
+   "beleg": "Q1 4.75→3.215, Q2 [7,6.5]→4.259, Q11 “can easily lead to a domino effect”. Mean 3.737→4."
+  },
+  "qadim": {
+   "punkte": 5,
+   "quelle": [
+    "Q1",
+    "Q2",
+    "Q3"
+   ],
+   "beleg": "Q1 6.49→5.000, Q2 [6,7]→4.111, Q3 “One of the hardest encounters to learn”→5. Mean 4.704→5."
+  },
+  "cardinal-adina": {
+   "punkte": 3,
+   "quelle": [
+    "Q1",
+    "Q2",
+    "Q12"
+   ],
+   "beleg": "Q1 4.38→2.836, Q2 [4,4]→2.630, Q12 “players should remember the position of the Pillar”. Mean 2.733→3."
+  },
+  "cardinal-sabir": {
+   "punkte": 2,
+   "quelle": [
+    "Q1",
+    "Q2",
+    "Q3"
+   ],
+   "beleg": "Q1 4.05→2.497, Q2 [4,3.5]→2.481, Q3 “Relatively easy”→2. Mean 2.326→2."
+  },
+  "qadim-the-peerless": {
+   "punkte": 4,
+   "quelle": [
+    "Q1",
+    "Q2",
+    "Q13"
+   ],
+   "beleg": "Q1 5.79→4.282, Q2 [7,5.5]→3.963, Q13 “considered difficult due to its special roles and random mechanics”→4. Mean 4.082→4."
+  },
+  "greer": {
+   "punkte": 5,
+   "quelle": [
+    "Q1",
+    "Q4"
+   ],
+   "beleg": "Q1 5.92→4.415, Q4 “very hard”→5. Mean 4.708→5."
+  },
+  "decima": {
+   "punkte": 5,
+   "quelle": [
+    "Q1",
+    "Q4"
+   ],
+   "beleg": "Q1 5.74→4.231, Q4 “very difficult for new players”→5. Mean 4.615→5."
+  },
+  "ura": {
+   "punkte": 4,
+   "quelle": [
+    "Q1",
+    "Q4"
+   ],
+   "beleg": "Q1 5.41→3.892, Q4 “highly dependent on the strategies”. Rounded 4."
+  },
+  "boneskinner": {
+   "punkte": 3,
+   "quelle": [
+    "Q1"
+   ],
+   "beleg": "Q1 4.23→2.682, gerundet 3."
+  },
+  "super-kodan-brothers": {
+   "punkte": 1,
+   "quelle": [
+    "Q1"
+   ],
+   "beleg": "Q1 2.01 liegt unter dem leichtesten Raidboss der Skala, darum 1."
+  },
+  "cosmic-observatory": {
+   "punkte": 2,
+   "quelle": [
+    "Q31"
+   ],
+   "beleg": "Q31 nennt 2 von 5."
+  },
+  "temple-of-febe": {
+   "punkte": 3,
+   "quelle": [
+    "Q31"
+   ],
+   "beleg": "Q31 nennt 3 von 5."
+  },
+  "guardians-glade": {
+   "punkte": 3,
+   "quelle": [
+    "Q31"
+   ],
+   "beleg": "Q31 nennt 3 von 5."
+  },
+  "nexus-of-eternity": {
+   "punkte": 3,
+   "quelle": [
+    "Q31"
+   ],
+   "beleg": "Q31 nennt 3 von 5."
+  },
+  "aetherblade-hideout": {
+   "punkte": 2,
+   "quelle": [
+    "Q1"
+   ],
+   "beleg": "Q1 3.46→1.892, gerundet 2 (Normalmodus; CM dort 5.26)."
+  },
+  "xunlai-jade-junkyard": {
+   "punkte": 2,
+   "quelle": [
+    "Q1"
+   ],
+   "beleg": "Q1 3.16→1.584, gerundet 2 (Normalmodus)."
+  },
+  "icebrood-construct": {
+   "punkte": 1,
+   "quelle": [
+    "Q1"
+   ],
+   "beleg": "Q1 1.15 liegt unter dem leichtesten Raidboss der Skala, darum 1."
+  },
+  "fraenir-of-jormag": {
+   "punkte": 1,
+   "quelle": [
+    "Q1"
+   ],
+   "beleg": "Q1 1.84 liegt unter dem leichtesten Raidboss der Skala, darum 1."
+  },
+  "whisper-of-jormag": {
+   "punkte": 2,
+   "quelle": [
+    "Q1"
+   ],
+   "beleg": "Q1 3.28→1.708, gerundet 2."
+  },
+  "freezie": {
+   "punkte": null,
+   "quelle": [],
+   "beleg": "Keine Quelle nennt eine Zahl (Q1 fehlt, Q31: unbekannt). Das Wiki empfiehlt ihn als Einstieg."
+  },
+  "kaineng-overlook": {
+   "punkte": 3,
+   "quelle": [
+    "Q1"
+   ],
+   "beleg": "Q1 4.14→2.590, gerundet 3 (Normalmodus)."
+  },
+  "old-lions-court": {
+   "punkte": 4,
+   "quelle": [
+    "Q1"
+   ],
+   "beleg": "Q1 5.31→3.791, gerundet 4 (Normalmodus)."
+  },
+  "harvest-temple": {
+   "punkte": 5,
+   "quelle": [
+    "Q31"
+   ],
+   "beleg": "Q31 nennt 5 von 5."
+  }
+ }
+}

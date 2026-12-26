@@ -1,0 +1,247 @@
+{
+ "_zweck": "Abruf der Wingman-Statistik. Nur dieser Host, nur bossID, era und Log-Link gehen hinaus, nie ein Spielerdatum. Umgebung GW2COACH_WINGMAN=aus schaltet ab, eine URL (nur 127.0.0.1) lenkt auf die Attrappe. median_min_anteil: eine Spec ist gemischt (kein Vergleich, Grund median), wenn ihre Mitte unter diesem Anteil der Mitte aller Specs ('*') desselben Blocks liegt.",
+ "basis": "https://gw2wingman.nevermindcreations.de",
+ "endpunkte": {
+  "bosse": "/api/bosses",
+  "patches": "/api/patches",
+  "boss": "/api/boss?era={era}&bossID={boss_id}",
+  "top_log": "/api/getJson/{link}"
+ },
+ "ttl_h": 24,
+ "fehler_ttl_min": 60,
+ "timeout_s": 15,
+ "max_kb": {
+  "_zweck": "Groessengrenze je Abfrage. Gemessen 2026-12-13 (ungepackt): patches 10 KB, bosse 47 KB, boss 31 KB, ein Top-Log 12 MB.",
+  "patches": 1024,
+  "bosse": 1024,
+  "boss": 1024,
+  "top_log": 40960
+ },
+ "_wingman_boss_ids": "Bosse, die Wingman unter einer anderen bossID fuehrt als EI im Log (triggerID): Log-ID -> Wingman-ID, beide positiv (CM bleibt negativ). Eyes: Log 19844 (Eye of Fate), Wingman 19651 (Eye of Judgment, /api/bosses targetIDs [19651, 19844]; Messung 2 boss_eyes.json bossID 19651, Logs triggerID 19844).",
+ "wingman_boss_ids": {
+  "19844": 19651
+ },
+ "median_min_anteil": 0.5,
+ "condi_ab": 0.5,
+ "wingman_dps": {
+  "_zweck": "Regel W: Wingman zaehlt den Gesamtschaden (Power plus Condi) auf den Hauptboss (erstes Ziel von Phase 0) plus feste Zusatzziele, auch ausserhalb von Phase 0, geteilt durch die Zeit ab start_phase (sonst ab Kampfbeginn) bis Kampfende. Verglichen wird nur bei Bossen unter 'geprueft', auch bei Einzelziel nie automatisch (Dhuum). Alle anderen Bosse: kein Vergleich (Grund boss_ungeprueft), keine Schaetzung. Ein Boss kommt hierher, sobald Pruef-Logs, die beim Aufstellen der Regel nicht benutzt wurden, auf 1 DPS stimmen (werkzeuge/wingman_pruefen.py); Code bleibt dafuer unveraendert.",
+  "_geprueft": "Schluessel: NPC-ID des Hauptbosses (EI targets[].id). zusatzziele: NPC-ID -> Name der Ziele, die Wingman mitzaehlt, gesucht in allen Zielen des Logs (der Name dient nur dem Pruefwerkzeug, EI-HTML hat keine IDs). start_phase (optional): Name der EI-Phase mit dem Hauptboss als Ziel, ab der Wingman die Zeit zaehlt; fehlt sie im Log, kein Vergleich. Ohne start_phase ab Kampfbeginn. modi: Schwierigkeiten, fuer die die Messung gilt (normal, cm, lcm); andere bekommen keinen Vergleich. Gemessen ist bisher nur normal. beleg: Messung in Kurzform.",
+  "geprueft": {
+   "15438": {
+    "boss": "Vale Guardian",
+    "zusatzziele": {
+     "15433": "Red Guardian",
+     "15431": "Blue Guardian",
+     "15420": "Green Guardian"
+    },
+    "modi": ["normal"],
+    "beleg": "3 Logs, 2 Pruefung"
+   },
+   "15429": {
+    "boss": "Gorseval",
+    "zusatzziele": {
+     "15434": "Charged Soul"
+    },
+    "modi": ["normal"],
+    "beleg": "3 Logs, 2 Pruefung"
+   },
+   "15375": {
+    "boss": "Sabetha",
+    "zusatzziele": {
+     "15372": "Kernan",
+     "15404": "Knuckles",
+     "15430": "Karde"
+    },
+    "modi": ["normal"],
+    "beleg": "3 Logs, 2 Pruefung; Kanonen ohne Schaden in allen Logs, nicht gezaehlt"
+   },
+   "16123": {
+    "boss": "Slothasor",
+    "zusatzziele": {},
+    "modi": ["normal"],
+    "beleg": "3 Logs, 2 Pruefung; Slublings zaehlen nicht"
+   },
+   "16088": {
+    "boss": "Bandit Trio",
+    "zusatzziele": {
+     "16137": "Zane",
+     "16125": "Narella"
+    },
+    "modi": ["normal"],
+    "beleg": "3 Logs, 2 Pruefung; Zeit ab Kampfbeginn, nicht ab Phase Berg"
+   },
+   "16115": {
+    "boss": "Matthias",
+    "zusatzziele": {},
+    "modi": ["normal"],
+    "beleg": "3 Logs, 2 Pruefung (plus 1 aus Messung 1); Sacrificed zaehlen nicht"
+   },
+   "16253": {
+    "boss": "Escort (McLeod)",
+    "zusatzziele": {},
+    "modi": ["normal"],
+    "beleg": "3 Logs, 2 Pruefung (Era 26-07); Wargs und Radiant/Crimson McLeod zaehlen nicht, Zeit inkl. Eskorte"
+   },
+   "16235": {
+    "boss": "Keep Construct",
+    "zusatzziele": {},
+    "modi": ["normal"],
+    "beleg": "3 Logs/4 Spieler, 2 Pruefung; Statuen zaehlen nicht"
+   },
+   "16246": {
+    "boss": "Xera",
+    "zusatzziele": {},
+    "start_phase": "Main Fight",
+    "modi": ["normal"],
+    "beleg": "3 Logs, 2 Pruefung; Shards zaehlen nicht"
+   },
+   "17172": {
+    "boss": "Mursaat Overseer",
+    "zusatzziele": {},
+    "modi": ["normal"],
+    "beleg": "Messung 1: 4 Faelle, 3 Pruefung"
+   },
+   "17194": {
+    "boss": "Cairn",
+    "zusatzziele": {},
+    "modi": ["normal"],
+    "beleg": "Messung 1: 3 Pruefung"
+   },
+   "17188": {
+    "boss": "Samarog",
+    "zusatzziele": {
+     "17208": "Guldhem"
+    },
+    "modi": ["normal"],
+    "beleg": "Messung 1: 3 Rekordlogs, 1 Pruefung; Rigom (17124) zaehlt nicht"
+   },
+   "17154": {
+    "boss": "Deimos",
+    "zusatzziele": {},
+    "start_phase": "Main Fight",
+    "modi": ["normal"],
+    "beleg": "Messung 1: 2 Rekordlogs, 1 Pruefung; Thief, Gambler, Drunkard, Demonic Bond zaehlen nicht"
+   },
+   "19767": {
+    "boss": "Soulless Horror",
+    "zusatzziele": {},
+    "modi": ["normal"],
+    "beleg": "Messung 1: 1 Pruefung"
+   },
+   "19691": {
+    "boss": "Broken King",
+    "zusatzziele": {},
+    "modi": ["normal"],
+    "beleg": "3 Logs, 2 Pruefung"
+   },
+   "19536": {
+    "boss": "Eater of Souls",
+    "zusatzziele": {},
+    "modi": ["normal"],
+    "beleg": "2 Logs, 1 Pruefung"
+   },
+   "19651": {
+    "boss": "Eyes",
+    "zusatzziele": {
+     "19844": "Eye of Fate"
+    },
+    "modi": ["normal"],
+    "beleg": "2 Logs, 1 Pruefung; Hauptziel Eye of Judgment"
+   },
+   "19450": {
+    "boss": "Dhuum",
+    "zusatzziele": {},
+    "start_phase": "Main Fight",
+    "modi": ["normal"],
+    "beleg": "3 Logs, 2 Pruefung; Dhuum's Enforcer zaehlen nicht"
+   },
+   "43974": {
+    "boss": "Conjured Amalgamate",
+    "zusatzziele": {
+     "37464": "Left Arm",
+     "10142": "Right Arm"
+    },
+    "modi": ["normal"],
+    "beleg": "2 Logs, 1 Pruefung"
+   },
+   "21105": {
+    "boss": "Twin Largos",
+    "zusatzziele": {
+     "21089": "Kenut"
+    },
+    "modi": ["normal"],
+    "beleg": "3 Logs, 2 Pruefung; Hauptziel Nikare"
+   },
+   "20934": {
+    "boss": "Qadim",
+    "zusatzziele": {},
+    "modi": ["normal"],
+    "beleg": "3 Logs, 2 Pruefung; Hydra, Apocalypse Bringer, Wyverns, Pyre Guardians, Lamp zaehlen nicht"
+   },
+   "22006": {
+    "boss": "Cardinal Adina",
+    "zusatzziele": {
+     "-2": "Hand of Erosion",
+     "-3": "Hand of Eruption"
+    },
+    "modi": ["normal"],
+    "beleg": "3 Logs, 2 Pruefung; Haende auch ausserhalb von Phase 0"
+   },
+   "21964": {
+    "boss": "Cardinal Sabir",
+    "zusatzziele": {},
+    "modi": ["normal"],
+    "beleg": "4 Logs, 3 Pruefung (Era 26-07)"
+   },
+   "22000": {
+    "boss": "Qadim the Peerless",
+    "zusatzziele": {},
+    "modi": ["normal"],
+    "beleg": "3 Logs, 2 Pruefung; Pylonen ohne Schaden, nicht gezaehlt"
+   },
+   "26725": {
+    "boss": "Greer",
+    "zusatzziele": {
+     "26771": "Gree",
+     "26742": "Reeg"
+    },
+    "modi": ["normal"],
+    "beleg": "3 Logs, 2 Pruefung"
+   },
+   "26774": {
+    "boss": "Decima",
+    "zusatzziele": {},
+    "modi": ["normal"],
+    "beleg": "3 Logs, 2 Pruefung (nur NM; CM-ID 26867 nicht gemessen)"
+   },
+   "26712": {
+    "boss": "Ura",
+    "zusatzziele": {},
+    "modi": ["normal"],
+    "beleg": "3 Logs, 2 Pruefung; Fumaroller ohne Schaden, nicht gezaehlt"
+   },
+   "-68": {
+    "boss": "Spirit Woods",
+    "zusatzziele": {
+     "-69": "Second Ethereal Barrier",
+     "-70": "Third Ethereal Barrier",
+     "-71": "Fourth Ethereal Barrier"
+    },
+    "modi": ["normal"],
+    "beleg": "3 Logs, 2 Pruefung, nur Era 26-07 (mittel)"
+   }
+  }
+ },
+ "nachladen_s": 3,
+ "nachladen_max": 3,
+ "link_max": 160,
+ "top_skills_max": 12,
+ "gruende": {
+  "_zweck": "Beobachtungen gegen den Top-Spieler, nur mit Opt-in. Ein Grund erscheint nur, wenn der Abstand deutlich ist (R1: lieber kein Hinweis als ein falscher).",
+  "abbrueche_mehr_min": 3,
+  "abbrueche_faktor": 1.5,
+  "zeit_min_ms": 5000,
+  "phase_anteil_max": 0.8,
+  "phasen_max": 2
+ }
+}

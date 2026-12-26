@@ -1,0 +1,269 @@
+{
+ "id": "ranger-soulbeast-sword",
+ "klasse": "Ranger",
+ "spezialisierung": "Soulbeast",
+ "anzeige_name": "Sword Soulbeast",
+ "rolle": "power_dps",
+ "nur_bosse": [],
+ "einsteiger": false,
+ "empfohlen": false,
+ "schwierigkeit": 1,
+ "leicht": "wenig_tasten",
+ "chatcode": "[&DQQeOSA/Nzp5AAAApQEAALUAAACsAQAALhYAACcAAAAAAAAAAAAAAAAAAAACWgAFAAA=]",
+ "build": {
+  "spez": [
+   {
+    "id": 30,
+    "wahl": [
+     1,
+     2,
+     3
+    ],
+    "traits": [
+     1069,
+     1700,
+     1888
+    ]
+   },
+   {
+    "id": 32,
+    "wahl": [
+     3,
+     3,
+     3
+    ],
+    "traits": [
+     1606,
+     970,
+     1066
+    ]
+   },
+   {
+    "id": 55,
+    "wahl": [
+     2,
+     2,
+     3
+    ],
+    "traits": [
+     2071,
+     2085,
+     2143
+    ]
+   }
+  ],
+  "heal": 31914,
+  "utilities": [
+   12633,
+   12492,
+   12491
+  ],
+  "elite": 45717,
+  "legenden": [],
+  "tiere": [
+   39
+  ],
+  "waffen": [
+   {
+    "satz": 1,
+    "haupt": "Sword",
+    "neben": "Axe"
+   }
+  ]
+ },
+ "pflicht": {
+  "traits": [],
+  "skills": [],
+  "waffen": []
+ },
+ "alternativen": {},
+ "ausruestung": {
+  "werte": [
+   {
+    "plaetze": [
+     "Helm",
+     "Shoulders",
+     "Coat",
+     "Gloves",
+     "Leggings",
+     "Boots",
+     "Backpack",
+     "Amulet",
+     "Accessory1",
+     "Accessory2",
+     "Ring1",
+     "Ring2",
+     "WeaponA1",
+     "WeaponA2",
+     "WeaponB1",
+     "WeaponB2"
+    ],
+    "erlaubt": [
+     1077
+    ]
+   }
+  ],
+  "rune": [
+   24836
+  ],
+  "sigille": [
+   {
+    "satz": 1,
+    "erlaubt": [
+     24615,
+     24554
+    ]
+   }
+  ],
+  "relikt": [
+   103574
+  ],
+  "infusionen": [
+   39620
+  ],
+  "essen": [
+   41569
+  ],
+  "verbrauch": [
+   77569
+  ]
+ },
+ "anzeige": {
+  "item:103574": {
+   "name": "Relikt der Klaue",
+   "icon": "https://render.guildwars2.com/file/19B5DB56E495C70754A8BE3621CADC0FD7402845/3375220.png"
+  },
+  "item:24554": {
+   "name": "Überlegenes Sigill der Luft",
+   "icon": "https://render.guildwars2.com/file/C337CC61DF2F5EE44B7D053EFF33059111024444/220676.png"
+  },
+  "item:24615": {
+   "name": "Überlegenes Sigill der Heftigkeit",
+   "icon": "https://render.guildwars2.com/file/D7420E430D002E07382035EF0D0F77370C4EE6B8/220662.png"
+  },
+  "item:24836": {
+   "name": "Überlegene Rune des Gelehrten",
+   "icon": "https://render.guildwars2.com/file/4378ABC0415950DAC6A05C76920392D72E242EC2/220736.png"
+  },
+  "item:39620": {
+   "name": "Mächtige +5 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/1B18A669E1900107755B12ABAA7DD2071E974C53/511835.png"
+  },
+  "item:41569": {
+   "name": "Schüssel mit süßer scharfer Butternusskürbissuppe",
+   "icon": "https://render.guildwars2.com/file/FD0A2497B8C711A73AE9A6020118A895091E68E5/561719.png"
+  },
+  "item:77569": {
+   "name": "Kuchenform mit Früchtekuchen",
+   "icon": "https://render.guildwars2.com/file/0740D7B130A25DC9A1910F4A02B892F53E6B1EDB/1322539.png"
+  },
+  "skill:12491": {
+   "name": "Siegel der Wildnis",
+   "icon": "https://render.guildwars2.com/file/C5C6F15A60FA590B2810DE5023E7402964190496/103542.png"
+  },
+  "skill:12492": {
+   "name": "Frostfalle",
+   "icon": "https://render.guildwars2.com/file/016A1099CAC468ADEE056A30551C33C74101E5D3/103074.png"
+  },
+  "skill:12633": {
+   "name": "\"Fass!\"",
+   "icon": "https://render.guildwars2.com/file/0D6B235E679346723414607E61DE052576097545/104025.png"
+  },
+  "skill:31914": {
+   "name": "\"Wir heilen gemeinsam!\"",
+   "icon": "https://render.guildwars2.com/file/9658B6ACBC0CF618FDEF0C221C9352CA26ED33E2/103175.png"
+  },
+  "skill:45717": {
+   "name": "Rudel aus einem Wolf",
+   "icon": "https://render.guildwars2.com/file/4E137B09B5CC545211977BFDCEC76119195AC7C9/1770558.png"
+  },
+  "spez:30": {
+   "name": "Gefechtsbeherrschung",
+   "icon": "https://render.guildwars2.com/file/A026F49FF905C0F8AFAC6EDFDE281AABE1912459/1012016.png"
+  },
+  "spez:32": {
+   "name": "Tierbeherrschung",
+   "icon": "https://render.guildwars2.com/file/02D851E1D7186112786D0F67910B58FACB5CCCF6/1012012.png"
+  },
+  "spez:55": {
+   "name": "Seelenwandler",
+   "icon": "https://render.guildwars2.com/file/0AA4A2C62C4F2D0E0D59DBEE9C63EB4AF472F0C5/1769893.png"
+  },
+  "trait:1066": {
+   "name": "Zielt auf die Kehle",
+   "icon": "https://render.guildwars2.com/file/B90D71093775FE4C2263B5C42F175FEA6C7925FE/1012606.png"
+  },
+  "trait:1069": {
+   "name": "Gewetzte Schneiden",
+   "icon": "https://render.guildwars2.com/file/C83DA0F5287448140599AC20E02756149234D05B/1012642.png"
+  },
+  "trait:1606": {
+   "name": "Dröhnender Klang",
+   "icon": "https://render.guildwars2.com/file/BE4759B39AD22947535D1F1E3B090D180F200BA0/1012608.png"
+  },
+  "trait:1700": {
+   "name": "Schreiter-Stärke",
+   "icon": "https://render.guildwars2.com/file/E0FC234BC4FF7C9AEB39DF2C9B9E57CA01D81C25/1012646.png"
+  },
+  "trait:1888": {
+   "name": "Wehrhafte Beute",
+   "icon": "https://render.guildwars2.com/file/CC4B0609160EC9B92A96CAF81023AD0C5E18B65A/1012650.png"
+  },
+  "trait:2071": {
+   "name": "Lebt schnell",
+   "icon": "https://render.guildwars2.com/file/6B91D72D480A280C4B31AD14381F480604481569/1769980.png"
+  },
+  "trait:2085": {
+   "name": "Essenz der Geschwindigkeit",
+   "icon": "https://render.guildwars2.com/file/011A28E51A388006C2800DAED408FC3401DF6231/1769982.png"
+  },
+  "trait:2143": {
+   "name": "Spitzen-Beutegreifer",
+   "icon": "https://render.guildwars2.com/file/BBAE380FEB7F41CA1EDA96370F38FDBEE1FA0342/1769983.png"
+  },
+  "trait:970": {
+   "name": "Perfektionierte Äxte",
+   "icon": "https://render.guildwars2.com/file/08106C6618C43B927DD90C97BB643843E2DCBA14/1012614.png"
+  },
+  "werte:1077": {
+   "name": "Berserkerhafter",
+   "attribute": [
+    "Power",
+    "Precision",
+    "CritDamage"
+   ]
+  }
+ },
+ "texte": {
+  "kurz": "Du machst Power-Schaden mit Schwert und Axt und brauchst dafür drei Tasten.",
+  "so_spielst_du": [
+   "Verschmilz mit deinem Tier und bleib so.",
+   "Setz F3 und danach Waffenfertigkeit 4 ein, sobald sie bereit sind.",
+   "Drück \"Fass!\", wann immer es bereit ist.",
+   "Lass den Auto-Angriff zwischen den Tasten bis zum Ende durchlaufen.",
+   "Du hast etwas Zähigkeit, sag das vor dem Kampf dem Tank."
+  ],
+  "ueben": "Üb am Golem, bis du die Tasten nicht mehr suchen musst. Achte dann auf den Boss statt auf deine Leiste."
+ },
+ "links": {
+  "rotation": "https://www.youtube.com/watch?v=kgbEzzOcilc",
+  "weitere": [
+   "https://en.gw2skills.net/editor/?POiAwelZwAZXsNmJWyX/P9RME-DSIYR0wXGtlAVUA2+h4IhxG4tExyGA-e"
+  ]
+ },
+ "quelle": {
+  "art": "video",
+  "ersteller": "Nick The Infamous",
+  "url": "https://www.youtube.com/watch?v=kgbEzzOcilc",
+  "abgerufen": "2026-12-23",
+  "stand_quelle": "Video vom 2026-08-24, Build-Link der Videobeschreibung",
+  "lizenz": null
+ },
+ "balance_stand": "2026-07-15",
+ "pruefung": {
+  "datum": "2026-12-23",
+  "status": "quelle_alt",
+  "faktencheck": "faktencheck-builds-li.md#ranger-soulbeast-sword"
+ },
+ "richtwert": null
+}

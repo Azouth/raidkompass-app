@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "typ": "ereignis",
+  "ereignis": {
+    "id": 7,
+    "mitglied_id": 2,
+    "zeit": "2026-12-11T19:59:00Z",
+    "art": "kampf",
+    "sv": 1,
+    "daten": {
+      "boss_id": 15429,
+      "boss": "Gorseval",
+      "modus": "normal"
+    }
+  }
+}

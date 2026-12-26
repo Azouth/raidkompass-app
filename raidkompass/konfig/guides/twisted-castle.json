@@ -1,0 +1,2383 @@
+{
+ "stand": 11,
+ "slug": "twisted-castle",
+ "trigger_ids": [
+  16247
+ ],
+ "nr": 3,
+ "sicherheit": "entwurf",
+ "pruefung": {
+  "mess": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "sicht": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "fakten": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  }
+ },
+ "einleitung": "Kein Boss, sondern ein Weg über schwebende Plattformen. Du drückst Knöpfe und darfst nicht wahnsinnig werden.",
+ "spielbuild": {
+  "build": 207318,
+  "datum": "2026-09-19",
+  "quelle": "L1",
+  "hinweis": "Der Ring der Plattformen stammt aus 10 eigenen Logs; das ist der neueste Spielstand."
+ },
+ "quellen": {
+  "Q1": {
+   "titel": "Elite Insights: TwistedCastle.cs (Madness, Statuen)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidWings/W3/Bosses/TwistedCastle.cs",
+   "abruf": "2026-12-12"
+  },
+  "Q2": {
+   "titel": "Snow Crows: Twisted Castle",
+   "url": "https://snowcrows.com/guides/raids/stronghold-of-the-faithful/twisted-castle",
+   "datum": "2023-09-05",
+   "abruf": "2026-12-13"
+  },
+  "Q3": {
+   "titel": "GuildJen: Stronghold of the Faithful (Wing 3) Raid Guide",
+   "url": "https://guildjen.com/?p=15626",
+   "datum": "2025-08-24",
+   "abruf": "2026-12-13"
+  },
+  "Q4": {
+   "titel": "Hardstuck: Twisted Castle Guide",
+   "url": "https://hardstuck.gg/gw2/guides/w3-stronghold-of-the-faithful/twisted-castle/",
+   "abruf": "2026-12-13"
+  },
+  "Q5": {
+   "titel": "Guild Wars 2 Wiki: Twisted Castle",
+   "url": "https://wiki.guildwars2.com/wiki/Twisted_Castle",
+   "abruf": "2026-12-12"
+  },
+  "Q7": {
+   "titel": "Elite Insights: Kartenbild Twisted Castle (Ring, Brunnen)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/ParserHelpers/Images/LogImages.cs",
+   "abruf": "2026-12-17"
+  },
+  "Q8": {
+   "titel": "Top-Log 50 s: Start und Glocke",
+   "url": "https://dps.report (Log ohne Link)",
+   "datum": "2026-10-05",
+   "abruf": "2026-12-12"
+  },
+  "L1": {
+   "titel": "NORMAL: 10 eigene und 2 Top-Logs, drei Zeitabschnitte",
+   "log": "guide-messung/twisted-castle.json",
+   "modus": "normal",
+   "abruf": "2026-12-17"
+  },
+  "Q9": {
+   "titel": "Guild Wars 2 Wiki: Stronghold of the Faithful (Treppe)",
+   "url": "https://wiki.guildwars2.com/wiki/Stronghold_of_the_Faithful",
+   "abruf": "2026-12-17"
+  },
+  "Q10": {
+   "titel": "Guild Wars 2 Wiki: Madness",
+   "url": "https://wiki.guildwars2.com/wiki/Madness",
+   "abruf": "2026-12-18"
+  },
+  "Q11": {
+   "titel": "Guild Wars 2 Wiki (deutsch): Pein",
+   "url": "https://wiki-de.guildwars2.com/wiki/Pein",
+   "abruf": "2026-12-18"
+  },
+  "L2": {
+   "titel": "Messung Szenen: 10 eigene und 2 Top-Logs, 3 Replays",
+   "log": "guide-messung/twisted-castle-szenen.json",
+   "modus": "normal",
+   "abruf": "2026-12-20"
+  }
+ },
+ "begriffe": [
+  {
+   "wort": "Madness",
+   "erklaerung": "Stacks, die alle 7 Sekunden steigen, beim Blick auf den Turm jede Sekunde. Ab 30 nimmst du Schaden, wenn du den Turm ansiehst. Ab 40 kommt Pein, ab 80 Furcht, bei 99 stirbst du."
+  },
+  {
+   "wort": "Turm",
+   "erklaerung": "Der drehende Turm in der Mitte des Rings. Wer ihn ansieht, wird schneller wahnsinnig."
+  },
+  {
+   "wort": "Statue",
+   "erklaerung": "Graue Steinfigur am Weg, die erstarrt, solange du sie ansiehst. Berührt dich ihr roter Bereich, landest du am Start."
+  },
+  {
+   "wort": "Brunnen",
+   "erklaerung": "Hellblauer Brunnen in einem Garten. Tauch die Hände ein und klick danach Leave an: erst dann verlierst du 10 Stacks Madness. Danach wirkt eine Minute lang kein Brunnen."
+  },
+  {
+   "wort": "Knopf",
+   "erklaerung": "Leuchtendes Bodenmuster an einer Tür. Fünf von sieben Knöpfen öffnen die Tür zur Glocke."
+  },
+  {
+   "wort": "Portal",
+   "erklaerung": "Pinker Torbogen, der dich auf eine andere Plattform bringt. Danach schaust du oft zum Turm."
+  },
+  {
+   "wort": "Glocke",
+   "erklaerung": "Das Ziel ganz oben. Wer sie erreicht, beendet den Kampf."
+  },
+  {
+   "wort": "Plattform-Ring",
+   "erklaerung": "Die schwebenden Plattformen, die sich wie ein Ring um den Turm legen."
+  },
+  {
+   "wort": "Hauptgruppe",
+   "erklaerung": "Die Spieler, die gemeinsam den Weg gehen."
+  }
+ ],
+ "arena": {
+  "gelaende": {"art": "prozedural", "stil": "festung", "umgebung": "abgrund"},
+  "rechteck": [
+   -8058,
+   -4321,
+   819,
+   7143
+  ],
+  "drehung": 0,
+  "r": 5400,
+  "r_quelle": "Q7",
+  "legende": "Norden ist oben, ihr kommt oben die Treppe von Keep Construct herunter. Schwebende Plattformen bilden einen Ring um einen Turm. Die Glocke liegt oben beim Start.",
+  "formen": [
+   {
+    "material": "stein",
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": -5870,
+      "y": 3330
+     },
+     {
+      "x": -6380,
+      "y": 3330
+     },
+     {
+      "x": -6270,
+      "y": 2630
+     },
+     {
+      "x": -7550,
+      "y": 2340
+     },
+     {
+      "x": -7550,
+      "y": -570
+     },
+     {
+      "x": -6890,
+      "y": -560
+     },
+     {
+      "x": -6840,
+      "y": 1970
+     },
+     {
+      "x": -5860,
+      "y": 1980
+     }
+    ],
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "kante",
+    "quelle": "Q7"
+   },
+   {
+    "material": "stein",
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": -1580,
+      "y": 1350
+     },
+     {
+      "x": -1600,
+      "y": 710
+     },
+     {
+      "x": -580,
+      "y": 650
+     },
+     {
+      "x": -830,
+      "y": -2270
+     },
+     {
+      "x": -120,
+      "y": -2290
+     },
+     {
+      "x": 20,
+      "y": 1260
+     }
+    ],
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "kante",
+    "quelle": "Q7"
+   },
+   {
+    "material": "stein",
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": -4340,
+      "y": 7110
+     },
+     {
+      "x": -4360,
+      "y": 5500
+     },
+     {
+      "x": -2500,
+      "y": 5480
+     },
+     {
+      "x": -2440,
+      "y": 6430
+     },
+     {
+      "x": -3440,
+      "y": 6470
+     },
+     {
+      "x": -3440,
+      "y": 7110
+     }
+    ],
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "kante",
+    "quelle": "Q7"
+   },
+   {
+    "material": "stein",
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": -4300,
+      "y": -3160
+     },
+     {
+      "x": -4320,
+      "y": -4030
+     },
+     {
+      "x": -2680,
+      "y": -4050
+     },
+     {
+      "x": -2680,
+      "y": -3160
+     }
+    ],
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "kante",
+    "quelle": "Q7"
+   },
+   {
+    "material": "stein",
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": -3100,
+      "y": -220
+     },
+     {
+      "x": -4360,
+      "y": -240
+     },
+     {
+      "x": -4690,
+      "y": -1440
+     },
+     {
+      "x": -3770,
+      "y": -1400
+     },
+     {
+      "x": -4020,
+      "y": -960
+     },
+     {
+      "x": -3290,
+      "y": -890
+     }
+    ],
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "kante",
+    "quelle": "Q7"
+   },
+   {
+    "material": "stein",
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": -7070,
+      "y": -1020
+     },
+     {
+      "x": -6840,
+      "y": -1840
+     },
+     {
+      "x": -6310,
+      "y": -2310
+     },
+     {
+      "x": -6010,
+      "y": -2330
+     },
+     {
+      "x": -6010,
+      "y": -1030
+     }
+    ],
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "kante",
+    "quelle": "Q7"
+   },
+   {
+    "material": "stein",
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": -2620,
+      "y": -1200
+     },
+     {
+      "x": -3050,
+      "y": -1210
+     },
+     {
+      "x": -3050,
+      "y": -1970
+     },
+     {
+      "x": -3780,
+      "y": -1960
+     },
+     {
+      "x": -3790,
+      "y": -1440
+     },
+     {
+      "x": -4070,
+      "y": -1440
+     },
+     {
+      "x": -4070,
+      "y": -2350
+     },
+     {
+      "x": -2600,
+      "y": -2360
+     }
+    ],
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "kante",
+    "quelle": "Q7"
+   },
+   {
+    "material": "stein",
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": -1360,
+      "y": 3060
+     },
+     {
+      "x": -1190,
+      "y": 1380
+     },
+     {
+      "x": -650,
+      "y": 1350
+     },
+     {
+      "x": -830,
+      "y": 3080
+     }
+    ],
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "kante",
+    "quelle": "Q7"
+   },
+   {
+    "material": "stein",
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": -2200,
+      "y": 4540
+     },
+     {
+      "x": -3390,
+      "y": 3470
+     },
+     {
+      "x": -3070,
+      "y": 3060
+     },
+     {
+      "x": -1880,
+      "y": 4130
+     }
+    ],
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "kante",
+    "quelle": "Q7"
+   },
+   {
+    "material": "stein",
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": -4410,
+      "y": 4990
+     },
+     {
+      "x": -3130,
+      "y": 4300
+     },
+     {
+      "x": -3360,
+      "y": 3880
+     },
+     {
+      "x": -4640,
+      "y": 4560
+     }
+    ],
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "kante",
+    "quelle": "Q7"
+   },
+   {
+    "material": "stein",
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": -2680,
+      "y": -3400
+     },
+     {
+      "x": -1060,
+      "y": -3400
+     },
+     {
+      "x": -1060,
+      "y": -3920
+     },
+     {
+      "x": -2680,
+      "y": -3920
+     }
+    ],
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "kante",
+    "quelle": "Q7"
+   },
+   {
+    "material": "stein",
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": -7400,
+      "y": -1600
+     },
+     {
+      "x": -7100,
+      "y": -1900
+     },
+     {
+      "x": -7000,
+      "y": -2500
+     },
+     {
+      "x": -6800,
+      "y": -2500
+     },
+     {
+      "x": -6700,
+      "y": -2700
+     },
+     {
+      "x": -6300,
+      "y": -2900
+     },
+     {
+      "x": -6000,
+      "y": -2900
+     },
+     {
+      "x": -5700,
+      "y": -3300
+     },
+     {
+      "x": -4400,
+      "y": -3500
+     },
+     {
+      "x": -4400,
+      "y": -3100
+     },
+     {
+      "x": -5300,
+      "y": -3000
+     },
+     {
+      "x": -5500,
+      "y": -2900
+     },
+     {
+      "x": -5400,
+      "y": -2600
+     },
+     {
+      "x": -5700,
+      "y": -2600
+     },
+     {
+      "x": -5800,
+      "y": -2800
+     },
+     {
+      "x": -6000,
+      "y": -2800
+     },
+     {
+      "x": -6100,
+      "y": -2400
+     },
+     {
+      "x": -6400,
+      "y": -2400
+     },
+     {
+      "x": -6400,
+      "y": -2300
+     },
+     {
+      "x": -6700,
+      "y": -2400
+     },
+     {
+      "x": -6900,
+      "y": -2200
+     },
+     {
+      "x": -6900,
+      "y": -1900
+     },
+     {
+      "x": -7200,
+      "y": -1600
+     },
+     {
+      "x": -7200,
+      "y": -600
+     },
+     {
+      "x": -7400,
+      "y": -800
+     }
+    ],
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "kante",
+    "quelle": "L2"
+   },
+   {
+    "material": "stein",
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": -2300,
+      "y": 3600
+     },
+     {
+      "x": -2100,
+      "y": 3500
+     },
+     {
+      "x": -2100,
+      "y": 3200
+     },
+     {
+      "x": -1800,
+      "y": 3500
+     },
+     {
+      "x": -1600,
+      "y": 3300
+     },
+     {
+      "x": -1600,
+      "y": 3000
+     },
+     {
+      "x": -1500,
+      "y": 2900
+     },
+     {
+      "x": -1400,
+      "y": 3000
+     },
+     {
+      "x": -1300,
+      "y": 3200
+     },
+     {
+      "x": -1400,
+      "y": 3600
+     },
+     {
+      "x": -1900,
+      "y": 3700
+     },
+     {
+      "x": -2000,
+      "y": 3900
+     }
+    ],
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "kante",
+    "quelle": "L2"
+   },
+   {
+    "material": "stein",
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": -1800,
+      "y": 5800
+     },
+     {
+      "x": -1100,
+      "y": 5900
+     },
+     {
+      "x": -1100,
+      "y": 6100
+     },
+     {
+      "x": -800,
+      "y": 6200
+     },
+     {
+      "x": -700,
+      "y": 5500
+     },
+     {
+      "x": -600,
+      "y": 5600
+     },
+     {
+      "x": -700,
+      "y": 6300
+     },
+     {
+      "x": -1400,
+      "y": 6300
+     },
+     {
+      "x": -1800,
+      "y": 6000
+     }
+    ],
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "kante",
+    "quelle": "L2"
+   },
+   {
+    "material": "stein",
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": -1100,
+      "y": 3200
+     },
+     {
+      "x": -900,
+      "y": 3200
+     },
+     {
+      "x": -700,
+      "y": 2900
+     },
+     {
+      "x": -700,
+      "y": 2000
+     },
+     {
+      "x": -400,
+      "y": 2200
+     },
+     {
+      "x": -500,
+      "y": 2400
+     },
+     {
+      "x": -600,
+      "y": 2600
+     },
+     {
+      "x": -400,
+      "y": 2800
+     },
+     {
+      "x": -600,
+      "y": 3200
+     },
+     {
+      "x": -800,
+      "y": 3400
+     },
+     {
+      "x": -900,
+      "y": 3300
+     },
+     {
+      "x": -1100,
+      "y": 3400
+     }
+    ],
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "kante",
+    "quelle": "L2"
+   },
+   {
+    "material": "stein",
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": -100,
+      "y": -2500
+     },
+     {
+      "x": 100,
+      "y": -2600
+     },
+     {
+      "x": 100,
+      "y": -2800
+     },
+     {
+      "x": 500,
+      "y": -2800
+     },
+     {
+      "x": 500,
+      "y": -2600
+     },
+     {
+      "x": 300,
+      "y": -2500
+     },
+     {
+      "x": 200,
+      "y": -2000
+     },
+     {
+      "x": -100,
+      "y": -2100
+     }
+    ],
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "kante",
+    "quelle": "L2"
+   },
+   {
+    "material": "stein",
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": -5900,
+      "y": -1200
+     },
+     {
+      "x": -5000,
+      "y": -1100
+     },
+     {
+      "x": -4700,
+      "y": -1300
+     },
+     {
+      "x": -4700,
+      "y": -1100
+     },
+     {
+      "x": -4900,
+      "y": -1100
+     },
+     {
+      "x": -5000,
+      "y": -900
+     },
+     {
+      "x": -5400,
+      "y": -700
+     }
+    ],
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "kante",
+    "quelle": "L2"
+   },
+   {
+    "material": "stein",
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": -2300,
+      "y": -3300
+     },
+     {
+      "x": -1500,
+      "y": -3300
+     },
+     {
+      "x": -1600,
+      "y": -3200
+     },
+     {
+      "x": -1600,
+      "y": -3100
+     },
+     {
+      "x": -2300,
+      "y": -3100
+     }
+    ],
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "kante",
+    "quelle": "L2"
+   },
+   {
+    "material": "stein",
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": -2100,
+      "y": 4600
+     },
+     {
+      "x": -1900,
+      "y": 4500
+     },
+     {
+      "x": -1600,
+      "y": 4500
+     },
+     {
+      "x": -1700,
+      "y": 4600
+     },
+     {
+      "x": -1700,
+      "y": 4800
+     }
+    ],
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "kante",
+    "quelle": "L2"
+   },
+   {
+    "material": "stein",
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": -3900,
+      "y": -1100
+     },
+     {
+      "x": -3300,
+      "y": -1100
+     },
+     {
+      "x": -3300,
+      "y": -1000
+     },
+     {
+      "x": -3900,
+      "y": -1000
+     }
+    ],
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "kante",
+    "quelle": "L2"
+   }
+  ],
+  "orte": {
+   "portal_west": {"x": -3964, "y": -1021, "quelle": "L2", "messung": "normal/route/west_portal/von"},
+   "mitte": {
+    "x": -3897,
+    "y": 1411,
+    "quelle": "Q7"
+   },
+   "start": {
+    "x": -3620,
+    "y": 6426,
+    "quelle": "Q8"
+   },
+   "glocke": {
+    "x": -3986,
+    "y": 6925,
+    "quelle": "Q8"
+   },
+   "turm": {
+    "x": -3897,
+    "y": 1411,
+    "quelle": "Q7"
+   },
+   "brunnen_links": {
+    "x": -6269,
+    "y": 2732,
+    "quelle": "L2",
+    "messung": "normal/brunnen/orte/west"
+   },
+   "brunnen_unten": {
+    "x": -6478,
+    "y": -2613,
+    "quelle": "L2",
+    "messung": "normal/brunnen/orte/suedwest"
+   },
+   "brunnen_rechts": {
+    "x": 197,
+    "y": -2433,
+    "quelle": "L2",
+    "messung": "normal/brunnen/orte/suedost"
+   },
+   "statue_1": {
+    "x": -7246,
+    "y": 2400,
+    "quelle": "L2",
+    "messung": "normal/statuen/orte/S8"
+   },
+   "statue_2": {
+    "x": -1028,
+    "y": 2103,
+    "quelle": "L2",
+    "messung": "normal/statuen/orte/S22"
+   },
+   "knopf_a": {
+    "x": -5284,
+    "y": -1312,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "knopf_b": {
+    "x": -1123,
+    "y": -1742,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "du_1": {
+    "x": -4175,
+    "y": 4582,
+    "quelle": "L2",
+    "messung": "normal/route/portale/p1/nach",
+    "beispiel": true
+   },
+   "du_2": {
+    "x": -6900,
+    "y": -800,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "du_3": {
+    "x": -1700,
+    "y": 2700,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "laeufer": {
+    "x": -1500,
+    "y": -900,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "treppe_fuss": {
+    "x": -3134,
+    "y": 6214,
+    "quelle": "L1",
+    "messung": "normal/eigen/start"
+   },
+   "portal_start": {
+    "x": -2810,
+    "y": 6296,
+    "quelle": "L2",
+    "messung": "normal/route/portale/p1/von"
+   },
+   "portal_1_an": {
+    "x": -4175,
+    "y": 4582,
+    "quelle": "L2",
+    "messung": "normal/route/portale/p1/nach"
+   },
+   "portal_2": {
+    "x": -3330,
+    "y": 4180,
+    "quelle": "L2",
+    "messung": "normal/route/portale/p2/von"
+   },
+   "portal_2_an": {
+    "x": -2539,
+    "y": 3798,
+    "quelle": "L2",
+    "messung": "normal/route/portale/p2/nach"
+   },
+   "portal_3": {
+    "x": -3022,
+    "y": 3374,
+    "quelle": "L2",
+    "messung": "normal/route/portale/p3/von"
+   },
+   "portal_3_an": {
+    "x": -3278,
+    "y": -2139,
+    "quelle": "L2",
+    "messung": "normal/route/portale/p3/nach"
+   },
+   "u_west": {
+    "x": -3759,
+    "y": -2059,
+    "quelle": "L2",
+    "messung": "normal/route/orte/u_west"
+   },
+   "u_arm": {
+    "x": -3775,
+    "y": -1660,
+    "quelle": "L2",
+    "messung": "normal/route/orte/u_arm"
+   },
+   "block": {
+    "x": -3914,
+    "y": -995,
+    "quelle": "L2",
+    "messung": "normal/route/orte/block"
+   },
+   "west_an": {
+    "x": -6144,
+    "y": 3092,
+    "quelle": "L2",
+    "messung": "normal/route/orte/west_an"
+   },
+   "west_weiter": {
+    "x": -7133,
+    "y": 1436,
+    "quelle": "L2",
+    "messung": "normal/route/orte/west_weiter"
+   },
+   "haze": {
+    "x": -2805,
+    "y": 6322,
+    "quelle": "L2",
+    "messung": "normal/haze/ort"
+   },
+   "statue_s12": {
+    "x": -3961,
+    "y": -346,
+    "quelle": "L2",
+    "messung": "normal/statuen/orte/S12"
+   },
+   "statue_s14": {
+    "x": -3131,
+    "y": -1017,
+    "quelle": "L2",
+    "messung": "normal/statuen/orte/S14"
+   },
+   "statue_halt": {
+    "x": -3859,
+    "y": -807,
+    "quelle": "L2",
+    "messung": "normal/statuen/jagd/rc_s12_halt"
+   },
+   "statue_du": {
+    "x": -3770,
+    "y": -998,
+    "quelle": "L2",
+    "messung": "normal/statuen/jagd/rc_s12_naechster_spieler_beim_halt",
+    "beispiel": true
+   },
+   "tp_ziel": {
+    "x": -3674,
+    "y": 6530,
+    "quelle": "L2",
+    "messung": "normal/statuen/tp/ziel"
+   },
+   "statue_beruehrt": {
+    "x": -3770,
+    "y": -888,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "statue_du_f": {
+    "x": -3650,
+    "y": -900,
+    "quelle": "Q2",
+    "beispiel": true
+   }
+  },
+  "orientierung": {
+   "eingang": {
+    "ort": "treppe_fuss",
+    "richtung": 90,
+    "text": "Treppe von Keep Construct",
+    "quelle": "Q9"
+   },
+   "merkpunkte": [
+    {
+     "ort": "u_west",
+     "text": "U-Plattform",
+     "quelle": "L2"
+    },
+    {
+     "ort": "block",
+     "text": "Schräge Platte",
+     "quelle": "L2"
+    }
+   ]
+  },
+  "objekte": [
+   {
+    "art": "objekt",
+    "symbol": "brunnen",
+    "ort": "brunnen_links",
+    "legende": "Brunnen",
+    "begriff": "Brunnen",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "symbol": "brunnen",
+    "ort": "brunnen_unten",
+    "legende": "Brunnen",
+    "begriff": "Brunnen",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "symbol": "brunnen",
+    "ort": "brunnen_rechts",
+    "legende": "Brunnen",
+    "begriff": "Brunnen",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "symbol": "turm",
+    "ort": "turm",
+    "legende": "Turm",
+    "begriff": "Turm",
+    "rang": "neben"
+   },
+   {"art": "objekt", "symbol": "portal", "ort": "portal_start", "legende": "Portal", "begriff": "Portal", "rang": "neben", "nummer": "1"},
+   {"art": "objekt", "symbol": "portal", "ort": "portal_2", "legende": "Portal", "begriff": "Portal", "rang": "neben", "nummer": "2"},
+   {"art": "objekt", "symbol": "portal", "ort": "portal_3", "legende": "Portal", "begriff": "Portal", "rang": "neben", "nummer": "3"},
+   {"art": "objekt", "symbol": "portal", "ort": "portal_west", "legende": "Portal", "begriff": "Portal", "rang": "neben", "nummer": "4"},
+   {"art": "objekt", "symbol": "glocke", "ort": "glocke", "legende": "Glocke", "begriff": "Glocke", "rang": "neben"}
+  ]
+ },
+ "rollen": [
+  {
+   "id": "dps",
+   "name": "Hauptgruppe",
+   "kurz": "Geh mit der Gruppe den Weg."
+  },
+  {
+   "id": "heiler",
+   "name": "Heiler",
+   "kurz": "Halt die Hauptgruppe am Leben."
+  },
+  {
+   "id": "knopf",
+   "name": "Knopf-Läufer",
+   "kurz": "Drück die Seitenknöpfe allein.",
+   "ueber": "dps"
+  }
+ ],
+ "modi": {
+  "normal": {
+   "enrage_s": null,
+   "quelle": "Q5"
+  }
+ },
+ "sonderaufgaben": "Leg ein bis drei Knopf-Läufer fest, der Rest bleibt in der Hauptgruppe.",
+ "mechaniken": [
+  {
+   "ei_name": "Madness",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Viele Madness-Stacks bringen Pein (ab 40) und Furcht (ab 80), bei 99 stirbst du.",
+   "tun": "Schau nicht zum drehenden Turm, bau Madness am Brunnen ab."
+  },
+  {
+   "ei_name": "Chaotic Haze",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Am Fuß der Treppe macht Chaotic Haze Schaden über Zeit.",
+   "tun": "Lauf weiter und bleib nicht in der Fläche stehen."
+  },
+  {
+   "ei_name": "Statue TP",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Eine Statue teleportiert dich zurück.",
+   "tun": "Tritt nicht in den roten Bereich unter der Statue, außer du willst zurück zum Start.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Spukstatue bleibt stehen, solange ein Spieler sie ansieht; sonst rennt sie auf Spieler zu. Die Karte zeigt sie angesehen, ihre Orte sind geschätzt.",
+    "quelle": "Q2"
+   }
+  },
+  {
+   "ei_name": "Still Waters (Removal)",
+   "form": "symbol",
+   "art": "sicher",
+   "info": "Am Brunnen baust du Madness ab.",
+   "tun": "Tauch am Brunnen die Hände ein, sobald du viele Madness-Stacks hast."
+  },
+  {
+   "ei_name": "Still Waters (Immunity)",
+   "form": "symbol",
+   "art": "sicher",
+   "info": "Wer am Brunnen trinkt, ist kurz immun gegen neue Madness-Stacks.",
+   "tun": "Lauf zügig weiter, solange du immun bist."
+  },
+  {"id": "knoepfe", "form": "symbol", "symbol": "knopf", "art": "aufgabe", "quelle": "Q5", "text": {"name": "Knopf", "was": "Steintüren öffnen sich nur, wenn jemand auf ihrem Knopf steht. Fünf von sieben Knöpfen öffnen die letzte Tür.", "ausweichen": "Ein bis drei Spieler laufen zu den Knöpfen, die Gruppe bleibt zusammen."}, "info": "Fünf von sieben Knöpfen öffnen die letzte Tür zur Glocke.", "tun": "Lauf als Knopf-Spieler zu deinem Knopf und stell dich drauf."}
+ ],
+ "mechanik_liste": [
+  {
+   "id": "portale",
+   "name": "Durch die Portale",
+   "karten": [
+    "Chaotic Haze",
+    "Madness"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "anfang"
+    ]
+   },
+   "szene": {
+    "dauer": 15000,
+    "zeitachse": {
+     "raffung": [
+      {
+       "von": 5400,
+       "bis": 8150,
+       "faktor": 4
+      },
+      {
+       "von": 8500,
+       "bis": 13500,
+       "faktor": 3
+      }
+     ],
+     "start": 0
+    },
+    "akteure": [
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "portal_start"
+       },
+       {
+        "t": 1600,
+        "ort": "portal_start"
+       },
+       {
+        "t": 1900,
+        "ort": "portal_1_an",
+        "art": "sprung",
+        "blick": 95
+       },
+       {
+        "t": 4800,
+        "ort": "portal_2",
+        "blick": 78
+       },
+       {
+        "t": 5100,
+        "ort": "portal_2_an",
+        "art": "sprung",
+        "blick": 60
+       },
+       {
+        "t": 7700,
+        "ort": "portal_3",
+        "blick": 66
+       },
+       {
+        "t": 8000,
+        "ort": "portal_3_an",
+        "art": "sprung",
+        "blick": -80
+       },
+       {
+        "t": 10000,
+        "ort": "u_west",
+        "blick": -88
+       },
+       {
+        "t": 11500,
+        "ort": "u_arm",
+        "blick": -88
+       },
+       {
+        "t": 13000,
+        "ort": "block",
+        "blick": -90
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "portal_start"
+       },
+       {
+        "t": 1600,
+        "ort": "portal_start"
+       },
+       {
+        "t": 1900,
+        "ort": "portal_1_an",
+        "art": "sprung"
+       },
+       {
+        "t": 4800,
+        "ort": "portal_2"
+       },
+       {
+        "t": 5100,
+        "ort": "portal_2_an",
+        "art": "sprung"
+       },
+       {
+        "t": 7700,
+        "ort": "portal_3"
+       },
+       {
+        "t": 8000,
+        "ort": "portal_3_an",
+        "art": "sprung"
+       },
+       {
+        "t": 10000,
+        "ort": "u_west"
+       },
+       {
+        "t": 11500,
+        "ort": "u_arm"
+       },
+       {
+        "t": 13000,
+        "ort": "block"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "haze",
+      "art": "marke",
+      "mechanik": "Chaotic Haze",
+      "symbol": "totenkopf",
+      "an": "du",
+      "von": 0,
+      "bis": 1600,
+      "legende": "Chaotic Haze",
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Chaotic Haze trifft am Start-Portal binnen 0,5 s (11 von 12 Logs)."
+      }
+     },
+     {
+      "id": "ziel_portal_2",
+      "art": "ziel",
+      "ort": "portal_2",
+      "von": 1900,
+      "bis": 4800,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "ziel_portal_3",
+      "art": "ziel",
+      "ort": "portal_3",
+      "von": 5100,
+      "bis": 7700,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "ziel_u",
+      "art": "ziel",
+      "ort": "u_west",
+      "von": 8000,
+      "bis": 10000,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "ziel_platte",
+      "art": "ziel",
+      "ort": "block",
+      "von": 10000,
+      "bis": 13000,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "start",
+      "t": 0,
+      "ansage": "Start: Chaotic Haze",
+      "text": "Geh gleich durchs Portal, am Start trifft dich Chaotic Haze.",
+      "befehl": "Geh sofort ins Portal."
+     },
+     {
+      "id": "portal_1",
+      "t": 1600,
+      "ansage": "Portal: vom Turm wegdrehen",
+      "text": "Dreh dich nach dem Portal vom Turm in der Mitte weg.",
+      "befehl": "Dreh dich vom Turm weg.",
+      "bild": 2400
+     },
+     {
+      "id": "portal_2",
+      "t": 4800,
+      "ansage": "Zweite Platte: Kampf",
+      "text": "Kämpf mit der Gruppe auf der Platte, dann geh ins nächste Portal.",
+      "befehl": "Kämpf dich zum nächsten Portal durch."
+     },
+     {
+      "id": "insel",
+      "t": 7700,
+      "ansage": "Aufs U unter dem Turm",
+      "text": "Dreh dich wieder vom Turm weg und lauf nach links.",
+      "befehl": "Lauf nach links aufs U.",
+      "bild": 9500
+     },
+     {
+      "id": "block",
+      "t": 11500,
+      "ansage": "Hoch zur schrägen Platte",
+      "text": "Lauf mit der Gruppe den linken U-Arm zur schrägen Platte hoch.",
+      "befehl": "Nimm den linken U-Arm hoch."
+     }
+    ]
+   }
+  },
+  {
+   "id": "statuen",
+   "name": "Statuen im Blick behalten",
+   "karten": [
+    "Statue TP"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "knopf": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 7000,
+    "ausschnitt": [
+     -4320,
+     -1180,
+     -3280,
+     -250
+    ],
+    "zeitachse": {
+     "start": 30000
+    },
+    "akteure": [
+     {
+      "id": "s12",
+      "art": "objekt",
+      "symbol": "statue",
+      "text": "Statue",
+      "legende": "Statue",
+      "beispiel": true,
+      "quelle": "L2",
+      "nur_in": [
+       "ansehen"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "statue_s12"
+       },
+       {
+        "t": 1500,
+        "ort": "statue_s12"
+       },
+       {
+        "t": 2600,
+        "ort": "statue_halt"
+       }
+      ]
+     },
+     {
+      "id": "s12_f",
+      "art": "objekt",
+      "symbol": "statue",
+      "text": "Statue",
+      "legende": "Statue",
+      "beispiel": true,
+      "quelle": "L2",
+      "nur_in": [
+       "wegsehen"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "statue_s12"
+       },
+       {
+        "t": 1500,
+        "ort": "statue_s12"
+       },
+       {
+        "t": 2600,
+        "ort": "statue_halt"
+       },
+       {
+        "t": 3000,
+        "ort": "statue_beruehrt"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "statue_du",
+        "blick": -74
+       },
+       {
+        "t": 2300,
+        "ort": "statue_du",
+        "blick": -74
+       },
+       {
+        "t": 2600,
+        "ort": "statue_du",
+        "blick": "s12"
+       }
+      ],
+      "nur_in": [
+       "ansehen"
+      ]
+     },
+     {
+      "id": "du_weg",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "statue_du_f"
+       }
+      ],
+      "nur_in": [
+       "wegsehen"
+      ],
+      "blick": -74,
+      "bis": 3400
+     }
+    ],
+    "flaechen": [
+     {"id": "zurueck_start", "art": "marke", "mechanik": "Statue TP", "symbol": "teleport", "farbe": "lila", "legende": "Zurück zum Start", "an": "du_weg", "von": 3000, "nur_in": ["wegsehen"], "beispiel": true},
+     {
+      "id": "jagt",
+      "art": "marke",
+      "mechanik": "Statue TP",
+      "symbol": "stern",
+      "an": "du_weg",
+      "von": 1500,
+      "bis": 3000,
+      "legende": "Statue jagt dich",
+      "nur_in": [
+       "wegsehen"
+      ],
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Statuen spurten mit rund 440 je s zum nächsten Spieler (3 Replays)."
+      }
+     },
+     {
+      "id": "tp_pfeil",
+      "art": "pfeil",
+      "bewegung": "teleport",
+      "mechanik": "Statue TP",
+      "legende": "Zurück zum Start",
+      "ort": "statue_du_f",
+      "nach": "tp_ziel",
+      "von": 3000,
+      "nur_in": [
+       "wegsehen"
+      ],
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Statue TP: Ziel am Start (Replay-Messung tp/ziel)."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "steht",
+      "t": 0,
+      "ansage": "Schräge Platte: Statue",
+      "text": "Merk dir: Die Statue rennt los, sobald keiner sie ansieht.",
+      "befehl": "Dreh dich zur Statue."
+     },
+     {
+      "id": "rennt",
+      "t": 1500,
+      "ansage": "Statue rennt los",
+      "text": "Dreh dich zur Statue, dann bleibt sie stehen.",
+      "befehl": "Schau die Statue an.",
+      "bild": 2000,
+      "nur_in": [
+       "ansehen"
+      ]
+     },
+     {
+      "id": "halt",
+      "t": 3500,
+      "ansage": "Sie bleibt stehen",
+      "text": "Behalt sie im Blick, solange du hier kämpfst.",
+      "befehl": "Kämpf weiter mit Blick zur Statue.",
+      "nur_in": [
+       "ansehen"
+      ]
+     },
+     {
+      "id": "weg_rennt",
+      "t": 1500,
+      "ansage": "Rücken zur Statue",
+      "text": "Merk dir: Schaust du weg, rennt sie bis zu dir.",
+      "befehl": "Schau sofort zur Statue.",
+      "bild": 2300,
+      "nur_in": [
+       "wegsehen"
+      ]
+     },
+     {
+      "id": "zurueck",
+      "t": 3000,
+      "ansage": "Zurück zum Start",
+      "text": "Merk dir: Berührt dich die Statue, landest du am Start.",
+      "befehl": "Hol die Gruppe wieder ein.",
+      "nur_in": [
+       "wegsehen"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "ansehen",
+      "art": "richtig",
+      "name": "Statue ansehen"
+     },
+     {
+      "id": "wegsehen",
+      "art": "falsch",
+      "name": "Rücken zur Statue"
+     }
+    ],
+    "ohne_objekte": [
+     "block"
+    ]
+   }
+  },
+  {
+   "id": "brunnen",
+   "name": "Madness am Brunnen abbauen",
+   "karten": [
+    "Still Waters (Removal)",
+    "Still Waters (Immunity)"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "knopf": null
+    },
+    "schritte": [
+     "mitte"
+    ]
+   },
+   "szene": {
+    "dauer": 10500,
+    "ausschnitt": [
+     -7800,
+     900,
+     -5300,
+     3700
+    ],
+    "zeitachse": {
+     "start": 88000
+    },
+    "akteure": [
+     {
+      "anzeige": [{"art": "stapel", "von": 0, "bis": 4000, "wert": 20, "maximum": 99, "legende": "Madness-Stacks"}, {"art": "stapel", "von": 4000, "bis": 10500, "wert": 10, "maximum": 99, "legende": "Madness-Stacks"}, {"art": "zeit", "von": 4000, "bis": 64000, "legende": "Brunnen gesperrt", "beleg": {"quelle": "Q5", "satz": "Wiki: Nach Leave wirkt Still Waters 60 s, so lange geht kein Brunnen."}}],
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "west_an"
+       },
+       {
+        "t": 1500,
+        "ort": "brunnen_links"
+       },
+       {
+        "t": 4000,
+        "ort": "brunnen_links"
+       },
+       {
+        "t": 10000,
+        "ort": "west_weiter"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "eintauchen",
+      "art": "marke",
+      "mechanik": "Still Waters (Removal)",
+      "symbol": "brunnen",
+      "an": "du",
+      "von": 1500,
+      "bis": 4000,
+      "legende": "Hände eintauchen",
+      "beleg": {
+       "quelle": "Q2",
+       "satz": "Snow Crows: Hände eintauchen nimmt 10 Stacks, danach Leave anklicken; in 16 Logs genau minus 10 (L2)."
+      }
+     },
+     {
+      "id": "ziel_brunnen",
+      "art": "ziel",
+      "ort": "brunnen_links",
+      "von": 0,
+      "bis": 1500,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "an",
+      "t": 0,
+      "ansage": "Ankunft links",
+      "text": "Lauf zum Brunnen, wenn du viele Madness-Stacks hast.",
+      "befehl": "Lauf zum Brunnen links."
+     },
+     {
+      "id": "eintauchen",
+      "t": 1500,
+      "ansage": "Hände eintauchen",
+      "text": "Tauch die Hände ein und wähl danach im Dialog Leave.",
+      "befehl": "Wähl nach dem Eintauchen Leave.",
+      "bild": 2500
+     },
+     {
+      "id": "weiter",
+      "t": 4000,
+      "ansage": "10 Stacks weniger",
+      "text": "Lauf weiter, eine Minute lang wirkt kein Brunnen mehr.",
+      "befehl": "Lauf weiter zur Gruppe."
+     }
+    ]
+   }
+  },
+  {"id": "knoepfe", "name": "Knöpfe für die Türen", "karten": ["knoepfe"], "zuordnung": {"rollen": {"knopf": null, "dps": null}, "schritte": ["mitte", "ende"]}}
+ ],
+ "ohne_szene": [],
+ "geplant_gespielt": {
+  "geplant": "Die Gruppe geht durch Portale und teilt sich auf mehrere Knöpfe auf.",
+  "quelle": "Q3",
+  "punkte": [
+   {
+    "thema": "Knöpfe",
+    "heute": "Ein oder zwei Spieler laufen die ersten Knöpfe allein. Die Hauptgruppe geht durchs linke Portal.",
+    "quelle": "Q4",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Brunnen",
+    "heute": "Langsame Gruppen tauchen die Hände ein; schnelle trinken für kurze Immunität.",
+    "quelle": "Q3",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Unsere Logs",
+    "heute": "Der Weg dauert in unseren Logs zwei bis drei Minuten.",
+    "quelle": "L1",
+    "sicherheit": "sicher"
+   }
+  ]
+ },
+ "cheese": [
+  {
+   "titel": "Sprung zum Skip-Knopf",
+   "text": "Spring mit Sprung- oder Teleport-Fertigkeit über die Lücke zum Knopf. Lauf danach in die große Statue, die dich zum Start bringt.",
+   "wer": "Spieler mit beweglicher Klasse",
+   "risiko": "Wer die Lücke verfehlt, stürzt ab.",
+   "voraussetzungen": [
+    "Sprung- oder Teleport-Fertigkeit",
+    "Gleiten geht hier nicht"
+   ],
+   "ausloeser": "Der Läufer steht an der Lücke vor dem Skip-Knopf.",
+   "abbruch": "Die Fertigkeit ist nicht bereit.",
+   "rueckfall": "Lauf auf dem normalen Weg zum Knopf.",
+   "quelle": "Q4"
+  }
+ ],
+ "videos": [
+  {
+   "titel": "GW2 Wing 3 - Twisted Castle walkthrough, step by step",
+   "kanal": "LilacDragon",
+   "datum": "2025-08-20",
+   "url": "https://www.youtube.com/watch?v=Ja6MPHk2fXQ",
+   "art": "erklaerung",
+   "modus": "normal",
+   "zeitmarke_s": 55
+  },
+  {
+   "titel": "Twisted Castle Solo Reaper | 3:26 (pug buttons)",
+   "kanal": "Jasko",
+   "datum": "2026-05-13",
+   "url": "https://www.youtube.com/watch?v=RPRTEIeUoc8",
+   "art": "pov",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  },
+  {
+   "titel": "GW2: How to Thief - Twisted Castle",
+   "kanal": "Vitarain",
+   "datum": "2026-09-09",
+   "url": "https://www.youtube.com/watch?v=fLW5Dr-WQc8",
+   "art": "pov",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  }
+ ],
+ "unklar": [
+  {
+   "id": "knopf-orte",
+   "thema": "Lage der Knöpfe",
+   "text": "Die Knöpfe stehen in keinem Log. Die zwei Knöpfe in der Skizze sind Beispiele.",
+   "quellen": [
+    "Q5",
+    "L1"
+   ],
+   "bezug": [
+    "kopf"
+   ]
+  },
+  {
+   "id": "knopf-namen",
+   "thema": "Namen der Knöpfe",
+   "text": "Die Quellen nummerieren die Knöpfe unterschiedlich; der Guide nennt darum keine Nummern.",
+   "quellen": [
+    "Q4",
+    "Q5"
+   ],
+   "bezug": [
+    "kopf"
+   ]
+  }
+ ],
+ "schritte": [
+  {
+   "id": "anfang",
+   "titel": "Erstes Drittel: durch die Portale",
+   "hp": "Anfang des Wegs",
+   "ei_phasen": [],
+   "abschnitte": [
+    "Zeit 1 von 3"
+   ],
+   "mechaniken": [
+    "Madness",
+    "Chaotic Haze",
+    "Statue TP",
+    "Still Waters (Removal)",
+    "Still Waters (Immunity)"
+   ],
+   "was": "Die Gruppe startet oben und geht durchs linke Portal zum Plattform-Ring.",
+   "szenen": {
+    "dps": {
+     "satz": "Geh mit der Hauptgruppe durch das linke Portal. Dreh dich nach jedem Portal vom Turm in der Mitte weg.",
+     "kurz": "Geh durchs linke Portal, dreh dich vom Turm weg.",
+     "objekte": [
+      {
+       "art": "objekt",
+       "ort": "turm",
+       "symbol": "turm",
+       "text": "Turm: nicht hinsehen"
+      },
+      {
+       "art": "objekt",
+       "ort": "statue_1",
+       "symbol": "statue",
+       "mechanik": "Statue TP",
+       "text": "Statue: nicht berühren"
+      },
+      {
+       "art": "du",
+       "ort": "du_1"
+      },
+      {
+       "art": "pfeil",
+       "von": "start",
+       "nach": "du_1",
+       "bewegung": "teleport",
+       "text": "Portal"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib bei der Hauptgruppe und heil nach Furcht und Pein.",
+     "kurz": "Bleib bei der Gruppe, heil nach Madness-Schaden."
+    },
+    "knopf": {
+     "satz": "Lauf allein zu deinem Seitenknopf, den dir der Lead nennt. Weich Statuen aus, schau nicht zum Turm.",
+     "kurz": "Lauf allein zum Seitenknopf.",
+     "objekte": [
+      {
+       "art": "objekt",
+       "ort": "turm",
+       "symbol": "turm",
+       "text": "Turm: nicht hinsehen"
+      },
+      {
+       "art": "objekt",
+       "ort": "knopf_a",
+       "symbol": "knopf",
+       "text": "Knopf"
+      },
+      {
+       "art": "objekt",
+       "ort": "knopf_b",
+       "symbol": "knopf",
+       "text": "Knopf"
+      },
+      {
+       "art": "objekt",
+       "ort": "statue_1",
+       "symbol": "statue",
+       "mechanik": "Statue TP",
+       "text": "Statue: nicht berühren"
+      },
+      {
+       "art": "objekt",
+       "ort": "statue_2",
+       "symbol": "statue",
+       "mechanik": "Statue TP"
+      },
+      {
+       "art": "du",
+       "ort": "laeufer"
+      }
+     ]
+    }
+   },
+   "alles": {
+    "satz": "Gesamtansicht: Hauptgruppe auf dem Plattform-Ring, Knopf-Läufer allein an den Seitenknöpfen.",
+    "objekte": [
+     {
+      "art": "objekt",
+      "ort": "turm",
+      "symbol": "turm",
+      "text": "Turm: nicht hinsehen"
+     },
+     {
+      "art": "objekt",
+      "ort": "statue_1",
+      "symbol": "statue",
+      "mechanik": "Statue TP",
+      "text": "Statue: nicht berühren"
+     },
+     {
+      "art": "gruppe",
+      "ort": "du_1",
+      "text": "Hauptgruppe"
+     },
+     {
+      "art": "spieler",
+      "ort": "laeufer",
+      "text": "Knopf-Läufer"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mitte",
+   "titel": "Zweites Drittel: Knöpfe und Brunnen",
+   "hp": "Mitte des Wegs",
+   "ei_phasen": [],
+   "abschnitte": [
+    "Zeit 2 von 3"
+   ],
+   "mechaniken": [
+    "Madness",
+    "Chaotic Haze",
+    "Statue TP",
+    "Still Waters (Removal)",
+    "Still Waters (Immunity)"
+   ],
+   "was": "Die Gruppe drückt Knöpfe, fünf von sieben öffnen die Tür.",
+   "szenen": {
+    "dps": {
+     "satz": "Drück mit der Gruppe die Knöpfe am Weg. Hast du viele Madness-Stacks, tauch am Brunnen die Hände ein und klick Leave an.",
+     "kurz": "Drück die Knöpfe, tauch bei vielen Madness-Stacks am Brunnen die Hände ein.",
+     "objekte": [
+      {
+       "art": "objekt",
+       "ort": "turm",
+       "symbol": "turm",
+       "text": "Turm: nicht hinsehen"
+      },
+      {
+       "art": "objekt",
+       "ort": "brunnen_links",
+       "symbol": "brunnen",
+       "text": "Brunnen: eintauchen, Leave"
+      },
+      {
+       "art": "objekt",
+       "ort": "brunnen_unten",
+       "symbol": "brunnen"
+      },
+      {
+       "art": "objekt",
+       "ort": "brunnen_rechts",
+       "symbol": "brunnen"
+      },
+      {
+       "art": "objekt",
+       "ort": "knopf_a",
+       "symbol": "knopf",
+       "text": "Knopf"
+      },
+      {
+       "art": "du",
+       "ort": "du_2"
+      },
+      {
+       "art": "pfeil",
+       "von": "du_1",
+       "nach": "du_2",
+       "bewegung": "laufweg",
+       "text": "Am Ring entlang"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib bei der Hauptgruppe und heil nach Furcht und Pein.",
+     "kurz": "Bleib bei der Gruppe, heil nach Madness-Schaden."
+    },
+    "knopf": {
+     "satz": "Drück deinen Seitenknopf und lauf zurück zur Gruppe. Hast du viele Madness-Stacks, tauch am Brunnen die Hände ein und klick Leave an.",
+     "kurz": "Drück den Knopf, lauf zur Gruppe zurück.",
+     "objekte": [
+      {
+       "art": "objekt",
+       "ort": "turm",
+       "symbol": "turm",
+       "text": "Turm: nicht hinsehen"
+      },
+      {
+       "art": "objekt",
+       "ort": "knopf_a",
+       "symbol": "knopf",
+       "text": "Knopf"
+      },
+      {
+       "art": "objekt",
+       "ort": "knopf_b",
+       "symbol": "knopf",
+       "text": "Knopf"
+      },
+      {
+       "art": "objekt",
+       "ort": "statue_1",
+       "symbol": "statue",
+       "mechanik": "Statue TP",
+       "text": "Statue: nicht berühren"
+      },
+      {
+       "art": "objekt",
+       "ort": "statue_2",
+       "symbol": "statue",
+       "mechanik": "Statue TP"
+      },
+      {
+       "art": "du",
+       "ort": "laeufer"
+      }
+     ]
+    }
+   },
+   "alles": {
+    "satz": "Gesamtansicht: Hauptgruppe auf dem Plattform-Ring, Knopf-Läufer allein an den Seitenknöpfen.",
+    "objekte": [
+     {
+      "art": "objekt",
+      "ort": "turm",
+      "symbol": "turm",
+      "text": "Turm: nicht hinsehen"
+     },
+     {
+      "art": "objekt",
+      "ort": "brunnen_links",
+      "symbol": "brunnen",
+      "text": "Brunnen: eintauchen, Leave"
+     },
+     {
+      "art": "objekt",
+      "ort": "brunnen_unten",
+      "symbol": "brunnen"
+     },
+     {
+      "art": "objekt",
+      "ort": "brunnen_rechts",
+      "symbol": "brunnen"
+     },
+     {
+      "art": "objekt",
+      "ort": "knopf_a",
+      "symbol": "knopf",
+      "text": "Knopf"
+     },
+     {
+      "art": "gruppe",
+      "ort": "du_2",
+      "text": "Hauptgruppe"
+     },
+     {
+      "art": "spieler",
+      "ort": "laeufer",
+      "text": "Knopf-Läufer"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ende",
+   "titel": "Letztes Drittel: zur Glocke",
+   "hp": "Ende des Wegs",
+   "ei_phasen": [],
+   "abschnitte": [
+    "Zeit 3 von 3"
+   ],
+   "mechaniken": [
+    "Madness",
+    "Chaotic Haze",
+    "Statue TP",
+    "Still Waters (Removal)",
+    "Still Waters (Immunity)"
+   ],
+   "was": "Fünf gedrückte Knöpfe öffnen die Tür zur Glocke.",
+   "szenen": {
+    "dps": {
+     "satz": "Lauf mit der Gruppe rechts hinauf zur Glocke. Weich den Statuen aus, sonst landest du wieder am Start.",
+     "kurz": "Lauf rechts hinauf zur Glocke, weich Statuen aus.",
+     "objekte": [
+      {
+       "art": "objekt",
+       "ort": "turm",
+       "symbol": "turm",
+       "text": "Turm: nicht hinsehen"
+      },
+      {
+       "art": "objekt",
+       "ort": "statue_2",
+       "symbol": "statue",
+       "mechanik": "Statue TP"
+      },
+      {
+       "art": "objekt",
+       "ort": "glocke",
+       "symbol": "banner",
+       "text": "Glocke: Ziel"
+      },
+      {
+       "art": "du",
+       "ort": "du_3"
+      },
+      {
+       "art": "pfeil",
+       "von": "du_3",
+       "nach": "glocke",
+       "bewegung": "laufweg",
+       "text": "Zur Glocke"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib bei der Hauptgruppe und heil nach Furcht und Pein.",
+     "kurz": "Bleib bei der Gruppe, heil nach Madness-Schaden."
+    },
+    "knopf": {
+     "satz": "Komm zur Gruppe zurück und lauf mit ihr zur Glocke. Fehlt ein Knopf, drück einen Ersatzknopf.",
+     "kurz": "Komm zur Gruppe zurück, lauf zur Glocke.",
+     "objekte": [
+      {
+       "art": "objekt",
+       "ort": "turm",
+       "symbol": "turm",
+       "text": "Turm: nicht hinsehen"
+      },
+      {
+       "art": "objekt",
+       "ort": "knopf_a",
+       "symbol": "knopf",
+       "text": "Knopf"
+      },
+      {
+       "art": "objekt",
+       "ort": "knopf_b",
+       "symbol": "knopf",
+       "text": "Knopf"
+      },
+      {
+       "art": "objekt",
+       "ort": "statue_1",
+       "symbol": "statue",
+       "mechanik": "Statue TP",
+       "text": "Statue: nicht berühren"
+      },
+      {
+       "art": "objekt",
+       "ort": "statue_2",
+       "symbol": "statue",
+       "mechanik": "Statue TP"
+      },
+      {
+       "art": "du",
+       "ort": "laeufer"
+      }
+     ]
+    }
+   },
+   "alles": {
+    "satz": "Gesamtansicht: Hauptgruppe auf dem Plattform-Ring, Knopf-Läufer allein an den Seitenknöpfen.",
+    "objekte": [
+     {
+      "art": "objekt",
+      "ort": "turm",
+      "symbol": "turm",
+      "text": "Turm: nicht hinsehen"
+     },
+     {
+      "art": "objekt",
+      "ort": "statue_2",
+      "symbol": "statue",
+      "mechanik": "Statue TP"
+     },
+     {
+      "art": "objekt",
+      "ort": "glocke",
+      "symbol": "banner",
+      "text": "Glocke: Ziel"
+     },
+     {
+      "art": "gruppe",
+      "ort": "du_3",
+      "text": "Hauptgruppe"
+     },
+     {
+      "art": "spieler",
+      "ort": "laeufer",
+      "text": "Knopf-Läufer"
+     }
+    ]
+   }
+  }
+ ],
+ "geklaert": [
+  {
+   "id": "g_wahnsinn-takt-a567",
+   "text": "In 12 Logs steigt Madness alle 7 Sekunden um 1, beim Blick auf den Turm jede Sekunde.",
+   "quellen": [
+    "L2"
+   ]
+  }
+ ]
+}

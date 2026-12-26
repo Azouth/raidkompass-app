@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raidkompass.schema/build.schema.json",
+  "title": "Raid-Build",
+  "description": "Eine Datei je Build unter konfig/builds/ (Snow-Crows-Fakten, eigene) oder konfig/builds/metabattle/ (CC BY-SA 4.0). Namen, Symbole und Chatcode fuellt builds_pflege aufloesen. anzeige-Schluessel: <art>:<id> mit art spez, trait, skill, werte, item (IDs aus verschiedenen Endpunkten koennen gleich sein); Widergaenger zusaetzlich legende:<LegendN> mit Name und Symbol der Wechsel-Fertigkeit.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "klasse", "spezialisierung", "anzeige_name", "rolle", "nur_bosse", "einsteiger", "empfohlen",
+               "schwierigkeit", "chatcode", "build", "pflicht", "alternativen", "ausruestung", "anzeige", "texte",
+               "links", "quelle", "balance_stand", "pruefung", "richtwert"],
+  "$defs": {
+    "id": {"type": "integer", "minimum": 1},
+    "ids": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true},
+    "datum": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "url": {"type": "string", "pattern": "^https://[^\\s]+$"},
+    "text": {"type": "string", "minLength": 1, "maxLength": 400},
+    "waffensatz": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["satz", "haupt", "neben"],
+      "properties": {
+        "satz": {"enum": [1, 2]},
+        "haupt": {"type": "string", "minLength": 1},
+        "neben": {"type": ["string", "null"]}
+      }
+    },
+    "linie": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "wahl", "traits"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "wahl": {"type": "array", "items": {"enum": [0, 1, 2, 3]}, "minItems": 3, "maxItems": 3},
+        "traits": {"type": "array", "items": {"type": ["integer", "null"]}, "minItems": 3, "maxItems": 3}
+      }
+    },
+    "skill": {"type": ["integer", "null"], "minimum": 1}
+  },
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+    "klasse": {"enum": ["Guardian", "Warrior", "Revenant", "Engineer", "Ranger", "Thief", "Elementalist", "Mesmer", "Necromancer"]},
+    "spezialisierung": {"type": "string", "minLength": 1},
+    "anzeige_name": {"$ref": "#/$defs/text"},
+    "rolle": {"enum": ["power_dps", "condi_dps", "quick_dps", "alac_dps", "quick_heal", "alac_heal", "kiter", "hand_kite"]},
+    "nur_bosse": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "einsteiger": {"type": "boolean"},
+    "empfohlen": {"type": "boolean"},
+    "schwierigkeit": {"enum": [1, 2, 3]},
+    "leicht": {
+      "enum": ["wenig_tasten", "einfache_rotation"],
+      "description": "Low-Intensity-Build: wenig_tasten = hoechstens sechs Tasten im Kern (Video oder Golem-Log), einfache_rotation = einfache Abfolge, aber mehr Tasten. Fehlt bei allen anderen Builds."
+    },
+    "chatcode": {"type": "string", "pattern": "^\\[&[A-Za-z0-9+/=]+\\]$"},
+    "build": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["spez", "heal", "utilities", "elite", "legenden", "tiere", "waffen"],
+      "properties": {
+        "spez": {"type": "array", "items": {"$ref": "#/$defs/linie"}, "minItems": 3, "maxItems": 3},
+        "heal": {"$ref": "#/$defs/skill"},
+        "utilities": {"type": "array", "items": {"$ref": "#/$defs/skill"}, "minItems": 3, "maxItems": 3},
+        "elite": {"$ref": "#/$defs/skill"},
+        "legenden": {"type": "array", "items": {"type": "string", "pattern": "^Legend\\d+$"}, "maxItems": 2},
+        "tiere": {"type": "array", "items": {"$ref": "#/$defs/id"}, "maxItems": 2},
+        "waffen": {"type": "array", "items": {"$ref": "#/$defs/waffensatz"}, "minItems": 1, "maxItems": 2}
+      }
+    },
+    "pflicht": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["traits", "skills", "waffen"],
+      "properties": {
+        "traits": {"$ref": "#/$defs/ids"},
+        "skills": {"$ref": "#/$defs/ids"},
+        "waffen": {"type": "array", "items": {"enum": [1, 2]}, "uniqueItems": true}
+      }
+    },
+    "alternativen": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "utilities": {"$ref": "#/$defs/ids"},
+        "waffen": {"type": "array", "items": {"$ref": "#/$defs/waffensatz"}},
+        "rune": {"$ref": "#/$defs/ids"},
+        "relikt": {"$ref": "#/$defs/ids"}
+      }
+    },
+    "ausruestung": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["werte", "rune", "sigille", "relikt", "infusionen", "essen", "verbrauch"],
+      "properties": {
+        "werte": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["plaetze", "erlaubt"],
+            "properties": {
+              "plaetze": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true},
+              "erlaubt": {"type": "array", "items": {"$ref": "#/$defs/id"}, "minItems": 1, "uniqueItems": true}
+            }
+          }
+        },
+        "rune": {"$ref": "#/$defs/ids"},
+        "sigille": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["satz", "erlaubt"],
+            "properties": {
+              "satz": {"enum": [1, 2]},
+              "erlaubt": {"type": "array", "items": {"$ref": "#/$defs/id"}, "minItems": 1, "uniqueItems": true}
+            }
+          }
+        },
+        "relikt": {"$ref": "#/$defs/ids"},
+        "infusionen": {"$ref": "#/$defs/ids"},
+        "essen": {"$ref": "#/$defs/ids"},
+        "verbrauch": {"$ref": "#/$defs/ids"}
+      }
+    },
+    "anzeige": {
+      "type": "object",
+      "propertyNames": {"pattern": "^((spez|trait|skill|werte|item):\\d+|legende:Legend\\d+)$"},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name"],
+        "properties": {
+          "name": {"$ref": "#/$defs/text"},
+          "icon": {"$ref": "#/$defs/url"},
+          "attribute": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "texte": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kurz", "so_spielst_du", "ueben"],
+      "properties": {
+        "kurz": {"$ref": "#/$defs/text"},
+        "so_spielst_du": {"type": "array", "items": {"$ref": "#/$defs/text"}, "minItems": 1},
+        "ueben": {"$ref": "#/$defs/text"}
+      }
+    },
+    "links": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rotation", "weitere"],
+      "properties": {
+        "rotation": {"$ref": "#/$defs/url"},
+        "weitere": {"type": "array", "items": {"$ref": "#/$defs/url"}}
+      }
+    },
+    "quelle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["art", "url", "abgerufen", "stand_quelle", "lizenz"],
+      "properties": {
+        "art": {"enum": ["snowcrows_fakten", "metabattle", "eigen", "video"]},
+        "ersteller": {"type": "string", "minLength": 1, "description": "Name des Kanals, nur und immer bei art video"},
+        "url": {"$ref": "#/$defs/url"},
+        "abgerufen": {"$ref": "#/$defs/datum"},
+        "stand_quelle": {"type": ["string", "null"]},
+        "lizenz": {"type": ["string", "null"]}
+      }
+    },
+    "balance_stand": {"$ref": "#/$defs/datum"},
+    "pruefung": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["datum", "status", "faktencheck"],
+      "properties": {
+        "datum": {"oneOf": [{"$ref": "#/$defs/datum"}, {"type": "null"}]},
+        "status": {
+          "enum": ["ok", "quelle_alt", "entwurf", "wird_geprueft"],
+          "description": "quelle_alt: gegen die Quelle geprueft, die aber aelter als der letzte Balance-Patch ist (bleibt empfohlen, mit Hinweis)"
+        },
+        "faktencheck": {"type": ["string", "null"]}
+      }
+    },
+    "richtwert": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mitte_raid", "bosse", "era", "stand", "quelle"],
+          "properties": {
+            "mitte_raid": {"type": "integer", "minimum": 0},
+            "bosse": {"type": "integer", "minimum": 1},
+            "era": {"type": "string"},
+            "stand": {"$ref": "#/$defs/datum"},
+            "quelle": {"const": "gw2wingman"}
+          }
+        }
+      ]
+    }
+  }
+}

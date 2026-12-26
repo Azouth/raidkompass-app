@@ -1,0 +1,154 @@
+{
+ "_quelle": {
+  "version": 7,
+  "pruefsumme": "7bf0fb97527e",
+  "stand": {
+   "neu[0]": "0eaec56c6f3f",
+   "neu[1]": "7fc43ebbac5c",
+   "neu[2]": "5e4999b7dfcc",
+   "neu[3]": "7db85712c448",
+   "neu[4]": "5544728d7faf",
+   "raidlead_regeln.titel": "7b3caa1f55c9",
+   "raidlead_regeln.punkte[0]": "c38930ef6607",
+   "raidlead_regeln.punkte[1]": "b2a004c7da69",
+   "raidlead_regeln.punkte[2]": "606ac241051a",
+   "raidlead_regeln.punkte[3]": "fe7da80b3a25",
+   "titel": "a3cfd5b7c2fa",
+   "einleitung": "a19f343143bf",
+   "abschnitte[0].titel": "08afe4da2457",
+   "abschnitte[0].punkte[0]": "ca2d3e2aa421",
+   "abschnitte[0].punkte[1]": "b34338113ec3",
+   "abschnitte[0].punkte[2]": "2dafc9606960",
+   "abschnitte[0].punkte[3]": "d9a94e706993",
+   "abschnitte[0].punkte[4]": "c11ec7e64eea",
+   "abschnitte[1].titel": "5da468eaff66",
+   "abschnitte[1].punkte[0]": "1673ea110515",
+   "abschnitte[1].punkte[1]": "518c0076d28e",
+   "abschnitte[1].punkte[2]": "41744a5dbf10",
+   "abschnitte[1].punkte[3]": "c52c7329b464",
+   "abschnitte[1].punkte[4]": "55d5087f5cbe",
+   "abschnitte[1].punkte[5]": "a5804349e30e",
+   "abschnitte[1].punkte[6]": "fc770532ee01",
+   "abschnitte[1].punkte[7]": "22777a3a0bab",
+   "abschnitte[1].punkte[8]": "853d5765063c",
+   "abschnitte[1].punkte[9]": "440dbe49aa38",
+   "abschnitte[1].punkte[10]": "b3b2f7393cd6",
+   "abschnitte[1].punkte[11]": "19a508cd8b62",
+   "abschnitte[1].punkte[12]": "03be2483b8bf",
+   "abschnitte[1].punkte[13]": "aa12c810a6ea",
+   "abschnitte[2].titel": "fcf0e24b4a52",
+   "abschnitte[2].punkte[0]": "82cf67c7df15",
+   "abschnitte[2].punkte[1]": "16999348ee0e",
+   "abschnitte[2].punkte[2]": "aeada70407b9",
+   "abschnitte[2].punkte[3]": "1b8ced675a6e",
+   "abschnitte[3].titel": "a34dcb27796b",
+   "abschnitte[3].punkte[0]": "81624cc272d7",
+   "abschnitte[3].punkte[1]": "e72de11fa59d",
+   "abschnitte[3].punkte[2]": "cccfc31e8e4c",
+   "abschnitte[3].punkte[3]": "23ea2ebdd410",
+   "abschnitte[3].punkte[4]": "521514707639",
+   "abschnitte[3].punkte[5]": "30e79a9c2829",
+   "abschnitte[3].punkte[6]": "7e24f38dd98f",
+   "abschnitte[3].punkte[7]": "70be54e3f6f2",
+   "abschnitte[3].punkte[8]": "112985e2e73f",
+   "abschnitte[3].punkte[9]": "2350a842d453",
+   "abschnitte[4].titel": "9352fe30ad6e",
+   "abschnitte[4].punkte[0]": "f2ed4bb47431",
+   "abschnitte[5].titel": "a800f640810c",
+   "abschnitte[5].punkte[0]": "e4574f894d4b",
+   "abschnitte[5].punkte[1]": "766b53f64447",
+   "abschnitte[5].punkte[2]": "df723f764bec",
+   "serverhinweis": "f24a45eeabe1"
+  }
+ },
+ "neu": [
+  "The operator may also pause your guild if data is at risk or a law requires it. For a breach, you usually have 14 days to stop it.",
+  "You can stop at any time: a Discord admin writes to the operator or removes the bot.",
+  "The pinned notice is new, please pin it again. From now on, this applies whenever the text or a guild manager changes.",
+  "There are also new rules on liability, applicable law and messages to the guild.",
+  "Still applies: Drawings count like notes. Guild managers and raid leads live in the EU, the EEA or Switzerland. If you remove the bot, you delete its posts yourselves."
+ ],
+ "raidlead_regeln": {
+  "_zweck": "Regeln fuer Raid-Leads (Konzept Abschnitt 6, Klick vor der ersten Frage); eigene Version, gespeichert in mitgliedschaften.regeln_version.",
+  "version": 2,
+  "titel": "Rules for raid leads",
+  "punkte": [
+   "Questions to the raid leads are confidential. Use them only to help.",
+   "Do not pass anything on, not even screenshots.",
+   "The people asking see that you have read their question.",
+   "You live in the EU, Norway, Iceland, Liechtenstein or Switzerland. If you move away, give up the role in the app."
+  ]
+ },
+ "titel": "Agreement between Raidkompass and your guild",
+ "einleitung": "Between {verantwortlicher}, operator of Raidkompass (address in the legal notice), and the guild on the Discord server \"{server}\". {name}, owner or administrator of the server, agrees on behalf of the guild and confirms that they are authorized to do so. When appointed, the guild manager accepts the agreement and personally commits to Part C. A guild manager accepts later versions on behalf of the guild.",
+ "abschnitte": [
+  {
+   "titel": "Part A: Who decides what",
+   "punkte": [
+    "The operator alone decides on technology, accounts, sign-in, security, retention periods, support and which data a guild can see at all. The operator is a controller for the processing in Raidkompass in every case.",
+    "The guild decides who belongs to the guild in Raidkompass and who is a raid lead or guild manager, and therefore who reads questions to the raid leads. This also covers Raidkompass picking up from the server who leaves and which Discord roles people have.",
+    "Where the General Data Protection Regulation (GDPR) applies to the guild, the operator and the guild are joint controllers (Art. 26 GDPR) for: access and roles, questions to the raid leads, raid nights with notes and drawings to the squad and “Squad follows along”, raid events (including sign-ups on Discord without Raidkompass) and reports on notes, drawings and questions. If it does not apply to the guild because the guild's activities are purely personal, the operator remains the sole controller; the obligations in Parts B and C then apply as rules for using Raidkompass.",
+    "The guild alone is responsible for what it does with information outside Raidkompass.",
+    "Each person is responsible for the content of their own texts and drawings in Raidkompass (notes, drawings, questions, replies, messages, raid events), as the terms of use state. This does not change who decides what and who is responsible for what (Part A), nor your obligations under Parts B and C."
+   ]
+  },
+  {
+   "titel": "Part B: Obligations of the guild",
+   "punkte": [
+    "Use data from Raidkompass only for guild purposes: planning raids, answering questions, managing access.",
+    "Treat questions to the raid leads as confidential: do not pass them on, no screenshots or copies outside Raidkompass, unless the person asking agrees.",
+    "Only people who actually have the task become raid lead or guild manager. Roles are removed as soon as someone gives up the task.",
+    "Guild managers and raid leads must live in the EU, Norway, Iceland, Liechtenstein or Switzerland. This applies for as long as the guild uses Raidkompass. Raid leads confirm it themselves in the app. If someone moves away, or if someone from outside is to be given the task, the guild does not give them the role or takes it back.",
+    "Do not work around departures: no shared accounts, no passing on data of members who have left.",
+    "Do not ask for anything unrelated to the game (for example health, real names, addresses).",
+    "Create raid events only for the guild's raids and meetups. A guild manager directs the event posts to a channel of the guild; the posts show the name and choice of everyone signed up, including players without Raidkompass.",
+    "Keep notes and drawings to the squad factual: no names of other players, nothing offensive, nothing illegal and nothing else that the terms of use prohibit (hate speech, glorification of National Socialism, banned symbols). The same applies to messages to the guild and to raid events; names appear there only where necessary.",
+    "Review reported notes, drawings and reported questions to the raid leads or replies to them promptly and objectively, remove them if there is a violation, and give reasons for the decision. A violation is anything that is offensive or illegal or that breaks the terms of use, as well as notes and drawings with names of other players. If in doubt, leave the report open; the operator then decides. The operator can also remove what the guild leaves up. Do not try to find out who made the report.",
+    "Forward members' requests about their data to the operator within 7 days, for example access, rectification, erasure, restriction, objection or complaint.",
+    "Report a possible incident (for example a hacked Discord account of a guild manager or raid lead, a shared screenshot) to the operator immediately, within 24 hours at the latest.",
+    "Pin the notice \"Raidkompass on this server\" (text from the operator) in a channel that all members can see. If the text or a guild manager changes, the guild replaces it within 14 days.",
+    "Direct the bot's notices only to a channel that only guild managers and raid leads can see.",
+    "If the guild removes the bot or takes a channel away from it, the guild deletes the bot's posts there itself, above all event posts with names."
+   ]
+  },
+  {
+   "titel": "Part C: Obligations of the guild manager",
+   "punkte": [
+    "The guild manager complies with Part B (obligations of the guild) and makes sure that raid leads do too.",
+    "The guild manager only approves people who belong to the guild.",
+    "The guild manager reviews reports in their guild under the rules in Part B. The operator decides on reports about the guild manager's own notes and drawings.",
+    "If the guild manager leaves the guild or gives up the task, their role ends; a Discord admin or the operator appoints a new one."
+   ]
+  },
+  {
+   "titel": "Part D: Obligations of the operator",
+   "punkte": [
+    "Run Raidkompass securely and keep guilds strictly separate: no guild sees another guild's data.",
+    "Inform members (privacy notice with the section \"Guilds\" and the essence of this agreement).",
+    "Fulfill members' rights: access, export, rectification, erasure, restriction, objection.",
+    "Provide a reporting procedure for notes, drawings and questions to the raid leads. The operator sees reported content with the name of the person who reported it, the guild without it. A report only shows the operator the reported item, not the rest.",
+    "Delete data when it is no longer needed, especially after someone leaves and when the guild ends. Only records of this agreement are kept, for as short a time as possible.",
+    "Investigate and document incidents (personal data breaches). Always inform the data subjects and affected guilds as quickly as possible, even though the law only requires this if there is a high risk (Art. 34 GDPR). Anyone the operator cannot reach directly is informed through a public notice that does not identify any data subjects. Inform Discord if Discord's terms require it, without details that identify data subjects (no names, no Discord IDs). The operator notifies the supervisory authority of an incident without undue delay and, where feasible, within 72 hours, unless it is unlikely to result in a risk (Art. 33 GDPR). As a precaution, the operator counts the 72 hours from the earlier point in time: when the operator or the guild became aware of it. The operator also takes on these obligations for the guild.",
+    "Announce changes to this agreement in the app in advance. New guilds accept the current version when they register. In existing guilds, a new version applies as soon as a guild manager accepts it for the guild; until then, they have no guild manager features. If your guild does not accept a new version within 30 days, the guild features pause until it is accepted.",
+    "Pause or end a guild only if it breaches this agreement, and give the reason when doing so. Before that, the guild gets 14 days to stop the breach; for a serious breach, it can happen immediately. Without a breach, a guild is only paused in four cases: it does not accept a new version in time (D7), the bot has been removed (F1), data is at risk, or a law or an authority requires it. The pause ends as soon as the reason is gone.",
+    "If the operator shuts Raidkompass down, the operator announces this 30 days in advance. It can only be shorter if a law, an authority, ArenaNet or Discord requires it or data is at risk.",
+    "Take care of service providers, such as the server, and conclude the contracts for them. The operator checks whether an impact assessment is needed, and follows the rules for data outside the EU. If a supervisory authority asks, the operator replies, also for the guild; the guild helps with this."
+   ]
+  },
+  {
+   "titel": "Part E: Contact point",
+   "punkte": [
+    "The operator handles all data protection questions (support in the app or the email address in the legal notice). Members can also contact the guild; the guild forwards the request."
+   ]
+  },
+  {
+   "titel": "Part F: End",
+   "punkte": [
+    "The guild can stop at any time, without a reason: a Discord admin writes to the operator, who then ends it within 7 days at the latest. Or they remove the bot, and the guild ends after a 30-day pause. It also ends when the operator ends it under Part D. Raidkompass then deletes all of the guild's data except the records under D5.",
+    "The German version of this agreement is the binding one. Translations are meant to say the same thing and are there to help understanding.",
+    "Between themselves, the operator and the guild are liable as the terms of use state under “No guarantee”. This does not change members' rights, including compensation under the GDPR. German law applies."
+   ]
+  }
+ ],
+ "serverhinweis": "Raidkompass on this server. This guild uses Raidkompass (operator: {verantwortlicher}, contact and privacy notice: {datenschutz}). Joint controller for your guild's data: {gilde}, contact: the guild managers, currently {verwalter}. The Raidkompass bot is here because the guild uses Raidkompass. Discord sends it messages about all members of this server, for example who leaves the server or which roles someone has. The bot only checks whether they concern a Raidkompass account and stores nothing else: no names, no member lists. Purpose: access to Raidkompass ends when someone leaves the guild. The bot posts raid events in a channel of this server; anyone who can see the channel sees the name and choice of everyone signed up. If you sign up there with the buttons, even without Raidkompass, Raidkompass stores your Discord ID, your Discord name and your choice until 14 days after the event starts. With “Delete my data”, the server deletes your entries immediately, and the bot removes your name from its posts. If the bot loses the channel or the guild removes the bot, it can no longer edit or delete its posts; the guild then deletes them. Legal basis: legitimate interests (Art. 6(1)(f) GDPR); with a Raidkompass account, the contract for using it (point (b)). You have the rights under Arts. 15 to 21 GDPR, including the right to object, and you can lodge a complaint with a data protection supervisory authority."
+}

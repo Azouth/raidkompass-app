@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "raidkompass"
+dynamic = ["version"]
+description = "Raidkompass: Begleiter fuer Guild-Wars-2-Raids (Log-Auswertung, Boss-Guides, arcdps-Einrichtung, Mein Charakter; Windows-App mit Server)"
+requires-python = ">=3.11"
+dependencies = [
+    "werkstatt-kern[ui]>=0.3.3,<0.4",
+    "httpx",
+    "certifi",
+    "websockets",
+    "keyring",
+    "pydantic>=2,<3",
+    "platformdirs",
+    "velopack==1.2.161",
+]
+
+[project.optional-dependencies]
+# hypothesis fest: derandomize erzeugt je Version andere Folgen; Freigabe und Runpod testen so dasselbe.
+# codespell fest: Rechtschreibpruefung der englischen Texte (uebersetzung_werkzeug), gleiche Funde ueberall.
+dev = ["pytest", "pytest-xdist", "pytest-testmon", "filelock", "psutil", "ruff", "pyinstaller", "playwright>=1.65,<1.66", "pefile", "jsonschema", "schemathesis", "hypothesis==6.177.1", "codespell==2.4.3"]
+# Der Server (server/coach_server) laeuft lokal und im Docker-Image; httpx und websockets kommen aus den Hauptabhaengigkeiten.
+server = ["fastapi", "uvicorn[standard]", "psutil", "cryptography", "sqlcipher3", "pyrage", "resvg-py", "tzdata"]
+# Sicherheitspruefung vor jedem Release: python -m raidkompass.werkzeuge.sicherheit_pruefen
+# (semgrep und gitleaks kommen mit --einrichten in .werkzeuge/sicherheit, nicht in die venv)
+sicherheit = ["pip-audit", "bandit"]
+
+[tool.hatch.version]
+path = "raidkompass/version.py"
+pattern = 'VERSION = "(?P<version>[^"]+)"'
+
+[tool.hatch.build.targets.wheel]
+packages = ["raidkompass"]
+
+[tool.ruff.lint.per-file-ignores]
+# Lange Aussagen in den Server-Tests sind lesbarer als umgebrochene.
+"tests/server/test_gw2server_*.py" = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["raidkompass", "coach_server"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.bandit]
+# B404/B603: subprocess nur mit festen Listen ohne Shell (semgrep-Regel shell-befehl wacht darueber).
+skips = ["B404", "B603"]

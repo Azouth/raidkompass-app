@@ -1,0 +1,134 @@
+{
+ "_zweck": "Regeln des Build-Abgleichs. stufen: Teil -> muss|soll|fein (Teile wie in der Zeile `teil`, mit Zusatz _pflicht fuer die Pflicht-Teile des Builds). nie_fehlt: Teile, die nur Empfehlung sind (Essen stellt meist der Raid). werte_familien: erste passende Regel gewinnt; wenn = alle Attribute muessen da sein, ohne = keins davon. seltenheit_ziel je Gruppe (Gruppen aus ausruestung.json plaetze). zeit_stufen in aufsteigender Laenge (die Summe nimmt die laengste). reihenfolge: Sortierung der Zeilen auf der Seite. arten: neue Befund-Arten fuer wege.json. nicht_geprueft: Teile, die die API nicht kennt. fang_an: so viele fehlende Teile hebt die Seite oben hervor (wie ausruestung.json). gewicht: Ruestungsklasse je Beruf (Items aus Bank und Taschen passen nur mit dieser Klasse). item_typen: Item-Typ (`type`) je Platzgruppe, detail_typen: `details.type` je Gruppe (Ruestung und Waffe nehmen den Platz bzw. den Waffentyp des Builds). ohne_skills_wenn_legenden: beim Widergaenger bestimmen die Legenden die Fertigkeiten, die API zeigt dort die Entitaets-Palette, also keine Skill-Zeilen. empfehlung_grund: Grund fuer Essen und Verbrauch, wenn nichts davon im Bestand liegt (die API zeigt nicht, was gegessen wird). golem: eigener Bestwert am Golem fuer die Uebe-Seite: nur Kills, allein, an diesen Ziel-IDs (Standard Kitty Golem), in der Kategorie `kategorie` und nach dem letzten Bruch aus patches.json.",
+ "stufen": {
+  "elite": "muss",
+  "traits_pflicht": "muss",
+  "skills_pflicht": "muss",
+  "werte_familie": "muss",
+  "waffen_pflicht": "muss",
+  "legenden": "muss",
+  "traits": "soll",
+  "linien": "soll",
+  "werte": "soll",
+  "rune": "soll",
+  "sigille": "soll",
+  "relikt": "soll",
+  "seltenheit": "soll",
+  "skills": "fein",
+  "infusionen": "fein",
+  "essen": "fein",
+  "verbrauch": "fein",
+  "waffen": "fein",
+  "waffen_varianten": "fein",
+  "tiere": "fein"
+ },
+ "nie_fehlt": [
+  "essen",
+  "verbrauch"
+ ],
+ "werte_familien": [
+  {
+   "familie": "heilung",
+   "wenn": [
+    "Healing"
+   ],
+   "ohne": []
+  },
+  {
+   "familie": "segen",
+   "wenn": [
+    "BoonDuration"
+   ],
+   "ohne": [
+    "Healing"
+   ]
+  },
+  {
+   "familie": "zustand",
+   "wenn": [
+    "ConditionDamage"
+   ],
+   "ohne": []
+  },
+  {
+   "familie": "kraft",
+   "wenn": [],
+   "ohne": []
+  }
+ ],
+ "seltenheit_ziel": {
+  "waffe": "Ascended",
+  "ruecken": "Ascended",
+  "amulett": "Ascended",
+  "accessoire": "Ascended",
+  "ring": "Ascended"
+ },
+ "zeit_stufen": [
+  "sofort",
+  "tage",
+  "wochen"
+ ],
+ "reihenfolge": {
+  "stufe": [
+   "muss",
+   "soll",
+   "fein"
+  ],
+  "zustand": [
+   "fehlt",
+   "unklar",
+   "woanders",
+   "traegt"
+  ]
+ },
+ "arten": [
+  "werte_anders",
+  "waffe_fehlt",
+  "rune_anders",
+  "sigill_anders",
+  "relikt_anders"
+ ],
+ "nicht_geprueft": [
+  {
+   "teil": "waffen_varianten",
+   "grund": "api_kennt_nicht"
+  }
+ ],
+ "fang_an": 3,
+ "gewicht": {
+  "Guardian": "Heavy",
+  "Warrior": "Heavy",
+  "Revenant": "Heavy",
+  "Engineer": "Medium",
+  "Ranger": "Medium",
+  "Thief": "Medium",
+  "Elementalist": "Light",
+  "Mesmer": "Light",
+  "Necromancer": "Light"
+ },
+ "item_typen": {
+  "ruestung": "Armor",
+  "waffe": "Weapon",
+  "ruecken": "Back",
+  "amulett": "Trinket",
+  "accessoire": "Trinket",
+  "ring": "Trinket",
+  "relikt": "Relic"
+ },
+ "detail_typen": {
+  "amulett": "Amulet",
+  "accessoire": "Accessory",
+  "ring": "Ring",
+  "rune": "Rune",
+  "sigill": "Sigil"
+ },
+ "ohne_skills_wenn_legenden": true,
+ "empfehlung_grund": "api_kennt_nicht",
+ "golem": {
+  "kategorie": "Golem",
+  "boss_ids": [
+   16199
+  ],
+  "spieler": 1
+ }
+}

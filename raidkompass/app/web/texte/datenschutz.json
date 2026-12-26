@@ -1,0 +1,522 @@
+{
+ "hinweis": "Datenschutzhinweis der App und der Server-Seite /datenschutz. Platzhalter {verantwortlicher}, {anschrift}, {email} und {stand} kommen aus app.json. Neue Inhalte brauchen eine neue Version.",
+ "version": 21,
+ "_textversionen": "Version je Zustimmungstext. Die App schickt sie mit jeder Wahl an den Server (Nachweis nach Art. 7 Abs. 1). Aendert sich ein Text, steigt seine Nummer; tests/app/test_018_textversionen.py haelt dafuer den Fingerabdruck jedes Texts fest.",
+ "textversionen": {
+  "fehler": 3,
+  "freiwillig": 3,
+  "hilfesitzung": 1,
+  "bedingungen": 6,
+  "notizen_senden": 2
+ },
+ "_daten": "Eine Liste fuer den Kasten unter Mein Konto und die Tabelle im Hinweis (Abschnitt mit \"daten\": true). Jede Stufe aus ereignisse.json muss hier vorkommen; jede 'id' braucht einen Beleg.",
+ "daten": [
+  {
+   "id": "konto",
+   "name": "Konto und Zugang",
+   "stufe": "pflicht",
+   "was": "Discord-ID, Discord-Name, Rolle (Betreiber oder Mitglied), Sperre durch den Betreiber mit Grund, erste und letzte Anmeldung, Tag des letzten Kontakts. Ohne Gilde: seit wann, und welche Gilde dir den Beitritt anbietet, mit deiner Antwort",
+   "wozu": "Zugang zu Raidkompass",
+   "wer": "der Betreiber; die Verwalter deiner Gilde sehen nur deinen Namen",
+   "grundlage": "lit. b, Sperre lit. f",
+   "wie_lange": "bis du dein Konto löschst; nach 12 Monaten ohne Kontakt automatisch; wartest du nur auf Freischaltung, nach 30 Tagen. Ein Angebot zum Beitritt, bis du beitrittst oder den Discord-Server verlässt"
+  },
+  {
+   "id": "gilden",
+   "name": "Gilden und Rolle",
+   "stufe": "pflicht",
+   "was": "Je Gilde: ob du wartest, freigeschaltet oder gesperrt bist, deine Rolle (Mitglied, Raid-Lead, Verwalter) und ob sie aus einer Discord-Rolle kommt, seit wann, wann Discord deine Mitgliedschaft zuletzt bestätigt hat, und ob du die Regeln deiner Rolle angenommen hast (Verwalter: welche Fassung der Gilden-Vereinbarung), mit der Sprache des Texts, und wann du das Amt als Raid-Lead selbst abgegeben hast",
+   "wozu": "Zugang zu deiner Gilde und ihren Funktionen",
+   "wer": "die Verwalter deiner Gilde (Name, Status, Rolle, seit wann, pausierte Rechte), der Betreiber; andere Gilden nie. Bist du Verwalter, sehen alle Mitglieder deiner Gilde deinen Namen. Er steht auch im angehefteten Hinweis auf eurem Discord-Server",
+   "grundlage": "lit. b, Sperre in der Gilde lit. f",
+   "wie_lange": "bis du die Gilde verlässt, dann 30 Tage; wartend 30 Tage; gesperrt höchstens 1 Jahr; endet die Gilde oder löschst du dein Konto, sofort"
+  },
+  {
+   "id": "anmeldung",
+   "name": "Anmeldung",
+   "stufe": "pflicht",
+   "was": "Anmeldung (als Prüfsumme), Gerätekennung, Prüfcode und Sprache der Seite beim Anmelden",
+   "wozu": "Anmeldung nur auf deinem PC",
+   "wer": "niemand, nur der Server",
+   "grundlage": "lit. b",
+   "wie_lange": "höchstens 90 Tage, Prüfcode wenige Minuten"
+  },
+  {
+   "id": "entscheidungen",
+   "name": "Deine Wahl",
+   "stufe": "pflicht",
+   "was": "Wann du was gewählt hast: Ja oder Nein zu Fehlerberichten und „Mehr Infos“, Widerspruch, dazu wann du die Nutzungsbedingungen angenommen und bestätigt hast, dass du mindestens 18 bist (bei der Anmeldung oder mit „Annehmen“), jeweils mit Fassung und Sprache des Texts",
+   "wozu": "nachweisen, was du erlaubt hast",
+   "wer": "der Betreiber",
+   "grundlage": "lit. b, c",
+   "wie_lange": "bis du dein Konto löschst; ändert sich deine Wahl, bleibt die alte als Beleg"
+  },
+  {
+   "id": "verbindung",
+   "name": "Verbindung",
+   "stufe": "pflicht",
+   "was": "Ob deine App gerade verbunden ist und welche Version sie hat",
+   "wozu": "Hilfe, Tickets und die Prüfung, ob deine App aktuell genug ist",
+   "wer": "niemand, nur der Server",
+   "grundlage": "lit. b",
+   "wie_lange": "nur solange die Verbindung besteht"
+  },
+  {
+   "id": "betreiber_anzeige",
+   "name": "Anzeige für den Admin",
+   "stufe": "betreiber_anzeige",
+   "was": "Anzeige „verbunden“ und die zuletzt bekannte App-Version",
+   "wozu": "Überblick, wer welche Version nutzt",
+   "wer": "nur der Betreiber (Seite „Admin“)",
+   "grundlage": "lit. f",
+   "wie_lange": "Verbindung nur jetzt; Version bis zur nächsten; Widerspruch löscht sie sofort"
+  },
+  {
+   "id": "fehler",
+   "name": "Fehlerberichte",
+   "stufe": "fehler",
+   "was": "Fehlerberichte: welcher Fehler wo im Raidkompass-Code (Datei und Zeile), wann und wie oft, App-Version, dein Konto",
+   "wozu": "Fehler finden und beheben",
+   "wer": "nur der Betreiber",
+   "grundlage": "lit. a",
+   "wie_lange": "30 Tage; Abschalten löscht sofort"
+  },
+  {
+   "id": "freiwillig",
+   "name": "Mehr Infos für den Admin",
+   "stufe": "freiwillig",
+   "was": "Ausgewertete Kämpfe (Boss, Modus, Zeit), nicht auswertbare Logs (Anzahl, Grund), App-Starts, App- und Spiel-Updates, wann du die App zuletzt offen hattest und benutzt hast, deine Einrichtung (Prüfergebnis, Versionen und Einstellungen der Zusatzprogramme, Zahl und Größe der Logs, nie Pfade); ob die App gerade offen ist, seit wann und ob du sie benutzt; ob du die Einführung fertig hast; das Ergebnis von „Für mich einrichten“",
+   "wozu": "dir schneller helfen: der Betreiber sieht es auf seiner Seite „Admin“",
+   "wer": "nur der Betreiber, nie deine Gilde",
+   "grundlage": "lit. a",
+   "wie_lange": "Ereignisse 30 Tage; Einrichtung und Zeitpunkte nur der letzte Stand; Abschalten löscht sofort"
+  },
+  {
+   "id": "hilfesitzung",
+   "name": "Hilfesitzung",
+   "stufe": "moment",
+   "was": "Wer hilft, Beginn, Ende und wann du Ja gesagt hast, mit der Sprache des Texts. Deine offene Seite leitet der Server nur weiter: Start, Kämpfe, Kampf, Verlauf und Raid-Abend mit deinen Zahlen; Einstellungen, Einführung und Mein Konto nur als Ja/Nein, Anzahl und Ergebnis der Einrichtung; Boss-Guides nur Boss, Rolle, Schritt und Modus; bei Mein Charakter, Raid-Builds, Impressum, Datenschutz, Nutzungsbedingungen, Hilfe holen, Frage, Admin, Ansicht eines Mitglieds, Meldungen und Gilde verwalten nur, dass du dort bist. Nie Ordner, Pfade, Dateinamen, dein Bildschirm, Namen oder Werte deiner Mitspieler",
+   "wozu": "dir zeigen, wo etwas zu finden ist",
+   "wer": "die Ansicht nur der Betreiber, der dir hilft",
+   "grundlage": "lit. a",
+   "wie_lange": "30 Tage nach dem Ende; die Ansicht speichert niemand"
+  },
+  {
+   "id": "tickets",
+   "name": "Support-Tickets",
+   "stufe": "moment",
+   "was": "Support-Tickets über „Hilfe holen“: dein Text, die Antworten und „Wo hakt es?“. Nur mit dem Haken „Technik-Infos mitschicken“: App-Version, Ergebnis der Einrichtung (Ampel und Codes, keine Werte) und die Namen der letzten 3 Seiten, die du offen hattest",
+   "wozu": "deine Fragen beantworten",
+   "wer": "nur der Betreiber, nie deine Gilde",
+   "grundlage": "lit. a, b",
+   "wie_lange": "90 Tage nach Erledigung; ohne Antwort nach 180 Tagen geschlossen"
+  },
+  {
+   "id": "hilfe_discord",
+   "name": "Hilfe-Tickets in Discord",
+   "stufe": "moment",
+   "was": "Öffnest du in #hilfe auf meinem Discord-Server ein Ticket: was du dort schreibst, auch Bilder, und dein Discord-Name im Namen des Threads. Unser Server bekommt nur den Klick und speichert davon nichts",
+   "wozu": "dir helfen, auch ohne Raidkompass-Konto",
+   "wer": "du und der Betreiber; Discord",
+   "grundlage": "lit. b",
+   "wie_lange": "90 Tage nach dem Schließen; ohne neue Nachricht gilt ein Ticket nach 7 Tagen als geschlossen"
+  },
+  {
+   "id": "raidlead_fragen",
+   "name": "Fragen an die Raid-Leads",
+   "stufe": "moment",
+   "was": "Fragen an die Raid-Leads deiner Gilde: dein Text, die Antworten mit Namen, wer die Frage wann zuerst gelesen hat",
+   "wozu": "Raid-Leads deiner Gilde helfen dir",
+   "wer": "die Raid-Leads und Verwalter deiner Gilde; der Betreiber nur eine Nachricht, die jemand meldet",
+   "grundlage": "lit. b; wer wann gelesen hat: lit. f",
+   "wie_lange": "30 Tage nach Erledigung; ohne Aktivität nach 90 Tagen erledigt; spätestens nach 180 Tagen; verlässt du die Gilde, sieht sie die Frage nicht mehr und nach 30 Tagen ist sie weg"
+  },
+  {
+   "id": "glocke",
+   "name": "Glocke",
+   "stufe": "intern",
+   "was": "Nachrichten an dich in der Glocke oben rechts: Recht pausiert oder wieder frei, Antwort auf eine Frage, Nachricht der Gildenleitung oder des Betreibers, entfernte Notiz, Zeichnung, Frage oder Antwort mit Grund, Raid-Termine, für Verwalter neue Anmeldungen. Nie der Name von jemandem, der etwas gemeldet hat",
+   "wozu": "dir sagen, was sich bei deinen Rechten, Fragen und Terminen tut",
+   "wer": "nur du",
+   "grundlage": "lit. b",
+   "wie_lange": "gelesen 30 Tage, sonst 90 Tage; zu einem Termin mit dem Termin"
+  },
+  {
+   "id": "rechte",
+   "name": "Pausierte Rechte",
+   "stufe": "intern",
+   "was": "Pausiert die Gildenleitung oder der Betreiber eins deiner Rechte (zum Beispiel „Notizen und Zeichnungen senden“): welches Recht, bis wann, der Grund, ob Gildenleitung oder Betreiber, und wann",
+   "wozu": "Missbrauch begrenzen und dir den Grund sagen",
+   "wer": "du (in der Glocke), die Verwalter deiner Gilde (Gründe des Betreibers nicht), der Betreiber",
+   "grundlage": "lit. f",
+   "wie_lange": "bis zum Ende der Pause oder zur Freigabe; endet deine Mitgliedschaft, mit ihr"
+  },
+  {
+   "id": "bot",
+   "name": "Discord-Bot",
+   "stufe": "intern",
+   "was": "Meldungen „Neues Ticket von <Name>“, „Neue Anmeldung wartet: <Name>“ und „Neue Gilde wartet“ (Gilde, wer sie angefragt und wer zugestimmt hat) in einem Kanal meines Discord-Servers, den nur ich sehe (nie dein Text). Nach meiner Entscheidung steht dort mein Name und das Ergebnis; in den Knöpfen steht deine interne Nummer",
+   "wozu": "neue Fragen, Anmeldungen und Gilden schnell sehen",
+   "wer": "nur der Betreiber",
+   "grundlage": "lit. f",
+   "wie_lange": "30 Tage, dann löscht der Server die Nachricht bei Discord. Löschst du dein Konto, sofort; nur „Neue Gilde wartet“ bleibt immer 30 Tage"
+  },
+  {
+   "id": "gilden_bot",
+   "name": "Bot in deiner Gilde",
+   "stufe": "intern",
+   "was": "Hinweise ohne Namen im Kanal der Gildenleitung (zum Beispiel „Neue Anmeldungen warten“), Posts zu Raid-Terminen. Hat der Discord-Admin der Gilde kein Konto, schreibt ihm der Bot wichtige Hinweise zur Gilde direkt. Discord meldet dem Bot, wer den Gilden-Server verlässt und welche Rollen jemand hat; davon speichert er nur, ob du dazugehörst und welche Rolle du in Raidkompass hast",
+   "wozu": "die Gildenleitung erinnern, Termine zeigen, Zugang beim Austritt beenden",
+   "wer": "wer den Kanal im Discord sieht",
+   "grundlage": "lit. f; Termine mit Konto lit. b, ohne Konto lit. f",
+   "wie_lange": "Hinweise 30 Tage; Termin-Posts bis 14 Tage nach Beginn des Termins; Meldungen von Discord gar nicht; entfernt die Gilde den Bot oder nimmt ihm den Kanal, kann er seine Posts nicht mehr ändern oder löschen, dann löscht die Gilde sie"
+  },
+  {
+   "id": "gruppentaktik",
+   "name": "Gruppentaktik",
+   "stufe": "intern",
+   "was": "Gruppentaktik in den Boss-Guides: Texte, Tricks und Video-Links, die der Betreiber für eine Gilde einträgt, mit Version, Zeit und wer sie gespeichert hat",
+   "wozu": "eure Gruppe sieht, wie ihr einen Boss spielt",
+   "wer": "die Mitglieder dieser Gilde",
+   "grundlage": "lit. b",
+   "wie_lange": "bis der Betreiber sie ersetzt; je Boss die letzten 50 Versionen; endet die Gilde, sofort. Löscht der Betreiber sein Konto, bleibt der Text ohne seinen Namen"
+  },
+  {
+   "id": "abend",
+   "name": "Raid-Abend",
+   "stufe": "moment",
+   "was": "Nur wenn du als Raid-Lead einen Abend startest: dein Name, die Gilde, die Startzeit, das späteste Ende (6 Stunden später) und die Pläne, die du schickst: Marker (Zeichen, Nummer, Ort, Beschriftung), Notizen und Zeichnungen (Linien, Pfeile und Kreise mit Farbe und Mechanik), höchstens 48 KB je Plan und 512 KB je Abend. Vorher geht kein Plan hinaus, auch nicht beim Start. Mit „An Gruppe senden“ geht der ganze Plan hinaus. Läuft „Gruppe schaut mit“ und hast du im Abend schon einmal gesendet, gehen Zeichnungen und Marker nach jeder Änderung von selbst hinaus; neue Beschriftungen und Notizen erst mit „An Gruppe senden“",
+   "wozu": "deine Gruppe sieht deinen Plan in den Boss-Guides",
+   "wer": "alle freigeschalteten Mitglieder deiner Gilde, auch wer deinen Abend nicht gewählt hat; auf dem Server auch der Betreiber",
+   "grundlage": "lit. b",
+   "wie_lange": "bis du den Abend beendest, höchstens 6 Stunden; mit dem Ende löscht der Server alles, auch wenn du dein Konto löschst. Die Bestätigung der Warnung 30 Tage. Hat ein Mitglied deinen Plan übernommen, bleibt seine Kopie auf seinem PC, bis es sie entfernt"
+  },
+  {
+   "id": "abend_kuerzel",
+   "name": "Kürzel deiner Konten",
+   "stufe": "freiwillig",
+   "was": "Nur mit dem Haken „Meine Konten zuordnen“: ein Kürzel von höchstens 3 deiner Spielkonten (pseudonymisiert: wer den Kontonamen kennt, kann es nachrechnen, also nicht anonym) und ein Salz (Zufallswert) für diesen Abend. Kein Kontoname geht an den Server",
+   "wozu": "die App eines Mitglieds findet deinen Abend in ihrem Log und schlägt ihn vor",
+   "wer": "die freigeschalteten Mitglieder deiner Gilde (ihre App rechnet damit, angezeigt wird es nie)",
+   "grundlage": "lit. f",
+   "wie_lange": "wie der Abend: höchstens 6 Stunden"
+  },
+  {
+   "id": "notizen_senden",
+   "name": "Senden an die Gruppe",
+   "stufe": "moment",
+   "was": "Als Raid-Lead: wann du vor dem ersten Senden eines Abends bestätigt hast, dass du für deine Texte und Zeichnungen verantwortlich bist, mit Fassung und Sprache des Texts. Entfernte Notizen, Beschriftungen und Striche: Prüfsumme, Grund, ob Gildenleitung oder Betreiber",
+   "wozu": "nachweisen, dass du die Regeln kanntest; denselben Text oder dieselben Striche nicht noch mal senden",
+   "wer": "der Betreiber",
+   "grundlage": "lit. f",
+   "wie_lange": "Bestätigung 30 Tage; bestätigst du im selben Abend eine neuere Fassung der Warnung, ersetzt sie die ältere. Vermerk zu entfernten Einträgen bis zum Ende des Abends; hat ein Widerspruch Erfolg, sofort"
+  },
+  {
+   "id": "mitschauen",
+   "name": "Gruppe schaut mit",
+   "stufe": "moment",
+   "was": "Nur wenn du als Raid-Lead „Gruppe schaut mit“ einschaltest: welchen Boss, Modus und Schritt, welche Mechanik und Variante du im Guide offen hast und seit wann; hältst du die Szene an oder zeichnest du, auch den Schritt der Szene. Wer zuschaut, meldet nur, welchem Abend er folgt; du siehst davon nur die Zahl. Deine Rolle und dein Bildschirm gehen nicht mit. Zeichnungen und Marker gehen dabei mit deinem Plan an die Gruppe (siehe „Raid-Abend“)",
+   "wozu": "deine Gruppe sieht im Reiter Raid-Abend denselben Guide und dieselbe Mechanik wie du",
+   "wer": "Mitglieder deiner Gilde, die deinem Abend folgen",
+   "grundlage": "lit. b",
+   "wie_lange": "nur im Arbeitsspeicher des Servers, bis der Abend endet; gespeichert wird nichts"
+  },
+  {
+   "id": "meldungen",
+   "name": "Meldungen zu Notizen, Zeichnungen, Fragen und Antworten",
+   "stufe": "moment",
+   "was": "Meldest du eine Notiz, die Zeichnungen einer Mechanik, eine Frage an die Raid-Leads oder eine Antwort: bei Notizen und Zeichnungen Abend, Boss und Stelle, sonst die Frage; eine Kopie des Texts oder aller Striche der Mechanik, dein Grund, dein freier Text (höchstens 200 Zeichen), dein Konto, Status, Entscheidung und Begründung",
+   "wozu": "Meldungen prüfen, auch auf Missbrauch des Meldens. Notizen, Zeichnungen, Fragen und Antworten entfernen, die beleidigend oder rechtswidrig sind oder gegen die Nutzungsbedingungen verstoßen (Melde- und Abhilfeverfahren)",
+   "wer": "der Betreiber mit deinem Namen; die Verwalter der Gilde ohne deinen Namen; Entscheidung und Begründung siehst du und, ohne deinen Namen, wer den Beitrag geschrieben hat; deinen Namen erfährt er nie",
+   "grundlage": "lit. f; lit. c, soweit der Digital Services Act gilt",
+   "wie_lange": "30 Tage nach der Entscheidung, offene spätestens nach 90 Tagen; löschst du dein Konto, bleibt die Meldung ohne deinen Namen bis dahin"
+  },
+  {
+   "id": "termine",
+   "name": "Raid-Termine",
+   "stufe": "moment",
+   "was": "Meldest du dich zu einem Raid-Termin an (App oder Discord): Discord-ID, Discord-Name, Klasse, Spezialisierung, Rolle, was du sonst spielen kannst, ob du dabei, auf der Warteliste oder Ersatz bist, Gruppe, wann und auf welchem Weg. Nimmt dich die Leitung von der Liste, ihr Grund, wenn sie einen angibt. Legst du einen Termin an: Titel, Hinweis, Beginn, Plätze. Startest du den Raid-Abend aus einem Termin, auch den Rückblick aus deinen Logs: Bosse, Modus, Zeiten, Versuche, Dauer und Zahl der Spieler, ohne Namen",
+   "wozu": "Raids planen",
+   "wer": "die Freigeschalteten der Gilde in der App und alle, die den Termin-Kanal im Discord sehen; wer den Termin angelegt hat und die Verwalter auch Weg, Abmeldungen und Grund",
+   "grundlage": "lit. b; ohne Raidkompass-Konto lit. f",
+   "wie_lange": "14 Tage nach Beginn des Termins; löschst du dein Konto, sofort; ohne App beim Abmelden oder mit „Meine Daten löschen“ im Discord sofort; verlässt du die Gilde, deine Anmeldungen zu kommenden Terminen sofort"
+  },
+  {
+   "id": "nachweise",
+   "name": "Nachweise für Gilden",
+   "stufe": "intern",
+   "was": "Wer einer Gilde als Discord-Admin zustimmt oder sie verwaltet: Discord-ID, Discord-Name, Gilde, Zeit, Fassung und Sprache der Vereinbarung. Beim Discord-Admin auch: ob er Besitzer oder Administrator ist, seine Zusagen und wen er als Verwalter nennt. Wer eine Gilde anfragt: Discord-ID, Discord-Name, Gilde und Zeit",
+   "wozu": "nachweisen, dass die Gilde einverstanden war und die Regeln kannte; Rechtsansprüche geltend machen oder abwehren",
+   "wer": "nur der Betreiber, das Archiv nur im Streitfall",
+   "grundlage": "lit. f",
+   "wie_lange": "Zustimmung und Annahme: solange die Gilde oder dein Konto besteht, danach bis zum Ende des dritten folgenden Jahres. Anfrage: 30 Tage; stimmt der Discord-Admin zu, bis die Gilde endet, auch wenn du dein Konto löschst"
+  },
+  {
+   "id": "pruefspur",
+   "name": "Protokoll wichtiger Schritte",
+   "stufe": "intern",
+   "was": "Protokoll wichtiger Schritte: Anmeldung, Freischaltung, Rolle, Sperre, Gildenverwaltung, pausierte Rechte, entfernte Notizen, Zeichnungen, Fragen und Antworten, Meldungen, Hilfesitzungen, Tickets und Raid-Termine (Status und, wenn es einen gibt, der Grund der Entscheidung; nie der Text deiner Beiträge und Tickets)",
+   "wozu": "nachvollziehen, wer was entschieden hat",
+   "wer": "nur der Betreiber",
+   "grundlage": "lit. f",
+   "wie_lange": "30 Tage"
+  },
+  {
+   "id": "ip",
+   "name": "IP-Adresse",
+   "stufe": "intern",
+   "was": "Deine IP-Adresse bei jeder Verbindung mit unserem Server, auch wenn die App dort nach Updates der App sucht (dann mit ihrer Version) oder sie lädt; dazu, wie oft dein Konto etwas anfragt",
+   "wozu": "Verbindung herstellen, Updates liefern, Schutz vor zu vielen Anfragen",
+   "wer": "niemand",
+   "grundlage": "lit. f",
+   "wie_lange": "nur im laufenden Programm, höchstens zwei Stunden, nie in einer Datei"
+  },
+  {
+   "id": "protokolle",
+   "name": "Technische Protokolle",
+   "stufe": "intern",
+   "was": "Technische Protokolle des Servers, ohne IP-Adressen",
+   "wozu": "Störungen und Angriffe erkennen",
+   "wer": "nur der Admin",
+   "grundlage": "lit. f",
+   "wie_lange": "7 Tage"
+  },
+  {
+   "id": "sicherung",
+   "name": "Sicherungskopien",
+   "stufe": "intern",
+   "was": "Sicherungskopien der Server-Daten",
+   "wozu": "nichts verlieren bei einem Defekt",
+   "wer": "nur der Admin",
+   "grundlage": "lit. f",
+   "wie_lange": "14 Tage"
+  },
+  {
+   "id": "loeschliste",
+   "name": "Löschliste",
+   "stufe": "intern",
+   "was": "Löschliste: Prüfsumme deiner Discord-ID (pseudonymisiert: ohne geheimen Schlüssel niemandem zuzuordnen, aber nicht anonym). Sie steht dort, wenn du dein Konto löschst oder etwas abschaltest. Auch, wenn dein Zugang oder deine Rolle in einer Gilde endet, dich jemand sperrt oder entsperrt oder ein Recht pausiert: welche Gilde, welcher Stand und bis wann, nie der Grund",
+   "wozu": "Löschungen, Sperren und Pausen wiederholen, wenn ich eine Sicherung zurückspiele",
+   "wer": "niemand, nur der Server",
+   "grundlage": "lit. f",
+   "wie_lange": "15 Tage"
+  }
+ ],
+ "daten_kopf": {
+  "nr": "Nr.",
+  "name": "Daten",
+  "was": "Daten",
+  "wozu": "Wofür",
+  "wer": "Wer sieht es",
+  "grundlage": "Grundlage",
+  "wie_lange": "Wie lange",
+  "stufe": "Wann"
+ },
+ "stufen_namen": {
+  "pflicht": "Immer",
+  "betreiber_anzeige": "Immer, Widerspruch möglich",
+  "fehler": "Nur mit deinem Ja",
+  "freiwillig": "Nur wenn du es einschaltest",
+  "moment": "Nur wenn du es auslöst",
+  "intern": "Auf dem Server"
+ },
+ "_mitspieler": "Abschnitt fuer Mitspieler ohne Raidkompass (Art. 14), auf der Server-Seite /datenschutz und in der App.",
+ "mitspieler": {
+  "titel": "Für Mitspieler ohne Raidkompass",
+  "absaetze": [
+   "Raidest du mit jemandem, der Raidkompass nutzt, stehst du in seinen arcdps-Logs. Darin stehen dein Charaktername, dein Account-Name und deine Kampfwerte. Diese Logs schreibt arcdps auf seinem PC, nicht Raidkompass.",
+   "Aus den Logs geht nichts über dich an unseren Server. Raidkompass wertet sie nur auf diesem PC aus. In einer Hilfesitzung stehen Mitspieler ohne Namen und ohne Werte da.",
+   "Ein Raid-Lead kann mit „Meine Konten zuordnen“ ein Kürzel seiner eigenen Konten an den Server schicken, nie eins von deinem. Ob ein Log dazu passt, rechnet jede App nur auf ihrem PC.",
+   "Wer Raidkompass nutzt, sieht in seiner App aus seinen eigenen Logs, wer welche Mechanik abbekommen hat und wer am Boden lag, mit Namen. Das bleibt auf seinem PC; in die Ansage, die ein Raid-Lead vorliest, kommen keine Namen.",
+   "Hast du bei GW2 Wingman (einer öffentlichen Seite mit den besten Logs) den Bestwert deiner Klasse, holt unser Server von dort deinen Teil des Logs: Schaden, Waffen und die Reihenfolge deiner Fertigkeiten. Deinen Account-Namen und Charakternamen speichert er nicht, nur ein Kürzel, mit dem die App deinen Teil im Log findet. Die Apps unserer Nutzer laden diese Werte und behalten sie auf ihrem PC, damit sie sich mit dem Besten vergleichen können (berechtigtes Interesse). Vergleichslogs löscht der Server nach 30 Tagen, Vergleichswerte früherer Spielversionen behält er, solange die App sie zum Vergleich braucht. Willst du das nicht, schreib an {email}.",
+   "Nutzt deine Gilde Raidkompass, ist meist unser Bot auf ihrem Discord-Server. Discord schickt ihm Nachrichten über alle Mitglieder, zum Beispiel wer den Server verlässt oder welche Rollen jemand hat. Der Bot prüft darin nur, ob es um ein Raidkompass-Konto geht, und speichert sonst nichts (berechtigtes Interesse: der Zugang endet, wenn jemand die Gilde verlässt).",
+   "Für Raid-Termine im Discord kannst du dich auch ohne Raidkompass anmelden. Dann speichert unser Server deine Discord-ID, deinen Discord-Namen und deine Wahl bis 14 Tage nach Beginn des Termins (berechtigtes Interesse: Gilde und Spieler planen den Raid). Alle, die den Kanal sehen, sehen deinen Namen und deine Wahl. Abmelden löscht deinen Eintrag sofort ganz; „Meine Daten löschen“ im Discord löscht alle deine Termin-Einträge dieser Gilde auf einmal, und der Bot nimmt deinen Namen aus seinen Posts. Entfernt die Gilde den Bot oder nimmt ihm den Kanal, kann er seine Posts nicht mehr ändern oder löschen, auch ältere nicht. Die Gilde hat zugesagt, sie dann selbst zu löschen.",
+   "Namen anderer Spieler gehören nicht in Notizen an die Gruppe. Das gilt auch für Zeichnungen, etwa einen Namen in Handschrift. Steht deiner trotzdem in einer Notiz oder Zeichnung, schreib an {email}. Läuft der Raid-Abend noch, entfernen wir sie über eine Meldung. Endet der Abend, löscht der Server sie. Wurde sie gemeldet, bleibt eine Kopie bis 30 Tage nach der Entscheidung, ohne Entscheidung höchstens 90 Tage. Sicherungskopien halten Gelöschtes höchstens 14 Tage. Den Entwurf auf dem PC des Raid-Leads kann nur der Raid-Lead selbst löschen. Hat ein Mitglied den Plan auf seinen PC übernommen, kann nur es selbst diese Kopie löschen; wir bitten die Gilde darum.",
+   "Auskunft, Löschung, Fragen oder Widerspruch gegen diese Verarbeitung bitte an {email}."
+  ]
+ },
+ "titel": "Datenschutzhinweis",
+ "stand": "Stand: {stand}, Version 21",
+ "kurz_titel": "Kurz gesagt",
+ "kurz": [
+  "Deine Logs bleiben auf deinem PC, die App wertet sie dort aus. Zahlen daraus bekommt der Server nur in drei Fällen: mit deinem Ja, in einer Hilfesitzung oder für den Rückblick eines Raid-Termins.",
+  "Aus deinen Logs gehen keine Namen und Werte deiner Mitspieler an den Server. Ausnahme: was ein Raid-Lead selbst in Notizen und Zeichnungen an seine Gruppe schreibt.",
+  "Der Server kennt deinen Discord-Namen, deine Gilden und deine Rolle darin. Er sieht, ob deine App gerade verbunden ist und welche Version sie hat.",
+  "Fehlerberichte schickt die App nur mit deinem Ja. Für Angaben wie Boss und Kampfzeit gibt es eine eigene Zustimmung unter „Mehr Infos“.",
+  "Unter „Mein Konto“ lädst du deine Daten herunter. Dort änderst du deine Wahl oder löschst dein Konto.",
+  "Richtest du „Mein Charakter“ ein, speichert die App deinen GW2-API-Schlüssel nur auf deinem PC und schickt ihn nur an ArenaNet.",
+  "Für Downloads und „Mein Charakter“ fragt die App direkt bei fremden Seiten wie GitHub und ArenaNet. Die sehen deine IP-Adresse.",
+  "Startest du als Raid-Lead einen Raid-Abend, sehen die Mitglieder deiner Gilde deinen Namen. Deine Notizen und Zeichnungen sehen sie erst, wenn du sie sendest. Mit „Gruppe schaut mit“ sehen sie auch, welchen Guide du offen hast, und nach dem ersten Senden deine neuen Zeichnungen sofort.",
+  "Deine Gilde sieht nur, was die Gruppe braucht: Name, Rolle, Fragen an die Raid-Leads, Raid-Termine. Nie deine Logs, deine Einstellungen oder ob du online bist.",
+  "Ohne Gilde sieht keine Gilde etwas von dir."
+ ],
+ "abschnitte": [
+  {
+   "titel": "Wer ist verantwortlich?",
+   "absaetze": [
+    "{verantwortlicher}, {anschrift}, E-Mail: {email}. Schreib mir bei Fragen zum Datenschutz. Ich antworte spätestens nach einem Monat.",
+    "Raidkompass ist ein kostenloses Fan-Projekt für Spieler von Guild Wars 2 ab 18 Jahren. Es hat nichts mit ArenaNet oder NCSOFT zu tun.",
+    "In diesem Hinweis bin ich „der Betreiber“. Für einige Daten deiner Gilde ist die Gilde mitverantwortlich; das steht unter „Gilden“."
+   ]
+  },
+  {
+   "titel": "Was bleibt auf deinem PC?",
+   "absaetze": [
+    "Die App wertet deine arcdps-Logs mit Elite Insights aus, direkt auf deinem PC. Elite Insights schickt dabei nichts weg, und kein Log geht an den Server.",
+    "Vergleiche wie „gegen deinen Median“ rechnet die App nur für dich. Sperren entscheidet immer ein Mensch. Wer zu einer Gilde gehört und welche Rolle er dort hat, folgt den Regeln, die die Gilde einstellt, zum Beispiel einer Discord-Rolle.",
+    "„Für mich einrichten“ legt arcdps und seine Zusatzmodule Healing Stats und Boon Table in deinen Spielordner. Deine bisherigen Dateien sichert die App vorher auf deinem PC.",
+    "Außerdem liegen auf deinem PC die Datenbank, deine Einstellungen und ein Protokoll. Beim Start löscht die App Protokoll-Archive, die älter als 30 Tage sind; die laufende Datei kann ältere Einträge enthalten. Alles andere löschst du in den Einstellungen oder per Deinstallation.",
+    "Für den Support erstellt die App auf deinen Klick eine Diagnose-Datei. Startet die App nicht, legt sie so eine Datei selbst auf deinen Desktop. Namen, Pfade und Adressen sind darin ersetzt. Die App verschickt sie nicht selbst und löscht keine Kopien, die du woanders gespeichert hast.",
+    "Als Raid-Lead speichert die App deinen Plan (Marker, Notizen und Zeichnungen je Boss) auf deinem PC. Zum Server geht er erst, wenn du im laufenden Abend „An Gruppe senden“ klickst. Danach gehen bei laufendem „Gruppe schaut mit“ Zeichnungen und Marker nach jeder Änderung von selbst hinaus. Mit „Exportieren“ speicherst du ihn als Datei, etwa für einen anderen PC, mit „Importieren“ holst du ihn von dort. Die Datei verschickt die App nicht selbst. Löschen kannst du ihn im Guide oder mit „Lokale Daten löschen“.",
+    "Wählst du einen Raid-Abend, merkt sich die App seine Nummer in deinen Einstellungen und legt eine Kopie seines Plans im Datenordner ab. Beides löscht sie, wenn der Abend endet oder du dich abmeldest. Den Haken „Meine Konten zuordnen“ merkt sie sich auch. Ob ein Abend zu deinem Log passt, prüft die App nur auf deinem PC und wechselt nie von selbst.",
+    "Mit „Plan übernehmen“ speichert die App den Plan des Leads auf deinem PC, auch über den Abend hinaus: die Pläne aller Bosse des Abends und ihre Herkunft (Anzeigename des Leads, Nummer des Abends, Planversion, Zeit, Nummer deines Kontos). Angezeigt wird die Kopie nur, wenn du mit diesem Konto angemeldet bist. Sie bleibt, bis du sie entfernst oder „Lokale Daten löschen“ wählst. Entfernen der Lead, die Gildenleitung oder der Betreiber später etwas auf dem Server, ändert das deine Kopie nicht. Die vorige Fassung hebt die App für „Rückgängig“ auf, bis du dieselbe Datei wieder änderst oder die App neu startest. Als Raid-Lead übernimmst du den Plan in deinen eigenen, dort gilt dasselbe wie für deinen Plan. Die App schickt die Kopie nirgends hin.",
+    "Bist du in mehreren Gilden, merkt sich die App die zuletzt gewählte. Beim Abmelden vergisst sie die Wahl."
+   ]
+  },
+  {
+   "titel": "Was liegt auf dem Server, wofür und wie lange?",
+   "absaetze": [
+    "Gesetzlich musst du nichts angeben. Ohne Discord-Anmeldung geht die App mit Server aber nicht. „Nur mit deinem Ja“ und „Nur wenn du es einschaltest“ sind freiwillig. Sagst du Nein, läuft die App genauso.",
+    "Zum Raidkompass-Team gehören der Betreiber (der Verantwortliche oben) und Menschen, die ihm helfen. Zurzeit ist das nur der Betreiber. Nur er hat in der App die Seite „Admin“. Kommt jemand dazu, steht es vorher hier. Was deine Gilde sieht, steht unter „Gilden“. Die Rechtsgrundlage jeder Zeile steht unten unter „Rechtliches im Detail“.",
+    "Beim Raid-Abend sehen die freigeschalteten Mitglieder der Gilde den Namen des Leads, bis der Abend endet. Notizen, Marker und Zeichnungen sehen sie erst, wenn der Lead „An Gruppe senden“ klickt; vorher geht nichts hinaus, auch nicht beim Start. Läuft „Gruppe schaut mit“, gehen nach dem ersten Senden neue Zeichnungen und Marker von selbst hinaus, neue Notizen und Beschriftungen nicht. Vor dem ersten Senden in einem Abend zeigt die App die Warnung „Alle in deiner Gilde lesen mit“. Der Lead bestätigt, dass er für seine Texte und Zeichnungen verantwortlich ist. Den gesendeten Plan hält der Server nur bis zum Ende des Abends. Dass ein Log zu einem Abend passt, schützt den Plan nicht: Jeder Freigeschaltete der Gilde kann ihn abrufen. Schreib darum keine privaten Dinge in Notizen oder Zeichnungen.",
+    "Mit dem Haken „Meine Konten zuordnen“ schickt die App ein Kürzel deiner Konten mit. Das Kürzel ist pseudonymisiert: Wer dein Konto kennt, kann es nachrechnen, sonst erkennt es niemand. Jeder Abend bekommt ein neues Salz. Kontonamen sieht der Server nie.",
+    "Schaltet der Lead „Gruppe schaut mit“ ein, sehen die Mitglieder, die seinen Abend gewählt haben, welchen Boss, Modus und Schritt und welche Mechanik und Variante er im Guide offen hat. Hält er die Szene an oder zeichnet er, sehen sie auch den Schritt der Szene. Das hält der Server nur im Arbeitsspeicher und speichert es nicht. Der Lead sieht nur, wie viele mitschauen, keine Namen."
+   ],
+   "daten": true
+  },
+  {
+   "titel": "Wer bekommt Daten?",
+   "absaetze": [
+    "Den Server betreibt netcup GmbH in Karlsruhe, mit Vertrag zur Auftragsverarbeitung: netcup darf die Daten nur für mich verarbeiten. Der Server steht in einem Rechenzentrum in Nürnberg (Deutschland).",
+    "Beim Anmelden liefert Discord deine ID und deinen Anzeigenamen. Außerdem zeigt Discord dem Server die Liste deiner Discord-Server und deine Rollen in den Gilden, die Raidkompass nutzen. Der Server behält davon nur, in welchen Raidkompass-Gilden du bist und welche Rolle du dort hast. Die anderen Server, die Rollen und den Anmeldeschlüssel von Discord wirft er sofort weg.",
+    "Discord sitzt in den USA, in der EU ist Discord Netherlands BV zuständig. Discord, Inc. ist im EU-US Data Privacy Framework eingetragen (Liste auf dataprivacyframework.gov, geprüft am 20.12.2026: aktiv, Rezertifizierung in Prüfung). Für eingetragene US-Firmen hat die EU-Kommission ein angemessenes Datenschutzniveau festgestellt. Darauf stützen wir die Übermittlung an Discord (Art. 45 DSGVO). Discord nennt zusätzlich Standardvertragsklauseln; Einzelheiten stehen in Discords Datenschutzerklärung.",
+    "Für den Schadensvergleich fragt die App unseren Server. Der holt die Vergleichswerte bei GW2 Wingman (gw2wingman.nevermindcreations.de); deine App spricht nicht mit Wingman. Der Server speichert die Werte ohne Namen von Spielern und ohne Bezug zu dir.",
+    "Fremde Seiten fragt die App direkt nur bei „Mein Charakter“ und „Raid-Builds“ (mehr dazu weiter unten bei „Mein Charakter“) und für Downloads: Nach der Einführung lädt sie im Hintergrund einmal die Bilder für die Raid-Builds und den Test-Golem (Fertigkeiten, Klassen, Boons, Zustände) von render.guildwars2.com (ArenaNet, USA) und speichert sie auf deinem PC; mit den „Tipps zur Schadensverbesserung“ und bei „Mein Charakter“ kommen weitere dazu. Neue Versionen von arcdps sucht sie bei deltaconnected.com, dem Entwickler von arcdps, und bei GitHub (USA): in der Einführung gleich, sonst erst, wenn du „Nach Updates sehen“ oder „Für mich einrichten“ klickst. Dort lädt sie auch die Dateien zum Einrichten. Diese Seiten sehen dabei deine IP-Adresse, die Uhrzeit, was die App abruft, und die App-Version (lit. f: die App soll Bilder und aktuelle Dateien laden können). Die App verbindet sich dafür von deinem PC aus direkt. Unser Server gibt dabei nichts weiter, es ist also keine Übermittlung durch Raidkompass. Wer dort Daten bekommt: ArenaNet, LLC (USA; nennt selbst Standardvertragsklauseln und das Data Privacy Framework), GitHub, Inc. (USA; im Data Privacy Framework eingetragen, geprüft am 20.12.2026) und deltaconnected (Sitz unbekannt).",
+    "Schreibst du mir eine E-Mail, liegt sie in meinem Gmail-Postfach (lit. b, Anfragen zum Datenschutz lit. c). Gmail betreibt Google Ireland. Google verarbeitet auch in den USA; Google LLC ist im Data Privacy Framework eingetragen (geprüft am 20.12.2026, Grundlage Art. 45 DSGVO). Ich lösche E-Mails 6 Monate nach Erledigung.",
+    "Hilfe-Tickets auf meinem Discord-Server sind private Threads, die nur du und ich sehen. Sie liegen bei Discord; unser Server speichert nichts davon. 90 Tage nach dem Schließen löschen wir sie; ohne neue Nachricht gilt ein Ticket nach 7 Tagen als geschlossen (lit. b).",
+    "Bist du auf meinem Discord-Server, sehe ich dort deinen Discord-Namen, deine Rollen und was du schreibst. Ich nutze das nur, um zu antworten und den Server zu moderieren (lit. f). Gespeichert ist es bei Discord. Deine Beiträge löschst du dort selbst, oder du schreibst mir.",
+    "Mein Discord-Bot meldet mir neue Anmeldungen, Tickets und Gilden mit Namen, nie den Ticket-Text. Nach 30 Tagen löscht der Server die Meldungen, bei Kontolöschung sofort (Meldungen zu neuen Gilden immer nach 30 Tagen). In den Kanälen deiner Gilde schreibt er nur Hinweise ohne Namen und die Posts zu Raid-Terminen.",
+    "Den Namen des Leads eines laufenden Raid-Abends und seinen gesendeten Plan (Marker, Notizen, Zeichnungen) bekommen alle freigeschalteten Mitglieder seiner Gilde, auch wer den Abend nicht gewählt hat. Übernimmt ein Mitglied den Plan, liegt eine Kopie auf dessen PC. Mit Gilde bekommen auch deren Verwalter und Raid-Leads Daten, siehe „Gilden“.",
+    "Bei einer Datenpanne informieren wir Discord, wenn Discords Regeln für Entwickler es verlangen. Namen und Discord-IDs der Betroffenen geben wir dabei nicht weiter.",
+    "Sonst bekommt niemand Daten: keine Werbung, keine Statistikdienste."
+   ]
+  },
+  {
+   "titel": "Gilden",
+   "absaetze": [
+    "Eine Gilde ist ein Discord-Server, der Raidkompass für seine Mitglieder angemeldet hat. Du kannst in mehreren Gilden sein. Was du in einer Gilde machst, sieht keine andere Gilde.",
+    "Bei der Anmeldung zeigt Discord, dass Raidkompass deine Server sehen will. Der Server behält davon nur, in welchen Raidkompass-Gilden du bist (lit. b). Fehlt eine Gilde in der Liste, endet dein Zugang dort.",
+    "Wer zu einer Gilde gehört, stellt die Gilde ein: erst, wenn ein Verwalter freischaltet (so starten neue Gilden), nur mit einer Discord-Rolle, oder alle auf ihrem Discord-Server. Raid-Lead wird man über den Verwalter oder über eine Discord-Rolle. Die Regeln für Raid-Leads nimmt jeder Raid-Lead selbst an, auch seinen Wohnort.",
+    "Ist unser Bot auf dem Discord-Server deiner Gilde, meldet Discord ihm, wenn du den Server verlässt. Dann endet dein Zugang zu dieser Gilde sofort. Ohne Bot prüft Raidkompass das nur bei der Anmeldung; dort meldest du dich spätestens alle 7 Tage neu an.",
+    "Die Verwalter deiner Gilde (die Gildenleitung, höchstens 3) sehen deinen Discord-Namen, ob du freigeschaltet bist, deine Rolle, seit wann und welche deiner Rechte pausiert sind. Aus deiner App sehen sie sonst nichts: keine Logs, keine Charaktere, nicht wann du online bist, keine Support-Fragen, keine Einwilligungen.",
+    "Mitglieder deiner Gilde können überall auf der Welt leben. Sie sehen, was alle Mitglieder sehen: Raid-Termine mit Namen und den Plan des Raid-Leads. Verwalter und Raid-Leads leben in der EU, in Norwegen, Island, Liechtenstein oder der Schweiz; das sagt die Gilde zu, und Raid-Leads bestätigen es selbst. Für die Schweiz hat die EU-Kommission ein angemessenes Datenschutzniveau festgestellt.",
+    "Verwalter und Betreiber können einzelne Rechte pausieren, etwa „Notizen und Zeichnungen senden“, immer mit Grund und bis zu einem Datum oder bis zur Freigabe. Du siehst Pause und Grund in der Glocke oben rechts. Gründe des Betreibers sehen die Verwalter nicht. Verwalter können auch eine Nachricht an alle in die Glocke schicken.",
+    "Fragen an die Raid-Leads lesen die Raid-Leads und Verwalter deiner Gilde. Wer das ist, kann sich ändern; auch später ernannte Raid-Leads lesen offene Fragen. Du siehst, wer gelesen hat. Der Betreiber sieht sie nicht, außer er ist selbst Raid-Lead deiner Gilde. Meldet jemand eine Frage oder Antwort, sieht er nur diese eine Nachricht. Support-Fragen liest nur der Betreiber.",
+    "Raid-Abende sehen nur die Freigeschalteten der Gilde, in der sie angelegt sind. Raid-Termine sehen die Freigeschalteten in der App und alle, die den Termin-Kanal im Discord sehen. Verlässt du die Gilde, sieht sie deine Fragen nicht mehr, und der Server löscht sie nach 30 Tagen. Deine Anmeldungen zu kommenden Terminen löscht er sofort.",
+    "Wer einer Gilde als Discord-Admin zustimmt oder sie verwaltet, von dem speichern wir Discord-Name, Discord-ID, Zeitpunkt und Fassung der Vereinbarung. Wer eine Gilde nur anfragt, dessen Anfrage löschen wir nach 30 Tagen oder mit dem Ende der Gilde. Ändert sich die Vereinbarung, nimmt ein Verwalter die neue Fassung an; auch das speichern wir so. Nimmt die Gilde sie nicht innerhalb von 30 Tagen an, pausieren ihre Gildenfunktionen bis zur Annahme. Deine eigenen Daten siehst und löschst du weiter. Nach dem Ende der Gilde oder des Kontos bleibt dieser Nachweis bis zum Ende des dritten folgenden Jahres, nur um Rechtsansprüche geltend zu machen oder abzuwehren (lit. f, Art. 17 Abs. 3 lit. e).",
+    "Gemeinsame Verantwortung: Der Betreiber ist für Raidkompass in jedem Fall verantwortlich. Deine Gilde ist mitverantwortlich, soweit das Datenschutzrecht für sie gilt (Art. 26 DSGVO): für Zugang und Rollen, Fragen an die Raid-Leads, Raid-Abende mit Notizen, Zeichnungen und „Gruppe schaut mit“, Raid-Termine und Meldungen. Die Gilde hat zugesagt, deine Fragen vertraulich zu behandeln, keine Screenshots zu teilen und Anfragen zu deinen Daten an den Betreiber weiterzugeben. Der Betreiber kümmert sich um Technik, Sicherheit und deine Rechte. Bei einer Datenpanne informiert er dich. Die ganze Vereinbarung steht auf unserem Server unter /vereinbarung. Wer deine Gilde ist und welche Verwalter du erreichen kannst, steht unter „Mein Konto“ und im angehefteten Hinweis auf dem Discord-Server der Gilde. Du kannst dich an beide wenden, am schnellsten über den Support in der App.",
+    "Endet eine Gilde, löscht der Server alle ihre Daten außer den Nachweisen. Entfernt jemand den Bot, pausiert die Gilde und endet nach 30 Tagen. Sicherungskopien halten den alten Stand höchstens 14 Tage."
+   ]
+  },
+  {
+   "titel": "Ohne Gilde",
+   "absaetze": [
+    "Du kannst Raidkompass auch ohne Gilde nutzen. Dann sieht keine Gilde etwas von dir. Der Server speichert dafür, seit wann du ohne Gilde dabei bist.",
+    "Nutzt eine Gilde von deinem Discord Raidkompass, fragt dich die App, ob du beitreten willst. Dafür merkt sich der Server die Gilde und deine Antwort. Ohne deinen Klick trittst du nie bei. Der Betreiber sieht dein Konto, damit er bei Fragen und Missbrauch helfen kann."
+   ]
+  },
+  {
+   "titel": "Raid-Termine, auch im Discord ohne App",
+   "absaetze": [
+    "Raid-Leads und Verwalter können Raid-Termine anlegen. Der Bot postet sie in einen Kanal des Gilden-Discords. Anmelden kannst du dich dort mit Knöpfen, auch ohne Raidkompass, oder in der App. Klickst du dort einen Knopf, nennt Discord dem Bot deine Discord-Sprache. Er antwortet dir darin und speichert sie nicht.",
+    "Gespeichert werden deine Discord-ID, dein Discord-Name, Klasse, Spezialisierung, Rolle, was du sonst spielen kannst, ob du dabei, auf der Warteliste oder Ersatz bist, und wann und auf welchem Weg du dich angemeldet hast. Deinen GW2-Charakternamen, Account-Namen und API-Schlüssel bekommt der Server nicht.",
+    "Deinen Namen und deine Wahl sehen alle, die den Kanal im Discord oder den Termin in der App sehen. Wer den Termin angelegt hat und die Verwalter sehen außerdem, wer sich abgemeldet hat und auf welchem Weg. Nehmen sie dich von der Liste, können sie einen Grund eintragen; den sehen nur sie und du in deinem Export.",
+    "14 Tage nach Beginn löscht der Server den Termin samt Anmeldungen, und der Bot löscht den Post. Hast du den Raid-Abend aus dem Termin gestartet, rechnet deine App danach einen Rückblick aus deinen Logs. Er geht an den Server, sobald du den Termin danach öffnest. Vor dem Posten siehst nur du ihn, im Discord erscheint er erst nach deinem Klick. Postet der Bot nach dem Abend einen Rückblick, steht darin kein Name; der Rückblick bleibt im Discord. Entfernt die Gilde den Bot oder nimmt ihm den Kanal, kann er den Post nicht mehr ändern oder löschen, auch ältere Posts nicht. Die Gilde hat zugesagt, sie dann selbst zu löschen. Bleibt einer stehen, schreib der Gildenleitung oder an {email}; wir gehen dem nach.",
+    "Löschst du dein Konto, gehen alle deine Anmeldungen mit. Abmelden nimmt dich sofort von der Liste. Meldest du dich im Discord ohne App ab, löschen wir deinen Eintrag sofort ganz. Mit „Meine Daten löschen“ im Discord löscht der Server alle deine Termin-Einträge dieser Gilde auf einmal, und der Bot nimmt deinen Namen aus seinen Posts. Oder schreib an {email}, dann löschen wir deine Anmeldungen.",
+    "Rechtsgrundlage ist lit. b, wenn du Raidkompass nutzt. Meldest du dich ohne Konto nur im Discord an, stützen wir uns auf lit. f: Gilde und Spieler wollen den Raid planen. Dem kannst du widersprechen. Hast du ein Raidkompass-Konto, aber die aktuellen Nutzungsbedingungen noch nicht angenommen, nimmt der Bot keine Anmeldung an. Er sagt dir, wie du das in der App nachholst."
+   ]
+  },
+  {
+   "titel": "Notizen, Zeichnungen, Fragen und Antworten melden und entfernen",
+   "absaetze": [
+    "Raid-Leads können im laufenden Raid-Abend Notizen, Marker und Zeichnungen an die Mitglieder ihrer Gilde senden. Für den Inhalt ist zuerst verantwortlich, wer schreibt. Vor dem ersten Senden je Abend bestätigt der Lead das; die Bestätigung hebt der Server 30 Tage auf.",
+    "Nennt eine Notiz jemanden beim Namen, ist sie beleidigend oder sonst nicht in Ordnung, melde sie mit „Notiz melden“. Zeichnungen meldest du mit „Melden“ unter der Szene, immer alle Striche des Leads zu dieser Mechanik zusammen; die Kopie enthält dann diese Striche. Gespeichert werden die Stelle, eine Kopie des Texts, dein Grund, dein freier Text (höchstens 200 Zeichen) und dein Konto. Du bekommst gleich eine Bestätigung. Ohne Konto, nach dem Ende des Abends oder für andere Inhalte schreib an {email}. Nenn dabei, wo der Inhalt steht und warum er gegen eine Regel oder das Gesetz verstößt.",
+    "Deine Meldung sehen der Betreiber mit deinem Namen und die Verwalter der Gilde ohne deinen Namen. Betrifft sie die Notiz eines Verwalters, sieht sie nur der Betreiber. Der Lead erfährt nie, wer gemeldet hat.",
+    "Fragen an die Raid-Leads und Antworten darauf meldest du genauso: mit „Melden“ an der Nachricht, nur nicht deine eigene. Es gilt dasselbe wie bei Notizen; der Betreiber sieht nur die gemeldete Nachricht. Wer die Nachricht geschrieben hat, erfährt vom Melden nichts. Entfernt die Gildenleitung oder der Betreiber sie, steht im Verlauf nur noch, wer sie entfernt hat, und der Verfasser bekommt den Grund in der Glocke. In einer Frage mit wenigen Beteiligten kann er dann ahnen, wer gemeldet hat.",
+    "Wer entscheidet, entfernt die Notiz oder die gemeldeten Striche oder lässt sie stehen; Ergebnis und Begründung siehst du in der App unter „Deine Meldungen“. Entfernt er sie, bekommt der Lead in der Glocke die Begründung: welche Regel, was entfernt wurde, wie lange das erneute Senden gesperrt ist und wie er widersprechen kann. Er erfährt auch, ob die Gildenleitung oder der Betreiber entschieden hat. Denselben Text und dieselben Striche kann er in diesem Abend nicht noch mal senden, außer ein Widerspruch hat Erfolg. Wiederholt es sich, kann sein Recht „Notizen und Zeichnungen senden“ pausieren; das stoppt auch das Senden von selbst bei „Gruppe schaut mit“. Hat ein Mitglied den Plan vorher übernommen, bleibt seine Kopie auf dessen PC.",
+    "Meldungen löscht der Server 30 Tage nach der Entscheidung, offene spätestens nach 90 Tagen. Löschst du dein Konto, bleibt die Meldung bis dahin ohne deinen Namen.",
+    "Rechtsgrundlage ist lit. f: Schutz der Genannten und der Gilde. Soweit der Digital Services Act für Raidkompass gilt, ist es zugleich lit. c (Melde- und Abhilfeverfahren nach Art. 16 und 17). Unsere Kontaktstelle für Nutzer und Behörden ist {email}; dort antwortet ein Mensch, auf Deutsch oder Englisch."
+   ]
+  },
+  {
+   "titel": "Was passiert bei „Mein Charakter“?",
+   "absaetze": [
+    "„Mein Charakter“ ist freiwillig. Dafür erstellst du bei ArenaNet einen API-Schlüssel und fügst ihn in der App ein. Ohne gespeicherten Schlüssel fragt die App dort nichts ab, auch nichts Öffentliches.",
+    "Beim Prüfen schickt die App den Schlüssel an ArenaNet. Gespeichert wird er erst, wenn die Prüfung klappt: im Kennwortspeicher von Windows, nur für diesen PC. In keiner Datei und in keinem Protokoll steht er. Das Protokoll auf deinem PC vermerkt nur Einrichten, Entfernen und technische Fehler.",
+    "Die App fragt bei ArenaNet (api.guildwars2.com), wenn du den Reiter öffnest oder dort etwas auswählst. Das Gleiche gilt für „Raid-Builds“, sobald du dort deine Charaktere ansiehst oder deinen Bestand abgleichst. Danach lädt der Reiter bei Bedarf selbst nach, auch beim Tages- oder Wochenwechsel.",
+    "Unser Server bekommt weder deinen Schlüssel noch die Daten deines Spielkontos. Er erfährt höchstens, dass du im Reiter warst: in einer Hilfesitzung, in einem Ticket mit Technik-Infos und mit deinem Ja zu Fehlerberichten. Sieht etwas in einem Ticket wie ein Schlüssel aus, schickt die App es nicht ab.",
+    "Die App liest Konto (Recht „account“), Charaktere und Ausrüstung („characters“, „builds“). Setzt du die Haken dafür, auch Bank und Taschen („inventories“), Fortschritt („progression“) und Kontostände („wallet“). Für „Raid-Builds“ liest sie dazu deine Ausrüstungsvorlagen (Build-Tabs), die Taschen aller Charaktere ab Stufe 80 und, mit dem Haken „unlocks“, die Legendäre Rüstkammer. Ohne „unlocks“ bleibt unklar, welche legendären Teile du schon hast. Alle diese Rechte erlauben nur Lesen. Hat der Schlüssel mehr Rechte, zeigt die App sie dir und nutzt sie nicht. Preise und Gegenstände fragt sie ohne Schlüssel ab.",
+    "ArenaNet sieht dabei deine IP-Adresse, die Uhrzeit, deinen Schlüssel, was die App abfragt, und die App-Version (lit. b).",
+    "Die Antworten speichert die App als normale, unverschlüsselte Textdateien in deinem Windows-Benutzerordner (AppData\\Roaming\\Raidkompass\\cache\\gw2api), dazu deine letzte Wahl von Charakter und Vorlage. Wer dein Windows-Konto nutzt, kann sie lesen; nur der Schlüssel liegt geschützt im Kennwortspeicher. Neue Werte holt die App nach 5 Minuten bis 7 Tagen, sobald sie sie braucht. Bis dahin kann sie ältere zeigen. Die Dateien bleiben, bis du sie löschst.",
+    "„Neu einrichten“ ersetzt den gespeicherten Schlüssel, sobald der neue die Prüfung besteht. Dabei setzt die App die geladenen Daten und deine Auswahl zurück.",
+    "„Schlüssel entfernen“ im Reiter löscht Schlüssel, Antworten und Auswahl sofort. „Lokale Daten löschen“ in den Einstellungen tut das beim nächsten Start. Die Deinstallation versucht es auch. Bei ArenaNet löschst du den Schlüssel selbst, in deiner Kontoverwaltung unter „Anwendungen“. Ist eine Datei gerade gesperrt, kann etwas übrig bleiben: Der Reiter sagt es dir, der nächste Start versucht es noch mal.",
+    "Nutzen mehrere Personen dasselbe Windows-Konto, bleibt der Schlüssel auch nach dem Abmelden bei Raidkompass gespeichert. Entferne ihn mit „Schlüssel entfernen“, bevor du den PC weitergibst."
+   ]
+  },
+  {
+   "titel": "Rechtliches im Detail",
+   "absaetze": [
+    "Die Rechtsgrundlagen stehen in der DSGVO, Art. 6 Abs. 1. Die Nummer gehört zur gleichen Zeile in der Tabelle oben.",
+    "Mit deiner Gilde bin ich gemeinsam verantwortlich, soweit das Datenschutzrecht für die Gilde gilt (Art. 26 DSGVO): für Zugang, Rollen, Fragen an die Raid-Leads, Raid-Abende, Raid-Termine und Meldungen. Das Wesentliche steht unter „Gilden“, die ganze Vereinbarung unter /vereinbarung."
+   ],
+   "punkte": [
+    "lit. a: deine Zustimmung, auch für Technik-Infos im Ticket",
+    "lit. b: damit du die App und die Funktionen deiner Gilde nutzen kannst (Nutzungsbedingungen)",
+    "lit. c: ich muss nachweisen können, was du erlaubt hast; soweit der Digital Services Act gilt, auch Meldungen zu Notizen, Zeichnungen, Fragen und Antworten",
+    "lit. f: berechtigtes Interesse, also Betrieb, Schutz vor Missbrauch, Zugang zu deiner Gilde, Nachweise und Hilfe für dich"
+   ],
+   "rechtliches": true
+  },
+  {
+   "titel": "Deine Rechte",
+   "punkte": [
+    "Auskunft und Datenübertragbarkeit: „Meine Daten herunterladen“ unter „Mein Konto“ speichert alles als Datei (JSON, ein lesbares Textformat).",
+    "Berichtigung und Einschränkung: per E-Mail an {email}.",
+    "Löschung: „Konto löschen“ unter „Mein Konto“; einzelne Daten lösche ich auf deine E-Mail an {email}. Sicherungskopien halten Gelöschtes höchstens 14 Tage. Spiele ich eine zurück, löscht der Server es gleich wieder. Bist du gesperrt, schreib mir.",
+    "Widerruf deiner Zustimmung (lit. a): Fehlerberichte und „Mehr Infos“ schaltest du unter „Mein Konto“ ab, der Server löscht die Daten dann sofort. Eine Hilfesitzung beendest du mit einem Klick. Technik-Infos in einem Ticket widerrufst du per E-Mail an {email}. Was vor dem Widerruf geschah, bleibt erlaubt.",
+    "Du kannst dich auch an deine Gilde wenden. Sie gibt Anfragen zu deinen Daten innerhalb von 7 Tagen an mich weiter.",
+    "Beschwerde bei einer Datenschutz-Aufsichtsbehörde (Art. 77 DSGVO), vor allem in dem Staat der EU oder des EWR, in dem du lebst, arbeitest oder in dem der Verstoß geschehen sein soll. Ein Beispiel ist das ULD Schleswig-Holstein (www.datenschutzzentrum.de)."
+   ]
+  },
+  {
+   "titel": "Widerspruch",
+   "hervorheben": true,
+   "absaetze": [
+    "Wo ich mich auf lit. f stütze, kannst du jederzeit widersprechen. Der Anzeige für den Admin widersprichst du unter „Mein Konto“. Der Server löscht dann die gespeicherte Version sofort. Für alles andere genügt eine E-Mail an {email}.",
+    "Widersprichst du, höre ich auf. Ausnahme: Es gibt zwingende Gründe, etwa der Schutz vor Missbrauch bei einer Sperre. Das prüfe ich in deinem Fall und sage dir Bescheid."
+   ]
+  },
+  {
+   "titel": "Wenn du außerhalb der EU lebst",
+   "absaetze": [
+    "Raidkompass wird in Deutschland betrieben. Für deine Daten gilt die DSGVO, egal wo du lebst, mit allen Rechten aus diesem Hinweis. Raidkompass richtet sich an Spieler in der EU und im EWR; Englisch ist dort die gemeinsame Sprache vieler Gilden.",
+    "Beschweren kannst du dich bei einer Datenschutz-Aufsichtsbehörde in der EU oder im EWR, zum Beispiel beim ULD Schleswig-Holstein. Arbeitest du in der EU oder im EWR, auch bei der Behörde dort.",
+    "Übersetzungen dieses Hinweises sollen dasselbe sagen. Findest du einen Unterschied, sag uns Bescheid. Wir korrigieren ihn."
+   ]
+  },
+  {
+   "titel": "Änderungen",
+   "absaetze": [
+    "Ändert sich, was die App ohne dein Zutun verarbeitet, zeigt sie dir das beim nächsten Start. Freiwillige Funktionen erklärt sie dort, wo du sie einrichtest."
+   ]
+  }
+ ],
+ "kurz_ende": "Darunter steht alles Nötige zum Nachschlagen.",
+ "begriffe": {
+  "Hilfesitzung": "hilfesitzung",
+  "Elite Insights": "elite_insights",
+  "Median": "median",
+  "arcdps": "arcdps",
+  "API-Schlüssel": "api_schluessel"
+ }
+}

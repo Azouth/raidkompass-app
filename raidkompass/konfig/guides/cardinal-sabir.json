@@ -1,0 +1,4115 @@
+{
+ "stand": 8,
+ "slug": "cardinal-sabir",
+ "trigger_ids": [
+  21964
+ ],
+ "nr": 2,
+ "sicherheit": "entwurf",
+ "pruefung": {
+  "mess": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "sicht": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "fakten": {
+   "datum": "2026-12-14",
+   "beleg": "eigene Auswertung"
+  }
+ },
+ "einleitung": "Kämpf auf drei Plattformen gegen Sabir und brich seine Breakbars.",
+ "spielbuild": {
+  "build": 210545,
+  "datum": "2026-11-19",
+  "quelle": "L1",
+  "hinweis": "Neuester Spielstand in den eigenen Logs (4 Kämpfe)."
+ },
+ "quellen": {
+  "Q1": {
+   "titel": "Elite Insights: Sabir.cs (Radien, Plattformen)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidWings/W7/Bosses/Sabir.cs",
+   "abruf": "2026-12-12"
+  },
+  "Q2": {
+   "titel": "Snow Crows: Cardinal Sabir",
+   "url": "https://snowcrows.com/guides/raids/the-key-of-ahdashim/cardinal-sabir",
+   "abruf": "2026-12-13"
+  },
+  "Q3": {
+   "titel": "GuildJen: The Key of Ahdashim (Wing 7) Raid Guide",
+   "url": "https://guildjen.com/the-key-of-ahdashim-wing-7-raid-guide/",
+   "datum": "2025-08-24",
+   "abruf": "2026-12-13"
+  },
+  "Q5": {
+   "titel": "Guild Wars 2 Wiki: The Key of Ahdashim",
+   "url": "https://wiki.guildwars2.com/wiki/The_Key_of_Ahdashim",
+   "abruf": "2026-12-18"
+  },
+  "Q6": {
+   "titel": "MetaBattle: Raid Wing 7",
+   "url": "https://metabattle.com/wiki/Guide:Raid_Wing_7_-_The_Key_of_Ahdashim",
+   "datum": "2025-09-04",
+   "abruf": "2026-12-13"
+  },
+  "Q7": {
+   "titel": "Elite Insights: Kartenbild Sabir",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/ParserHelpers/Images/LogImages.cs",
+   "abruf": "2026-12-12"
+  },
+  "Q8": {
+   "titel": "Video: [SC] Cardinal Sabir 1:44 (Schutzblase in der Ecke)",
+   "url": "https://www.youtube.com/watch?v=2v1r_-LEHko",
+   "datum": "2026-09-04",
+   "abruf": "2026-12-13"
+  },
+  "Q9": {
+   "titel": "Video: Easy Portal Trick for Cardinal Sabir",
+   "url": "https://www.youtube.com/watch?v=AQ2ajLMJhbg",
+   "datum": "2025-08-30",
+   "abruf": "2026-12-13"
+  },
+  "L1": {
+   "titel": "NORMAL: 10 eigene und 3 Top-Logs, je Abschnitt",
+   "log": "guide-messung/cardinal-sabir.json",
+   "modus": "normal",
+   "abruf": "2026-12-13"
+  },
+  "Q10": {
+   "titel": "Elite Insights: Kartenbild Sabir (nur Lage abgelesen)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/ParserHelpers/Images/LogImages.cs",
+   "abruf": "2026-12-17"
+  },
+  "Q11": {
+   "titel": "Guild Wars 2 Wiki: Stasis Cage",
+   "url": "https://wiki.guildwars2.com/wiki/Stasis_Cage",
+   "abruf": "2026-12-18"
+  },
+  "Q12": {
+   "titel": "Guild Wars 2 Wiki: Electrospark",
+   "url": "https://wiki.guildwars2.com/wiki/Electrospark",
+   "abruf": "2026-12-18"
+  },
+  "Q13": {
+   "titel": "Guild Wars 2 Wiki: Storm's Edge",
+   "url": "https://wiki.guildwars2.com/wiki/Storm%27s_Edge",
+   "abruf": "2026-12-18"
+  },
+  "Q14": {
+   "titel": "Guild Wars 2 Wiki: Chain Lightning (Cardinal Sabir)",
+   "url": "https://wiki.guildwars2.com/wiki/Chain_Lightning_(Cardinal_Sabir)",
+   "abruf": "2026-12-18"
+  },
+  "L2": {
+   "titel": "Messung Szenen: 10 eigene Logs und 1 Top-Replay",
+   "log": "guide-messung/cardinal-sabir-szenen.json",
+   "modus": "normal",
+   "abruf": "2026-12-20"
+  }
+ },
+ "begriffe": [
+  {
+   "wort": "Breakbar",
+   "erklaerung": "Leiste unter Sabirs Leben. Leert ihr sie mit Kontrolle (Betäuben, Wegstoßen ...), wird er kurz wehrlos."
+  },
+  {
+   "wort": "CC",
+   "erklaerung": "Fertigkeiten, die Gegner betäuben, umwerfen oder wegstoßen. Sie leeren die Breakbar. Im Spieler-Jargon: CC."
+  },
+  {
+   "wort": "Sonderaktion",
+   "erklaerung": "Zusatztaste, die ihr mit fünf Stacks Wind bekommt: ein Sprung an Sabir mit viel CC."
+  },
+  {
+   "wort": "Flash Discharge",
+   "erklaerung": "Die Sonderaktion bei Sabir (im deutschen Spiel: Blitzentladung). Ab fünf Stacks Wind springst du damit zu einem Zielort und betäubst dort Gegner. So kommst du über die Sturmwand."
+  },
+  {
+   "wort": "Wisp",
+   "erklaerung": "Kleiner leuchtender Geist (Voltaic Wisp) auf den kleinen Plattformen. Tötet ihr ihn, bleibt ein Feld, das euch nach oben wirft."
+  },
+  {
+   "wort": "Tornado",
+   "erklaerung": "Wirbelsturm auf den Plattformen. Es gibt Aufwind-Tornados und Todes-Tornados."
+  },
+  {
+   "wort": "Linien",
+   "erklaerung": "Linien, die bei der drehenden Breakbar um Sabir kreisen. Wer getroffen wird, fliegt weg."
+  },
+  {
+   "wort": "Sturm",
+   "erklaerung": "Kreis, der sich von Sabir über die ganze Plattform ausbreitet. Nur in den Schutzblasen seid ihr sicher."
+  },
+  {
+   "wort": "Schockwelle",
+   "erklaerung": "Ring, der nach zwei Warnringen von Sabir nach außen läuft. Wer nicht in der Luft ist, geht down; Ausweichen und Blocken helfen nicht. Lass dich von einem Aufwind-Tornado hochwerfen."
+  },
+  {
+   "wort": "Schutzblase",
+   "erklaerung": "Durchsichtige Kugeln an zwei gegenüberliegenden Ecken der mittleren Plattform. Darin schadet euch der Sturm nicht."
+  },
+  {
+   "wort": "Ion Shield",
+   "erklaerung": "Schild mit Breakbar auf der letzten Plattform. Die Leiste füllt sich sehr schnell wieder: nur viel CC auf einmal bricht sie. Solange es steht, trifft Sabir härter."
+  },
+  {
+   "wort": "Stability",
+   "erklaerung": "Ein Boon (im deutschen Spiel: Stabilität), der vor Wegstoßen und Umwerfen schützt."
+  },
+  {
+   "wort": "Boon",
+   "erklaerung": "Eine Verstärkung, zum Beispiel Stability."
+  },
+  {
+   "wort": "Aufwind-Tornado",
+   "erklaerung": "Kleiner weißer Tornado, der bei der Sturmwand um Sabir kreist. Er wirft dich hoch, von dort gleitest du weiter."
+  },
+  {
+   "wort": "Todes-Tornado",
+   "erklaerung": "Tornado mit orangem Rand. Er tötet bei Berührung, auch wenn du zu tief darüber gleitest."
+  },
+  {
+   "wort": "Sabir",
+   "erklaerung": "Der Kardinal des Sturms. Er wechselt zweimal die Plattform."
+  }
+ ],
+ "arena": {
+  "gelaende": {
+   "art": "prozedural",
+   "stil": "glas",
+   "umgebung": "wolken"
+  },
+  "rechteck": [
+   -14122,
+   142,
+   -9199,
+   4640
+  ],
+  "drehung": 0,
+  "r": 2500,
+  "r_quelle": "L1",
+  "legende": "Norden ist oben. Drei große Plattformen über den Wolken, Sabir beginnt auf der oberen. Kleine Plattformen rechts und unten verbinden sie.",
+  "formen": [
+   {
+    "art": "rechteck",
+    "mitte": "boss_oben",
+    "breite": 1660,
+    "hoehe": 1660,
+    "ebene": "boden",
+    "muster": "ornament",
+    "rand": "abgrund",
+    "quelle": "Q10",
+    "material": "stein",
+    "legende": "Plattform",
+    "zeitfenster": {
+     "bis": 51569
+    }
+   },
+   {
+    "art": "rechteck",
+    "mitte": "boss_links",
+    "breite": 1660,
+    "hoehe": 1660,
+    "ebene": "boden",
+    "muster": "ornament",
+    "rand": "abgrund",
+    "quelle": "Q10",
+    "material": "stein",
+    "legende": "Plattform",
+    "zeitfenster": {
+     "von": 29269,
+     "bis": 111269
+    }
+   },
+   {
+    "art": "rechteck",
+    "mitte": "boss_mitte",
+    "breite": 1660,
+    "hoehe": 1660,
+    "ebene": "boden",
+    "muster": "ornament",
+    "rand": "abgrund",
+    "quelle": "Q10",
+    "material": "stein",
+    "legende": "Plattform",
+    "zeitfenster": {
+     "von": 89869
+    }
+   },
+   {
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": -10750,
+      "y": 3550
+     },
+     {
+      "x": -10390,
+      "y": 3910
+     },
+     {
+      "x": -9850,
+      "y": 3370
+     },
+     {
+      "x": -10210,
+      "y": 3010
+     }
+    ],
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "abgrund",
+    "quelle": "Q10",
+    "legende": "Kleine Plattform"
+   },
+   {
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": -10010,
+      "y": 2990
+     },
+     {
+      "x": -9520,
+      "y": 3130
+     },
+     {
+      "x": -9380,
+      "y": 2630
+     },
+     {
+      "x": -9870,
+      "y": 2500
+     }
+    ],
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "abgrund",
+    "quelle": "Q10",
+    "legende": "Kleine Plattform"
+   },
+   {
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": -9900,
+      "y": 2340
+     },
+     {
+      "x": -9400,
+      "y": 2210
+     },
+     {
+      "x": -9580,
+      "y": 1470
+     },
+     {
+      "x": -10090,
+      "y": 1610
+     }
+    ],
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "abgrund",
+    "quelle": "Q10",
+    "legende": "Kleine Plattform"
+   },
+   {
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": -10170,
+      "y": 1450
+     },
+     {
+      "x": -9810,
+      "y": 1070
+     },
+     {
+      "x": -10170,
+      "y": 710
+     },
+     {
+      "x": -10530,
+      "y": 1070
+     }
+    ],
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "abgrund",
+    "quelle": "Q10",
+    "legende": "Kleine Plattform"
+   },
+   {
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": -12340,
+      "y": 1160
+     },
+     {
+      "x": -10500,
+      "y": 1030
+     },
+     {
+      "x": -10540,
+      "y": 400
+     },
+     {
+      "x": -12380,
+      "y": 530
+     }
+    ],
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "abgrund",
+    "quelle": "Q10",
+    "legende": "Kleine Plattform"
+   },
+   {
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": -12910,
+      "y": 1190
+     },
+     {
+      "x": -12390,
+      "y": 1190
+     },
+     {
+      "x": -12390,
+      "y": 670
+     },
+     {
+      "x": -12910,
+      "y": 670
+     }
+    ],
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "abgrund",
+    "quelle": "Q10",
+    "legende": "Kleine Plattform"
+   }
+  ],
+  "orte": {
+   "mitte": {
+    "x": -11660,
+    "y": 2391,
+    "quelle": "Q7"
+   },
+   "boss_oben": {
+    "x": -11603,
+    "y": 3798,
+    "quelle": "L1",
+    "messung": "normal/alle/boss_start/Cardinal Sabir"
+   },
+   "boss_links": {
+    "x": -13287,
+    "y": 2511,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 75 bis 50 %/boss/Cardinal Sabir"
+   },
+   "boss_mitte": {
+    "x": -12094,
+    "y": 2410,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 50 bis 25 %/boss/Cardinal Sabir"
+   },
+   "blase_a": {
+    "x": -12494,
+    "y": 2810,
+    "quelle": "Q8",
+    "beispiel": true
+   },
+   "blase_b": {
+    "x": -11694,
+    "y": 2010,
+    "quelle": "Q8",
+    "beispiel": true
+   },
+   "wechsel1": {
+    "x": -10306,
+    "y": 3469,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "wirbel": {
+    "x": -9814,
+    "y": 2853,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "tornado": {
+    "x": -9740,
+    "y": 2052,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "tornado_ziel": {
+    "x": -10060,
+    "y": 1251,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "tornado2": {
+    "x": -12700,
+    "y": 1550,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "gruppe_1": {
+    "x": -11782,
+    "y": 3614,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 75 %/gruppe"
+   },
+   "tank_1": {
+    "x": -11786,
+    "y": 3935,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 75 %/rollen/tank"
+   },
+   "gruppe_2": {
+    "x": -13220,
+    "y": 2114,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 75 bis 50 %/gruppe"
+   },
+   "tank_2": {
+    "x": -13205,
+    "y": 2419,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 75 bis 50 %/rollen/tank"
+   },
+   "gruppe_3": {
+    "x": -12110,
+    "y": 2167,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 50 bis 25 %/gruppe"
+   },
+   "tank_3": {
+    "x": -12105,
+    "y": 2520,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 50 bis 25 %/rollen/tank"
+   },
+   "gruppe_4": {
+    "x": -12134,
+    "y": 2252,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 25 bis 0 %/gruppe"
+   },
+   "tank_4": {
+    "x": -12164,
+    "y": 2591,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 25 bis 0 %/rollen/tank"
+   },
+   "gruppe_w2": {
+    "x": -13020,
+    "y": 2294,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Pause nach 75 %/gruppe"
+   },
+   "boss_w1": {
+    "x": -13287,
+    "y": 2511,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Pause vor 75 %/boss/Cardinal Sabir"
+   },
+   "boss_w2": {
+    "x": -12094,
+    "y": 2511,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Pause nach 75 %/boss/Cardinal Sabir"
+   },
+   "boss_4": {
+    "x": -12094,
+    "y": 2410,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 25 bis 0 %/boss/Cardinal Sabir"
+   },
+   "boss_oben_cm": {
+    "x": -11603,
+    "y": 3798,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "boss_links_cm": {
+    "x": -13287,
+    "y": 2511,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "boss_mitte_cm": {
+    "x": -12094,
+    "y": 2410,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "gruppe_1_cm": {
+    "x": -11782,
+    "y": 3614,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "tank_1_cm": {
+    "x": -11786,
+    "y": 3935,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "gruppe_2_cm": {
+    "x": -13220,
+    "y": 2114,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "tank_2_cm": {
+    "x": -13205,
+    "y": 2419,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "gruppe_3_cm": {
+    "x": -12110,
+    "y": 2167,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "tank_3_cm": {
+    "x": -12105,
+    "y": 2520,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "gruppe_4_cm": {
+    "x": -12134,
+    "y": 2252,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "tank_4_cm": {
+    "x": -12164,
+    "y": 2591,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "gruppe_w2_cm": {
+    "x": -13020,
+    "y": 2294,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "boss_w1_cm": {
+    "x": -13287,
+    "y": 2511,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "boss_w2_cm": {
+    "x": -12094,
+    "y": 2511,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "boss_4_cm": {
+    "x": -12094,
+    "y": 2410,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "schutz_no": {
+    "x": -11594,
+    "y": 2880,
+    "quelle": "L2",
+    "messung": "blasen/orte/NO"
+   },
+   "schutz_nw": {
+    "x": -12577,
+    "y": 2907,
+    "quelle": "L2",
+    "messung": "blasen/orte/NW"
+   },
+   "schutz_so": {
+    "x": -11623,
+    "y": 1943,
+    "quelle": "L2",
+    "messung": "blasen/orte/SO"
+   },
+   "schutz_sw": {
+    "x": -12567,
+    "y": 1949,
+    "quelle": "L2",
+    "messung": "blasen/orte/SW"
+   },
+   "wechsel_00": {
+    "x": -11770,
+    "y": 3811,
+    "quelle": "L2",
+    "messung": "wechsel/weg/s0",
+    "beispiel": true
+   },
+   "wechsel_04": {
+    "x": -11557,
+    "y": 3781,
+    "quelle": "L2",
+    "messung": "wechsel/weg/s4",
+    "beispiel": true
+   },
+   "wechsel_06": {
+    "x": -11010,
+    "y": 3762,
+    "quelle": "L2",
+    "messung": "wechsel/weg/s6",
+    "beispiel": true
+   },
+   "wechsel_08": {
+    "x": -10526,
+    "y": 3582,
+    "quelle": "L2",
+    "messung": "wechsel/weg/s8",
+    "beispiel": true
+   },
+   "wechsel_10": {
+    "x": -10295,
+    "y": 3451,
+    "quelle": "L2",
+    "messung": "wechsel/weg/s10",
+    "beispiel": true
+   },
+   "wechsel_12": {
+    "x": -9783,
+    "y": 2912,
+    "quelle": "L2",
+    "messung": "wechsel/weg/s12",
+    "beispiel": true
+   },
+   "wechsel_14": {
+    "x": -9708,
+    "y": 2683,
+    "quelle": "L2",
+    "messung": "wechsel/weg/s14",
+    "beispiel": true
+   },
+   "wechsel_16": {
+    "x": -9723,
+    "y": 2044,
+    "quelle": "L2",
+    "messung": "wechsel/weg/s16",
+    "beispiel": true
+   },
+   "wechsel_18": {
+    "x": -9902,
+    "y": 1651,
+    "quelle": "L2",
+    "messung": "wechsel/weg/s18",
+    "beispiel": true
+   },
+   "wechsel_20": {
+    "x": -10096,
+    "y": 1176,
+    "quelle": "L2",
+    "messung": "wechsel/weg/s20",
+    "beispiel": true
+   },
+   "wechsel_22": {
+    "x": -10621,
+    "y": 877,
+    "quelle": "L2",
+    "messung": "wechsel/weg/s22",
+    "beispiel": true
+   },
+   "wechsel_24": {
+    "x": -11190,
+    "y": 871,
+    "quelle": "L2",
+    "messung": "wechsel/weg/s24",
+    "beispiel": true
+   },
+   "wechsel_26": {
+    "x": -11765,
+    "y": 801,
+    "quelle": "L2",
+    "messung": "wechsel/weg/s26",
+    "beispiel": true
+   },
+   "wechsel_28": {
+    "x": -12487,
+    "y": 873,
+    "quelle": "L2",
+    "messung": "wechsel/weg/s28",
+    "beispiel": true
+   },
+   "wechsel_30": {
+    "x": -12553,
+    "y": 904,
+    "quelle": "L2",
+    "messung": "wechsel/weg/s30",
+    "beispiel": true
+   },
+   "wechsel_34": {
+    "x": -12887,
+    "y": 1905,
+    "quelle": "L2",
+    "messung": "wechsel/weg/s34",
+    "beispiel": true
+   },
+   "wechsel_36": {
+    "x": -13234,
+    "y": 2258,
+    "quelle": "L2",
+    "messung": "wechsel/weg/s36",
+    "beispiel": true
+   },
+   "wechsel_40": {
+    "x": -13264,
+    "y": 2326,
+    "quelle": "L2",
+    "messung": "wechsel/weg/s40",
+    "beispiel": true
+   },
+   "killer_05": {
+    "x": -11028,
+    "y": 551,
+    "quelle": "L2",
+    "messung": "tornado/weg/s5",
+    "beispiel": true
+   },
+   "killer_09": {
+    "x": -11224,
+    "y": 875,
+    "quelle": "L2",
+    "messung": "tornado/weg/s9",
+    "beispiel": true
+   },
+   "killer_13": {
+    "x": -11701,
+    "y": 892,
+    "quelle": "L2",
+    "messung": "tornado/weg/s13",
+    "beispiel": true
+   },
+   "killer_17": {
+    "x": -11718,
+    "y": 557,
+    "quelle": "L2",
+    "messung": "tornado/weg/s17",
+    "beispiel": true
+   },
+   "killer_21": {
+    "x": -11241,
+    "y": 512,
+    "quelle": "L2",
+    "messung": "tornado/weg/s21",
+    "beispiel": true
+   },
+   "wisp_1": {
+    "x": -10289,
+    "y": 3437,
+    "quelle": "L2",
+    "messung": "wisps/orte/3"
+   },
+   "wisp_2": {
+    "x": -9670,
+    "y": 2790,
+    "quelle": "L2",
+    "messung": "wisps/orte/4"
+   },
+   "wisp_3": {
+    "x": -9732,
+    "y": 1889,
+    "quelle": "L2",
+    "messung": "wisps/orte/5"
+   },
+   "wisp_4": {
+    "x": -10159,
+    "y": 1050,
+    "quelle": "L2",
+    "messung": "wisps/orte/6"
+   },
+   "wisp_5": {
+    "x": -12650,
+    "y": 909,
+    "quelle": "L2",
+    "messung": "wisps/orte/7"
+   },
+   "sw_t1_a": {
+    "x": -12782,
+    "y": 1872,
+    "quelle": "L2",
+    "messung": "sturmwand/orte/t1_a"
+   },
+   "sw_t2_a": {
+    "x": -12644,
+    "y": 2986,
+    "quelle": "L2",
+    "messung": "sturmwand/orte/t2_a"
+   },
+   "sw_t3_a": {
+    "x": -13442,
+    "y": 2228,
+    "quelle": "L2",
+    "messung": "sturmwand/orte/t3_a"
+   },
+   "sw_t4_a": {
+    "x": -13916,
+    "y": 1990,
+    "quelle": "L2",
+    "messung": "sturmwand/orte/t4_a"
+   },
+   "sw_t5_a": {
+    "x": -13123,
+    "y": 2791,
+    "quelle": "L2",
+    "messung": "sturmwand/orte/t5_a"
+   },
+   "sw_t6_a": {
+    "x": -13833,
+    "y": 3147,
+    "quelle": "L2",
+    "messung": "sturmwand/orte/t6_a"
+   },
+   "sw_t1_b": {
+    "x": -12742,
+    "y": 2329,
+    "quelle": "L2",
+    "messung": "sturmwand/orte/t1_b"
+   },
+   "sw_t2_b": {
+    "x": -13060,
+    "y": 3023,
+    "quelle": "L2",
+    "messung": "sturmwand/orte/t2_b"
+   },
+   "sw_t3_b": {
+    "x": -13116,
+    "y": 2364,
+    "quelle": "L2",
+    "messung": "sturmwand/orte/t3_b"
+   },
+   "sw_t4_b": {
+    "x": -13474,
+    "y": 1995,
+    "quelle": "L2",
+    "messung": "sturmwand/orte/t4_b"
+   },
+   "sw_t5_b": {
+    "x": -13447,
+    "y": 2677,
+    "quelle": "L2",
+    "messung": "sturmwand/orte/t5_b"
+   },
+   "sw_t6_b": {
+    "x": -13829,
+    "y": 2663,
+    "quelle": "L2",
+    "messung": "sturmwand/orte/t6_b"
+   },
+   "sw_gruppe": {
+    "x": -13270,
+    "y": 2340,
+    "quelle": "L2",
+    "messung": "sturmwand/orte/gruppe",
+    "beispiel": true
+   },
+   "sw_du_0": {
+    "x": -13159,
+    "y": 2540,
+    "quelle": "L2",
+    "messung": "sturmwand/orte/du_0",
+    "beispiel": true
+   },
+   "sw_du_1": {
+    "x": -13124,
+    "y": 2290,
+    "quelle": "L2",
+    "messung": "sturmwand/orte/du_1",
+    "beispiel": true
+   },
+   "sabir_flug_1": {
+    "x": -9695,
+    "y": 2751,
+    "quelle": "L2",
+    "messung": "wisp_tod/whxh/sabir_flug/f1"
+   },
+   "sabir_flug_2": {
+    "x": -10054,
+    "y": 1229,
+    "quelle": "L2",
+    "messung": "wisp_tod/whxh/sabir_flug/f2"
+   },
+   "sabir_flug_3": {
+    "x": -11789,
+    "y": 772,
+    "quelle": "L2",
+    "messung": "wisp_tod/whxh/sabir_flug/f3"
+   }
+  }
+ },
+ "rollen": [
+  {
+   "id": "dps",
+   "name": "DPS",
+   "kurz": "Mach Schaden und CC."
+  },
+  {
+   "id": "tank",
+   "name": "Tank",
+   "kurz": "Steh an Sabir."
+  },
+  {
+   "id": "heiler",
+   "name": "Heiler",
+   "kurz": "Halt die Gruppe am Leben."
+  }
+ ],
+ "modi": {
+  "normal": {
+   "enrage_s": 540,
+   "quelle": "Q3"
+  },
+  "cm": {
+   "enrage_s": 540,
+   "quelle": "Q5",
+   "unterschiede": [
+    "Die Breakbars brauchen mehr CC.",
+    "Fünf statt drei Linien bei der drehenden Breakbar.",
+    "Gehst du down, bekommst du 6 Sekunden lang 90 % weniger Heilung."
+   ]
+  }
+ },
+ "sonderaufgaben": "Nehmt viel CC mit, das Ion Shield bricht nur gemeinsam.",
+ "mechaniken": [
+  {
+   "id": "sabir",
+   "form": "boss",
+   "text": {
+    "name": "Cardinal Sabir",
+    "was": "Der Kardinal des Sturms. Er wechselt zweimal die Plattform."
+   },
+   "art": "wissen",
+   "info": "Sabir wechselt zweimal die Plattform und schützt sich mit Breakbars.",
+   "tun": "Brich seine Breakbars mit CC."
+  },
+  {
+   "ei_name": "B.Tornado",
+   "form": "kreis",
+   "r": 480,
+   "farbe": "orange",
+   "quelle": "Q1",
+   "art": "ausweichen",
+   "info": "Todes-Tornados töten bei Berührung: bei 80 und 60 % stehen sie auf den Plattformen, ab 50 % kreist einer.",
+   "tun": "Meide die Todes-Tornados.",
+   "verhalten": {
+    "art": "bewegt",
+    "beleg": "Die Todes-Tornados wandern über die Plattform. Ihr genauer Weg ist ein Beispiel.",
+    "quelle": "Q3"
+   },
+   "material": "wind"
+  },
+  {
+   "ei_name": "Shockwave",
+   "form": "ring",
+   "r": 1200,
+   "farbe": "grau",
+   "quelle": "Q1",
+   "art": "ausweichen",
+   "info": "Nach zwei Warnringen läuft eine Schockwelle von Sabir nach außen.",
+   "tun": "Lass dich von einem Aufwind-Tornado hochwerfen.",
+   "verhalten": {
+    "art": "waechst",
+    "beleg": "Nach den Warnringen läuft die graue Welle als Ring von Sabir nach außen bis 1200. Der Startring ist schematisch.",
+    "quelle": "Q1"
+   },
+   "material": "wind",
+   "zeit": {
+    "waechst": 2000,
+    "lebt": 2000,
+    "quelle": "Q1",
+    "beleg": "Elite Insights: Die Welle läuft 2 s lang bis 1200 nach außen (Sabir.cs)."
+   }
+  },
+  {
+   "ei_name": "Arena AoE",
+   "form": "kreis",
+   "r": 1200,
+   "farbe": "blau",
+   "quelle": "Q1",
+   "art": "sicher",
+   "info": "Ein Sturm breitet sich über die ganze Plattform aus.",
+   "tun": "Geh in eine Schutzblase.",
+   "verhalten": {
+    "art": "waechst",
+    "beleg": "Der Sturm wächst von Sabir nach außen bis 1200 und füllt die Plattform.",
+    "quelle": "Q1"
+   },
+   "zeit": {
+    "waechst": 7600,
+    "lebt": 7600,
+    "quelle": "L2",
+    "beleg": "Fury of the Storm: Cast 7,6 s (16 Fälle, eigene Logs); Elite Insights lässt den Kreis bis zum Cast-Ende auf 1200 wachsen (Sabir.cs)."
+   }
+  },
+  {
+   "ei_name": "Electrospark",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Wirbel auf den kleinen Plattformen legen rote Flächen, die verzögert explodieren.",
+   "tun": "Weich den roten Flächen aus."
+  },
+  {
+   "ei_name": "Rot.KB",
+   "form": "strahl",
+   "farbe": "orange",
+   "art": "ausweichen",
+   "info": "Die Linien der drehenden Breakbar werfen dich ohne Stability weg.",
+   "tun": "Hab Stability oder weich den Linien aus.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die orangen Linien sitzen an Sabir und drehen sich mit der Breakbar. Die Drehung zeigt die Skizze nicht.",
+    "quelle": "Q3"
+   }
+  },
+  {
+   "ei_name": "Storm's Edge",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Sabir schwingt sein rechtes Schwert und schickt Blitz-Geschosse im Bogen.",
+   "tun": "Bleib bei der Gruppe."
+  },
+  {
+   "ei_name": "Chain Lightning",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Sabir schleudert Kettenblitze auf die Gruppe.",
+   "tun": "Bleib bei der Gruppe."
+  },
+  {
+   "ei_name": "Dynamic Deterrent",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Sabir wirkt den Angriff Dynamic Deterrent.",
+   "tun": "Bleib bei der Gruppe."
+  },
+  {
+   "ei_name": "Reg.Breakbar",
+   "form": "symbol",
+   "art": "cc",
+   "info": "Sabirs Breakbar füllt sich schnell wieder auf.",
+   "tun": "Brich sie mit viel CC auf einmal."
+  },
+  {
+   "ei_name": "Rot.Breakbar",
+   "form": "symbol",
+   "art": "cc",
+   "info": "Sabir zeigt eine drehende Breakbar mit Linien.",
+   "tun": "Brich sie mit CC, hab dabei Stability."
+  }
+ ],
+ "geplant_gespielt": {
+  "geplant": "Wind sammeln, Breakbars brechen und über die Wisps nach oben springen.",
+  "quelle": "Q6",
+  "punkte": [
+   {
+    "thema": "Portal",
+    "heute": "Viele Gruppen setzen ein Portal und sparen den Weg durch die Tornados.",
+    "quelle": "Q9",
+    "sicherheit": "wahrscheinlich"
+   },
+   {
+    "thema": "Bestzeit",
+    "heute": "Die schnellsten Gruppen brauchen unter zwei Minuten und überspringen Teile des Wegs.",
+    "quelle": "Q8",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Eure Logs",
+    "heute": "In euren Kämpfen steht die Gruppe überall dicht an Sabir.",
+    "quelle": "L1",
+    "sicherheit": "sicher"
+   }
+  ]
+ },
+ "cheese": [
+  {
+   "titel": "Portal über die Tornado-Plattform",
+   "text": "Ein Mesmer setzt während der ersten Breakbar ein Portal eine Plattform tiefer. Er öffnet es am vierten Wisp.",
+   "wer": "Gruppen mit einem Mesmer",
+   "risiko": "Gering. Den letzten Wisp müsst ihr trotzdem töten.",
+   "voraussetzungen": [
+    "Ein Mesmer mit Portal",
+    "Alle warten am vierten Wisp"
+   ],
+   "ausloeser": "Die Gruppe steht am vierten Wisp.",
+   "abbruch": "Das Portal ist abgelaufen oder zu hoch gesetzt.",
+   "rueckfall": "Lauft den Weg über die kleinen Plattformen wie im Standard.",
+   "quelle": "Q9"
+  }
+ ],
+ "videos": [
+  {
+   "titel": "Easy Portal Trick for Cardinal Sabir (GW2 Raid)",
+   "kanal": "Coconut Espresso",
+   "datum": "2025-08-30",
+   "url": "https://www.youtube.com/watch?v=AQ2ajLMJhbg",
+   "art": "erklaerung",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  },
+  {
+   "titel": "Snow Crows [SC] - Cardinal Sabir 1:44 - Ritualist PoV",
+   "kanal": "ntiCe",
+   "datum": "2026-09-04",
+   "url": "https://www.youtube.com/watch?v=kc57frRlDO8",
+   "art": "pov",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  },
+  {
+   "titel": "[MCA] Cardinal Sabir Amalgam 1:37",
+   "kanal": "DingoUndSo",
+   "datum": "2026-11-10",
+   "url": "https://www.youtube.com/watch?v=ZUxifjgooZI",
+   "art": "rekord",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  }
+ ],
+ "unklar": [
+  {
+   "id": "plattform-groesse",
+   "thema": "Größe der Plattformen",
+   "text": "Die Seitenlänge der drei großen Plattformen ist geschätzt.",
+   "quellen": [
+    "Q1",
+    "L1"
+   ],
+   "bezug": [
+    "kopf"
+   ]
+  },
+  {
+   "id": "blasen-ecken",
+   "thema": "Ecken der Schutzblasen",
+   "text": "Ob jeder Sturm dieselben zwei Ecken nutzt, ist offen.",
+   "quellen": [
+    "Q8"
+   ],
+   "bezug": [
+    "schritt:p3",
+    "schritt:p4"
+   ]
+  },
+  {
+   "id": "g_sabir-cm",
+   "thema": "Aufstellung im CM",
+   "text": "Für den CM gibt es keine Logs. Die Orte im CM sind Beispiele.",
+   "quellen": [
+    "L1"
+   ],
+   "bezug": [
+    "modus:cm"
+   ]
+  },
+  {
+   "id": "g_a587-sturmfarbe",
+   "thema": "Farbe des Sturms",
+   "text": "Elite Insights zeichnet ihn hellblau, GuildJen beschreibt ihn orange.",
+   "quellen": [
+    "Q1",
+    "Q3"
+   ],
+   "bezug": [
+    "mechanik:Arena AoE"
+   ]
+  },
+  {
+   "id": "g_tornado-weg",
+   "thema": "Weg der Todes-Tornados",
+   "text": "Guides sagen, die Tornados wandern über die Plattform. Ihren genauen Weg nennt keine Quelle, die Skizze zeigt Beispiele.",
+   "quellen": [
+    "Q3"
+   ],
+   "bezug": [
+    "mechanik:B.Tornado"
+   ]
+  }
+ ],
+ "schritte": [
+  {
+   "id": "p1",
+   "titel": "Bis 80 %: erste Plattform",
+   "hp": "100 bis 80 %",
+   "hp_bereich": [
+    100,
+    80
+   ],
+   "ei_phasen": [
+    "Phase 1"
+   ],
+   "mechaniken": [
+    "Rot.Breakbar",
+    "Rot.KB",
+    "Chain Lightning",
+    "Dynamic Deterrent",
+    "Storm's Edge"
+   ],
+   "was": "Sabir zeigt bei 90 % eine drehende Breakbar.",
+   "szenen": {
+    "dps": {
+     "satz": "Bleib an Sabir. Brich die drehende Breakbar sofort mit CC und Sonderaktion, weich den Linien aus. Geh danach auf Abstand, bis die Kreise unter euch explodieren.",
+     "kurz": "Bleib an Sabir, brich die Breakbar, geh dann auf Abstand.",
+     "objekte": [
+      {
+       "art": "strahl",
+       "von": "boss_oben",
+       "nach": {
+        "x": -11003,
+        "y": 3798
+       },
+       "breite": 80,
+       "mechanik": "Rot.KB"
+      },
+      {
+       "art": "strahl",
+       "von": "boss_oben",
+       "nach": {
+        "x": -11903,
+        "y": 4318
+       },
+       "breite": 80,
+       "mechanik": "Rot.KB"
+      },
+      {
+       "art": "strahl",
+       "von": "boss_oben",
+       "nach": {
+        "x": -11903,
+        "y": 3278
+       },
+       "breite": 80,
+       "mechanik": "Rot.KB"
+      },
+      {
+       "art": "beschriftung",
+       "ort": {
+        "x": -11153,
+        "y": 3958
+       },
+       "text": "Linien: ausweichen"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_oben",
+       "text": "Sabir"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_1"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Steh direkt an Sabir und halt ihn an seinem Platz. Bleib dicht bei der Gruppe.",
+     "kurz": "Steh direkt an Sabir.",
+     "objekte": [
+      {
+       "art": "strahl",
+       "von": "boss_oben",
+       "nach": {
+        "x": -11003,
+        "y": 3798
+       },
+       "breite": 80,
+       "mechanik": "Rot.KB"
+      },
+      {
+       "art": "strahl",
+       "von": "boss_oben",
+       "nach": {
+        "x": -11903,
+        "y": 4318
+       },
+       "breite": 80,
+       "mechanik": "Rot.KB"
+      },
+      {
+       "art": "strahl",
+       "von": "boss_oben",
+       "nach": {
+        "x": -11903,
+        "y": 3278
+       },
+       "breite": 80,
+       "mechanik": "Rot.KB"
+      },
+      {
+       "art": "beschriftung",
+       "ort": {
+        "x": -11153,
+        "y": 3958
+       },
+       "text": "Linien: ausweichen"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_oben",
+       "text": "Sabir"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_1",
+       "text": "Gruppe"
+      },
+      {
+       "art": "du",
+       "ort": "tank_1"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib bei der Gruppe und gib Stability, bevor die Linien Spieler wegstoßen.",
+     "kurz": "Bleib bei der Gruppe, gib Stability."
+    }
+   },
+   "alles": {
+    "satz": "Gesamtansicht: Gruppe und Tank stehen dicht an Sabir.",
+    "objekte": [
+     {
+      "art": "strahl",
+      "von": "boss_oben",
+      "nach": {
+       "x": -11003,
+       "y": 3798
+      },
+      "breite": 80,
+      "mechanik": "Rot.KB"
+     },
+     {
+      "art": "strahl",
+      "von": "boss_oben",
+      "nach": {
+       "x": -11903,
+       "y": 4318
+      },
+      "breite": 80,
+      "mechanik": "Rot.KB"
+     },
+     {
+      "art": "strahl",
+      "von": "boss_oben",
+      "nach": {
+       "x": -11903,
+       "y": 3278
+      },
+      "breite": 80,
+      "mechanik": "Rot.KB"
+     },
+     {
+      "art": "beschriftung",
+      "ort": {
+       "x": -11153,
+       "y": 3958
+      },
+      "text": "Linien: ausweichen"
+     },
+     {
+      "art": "boss",
+      "ort": "boss_oben",
+      "text": "Sabir"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_1",
+      "text": "DPS, Heiler"
+     },
+     {
+      "art": "spieler",
+      "ort": "tank_1",
+      "text": "Tank"
+     }
+    ]
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "szenen": {
+      "dps": {
+       "satz": "Bleib an Sabir. Brich die drehende Breakbar sofort mit CC und Sonderaktion, weich den Linien aus. Geh danach auf Abstand, bis die Kreise unter euch explodieren.",
+       "kurz": "Bleib an Sabir, brich die Breakbar, geh dann auf Abstand.",
+       "objekte": [
+        {
+         "art": "strahl",
+         "von": "boss_oben_cm",
+         "nach": {
+          "x": -11003,
+          "y": 3798
+         },
+         "breite": 80,
+         "mechanik": "Rot.KB"
+        },
+        {
+         "art": "strahl",
+         "von": "boss_oben_cm",
+         "nach": {
+          "x": -11903,
+          "y": 4318
+         },
+         "breite": 80,
+         "mechanik": "Rot.KB"
+        },
+        {
+         "art": "strahl",
+         "von": "boss_oben_cm",
+         "nach": {
+          "x": -11903,
+          "y": 3278
+         },
+         "breite": 80,
+         "mechanik": "Rot.KB"
+        },
+        {
+         "art": "beschriftung",
+         "ort": {
+          "x": -11153,
+          "y": 3958
+         },
+         "text": "Linien: ausweichen"
+        },
+        {
+         "art": "boss",
+         "ort": "boss_oben_cm",
+         "text": "Sabir"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_1_cm"
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Steh direkt an Sabir und halt ihn an seinem Platz. Bleib dicht bei der Gruppe.",
+       "kurz": "Steh direkt an Sabir.",
+       "objekte": [
+        {
+         "art": "strahl",
+         "von": "boss_oben_cm",
+         "nach": {
+          "x": -11003,
+          "y": 3798
+         },
+         "breite": 80,
+         "mechanik": "Rot.KB"
+        },
+        {
+         "art": "strahl",
+         "von": "boss_oben_cm",
+         "nach": {
+          "x": -11903,
+          "y": 4318
+         },
+         "breite": 80,
+         "mechanik": "Rot.KB"
+        },
+        {
+         "art": "strahl",
+         "von": "boss_oben_cm",
+         "nach": {
+          "x": -11903,
+          "y": 3278
+         },
+         "breite": 80,
+         "mechanik": "Rot.KB"
+        },
+        {
+         "art": "beschriftung",
+         "ort": {
+          "x": -11153,
+          "y": 3958
+         },
+         "text": "Linien: ausweichen"
+        },
+        {
+         "art": "boss",
+         "ort": "boss_oben_cm",
+         "text": "Sabir"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_1_cm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "du",
+         "ort": "tank_1_cm"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Bleib bei der Gruppe und gib Stability, bevor die Linien Spieler wegstoßen.",
+       "kurz": "Bleib bei der Gruppe, gib Stability."
+      }
+     },
+     "alles": {
+      "satz": "Gesamtansicht: Gruppe und Tank stehen dicht an Sabir.",
+      "objekte": [
+       {
+        "art": "strahl",
+        "von": "boss_oben_cm",
+        "nach": {
+         "x": -11003,
+         "y": 3798
+        },
+        "breite": 80,
+        "mechanik": "Rot.KB"
+       },
+       {
+        "art": "strahl",
+        "von": "boss_oben_cm",
+        "nach": {
+         "x": -11903,
+         "y": 4318
+        },
+        "breite": 80,
+        "mechanik": "Rot.KB"
+       },
+       {
+        "art": "strahl",
+        "von": "boss_oben_cm",
+        "nach": {
+         "x": -11903,
+         "y": 3278
+        },
+        "breite": 80,
+        "mechanik": "Rot.KB"
+       },
+       {
+        "art": "beschriftung",
+        "ort": {
+         "x": -11153,
+         "y": 3958
+        },
+        "text": "Linien: ausweichen"
+       },
+       {
+        "art": "boss",
+        "ort": "boss_oben_cm",
+        "text": "Sabir"
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_1_cm",
+        "text": "DPS, Heiler"
+       },
+       {
+        "art": "spieler",
+        "ort": "tank_1_cm",
+        "text": "Tank"
+       }
+      ]
+     },
+     "was": "Die Breakbars brauchen mehr CC, es gibt fünf Linien."
+    }
+   },
+   "abschnitte": [
+    "Leben 100 bis 75 %"
+   ]
+  },
+  {
+   "id": "weg1",
+   "titel": "Bei 80 %: über die kleinen Plattformen",
+   "hp": "bei 80 %",
+   "hp_bereich": [
+    80,
+    80
+   ],
+   "ei_phasen": [],
+   "abschnitte": [
+    "Pause vor 75 %"
+   ],
+   "mechaniken": [
+    "B.Tornado",
+    "Electrospark"
+   ],
+   "was": "Sabir fliegt zur linken Plattform, ihr folgt über kleine Plattformen.",
+   "szenen": {
+    "dps": {
+     "satz": "Lauf mit der Gruppe über die kleinen Plattformen, töte den Wisp jeder Stufe. Auf der langen Plattform wirft dich ein Aufwind-Tornado hoch: Gleit weiter. Der Todes-Tornado tötet bei Berührung.",
+     "kurz": "Töte die Wisps, gleit mit dem Aufwind-Tornado, meid Todes-Tornados.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "wirbel",
+       "text": "Wisp: töten",
+       "silhouette": "klein"
+      },
+      {
+       "art": "kugel",
+       "ort": "tornado",
+       "mechanik": "B.Tornado",
+       "text": "Todes-Tornado: ausweichen",
+       "nach": "tornado_ziel"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_w1",
+       "text": "Sabir"
+      },
+      {
+       "art": "du",
+       "ort": "wechsel1"
+      },
+      {
+       "art": "pfeil",
+       "von": "boss_oben",
+       "nach": "wechsel1",
+       "bewegung": "laufweg",
+       "text": "Euer Weg"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Lauf mit der Gruppe mit. Stell dich auf der neuen Plattform sofort wieder an Sabir.",
+     "kurz": "Lauf mit, steh dann wieder an Sabir.",
+     "objekte": []
+    },
+    "heiler": {
+     "satz": "Lauf mit der Gruppe mit. Heb Spieler auf, die ein Tornado getroffen hat.",
+     "kurz": "Lauf mit, heb Getroffene auf.",
+     "objekte": []
+    }
+   },
+   "alles": {
+    "satz": "Gesamtansicht: alle laufen gemeinsam zur nächsten Plattform.",
+    "objekte": [
+     {
+      "art": "add",
+      "ort": "wirbel",
+      "text": "Wisp: töten",
+      "silhouette": "klein"
+     },
+     {
+      "art": "kugel",
+      "ort": "tornado",
+      "mechanik": "B.Tornado",
+      "text": "Todes-Tornado: ausweichen",
+      "nach": "tornado_ziel"
+     },
+     {
+      "art": "boss",
+      "ort": "boss_w1",
+      "text": "Sabir"
+     },
+     {
+      "art": "du",
+      "ort": "wechsel1"
+     },
+     {
+      "art": "pfeil",
+      "von": "boss_oben",
+      "nach": "wechsel1",
+      "bewegung": "laufweg",
+      "text": "Euer Weg"
+     }
+    ]
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "szenen": {
+      "dps": {
+       "satz": "Lauf mit der Gruppe über die kleinen Plattformen, töte den Wisp jeder Stufe. Auf der langen Plattform wirft dich ein Aufwind-Tornado hoch: Gleit weiter. Der Todes-Tornado tötet bei Berührung.",
+       "kurz": "Töte die Wisps, gleit mit dem Aufwind-Tornado, meid Todes-Tornados.",
+       "objekte": [
+        {
+         "art": "add",
+         "ort": "wirbel",
+         "text": "Wisp: töten",
+         "silhouette": "klein"
+        },
+        {
+         "art": "kugel",
+         "ort": "tornado",
+         "mechanik": "B.Tornado",
+         "text": "Todes-Tornado: ausweichen",
+         "nach": "tornado_ziel"
+        },
+        {
+         "art": "boss",
+         "ort": "boss_w1_cm",
+         "text": "Sabir"
+        },
+        {
+         "art": "du",
+         "ort": "wechsel1"
+        },
+        {
+         "art": "pfeil",
+         "von": "boss_oben_cm",
+         "nach": "wechsel1",
+         "bewegung": "laufweg",
+         "text": "Euer Weg"
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Lauf mit der Gruppe mit. Stell dich auf der neuen Plattform sofort wieder an Sabir.",
+       "kurz": "Lauf mit, steh dann wieder an Sabir.",
+       "objekte": []
+      },
+      "heiler": {
+       "satz": "Lauf mit der Gruppe mit. Heb Spieler auf, die ein Tornado getroffen hat.",
+       "kurz": "Lauf mit, heb Getroffene auf.",
+       "objekte": []
+      }
+     },
+     "alles": {
+      "satz": "Gesamtansicht: alle laufen gemeinsam zur nächsten Plattform.",
+      "objekte": [
+       {
+        "art": "add",
+        "ort": "wirbel",
+        "text": "Wisp: töten",
+        "silhouette": "klein"
+       },
+       {
+        "art": "kugel",
+        "ort": "tornado",
+        "mechanik": "B.Tornado",
+        "text": "Todes-Tornado: ausweichen",
+        "nach": "tornado_ziel"
+       },
+       {
+        "art": "boss",
+        "ort": "boss_w1_cm",
+        "text": "Sabir"
+       },
+       {
+        "art": "du",
+        "ort": "wechsel1"
+       },
+       {
+        "art": "pfeil",
+        "von": "boss_oben_cm",
+        "nach": "wechsel1",
+        "bewegung": "laufweg",
+        "text": "Euer Weg"
+       }
+      ]
+     },
+     "was": "Gehst du down, bekommst du 6 Sekunden lang 90 % weniger Heilung."
+    }
+   }
+  },
+  {
+   "id": "p2",
+   "titel": "Bis 60 %: linke Plattform",
+   "hp": "80 bis 60 %",
+   "hp_bereich": [
+    80,
+    60
+   ],
+   "ei_phasen": [
+    "Phase 2"
+   ],
+   "mechaniken": [
+    "Rot.Breakbar",
+    "Rot.KB",
+    "Chain Lightning",
+    "Dynamic Deterrent",
+    "Storm's Edge"
+   ],
+   "was": "Bei 75 und 65 % kommt die Schockwelle, bei 70 % die Breakbar.",
+   "szenen": {
+    "dps": {
+     "satz": "Bleib an Sabir, brich die Breakbar bei 70 % und geh danach kurz auf Abstand. Lass dich bei 75 und 65 % von einem Aufwind-Tornado hochwerfen. Gleit über die Schockwelle.",
+     "kurz": "Brich die Breakbar, flieg per Aufwind-Tornado über die Schockwelle.",
+     "objekte": [
+      {
+       "art": "strahl",
+       "von": "boss_links",
+       "nach": {
+        "x": -12687,
+        "y": 2511
+       },
+       "breite": 80,
+       "mechanik": "Rot.KB"
+      },
+      {
+       "art": "strahl",
+       "von": "boss_links",
+       "nach": {
+        "x": -13587,
+        "y": 3031
+       },
+       "breite": 80,
+       "mechanik": "Rot.KB"
+      },
+      {
+       "art": "strahl",
+       "von": "boss_links",
+       "nach": {
+        "x": -13587,
+        "y": 1991
+       },
+       "breite": 80,
+       "mechanik": "Rot.KB"
+      },
+      {
+       "art": "beschriftung",
+       "ort": {
+        "x": -12837,
+        "y": 2671
+       },
+       "text": "Linien: ausweichen"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_links",
+       "text": "Sabir"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_2"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Steh direkt an Sabir und halt ihn an seinem Platz. Bleib dicht bei der Gruppe.",
+     "kurz": "Steh direkt an Sabir.",
+     "objekte": [
+      {
+       "art": "strahl",
+       "von": "boss_links",
+       "nach": {
+        "x": -12687,
+        "y": 2511
+       },
+       "breite": 80,
+       "mechanik": "Rot.KB"
+      },
+      {
+       "art": "strahl",
+       "von": "boss_links",
+       "nach": {
+        "x": -13587,
+        "y": 3031
+       },
+       "breite": 80,
+       "mechanik": "Rot.KB"
+      },
+      {
+       "art": "strahl",
+       "von": "boss_links",
+       "nach": {
+        "x": -13587,
+        "y": 1991
+       },
+       "breite": 80,
+       "mechanik": "Rot.KB"
+      },
+      {
+       "art": "beschriftung",
+       "ort": {
+        "x": -12837,
+        "y": 2671
+       },
+       "text": "Linien: ausweichen"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_links",
+       "text": "Sabir"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_2",
+       "text": "Gruppe"
+      },
+      {
+       "art": "du",
+       "ort": "tank_2"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib bei der Gruppe und gib Stability, bevor die Linien Spieler wegstoßen.",
+     "kurz": "Bleib bei der Gruppe, gib Stability."
+    }
+   },
+   "alles": {
+    "satz": "Gesamtansicht: Gruppe und Tank stehen dicht an Sabir.",
+    "objekte": [
+     {
+      "art": "strahl",
+      "von": "boss_links",
+      "nach": {
+       "x": -12687,
+       "y": 2511
+      },
+      "breite": 80,
+      "mechanik": "Rot.KB"
+     },
+     {
+      "art": "strahl",
+      "von": "boss_links",
+      "nach": {
+       "x": -13587,
+       "y": 3031
+      },
+      "breite": 80,
+      "mechanik": "Rot.KB"
+     },
+     {
+      "art": "strahl",
+      "von": "boss_links",
+      "nach": {
+       "x": -13587,
+       "y": 1991
+      },
+      "breite": 80,
+      "mechanik": "Rot.KB"
+     },
+     {
+      "art": "beschriftung",
+      "ort": {
+       "x": -12837,
+       "y": 2671
+      },
+      "text": "Linien: ausweichen"
+     },
+     {
+      "art": "boss",
+      "ort": "boss_links",
+      "text": "Sabir"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_2",
+      "text": "DPS, Heiler"
+     },
+     {
+      "art": "spieler",
+      "ort": "tank_2",
+      "text": "Tank"
+     }
+    ]
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "szenen": {
+      "dps": {
+       "satz": "Bleib an Sabir, brich die Breakbar bei 70 % und geh danach kurz auf Abstand. Lass dich bei 75 und 65 % von einem Aufwind-Tornado hochwerfen. Gleit über die Schockwelle.",
+       "kurz": "Brich die Breakbar, flieg per Aufwind-Tornado über die Schockwelle.",
+       "objekte": [
+        {
+         "art": "strahl",
+         "von": "boss_links_cm",
+         "nach": {
+          "x": -12687,
+          "y": 2511
+         },
+         "breite": 80,
+         "mechanik": "Rot.KB"
+        },
+        {
+         "art": "strahl",
+         "von": "boss_links_cm",
+         "nach": {
+          "x": -13587,
+          "y": 3031
+         },
+         "breite": 80,
+         "mechanik": "Rot.KB"
+        },
+        {
+         "art": "strahl",
+         "von": "boss_links_cm",
+         "nach": {
+          "x": -13587,
+          "y": 1991
+         },
+         "breite": 80,
+         "mechanik": "Rot.KB"
+        },
+        {
+         "art": "beschriftung",
+         "ort": {
+          "x": -12837,
+          "y": 2671
+         },
+         "text": "Linien: ausweichen"
+        },
+        {
+         "art": "boss",
+         "ort": "boss_links_cm",
+         "text": "Sabir"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_2_cm"
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Steh direkt an Sabir und halt ihn an seinem Platz. Bleib dicht bei der Gruppe.",
+       "kurz": "Steh direkt an Sabir.",
+       "objekte": [
+        {
+         "art": "strahl",
+         "von": "boss_links_cm",
+         "nach": {
+          "x": -12687,
+          "y": 2511
+         },
+         "breite": 80,
+         "mechanik": "Rot.KB"
+        },
+        {
+         "art": "strahl",
+         "von": "boss_links_cm",
+         "nach": {
+          "x": -13587,
+          "y": 3031
+         },
+         "breite": 80,
+         "mechanik": "Rot.KB"
+        },
+        {
+         "art": "strahl",
+         "von": "boss_links_cm",
+         "nach": {
+          "x": -13587,
+          "y": 1991
+         },
+         "breite": 80,
+         "mechanik": "Rot.KB"
+        },
+        {
+         "art": "beschriftung",
+         "ort": {
+          "x": -12837,
+          "y": 2671
+         },
+         "text": "Linien: ausweichen"
+        },
+        {
+         "art": "boss",
+         "ort": "boss_links_cm",
+         "text": "Sabir"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_2_cm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "du",
+         "ort": "tank_2_cm"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Bleib bei der Gruppe und gib Stability, bevor die Linien Spieler wegstoßen.",
+       "kurz": "Bleib bei der Gruppe, gib Stability."
+      }
+     },
+     "alles": {
+      "satz": "Gesamtansicht: Gruppe und Tank stehen dicht an Sabir.",
+      "objekte": [
+       {
+        "art": "strahl",
+        "von": "boss_links_cm",
+        "nach": {
+         "x": -12687,
+         "y": 2511
+        },
+        "breite": 80,
+        "mechanik": "Rot.KB"
+       },
+       {
+        "art": "strahl",
+        "von": "boss_links_cm",
+        "nach": {
+         "x": -13587,
+         "y": 3031
+        },
+        "breite": 80,
+        "mechanik": "Rot.KB"
+       },
+       {
+        "art": "strahl",
+        "von": "boss_links_cm",
+        "nach": {
+         "x": -13587,
+         "y": 1991
+        },
+        "breite": 80,
+        "mechanik": "Rot.KB"
+       },
+       {
+        "art": "beschriftung",
+        "ort": {
+         "x": -12837,
+         "y": 2671
+        },
+        "text": "Linien: ausweichen"
+       },
+       {
+        "art": "boss",
+        "ort": "boss_links_cm",
+        "text": "Sabir"
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_2_cm",
+        "text": "DPS, Heiler"
+       },
+       {
+        "art": "spieler",
+        "ort": "tank_2_cm",
+        "text": "Tank"
+       }
+      ]
+     },
+     "was": "Die Breakbars brauchen mehr CC, es gibt fünf Linien."
+    }
+   },
+   "abschnitte": [
+    "Leben 75 bis 50 %"
+   ]
+  },
+  {
+   "id": "weg2",
+   "titel": "Bei 60 %: zur mittleren Plattform",
+   "hp": "bei 60 %",
+   "hp_bereich": [
+    60,
+    60
+   ],
+   "ei_phasen": [],
+   "abschnitte": [
+    "Pause nach 75 %"
+   ],
+   "mechaniken": [
+    "B.Tornado",
+    "Electrospark"
+   ],
+   "was": "Sabir fliegt zur mittleren Plattform, der Weg hat zwei Todes-Tornados.",
+   "szenen": {
+    "dps": {
+     "satz": "Folg Sabir über die kleinen Plattformen wie beim ersten Weg. Meide beide Todes-Tornados. Steh danach sofort wieder an ihm.",
+     "kurz": "Folg Sabir wie beim ersten Mal, meid beide Todes-Tornados.",
+     "objekte": [
+      {
+       "art": "kreis",
+       "ort": "tornado2",
+       "mechanik": "B.Tornado",
+       "text": "Todes-Tornado: meiden",
+       "verhalten": {
+        "art": "fest",
+        "beleg": "Die Skizze zeigt den Tornado an einem Beispielort. Seinen Weg nennt keine Quelle.",
+        "quelle": "Q1"
+       }
+      },
+      {
+       "art": "boss",
+       "ort": "boss_w2",
+       "text": "Sabir"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_w2"
+      },
+      {
+       "art": "pfeil",
+       "von": "gruppe_w2",
+       "nach": "boss_w2",
+       "bewegung": "laufweg",
+       "text": "Zur Mitte"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Lauf mit der Gruppe mit. Stell dich auf der neuen Plattform sofort wieder an Sabir.",
+     "kurz": "Lauf mit, steh dann wieder an Sabir."
+    },
+    "heiler": {
+     "satz": "Lauf mit der Gruppe mit. Heb Spieler auf, die ein Tornado getroffen hat.",
+     "kurz": "Lauf mit, heb Getroffene auf."
+    }
+   },
+   "alles": {
+    "satz": "Gesamtansicht: alle laufen gemeinsam zur nächsten Plattform.",
+    "objekte": [
+     {
+      "art": "kreis",
+      "ort": "tornado2",
+      "mechanik": "B.Tornado",
+      "text": "Todes-Tornado: meiden",
+      "verhalten": {
+       "art": "fest",
+       "beleg": "Die Skizze zeigt den Tornado an einem Beispielort. Seinen Weg nennt keine Quelle.",
+       "quelle": "Q1"
+      }
+     },
+     {
+      "art": "boss",
+      "ort": "boss_w2",
+      "text": "Sabir"
+     },
+     {
+      "art": "du",
+      "ort": "gruppe_w2"
+     },
+     {
+      "art": "pfeil",
+      "von": "gruppe_w2",
+      "nach": "boss_w2",
+      "bewegung": "laufweg",
+      "text": "Zur Mitte"
+     }
+    ]
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "szenen": {
+      "dps": {
+       "satz": "Folg Sabir über die kleinen Plattformen wie beim ersten Weg. Meide beide Todes-Tornados. Steh danach sofort wieder an ihm.",
+       "kurz": "Folg Sabir wie beim ersten Mal, meid beide Todes-Tornados.",
+       "objekte": [
+        {
+         "art": "kreis",
+         "ort": "tornado2",
+         "mechanik": "B.Tornado",
+         "text": "Todes-Tornado: meiden",
+         "verhalten": {
+          "art": "fest",
+          "beleg": "Die Skizze zeigt den Tornado an einem Beispielort. Seinen Weg nennt keine Quelle.",
+          "quelle": "Q1"
+         }
+        },
+        {
+         "art": "boss",
+         "ort": "boss_w2_cm",
+         "text": "Sabir"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_w2_cm"
+        },
+        {
+         "art": "pfeil",
+         "von": "gruppe_w2_cm",
+         "nach": "boss_w2_cm",
+         "bewegung": "laufweg",
+         "text": "Zur Mitte"
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Lauf mit der Gruppe mit. Stell dich auf der neuen Plattform sofort wieder an Sabir.",
+       "kurz": "Lauf mit, steh dann wieder an Sabir."
+      },
+      "heiler": {
+       "satz": "Lauf mit der Gruppe mit. Heb Spieler auf, die ein Tornado getroffen hat.",
+       "kurz": "Lauf mit, heb Getroffene auf."
+      }
+     },
+     "alles": {
+      "satz": "Gesamtansicht: alle laufen gemeinsam zur nächsten Plattform.",
+      "objekte": [
+       {
+        "art": "kreis",
+        "ort": "tornado2",
+        "mechanik": "B.Tornado",
+        "text": "Todes-Tornado: meiden",
+        "verhalten": {
+         "art": "fest",
+         "beleg": "Die Skizze zeigt den Tornado an einem Beispielort. Seinen Weg nennt keine Quelle.",
+         "quelle": "Q1"
+        }
+       },
+       {
+        "art": "boss",
+        "ort": "boss_w2_cm",
+        "text": "Sabir"
+       },
+       {
+        "art": "du",
+        "ort": "gruppe_w2_cm"
+       },
+       {
+        "art": "pfeil",
+        "von": "gruppe_w2_cm",
+        "nach": "boss_w2_cm",
+        "bewegung": "laufweg",
+        "text": "Zur Mitte"
+       }
+      ]
+     },
+     "was": "Gehst du down, bekommst du 6 Sekunden lang 90 % weniger Heilung."
+    }
+   }
+  },
+  {
+   "id": "p3",
+   "titel": "Bis 25 %: mittlere Plattform",
+   "hp": "60 bis 25 %",
+   "hp_bereich": [
+    60,
+    25
+   ],
+   "ei_phasen": [
+    "Phase 3"
+   ],
+   "mechaniken": [
+    "Reg.Breakbar",
+    "Shockwave",
+    "Arena AoE",
+    "Chain Lightning",
+    "Storm's Edge"
+   ],
+   "was": "Nach 17 Sekunden auf der Plattform kommt die Schockwelle, danach das Ion Shield.",
+   "szenen": {
+    "dps": {
+     "satz": "Heb die Sonderaktion für das Ion Shield auf, setz sie erst auf Ansage ein. Geh beim Sturm in eine Schutzblase. Lass dich vor der Schockwelle von einem Aufwind-Tornado hochwerfen.",
+     "kurz": "Setz die Sonderaktion auf Ansage ein, geh beim Sturm in die Schutzblase.",
+     "objekte": [
+      {
+       "art": "kreis",
+       "ort": "blase_a",
+       "r": 220,
+       "farbe": "blau",
+       "text": "Schutzblase"
+      },
+      {
+       "art": "kreis",
+       "ort": "blase_b",
+       "r": 220,
+       "farbe": "blau"
+      },
+      {
+       "art": "kreis",
+       "ort": "boss_mitte",
+       "mechanik": "Arena AoE",
+       "text": "Sturm: in die Schutzblase",
+       "boden": "warnung",
+       "r": 250,
+       "r_ende": 1200
+      },
+      {
+       "art": "boss",
+       "ort": "boss_mitte",
+       "text": "Sabir"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_3"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Steh direkt an Sabir und halt ihn an seinem Platz. Bleib dicht bei der Gruppe.",
+     "kurz": "Steh direkt an Sabir.",
+     "objekte": [
+      {
+       "art": "kreis",
+       "ort": "blase_a",
+       "r": 220,
+       "farbe": "blau",
+       "text": "Schutzblase"
+      },
+      {
+       "art": "kreis",
+       "ort": "blase_b",
+       "r": 220,
+       "farbe": "blau"
+      },
+      {
+       "art": "kreis",
+       "ort": "boss_mitte",
+       "mechanik": "Arena AoE",
+       "text": "Sturm: in die Schutzblase",
+       "boden": "warnung",
+       "r": 250,
+       "r_ende": 1200
+      },
+      {
+       "art": "boss",
+       "ort": "boss_mitte",
+       "text": "Sabir"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_3",
+       "text": "Gruppe"
+      },
+      {
+       "art": "du",
+       "ort": "tank_3"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib bei der Gruppe und gib Stability, bevor die Linien Spieler wegstoßen.",
+     "kurz": "Bleib bei der Gruppe, gib Stability."
+    }
+   },
+   "alles": {
+    "satz": "Gesamtansicht: Gruppe und Tank stehen dicht an Sabir.",
+    "objekte": [
+     {
+      "art": "kreis",
+      "ort": "blase_a",
+      "r": 220,
+      "farbe": "blau",
+      "text": "Schutzblase"
+     },
+     {
+      "art": "kreis",
+      "ort": "blase_b",
+      "r": 220,
+      "farbe": "blau"
+     },
+     {
+      "art": "kreis",
+      "ort": "boss_mitte",
+      "mechanik": "Arena AoE",
+      "text": "Sturm: in die Schutzblase",
+      "boden": "warnung",
+      "r": 250,
+      "r_ende": 1200
+     },
+     {
+      "art": "boss",
+      "ort": "boss_mitte",
+      "text": "Sabir"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_3",
+      "text": "DPS, Heiler"
+     },
+     {
+      "art": "spieler",
+      "ort": "tank_3",
+      "text": "Tank"
+     }
+    ]
+   },
+   "ausschnitt": [
+    -13100,
+    1300,
+    -9600,
+    3500
+   ],
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "szenen": {
+      "dps": {
+       "satz": "Heb die Sonderaktion für das Ion Shield auf, setz sie erst auf Ansage ein. Geh beim Sturm in eine Schutzblase. Lass dich vor der Schockwelle von einem Aufwind-Tornado hochwerfen.",
+       "kurz": "Setz die Sonderaktion auf Ansage ein, geh beim Sturm in die Schutzblase.",
+       "objekte": [
+        {
+         "art": "kreis",
+         "ort": "blase_a",
+         "r": 220,
+         "farbe": "blau",
+         "text": "Schutzblase"
+        },
+        {
+         "art": "kreis",
+         "ort": "blase_b",
+         "r": 220,
+         "farbe": "blau"
+        },
+        {
+         "art": "kreis",
+         "ort": "boss_mitte_cm",
+         "mechanik": "Arena AoE",
+         "text": "Sturm: in die Schutzblase",
+         "boden": "warnung",
+         "r": 250,
+         "r_ende": 1200
+        },
+        {
+         "art": "boss",
+         "ort": "boss_mitte_cm",
+         "text": "Sabir"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_3_cm"
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Steh direkt an Sabir und halt ihn an seinem Platz. Bleib dicht bei der Gruppe.",
+       "kurz": "Steh direkt an Sabir.",
+       "objekte": [
+        {
+         "art": "kreis",
+         "ort": "blase_a",
+         "r": 220,
+         "farbe": "blau",
+         "text": "Schutzblase"
+        },
+        {
+         "art": "kreis",
+         "ort": "blase_b",
+         "r": 220,
+         "farbe": "blau"
+        },
+        {
+         "art": "kreis",
+         "ort": "boss_mitte_cm",
+         "mechanik": "Arena AoE",
+         "text": "Sturm: in die Schutzblase",
+         "boden": "warnung",
+         "r": 250,
+         "r_ende": 1200
+        },
+        {
+         "art": "boss",
+         "ort": "boss_mitte_cm",
+         "text": "Sabir"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_3_cm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "du",
+         "ort": "tank_3_cm"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Bleib bei der Gruppe und gib Stability, bevor die Linien Spieler wegstoßen.",
+       "kurz": "Bleib bei der Gruppe, gib Stability."
+      }
+     },
+     "alles": {
+      "satz": "Gesamtansicht: Gruppe und Tank stehen dicht an Sabir.",
+      "objekte": [
+       {
+        "art": "kreis",
+        "ort": "blase_a",
+        "r": 220,
+        "farbe": "blau",
+        "text": "Schutzblase"
+       },
+       {
+        "art": "kreis",
+        "ort": "blase_b",
+        "r": 220,
+        "farbe": "blau"
+       },
+       {
+        "art": "kreis",
+        "ort": "boss_mitte_cm",
+        "mechanik": "Arena AoE",
+        "text": "Sturm: in die Schutzblase",
+        "boden": "warnung",
+        "r": 250,
+        "r_ende": 1200
+       },
+       {
+        "art": "boss",
+        "ort": "boss_mitte_cm",
+        "text": "Sabir"
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_3_cm",
+        "text": "DPS, Heiler"
+       },
+       {
+        "art": "spieler",
+        "ort": "tank_3_cm",
+        "text": "Tank"
+       }
+      ]
+     },
+     "was": "Die Breakbars brauchen mehr CC, es gibt fünf Linien."
+    }
+   }
+  },
+  {
+   "id": "p4",
+   "titel": "Unter 25 %: Endspurt",
+   "hp": "25 bis 0 %",
+   "hp_bereich": [
+    25,
+    0
+   ],
+   "ei_phasen": [
+    "Phase 3"
+   ],
+   "mechaniken": [
+    "Reg.Breakbar",
+    "Shockwave",
+    "Arena AoE",
+    "Chain Lightning",
+    "Storm's Edge"
+   ],
+   "was": "Unter 30 % folgt der nächsten Schockwelle die drehende Breakbar, kein Ion Shield.",
+   "szenen": {
+    "dps": {
+     "satz": "Bleib an Sabir. Setz die Sonderaktion für das Ion Shield auf Ansage ein. Geh beim Sturm in eine Schutzblase, vor der Schockwelle in den Aufwind-Tornado.",
+     "kurz": "Brich das Ion Shield auf Ansage, nutz Schutzblase und Aufwind-Tornado.",
+     "objekte": [
+      {
+       "art": "kreis",
+       "ort": "blase_a",
+       "r": 220,
+       "farbe": "blau",
+       "text": "Schutzblase"
+      },
+      {
+       "art": "kreis",
+       "ort": "blase_b",
+       "r": 220,
+       "farbe": "blau"
+      },
+      {
+       "art": "ring",
+       "ort": "boss_4",
+       "r": 300,
+       "r_innen": 270,
+       "mechanik": "Shockwave",
+       "text": "Schockwelle: Aufwind-Tornado",
+       "r_ende": 1200
+      },
+      {
+       "art": "boss",
+       "ort": "boss_4",
+       "text": "Sabir"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_4"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Steh direkt an Sabir und halt ihn an seinem Platz. Bleib dicht bei der Gruppe.",
+     "kurz": "Steh direkt an Sabir.",
+     "objekte": [
+      {
+       "art": "kreis",
+       "ort": "blase_a",
+       "r": 220,
+       "farbe": "blau",
+       "text": "Schutzblase"
+      },
+      {
+       "art": "kreis",
+       "ort": "blase_b",
+       "r": 220,
+       "farbe": "blau"
+      },
+      {
+       "art": "ring",
+       "ort": "boss_4",
+       "r": 300,
+       "r_innen": 270,
+       "mechanik": "Shockwave",
+       "text": "Schockwelle: Aufwind-Tornado",
+       "r_ende": 1200
+      },
+      {
+       "art": "boss",
+       "ort": "boss_4",
+       "text": "Sabir"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_4",
+       "text": "Gruppe"
+      },
+      {
+       "art": "du",
+       "ort": "tank_4"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib bei der Gruppe und gib Stability, bevor die Linien Spieler wegstoßen.",
+     "kurz": "Bleib bei der Gruppe, gib Stability."
+    }
+   },
+   "alles": {
+    "satz": "Gesamtansicht: Gruppe und Tank stehen dicht an Sabir.",
+    "objekte": [
+     {
+      "art": "kreis",
+      "ort": "blase_a",
+      "r": 220,
+      "farbe": "blau",
+      "text": "Schutzblase"
+     },
+     {
+      "art": "kreis",
+      "ort": "blase_b",
+      "r": 220,
+      "farbe": "blau"
+     },
+     {
+      "art": "ring",
+      "ort": "boss_4",
+      "r": 300,
+      "r_innen": 270,
+      "mechanik": "Shockwave",
+      "text": "Schockwelle: Aufwind-Tornado",
+      "r_ende": 1200
+     },
+     {
+      "art": "boss",
+      "ort": "boss_4",
+      "text": "Sabir"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_4",
+      "text": "DPS, Heiler"
+     },
+     {
+      "art": "spieler",
+      "ort": "tank_4",
+      "text": "Tank"
+     }
+    ]
+   },
+   "ausschnitt": [
+    -13100,
+    1300,
+    -9600,
+    3500
+   ],
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "szenen": {
+      "dps": {
+       "satz": "Bleib an Sabir. Setz die Sonderaktion für das Ion Shield auf Ansage ein. Geh beim Sturm in eine Schutzblase, vor der Schockwelle in den Aufwind-Tornado.",
+       "kurz": "Brich das Ion Shield auf Ansage, nutz Schutzblase und Aufwind-Tornado.",
+       "objekte": [
+        {
+         "art": "kreis",
+         "ort": "blase_a",
+         "r": 220,
+         "farbe": "blau",
+         "text": "Schutzblase"
+        },
+        {
+         "art": "kreis",
+         "ort": "blase_b",
+         "r": 220,
+         "farbe": "blau"
+        },
+        {
+         "art": "ring",
+         "ort": "boss_4_cm",
+         "r": 300,
+         "r_innen": 270,
+         "mechanik": "Shockwave",
+         "text": "Schockwelle: Aufwind-Tornado",
+         "r_ende": 1200
+        },
+        {
+         "art": "boss",
+         "ort": "boss_4_cm",
+         "text": "Sabir"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_4_cm"
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Steh direkt an Sabir und halt ihn an seinem Platz. Bleib dicht bei der Gruppe.",
+       "kurz": "Steh direkt an Sabir.",
+       "objekte": [
+        {
+         "art": "kreis",
+         "ort": "blase_a",
+         "r": 220,
+         "farbe": "blau",
+         "text": "Schutzblase"
+        },
+        {
+         "art": "kreis",
+         "ort": "blase_b",
+         "r": 220,
+         "farbe": "blau"
+        },
+        {
+         "art": "ring",
+         "ort": "boss_4_cm",
+         "r": 300,
+         "r_innen": 270,
+         "mechanik": "Shockwave",
+         "text": "Schockwelle: Aufwind-Tornado",
+         "r_ende": 1200
+        },
+        {
+         "art": "boss",
+         "ort": "boss_4_cm",
+         "text": "Sabir"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_4_cm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "du",
+         "ort": "tank_4_cm"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Bleib bei der Gruppe und gib Stability, bevor die Linien Spieler wegstoßen.",
+       "kurz": "Bleib bei der Gruppe, gib Stability."
+      }
+     },
+     "alles": {
+      "satz": "Gesamtansicht: Gruppe und Tank stehen dicht an Sabir.",
+      "objekte": [
+       {
+        "art": "kreis",
+        "ort": "blase_a",
+        "r": 220,
+        "farbe": "blau",
+        "text": "Schutzblase"
+       },
+       {
+        "art": "kreis",
+        "ort": "blase_b",
+        "r": 220,
+        "farbe": "blau"
+       },
+       {
+        "art": "ring",
+        "ort": "boss_4_cm",
+        "r": 300,
+        "r_innen": 270,
+        "mechanik": "Shockwave",
+        "text": "Schockwelle: Aufwind-Tornado",
+        "r_ende": 1200
+       },
+       {
+        "art": "boss",
+        "ort": "boss_4_cm",
+        "text": "Sabir"
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_4_cm",
+        "text": "DPS, Heiler"
+       },
+       {
+        "art": "spieler",
+        "ort": "tank_4_cm",
+        "text": "Tank"
+       }
+      ]
+     },
+     "was": "Die Breakbars brauchen mehr CC, es gibt fünf Linien."
+    }
+   }
+  }
+ ],
+ "geklaert": [
+  {
+   "id": "g_sabir-angriffe",
+   "text": "Das Wiki beschreibt die drei Angriffe: Electrospark legen die Wisps auf den kleinen Plattformen (rote Flächen, verzögerte Explosion). Storm's Edge ist Sabirs Schwertschwung mit Geschossen im Bogen, Chain Lightning sind Kettenblitze.",
+   "quellen": [
+    "Q5",
+    "Q12",
+    "Q13",
+    "Q14"
+   ]
+  }
+ ],
+ "mechanik_liste": [
+  {
+   "id": "breakbar",
+   "name": "Drehende Breakbar",
+   "karten": [
+    "Rot.Breakbar"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "tank": null,
+     "heiler": null
+    },
+    "schritte": [
+     "p1",
+     "p2"
+    ]
+   },
+   "szene": {
+    "dauer": 15000,
+    "zeitachse": {
+     "start": 14100
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "cardinal-sabir",
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_oben"
+       }
+      ],
+      "breakbar": {
+       "von": 0,
+       "bis": 12950,
+       "beleg": {
+        "quelle": "L2",
+        "satz": "Eigene Logs: Die erste Breakbar hält im Median 13,0 s (10 Fälle)."
+       }
+      }
+     },
+     {
+      "id": "tank",
+      "art": "spieler",
+      "text": "Tank",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "tank_1"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_1"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_1"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "gebrochen",
+      "art": "marke",
+      "symbol": "gebrochen",
+      "legende": "Breakbar gebrochen",
+      "mechanik": "Rot.Breakbar",
+      "an": "boss",
+      "von": 12950,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Eigene Logs: Die erste Breakbar hält im Median 13,0 s (10 Fälle)."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "kommt",
+      "t": 0,
+      "ansage": "Drehende Breakbar",
+      "text": "Hol dir Stability und bleib an Sabir.",
+      "befehl": "Hol dir Stability."
+     },
+     {
+      "id": "cc",
+      "t": 1500,
+      "ansage": "CC einsetzen",
+      "text": "Setz dein CC ein, bis die Breakbar leer ist.",
+      "bild": 6000,
+      "befehl": "Setz dein CC ein."
+     },
+     {
+      "id": "gebrochen",
+      "t": 12950,
+      "ansage": "Breakbar gebrochen",
+      "text": "Mach wieder vollen Schaden, solange Sabir wehrlos ist.",
+      "befehl": "Mach vollen Schaden."
+     }
+    ]
+   }
+  },
+  {
+   "id": "wechsel",
+   "name": "Über die Plattformen",
+   "karten": [
+    "B.Tornado"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "tank": null,
+     "heiler": null
+    },
+    "schritte": [
+     "weg1",
+     "weg2"
+    ]
+   },
+   "szene": {
+    "dauer": 20000,
+    "zeitachse": {
+     "start": 27700,
+     "raffung": [
+      {
+       "von": 0,
+       "bis": 20000,
+       "faktor": 2
+      }
+     ]
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "cardinal-sabir",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_oben"
+       },
+       {
+        "t": 2050,
+        "ort": "boss_oben"
+       },
+       {
+        "t": 2800,
+        "ort": "sabir_flug_1",
+        "art": "flug"
+       },
+       {
+        "t": 3550,
+        "ort": "sabir_flug_2",
+        "art": "flug"
+       },
+       {
+        "t": 4300,
+        "ort": "sabir_flug_3",
+        "art": "flug"
+       },
+       {
+        "t": 5450,
+        "ort": "boss_links",
+        "art": "flug"
+       }
+      ]
+     },
+     {
+      "id": "tornado",
+      "art": "add",
+      "text": "Todes-Tornado",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 7000,
+        "ort": "killer_05"
+       },
+       {
+        "t": 9000,
+        "ort": "killer_09"
+       },
+       {
+        "t": 11000,
+        "ort": "killer_13"
+       },
+       {
+        "t": 13000,
+        "ort": "killer_17"
+       },
+       {
+        "t": 15000,
+        "ort": "killer_21"
+       }
+      ],
+      "legende": "Todes-Tornado",
+      "symbol": "wirbel",
+      "farbe": "orange"
+     },
+     {
+      "id": "wisp_1",
+      "art": "add",
+      "text": "Wisp",
+      "groesse": "klein",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wisp_1"
+       }
+      ],
+      "bis": 4400,
+      "quelle": "L2",
+      "legende": "Wisp",
+      "silhouette": "geist",
+      "von": 2500
+     },
+     {
+      "id": "wisp_2",
+      "art": "add",
+      "text": "Wisp",
+      "groesse": "klein",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wisp_2"
+       }
+      ],
+      "bis": 6550,
+      "quelle": "L2",
+      "legende": "Wisp",
+      "silhouette": "geist",
+      "von": 2500
+     },
+     {
+      "id": "wisp_3",
+      "art": "add",
+      "text": "Wisp",
+      "groesse": "klein",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wisp_3"
+       }
+      ],
+      "bis": 8100,
+      "quelle": "L2",
+      "legende": "Wisp",
+      "silhouette": "geist",
+      "von": 2500
+     },
+     {
+      "id": "wisp_4",
+      "art": "add",
+      "text": "Wisp",
+      "groesse": "klein",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wisp_4"
+       }
+      ],
+      "bis": 10000,
+      "quelle": "L2",
+      "legende": "Wisp",
+      "silhouette": "geist",
+      "von": 2500
+     },
+     {
+      "id": "wisp_5",
+      "art": "add",
+      "text": "Wisp",
+      "groesse": "klein",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wisp_5"
+       }
+      ],
+      "bis": 15000,
+      "quelle": "L2",
+      "legende": "Wisp",
+      "silhouette": "geist",
+      "von": 2500
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wechsel_00"
+       },
+       {
+        "t": 2000,
+        "ort": "wechsel_04"
+       },
+       {
+        "t": 3000,
+        "ort": "wechsel_06"
+       },
+       {
+        "t": 4000,
+        "ort": "wechsel_08",
+        "art": "flug"
+       },
+       {
+        "t": 5000,
+        "ort": "wechsel_10"
+       },
+       {
+        "t": 6000,
+        "ort": "wechsel_12",
+        "art": "flug"
+       },
+       {
+        "t": 7000,
+        "ort": "wechsel_14"
+       },
+       {
+        "t": 8000,
+        "ort": "wechsel_16",
+        "art": "flug"
+       },
+       {
+        "t": 9000,
+        "ort": "wechsel_18"
+       },
+       {
+        "t": 10000,
+        "ort": "wechsel_20",
+        "art": "flug"
+       },
+       {
+        "t": 11000,
+        "ort": "wechsel_22",
+        "art": "flug"
+       },
+       {
+        "t": 12000,
+        "ort": "wechsel_24"
+       },
+       {
+        "t": 13000,
+        "ort": "wechsel_26"
+       },
+       {
+        "t": 14000,
+        "ort": "wechsel_28"
+       },
+       {
+        "t": 15000,
+        "ort": "wechsel_30",
+        "art": "flug"
+       },
+       {
+        "t": 17000,
+        "ort": "wechsel_34",
+        "art": "flug"
+       },
+       {
+        "t": 18000,
+        "ort": "wechsel_36"
+       },
+       {
+        "t": 20000,
+        "ort": "wechsel_40"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wechsel_00"
+       },
+       {
+        "t": 2000,
+        "ort": "wechsel_04"
+       },
+       {
+        "t": 3000,
+        "ort": "wechsel_06"
+       },
+       {
+        "t": 4000,
+        "ort": "wechsel_08",
+        "art": "flug"
+       },
+       {
+        "t": 5000,
+        "ort": "wechsel_10"
+       },
+       {
+        "t": 6000,
+        "ort": "wechsel_12",
+        "art": "flug"
+       },
+       {
+        "t": 7000,
+        "ort": "wechsel_14"
+       },
+       {
+        "t": 8000,
+        "ort": "wechsel_16",
+        "art": "flug"
+       },
+       {
+        "t": 9000,
+        "ort": "wechsel_18"
+       },
+       {
+        "t": 10000,
+        "ort": "wechsel_20",
+        "art": "flug"
+       },
+       {
+        "t": 11000,
+        "ort": "wechsel_22",
+        "art": "flug"
+       },
+       {
+        "t": 12000,
+        "ort": "wechsel_24"
+       },
+       {
+        "t": 13000,
+        "ort": "wechsel_26"
+       },
+       {
+        "t": 14000,
+        "ort": "wechsel_28"
+       },
+       {
+        "t": 15000,
+        "ort": "wechsel_30",
+        "art": "flug"
+       },
+       {
+        "t": 17000,
+        "ort": "wechsel_34",
+        "art": "flug"
+       },
+       {
+        "t": 18000,
+        "ort": "wechsel_36"
+       },
+       {
+        "t": 20000,
+        "ort": "wechsel_40"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "killer",
+      "art": "kreis",
+      "mechanik": "B.Tornado",
+      "an": "tornado",
+      "von": 0,
+      "r": 120,
+      "legende": "Todes-Tornado",
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "EI zeichnet den kleinen Todes-Tornado mit Radius 120 (Sabir.cs). Top-Replay: Er kreist beim ersten Wechsel über die lange Plattform. Takt zur Gruppe als Beispiel um 9 s verschoben."
+      }
+     },
+     {
+      "id": "aufwind_1",
+      "art": "kreis",
+      "ort": "wisp_1",
+      "von": 4400,
+      "bis": 7400,
+      "r": 100,
+      "farbe": "weiss",
+      "hinein": true,
+      "legende": "Aufwind",
+      "beispiel": true,
+      "beleg": {
+       "quelle": "Q5",
+       "satz": "Wiki: Ein toter Wisp öffnet den Aufwind zur nächsten Plattform."
+      }
+     },
+     {
+      "id": "aufwind_2",
+      "art": "kreis",
+      "ort": "wisp_2",
+      "von": 6550,
+      "bis": 9550,
+      "r": 100,
+      "farbe": "weiss",
+      "hinein": true,
+      "legende": "Aufwind",
+      "beispiel": true,
+      "beleg": {
+       "quelle": "Q5",
+       "satz": "Wiki: Ein toter Wisp öffnet den Aufwind zur nächsten Plattform."
+      }
+     },
+     {
+      "id": "aufwind_3",
+      "art": "kreis",
+      "ort": "wisp_3",
+      "von": 8100,
+      "bis": 11100,
+      "r": 100,
+      "farbe": "weiss",
+      "hinein": true,
+      "legende": "Aufwind",
+      "beispiel": true,
+      "beleg": {
+       "quelle": "Q5",
+       "satz": "Wiki: Ein toter Wisp öffnet den Aufwind zur nächsten Plattform."
+      }
+     },
+     {
+      "id": "aufwind_4",
+      "art": "kreis",
+      "ort": "wisp_4",
+      "von": 10000,
+      "bis": 13000,
+      "r": 100,
+      "farbe": "weiss",
+      "hinein": true,
+      "legende": "Aufwind",
+      "beispiel": true,
+      "beleg": {
+       "quelle": "Q5",
+       "satz": "Wiki: Ein toter Wisp öffnet den Aufwind zur nächsten Plattform."
+      }
+     },
+     {
+      "id": "aufwind_5",
+      "art": "kreis",
+      "ort": "wisp_5",
+      "von": 15000,
+      "bis": 18000,
+      "r": 100,
+      "farbe": "weiss",
+      "hinein": true,
+      "legende": "Aufwind",
+      "beispiel": true,
+      "beleg": {
+       "quelle": "Q5",
+       "satz": "Wiki: Ein toter Wisp öffnet den Aufwind zur nächsten Plattform."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "rand",
+      "t": 0,
+      "ansage": "Zur rechten Kante",
+      "text": "Sabir fliegt nach links, lauf mit der Gruppe zur ersten kleinen Plattform.",
+      "befehl": "Lauf zur ersten kleinen Plattform.",
+      "bild": 3000
+     },
+     {
+      "id": "wisps",
+      "t": 4000,
+      "bild": 7000,
+      "ansage": "Wisp töten, hochfliegen",
+      "text": "Töte auf jeder Plattform den Wisp und lass dich hochtragen.",
+      "befehl": "Töte den Wisp."
+     },
+     {
+      "id": "tornado",
+      "t": 10000,
+      "bild": 11500,
+      "ansage": "Todes-Tornado ausweichen",
+      "text": "Lauf auf der langen Plattform am Todes-Tornado vorbei.",
+      "befehl": "Lauf am Todes-Tornado vorbei."
+     },
+     {
+      "id": "ankunft",
+      "t": 15000,
+      "ansage": "Hinüber zu Sabir",
+      "text": "Flieg zur linken Plattform, dort wartet Sabir.",
+      "befehl": "Flieg zu Sabir hinüber."
+     }
+    ]
+   }
+  },
+  {
+   "id": "blase",
+   "name": "In die Schutzblase",
+   "karten": [
+    "Arena AoE"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "tank": null,
+     "heiler": null
+    },
+    "schritte": [
+     "p3",
+     "p4"
+    ]
+   },
+   "szene": {
+    "dauer": 10000,
+    "ausschnitt": [
+     -13344,
+     1160,
+     -10844,
+     3660
+    ],
+    "zeitachse": {
+     "start": 208161
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "cardinal-sabir",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_mitte"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "nur_in": [
+       "richtig"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_4"
+       },
+       {
+        "t": 2500,
+        "ort": "schutz_sw"
+       },
+       {
+        "t": 7600,
+        "ort": "schutz_sw"
+       },
+       {
+        "t": 9600,
+        "ort": "gruppe_4"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "zeige_weg": true,
+      "nur_in": [
+       "richtig"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_4"
+       },
+       {
+        "t": 2500,
+        "ort": "schutz_sw"
+       },
+       {
+        "t": 7600,
+        "ort": "schutz_sw"
+       },
+       {
+        "t": 9600,
+        "ort": "gruppe_4"
+       }
+      ]
+     },
+     {
+      "id": "du_draussen",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L1",
+      "nur_in": [
+       "falsch"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_4"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "sturm",
+      "art": "kreis",
+      "mechanik": "Arena AoE",
+      "ort": "boss_mitte",
+      "von": 0,
+      "r": 50,
+      "r_ende": 1200,
+      "legende": "Sturm",
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Elite Insights: Der Kreis um Sabir wächst bis zum Cast-Ende auf Radius 1200 (Sabir.cs)."
+      },
+      "material": "blitz"
+     },
+     {
+      "id": "blase_sw",
+      "art": "kreis",
+      "farbe": "gruen",
+      "mechanik": "Arena AoE",
+      "ort": "schutz_sw",
+      "von": 0,
+      "bis": 7600,
+      "r": 115,
+      "legende": "Schutzblase",
+      "beleg": {
+       "quelle": "L2",
+       "satz": "90 % der Spieler mit Eye of the Storm standen nah an der Blasenmitte. Abstand höchstens 115 (129 Spieler, 16 Stürme)."
+      },
+      "material": "blitz"
+     },
+     {
+      "id": "blase_no",
+      "art": "kreis",
+      "farbe": "gruen",
+      "mechanik": "Arena AoE",
+      "ort": "schutz_no",
+      "von": 0,
+      "bis": 7600,
+      "r": 115,
+      "legende": "Schutzblase",
+      "beleg": {
+       "quelle": "L2",
+       "satz": "90 % der Spieler mit Eye of the Storm standen nah an der Blasenmitte. Abstand höchstens 115 (129 Spieler, 16 Stürme)."
+      },
+      "material": "blitz"
+     },
+     {
+      "art": "ziel",
+      "id": "ziel_blase",
+      "ort": "schutz_sw",
+      "von": 0,
+      "bis": 3000,
+      "beispiel": true,
+      "nur_in": [
+       "richtig"
+      ]
+     },
+     {
+      "id": "down",
+      "art": "marke",
+      "symbol": "niedergeschlagen",
+      "legende": "Niedergeschlagen",
+      "mechanik": "Arena AoE",
+      "an": "du_draussen",
+      "von": 7600,
+      "beispiel": true,
+      "nur_in": [
+       "falsch"
+      ]
+     },
+     {
+      "id": "geschuetzt",
+      "art": "marke",
+      "symbol": "geschuetzt",
+      "legende": "Geschützt",
+      "mechanik": "Arena AoE",
+      "an": "du",
+      "von": 2500,
+      "bis": 7600,
+      "nur_in": [
+       "richtig"
+      ],
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Fury of the Storm: Cast 7,6 s (16 Fälle, eigene Logs)."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "sturm",
+      "t": 0,
+      "bild": 2500,
+      "ansage": "Blauer Sturm wächst",
+      "text": "Lauf sofort in die nähere der zwei Schutzblasen.",
+      "nur_in": [
+       "richtig"
+      ],
+      "befehl": "Lauf in die nähere Schutzblase."
+     },
+     {
+      "id": "bleiben",
+      "t": 3000,
+      "bild": 6000,
+      "ansage": "In der Blase bleiben",
+      "text": "Bleib in der Blase, bis der Sturm vorbei ist.",
+      "nur_in": [
+       "richtig"
+      ],
+      "befehl": "Bleib in der Schutzblase."
+     },
+     {
+      "id": "zurueck",
+      "t": 7600,
+      "ansage": "Zurück zu Sabir",
+      "text": "Lauf danach mit der Gruppe zurück zu Sabir.",
+      "nur_in": [
+       "richtig"
+      ],
+      "befehl": "Lauf zurück zu Sabir."
+     },
+     {
+      "id": "draussen",
+      "t": 0,
+      "bild": 2500,
+      "ansage": "Bei Sabir bleiben",
+      "text": "Bleib nie bei Sabir stehen, wenn der blaue Sturm wächst.",
+      "nur_in": [
+       "falsch"
+      ],
+      "befehl": "Lauf in eine Schutzblase."
+     },
+     {
+      "id": "getroffen",
+      "t": 3000,
+      "bild": 7400,
+      "ansage": "Sturm wächst bis zu dir",
+      "text": "Bleib nicht draußen, der Sturm füllt gleich die ganze Plattform.",
+      "nur_in": [
+       "falsch"
+      ],
+      "befehl": "Lauf früher in die Schutzblase."
+     },
+     {
+      "id": "down",
+      "t": 7600,
+      "bild": 8000,
+      "ansage": "Sturm trifft dich",
+      "text": "Merk dir: Wer draußen steht, geht down.",
+      "nur_in": [
+       "falsch"
+      ],
+      "befehl": "Lauf früher in die Schutzblase."
+     }
+    ],
+    "varianten": [
+     {
+      "id": "richtig",
+      "art": "richtig",
+      "name": "In die Blase"
+     },
+     {
+      "id": "falsch",
+      "art": "falsch",
+      "name": "Draußen bleiben"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sturmwand",
+   "name": "Sturmwand: nach oben",
+   "karten": [
+    "Shockwave"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "tank": null,
+     "heiler": null
+    },
+    "schritte": [
+     "p2",
+     "p3"
+    ]
+   },
+   "szene": {
+    "dauer": 6500,
+    "zeitachse": {
+     "start": 57512
+    },
+    "ausschnitt": [
+     -14400,
+     1300,
+     -12100,
+     3700
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "cardinal-sabir",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_links"
+       }
+      ]
+     },
+     {
+      "id": "tornado_t1",
+      "art": "objekt",
+      "symbol": "wirbel",
+      "legende": "Aufwind-Tornado",
+      "quelle": "L2",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sw_t1_a"
+       },
+       {
+        "t": 5000,
+        "ort": "sw_t1_b",
+        "art": "lauf"
+       }
+      ],
+      "farbe": "weiss"
+     },
+     {
+      "id": "tornado_t2",
+      "art": "objekt",
+      "symbol": "wirbel",
+      "legende": "Aufwind-Tornado",
+      "quelle": "L2",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sw_t2_a"
+       },
+       {
+        "t": 5000,
+        "ort": "sw_t2_b",
+        "art": "lauf"
+       }
+      ],
+      "farbe": "weiss"
+     },
+     {
+      "id": "tornado_t3",
+      "art": "objekt",
+      "symbol": "wirbel",
+      "legende": "Aufwind-Tornado",
+      "quelle": "L2",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sw_t3_a"
+       },
+       {
+        "t": 5000,
+        "ort": "sw_t3_b",
+        "art": "lauf"
+       }
+      ],
+      "farbe": "weiss"
+     },
+     {
+      "id": "tornado_t4",
+      "art": "objekt",
+      "symbol": "wirbel",
+      "legende": "Aufwind-Tornado",
+      "quelle": "L2",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sw_t4_a"
+       },
+       {
+        "t": 5000,
+        "ort": "sw_t4_b",
+        "art": "lauf"
+       }
+      ],
+      "farbe": "weiss"
+     },
+     {
+      "id": "tornado_t5",
+      "art": "objekt",
+      "symbol": "wirbel",
+      "legende": "Aufwind-Tornado",
+      "quelle": "L2",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sw_t5_a"
+       },
+       {
+        "t": 5000,
+        "ort": "sw_t5_b",
+        "art": "lauf"
+       }
+      ],
+      "farbe": "weiss"
+     },
+     {
+      "id": "tornado_t6",
+      "art": "objekt",
+      "symbol": "wirbel",
+      "legende": "Aufwind-Tornado",
+      "quelle": "L2",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sw_t6_a"
+       },
+       {
+        "t": 5000,
+        "ort": "sw_t6_b",
+        "art": "lauf"
+       }
+      ],
+      "farbe": "weiss"
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sw_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sw_du_0"
+       },
+       {
+        "t": 2500,
+        "ort": "sw_du_1"
+       }
+      ],
+      "anzeige": [
+       {
+        "art": "springen",
+        "von": 3100,
+        "bis": 3700,
+        "legende": "Flash Discharge"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "warnung",
+      "art": "kreis",
+      "ort": "boss_links",
+      "von": 0,
+      "bis": 3000,
+      "r": 1200,
+      "boden": "warnung",
+      "farbe": "orange",
+      "legende": "Warnring",
+      "hinein": true,
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Elite Insights: Der orange Warnkreis r 1200 steht 3 s."
+      }
+     },
+     {
+      "id": "welle",
+      "art": "welle",
+      "mechanik": "Shockwave",
+      "ort": "boss_links",
+      "von": 3000,
+      "bis": 5000,
+      "r": 100,
+      "r_ende": 1200,
+      "legende": "Sturmwand",
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Replay whxh: Die graue Welle wächst in 2 s bis 1200."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "warnung",
+      "t": 0,
+      "bild": 2000,
+      "ansage": "Warnring um Sabir",
+      "text": "Halt Flash Discharge bereit oder geh zu einem weißen Tornado.",
+      "befehl": "Halt Flash Discharge bereit."
+     },
+     {
+      "id": "welle",
+      "t": 3000,
+      "bild": 3400,
+      "ansage": "Sturmwand läuft",
+      "text": "Flieg mit Flash Discharge oder Tornado über die Wand.",
+      "befehl": "Flieg über die Sturmwand."
+     }
+    ]
+   }
+  }
+ ],
+ "ohne_szene": [
+  {
+   "karte": "Electrospark",
+   "grund": "Kleine rote Flächen an wechselnden Orten auf den Wisp-Plattformen, kein fester Ort."
+  },
+  {
+   "karte": "Rot.KB",
+   "grund": "EI zeichnet die drehenden Linien nicht; Länge und Drehtempo sind nicht gemessen."
+  },
+  {
+   "karte": "Reg.Breakbar",
+   "grund": "Breakbar: Es zählt CC zur rechten Zeit, nicht ein Ort."
+  }
+ ]
+}

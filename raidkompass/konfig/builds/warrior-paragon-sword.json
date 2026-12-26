@@ -1,0 +1,283 @@
+{
+ "id": "warrior-paragon-sword",
+ "klasse": "Warrior",
+ "spezialisierung": "Paragon",
+ "anzeige_name": "Sword Paragon",
+ "rolle": "condi_dps",
+ "nur_bosse": [],
+ "einsteiger": false,
+ "empfohlen": false,
+ "schwierigkeit": 1,
+ "leicht": "wenig_tasten",
+ "chatcode": "[&DQIEHyQ+SiVwAAAAPQEAAK8AAACpAAAAnAAAAAAAAAAAAAAAAAAAAAAAAAABWgAA]",
+ "build": {
+  "spez": [
+   {
+    "id": 4,
+    "wahl": [
+     3,
+     3,
+     1
+    ],
+    "traits": [
+     1444,
+     1449,
+     1437
+    ]
+   },
+   {
+    "id": 36,
+    "wahl": [
+     2,
+     3,
+     3
+    ],
+    "traits": [
+     1344,
+     1333,
+     1707
+    ]
+   },
+   {
+    "id": 74,
+    "wahl": [
+     1,
+     1,
+     2
+    ],
+    "traits": [
+     2345,
+     2385,
+     2375
+    ]
+   }
+  ],
+  "heal": 14389,
+  "utilities": [
+   14479,
+   14410,
+   14404
+  ],
+  "elite": 14355,
+  "legenden": [],
+  "tiere": [],
+  "waffen": [
+   {
+    "satz": 1,
+    "haupt": "Sword",
+    "neben": "Sword"
+   }
+  ]
+ },
+ "pflicht": {
+  "traits": [],
+  "skills": [],
+  "waffen": []
+ },
+ "alternativen": {},
+ "ausruestung": {
+  "werte": [
+   {
+    "plaetze": [
+     "Helm",
+     "Coat",
+     "Gloves",
+     "Leggings",
+     "Boots",
+     "Backpack",
+     "Amulet",
+     "Accessory1",
+     "Accessory2",
+     "Ring1",
+     "Ring2",
+     "WeaponA1",
+     "WeaponA2",
+     "WeaponB1",
+     "WeaponB2"
+    ],
+    "erlaubt": [
+     1268
+    ]
+   },
+   {
+    "plaetze": [
+     "Shoulders"
+    ],
+    "erlaubt": [
+     1067
+    ]
+   }
+  ],
+  "rune": [
+   67339
+  ],
+  "sigille": [
+   {
+    "satz": 1,
+    "erlaubt": [
+     24560,
+     48911
+    ]
+   }
+  ],
+  "relikt": [
+   100153
+  ],
+  "infusionen": [
+   39619
+  ],
+  "essen": [
+   91804
+  ],
+  "verbrauch": [
+   48917
+  ]
+ },
+ "anzeige": {
+  "item:100153": {
+   "name": "Relikt des Fraktals",
+   "icon": "https://render.guildwars2.com/file/B2D409644147BF18935A95A52505ABCB9EECE142/3122351.png"
+  },
+  "item:24560": {
+   "name": "Überlegenes Sigill der Erde",
+   "icon": "https://render.guildwars2.com/file/251EE3B8B5ADB8D7F7A35DBAEFABA35AEACDF51B/220677.png"
+  },
+  "item:39619": {
+   "name": "Unheilvolle +5 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/110F6F3CCE9129BEA23E0D44754630BCECC90838/511850.png"
+  },
+  "item:48911": {
+   "name": "Überlegenes Sigill der Pein",
+   "icon": "https://render.guildwars2.com/file/E42EB6198022E5B4D71C5EE41465DD4EB84A0465/665778.png"
+  },
+  "item:48917": {
+   "name": "Toxischer Abstimmkristall",
+   "icon": "https://render.guildwars2.com/file/CAE216F71766AD4407ECD8C70894792DE41B0366/665781.png"
+  },
+  "item:67339": {
+   "name": "Überlegene Rune des Fallenstellers",
+   "icon": "https://render.guildwars2.com/file/4A322301EDD61898193B9B94A0A6A1F1DC06BF24/866844.png"
+  },
+  "item:91804": {
+   "name": "Sphärifizierte Koriander-Austernsuppe",
+   "icon": "https://render.guildwars2.com/file/9B0D0173051264281BBA4F4B10D7514DF54105E2/2191074.png"
+  },
+  "skill:14355": {
+   "name": "Siegel der Rage",
+   "icon": "https://render.guildwars2.com/file/7A530D5434F9E9E80ED14DBE48EEE90427E33A2B/104113.png"
+  },
+  "skill:14389": {
+   "name": "Siegel der Heilung",
+   "icon": "https://render.guildwars2.com/file/BFED9DC9065E01B726E6CF629A5642164B382BA6/102866.png"
+  },
+  "skill:14404": {
+   "name": "Siegel der Macht",
+   "icon": "https://render.guildwars2.com/file/450973A6DE4D0BEE580256F5759F632B7EBC7ADD/103798.png"
+  },
+  "skill:14410": {
+   "name": "Siegel der Wut",
+   "icon": "https://render.guildwars2.com/file/2F34F119A12F4608685DF0B76106F7B6EABCCBF8/104119.png"
+  },
+  "skill:14479": {
+   "name": "Siegel der Ausdauer",
+   "icon": "https://render.guildwars2.com/file/3763DF075356FE2A22A56915EB0B982B32F3FBA3/104128.png"
+  },
+  "spez:36": {
+   "name": "Waffen",
+   "icon": "https://render.guildwars2.com/file/03754E10970D0C68D76A1955245D7CB39AA21E59/1012029.png"
+  },
+  "spez:4": {
+   "name": "Stärke",
+   "icon": "https://render.guildwars2.com/file/0D48C40A1C042B0BC6DAA4B91AB272E5E90C934C/1012032.png"
+  },
+  "spez:74": {
+   "name": "Paragon",
+   "icon": "https://render.guildwars2.com/file/B915D599CB40733130F7121B5CDE0BE42ED9E06C/3679904.png"
+  },
+  "trait:1333": {
+   "name": "Klingenmeister",
+   "icon": "https://render.guildwars2.com/file/B697F7F5A8BFAC232816E3B8A0DEE9CD062408D3/1012779.png"
+  },
+  "trait:1344": {
+   "name": "Siegelbeherrschung",
+   "icon": "https://render.guildwars2.com/file/3D117C0158CD7A55BE740D6B072807A3121C90A1/1012775.png"
+  },
+  "trait:1437": {
+   "name": "Kraft des Berserkers",
+   "icon": "https://render.guildwars2.com/file/A795EE78B8DAA836F3C0650CFC037BB71D3517BA/1012816.png"
+  },
+  "trait:1444": {
+   "name": "Spitzenleistung",
+   "icon": "https://render.guildwars2.com/file/08F60C11F460F3236DE65A445337290B7AAED96F/1012812.png"
+  },
+  "trait:1449": {
+   "name": "Große Tapferkeit",
+   "icon": "https://render.guildwars2.com/file/424B39CE4BFF056F3B2ED25F186A7FC5E69538E5/1012815.png"
+  },
+  "trait:1707": {
+   "name": "Zwei-Waffen-Kampf",
+   "icon": "https://render.guildwars2.com/file/43EA44D70D07DA34373536D607AF79AD09FA1713/1012782.png"
+  },
+  "trait:2345": {
+   "name": "Ruf zur Tat",
+   "icon": "https://render.guildwars2.com/file/1B6120AEA5BC4075D6BFACA03708AA3A687A2D0B/3680027.png"
+  },
+  "trait:2375": {
+   "name": "Flottes Tempo",
+   "icon": "https://render.guildwars2.com/file/9D35A3CED107B068AD4D20A3782BF6262FE36610/3680030.png"
+  },
+  "trait:2385": {
+   "name": "Stärkende Strophen",
+   "icon": "https://render.guildwars2.com/file/0B71DE9F6F070A90257FCC7F6F13AEB5AD0C0D0A/3680034.png"
+  },
+  "werte:1067": {
+   "name": "Finsterer",
+   "attribute": [
+    "Power",
+    "Precision",
+    "ConditionDamage"
+   ]
+  },
+  "werte:1268": {
+   "name": "Viperhafter",
+   "attribute": [
+    "Power",
+    "Precision",
+    "ConditionDamage",
+    "ConditionDuration"
+   ]
+  }
+ },
+ "texte": {
+  "kurz": "Du machst Condi-Schaden mit zwei Schwertern und kommst mit fünf Tasten aus.",
+  "so_spielst_du": [
+   "Steh dicht am Boss, deine Waffen treffen nur aus der Nähe.",
+   "Setz Waffenfertigkeit 3 zweimal hintereinander ein und danach Waffenfertigkeit 4.",
+   "Drück F1, sobald deine Adrenalinleiste voll genug ist.",
+   "Setz Siegel der Rage ein, danach geht F1 sofort wieder.",
+   "Lass den Auto-Angriff zwischen den Tasten bis zum Ende durchlaufen."
+  ],
+  "ueben": "Üb am Golem, bis du die Tasten nicht mehr suchen musst. Achte dann auf den Boss statt auf deine Leiste."
+ },
+ "links": {
+  "rotation": "https://www.youtube.com/watch?v=1QQCi_z8JfE",
+  "weitere": [
+   "https://en.gw2skills.net/editor/?PKwAwyNlZwqYUsJWJO+K+zSA-DSRYfhEYGdX/HSCCh4UB5KBU4xggEE7hXzEOrAA-e"
+  ]
+ },
+ "quelle": {
+  "art": "video",
+  "ersteller": "MrMystic",
+  "url": "https://www.youtube.com/watch?v=1QQCi_z8JfE",
+  "abgerufen": "2026-12-23",
+  "stand_quelle": "Video vom 2026-11-12, Build-Link der Videobeschreibung",
+  "lizenz": null
+ },
+ "balance_stand": "2026-11-10",
+ "pruefung": {
+  "datum": "2026-12-23",
+  "status": "ok",
+  "faktencheck": "faktencheck-builds-li.md#warrior-paragon-sword"
+ },
+ "richtwert": null
+}

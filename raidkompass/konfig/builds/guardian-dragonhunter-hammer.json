@@ -1,0 +1,282 @@
+{
+ "id": "guardian-dragonhunter-hammer",
+ "klasse": "Guardian",
+ "spezialisierung": "Dragonhunter",
+ "anzeige_name": "Hammer Dragonhunter",
+ "rolle": "power_dps",
+ "nur_bosse": [],
+ "einsteiger": false,
+ "empfohlen": false,
+ "schwierigkeit": 1,
+ "leicht": "wenig_tasten",
+ "chatcode": "[&DQEqOi4VGzkmDwAAihIAADEBAAD+AAAAtRIAAAAAAAAAAAAAAAAAAAAAAAABMwAA]",
+ "build": {
+  "spez": [
+   {
+    "id": 42,
+    "wahl": [
+     2,
+     2,
+     3
+    ],
+    "traits": [
+     634,
+     653,
+     2017
+    ]
+   },
+   {
+    "id": 46,
+    "wahl": [
+     1,
+     1,
+     1
+    ],
+    "traits": [
+     624,
+     603,
+     622
+    ]
+   },
+   {
+    "id": 27,
+    "wahl": [
+     1,
+     2,
+     3
+    ],
+    "traits": [
+     1898,
+     1835,
+     1955
+    ]
+   }
+  ],
+  "heal": 21664,
+  "utilities": [
+   30364,
+   9151,
+   9093
+  ],
+  "elite": 30273,
+  "legenden": [],
+  "tiere": [],
+  "waffen": [
+   {
+    "satz": 1,
+    "haupt": "Hammer",
+    "neben": null
+   }
+  ]
+ },
+ "pflicht": {
+  "traits": [],
+  "skills": [],
+  "waffen": []
+ },
+ "alternativen": {},
+ "ausruestung": {
+  "werte": [
+   {
+    "plaetze": [
+     "Helm",
+     "Ring2"
+    ],
+    "erlaubt": [
+     1077
+    ]
+   },
+   {
+    "plaetze": [
+     "Shoulders",
+     "Coat",
+     "Gloves",
+     "Leggings",
+     "Boots",
+     "Backpack",
+     "Amulet",
+     "Accessory1",
+     "Accessory2",
+     "Ring1",
+     "WeaponA1",
+     "WeaponA2",
+     "WeaponB1",
+     "WeaponB2"
+    ],
+    "erlaubt": [
+     753
+    ]
+   }
+  ],
+  "rune": [
+   74978
+  ],
+  "sigille": [
+   {
+    "satz": 1,
+    "erlaubt": [
+     24615,
+     24618
+    ]
+   }
+  ],
+  "relikt": [
+   100090
+  ],
+  "infusionen": [
+   39620
+  ],
+  "essen": [
+   91805
+  ],
+  "verbrauch": [
+   9443
+  ]
+ },
+ "anzeige": {
+  "item:100090": {
+   "name": "Relikt des Drachenjägers",
+   "icon": "https://render.guildwars2.com/file/F61EEC535059F1FA027049AB4DEFCD5465405DB7/3122344.png"
+  },
+  "item:24615": {
+   "name": "Überlegenes Sigill der Heftigkeit",
+   "icon": "https://render.guildwars2.com/file/D7420E430D002E07382035EF0D0F77370C4EE6B8/220662.png"
+  },
+  "item:24618": {
+   "name": "Überlegenes Sigill der Treffsicherheit",
+   "icon": "https://render.guildwars2.com/file/4B0EFF29FD064E5E93E4F8616BE309A451450AED/220661.png"
+  },
+  "item:39620": {
+   "name": "Mächtige +5 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/1B18A669E1900107755B12ABAA7DD2071E974C53/511835.png"
+  },
+  "item:74978": {
+   "name": "Überlegene Rune des Drachenjägers",
+   "icon": "https://render.guildwars2.com/file/E698E699D9A75AC90CA47A3FBA0259216C29041D/1201528.png"
+  },
+  "item:91805": {
+   "name": "Vakuumgegartes Koriander-Limetten-Schnitzel",
+   "icon": "https://render.guildwars2.com/file/D2C00407A3FFE06251BDE9DC13525FE167ABA3E6/2191069.png"
+  },
+  "item:9443": {
+   "name": "Überlegener Wetzstein",
+   "icon": "https://render.guildwars2.com/file/91AC9F70D30C5E3E22635DF4F30CAFA1F6F803A0/219361.png"
+  },
+  "skill:21664": {
+   "name": "Litanei des Zorns",
+   "icon": "https://render.guildwars2.com/file/77077EDEB2AF1F3D4062E6428000F44F77616ADE/699527.png"
+  },
+  "skill:30273": {
+   "name": "Drachenschlund",
+   "icon": "https://render.guildwars2.com/file/71FF4F27E1404DAD3EB1A63A4214A9797F740810/1024103.png"
+  },
+  "skill:30364": {
+   "name": "Prozession der Klingen",
+   "icon": "https://render.guildwars2.com/file/D891D0C60ED609CB5C65ECFED69D3FFF077FD3E4/1012878.png"
+  },
+  "skill:9093": {
+   "name": "Siegel des Ruins",
+   "icon": "https://render.guildwars2.com/file/9FF294A9CC489D4FE8CED934A0C4359964B67443/103638.png"
+  },
+  "skill:9151": {
+   "name": "Siegel des Zorns",
+   "icon": "https://render.guildwars2.com/file/7F660CD006085D42B5A9F16A281D0E15434A2304/103643.png"
+  },
+  "spez:27": {
+   "name": "Drachenjäger",
+   "icon": "https://render.guildwars2.com/file/736DB02E6DA2ACFAD3B9B0F4655113AD214FFA40/1011994.png"
+  },
+  "spez:42": {
+   "name": "Eifer",
+   "icon": "https://render.guildwars2.com/file/479676FC6349C7A12D429B685F0D4205ABFF2F94/1011999.png"
+  },
+  "spez:46": {
+   "name": "Tugenden",
+   "icon": "https://render.guildwars2.com/file/E165042F92999B3BEFA91E280CB807F62EF30218/1011998.png"
+  },
+  "trait:1835": {
+   "name": "Aggression des Eiferers",
+   "icon": "https://render.guildwars2.com/file/31A6960A7357773373CA55D61FC1A62C532EE621/1012391.png"
+  },
+  "trait:1898": {
+   "name": "Vorahnung des Jägers",
+   "icon": "https://render.guildwars2.com/file/43E37B57D967722DE15C6033DDF10BE663D10201/1012390.png"
+  },
+  "trait:1955": {
+   "name": "Großwildjäger",
+   "icon": "https://render.guildwars2.com/file/1F0205AD3EB24521C9E8FF69340AC8091B0E556F/1012398.png"
+  },
+  "trait:2017": {
+   "name": "Wütender Fokus",
+   "icon": "https://render.guildwars2.com/file/7450B5C97FA442E5B85442A4F6EF610DC403E85A/1012453.png"
+  },
+  "trait:603": {
+   "name": "Inspirierende Tugend",
+   "icon": "https://render.guildwars2.com/file/3EC057E1739EF1F22815605956B46142D2669A6D/1466322.png"
+  },
+  "trait:622": {
+   "name": "Allumfassender Zorn",
+   "icon": "https://render.guildwars2.com/file/6A76F53CD306D8E65E3774D7F09FF54326D348B5/1012444.png"
+  },
+  "trait:624": {
+   "name": "Unversehrter Streiter",
+   "icon": "https://render.guildwars2.com/file/0FF7C102A0F70E6398712C12A62B427A2B6DC05F/1012438.png"
+  },
+  "trait:634": {
+   "name": "Feuriger Zorn",
+   "icon": "https://render.guildwars2.com/file/77AF59F6F43203DC1BBC3EBC66153D484AEF084C/1012451.png"
+  },
+  "trait:653": {
+   "name": "Eifrige Klinge",
+   "icon": "https://render.guildwars2.com/file/39E4E73D0B5C33404B59B30508BC2FB95640ABD5/1012454.png"
+  },
+  "werte:1077": {
+   "name": "Berserkerhafter",
+   "attribute": [
+    "Power",
+    "Precision",
+    "CritDamage"
+   ]
+  },
+  "werte:753": {
+   "name": "Meuchelnder",
+   "attribute": [
+    "Power",
+    "Precision",
+    "CritDamage"
+   ]
+  }
+ },
+ "texte": {
+  "kurz": "Du machst Power-Schaden mit dem Hammer, fast nur per Auto-Angriff.",
+  "so_spielst_du": [
+   "Steh dicht am Boss, deine Waffen treffen nur aus der Nähe.",
+   "Lass den Auto-Angriff laufen, der dritte Schlag legt dein Symbol.",
+   "Leg Prozession der Klingen unter den Boss und drück danach F1.",
+   "Heb dir Waffenfertigkeit 4 für die Breakbar auf.",
+   "Mechaniken gehen vor: Weich aus und mach danach einfach weiter."
+  ],
+  "ueben": "Üb am Golem, bis du die Tasten nicht mehr suchen musst. Achte dann auf den Boss statt auf deine Leiste."
+ },
+ "links": {
+  "rotation": "https://www.youtube.com/watch?v=4WrZCrZtyn4",
+  "weitere": [
+   "https://en.gw2skills.net/editor/?PWgEIiWWBzhVxmYl4QfV1yB-DyQYhQBRsjizv9zICJaFKKZ+IIIhxm/1QhZAAA-e"
+  ]
+ },
+ "quelle": {
+  "art": "video",
+  "ersteller": "MrMystic",
+  "url": "https://www.youtube.com/watch?v=4WrZCrZtyn4",
+  "abgerufen": "2026-12-23",
+  "stand_quelle": "Video vom 2026-01-17, Build-Link der Videobeschreibung",
+  "lizenz": null
+ },
+ "balance_stand": "2026-01-13",
+ "pruefung": {
+  "datum": "2026-12-23",
+  "status": "quelle_alt",
+  "faktencheck": "faktencheck-builds-li.md#guardian-dragonhunter-hammer"
+ },
+ "richtwert": null
+}

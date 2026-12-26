@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "_stufe": "Jede Art der App hat eine Stufe des Datenschutzes: fehler (Fehlerberichte, nur nach Ja) oder freiwillig (nur nach Einschalten unter Mein Konto). Die Auswertung steht nur in coach_server/entscheidungen.py und raidkompass/app/stufen.py.",
+  "arten": {
+    "app_start": {"von": "app", "stufe": "freiwillig", "sv": [1], "felder": {
+      "version": {"typ": "text", "max": 20}}},
+    "kampf": {"von": "app", "stufe": "freiwillig", "sv": [1], "felder": {
+      "boss_id": {"typ": "zahl", "min": 0, "max": 100000000}, "boss": {"typ": "text", "max": 60},
+      "modus": {"typ": "wahl", "werte": ["normal", "cm", "lcm"]}}},
+    "import": {"von": "app", "stufe": "freiwillig", "sv": [1], "felder": {
+      "ok": {"typ": "zahl", "min": 0, "max": 1000000}, "abgelehnt": {"typ": "zahl", "min": 0, "max": 1000000},
+      "fehler": {"typ": "zahl", "min": 0, "max": 1000000}}},
+    "log_problem": {"von": "app", "stufe": "freiwillig", "sv": [1], "felder": {
+      "grund": {"typ": "wahl", "werte": ["zu_kurz", "keine_ziele", "ei_fehler", "zeitlimit", "defekt"]}}},
+    "einrichtung": {"von": "app", "stufe": "freiwillig", "sv": [1], "felder": {
+      "ampel": {"typ": "wahl", "werte": ["gruen", "gelb", "rot", "grau"]},
+      "rot": {"typ": "liste", "max": 30, "text_max": 40}, "gelb": {"typ": "liste", "max": 30, "text_max": 40}}},
+    "spiel_update": {"von": "app", "stufe": "freiwillig", "sv": [1], "felder": {"build": {"typ": "zahl", "min": 0, "max": 100000000}}},
+    "update": {"von": "app", "stufe": "freiwillig", "sv": [1], "felder": {
+      "von": {"typ": "text", "max": 20}, "nach": {"typ": "text", "max": 20}}},
+    "fehler": {"von": "app", "stufe": "fehler", "sv": [1], "felder": {
+      "code": {"typ": "text", "max": 40}, "modul": {"typ": "text", "max": 40}, "version": {"typ": "text", "max": 20},
+      "zeile": {"typ": "zahl", "min": 0, "max": 1000000}, "anzahl": {"typ": "zahl", "min": 1, "max": 1000000}}},
+    "assistent": {"von": "app", "stufe": "freiwillig", "sv": [1], "felder": {"fertig": {"typ": "ja_nein"}}},
+    "arcdps_einrichtung": {"von": "app", "stufe": "freiwillig", "sv": [1], "felder": {
+      "ergebnis": {"typ": "wahl", "werte": ["ok", "abgelehnt", "fehler", "rueckgaengig"]},
+      "grund": {"typ": "wahl", "werte": ["spiel_fehlt", "spiel_laeuft", "keine_schreibrechte", "fremder_lader",
+        "arcdps_doppelt", "lader_unbekannt", "plan_fehler", "quelle_fehlt", "pruefung_fehlgeschlagen", "datei_entfernt",
+        "schreiben_fehlgeschlagen", "zuruecksetzen_fehlgeschlagen", "keine_sicherung", "protokoll_defekt", "ziel_unsicher",
+        "veraendert", "unerwartet", "abgeschaltet"]}}},
+    "anmeldung": {"von": "server", "sv": [1], "felder": {}},
+    "admin:freigabe": {"von": "server", "sv": [1], "felder": {"rolle": {"typ": "text", "max": 20},
+      "durch": {"typ": "wahl", "werte": ["leitstand", "discord", "befehl"]}, "admin_id": {"typ": "zahl", "min": 1, "max": 9007199254740992},
+      "gilde_id": {"typ": "zahl", "min": 1, "max": 9007199254740992}}},
+    "admin:rolle": {"von": "server", "sv": [1], "felder": {"rolle": {"typ": "text", "max": 20},
+      "durch": {"typ": "wahl", "werte": ["leitstand", "discord", "befehl"]}, "admin_id": {"typ": "zahl", "min": 1, "max": 9007199254740992},
+      "gilde_id": {"typ": "zahl", "min": 1, "max": 9007199254740992}}},
+    "admin:sperre": {"von": "server", "sv": [1], "felder": {"bis": {"typ": "text", "max": 20},
+      "durch": {"typ": "wahl", "werte": ["leitstand", "discord", "befehl"]}, "admin_id": {"typ": "zahl", "min": 1, "max": 9007199254740992}}},
+    "admin:abgelehnt": {"von": "server", "sv": [1], "felder": {
+      "durch": {"typ": "wahl", "werte": ["leitstand", "discord", "befehl"]}, "admin_id": {"typ": "zahl", "min": 1, "max": 9007199254740992},
+      "gilde_id": {"typ": "zahl", "min": 1, "max": 9007199254740992}}},
+    "admin:abend_beendet": {"von": "server", "sv": [1], "felder": {"grund": {"typ": "text", "max": 200},
+      "admin_id": {"typ": "zahl", "min": 1, "max": 9007199254740992},
+      "gilde_id": {"typ": "zahl", "min": 1, "max": 9007199254740992}}},
+    "plan:bestaetigt": {"von": "server", "sv": [1], "felder": {
+      "abend_id": {"typ": "zahl", "min": 1, "max": 9007199254740992},
+      "gilde_id": {"typ": "zahl", "min": 1, "max": 9007199254740992},
+      "text_version": {"typ": "zahl", "min": 1, "max": 1000}}},
+    "plan:entfernt": {"von": "server", "sv": [1], "felder": {"grund": {"typ": "text", "max": 200},
+      "von": {"typ": "wahl", "werte": ["gildenleitung", "betreiber"]},
+      "gilde_id": {"typ": "zahl", "min": 1, "max": 9007199254740992}}},
+    "ticket:beitrag_entfernt": {"von": "server", "sv": [1], "felder": {"grund": {"typ": "text", "max": 200},
+      "von": {"typ": "wahl", "werte": ["gildenleitung", "betreiber"]},
+      "gilde_id": {"typ": "zahl", "min": 1, "max": 9007199254740992}}},
+    "meldung:abgelehnt": {"von": "server", "sv": [1], "felder": {
+      "von": {"typ": "wahl", "werte": ["gildenleitung", "betreiber"]},
+      "gilde_id": {"typ": "zahl", "min": 1, "max": 9007199254740992}}},
+    "meldung:widerspruch": {"von": "server", "sv": [1], "felder": {
+      "von": {"typ": "wahl", "werte": ["betreiber"]},
+      "gilde_id": {"typ": "zahl", "min": 1, "max": 9007199254740992}}},
+    "meldung:nachricht": {"von": "server", "sv": [1], "felder": {
+      "von": {"typ": "wahl", "werte": ["gildenleitung", "betreiber"]},
+      "gilde_id": {"typ": "zahl", "min": 1, "max": 9007199254740992}}},
+    "admin:termin_abgesagt": {"von": "server", "sv": [1], "felder": {"grund": {"typ": "text", "max": 200},
+      "admin_id": {"typ": "zahl", "min": 1, "max": 9007199254740992},
+      "gilde_id": {"typ": "zahl", "min": 1, "max": 9007199254740992},
+      "termin_id": {"typ": "zahl", "min": 1, "max": 9007199254740992}}},
+    "admin:termin_geloescht": {"von": "server", "sv": [1], "felder": {"grund": {"typ": "text", "max": 200},
+      "admin_id": {"typ": "zahl", "min": 1, "max": 9007199254740992},
+      "gilde_id": {"typ": "zahl", "min": 1, "max": 9007199254740992},
+      "termin_id": {"typ": "zahl", "min": 1, "max": 9007199254740992}}},
+    "admin:entsperrt": {"von": "server", "sv": [1], "felder": {
+      "durch": {"typ": "wahl", "werte": ["leitstand", "discord", "befehl"]}, "admin_id": {"typ": "zahl", "min": 1, "max": 9007199254740992}}},
+    "admin:export": {"von": "server", "sv": [1], "felder": {
+      "admin_id": {"typ": "zahl", "min": 1, "max": 9007199254740992}}},
+    "gilde:austritt": {"von": "server", "sv": [1], "felder": {
+      "gilde_id": {"typ": "zahl", "min": 1, "max": 9007199254740992},
+      "durch": {"typ": "wahl", "werte": ["anmeldung", "bot"]}}},
+    "gilde:verwaltung": {"von": "server", "sv": [1], "felder": {
+      "gilde_id": {"typ": "zahl", "min": 1, "max": 9007199254740992}, "von_id": {"typ": "zahl", "min": 1, "max": 9007199254740992},
+      "was": {"typ": "wahl", "werte": ["frei", "abgelehnt", "gesperrt", "entsperrt", "rolle", "regeln", "einstellungen"]},
+      "rolle": {"typ": "text", "max": 20}, "durch": {"typ": "wahl", "werte": ["verwaltung", "betreiber", "discord", "bot"]}}},
+    "recht:pausiert": {"von": "server", "sv": [1], "felder": {
+      "gilde_id": {"typ": "zahl", "min": 1, "max": 9007199254740992}, "von_id": {"typ": "zahl", "min": 1, "max": 9007199254740992}, "recht": {"typ": "wahl", "werte": ["notizen_senden", "mitschauen", "abend_starten", "fragen_an_lead", "hilfe_tickets", "termine_anlegen", "termine_anmelden"]},
+      "bis": {"typ": "text", "max": 20}, "grund": {"typ": "text", "max": 200},
+      "von": {"typ": "wahl", "werte": ["gildenleitung", "betreiber"]}}},
+    "recht:freigegeben": {"von": "server", "sv": [1], "felder": {
+      "gilde_id": {"typ": "zahl", "min": 1, "max": 9007199254740992}, "von_id": {"typ": "zahl", "min": 1, "max": 9007199254740992}, "recht": {"typ": "wahl", "werte": ["notizen_senden", "mitschauen", "abend_starten", "fragen_an_lead", "hilfe_tickets", "termine_anlegen", "termine_anmelden"]},
+      "durch": {"typ": "wahl", "werte": ["gildenleitung", "betreiber", "ablauf"]}}},
+    "admin:gilde_pausiert": {"von": "server", "sv": [1], "felder": {
+      "grund": {"typ": "text", "max": 200},
+      "gilde_id": {"typ": "zahl", "min": 1, "max": 9007199254740992}, "admin_id": {"typ": "zahl", "min": 1, "max": 9007199254740992}}},
+    "admin:gilde_fortgesetzt": {"von": "server", "sv": [1], "felder": {
+      "gilde_id": {"typ": "zahl", "min": 1, "max": 9007199254740992}, "admin_id": {"typ": "zahl", "min": 1, "max": 9007199254740992}}},
+    "admin:gilde_beendet": {"von": "server", "sv": [1], "felder": {
+      "grund": {"typ": "text", "max": 200},
+      "gilde_id": {"typ": "zahl", "min": 1, "max": 9007199254740992}, "admin_id": {"typ": "zahl", "min": 1, "max": 9007199254740992}}},
+    "gilde:beitritt": {"von": "server", "sv": [1], "felder": {
+      "gilde_id": {"typ": "zahl", "min": 1, "max": 9007199254740992}}},
+    "admin:ohne_gilde": {"von": "server", "sv": [1], "felder": {"offen": {"typ": "ja_nein"}}},
+    "hilfe:angefragt": {"von": "server", "sv": [1], "felder": {"grund": {"typ": "text", "max": 40}}},
+    "hilfe:angeboten": {"von": "server", "sv": [1], "felder": {"grund": {"typ": "text", "max": 40}}},
+    "hilfe:begonnen": {"von": "server", "sv": [1], "felder": {}},
+    "hilfe:beendet": {"von": "server", "sv": [1], "felder": {
+      "grund": {"typ": "text", "max": 40}, "dauer_s": {"typ": "zahl", "min": 0, "max": 100000}}},
+    "ticket:erstellt": {"von": "server", "sv": [1], "felder": {"live": {"typ": "ja_nein"},
+      "art": {"typ": "wahl", "werte": ["support", "raidlead"]}}},
+    "ticket:antwort": {"von": "server", "sv": [1], "felder": {}},
+    "ticket:status": {"von": "server", "sv": [1], "felder": {
+      "status": {"typ": "wahl", "werte": ["offen", "in_arbeit", "erledigt"]}}},
+    "ticket:live_abgelaufen": {"von": "server", "sv": [1], "felder": {}}
+  }
+}

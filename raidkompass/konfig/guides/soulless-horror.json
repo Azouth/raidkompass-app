@@ -1,0 +1,5547 @@
+{
+ "stand": 9,
+ "slug": "soulless-horror",
+ "trigger_ids": [
+  19767
+ ],
+ "nr": 1,
+ "sicherheit": "entwurf",
+ "pruefung": {
+  "mess": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "sicht": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "fakten": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  }
+ },
+ "einleitung": "Du kämpfst auf einer Plattform, deren Ränder wegbrechen.",
+ "spielbuild": {
+  "build": 211544,
+  "datum": "2026-12-10",
+  "quelle": "L2",
+  "hinweis": "Positionen aus 10 eigenen Logs (Spielstände 197490 bis 205780) und 2 Top-Logs; der neueste Spielstand ist der des Top-Logs."
+ },
+ "quellen": {
+  "Q1": {
+   "titel": "Snow Crows: Soulless Horror",
+   "url": "https://snowcrows.com/guides/raids/hall-of-chains/soulless-horror",
+   "datum": "2023-08-24",
+   "abruf": "2026-12-13"
+  },
+  "Q2": {
+   "titel": "Hardstuck: Soulless Horror",
+   "url": "https://hardstuck.gg/gw2/guides/w5-hall-of-chains/soulless-horror/",
+   "abruf": "2026-12-13"
+  },
+  "Q3": {
+   "titel": "GuildJen: Hall of Chains (Wing 5) Raid Guide",
+   "url": "https://guildjen.com/hall-of-chains-wing-5-raid-guide/",
+   "datum": "2025-08-24",
+   "abruf": "2026-12-13"
+  },
+  "Q4": {
+   "titel": "Elite Insights: SoullessHorror.cs (Arena, Ringe, Radien)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidWings/W5/Bosses/SoullessHorror.cs",
+   "abruf": "2026-12-12"
+  },
+  "Q5": {
+   "titel": "Guild Wars 2 Wiki: Soulless Horror",
+   "url": "https://wiki.guildwars2.com/wiki/Soulless_Horror",
+   "abruf": "2026-12-18"
+  },
+  "Q6": {
+   "titel": "dps.report: Normal-Log 4:38 (Tormented Dead)",
+   "url": "https://dps.report (Log ohne Link)",
+   "datum": "2026-12-10",
+   "abruf": "2026-12-12"
+  },
+  "Q7": {
+   "titel": "dps.report: CM-Log 3:05 (Aufstellung schneller Gruppen)",
+   "url": "https://dps.report (Log ohne Link)",
+   "datum": "2026-12-07",
+   "abruf": "2026-12-12"
+  },
+  "Q8": {
+   "titel": "Wingman: Kampfzeiten (Median und Bestzeit)",
+   "url": "https://gw2wingman.nevermindcreations.de/",
+   "abruf": "2026-12-12"
+  },
+  "L1": {
+   "titel": "Messung Normal: 10 eigene Logs (Median)",
+   "log": "guide-messung/soulless-horror.json",
+   "modus": "normal",
+   "abruf": "2026-12-13"
+  },
+  "L2": {
+   "titel": "Messung Normal, nach Top-Gruppen gemessen (2 Logs)",
+   "log": "guide-messung/soulless-horror.json",
+   "modus": "normal",
+   "abruf": "2026-12-13"
+  },
+  "L3": {
+   "titel": "Messung CM, nach Top-Gruppen gemessen (1 Log)",
+   "log": "guide-messung/soulless-horror.json",
+   "modus": "cm",
+   "abruf": "2026-12-13"
+  },
+  "L4": {
+   "titel": "Eigene Logs: 19 Kämpfe, Necrosis je Tank (Mehrheit)",
+   "log": "eigene Logs (App-Cache)",
+   "modus": "normal",
+   "abruf": "2026-12-13"
+  },
+  "Q9": {
+   "titel": "Guild Wars 2 Wiki: Hall of Chains (Soulless Horror, Wände)",
+   "url": "https://wiki.guildwars2.com/wiki/Hall_of_Chains#Soulless_Horror",
+   "abruf": "2026-12-18"
+  },
+  "Q10": {
+   "titel": "Guild Wars 2 Wiki (deutsch): Pein",
+   "url": "https://wiki-de.guildwars2.com/wiki/Pein",
+   "abruf": "2026-12-18"
+  },
+  "Q11": {
+   "titel": "Guild Wars 2 Wiki (deutsch): Trotzleiste",
+   "url": "https://wiki-de.guildwars2.com/wiki/Trotzleiste",
+   "abruf": "2026-12-18"
+  },
+  "L5": {
+   "titel": "Messung Szenen: 10 eigene Logs und 4 Replays",
+   "log": "guide-messung/soulless-horror-szenen.json",
+   "modus": "normal",
+   "abruf": "2026-12-20"
+  }
+ },
+ "begriffe": [
+  {
+   "wort": "Necrosis",
+   "erklaerung": "Ein Stack auf dem Tank. Jeder Stack lässt ihn deutlich mehr Schaden nehmen, darum wechseln sich zwei Tanks ab."
+  },
+  {
+   "wort": "Issue Challenge",
+   "erklaerung": "Die Sonderaktion, mit der ein Tank den Boss auf sich zieht. Sie hat 45 Sekunden Abklingzeit."
+  },
+  {
+   "wort": "Tormented Dead",
+   "erklaerung": "Großer Geist, der etwa alle 20 Sekunden in der Mitte erscheint. Stirbt er auf der Plattform, bleibt eine große Fläche liegen (Soul Rift)."
+  },
+  {
+   "wort": "Soul Rift",
+   "erklaerung": "Große Fläche am Boden, die ein Tormented Dead beim Sterben hinterlässt. Sie macht Schaden und bleibt fast eine Minute liegen: geh nicht hinein."
+  },
+  {
+   "wort": "Schieber",
+   "erklaerung": "Ein Spieler, meist der heilende Druid, der jeden Tormented Dead mit Rückstoß über die Kante schiebt und dort draußen tötet."
+  },
+  {
+   "wort": "Donut",
+   "erklaerung": "Erst füllt sich ein Kreis am Boss (Donut innen), gleich danach trifft der Teil drumherum härter (Donut außen). Weich im Kreis aus, wenn er fast voll ist. Oder geh kurz hinaus und sofort wieder hinein."
+  },
+  {
+   "wort": "Speerwand",
+   "erklaerung": "Eine Wand aus Seelen, die quer über die Plattform läuft. Jede hat eine Lücke: lauf durch die Lücke, nie durch die Wand."
+  },
+  {
+   "wort": "Fleischwurm",
+   "erklaerung": "Ein dicker Wurm, der am Rand der Plattform aus dem Boden ragt und Spieler in der Nähe bespuckt. Halte Abstand oder töte ihn."
+  },
+  {
+   "wort": "CC",
+   "erklaerung": "Fähigkeiten wie Betäuben, Umwerfen oder Wegstoßen. Sie leeren die Breakbar. Im Spieler-Jargon: CC."
+  },
+  {
+   "wort": "Death Bloom",
+   "erklaerung": "Acht schmale Fächer rund um den Boss, die weit über die Plattform reichen. Zwischen den Fächern ist es sicher."
+  },
+  {
+   "wort": "Sense",
+   "erklaerung": "Kleine Kreise, die langsam geradeaus über die Plattform wandern (bis zu vier). Sie sind unzerstörbar: weich ihnen aus."
+  },
+  {
+   "wort": "Tank-Einsatz",
+   "erklaerung": "Die Zeit, in der ein Tank den Boss hält, in euren Logs 24 bis 36 Sekunden. Dann übernimmt der andere Tank."
+  },
+  {
+   "wort": "Gruppe beim Boss",
+   "erklaerung": "Alle außer Tanks und Schieber, dicht beisammen seitlich am Boss."
+  },
+  {
+   "wort": "Zweiter Tank",
+   "erklaerung": "Der Tank, der gerade nicht hält. Er übernimmt bei 3 bis 4 Stacks Necrosis."
+  }
+ ],
+ "arena": {
+  "gelaende": {"art": "prozedural", "stil": "dunkelstein", "umgebung": "abgrund"},
+  "rechteck": [
+   -12223,
+   -771,
+   -8932,
+   2420
+  ],
+  "drehung": 0,
+  "r": 1550,
+  "r_quelle": "Q4",
+  "legende": "Norden ist oben. Die runde Plattform verliert nacheinander ihre äußeren Ringe. Die Tormented Dead erscheinen in der Mitte.",
+  "formen": [
+   {
+    "art": "kreis",
+    "mitte": "mitte",
+    "r": 1550,
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "abgrund",
+    "quelle": "Q4",
+    "material": "stein"
+   },
+   {
+    "art": "ring",
+    "id": "ring_aussen",
+    "titel": "Äußerer Ring",
+    "mitte": "mitte",
+    "r": 1550,
+    "r_innen": 1330,
+    "ebene": "zonen",
+    "muster": "keins",
+    "quelle": "Q4",
+    "legende": "Wegbrechender Ring",
+    "rand_material": "augen", "rand": "kante", "zustaende": [{"t": 28523, "art": "warnung"}, {"t": 31523, "art": "weg"}]
+   },
+   {
+    "art": "ring",
+    "id": "ring_zwei",
+    "titel": "Zweiter Ring",
+    "mitte": "mitte",
+    "r": 1330,
+    "r_innen": 1120,
+    "ebene": "zonen",
+    "muster": "keins",
+    "quelle": "Q4",
+    "legende": "Wegbrechender Ring",
+    "zustaende": [{"t": 69655, "art": "warnung"}, {"t": 72655, "art": "weg"}]
+   },
+   {
+    "art": "ring",
+    "id": "ring_drei",
+    "titel": "Dritter Ring",
+    "mitte": "mitte",
+    "r": 1120,
+    "r_innen": 910,
+    "ebene": "zonen",
+    "muster": "keins",
+    "quelle": "Q4",
+    "legende": "Wegbrechender Ring",
+    "zustaende": [{"t": 133555, "art": "warnung"}, {"t": 136555, "art": "weg"}]
+   }
+  ],
+  "orte": {
+   "mitte": {
+    "x": -10581,
+    "y": 825,
+    "quelle": "Q4"
+   },
+   "boss_start": {
+    "x": -10630,
+    "y": 816,
+    "quelle": "L1",
+    "messung": "normal/alle/boss_start/Soulless Horror"
+   },
+   "boss_anfang": {
+    "x": -11540,
+    "y": 572,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 75 %/boss/Soulless Horror",
+    "beispiel": true
+   },
+   "gruppe_anfang": {
+    "x": -11433,
+    "y": 650,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 75 %/gruppe",
+    "beispiel": true
+   },
+   "tank_anfang": {
+    "x": -11228,
+    "y": 542,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 75 %/rollen/tank",
+    "beispiel": true
+   },
+   "boss_leiste": {
+    "x": -10832,
+    "y": 830,
+    "quelle": "L2",
+    "messung": "normal/top/phasen/Howling Death 1/boss/Soulless Horror",
+    "beispiel": true
+   },
+   "gruppe_leiste": {
+    "x": -10874,
+    "y": 844,
+    "quelle": "L2",
+    "messung": "normal/top/phasen/Howling Death 1/gruppe",
+    "beispiel": true
+   },
+   "boss_mitte": {
+    "winkel": 200,
+    "anteil": 0.3,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "gruppe_mitte": {
+    "winkel": 165,
+    "anteil": 0.4,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "tank_mitte": {
+    "winkel": 232,
+    "anteil": 0.45,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "boss_ende": {
+    "x": -10197,
+    "y": 829,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 25 bis 0 %/boss/Soulless Horror",
+    "beispiel": true
+   },
+   "gruppe_ende": {
+    "x": -10220,
+    "y": 892,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 25 bis 0 %/gruppe",
+    "beispiel": true
+   },
+   "tank_ende": {
+    "x": -10086,
+    "y": 820,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 25 bis 0 %/rollen/tank",
+    "beispiel": true
+   },
+   "boss_anfang_cm": {
+    "x": -11401,
+    "y": 835,
+    "quelle": "L3",
+    "messung": "cm/top/phasen/Leben 100 bis 75 %/boss/Soulless Horror",
+    "beispiel": true
+   },
+   "gruppe_anfang_cm": {
+    "x": -11202,
+    "y": 673,
+    "quelle": "L3",
+    "messung": "cm/top/phasen/Leben 100 bis 75 %/gruppe",
+    "beispiel": true
+   },
+   "boss_leiste_cm": {
+    "x": -10783,
+    "y": 1334,
+    "quelle": "L3",
+    "messung": "cm/top/phasen/Howling Death 1/boss/Soulless Horror",
+    "beispiel": true
+   },
+   "gruppe_leiste_cm": {
+    "x": -10603,
+    "y": 1306,
+    "quelle": "L3",
+    "messung": "cm/top/phasen/Howling Death 1/gruppe",
+    "beispiel": true
+   },
+   "boss_ende_cm": {
+    "x": -11057,
+    "y": 609,
+    "quelle": "L3",
+    "messung": "cm/top/phasen/Leben 25 bis 0 %/boss/Soulless Horror",
+    "beispiel": true
+   },
+   "gruppe_ende_cm": {
+    "x": -11028,
+    "y": 776,
+    "quelle": "L3",
+    "messung": "cm/top/phasen/Leben 25 bis 0 %/gruppe",
+    "beispiel": true
+   },
+   "td": {
+    "x": -10735,
+    "y": 787,
+    "quelle": "Q6"
+   },
+   "td_kante": {
+    "winkel": 25,
+    "anteil": 0.92,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "td_kante_mitte": {
+    "winkel": 25,
+    "anteil": 0.78,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "td_kante_ende": {
+    "winkel": 200,
+    "anteil": 0.64,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "tw_boss": {
+    "x": -11593,
+    "y": 298,
+    "quelle": "L5",
+    "messung": "tankwechsel/orte/tw_boss"
+   },
+   "tw_gruppe_1": {
+    "x": -11488,
+    "y": 461,
+    "quelle": "L5",
+    "messung": "tankwechsel/orte/tw_gruppe_1"
+   },
+   "tw_gruppe_2": {
+    "x": -11400,
+    "y": 524,
+    "quelle": "L5",
+    "messung": "tankwechsel/orte/tw_gruppe_2"
+   },
+   "tw_a_1": {
+    "x": -11699,
+    "y": 224,
+    "quelle": "L5",
+    "messung": "tankwechsel/orte/tw_a_1"
+   },
+   "tw_a_2": {
+    "x": -11697,
+    "y": 230,
+    "quelle": "L5",
+    "messung": "tankwechsel/orte/tw_a_2"
+   },
+   "tw_a_3": {
+    "x": -11697,
+    "y": 319,
+    "quelle": "L5",
+    "messung": "tankwechsel/orte/tw_a_3"
+   },
+   "tw_a_4": {
+    "x": -11517,
+    "y": 525,
+    "quelle": "L5",
+    "messung": "tankwechsel/orte/tw_a_4"
+   },
+   "tw_a_5": {
+    "x": -11508,
+    "y": 532,
+    "quelle": "L5",
+    "messung": "tankwechsel/orte/tw_a_5"
+   },
+   "tw_b_1": {
+    "x": -11355,
+    "y": 696,
+    "quelle": "L5",
+    "messung": "tankwechsel/orte/tw_b_1"
+   },
+   "tw_b_2": {
+    "x": -11431,
+    "y": 586,
+    "quelle": "L5",
+    "messung": "tankwechsel/orte/tw_b_2"
+   },
+   "tw_b_3": {
+    "x": -11495,
+    "y": 472,
+    "quelle": "L5",
+    "messung": "tankwechsel/orte/tw_b_3"
+   },
+   "tw_b_4": {
+    "x": -11500,
+    "y": 436,
+    "quelle": "L5",
+    "messung": "tankwechsel/orte/tw_b_4"
+   },
+   "tw_b_5": {
+    "x": -11486,
+    "y": 385,
+    "quelle": "L5",
+    "messung": "tankwechsel/orte/tw_b_5"
+   },
+   "tw_b_6": {
+    "x": -11597,
+    "y": 203,
+    "quelle": "L5",
+    "messung": "tankwechsel/orte/tw_b_6"
+   },
+   "tw_b_7": {
+    "x": -11575,
+    "y": 238,
+    "quelle": "L5",
+    "messung": "tankwechsel/orte/tw_b_7"
+   },
+   "tw_b_8": {
+    "x": -11492,
+    "y": 245,
+    "quelle": "L5",
+    "messung": "tankwechsel/orte/tw_b_8"
+   },
+   "tw_b_9": {
+    "x": -11272,
+    "y": 470,
+    "quelle": "L5",
+    "messung": "tankwechsel/orte/tw_b_9"
+   },
+   "tw_b_10": {
+    "x": -11070,
+    "y": 863,
+    "quelle": "L5",
+    "messung": "tankwechsel/orte/tw_b_10"
+   },
+   "tw_a_6": {
+    "x": -11550,
+    "y": 688,
+    "quelle": "L5",
+    "messung": "tankwechsel/orte/tw_a_6"
+   },
+   "tw_a_7": {
+    "x": -11512,
+    "y": 853,
+    "quelle": "L5",
+    "messung": "tankwechsel/orte/tw_a_7"
+   },
+   "tw_gruppe_3": {
+    "x": -11259,
+    "y": 681,
+    "quelle": "L5",
+    "messung": "tankwechsel/orte/tw_gruppe_3"
+   },
+   "tw_gruppe_4": {
+    "x": -11099,
+    "y": 762,
+    "quelle": "L5",
+    "messung": "tankwechsel/orte/tw_gruppe_4"
+   },
+   "tw_gruppe_5": {
+    "x": -11084,
+    "y": 739,
+    "quelle": "L5",
+    "messung": "tankwechsel/orte/tw_gruppe_5"
+   },
+   "td_boss_r": {
+    "x": -11112,
+    "y": 817,
+    "quelle": "L5",
+    "messung": "tormented_dead/orte/td_boss_r"
+   },
+   "td_gruppe_r": {
+    "x": -11123,
+    "y": 877,
+    "quelle": "L5",
+    "messung": "tormented_dead/orte/td_gruppe_r"
+   },
+   "td_r_1": {
+    "x": -10688,
+    "y": 666,
+    "quelle": "L5",
+    "messung": "tormented_dead/orte/td_r_1"
+   },
+   "td_r_2": {
+    "x": -10853,
+    "y": 693,
+    "quelle": "L5",
+    "messung": "tormented_dead/orte/td_r_2"
+   },
+   "td_r_3": {
+    "x": -10972,
+    "y": 713,
+    "quelle": "L5",
+    "messung": "tormented_dead/orte/td_r_3"
+   },
+   "td_r_4": {
+    "x": -11079,
+    "y": 730,
+    "quelle": "L5",
+    "messung": "tormented_dead/orte/td_r_4"
+   },
+   "td_r_5": {
+    "x": -11361,
+    "y": 615,
+    "quelle": "L5",
+    "messung": "tormented_dead/orte/td_r_5"
+   },
+   "td_r_6": {
+    "x": -11436,
+    "y": 579,
+    "quelle": "L5",
+    "messung": "tormented_dead/orte/td_r_6"
+   },
+   "td_r_7": {
+    "x": -11698,
+    "y": 388,
+    "quelle": "L5",
+    "messung": "tormented_dead/orte/td_r_7"
+   },
+   "td_r_8": {
+    "x": -11909,
+    "y": 233,
+    "quelle": "L5",
+    "messung": "tormented_dead/orte/td_r_8"
+   },
+   "td_s_1": {
+    "x": -11196,
+    "y": 637,
+    "quelle": "L5",
+    "messung": "tormented_dead/orte/td_s_1"
+   },
+   "td_s_2": {
+    "x": -11240,
+    "y": 632,
+    "quelle": "L5",
+    "messung": "tormented_dead/orte/td_s_2"
+   },
+   "td_s_3": {
+    "x": -11274,
+    "y": 642,
+    "quelle": "L5",
+    "messung": "tormented_dead/orte/td_s_3"
+   },
+   "td_boss_f": {
+    "x": -10137,
+    "y": 685,
+    "quelle": "L5",
+    "messung": "tormented_dead/orte/td_boss_f"
+   },
+   "td_gruppe_f": {
+    "x": -10405,
+    "y": 701,
+    "quelle": "L5",
+    "messung": "tormented_dead/orte/td_gruppe_f"
+   },
+   "td_f_1": {
+    "x": -10631,
+    "y": 816,
+    "quelle": "L5",
+    "messung": "tormented_dead/orte/td_f_1"
+   },
+   "td_f_2": {
+    "x": -10399,
+    "y": 844,
+    "quelle": "L5",
+    "messung": "tormented_dead/orte/td_f_2"
+   },
+   "td_f_3": {
+    "x": -10359,
+    "y": 849,
+    "quelle": "L5",
+    "messung": "tormented_dead/orte/td_f_3"
+   },
+   "td_f_4": {
+    "x": -10894,
+    "y": 600,
+    "quelle": "L5",
+    "messung": "tormented_dead/orte/td_f_4"
+   },
+   "td_f_5": {
+    "x": -10726,
+    "y": 708,
+    "quelle": "L5",
+    "messung": "tormented_dead/orte/td_f_5"
+   },
+   "td_f_6": {
+    "x": -10718,
+    "y": 738,
+    "quelle": "L5",
+    "messung": "tormented_dead/orte/td_f_6"
+   },
+   "db_boss": {
+    "x": -10171,
+    "y": 1077,
+    "quelle": "L5",
+    "messung": "faecher/orte/db_boss"
+   },
+   "db_tank": {
+    "x": -10023,
+    "y": 903,
+    "quelle": "L5",
+    "messung": "faecher/orte/db_tank"
+   },
+   "db_gruppe": {
+    "x": -10188,
+    "y": 1205,
+    "quelle": "L5",
+    "messung": "faecher/orte/db_gruppe"
+   },
+   "db_luecke": {
+    "x": -10596,
+    "y": 1394,
+    "quelle": "L5",
+    "messung": "faecher/orte/db_luecke"
+   },
+   "q_boss": {
+    "x": -10850,
+    "y": -95,
+    "quelle": "L5",
+    "messung": "faecher/orte/q_boss"
+   },
+   "q_tank": {
+    "x": -11051,
+    "y": -135,
+    "quelle": "L5",
+    "messung": "faecher/orte/q_tank"
+   },
+   "q_gruppe": {
+    "x": -10856,
+    "y": 23,
+    "quelle": "L5",
+    "messung": "faecher/orte/q_gruppe"
+   },
+   "s_boss": {
+    "x": -10846,
+    "y": 1467,
+    "quelle": "L5",
+    "messung": "sensen/orte/s_boss"
+   },
+   "s_g_1": {
+    "x": -10700,
+    "y": 804,
+    "quelle": "L5",
+    "messung": "sensen/orte/s_g_1"
+   },
+   "s_g_2": {
+    "x": -10593,
+    "y": 1169,
+    "quelle": "L5",
+    "messung": "sensen/orte/s_g_2"
+   },
+   "s_g_3": {
+    "x": -10609,
+    "y": 1359,
+    "quelle": "L5",
+    "messung": "sensen/orte/s_g_3"
+   },
+   "s_g_4": {
+    "x": -10620,
+    "y": 1504,
+    "quelle": "L5",
+    "messung": "sensen/orte/s_g_4"
+   },
+   "s_g_5": {
+    "x": -10724,
+    "y": 1525,
+    "quelle": "L5",
+    "messung": "sensen/orte/s_g_5"
+   },
+   "s_g_6": {
+    "x": -10944,
+    "y": 1580,
+    "quelle": "L5",
+    "messung": "sensen/orte/s_g_6"
+   },
+   "s_g_7": {
+    "x": -11074,
+    "y": 1575,
+    "quelle": "L5",
+    "messung": "sensen/orte/s_g_7"
+   },
+   "sa_1": {
+    "x": -11120,
+    "y": 944,
+    "quelle": "L5",
+    "messung": "sensen/orte/sa_1"
+   },
+   "sa_0": {
+    "x": -10946,
+    "y": 1212,
+    "quelle": "L5",
+    "messung": "sensen/orte/sa_0"
+   },
+   "sa_2": {
+    "x": -10596,
+    "y": 1748,
+    "quelle": "L5",
+    "messung": "sensen/orte/sa_2"
+   },
+   "sb_1": {
+    "x": -11261,
+    "y": 685,
+    "quelle": "L5",
+    "messung": "sensen/orte/sb_1"
+   },
+   "sb_2": {
+    "x": -11872,
+    "y": 1059,
+    "quelle": "L5",
+    "messung": "sensen/orte/sb_2"
+   },
+   "sb_3": {
+    "x": -11691,
+    "y": 949,
+    "quelle": "L5",
+    "messung": "sensen/orte/sb_3"
+   },
+   "sc_1": {
+    "x": -10164,
+    "y": 1848,
+    "quelle": "L5",
+    "messung": "sensen/orte/sc_1"
+   },
+   "sc_2": {
+    "x": -10344,
+    "y": 2110,
+    "quelle": "L5",
+    "messung": "sensen/orte/sc_2"
+   },
+   "sc_3": {
+    "x": -10405,
+    "y": 2110,
+    "quelle": "L5",
+    "messung": "sensen/orte/sc_3"
+   },
+   "sc_4": {
+    "x": -10954,
+    "y": 1987,
+    "quelle": "L5",
+    "messung": "sensen/orte/sc_4"
+   },
+   "sd_1": {
+    "x": -11313,
+    "y": 648,
+    "quelle": "L5",
+    "messung": "sensen/orte/sd_1"
+   },
+   "sd_2": {
+    "x": -11703,
+    "y": 50,
+    "quelle": "L5",
+    "messung": "sensen/orte/sd_2"
+   },
+   "sd_3": {
+    "x": -11526,
+    "y": 175,
+    "quelle": "L5",
+    "messung": "sensen/orte/sd_3"
+   },
+   "w_boss_1": {
+    "x": -10535,
+    "y": 772,
+    "quelle": "L5",
+    "messung": "wuermer/orte/w_boss_1"
+   },
+   "w_boss_2": {
+    "x": -10230,
+    "y": 718,
+    "quelle": "L5",
+    "messung": "wuermer/orte/w_boss_2"
+   },
+   "w_boss_3": {
+    "x": -10225,
+    "y": 717,
+    "quelle": "L5",
+    "messung": "wuermer/orte/w_boss_3"
+   },
+   "w_boss_4": {
+    "x": -10020,
+    "y": 474,
+    "quelle": "L5",
+    "messung": "wuermer/orte/w_boss_4"
+   },
+   "w_boss_5": {
+    "x": -9950,
+    "y": 376,
+    "quelle": "L5",
+    "messung": "wuermer/orte/w_boss_5"
+   },
+   "w_g_1": {
+    "x": -10134,
+    "y": 966,
+    "quelle": "L5",
+    "messung": "wuermer/orte/w_g_1"
+   },
+   "w_g_2": {
+    "x": -10069,
+    "y": 963,
+    "quelle": "L5",
+    "messung": "wuermer/orte/w_g_2"
+   },
+   "w_g_3": {
+    "x": -10090,
+    "y": 774,
+    "quelle": "L5",
+    "messung": "wuermer/orte/w_g_3"
+   },
+   "w_g_4": {
+    "x": -10083,
+    "y": 772,
+    "quelle": "L5",
+    "messung": "wuermer/orte/w_g_4"
+   },
+   "w_g_5": {
+    "x": -10063,
+    "y": 614,
+    "quelle": "L5",
+    "messung": "wuermer/orte/w_g_5"
+   },
+   "w_g_6": {
+    "x": -10058,
+    "y": 456,
+    "quelle": "L5",
+    "messung": "wuermer/orte/w_g_6"
+   },
+   "wurm_1": {
+    "x": -9797,
+    "y": 675,
+    "quelle": "L5",
+    "messung": "wuermer/orte/wurm_1"
+   },
+   "wurm_2": {
+    "x": -9733,
+    "y": 277,
+    "quelle": "L5",
+    "messung": "wuermer/orte/wurm_2"
+   },
+   "wurm_3": {
+    "x": -9635,
+    "y": 1155,
+    "quelle": "L5",
+    "messung": "wuermer/orte/wurm_3"
+   },
+   "q_luecke": {
+    "x": -10711,
+    "y": 113,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "td_raus_f": {
+    "x": -10250,
+    "y": 700,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "dn_boss": {
+    "x": -10576,
+    "y": 840,
+    "quelle": "L5",
+    "messung": "donut/orte/dn_boss"
+   },
+   "dn_boss_2": {
+    "x": -10494,
+    "y": 1101,
+    "quelle": "L5",
+    "messung": "donut/orte/dn_boss_2"
+   },
+   "dn_du_1": {
+    "x": -10572,
+    "y": 1002,
+    "quelle": "L5",
+    "messung": "donut/orte/dn_du_1"
+   },
+   "dn_du_2": {
+    "x": -10573,
+    "y": 1012,
+    "quelle": "L5",
+    "messung": "donut/orte/dn_du_2"
+   },
+   "dn_du_3": {
+    "x": -10565,
+    "y": 1284,
+    "quelle": "L5",
+    "messung": "donut/orte/dn_du_3"
+   },
+   "dn_du_4": {
+    "x": -10552,
+    "y": 1398,
+    "quelle": "L5",
+    "messung": "donut/orte/dn_du_4"
+   },
+   "dn_du_5": {
+    "x": -10511,
+    "y": 1207,
+    "quelle": "L5",
+    "messung": "donut/orte/dn_du_5"
+   },
+   "dn_du_6": {
+    "x": -10603,
+    "y": 1172,
+    "quelle": "L5",
+    "messung": "donut/orte/dn_du_6"
+   },
+   "rg_boss": {
+    "x": -11728,
+    "y": 298,
+    "quelle": "L5",
+    "messung": "ringe/orte/rg_boss"
+   },
+   "rg_gruppe": {
+    "x": -11540,
+    "y": 297,
+    "quelle": "L5",
+    "messung": "ringe/orte/rg_gruppe"
+   },
+   "rg_gruppe_2": {
+    "x": -11519,
+    "y": 443,
+    "quelle": "L5",
+    "messung": "ringe/orte/rg_gruppe_2"
+   },
+   "rg_du_1": {
+    "x": -11836,
+    "y": 258,
+    "quelle": "L5",
+    "messung": "ringe/orte/rg_du_1"
+   },
+   "rg_du_2": {
+    "x": -11794,
+    "y": 197,
+    "quelle": "L5",
+    "messung": "ringe/orte/rg_du_2"
+   },
+   "rg_du_3": {
+    "x": -11746,
+    "y": 204,
+    "quelle": "L5",
+    "messung": "ringe/orte/rg_du_3"
+   },
+   "rg_du_4": {
+    "x": -11734,
+    "y": 199,
+    "quelle": "L5",
+    "messung": "ringe/orte/rg_du_4"
+   },
+   "hd_boss": {
+    "x": -10781,
+    "y": 1679,
+    "quelle": "L5",
+    "messung": "howling_death/orte/hd_boss"
+   },
+   "hd_gruppe": {
+    "x": -10704,
+    "y": 1468,
+    "quelle": "L5",
+    "messung": "howling_death/orte/hd_gruppe"
+   },
+   "hd_du": {
+    "x": -10703,
+    "y": 1663,
+    "quelle": "L5",
+    "messung": "howling_death/orte/hd_du"
+   },
+   "wd_a_1": {
+    "x": -11880,
+    "y": 1632,
+    "quelle": "L5",
+    "messung": "waende/orte/wd_a_1"
+   },
+   "wd_a_2": {
+    "x": -11880,
+    "y": 1002,
+    "quelle": "L5",
+    "messung": "waende/orte/wd_a_2"
+   },
+   "wd_b_1": {
+    "x": -11240,
+    "y": 2178,
+    "quelle": "L5",
+    "messung": "waende/orte/wd_b_1"
+   },
+   "wd_b_2": {
+    "x": -11240,
+    "y": 1002,
+    "quelle": "L5",
+    "messung": "waende/orte/wd_b_2"
+   },
+   "wd_c_1": {
+    "x": -9960,
+    "y": 2178,
+    "quelle": "L5",
+    "messung": "waende/orte/wd_c_1"
+   },
+   "wd_c_2": {
+    "x": -9960,
+    "y": 1002,
+    "quelle": "L5",
+    "messung": "waende/orte/wd_c_2"
+   },
+   "wd_d_1": {
+    "x": -9320,
+    "y": 1716,
+    "quelle": "L5",
+    "messung": "waende/orte/wd_d_1"
+   },
+   "wd_d_2": {
+    "x": -9320,
+    "y": 1002,
+    "quelle": "L5",
+    "messung": "waende/orte/wd_d_2"
+   },
+   "wd_boss_1": {
+    "x": -10846,
+    "y": 1467,
+    "quelle": "L5",
+    "messung": "waende/orte/wd_boss_1"
+   },
+   "wd_g_1": {
+    "x": -11013,
+    "y": 1578,
+    "quelle": "L5",
+    "messung": "waende/orte/wd_g_1"
+   },
+   "wd_g_2": {
+    "x": -11045,
+    "y": 1550,
+    "quelle": "L5",
+    "messung": "waende/orte/wd_g_2"
+   },
+   "wd_g_3": {
+    "x": -10784,
+    "y": 1529,
+    "quelle": "L5",
+    "messung": "waende/orte/wd_g_3"
+   },
+   "wd_g_4": {
+    "x": -10608,
+    "y": 1464,
+    "quelle": "L5",
+    "messung": "waende/orte/wd_g_4"
+   },
+   "wd_g_5": {
+    "x": -10583,
+    "y": 1383,
+    "quelle": "L5",
+    "messung": "waende/orte/wd_g_5"
+   },
+   "wd_du_1": {
+    "x": -11051,
+    "y": 1574,
+    "quelle": "L5",
+    "messung": "waende/orte/wd_du_1"
+   },
+   "wd_du_2": {
+    "x": -10822,
+    "y": 1459,
+    "quelle": "L5",
+    "messung": "waende/orte/wd_du_2"
+   },
+   "wd_du_3": {
+    "x": -10663,
+    "y": 1419,
+    "quelle": "L5",
+    "messung": "waende/orte/wd_du_3"
+   },
+   "wd_du_4": {
+    "x": -10655,
+    "y": 1423,
+    "quelle": "L5",
+    "messung": "waende/orte/wd_du_4"
+   },
+   "wd_du_5": {
+    "x": -10640,
+    "y": 1392,
+    "quelle": "L5",
+    "messung": "waende/orte/wd_du_5"
+   },
+   "tw_boss_2": {
+    "x": -11112,
+    "y": 817,
+    "quelle": "L5",
+    "messung": "tankwechsel/orte/tw_boss_2"
+   }
+  }
+ },
+ "rollen": [
+  {
+   "id": "dps",
+   "name": "DPS",
+   "kurz": "Mach Schaden."
+  },
+  {
+   "id": "tank",
+   "name": "Tank",
+   "kurz": "Halt den Boss, wechsle mit dem zweiten Tank.",
+   "aufgabe": "fixated"
+  },
+  {
+   "id": "tank1",
+   "name": "Tank 1",
+   "kurz": "Fang an, wechsle mit Tank 2.",
+   "aufgabe": "fixated",
+   "ueber": "tank",
+   "rotation": {
+    "gruppe": "tankwechsel",
+    "name": "Tank-Einsatz",
+    "platz": 1,
+    "von": 2,
+    "wort": "Tank-Einsatz",
+    "artikel": "der"
+   }
+  },
+  {
+   "id": "tank2",
+   "name": "Tank 2",
+   "kurz": "Übernimm bei 3 bis 4 Stacks von Tank 1.",
+   "aufgabe": "fixated",
+   "ueber": "tank",
+   "rotation": {
+    "gruppe": "tankwechsel",
+    "name": "Tank-Einsatz",
+    "platz": 2,
+    "von": 2,
+    "wort": "Tank-Einsatz",
+    "artikel": "der"
+   }
+  },
+  {
+   "id": "heiler",
+   "name": "Heiler",
+   "kurz": "Halt Gruppe und Tanks am Leben."
+  },
+  {
+   "id": "schieber",
+   "name": "Schieber",
+   "kurz": "Schieb Tormented Dead über die Kante.",
+   "ueber": "heiler"
+  }
+ ],
+ "modi": {
+  "normal": {
+   "enrage_s": 480,
+   "quelle": "Q5"
+  },
+  "cm": {
+   "enrage_s": 480,
+   "quelle": "Q5",
+   "unterschiede": [
+    "Ein Ring bricht schon beim Start weg. Danach bricht je einer bei 90, 66 und 33 %.",
+    "Necrosis stackt schneller: Die Tanks wechseln früher.",
+    "Die Fleischwürmer am Rand kommen nach dem Töten wieder."
+   ]
+  }
+ },
+ "sonderaufgaben": "Beide Tanks stehen vorher auf je einer Rune, Tank 1 fängt an.",
+ "schritte": [
+  {
+   "id": "anfang",
+   "titel": "Anfang: Tanks, Donut und der äußere Ring",
+   "hp": "100 bis 66 %",
+   "hp_bereich": [
+    100,
+    66
+   ],
+   "ei_phasen": [
+    "Pre-Breakbar 1"
+   ],
+   "mechaniken": [
+    "Fixate",
+    "Necrosis",
+    "Donut In",
+    "Donut Out",
+    "4Slice",
+    "Scythe",
+    "Spin.SH",
+    "Spit",
+    "ringe",
+    "td",
+    "Golem.SH",
+    "waende"
+   ],
+   "was": "Ab 90 % schrumpft die Plattform, in der Mitte erscheinen neue Gegner.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh mit der Gruppe seitlich am Boss. Bleib beim Donut innen und weich nach innen aus. Lauf nie nach außen: Der Donut außen trifft härter.",
+     "kurz": "Steh seitlich am Boss, bleib beim Donut innen, weich nach innen aus.",
+     "gefahr": [
+      "ring_aussen"
+     ],
+     "objekte": [
+      {
+       "art": "kugel",
+       "mechanik": "Scythe",
+       "ort": {
+        "winkel": 300,
+        "anteil": 0.45
+       },
+       "nach": {
+        "winkel": 270,
+        "anteil": 0.45
+       },
+       "text": "Sense: ausweichen",
+       "beispiel": true
+      },
+      {
+       "art": "ring",
+       "mechanik": "Donut Out",
+       "ort": "boss_anfang",
+       "r": 760,
+       "r_innen": 380,
+       "text": "Donut außen: danach"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Donut In",
+       "ort": "boss_anfang",
+       "r": 380,
+       "text": "Donut innen: zuerst",
+       "boden": "warnung"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_anfang"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_anfang",
+       "text": "Gruppe",
+       "begriff": "Gruppe beim Boss"
+      },
+      {
+       "art": "add",
+       "ort": {
+        "winkel": 75,
+        "anteil": 0.9
+       },
+       "text": "Fleischwurm: Abstand",
+       "silhouette": "klein",
+       "mechanik": "Spit"
+      },
+      {
+       "art": "warnung",
+       "ort": {
+        "winkel": 120,
+        "anteil": 0.93
+       },
+       "text": "Bricht bei 90 % weg"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 172,
+        "anteil": 0.62
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Halt den Boss mit dem Rücken zur Gruppe. Wechsle mit Issue Challenge, sobald der andere 3 bis 4 Stacks hat.",
+     "kurz": "Dreh den Boss von der Gruppe weg, wechsle bei 3 bis 4 Stacks Necrosis.",
+     "gefahr": [
+      "ring_aussen"
+     ],
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_anfang"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_anfang",
+       "text": "Gruppe",
+       "begriff": "Gruppe beim Boss"
+      },
+      {
+       "art": "spieler",
+       "ort": {
+        "winkel": 250,
+        "anteil": 0.55
+       },
+       "text": "Zweiter Tank",
+       "beispiel": true
+      },
+      {
+       "art": "warnung",
+       "ort": {
+        "winkel": 120,
+        "anteil": 0.93
+       },
+       "text": "Bricht bei 90 % weg"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 222,
+        "anteil": 0.5
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib bei der Gruppe und heil vor allem den Tank mit Necrosis. Gib keine Stability, der Boss macht sie zu Furcht.",
+     "kurz": "Bleib bei der Gruppe, heil vor allem den Tank mit Necrosis.",
+     "objekte": [
+      {
+       "art": "ring",
+       "mechanik": "Donut Out",
+       "ort": "boss_anfang",
+       "r": 760,
+       "r_innen": 380,
+       "text": "Donut außen: danach"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Donut In",
+       "ort": "boss_anfang",
+       "r": 380,
+       "text": "Donut innen: zuerst",
+       "boden": "warnung"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_anfang"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_anfang",
+       "text": "Gruppe",
+       "begriff": "Gruppe beim Boss"
+      },
+      {
+       "art": "add",
+       "ort": {
+        "winkel": 75,
+        "anteil": 0.9
+       },
+       "text": "Fleischwurm: Abstand",
+       "silhouette": "klein",
+       "mechanik": "Spit"
+      },
+      {
+       "art": "warnung",
+       "ort": {
+        "winkel": 120,
+        "anteil": 0.93
+       },
+       "text": "Bricht bei 90 % weg"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 150,
+        "anteil": 0.55
+       },
+       "beispiel": true
+      }
+     ],
+     "gefahr": [
+      "ring_aussen"
+     ]
+    },
+    "schieber": {
+     "satz": "Lauf ab 90 % zur Mitte, wenn ein Tormented Dead erscheint. Schieb ihn per Rückstoß über die Kante oben rechts, töte ihn dort. So liegt seine Fläche draußen.",
+     "kurz": "Schieb jeden Tormented Dead von der Mitte über die Kante.",
+     "gefahr": [
+      "ring_aussen"
+     ],
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "td",
+       "text": "Tormented Dead",
+       "silhouette": "geist",
+       "mechanik": "td"
+      },
+      {
+       "art": "pfeil",
+       "von": "td",
+       "nach": "td_kante",
+       "bewegung": "gegner",
+       "text": "Rückstoß zur Kante"
+      },
+      {
+       "art": "ziel",
+       "ort": "td_kante",
+       "text": "Hier über die Kante"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_anfang"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_anfang",
+       "text": "Gruppe",
+       "begriff": "Gruppe beim Boss"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 205,
+        "anteil": 0.22
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "tank1": {
+     "satz": "Du fängst an: Halt den Boss mit dem Rücken zur Gruppe. Bei 3 bis 4 Stacks Necrosis übernimmt Tank 2. Sind deine Stacks weg, nimm den Boss zurück.",
+     "kurz": "Fang an, gib bei 3 bis 4 Stacks ab, hol den Boss ohne Stacks zurück.",
+     "gefahr": [
+      "ring_aussen"
+     ],
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_anfang"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_anfang",
+       "text": "Gruppe",
+       "begriff": "Gruppe beim Boss"
+      },
+      {
+       "art": "spieler",
+       "ort": {
+        "winkel": 250,
+        "anteil": 0.55
+       },
+       "text": "Tank 2",
+       "beispiel": true
+      },
+      {
+       "art": "warnung",
+       "ort": {
+        "winkel": 120,
+        "anteil": 0.93
+       },
+       "text": "Bricht bei 90 % weg"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 222,
+        "anteil": 0.5
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "tank2": {
+     "satz": "Steh neben Tank 1 bereit. Bei 3 bis 4 Stacks Necrosis nimmst du den Boss mit Issue Challenge. Dreh ihn von der Gruppe weg.",
+     "kurz": "Übernimm bei 3 bis 4 Stacks von Tank 1, gib dann wieder ab.",
+     "gefahr": [
+      "ring_aussen"
+     ],
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_anfang"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_anfang",
+       "text": "Gruppe",
+       "begriff": "Gruppe beim Boss"
+      },
+      {
+       "art": "spieler",
+       "ort": {
+        "winkel": 222,
+        "anteil": 0.5
+       },
+       "text": "Tank 1",
+       "beispiel": true
+      },
+      {
+       "art": "warnung",
+       "ort": {
+        "winkel": 120,
+        "anteil": 0.93
+       },
+       "text": "Bricht bei 90 % weg"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 250,
+        "anteil": 0.55
+       },
+       "beispiel": true
+      }
+     ]
+    }
+   },
+   "modi": {
+    "cm": {
+     "was": "Im CM bricht schon beim Start ein Ring weg, bei 90 % der nächste.",
+     "szenen": {
+      "dps": {
+       "satz": "Steh mit der Gruppe seitlich am Boss, weiter innen als im Normalmodus. Bleib beim Donut innen und weich nach innen aus.",
+       "kurz": "Steh weiter innen am Boss, bleib beim Donut innen, weich nach innen aus.",
+       "gefahr": [
+        "ring_aussen",
+        "ring_zwei"
+       ],
+       "objekte": [
+        {
+         "art": "kugel",
+         "mechanik": "Scythe",
+         "ort": {
+          "winkel": 300,
+          "anteil": 0.45
+         },
+         "nach": {
+          "winkel": 270,
+          "anteil": 0.45
+         },
+         "text": "Sense: ausweichen",
+         "beispiel": true
+        },
+        {
+         "art": "ring",
+         "mechanik": "Donut Out",
+         "ort": "boss_anfang_cm",
+         "r": 760,
+         "r_innen": 380,
+         "text": "Donut: innen ausweichen"
+        },
+        {
+         "art": "boss",
+         "ort": "boss_anfang_cm"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_anfang_cm",
+         "text": "Gruppe",
+         "begriff": "Gruppe beim Boss"
+        },
+        {
+         "art": "add",
+         "ort": {
+          "winkel": 75,
+          "anteil": 0.8
+         },
+         "text": "Fleischwurm: Abstand",
+         "silhouette": "klein",
+         "mechanik": "Spit"
+        },
+        {
+         "art": "add",
+         "ort": "td",
+         "text": "Tormented Dead",
+         "silhouette": "geist",
+         "mechanik": "td"
+        },
+        {
+         "art": "warnung",
+         "ort": {
+          "winkel": 120,
+          "anteil": 0.8
+         },
+         "text": "Bricht bei 90 % weg"
+        },
+        {
+         "art": "du",
+         "ort": {
+          "winkel": 150,
+          "anteil": 0.42
+         },
+         "beispiel": true
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Halt den Boss mit dem Rücken zur Gruppe im verbliebenen Kreis. Wechselt früher als im Normalmodus, weil Necrosis schneller stackt.",
+       "kurz": "Dreh den Boss von der Gruppe weg, wechsle früher als im Normalmodus."
+      },
+      "heiler": {
+       "satz": "Bleib bei der Gruppe und heil vor allem den Tank mit Necrosis. Gib keine Stability, sie wird zu Furcht. Die Plattform ist kleiner, achte auf den Rand.",
+       "kurz": "Bleib bei der Gruppe, heil den Tank gut, behalt den Rand im Blick."
+      },
+      "schieber": {
+       "satz": "Schieb jeden Tormented Dead von der Mitte über die nächste Kante, weg von der Gruppe. Die Kante liegt näher an der Mitte als im Normalmodus.",
+       "kurz": "Schieb Tormented Dead über die nähere Kante."
+      },
+      "tank1": {
+       "satz": "Du fängst an: Halt den Boss mit dem Rücken zur Gruppe. Bei 3 bis 4 Stacks Necrosis übernimmt Tank 2. Sind deine Stacks weg, nimm den Boss zurück.",
+       "kurz": "Fang an, gib bei 3 bis 4 Stacks ab, hol den Boss ohne Stacks zurück."
+      },
+      "tank2": {
+       "satz": "Steh neben Tank 1 bereit. Bei 3 bis 4 Stacks Necrosis nimmst du den Boss mit Issue Challenge. Dreh ihn von der Gruppe weg.",
+       "kurz": "Übernimm bei 3 bis 4 Stacks von Tank 1, gib dann wieder ab."
+      }
+     }
+    }
+   },
+   "alles": {
+    "satz": "Tank 1 hält den Boss, Tank 2 steht bereit. Die Gruppe steht seitlich am Boss. Der Schieber stößt Tormented Dead über die Kante.",
+    "objekte": [
+     {
+      "art": "kugel",
+      "mechanik": "Scythe",
+      "ort": {
+       "winkel": 300,
+       "anteil": 0.45
+      },
+      "nach": {
+       "winkel": 270,
+       "anteil": 0.45
+      },
+      "text": "Sense: ausweichen",
+      "beispiel": true
+     },
+     {
+      "art": "ring",
+      "mechanik": "Donut Out",
+      "ort": "boss_anfang",
+      "r": 760,
+      "r_innen": 380,
+      "text": "Donut außen: danach"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "Donut In",
+      "ort": "boss_anfang",
+      "r": 380,
+      "text": "Donut innen: zuerst",
+      "boden": "warnung"
+     },
+     {
+      "art": "boss",
+      "ort": "boss_anfang"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_anfang",
+      "text": "Gruppe",
+      "begriff": "Gruppe beim Boss"
+     },
+     {
+      "art": "add",
+      "ort": {
+       "winkel": 75,
+       "anteil": 0.9
+      },
+      "text": "Fleischwurm: Abstand",
+      "silhouette": "klein",
+      "mechanik": "Spit"
+     },
+     {
+      "art": "warnung",
+      "ort": {
+       "winkel": 120,
+       "anteil": 0.93
+      },
+      "text": "Bricht bei 90 % weg"
+     },
+     {
+      "art": "add",
+      "ort": "td",
+      "text": "Tormented Dead",
+      "silhouette": "geist",
+      "mechanik": "td"
+     },
+     {
+      "art": "pfeil",
+      "von": "td",
+      "nach": "td_kante",
+      "bewegung": "gegner",
+      "text": "Rückstoß zur Kante"
+     },
+     {
+      "art": "ziel",
+      "ort": "td_kante",
+      "text": "Hier über die Kante"
+     },
+     {
+      "art": "spieler",
+      "ort": {
+       "winkel": 222,
+       "anteil": 0.5
+      },
+      "text": "Tank 1",
+      "beispiel": true
+     },
+     {
+      "art": "spieler",
+      "ort": {
+       "winkel": 250,
+       "anteil": 0.55
+      },
+      "text": "Tank 2: bereit",
+      "beispiel": true
+     },
+     {
+      "art": "spieler",
+      "ort": {
+       "winkel": 250,
+       "anteil": 0.15
+      },
+      "text": "Schieber",
+      "beispiel": true
+     }
+    ],
+    "gefahr": [
+     "ring_aussen"
+    ]
+   }
+  },
+  {
+   "id": "leiste",
+   "titel": "Howling Death: die Breakbar brechen",
+   "hp": "mehrmals im Kampf",
+   "ei_phasen": [
+    "Howling Death 1",
+    "Howling Death 2",
+    "Howling Death 3",
+    "Howling Death 4"
+   ],
+   "mechaniken": [
+    "CC.SH Fail",
+    "Necrosis"
+   ],
+   "was": "Der Boss lädt einen Angriff mit Breakbar: Brecht sie, sonst stirbt die Gruppe.",
+   "szenen": {
+    "dps": {
+     "satz": "Setz sofort all dein CC auf den Boss, sobald die Breakbar erscheint. Mach weiter, bis sie bricht.",
+     "kurz": "Setz sofort CC auf den Boss, bis die Breakbar bricht.",
+     "gefahr": [
+      "ring_aussen"
+     ],
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_leiste"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_leiste",
+       "text": "Gruppe",
+       "begriff": "Gruppe beim Boss"
+      },
+      {
+       "art": "marker",
+       "ort": {
+        "winkel": 90,
+        "anteil": 0.25
+       },
+       "zeichen": "stern",
+       "text": "Breakbar brechen"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 140,
+        "anteil": 0.3
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Halt den Boss weiter mit dem Rücken zur Gruppe. Setz auch dein CC auf ihn.",
+     "kurz": "Halt den Boss, setz auch dein CC auf ihn."
+    },
+    "heiler": {
+     "satz": "Setz sofort all dein CC auf den Boss. Heilen rettet keinen Fehlschlag.",
+     "kurz": "Setz all dein CC auf den Boss, Heilen rettet keinen Fehlschlag."
+    },
+    "schieber": {
+     "satz": "Heb dir den Rückstoß für den nächsten Tormented Dead auf. Sonst hilf beim Brechen.",
+     "kurz": "Heb den Rückstoß für den Tormented Dead auf, hilf sonst beim Brechen."
+    },
+    "tankwechsel": {
+     "satz": "Halt den Boss weiter mit dem Rücken zur Gruppe. Setz auch dein CC auf ihn.",
+     "kurz": "Halt den Boss, setz auch dein CC auf ihn."
+    }
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "szenen": {
+      "dps": {
+       "satz": "Setz sofort all dein CC auf den Boss, sobald die Breakbar erscheint. Mach weiter, bis sie bricht.",
+       "kurz": "Setz sofort CC auf den Boss, bis die Breakbar bricht.",
+       "gefahr": [
+        "ring_aussen",
+        "ring_zwei"
+       ],
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_leiste_cm"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_leiste_cm",
+         "text": "Gruppe",
+         "begriff": "Gruppe beim Boss"
+        },
+        {
+         "art": "marker",
+         "ort": {
+          "winkel": 135,
+          "anteil": 0.15
+         },
+         "zeichen": "stern",
+         "text": "Breakbar brechen"
+        },
+        {
+         "art": "du",
+         "ort": {
+          "winkel": 60,
+          "anteil": 0.25
+         },
+         "beispiel": true
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "mitte",
+   "titel": "66 bis 33 %: der zweite Ring bricht",
+   "hp": "66 bis 33 %",
+   "hp_bereich": [
+    66,
+    33
+   ],
+   "ei_phasen": [],
+   "mechaniken": [
+    "8Slice",
+    "Donut In",
+    "Donut Out",
+    "waende",
+    "td",
+    "Golem.SH",
+    "Scythe",
+    "Necrosis"
+   ],
+   "was": "Bei 66 % bricht der zweite Ring weg, Death Bloom beginnt.",
+   "szenen": {
+    "dps": {
+     "satz": "Geh bei Death Bloom in eine Lücke zwischen den Fächern. Lauf bei einer Speerwand durch ihre Lücke.",
+     "kurz": "Geh bei Death Bloom zwischen die Fächer, lauf durch die Lücke der Speerwand.",
+     "gefahr": [
+      "ring_aussen",
+      "ring_zwei"
+     ],
+     "objekte": [
+      {
+       "art": "kugel",
+       "mechanik": "Scythe",
+       "ort": {
+        "winkel": 80,
+        "anteil": 0.45
+       },
+       "nach": {
+        "winkel": 50,
+        "anteil": 0.45
+       },
+       "text": "Sense: ausweichen",
+       "beispiel": true
+      },
+      {
+       "art": "keile",
+       "mechanik": "8Slice",
+       "ort": "boss_mitte",
+       "zahl": 8,
+       "breite": 30,
+       "start": 15,
+       "r": 1300
+      },
+      {
+       "art": "boss",
+       "ort": "boss_mitte"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_mitte",
+       "text": "Gruppe",
+       "begriff": "Gruppe beim Boss"
+      },
+      {
+       "art": "wand",
+       "von": {
+        "winkel": 300,
+        "anteil": 0.75
+       },
+       "nach": {
+        "winkel": 330,
+        "anteil": 0.35
+       },
+       "mechanik": "waende",
+       "text": "Speerwand"
+      },
+      {
+       "art": "beschriftung",
+       "ort": {
+        "winkel": 292,
+        "anteil": 0.86
+       },
+       "text": "Speerwand: durch die Lücke"
+      },
+      {
+       "art": "pfeil",
+       "von": {
+        "winkel": 310,
+        "anteil": 0.53
+       },
+       "nach": {
+        "winkel": 268,
+        "anteil": 0.42
+       },
+       "bewegung": "gegner"
+      },
+      {
+       "art": "beschriftung",
+       "ort": {
+        "winkel": 250,
+        "anteil": 0.85
+       },
+       "text": "Death Bloom: in die Lücke"
+      },
+      {
+       "art": "warnung",
+       "ort": {
+        "winkel": 215,
+        "anteil": 0.7
+       },
+       "text": "Bricht bei 66 % weg"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 158,
+        "anteil": 0.6
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Halt den Boss jetzt näher an der Mitte, der Rand rückt heran. Wechselt weiter bei 3 bis 4 Stacks Necrosis.",
+     "kurz": "Halt den Boss näher an der Mitte, wechsle weiter.",
+     "gefahr": [
+      "ring_aussen",
+      "ring_zwei"
+     ],
+     "objekte": [
+      {
+       "art": "keile",
+       "mechanik": "8Slice",
+       "ort": "boss_mitte",
+       "zahl": 8,
+       "breite": 30,
+       "start": 15,
+       "r": 1300
+      },
+      {
+       "art": "beschriftung",
+       "ort": {
+        "winkel": 250,
+        "anteil": 0.85
+       },
+       "text": "Death Bloom: in die Lücke"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_mitte"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_mitte",
+       "text": "Gruppe",
+       "begriff": "Gruppe beim Boss"
+      },
+      {
+       "art": "warnung",
+       "ort": {
+        "winkel": 215,
+        "anteil": 0.7
+       },
+       "text": "Bricht bei 66 % weg"
+      },
+      {
+       "art": "du",
+       "ort": "tank_mitte"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib bei der Gruppe und heil nach Death Bloom nach. Eine Speerwand tötet sofort: Weich ihr mit allen aus.",
+     "kurz": "Bei der Gruppe heilen, nach Fächern nachheilen, Wänden ausweichen."
+    },
+    "schieber": {
+     "satz": "Schieb jeden Tormented Dead jetzt über die nähere Kante oben rechts. Lauf früh los, damit er nicht auf der Plattform stirbt.",
+     "kurz": "Schieb Tormented Dead über die nähere Kante.",
+     "gefahr": [
+      "ring_aussen",
+      "ring_zwei"
+     ],
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "td",
+       "text": "Tormented Dead",
+       "silhouette": "geist",
+       "mechanik": "td"
+      },
+      {
+       "art": "pfeil",
+       "von": "td",
+       "nach": "td_kante_mitte",
+       "bewegung": "gegner",
+       "text": "Rückstoß zur Kante"
+      },
+      {
+       "art": "ziel",
+       "ort": "td_kante_mitte",
+       "text": "Hier über die Kante"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_mitte"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 205,
+        "anteil": 0.15
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "tankwechsel": {
+     "satz": "Halt den Boss jetzt näher an der Mitte, der Rand rückt heran. Wechselt weiter bei 3 bis 4 Stacks Necrosis.",
+     "kurz": "Halt den Boss näher an der Mitte, wechsle weiter.",
+     "gefahr": [
+      "ring_aussen",
+      "ring_zwei"
+     ],
+     "objekte": [
+      {
+       "art": "keile",
+       "mechanik": "8Slice",
+       "ort": "boss_mitte",
+       "zahl": 8,
+       "breite": 30,
+       "start": 15,
+       "r": 1300
+      },
+      {
+       "art": "beschriftung",
+       "ort": {
+        "winkel": 250,
+        "anteil": 0.85
+       },
+       "text": "Death Bloom: in die Lücke"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_mitte"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_mitte",
+       "text": "Gruppe",
+       "begriff": "Gruppe beim Boss"
+      },
+      {
+       "art": "warnung",
+       "ort": {
+        "winkel": 215,
+        "anteil": 0.7
+       },
+       "text": "Bricht bei 66 % weg"
+      },
+      {
+       "art": "du",
+       "ort": "tank_mitte"
+      }
+     ]
+    }
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "was": "Im CM bricht schon der dritte Ring weg.",
+     "szenen": {
+      "dps": {
+       "satz": "Geh bei Death Bloom in eine Lücke zwischen den Fächern. Lauf bei einer Speerwand durch ihre Lücke.",
+       "kurz": "Geh bei Death Bloom zwischen die Fächer, lauf durch die Lücke der Speerwand.",
+       "gefahr": [
+        "ring_aussen",
+        "ring_zwei",
+        "ring_drei"
+       ],
+       "objekte": [
+        {
+         "art": "kugel",
+         "mechanik": "Scythe",
+         "ort": {
+          "winkel": 80,
+          "anteil": 0.45
+         },
+         "nach": {
+          "winkel": 50,
+          "anteil": 0.45
+         },
+         "text": "Sense: ausweichen",
+         "beispiel": true
+        },
+        {
+         "art": "keile",
+         "mechanik": "8Slice",
+         "ort": "boss_mitte",
+         "zahl": 8,
+         "breite": 30,
+         "start": 15,
+         "r": 1300
+        },
+        {
+         "art": "boss",
+         "ort": "boss_mitte"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_mitte",
+         "text": "Gruppe",
+         "begriff": "Gruppe beim Boss"
+        },
+        {
+         "art": "wand",
+         "von": {
+          "winkel": 300,
+          "anteil": 0.55
+         },
+         "nach": {
+          "winkel": 330,
+          "anteil": 0.2
+         },
+         "mechanik": "waende",
+         "text": "Speerwand"
+        },
+        {
+         "art": "beschriftung",
+         "ort": {
+          "winkel": 292,
+          "anteil": 0.86
+         },
+         "text": "Speerwand: durch die Lücke"
+        },
+        {
+         "art": "pfeil",
+         "von": {
+          "winkel": 310,
+          "anteil": 0.53
+         },
+         "nach": {
+          "winkel": 268,
+          "anteil": 0.42
+         },
+         "bewegung": "gegner"
+        },
+        {
+         "art": "beschriftung",
+         "ort": {
+          "winkel": 250,
+          "anteil": 0.85
+         },
+         "text": "Death Bloom: in die Lücke"
+        },
+        {
+         "art": "warnung",
+         "ort": {
+          "winkel": 215,
+          "anteil": 0.7
+         },
+         "text": "Bricht bei 66 % weg"
+        },
+        {
+         "art": "du",
+         "ort": {
+          "winkel": 158,
+          "anteil": 0.52
+         },
+         "beispiel": true
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Halt den Boss nah an der Mitte, der Rand ist sehr nah. Wechselt früh, Necrosis stackt schneller.",
+       "kurz": "Halt den Boss nah an der Mitte, wechsle früh.",
+       "gefahr": [
+        "ring_aussen",
+        "ring_zwei",
+        "ring_drei"
+       ],
+       "objekte": [
+        {
+         "art": "keile",
+         "mechanik": "8Slice",
+         "ort": "boss_mitte",
+         "zahl": 8,
+         "breite": 30,
+         "start": 15,
+         "r": 1300
+        },
+        {
+         "art": "beschriftung",
+         "ort": {
+          "winkel": 250,
+          "anteil": 0.85
+         },
+         "text": "Death Bloom: in die Lücke"
+        },
+        {
+         "art": "boss",
+         "ort": "boss_mitte"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_mitte",
+         "text": "Gruppe",
+         "begriff": "Gruppe beim Boss"
+        },
+        {
+         "art": "du",
+         "ort": "tank_mitte"
+        }
+       ]
+      },
+      "schieber": {
+       "satz": "Schieb jeden Tormented Dead über die nächste Kante, weg von der Gruppe. Viel Weg bleibt nicht, lauf sofort los.",
+       "kurz": "Schieb Tormented Dead sofort über die nächste Kante."
+      },
+      "tankwechsel": {
+       "satz": "Halt den Boss nah an der Mitte, der Rand ist sehr nah. Wechselt früh, Necrosis stackt schneller.",
+       "kurz": "Halt den Boss nah an der Mitte, wechsle früh.",
+       "gefahr": [
+        "ring_aussen",
+        "ring_zwei",
+        "ring_drei"
+       ],
+       "objekte": [
+        {
+         "art": "keile",
+         "mechanik": "8Slice",
+         "ort": "boss_mitte",
+         "zahl": 8,
+         "breite": 30,
+         "start": 15,
+         "r": 1300
+        },
+        {
+         "art": "beschriftung",
+         "ort": {
+          "winkel": 250,
+          "anteil": 0.85
+         },
+         "text": "Death Bloom: in die Lücke"
+        },
+        {
+         "art": "boss",
+         "ort": "boss_mitte"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_mitte",
+         "text": "Gruppe",
+         "begriff": "Gruppe beim Boss"
+        },
+        {
+         "art": "du",
+         "ort": "tank_mitte"
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "ende",
+   "titel": "Ab 33 %: nur noch der innere Kreis",
+   "hp": "33 bis 0 %",
+   "hp_bereich": [
+    33,
+    0
+   ],
+   "ei_phasen": [
+    "Final"
+   ],
+   "mechaniken": [
+    "8Slice",
+    "Donut In",
+    "Donut Out",
+    "waende",
+    "td",
+    "Golem.SH",
+    "Spin.SH",
+    "Necrosis"
+   ],
+   "was": "Bei 33 % bricht der dritte Ring weg, nur der innere Kreis bleibt.",
+   "szenen": {
+    "dps": {
+     "satz": "Bleib eng bei der Gruppe am Boss im inneren Kreis. Weich Donut und Fächern aus, ohne an den Rand zu laufen.",
+     "kurz": "Bleib eng am Boss, weich aus, ohne an den Rand zu kommen.",
+     "gefahr": [
+      "ring_aussen",
+      "ring_zwei",
+      "ring_drei"
+     ],
+     "objekte": [
+      {
+       "art": "ring",
+       "mechanik": "Donut Out",
+       "ort": "boss_ende",
+       "r": 760,
+       "r_innen": 380,
+       "text": "Donut: innen ausweichen"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Golem.SH",
+       "ort": {
+        "winkel": 240,
+        "anteil": 0.45
+       },
+       "text": "Soul Rift: meiden",
+       "boden": "leuchtend"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_ende"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_ende",
+       "text": "Gruppe",
+       "begriff": "Gruppe beim Boss"
+      },
+      {
+       "art": "warnung",
+       "ort": {
+        "winkel": 100,
+        "anteil": 0.66
+       },
+       "text": "Bricht bei 33 % weg"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 150,
+        "anteil": 0.3
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Halt den Boss im inneren Kreis, Rücken zur Gruppe. Wechselt weiter bei 3 bis 4 Stacks Necrosis.",
+     "kurz": "Halt den Boss im inneren Kreis, wechsle weiter.",
+     "gefahr": [
+      "ring_aussen",
+      "ring_zwei",
+      "ring_drei"
+     ],
+     "objekte": [
+      {
+       "art": "ring",
+       "mechanik": "Donut Out",
+       "ort": "boss_ende",
+       "r": 760,
+       "r_innen": 380,
+       "text": "Donut: innen ausweichen"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_ende"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_ende",
+       "text": "Gruppe",
+       "begriff": "Gruppe beim Boss"
+      },
+      {
+       "art": "du",
+       "ort": "tank_ende"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib in der Gruppe im inneren Kreis und heil weiter. Heil zuerst alle, die nahe am Rand stehen.",
+     "kurz": "Heil in der Gruppe, zuerst alle am Rand."
+    },
+    "schieber": {
+     "satz": "Schieb Tormented Dead jetzt nach links über den Rand des inneren Kreises. Der Weg ist kurz, die Gruppe steht rechts.",
+     "kurz": "Schieb Tormented Dead nach links über den Rand des inneren Kreises.",
+     "gefahr": [
+      "ring_aussen",
+      "ring_zwei",
+      "ring_drei"
+     ],
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "td",
+       "text": "Tormented Dead",
+       "silhouette": "geist",
+       "mechanik": "td"
+      },
+      {
+       "art": "pfeil",
+       "von": "td",
+       "nach": "td_kante_ende",
+       "bewegung": "gegner",
+       "text": "Rückstoß zur Kante"
+      },
+      {
+       "art": "ziel",
+       "ort": "td_kante_ende",
+       "text": "Hier über die Kante"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_ende"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 135,
+        "anteil": 0.3
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "tankwechsel": {
+     "satz": "Halt den Boss im inneren Kreis, Rücken zur Gruppe. Wechselt weiter bei 3 bis 4 Stacks Necrosis.",
+     "kurz": "Halt den Boss im inneren Kreis, wechsle weiter.",
+     "gefahr": [
+      "ring_aussen",
+      "ring_zwei",
+      "ring_drei"
+     ],
+     "objekte": [
+      {
+       "art": "ring",
+       "mechanik": "Donut Out",
+       "ort": "boss_ende",
+       "r": 760,
+       "r_innen": 380,
+       "text": "Donut: innen ausweichen"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_ende"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_ende",
+       "text": "Gruppe",
+       "begriff": "Gruppe beim Boss"
+      },
+      {
+       "art": "du",
+       "ort": "tank_ende"
+      }
+     ]
+    }
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "was": "Im CM bricht bei 33 % der vierte Ring weg, ein kleiner Kreis bleibt.",
+     "szenen": {
+      "dps": {
+       "satz": "Bleib eng bei der Gruppe am Boss im kleinen Kreis. Weich Donut und Fächern aus, ohne an den Rand zu laufen.",
+       "kurz": "Bleib eng am Boss, weich aus, ohne an den Rand zu kommen.",
+       "gefahr": [
+        "ring_aussen",
+        "ring_zwei",
+        "ring_drei"
+       ],
+       "objekte": [
+        {
+         "art": "ring",
+         "mechanik": "Donut Out",
+         "ort": "boss_ende_cm",
+         "r": 760,
+         "r_innen": 380,
+         "text": "Donut: innen ausweichen"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "Golem.SH",
+         "ort": {
+          "winkel": 240,
+          "anteil": 0.45
+         },
+         "text": "Soul Rift: meiden",
+         "boden": "leuchtend"
+        },
+        {
+         "art": "ring",
+         "ort": "mitte",
+         "r": 910,
+         "r_innen": 720,
+         "farbe": "orange",
+         "text": "Bricht bei 33 % weg",
+         "mechanik": "ringe"
+        },
+        {
+         "art": "boss",
+         "ort": "boss_ende_cm"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_ende_cm",
+         "text": "Gruppe",
+         "begriff": "Gruppe beim Boss"
+        },
+        {
+         "art": "du",
+         "ort": {
+          "winkel": 135,
+          "anteil": 0.18
+         },
+         "beispiel": true
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Halt den Boss im kleinen Kreis, Rücken zur Gruppe. Wechselt früh.",
+       "kurz": "Halt den Boss im kleinen Kreis, wechsle früh."
+      },
+      "heiler": {
+       "satz": "Bleib in der Gruppe im kleinen Kreis und heil weiter. Wer am Rand steht, braucht dich zuerst.",
+       "kurz": "Heil in der Gruppe, zuerst alle am Rand."
+      },
+      "schieber": {
+       "satz": "Schieb die Tormented Dead über den Rand des kleinen Kreises, weg von der Gruppe.",
+       "kurz": "Schieb Tormented Dead über den Rand des kleinen Kreises."
+      },
+      "tankwechsel": {
+       "satz": "Halt den Boss im kleinen Kreis, Rücken zur Gruppe. Wechselt früh.",
+       "kurz": "Halt den Boss im kleinen Kreis, wechsle früh."
+      }
+     }
+    }
+   }
+  }
+ ],
+ "mechaniken": [
+  {
+   "id": "horror",
+   "form": "boss",
+   "text": {
+    "name": "Soulless Horror",
+    "was": "Ein großer Geist, der sich zum Tank dreht. Er wandert mit dem Tank über die Plattform."
+   },
+   "art": "wissen",
+   "info": "Der Boss wandert mit dem Tank über die Plattform.",
+   "tun": "Halt ihn mit dem Rücken zur Gruppe."
+  },
+  {
+   "id": "ringe",
+   "form": "ring",
+   "r": 220,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "text": {
+    "name": "Wegbrechende Ringe",
+    "was": "Der Rand bricht in Ringen weg, im Normalmodus bei 90, 66 und 33 %. Im CM bricht er schon beim Start. Wer darauf steht, stürzt ab.",
+    "ausweichen": "Geh nach innen, sobald der Ring aufleuchtet. Das Leuchten warnt etwa 3 Sekunden vor dem Absturz."
+   },
+   "art": "raus",
+   "info": "Der Rand bricht ringweise weg, im Normalmodus bei 90, 66 und 33 %.",
+   "tun": "Geh nach innen, sobald ein Ring aufleuchtet.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Der Randring leuchtet orange und bricht etwa drei Sekunden später weg.",
+    "quelle": "Q4"
+   },
+   "legende": "Wegbrechender Ring"
+  },
+  {
+   "id": "td",
+   "form": "add",
+   "text": {
+    "name": "Tormented Dead",
+    "was": "Ein großer Geist, der ab 90 % alle 20 Sekunden in der Mitte erscheint. Stirbt er auf der Plattform, bleibt eine Fläche liegen (Soul Rift).",
+    "ausweichen": "Der Schieber stößt ihn über die Kante und tötet ihn dort. Alle anderen setzen keine Rückstöße auf ihn."
+   },
+   "art": "aufgabe",
+   "info": "Tormented Dead erscheint ab 90 % alle 20 Sekunden in der Mitte.",
+   "tun": "Schieb ihn als Schieber über die Kante.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Skizze zeigt den Tormented Dead beim Erscheinen in der Mitte, bevor er weggeschoben wird.",
+    "quelle": "Q1"
+   },
+   "zeit": {
+    "takt": 20000,
+    "quelle": "L5",
+    "beleg": "Der erste Tormented Dead kommt 20 s nach 90 %, danach alle 20 s (4 Replays)."
+   }
+  },
+  {
+   "id": "waende",
+   "form": "wand",
+   "text": {
+    "name": "Speerwände",
+    "was": "Wände aus Seelen laufen über die Plattform. Jede Wand hat eine zufällige Lücke.",
+    "ausweichen": "Lauf durch die Lücke. Stell Character Model Limit mindestens auf Mittel, sonst fehlen die Wände."
+   },
+   "art": "ausweichen",
+   "info": "Speerwände mit einer Lücke laufen über die Plattform und töten sofort.",
+   "tun": "Lauf durch die Lücke, nie durch die Wand.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Speerwand ist eine lange Linie mit zufälliger Lücke; der Pfeil zeigt, in welche Richtung sie über die Plattform zieht.",
+    "quelle": "Q2"
+   },
+   "legende": "Speerwand"
+  },
+  {
+   "ei_name": "Donut In",
+   "form": "kreis",
+   "r": 380,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Ein Kreis füllt sich am Boss, der Donut außen danach trifft härter.",
+   "tun": "Geh kurz aus dem Kreis und gleich wieder hinein.",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Der innere Kreis füllt sich vier Sekunden lang am Boss, danach folgt der äußere Ring.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "erstes": 4500,
+    "laedt": 3320,
+    "quelle": "L5",
+    "beleg": "Erster Wirbel bei 3,6 bis 5,2 s (10 Logs); der Kreis trifft 3,3 s nach Beginn (Median 3321 ms)."
+   },
+   "legende": "Donut innen"
+  },
+  {
+   "ei_name": "Donut Out",
+   "form": "ring",
+   "r": 760,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "raus",
+   "info": "Der Donut außen trifft härter als der Donut innen.",
+   "tun": "Geh nach innen, nicht in den Donut außen.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Der äußere Ring liegt fest zwischen den Radien 380 und 760 und trifft eine Sekunde nach dem Kreis.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "laedt": 4330,
+    "quelle": "L5",
+    "beleg": "Der äußere Ring trifft 4,3 s nach Beginn (Median 4332 ms, 31 Treffer)."
+   },
+   "r_innen": 380,
+   "legende": "Donut außen"
+  },
+  {
+   "ei_name": "8Slice",
+   "form": "keile",
+   "r": 3500,
+   "farbe": "gelb",
+   "quelle": "Q4",
+   "art": "sicher",
+   "info": "Death Bloom schlägt ab 66 % in acht Richtungen, weit über die Plattform.",
+   "tun": "Steh in den Lücken zwischen den Fächern.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Acht schmale Fächer liegen fest um den Boss, zwischen ihnen bleibt eine Lücke.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "laedt": 2520,
+    "quelle": "L5",
+    "beleg": "Die Fächer treffen 2,5 s nach Beginn (Median 2523 ms, 53 Treffer)."
+   },
+   "breite": 30,
+   "legende": "Fächer"
+  },
+  {
+   "ei_name": "4Slice",
+   "form": "keile",
+   "farbe": "gelb",
+   "art": "ausweichen",
+   "info": "Vier Fächer drehen sich und schlagen noch einmal.",
+   "tun": "Geh seitlich in die Lücke statt zu rollen.",
+   "r": 3500,
+   "breite": 30,
+   "quelle": "Q4",
+   "zeit": {
+    "erstes": 32000,
+    "laedt": 2040,
+    "quelle": "L5",
+    "beleg": "Erste Fächer bei 31 bis 34 s (10 Logs), Treffer 2,0 s nach Beginn (Median 2040 ms)."
+   },
+   "legende": "Fächer"
+  },
+  {
+   "ei_name": "Scythe",
+   "form": "kreis",
+   "r": 80,
+   "farbe": "rot",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Die Sensen sind kleine Kreise, die geradeaus über die Plattform wandern.",
+   "tun": "Weich den Sensen aus.",
+   "verhalten": {
+    "art": "bewegt",
+    "beleg": "Die Sensen laufen langsam in geraden Linien über das Feld und sind unzerstörbar.",
+    "quelle": "Q1"
+   },
+   "zeit": {
+    "erstes": 20000,
+    "takt": 30000,
+    "quelle": "L5",
+    "beleg": "Sensen erscheinen bei 20, 50, 80 und 110 s (3 Replays), höchstens vier."
+   },
+   "legende": "Sense"
+  },
+  {
+   "ei_name": "Golem.SH",
+   "form": "kreis",
+   "r": 400,
+   "farbe": "rot",
+   "quelle": "Q4",
+   "art": "raus",
+   "info": "Stirbt ein Tormented Dead auf der Plattform, bleibt eine Schadensfläche.",
+   "tun": "Halt Abstand zur Soul Rift.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Nach dem Tod eines Tormented Dead bleibt die rote Fläche fast eine Minute liegen.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "lebt": 57000,
+    "quelle": "L5",
+    "beleg": "Die Soul Rift bleibt 57,0 s liegen (Replays, wie Elite Insights)."
+   },
+   "legende": "Soul Rift"
+  },
+  {
+   "ei_name": "Spin.SH",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Beim Autoangriff erscheinen kleine orange Kreise, die kurz danach explodieren.",
+   "tun": "Geh aus den kleinen orangen Kreisen, sie nehmen dir einen Boon."
+  },
+  {
+   "ei_name": "Spit",
+   "form": "add",
+   "art": "ausweichen",
+   "info": "Fleischwürmer am Rand bespucken Spieler in ihrer Nähe.",
+   "tun": "Halt Abstand oder töte die Würmer.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Fleischwürmer ragen am Rand aus dem Boden und spucken auf Spieler in ihrer Nähe.",
+    "quelle": "Q2"
+   }
+  },
+  {
+   "ei_name": "CC.SH Fail",
+   "form": "symbol",
+   "art": "cc",
+   "info": "Howling Death hat eine Breakbar: Bricht sie nicht, stirbt die ganze Gruppe.",
+   "tun": "Setz sofort all dein CC auf den Boss."
+  },
+  {
+   "ei_name": "Fixate",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Mit Issue Challenge zieht ein Tank den Boss auf sich.",
+   "tun": "Gib den Boss ab, bevor die Stacks steigen."
+  },
+  {
+   "ei_name": "Necrosis",
+   "form": "symbol",
+   "anzahl": {
+    "min": 1,
+    "max": 1
+   },
+   "zuweisung": "rotation",
+   "art": "aufgabe",
+   "info": "Jeder Stack lässt den Tank mehr Schaden nehmen.",
+   "tun": "Gib den Boss bei 3 bis 4 Stacks an den zweiten Tank ab.",
+   "zeit": {
+    "erstes": 5800,
+    "takt": 12000,
+    "quelle": "L5",
+    "beleg": "Erster Stack nach 5,8 s (Median, 10 Logs), danach alle 12,0 s (54 von 58 Abständen)."
+   }
+  }
+ ],
+ "geplant_gespielt": {
+  "geplant": "Zwei Tanks wechseln sich mit Issue Challenge ab. Ein Schieber stößt jeden Tormented Dead über die Kante.",
+  "quelle": "Q2",
+  "punkte": [
+   {
+    "thema": "Aufstellung",
+    "heute": "Die Gruppe bleibt zusammen am Boss, Aufteilen braucht es nicht. Ein fester Spieler übernimmt das Schieben.",
+    "quelle": "Q3",
+    "sicherheit": "wahrscheinlich"
+   },
+   {
+    "thema": "Tempo",
+    "heute": "Normal-Gruppen brauchen im Median etwa 3 Minuten, die schnellsten unter 1:40. CM-Gruppen sind im Mittel sogar schneller, weil dort eingespielte Teams spielen.",
+    "quelle": "Q8",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Heiler",
+    "heute": "Schnelle Gruppen spielen ohne klassischen Heiler, mit vielen Mechanisten.",
+    "quelle": "Q7",
+    "sicherheit": "wahrscheinlich"
+   },
+   {
+    "thema": "Würmer",
+    "heute": "Viele Gruppen räumen die Fleischwürmer am Rand gleich zu Beginn. Im Normalmodus kommen sie danach nicht wieder.",
+    "quelle": "Q3",
+    "sicherheit": "wahrscheinlich"
+   }
+  ]
+ },
+ "videos": [
+  {
+   "titel": "[GW2] Soulless Horror | Harbinger POV | July 2026 Patch",
+   "kanal": "Luthi",
+   "datum": "2026-11-23",
+   "url": "https://www.youtube.com/watch?v=C5ztr7a1rhQ",
+   "art": "pov",
+   "modus": "cm",
+   "zeitmarke_s": 0
+  },
+  {
+   "titel": "[Guild Wars 2] SC Daily Soulless Horror [ 1:40] cZerk",
+   "kanal": "Evo",
+   "datum": "2026-05-18",
+   "url": "https://www.youtube.com/watch?v=67_UwzFflho",
+   "art": "pov",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  },
+  {
+   "titel": "CONQUOUR The Hall of Chains! All Wing 5 Roles and Mechanics",
+   "kanal": "Silhouette Gaming",
+   "datum": "2025-10-24",
+   "url": "https://www.youtube.com/watch?v=ktYU6ljhnyc",
+   "art": "erklaerung",
+   "modus": "normal",
+   "zeitmarke_s": 78
+  }
+ ],
+ "unklar": [
+  {
+   "id": "tank-platz",
+   "thema": "Wo der Tank steht",
+   "text": "Snow Crows nennt die Tanks unten im Bild, eure Logs zeigen sie links der Mitte. Die Skizze zeigt ein Beispiel.",
+   "quellen": [
+    "Q1",
+    "L1"
+   ],
+   "bezug": [
+    "ort:tank_anfang",
+    "ort:boss_anfang"
+   ]
+  },
+  {
+   "id": "speerwand-start",
+   "thema": "Wo die Speerwände starten",
+   "text": "Wo die Wände loslaufen, ist in Koordinaten nicht belegt. Die Skizze zeigt nur eine Beispielwand.",
+   "quellen": [
+    "Q4"
+   ],
+   "bezug": [
+    "mechanik:waende"
+   ]
+  },
+  {
+   "id": "enrage-cm",
+   "thema": "Enrage im CM",
+   "text": "Das Wiki nennt 8 Minuten, ohne Normal und CM zu trennen.",
+   "quellen": [
+    "Q5"
+   ],
+   "bezug": [
+    "kopf",
+    "modus:cm"
+   ]
+  },
+  {
+   "id": "necrosis-stapel",
+   "thema": "Zahl der Stacks beim Tankwechsel",
+   "text": "Snow Crows nennt 3 bis 4 Stacks. Eure Logs zeigen alle 12 Sekunden einen Stack und Wechsel nach 2 bis 3.",
+   "quellen": [
+    "Q1",
+    "L4"
+   ],
+   "bezug": [
+    "mechanik:Necrosis"
+   ]
+  },
+  {
+   "id": "necrosis-wert",
+   "thema": "Wie stark ein Necrosis-Stack ist",
+   "text": "Snow Crows nennt 10 % mehr Schaden je Stack, das Wiki 40 %. Der Guide nennt darum keine Zahl.",
+   "quellen": [
+    "Q1",
+    "Q5"
+   ],
+   "bezug": [
+    "mechanik:Necrosis"
+   ]
+  },
+  {
+   "id": "sense-richtung",
+   "thema": "Wohin die Sensen laufen",
+   "text": "Die Sensen laufen geradeaus, die Richtung ist nirgends belegt. Der Pfeil in der Skizze zeigt ein Beispiel.",
+   "quellen": [
+    "Q1",
+    "Q2"
+   ],
+   "bezug": [
+    "mechanik:Scythe"
+   ]
+  }
+ ],
+ "mechanik_liste": [
+  {
+   "id": "tank",
+   "name": "Tank wechseln",
+   "karten": [
+    "Fixate",
+    "Necrosis"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "tank": null,
+     "tank1": {
+      "variante": "t1"
+     },
+     "tank2": {
+      "variante": "t2"
+     }
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 18500,
+    "zeitachse": {
+     "start": 28000
+    },
+    "ausschnitt": [
+     -11950,
+     -50,
+     -10650,
+     1250
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "soulless-horror",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "tw_boss"
+       },
+       {
+        "t": 16200,
+        "ort": "tw_boss"
+       },
+       {
+        "t": 18000,
+        "ort": "tw_boss_2"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L5"
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "tw_gruppe_1"
+       },
+       {
+        "t": 12000,
+        "ort": "tw_gruppe_2"
+       },
+       {
+        "t": 13200,
+        "ort": "tw_gruppe_3"
+       },
+       {
+        "t": 14400,
+        "ort": "tw_gruppe_4"
+       },
+       {
+        "t": 15600,
+        "ort": "tw_gruppe_5"
+       }
+      ]
+     },
+     {
+      "id": "du_t1",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "nur_in": [
+       "t1"
+      ],
+      "beispiel": true,
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "tw_a_1"
+       },
+       {
+        "t": 9000,
+        "ort": "tw_a_2"
+       },
+       {
+        "t": 10000,
+        "ort": "tw_a_3"
+       },
+       {
+        "t": 11000,
+        "ort": "tw_a_4"
+       },
+       {
+        "t": 12000,
+        "ort": "tw_a_5"
+       },
+       {
+        "t": 13800,
+        "ort": "tw_a_6"
+       },
+       {
+        "t": 15000,
+        "ort": "tw_a_7"
+       }
+      ],
+      "anzeige": [
+       {
+        "art": "stapel",
+        "von": 0,
+        "bis": 2000,
+        "wert": 2,
+        "legende": "Necrosis",
+        "beleg": {
+         "quelle": "L5",
+         "satz": "Beispiel-Log: 2 Stacks bei 28 s, 3 Stacks ab 30 s und beim Wechsel."
+        }
+       },
+       {
+        "art": "stapel",
+        "von": 2000,
+        "bis": 18500,
+        "wert": 3,
+        "legende": "Necrosis",
+        "beleg": {
+         "quelle": "L5",
+         "satz": "Beispiel-Log: 2 Stacks bei 28 s, 3 Stacks ab 30 s und beim Wechsel."
+        }
+       }
+      ]
+     },
+     {
+      "id": "tank2",
+      "art": "spieler",
+      "text": "Tank 2",
+      "nur_in": [
+       "t1"
+      ],
+      "beispiel": true,
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "tw_b_1"
+       },
+       {
+        "t": 2000,
+        "ort": "tw_b_2"
+       },
+       {
+        "t": 4000,
+        "ort": "tw_b_3"
+       },
+       {
+        "t": 8000,
+        "ort": "tw_b_4"
+       },
+       {
+        "t": 9000,
+        "ort": "tw_b_5"
+       },
+       {
+        "t": 10000,
+        "ort": "tw_b_6"
+       },
+       {
+        "t": 12000,
+        "ort": "tw_b_7"
+       },
+       {
+        "t": 12600,
+        "ort": "tw_b_8"
+       },
+       {
+        "t": 13800,
+        "ort": "tw_b_9"
+       },
+       {
+        "t": 15600,
+        "ort": "tw_b_10"
+       }
+      ]
+     },
+     {
+      "id": "tank1",
+      "art": "spieler",
+      "text": "Tank 1",
+      "nur_in": [
+       "t2"
+      ],
+      "beispiel": true,
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "tw_a_1"
+       },
+       {
+        "t": 9000,
+        "ort": "tw_a_2"
+       },
+       {
+        "t": 10000,
+        "ort": "tw_a_3"
+       },
+       {
+        "t": 11000,
+        "ort": "tw_a_4"
+       },
+       {
+        "t": 12000,
+        "ort": "tw_a_5"
+       },
+       {
+        "t": 13800,
+        "ort": "tw_a_6"
+       },
+       {
+        "t": 15000,
+        "ort": "tw_a_7"
+       }
+      ],
+      "anzeige": [
+       {
+        "art": "stapel",
+        "von": 0,
+        "bis": 2000,
+        "wert": 2,
+        "legende": "Necrosis",
+        "beleg": {
+         "quelle": "L5",
+         "satz": "Beispiel-Log: 2 Stacks bei 28 s, 3 Stacks ab 30 s und beim Wechsel."
+        }
+       },
+       {
+        "art": "stapel",
+        "von": 2000,
+        "bis": 18500,
+        "wert": 3,
+        "legende": "Necrosis",
+        "beleg": {
+         "quelle": "L5",
+         "satz": "Beispiel-Log: 2 Stacks bei 28 s, 3 Stacks ab 30 s und beim Wechsel."
+        }
+       }
+      ]
+     },
+     {
+      "id": "du_t2",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "nur_in": [
+       "t2"
+      ],
+      "beispiel": true,
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "tw_b_1"
+       },
+       {
+        "t": 2000,
+        "ort": "tw_b_2"
+       },
+       {
+        "t": 4000,
+        "ort": "tw_b_3"
+       },
+       {
+        "t": 8000,
+        "ort": "tw_b_4"
+       },
+       {
+        "t": 9000,
+        "ort": "tw_b_5"
+       },
+       {
+        "t": 10000,
+        "ort": "tw_b_6"
+       },
+       {
+        "t": 12000,
+        "ort": "tw_b_7"
+       },
+       {
+        "t": 12600,
+        "ort": "tw_b_8"
+       },
+       {
+        "t": 13800,
+        "ort": "tw_b_9"
+       },
+       {
+        "t": 15600,
+        "ort": "tw_b_10"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "stern_1",
+      "art": "marke",
+      "symbol": "stern",
+      "farbe": "lila",
+      "legende": "Boss folgt dir",
+      "mechanik": "Fixate",
+      "an": "du_t1",
+      "von": 0,
+      "bis": 10000,
+      "beispiel": true,
+      "nur_in": [
+       "t1"
+      ],
+      "text": "Boss folgt dir"
+     },
+     {
+      "id": "stern_2",
+      "art": "marke",
+      "symbol": "stern",
+      "farbe": "lila",
+      "legende": "Boss folgt Tank 2",
+      "mechanik": "Fixate",
+      "an": "tank2",
+      "von": 10000,
+      "beispiel": true,
+      "nur_in": [
+       "t1"
+      ]
+     },
+     {
+      "id": "stern_3",
+      "art": "marke",
+      "symbol": "stern",
+      "farbe": "lila",
+      "legende": "Boss folgt Tank 1",
+      "mechanik": "Fixate",
+      "an": "tank1",
+      "von": 0,
+      "bis": 10000,
+      "beispiel": true,
+      "nur_in": [
+       "t2"
+      ]
+     },
+     {
+      "id": "stern_4",
+      "art": "marke",
+      "symbol": "stern",
+      "farbe": "lila",
+      "legende": "Boss folgt dir",
+      "mechanik": "Fixate",
+      "an": "du_t2",
+      "von": 10000,
+      "beispiel": true,
+      "nur_in": [
+       "t2"
+      ],
+      "text": "Boss folgt dir"
+     }
+    ],
+    "schritte": [
+     {
+      "id": "halten",
+      "t": 0,
+      "ansage": "Boss an dir",
+      "text": "Halt den Boss mit dem Rücken zur Gruppe.",
+      "nur_in": [
+       "t1"
+      ],
+      "befehl": "Dreh den Boss von der Gruppe weg."
+     },
+     {
+      "id": "stacks",
+      "t": 2000,
+      "ansage": "3 Stacks Necrosis",
+      "text": "Ruf den Wechsel, sobald du 3 Stacks Necrosis hast.",
+      "nur_in": [
+       "t1"
+      ],
+      "befehl": "Ruf den Wechsel bei 3 Stacks."
+     },
+     {
+      "id": "abgeben",
+      "t": 10000,
+      "ansage": "Tank 2 hat ihn",
+      "text": "Geh zur Gruppe, bis deine Stacks weg sind.",
+      "nur_in": [
+       "t1"
+      ],
+      "befehl": "Geh zur Gruppe und warte.",
+      "bild": 18200
+     },
+     {
+      "id": "warten",
+      "t": 0,
+      "ansage": "Neben Tank 1 warten",
+      "text": "Stell dich neben den Boss und warte auf den Ruf.",
+      "nur_in": [
+       "t2"
+      ],
+      "befehl": "Stell dich neben den Boss.",
+      "bild": 6000
+     },
+     {
+      "id": "nehmen",
+      "t": 8000,
+      "ansage": "Sonderaktion drücken",
+      "text": "Drück die Sonderaktion, dann folgt dir der Boss.",
+      "nur_in": [
+       "t2"
+      ],
+      "befehl": "Drück die Sonderaktion."
+     },
+     {
+      "id": "mitnehmen",
+      "t": 10000,
+      "ansage": "Zum neuen Platz",
+      "text": "Lauf mit der Gruppe zum neuen Platz, der Boss kommt nach.",
+      "nur_in": [
+       "t2"
+      ],
+      "befehl": "Lauf zum neuen Platz.",
+      "bild": 18200
+     }
+    ],
+    "varianten": [
+     {
+      "id": "t1",
+      "art": "wahl",
+      "name": "Du bist Tank 1"
+     },
+     {
+      "id": "t2",
+      "art": "wahl",
+      "name": "Du bist Tank 2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "td",
+   "name": "Tormented Dead schieben",
+   "karten": [
+    "td",
+    "Golem.SH"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "schieber": {
+      "variante": "richtig"
+     },
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 9500,
+    "zeitachse": {
+     "start": 47000
+    },
+    "ausschnitt": [
+     -12150,
+     -300,
+     -9850,
+     2000
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "nur_in": [
+       "richtig"
+      ],
+      "marke": "soulless-horror",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "td_boss_r"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "nur_in": [
+       "richtig"
+      ],
+      "beispiel": true,
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "td_gruppe_r"
+       }
+      ]
+     },
+     {
+      "id": "geist",
+      "art": "add",
+      "text": "Tormented Dead",
+      "nur_in": [
+       "richtig"
+      ],
+      "beispiel": true,
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "td_r_1"
+       },
+       {
+        "t": 800,
+        "ort": "td_r_2"
+       },
+       {
+        "t": 1400,
+        "ort": "td_r_3"
+       },
+       {
+        "t": 2600,
+        "ort": "td_r_4"
+       },
+       {
+        "t": 3200,
+        "ort": "td_r_5",
+        "art": "stoss"
+       },
+       {
+        "t": 3800,
+        "ort": "td_r_6"
+       },
+       {
+        "t": 4400,
+        "ort": "td_r_7",
+        "art": "stoss"
+       },
+       {
+        "t": 5000,
+        "ort": "td_r_8",
+        "art": "stoss"
+       }
+      ],
+      "bis": 5200,
+      "legende": "Tormented Dead",
+      "silhouette": "golem",
+      "groesse": "gross"
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "nur_in": [
+       "richtig"
+      ],
+      "beispiel": true,
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "td_s_1"
+       },
+       {
+        "t": 2000,
+        "ort": "td_s_1"
+       },
+       {
+        "t": 2200,
+        "ort": "td_s_2"
+       },
+       {
+        "t": 3500,
+        "ort": "td_s_3"
+       }
+      ]
+     },
+     {
+      "id": "boss_f",
+      "art": "boss",
+      "nur_in": [
+       "falsch"
+      ],
+      "marke": "soulless-horror",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "td_boss_f"
+       }
+      ]
+     },
+     {
+      "id": "gruppe_f",
+      "art": "gruppe",
+      "nur_in": [
+       "falsch"
+      ],
+      "beispiel": true,
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "td_gruppe_f"
+       }
+      ]
+     },
+     {
+      "id": "geist_f",
+      "art": "add",
+      "text": "Tormented Dead",
+      "nur_in": [
+       "falsch"
+      ],
+      "beispiel": true,
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "td_f_1"
+       },
+       {
+        "t": 1200,
+        "ort": "td_f_2"
+       },
+       {
+        "t": 2200,
+        "ort": "td_f_3"
+       },
+       {
+        "t": 5200,
+        "ort": "td_f_5"
+       },
+       {
+        "t": 7200,
+        "ort": "td_f_6"
+       }
+      ],
+      "bis": 7500,
+      "legende": "Tormented Dead",
+      "silhouette": "golem",
+      "groesse": "gross"
+     },
+     {
+      "id": "du_f",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "nur_in": [
+       "falsch"
+      ],
+      "beispiel": true,
+      "quelle": "Q1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "td_gruppe_f"
+       },
+       {
+        "t": 7500,
+        "ort": "td_gruppe_f"
+       },
+       {
+        "t": 9000,
+        "ort": "td_raus_f"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "rift",
+      "art": "kreis",
+      "mechanik": "Golem.SH",
+      "ort": "td_f_6",
+      "von": 7500,
+      "nur_in": [
+       "falsch"
+      ],
+      "text": "Soul Rift"
+     },
+     {
+      "id": "rift_gruppe",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "Golem.SH",
+      "an": "gruppe_f",
+      "von": 7500,
+      "beispiel": true,
+      "nur_in": [
+       "falsch"
+      ]
+     },
+     {
+      "id": "rift_du",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "Golem.SH",
+      "an": "du_f",
+      "von": 7500,
+      "bis": 8300,
+      "beispiel": true,
+      "nur_in": [
+       "falsch"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "kommt",
+      "t": 0,
+      "ansage": "Tormented Dead kommt",
+      "text": "Stell dich zwischen Gruppe und Kante und warte auf ihn.",
+      "nur_in": [
+       "richtig"
+      ],
+      "befehl": "Stell dich zwischen Gruppe und Kante."
+     },
+     {
+      "id": "stossen",
+      "t": 3200,
+      "ansage": "Über die Kante stoßen",
+      "text": "Stoß ihn mit Rückstößen über die Kante.",
+      "nur_in": [
+       "richtig"
+      ],
+      "befehl": "Stoß ihn über die Kante.",
+      "bild": 4100
+     },
+     {
+      "id": "draussen",
+      "t": 5000,
+      "ansage": "Draußen töten",
+      "text": "Töte ihn erst, wenn er neben der Plattform ist.",
+      "nur_in": [
+       "richtig"
+      ],
+      "befehl": "Töte ihn neben der Plattform."
+     },
+     {
+      "id": "niemand",
+      "t": 0,
+      "ansage": "Niemand schiebt ihn",
+      "text": "Merk dir: Ohne Schieber bleibt er nah bei der Gruppe.",
+      "nur_in": [
+       "falsch"
+      ],
+      "befehl": "Stoß ihn über die Kante."
+     },
+     {
+      "id": "rift",
+      "t": 7500,
+      "ansage": "Soul Rift für 57 s",
+      "text": "Geh sofort raus, die rote Fläche bleibt fast eine Minute.",
+      "nur_in": [
+       "falsch"
+      ],
+      "befehl": "Geh sofort aus dem Soul Rift.",
+      "bild": 8000
+     }
+    ],
+    "varianten": [
+     {
+      "id": "richtig",
+      "art": "richtig",
+      "name": "Über die Kante"
+     },
+     {
+      "id": "falsch",
+      "art": "falsch",
+      "name": "In der Mitte getötet"
+     }
+    ]
+   }
+  },
+  {
+   "id": "death_bloom",
+   "name": "Acht Fächer ausweichen",
+   "karten": [
+    "8Slice"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "tank": null
+    },
+    "schritte": [
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 5500,
+    "zeitachse": {
+     "start": 70600
+    },
+    "ausschnitt": [
+     -10900,
+     350,
+     -9450,
+     1800
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "soulless-horror",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "db_boss"
+       }
+      ]
+     },
+     {
+      "id": "tank",
+      "art": "spieler",
+      "text": "Tank",
+      "beispiel": true,
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "db_tank"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "nur_in": [
+       "falsch"
+      ],
+      "beispiel": true,
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "db_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "nur_in": [
+       "richtig"
+      ],
+      "beispiel": true,
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "db_gruppe"
+       },
+       {
+        "t": 2000,
+        "ort": "db_luecke"
+       },
+       {
+        "t": 3500,
+        "ort": "db_luecke"
+       },
+       {
+        "t": 5500,
+        "ort": "db_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "du_f",
+      "art": "du",
+      "text": "Du",
+      "nur_in": [
+       "falsch"
+      ],
+      "beispiel": true,
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "db_gruppe"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "keil_1",
+      "art": "kegel",
+      "mechanik": "8Slice",
+      "ort": "db_boss",
+      "richtung": 301.3,
+      "von": 0,
+      "bis": 3100,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Die Fächer bleiben so lange wie der Cast (Elite Insights)."
+      }
+     },
+     {
+      "id": "keil_2",
+      "art": "kegel",
+      "mechanik": "8Slice",
+      "ort": "db_boss",
+      "richtung": 346.3,
+      "von": 0,
+      "bis": 3100,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Die Fächer bleiben so lange wie der Cast (Elite Insights)."
+      }
+     },
+     {
+      "id": "keil_3",
+      "art": "kegel",
+      "mechanik": "8Slice",
+      "ort": "db_boss",
+      "richtung": 31.3,
+      "von": 0,
+      "bis": 3100,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Die Fächer bleiben so lange wie der Cast (Elite Insights)."
+      }
+     },
+     {
+      "id": "keil_4",
+      "art": "kegel",
+      "mechanik": "8Slice",
+      "ort": "db_boss",
+      "richtung": 76.3,
+      "von": 0,
+      "bis": 3100,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Die Fächer bleiben so lange wie der Cast (Elite Insights)."
+      }
+     },
+     {
+      "id": "keil_5",
+      "art": "kegel",
+      "mechanik": "8Slice",
+      "ort": "db_boss",
+      "richtung": 121.3,
+      "von": 0,
+      "bis": 3100,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Die Fächer bleiben so lange wie der Cast (Elite Insights)."
+      }
+     },
+     {
+      "id": "keil_6",
+      "art": "kegel",
+      "mechanik": "8Slice",
+      "ort": "db_boss",
+      "richtung": 166.3,
+      "von": 0,
+      "bis": 3100,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Die Fächer bleiben so lange wie der Cast (Elite Insights)."
+      }
+     },
+     {
+      "id": "keil_7",
+      "art": "kegel",
+      "mechanik": "8Slice",
+      "ort": "db_boss",
+      "richtung": 211.3,
+      "von": 0,
+      "bis": 3100,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Die Fächer bleiben so lange wie der Cast (Elite Insights)."
+      }
+     },
+     {
+      "id": "keil_8",
+      "art": "kegel",
+      "mechanik": "8Slice",
+      "ort": "db_boss",
+      "richtung": 256.3,
+      "von": 0,
+      "bis": 3100,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Die Fächer bleiben so lange wie der Cast (Elite Insights)."
+      }
+     },
+     {
+      "id": "ziel_luecke",
+      "art": "ziel",
+      "ort": "db_luecke",
+      "von": 0,
+      "bis": 3500,
+      "beispiel": true,
+      "nur_in": [
+       "richtig"
+      ]
+     },
+     {
+      "id": "treffer_du",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "8Slice",
+      "an": "du_f",
+      "von": 2520,
+      "beispiel": true,
+      "nur_in": [
+       "falsch"
+      ]
+     },
+     {
+      "id": "treffer_gruppe",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "8Slice",
+      "an": "gruppe",
+      "von": 2520,
+      "beispiel": true,
+      "nur_in": [
+       "falsch"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "raus",
+      "t": 0,
+      "ansage": "Acht Fächer",
+      "text": "Lauf weit weg in eine Lücke, nicht auf den leuchtenden Ring.",
+      "nur_in": [
+       "richtig"
+      ],
+      "befehl": "Lauf weit weg in eine Lücke."
+     },
+     {
+      "id": "warten",
+      "t": 2000,
+      "ansage": "In der Lücke warten",
+      "text": "Bleib in der Lücke, bis die Fächer weg sind.",
+      "nur_in": [
+       "richtig"
+      ],
+      "befehl": "Bleib in der Lücke."
+     },
+     {
+      "id": "zurueck",
+      "t": 3500,
+      "ansage": "Zurück zum Boss",
+      "text": "Lauf zurück und mach weiter Schaden.",
+      "nur_in": [
+       "richtig"
+      ],
+      "befehl": "Greif den Boss wieder an."
+     },
+     {
+      "id": "nah",
+      "t": 0,
+      "ansage": "Nah am Boss stehen",
+      "text": "Merk dir: Nah am Boss sind die Lücken zu schmal.",
+      "nur_in": [
+       "falsch"
+      ],
+      "befehl": "Lauf weiter weg vom Boss."
+     },
+     {
+      "id": "getroffen",
+      "t": 2520,
+      "ansage": "7 von 9 getroffen",
+      "text": "Merk dir: So trifft es fast die ganze Gruppe.",
+      "nur_in": [
+       "falsch"
+      ],
+      "befehl": "Geh weit weg in eine Lücke."
+     }
+    ],
+    "varianten": [
+     {
+      "id": "richtig",
+      "art": "richtig",
+      "name": "Weit raus in die Lücke"
+     },
+     {
+      "id": "falsch",
+      "art": "falsch",
+      "name": "Nah am Boss"
+     }
+    ]
+   }
+  },
+  {
+   "id": "quad_slash",
+   "name": "Vier Fächer ausweichen",
+   "karten": [
+    "4Slice"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "tank": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 6500,
+    "zeitachse": {
+     "start": 31100
+    },
+    "ausschnitt": [
+     -11350,
+     -520,
+     -10350,
+     480
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "soulless-horror",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "q_boss"
+       }
+      ]
+     },
+     {
+      "id": "tank",
+      "art": "spieler",
+      "text": "Tank",
+      "beispiel": true,
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "q_tank"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "Q1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "q_gruppe"
+       },
+       {
+        "t": 1200,
+        "ort": "q_luecke"
+       },
+       {
+        "t": 2700,
+        "ort": "q_luecke"
+       },
+       {
+        "t": 3700,
+        "ort": "q_gruppe"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "q1_1",
+      "art": "kegel",
+      "mechanik": "4Slice",
+      "ort": "q_boss",
+      "richtung": 191.2,
+      "von": 0,
+      "bis": 2800,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Die Fächer bleiben so lange wie der Cast (Elite Insights)."
+      }
+     },
+     {
+      "id": "q1_2",
+      "art": "kegel",
+      "mechanik": "4Slice",
+      "ort": "q_boss",
+      "richtung": 281.2,
+      "von": 0,
+      "bis": 2800,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Die Fächer bleiben so lange wie der Cast (Elite Insights)."
+      }
+     },
+     {
+      "id": "q1_3",
+      "art": "kegel",
+      "mechanik": "4Slice",
+      "ort": "q_boss",
+      "richtung": 11.2,
+      "von": 0,
+      "bis": 2800,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Die Fächer bleiben so lange wie der Cast (Elite Insights)."
+      }
+     },
+     {
+      "id": "q1_4",
+      "art": "kegel",
+      "mechanik": "4Slice",
+      "ort": "q_boss",
+      "richtung": 101.2,
+      "von": 0,
+      "bis": 2800,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Die Fächer bleiben so lange wie der Cast (Elite Insights)."
+      }
+     },
+     {
+      "id": "q2_1",
+      "art": "kegel",
+      "mechanik": "4Slice",
+      "ort": "q_boss",
+      "richtung": 236.2,
+      "von": 2700,
+      "bis": 5580,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Die Fächer bleiben so lange wie der Cast (Elite Insights)."
+      }
+     },
+     {
+      "id": "q2_2",
+      "art": "kegel",
+      "mechanik": "4Slice",
+      "ort": "q_boss",
+      "richtung": 326.2,
+      "von": 2700,
+      "bis": 5580,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Die Fächer bleiben so lange wie der Cast (Elite Insights)."
+      }
+     },
+     {
+      "id": "q2_3",
+      "art": "kegel",
+      "mechanik": "4Slice",
+      "ort": "q_boss",
+      "richtung": 56.2,
+      "von": 2700,
+      "bis": 5580,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Die Fächer bleiben so lange wie der Cast (Elite Insights)."
+      }
+     },
+     {
+      "id": "q2_4",
+      "art": "kegel",
+      "mechanik": "4Slice",
+      "ort": "q_boss",
+      "richtung": 146.2,
+      "von": 2700,
+      "bis": 5580,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Die Fächer bleiben so lange wie der Cast (Elite Insights)."
+      }
+     },
+     {
+      "id": "ziel_luecke",
+      "art": "ziel",
+      "ort": "q_luecke",
+      "von": 0,
+      "bis": 2700,
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "seitlich",
+      "t": 0,
+      "ansage": "Vier Fächer",
+      "text": "Geh seitlich in die Lücke daneben, ohne Ausweichrolle.",
+      "befehl": "Geh seitlich in die Lücke."
+     },
+     {
+      "id": "drehen",
+      "t": 2700,
+      "ansage": "Fächer drehen sich",
+      "text": "Geh zurück an deinen alten Platz.",
+      "befehl": "Stell dich wieder an deinen Platz.",
+      "bild": 3700
+     },
+     {
+      "id": "weiter",
+      "t": 4800,
+      "ansage": "Weiter Schaden machen",
+      "text": "Bleib am Boss und mach weiter Schaden.",
+      "befehl": "Greif den Boss weiter an."
+     }
+    ]
+   }
+  },
+  {
+   "id": "kleine_kreise",
+   "name": "Kleine orange Kreise meiden",
+   "karten": [
+    "Spin.SH"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "anfang",
+     "ende"
+    ]
+   }
+  },
+  {
+   "id": "sensen",
+   "name": "Sensen ausweichen",
+   "karten": [
+    "Scythe"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "tank": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 8000,
+    "zeitachse": {
+     "start": 242000
+    },
+    "ausschnitt": [
+     -11400,
+     1000,
+     -10200,
+     2200
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "soulless-horror",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "s_boss"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "s_g_3"
+       },
+       {
+        "t": 2000,
+        "ort": "s_g_4"
+       },
+       {
+        "t": 4000,
+        "ort": "s_g_5"
+       },
+       {
+        "t": 6000,
+        "ort": "s_g_6"
+       },
+       {
+        "t": 8000,
+        "ort": "s_g_7"
+       }
+      ]
+     },
+     {
+      "id": "sense_1",
+      "art": "add",
+      "text": "Sense",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sa_0"
+       },
+       {
+        "t": 8000,
+        "ort": "sa_2"
+       }
+      ],
+      "symbol": "sense",
+      "legende": "Sense",
+      "zeige_weg": true
+     },
+     {
+      "id": "sense_2",
+      "art": "add",
+      "text": "Sense",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sc_2"
+       },
+       {
+        "t": 1000,
+        "ort": "sc_3"
+       },
+       {
+        "t": 8000,
+        "ort": "sc_4"
+       }
+      ],
+      "symbol": "sense",
+      "legende": "Sense",
+      "zeige_weg": true
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "Q1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "s_g_3"
+       },
+       {
+        "t": 6000,
+        "ort": "s_g_3"
+       },
+       {
+        "t": 8000,
+        "ort": "s_g_7"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "kreis_1",
+      "art": "kreis",
+      "mechanik": "Scythe",
+      "an": "sense_1",
+      "von": 0
+     },
+     {
+      "id": "kreis_2",
+      "art": "kreis",
+      "mechanik": "Scythe",
+      "an": "sense_2",
+      "von": 0
+     }
+    ],
+    "schritte": [
+     {
+      "id": "blick",
+      "t": 0,
+      "ansage": "Sensen im Blick",
+      "text": "Behalt die roten Kreise im Blick, sie laufen geradeaus.",
+      "befehl": "Behalt die Sensen im Blick."
+     },
+     {
+      "id": "warten",
+      "t": 2000,
+      "ansage": "Sense kreuzt den Weg",
+      "text": "Bleib kurz stehen, bis die Sense vorbei ist.",
+      "befehl": "Bleib kurz stehen.",
+      "bild": 5000
+     },
+     {
+      "id": "hinterher",
+      "t": 6000,
+      "ansage": "Hinter ihr zur Gruppe",
+      "text": "Lauf hinter der Sense zurück zur Gruppe.",
+      "befehl": "Lauf hinter der Sense zur Gruppe."
+     }
+    ]
+   }
+  },
+  {
+   "id": "donut",
+   "name": "Donut ausweichen",
+   "karten": [
+    "Donut In",
+    "Donut Out"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "tank": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 5400,
+    "zeitachse": {
+     "start": 4239
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "soulless-horror",
+      "beispiel": true,
+      "quelle": "L5",
+      "blick": 60,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "dn_boss"
+       },
+       {
+        "t": 1800,
+        "ort": "dn_boss"
+       },
+       {
+        "t": 2400,
+        "ort": "dn_boss_2",
+        "art": "sprung"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "dn_du_1"
+       },
+       {
+        "t": 2400,
+        "ort": "dn_du_2"
+       },
+       {
+        "t": 3300,
+        "ort": "dn_du_3"
+       },
+       {
+        "t": 3600,
+        "ort": "dn_du_4"
+       },
+       {
+        "t": 4200,
+        "ort": "dn_du_5"
+       },
+       {
+        "t": 5400,
+        "ort": "dn_du_6"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "innen",
+      "art": "kreis",
+      "mechanik": "Donut In",
+      "ort": "dn_boss",
+      "von": 0,
+      "bis": 3330,
+      "beleg": {
+       "quelle": "L5",
+       "satz": "Der innere Kreis trifft 3,3 s nach Cast-Beginn (Median 3321 ms, 67 Treffer)."
+      }
+     },
+     {
+      "id": "aussen",
+      "art": "ring",
+      "mechanik": "Donut Out",
+      "ort": "dn_boss",
+      "von": 3330,
+      "bis": 4330,
+      "beleg": {
+       "quelle": "L5",
+       "satz": "Der äußere Ring trifft 4,3 s nach Cast-Beginn (Median 4332 ms, 31 Treffer)."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "raus",
+      "t": 0,
+      "ansage": "Innerer Kreis füllt sich",
+      "text": "Geh kurz vor dem Treffer hinaus, oder weich im Kreis aus.",
+      "bild": 3250,
+      "befehl": "Geh aus dem inneren Kreis."
+     },
+     {
+      "id": "rein",
+      "t": 3330,
+      "ansage": "Donut außen kommt",
+      "text": "Geh sofort zurück in den Kreis, der Donut außen trifft.",
+      "bild": 4300,
+      "befehl": "Geh zurück in den Kreis."
+     }
+    ],
+    "ausschnitt": [
+     -11250,
+     150,
+     -9900,
+     1500
+    ]
+   }
+  },
+  {
+   "id": "ringe",
+   "name": "Weg vom brechenden Ring",
+   "karten": [
+    "ringe"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "tank": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 6000,
+    "zeitachse": {
+     "start": 28023
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "soulless-horror",
+      "beispiel": true,
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rg_boss"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rg_gruppe"
+       },
+       {
+        "t": 3000,
+        "ort": "rg_gruppe"
+       },
+       {
+        "t": 4100,
+        "ort": "rg_gruppe_2"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rg_du_1"
+       },
+       {
+        "t": 500,
+        "ort": "rg_du_1"
+       },
+       {
+        "t": 1100,
+        "ort": "rg_du_2"
+       },
+       {
+        "t": 1700,
+        "ort": "rg_du_3"
+       },
+       {
+        "t": 3000,
+        "ort": "rg_gruppe"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "ring_aussen",
+      "art": "ring",
+      "mechanik": "ringe",
+      "ort": "mitte",
+      "von": 500,
+      "r": 1550,
+      "r_innen": 1330,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: bei 90 % bricht der Ring von 1330 bis 1550 weg, 3 s Warnung."
+      },
+      "bis": 3500
+     }
+    ],
+    "schritte": [
+     {
+      "id": "leuchtet",
+      "t": 0,
+      "ansage": "Ring leuchtet",
+      "text": "Geh sofort nach innen, der äußere Ring leuchtet.",
+      "bild": 2500,
+      "befehl": "Geh sofort nach innen."
+     },
+     {
+      "id": "weg",
+      "t": 3500,
+      "ansage": "Ring bricht weg",
+      "text": "Bleib innen, der Rand ist jetzt Abgrund.",
+      "befehl": "Bleib innen.",
+      "bild": 4500
+     }
+    ]
+   }
+  },
+  {
+   "id": "waende",
+   "name": "Durch die Wandlücke",
+   "karten": [
+    "waende"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "tank": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 8400,
+    "zeitachse": {
+     "start": 249000
+    },
+    "ausschnitt": [
+     -12223,
+     -771,
+     -8932,
+     2420
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "soulless-horror",
+      "beispiel": true,
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wd_boss_1"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wd_g_1"
+       },
+       {
+        "t": 2400,
+        "ort": "wd_g_2"
+       },
+       {
+        "t": 3300,
+        "ort": "wd_g_3"
+       },
+       {
+        "t": 4500,
+        "ort": "wd_g_4"
+       },
+       {
+        "t": 8400,
+        "ort": "wd_g_5"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wd_du_1"
+       },
+       {
+        "t": 2400,
+        "ort": "wd_du_1"
+       },
+       {
+        "t": 3300,
+        "ort": "wd_du_2"
+       },
+       {
+        "t": 3900,
+        "ort": "wd_du_3"
+       },
+       {
+        "t": 6600,
+        "ort": "wd_du_4"
+       },
+       {
+        "t": 8400,
+        "ort": "wd_du_5"
+       }
+      ],
+      "nur_in": [
+       "luecke"
+      ]
+     },
+     {
+      "id": "du_stehen",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L5",
+      "nur_in": [
+       "stehen"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wd_du_1"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "wand_a",
+      "art": "rechteck",
+      "mechanik": "waende",
+      "ort": "wd_a_1",
+      "nach": "wd_a_2",
+      "von": 3900,
+      "bis": 8400,
+      "richtung": 90,
+      "rechteck": [
+       240,
+       660
+      ],
+      "beleg": {
+       "quelle": "L5",
+       "satz": "Replay: Seelen laufen 133 je Sekunde; Rechteck 240 x 660 wie Elite Insights."
+      },
+      "farbe": "orange"
+     },
+     {
+      "id": "wand_b",
+      "art": "rechteck",
+      "mechanik": "waende",
+      "ort": "wd_b_1",
+      "nach": "wd_b_2",
+      "von": 0,
+      "bis": 8400,
+      "richtung": 90,
+      "rechteck": [
+       240,
+       660
+      ],
+      "beleg": {
+       "quelle": "L5",
+       "satz": "Replay: Seelen laufen 133 je Sekunde; Rechteck 240 x 660 wie Elite Insights."
+      },
+      "farbe": "orange"
+     },
+     {
+      "id": "wand_c",
+      "art": "rechteck",
+      "mechanik": "waende",
+      "ort": "wd_c_1",
+      "nach": "wd_c_2",
+      "von": 0,
+      "bis": 8400,
+      "richtung": 90,
+      "rechteck": [
+       240,
+       660
+      ],
+      "beleg": {
+       "quelle": "L5",
+       "satz": "Replay: Seelen laufen 133 je Sekunde; Rechteck 240 x 660 wie Elite Insights."
+      },
+      "farbe": "orange"
+     },
+     {
+      "id": "wand_d",
+      "art": "rechteck",
+      "mechanik": "waende",
+      "ort": "wd_d_1",
+      "nach": "wd_d_2",
+      "von": 3300,
+      "bis": 8400,
+      "richtung": 90,
+      "rechteck": [
+       240,
+       660
+      ],
+      "beleg": {
+       "quelle": "L5",
+       "satz": "Replay: Seelen laufen 133 je Sekunde; Rechteck 240 x 660 wie Elite Insights."
+      },
+      "farbe": "orange"
+     },
+     {
+      "id": "ziel_luecke",
+      "art": "ziel",
+      "ort": "wd_g_4",
+      "von": 0
+     },
+     {
+      "id": "wand_tot",
+      "art": "marke",
+      "symbol": "tot",
+      "legende": "Tot",
+      "mechanik": "waende",
+      "an": "du_stehen",
+      "von": 3600,
+      "beispiel": true,
+      "nur_in": [
+       "stehen"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "kommt",
+      "t": 0,
+      "ansage": "Wand kommt",
+      "text": "Such die Lücke in der Wand, die auf dich zuläuft.",
+      "befehl": "Such die Lücke in der Wand."
+     },
+     {
+      "id": "luecke",
+      "t": 2400,
+      "ansage": "In die Lücke",
+      "text": "Geh mit der Gruppe in die Lücke, bevor die Wand ankommt.",
+      "bild": 4500,
+      "befehl": "Geh in die Lücke.",
+      "nur_in": [
+       "luecke"
+      ]
+     },
+     {
+      "id": "durch",
+      "t": 5100,
+      "ansage": "Wand zieht durch",
+      "text": "Bleib in der Lücke, bis die Wand vorbei ist.",
+      "bild": 5400,
+      "befehl": "Bleib in der Lücke stehen.",
+      "nur_in": [
+       "luecke"
+      ]
+     },
+     {
+      "id": "stehen",
+      "t": 2000,
+      "ansage": "Vor der Wand stehen",
+      "text": "Bleib nie vor einem Stück der Wand stehen.",
+      "bild": 3300,
+      "nur_in": [
+       "stehen"
+      ],
+      "befehl": "Geh in die Lücke."
+     },
+     {
+      "id": "tot",
+      "t": 3600,
+      "ansage": "Wand trifft",
+      "text": "Merk dir: Die Wand tötet dich sofort.",
+      "bild": 4300,
+      "nur_in": [
+       "stehen"
+      ],
+      "befehl": "Geh rechtzeitig in die Lücke."
+     }
+    ],
+    "varianten": [
+     {
+      "id": "luecke",
+      "art": "richtig",
+      "name": "In die Lücke"
+     },
+     {
+      "id": "stehen",
+      "art": "falsch",
+      "name": "Vor der Wand"
+     }
+    ]
+   }
+  },
+  {
+   "id": "wuermer",
+   "name": "Fleischwurm nebenbei töten",
+   "karten": [
+    "Spit"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "tank": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte"
+    ]
+   },
+   "szene": {
+    "dauer": 7000,
+    "zeitachse": {
+     "start": 40000
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "soulless-horror",
+      "beispiel": true,
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "w_boss_1"
+       },
+       {
+        "t": 1000,
+        "ort": "w_boss_2"
+       },
+       {
+        "t": 3000,
+        "ort": "w_boss_3"
+       },
+       {
+        "t": 4000,
+        "ort": "w_boss_4"
+       },
+       {
+        "t": 5000,
+        "ort": "w_boss_5"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "w_g_1"
+       },
+       {
+        "t": 1000,
+        "ort": "w_g_2"
+       },
+       {
+        "t": 2000,
+        "ort": "w_g_3"
+       },
+       {
+        "t": 4000,
+        "ort": "w_g_4"
+       },
+       {
+        "t": 5000,
+        "ort": "w_g_5"
+       },
+       {
+        "t": 6000,
+        "ort": "w_g_6"
+       }
+      ]
+     },
+     {
+      "id": "wurm_1",
+      "art": "add",
+      "text": "Fleischwurm",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wurm_1"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L5",
+      "legende": "Fleischwurm",
+      "silhouette": "wurm"
+     },
+     {
+      "id": "wurm_2",
+      "art": "add",
+      "text": "Fleischwurm",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wurm_2"
+       }
+      ],
+      "legende": "Fleischwurm",
+      "silhouette": "wurm"
+     },
+     {
+      "id": "wurm_3",
+      "art": "add",
+      "text": "Fleischwurm",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wurm_3"
+       }
+      ],
+      "legende": "Fleischwurm",
+      "silhouette": "wurm"
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "w_g_1"
+       },
+       {
+        "t": 1000,
+        "ort": "w_g_2"
+       },
+       {
+        "t": 2000,
+        "ort": "w_g_3"
+       },
+       {
+        "t": 4000,
+        "ort": "w_g_4"
+       },
+       {
+        "t": 5000,
+        "ort": "w_g_5"
+       },
+       {
+        "t": 6000,
+        "ort": "w_g_6"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "wurm_tot",
+      "art": "marke",
+      "symbol": "erledigt",
+      "mechanik": "Spit",
+      "an": "wurm_1",
+      "von": 6400,
+      "beispiel": true,
+      "legende": "Erledigt"
+     }
+    ],
+    "schritte": [
+     {
+      "id": "hin",
+      "t": 0,
+      "ansage": "Wurm am Rand",
+      "text": "Zieh mit der Gruppe zum Fleischwurm und töte ihn nebenbei.",
+      "befehl": "Zieh zum Fleischwurm."
+     },
+     {
+      "id": "beide",
+      "t": 3000,
+      "ansage": "Boss und Wurm treffen",
+      "text": "Triff Boss und Wurm zugleich mit Flächenschaden.",
+      "befehl": "Triff beide mit Flächenschaden.",
+      "bild": 6700
+     }
+    ]
+   }
+  },
+  {
+   "id": "leiste",
+   "name": "Breakbar brechen",
+   "karten": [
+    "CC.SH Fail"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "tank": null
+    },
+    "schritte": [
+     "leiste"
+    ]
+   },
+   "szene": {
+    "dauer": 10300,
+    "zeitachse": {
+     "start": 73241,
+     "raffung": [
+      {
+       "von": 6800,
+       "bis": 8800,
+       "faktor": 0.5
+      }
+     ]
+    },
+    "varianten": [
+     {
+      "id": "richtig",
+      "art": "richtig",
+      "name": "gebrochen"
+     },
+     {
+      "id": "falsch",
+      "art": "falsch",
+      "name": "nicht gebrochen"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "soulless-horror",
+      "beispiel": true,
+      "quelle": "L5",
+      "blick": -139,
+      "nur_in": [
+       "richtig"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "hd_boss"
+       }
+      ],
+      "breakbar": {
+       "von": 0,
+       "bis": 4085,
+       "beleg": {
+        "quelle": "L5",
+        "satz": "Beispiel-Log: Howling Death ab 73,2 s, gebrochen nach 4,1 s (eigene 4,1 bis 4,9 s)."
+       }
+      }
+     },
+     {
+      "id": "boss_voll",
+      "art": "boss",
+      "marke": "soulless-horror",
+      "beispiel": true,
+      "quelle": "L5",
+      "blick": -139,
+      "nur_in": [
+       "falsch"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "hd_boss"
+       }
+      ],
+      "breakbar": {
+       "von": 0,
+       "bis": 6800,
+       "ende": 1,
+       "beleg": {
+        "quelle": "Q4",
+        "satz": "Elite Insights wertet den Kanal ab 6,8 s als Fehlschlag."
+       }
+      }
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "hd_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "hd_du"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "furcht_du",
+      "art": "marke",
+      "symbol": "furcht",
+      "legende": "Furcht",
+      "mechanik": "CC.SH Fail",
+      "an": "du",
+      "von": 6800,
+      "beispiel": true,
+      "nur_in": [
+       "falsch"
+      ],
+      "bis": 8800
+     },
+     {
+      "id": "furcht_gruppe",
+      "art": "marke",
+      "symbol": "furcht",
+      "legende": "Furcht",
+      "mechanik": "CC.SH Fail",
+      "an": "gruppe",
+      "von": 6800,
+      "beispiel": true,
+      "nur_in": [
+       "falsch"
+      ],
+      "bis": 8800
+     },
+     {
+      "id": "tot_du",
+      "art": "marke",
+      "symbol": "tot",
+      "legende": "Tot",
+      "mechanik": "CC.SH Fail",
+      "an": "du",
+      "von": 8800,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "Q5",
+       "satz": "Ohne gebrochene Breakbar flieht die Gruppe in Furcht und wird besiegt."
+      },
+      "nur_in": [
+       "falsch"
+      ]
+     },
+     {
+      "id": "tot_gruppe",
+      "art": "marke",
+      "symbol": "tot",
+      "legende": "Tot",
+      "mechanik": "CC.SH Fail",
+      "an": "gruppe",
+      "von": 8800,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "Q5",
+       "satz": "Ohne gebrochene Breakbar flieht die Gruppe in Furcht und wird besiegt."
+      },
+      "nur_in": [
+       "falsch"
+      ]
+     },
+     {
+      "id": "gebrochen",
+      "art": "marke",
+      "symbol": "gebrochen",
+      "mechanik": "CC.SH Fail",
+      "an": "boss",
+      "von": 4100,
+      "beispiel": true,
+      "nur_in": [
+       "richtig"
+      ],
+      "legende": "Breakbar gebrochen"
+     }
+    ],
+    "schritte": [
+     {
+      "id": "cc",
+      "t": 0,
+      "ansage": "Breakbar über dem Boss",
+      "text": "Setz sofort dein ganzes CC auf den Boss.",
+      "bild": 2000,
+      "befehl": "Setz dein ganzes CC ein."
+     },
+     {
+      "id": "gebrochen",
+      "t": 4100,
+      "ansage": "Breakbar gebrochen",
+      "text": "Mach danach wieder normal Schaden.",
+      "nur_in": [
+       "richtig"
+      ],
+      "befehl": "Greif den Boss wieder an."
+     },
+     {
+      "id": "niemand",
+      "t": 4100,
+      "ansage": "Breakbar bleibt voll",
+      "text": "Merk dir: Ohne CC leert sich die Breakbar nicht.",
+      "nur_in": [
+       "falsch"
+      ],
+      "befehl": "Setz sofort dein CC ein."
+     },
+     {
+      "id": "furcht",
+      "t": 6800,
+      "ansage": "Alle bekommen Furcht",
+      "text": "Merk dir: Ohne gebrochene Breakbar bekommen alle Furcht.",
+      "nur_in": [
+       "falsch"
+      ],
+      "befehl": "Brich die Breakbar rechtzeitig.",
+      "bild": 7800
+     },
+     {
+      "id": "tot",
+      "t": 8800,
+      "ansage": "Alle sterben",
+      "text": "Merk dir: Kurz nach der Furcht sterben alle.",
+      "nur_in": [
+       "falsch"
+      ],
+      "befehl": "Brich die Breakbar rechtzeitig.",
+      "bild": 9100
+     }
+    ]
+   }
+  }
+ ],
+ "ohne_szene": []
+}

@@ -1,0 +1,263 @@
+{
+  "_zweck": "Erlaubte Form der Seitendaten, die ein Mitglied in einer Hilfesitzung an den Admin schickt (Spiegelansicht). Der Admin zeichnet damit eine Seite seiner App; was nicht passt, wird nicht gezeichnet. Werte: text, zahl, bool, wert (text, zahl oder bool), jeder darf auch null sein; leer = nur null (Teile, die die App vor dem Senden weglaesst, app.json hilfe.spiegel_ohne). [x] = Liste, {...} = Objekt mit genau diesen Schluesseln (\"*\" = beliebiger Schluessel aus Ziffern), \"@name\" = Teil aus \"teile\". Ein Objekt {\"fehler\": text} passt ueberall, wo ein Objekt oder eine Liste stehen darf (Fehler der Api). Pflege: test_inhalt_jeder_spiegelseite_passt_durch_app_und_server.",
+  "teile": {
+    "kampf": {
+      "id": "zahl", "boss_id": "zahl", "boss_name": "text", "kategorie": "text", "modus": "text",
+      "start_utc": "text", "dauer_ms": "zahl", "spieler_anzahl": "zahl", "healing_daten": "zahl",
+      "erfolg": "bool", "wing": "zahl"
+    },
+    "werte": {
+      "spezialisierung": "text", "gruppe": "zahl", "boss_dps": "zahl", "boss_schaden": "zahl",
+      "squad_anteil": "zahl", "fairer_anteil": "zahl", "quickness": "zahl", "alacrity": "zahl",
+      "gegen_median": "zahl", "median_basis": "zahl",
+      "median_basis_n": "zahl", "rolle": "text", "massstab": "text"
+    },
+    "grenzen": {
+      "median_letzte": "zahl", "trend_ab": "zahl", "vergleich_min": "zahl", "trend_gleich_prozent": "zahl"
+    },
+    "punkt": {"datum": "text", "wert": "zahl", "erfolg": "bool", "zaehlt": "bool", "abschnitt": "zahl"},
+    "trend": {"k": "zahl", "neu": "zahl", "alt": "zahl", "prozent": "zahl", "richtung": "text"},
+    "patch": {"datum": "text", "name": "text", "art": "text"},
+    "reihe": {
+      "punkte": ["@punkt"], "anzahl": "zahl", "letzter": "zahl", "bester": "zahl", "median": "zahl",
+      "band": ["zahl"], "trend": "@trend", "patches": ["@patch"], "bruch": "bool", "massstab": "text"
+    },
+    "k": {"kampf": "@kampf", "werte": "@werte", "verlauf": "@reihe", "grenzen": "@grenzen"},
+    "zeile": {
+      "id": "zahl", "boss_id": "zahl", "boss_name": "text", "modus": "text", "erfolg": "bool",
+      "start_utc": "text", "dauer_ms": "zahl", "spezialisierung": "text", "boss_dps": "zahl",
+      "gegen_median": "zahl", "massstab": "text"
+    },
+    "status": {
+      "wartend": "zahl", "laeuft": "zahl", "fertig": "zahl", "abgelehnt": "zahl", "fehler": "zahl",
+      "neuester_kampf_id": "zahl", "hinweis": "text", "erledigt": "zahl", "gesamt": "zahl",
+      "aufbereiten": {"offen": "zahl", "erledigt": "zahl", "gesamt": "zahl", "pause": "bool", "minuten": "zahl"}
+    },
+    "guide_ziel": {
+      "slug": "text", "modus": "text", "rolle": "text", "abschnitt": "text", "schritt": "text", "mechanik": "text"
+    },
+    "note": {
+      "stufe": "text", "wert": "zahl", "ziel": "zahl", "einheit": "text", "vorlaeufig": "bool", "s_ab": "zahl",
+      "hoechst": "zahl"
+    },
+    "satz_werte": {
+      "prozent": "zahl", "spez": "text", "gruppe": "zahl", "wert": "zahl", "ziel": "zahl",
+      "quickness": "zahl", "alacrity": "zahl", "downs": "zahl", "tode": "zahl", "n": "zahl",
+      "gruppe_downs": "zahl", "gruppe_tode": "zahl",
+      "dauer_ms": "zahl", "rest": "zahl", "stufe": "text", "name": "text", "namen": "text", "skill": "text",
+      "ausweichen": "text", "vorlaeufig": "bool"
+    },
+    "satz": {"schluessel": "text", "werte": "@satz_werte"},
+    "bereich": {
+      "bereich": "text", "note": "@note", "satz": "@satz", "abgabe": "@boons", "abdeckung": "@boons",
+      "fehler": [{"ei_name": "text", "n": "zahl", "punkte": "zahl"}]
+    },
+    "boons": {"quickness": "zahl", "alacrity": "zahl"},
+    "ursache": {"art": "text", "ei_name": "text", "skill": "text", "abstand_ms": "zahl"},
+    "punkt_zustand": {"id": "text", "zustand": "text", "bereich": "text"},
+    "episode": {
+      "nr": "zahl", "art": "text", "zeit_ms": "zahl", "ende_ms": "zahl", "ausgang": "text", "ursache": "@ursache",
+      "folgetod": "bool", "folgetod_grund": "text", "aufgabe": "bool", "zaehlt": "bool"
+    },
+    "mechanik": {
+      "ei_name": "text", "art": "text", "episoden": "zahl", "zeiten_ms": ["zahl"], "gruppenthema": "bool",
+      "vorlaeufig": "bool"
+    },
+    "bericht_spieler": {
+      "nr": "zahl", "name": "text", "konto": "text", "ich": "bool", "gruppe": "zahl", "spez": "text",
+      "rolle": "text", "massstab": "text", "boons": "text", "rolle_quelle": "text", "boss_dps": "zahl", "wingman_dps": "zahl",
+      "dps_teile": {"power": "zahl", "condi": "zahl"},
+      "schadensart": "text", "zeit_tot_ms": "zahl", "zeit_down_ms": "zahl", "abgabe": "@boons",
+      "abgabe_bezug": {"quickness": "text", "alacrity": "text"}, "downs": "zahl",
+      "tode": "zahl", "mechaniken": ["@mechanik"], "aufgaben": ["text"], "cc": "zahl", "wiederbelebt": "zahl",
+      "verbrauch": {"essen": "text", "utility": "text"},
+      "noten": {"boons": "@note", "ueberleben": "@note", "mechaniken": "@note"}
+    },
+    "bericht": {
+      "stand": "zahl", "boss_id": "zahl", "modus": "text", "erfolg": "bool", "dauer_ms": "zahl", "phasen_da": "bool",
+      "katalog": "text", "boss_rest": "zahl", "wipe_ab_ms": "zahl",
+      "perspektive": {"quelle": "text", "aufgezeichnet_von_mir": "bool", "auswahl": ["zahl"]},
+      "phasen": [{"name": "text", "start_ms": "zahl", "ende_ms": "zahl", "breakbar": "bool"}],
+      "erreichte_phase": {"name": "text", "nr": "zahl"},
+      "boss_rest_je_ziel": [{"name": "text", "rest": "zahl"}], "boss_leben": [["zahl"]],
+      "wipe_beginn": {"zeit_ms": "zahl", "nr": "zahl", "art": "text", "grund": "text", "ausgefallen": "zahl"},
+      "spieler": ["@bericht_spieler"],
+      "gruppen": [{
+        "gruppe": "zahl", "mitglieder": ["zahl"], "abdeckung": "@boons",
+        "geber": {"quickness": ["zahl"], "alacrity": ["zahl"]}, "noten": {"quickness": "@note", "alacrity": "@note"}
+      }],
+      "episoden": ["@episode"],
+      "breakbar": [{"start_ms": "zahl", "ende_ms": "zahl", "ziele": ["text"], "beitrag": {"*": "zahl"}, "ergebnis": "text"}],
+      "gegner_mechaniken": [{"ei_name": "text", "art": "text", "episoden": "zahl", "zeiten_ms": ["zahl"], "vorlaeufig": "bool"}],
+      "wingman_ziele": ["text"]
+    },
+    "grund": {"art": "text", "wert": "zahl", "vergleich": "zahl", "einheit": "text", "phase": "text"},
+    "skill": {"id": "zahl", "name": "text"},
+    "verlauf_mechanik": {
+      "boss_id": "zahl", "ei_name": "text", "kurz": "text", "original": "text", "vorher": "zahl", "jetzt": "zahl",
+      "n_vorher": "zahl", "n_jetzt": "zahl", "neu": "bool", "guide": "@guide_ziel"
+    }
+  },
+  "seiten": {
+    "start": {
+      "k": "@k", "letzte": ["@zeile"], "status": "@status",
+      "bewertung": {
+        "kampf_id": "zahl", "downs": "zahl", "tode": "zahl",
+        "bereiche": ["@bereich"]
+      },
+      "golem": {"name": "text", "code": "text"}
+    },
+    "kaempfe": {
+      "bosse": {
+        "kategorien": [{
+          "name": "text", "versuche": "zahl",
+          "wings": [{
+            "wing": "zahl",
+            "bosse": [{"boss_id": "zahl", "name": "text", "versuche": "zahl", "kills": "zahl", "letzter": "text", "ergebnisse": ["bool"]}]
+          }]
+        }]
+      },
+      "status": "@status",
+      "probleme": [{"id": "zahl", "datei": "leer", "ordner": "leer", "status": "text", "grund": "text", "versuche": "zahl"}],
+      "wartende": [{"id": "zahl", "ordner": "leer", "zeit": "text", "vorgezogen": "bool"}],
+      "versuche": {"*": {"gesamt": "zahl", "zeilen": ["@zeile"]}},
+      "ansicht": {"kategorie": "text", "nur_kills": "bool", "offen": ["zahl"], "wings_auf": ["text"], "suche": "text", "meldung": "text"}
+    },
+    "kampf": {
+      "kampf": {
+        "id": "zahl", "boss_id": "zahl", "boss_name": "text", "kategorie": "text", "modus": "text",
+        "start_utc": "text", "dauer_ms": "zahl", "spieler_anzahl": "zahl", "healing_daten": "zahl",
+        "erfolg": "bool", "wing": "zahl", "spezialisierung": "text"
+      },
+      "ich_nr": "zahl", "rolle_quelle": "text", "tipps_schaden": "bool", "hinweise_offen": "zahl",
+      "perspektive": {"quelle": "text", "aufgezeichnet_von_mir": "bool", "auswahl": ["zahl"]},
+      "kopf": ["@satz"],
+      "bereiche": ["@bereich"],
+      "vergleich": {
+        "status": "text", "grund": "text", "spez": "text", "art": "text", "bezug_block": "text", "bezug_anders": "bool",
+        "era": "text", "stand": "text",
+        "ich": "zahl", "median": "zahl", "bestwert": "zahl", "note": "@note", "gruende": ["@grund"],
+        "ich_gesamt": "zahl", "grob": "bool", "zu_lange_tot": "bool", "grenzen_dps": [{"stufe": "text", "ab_dps": "zahl"}], "naechste": {"stufe": "text", "fehlt_dps": "zahl"},
+        "top_grund": "text",
+        "top": {"waffen": [["text"]], "skills": ["@skill"]}, "eigene_waffen": [["text"]], "snowcrows": "bool"
+      },
+      "nachladen": {"s": "zahl", "max": "zahl"},
+      "versuch": {"nr": "zahl", "von": "zahl"},
+      "begriffe": [{"wort": "text", "erklaerung": "text"}],
+      "bericht": "@bericht",
+      "namen": [{"ei_name": "text", "name": "text", "kurz": "text", "original": "text", "was": "text", "nur_cm": "bool", "guide": "@guide_ziel"}],
+      "hinweise": [{"art": "text", "schluessel": "text", "werte": "@satz_werte", "zeit_ms": "zahl", "ei_name": "text"}],
+      "ausgeklammert": [{
+        "art": "text", "grund": "text", "folgetod_grund": "text", "episode": "text", "ei_name": "text",
+        "anzahl": "zahl", "zeit_ms": "zahl"
+      }],
+      "tipps": {
+        "status": "text", "grund": "text", "top_grund": "text", "spez": "text", "art": "text", "gruende": ["@grund"],
+        "top": {"waffen": [["text"]], "skills": ["@skill"]}, "eigene_waffen": [["text"]], "snowcrows": "bool"
+      },
+      "phasen": [{"name": "text", "ich": "zahl", "bester": "zahl", "dauer_ms": "zahl", "ziele": ["text"]}],
+      "rotation": "leer", "eroeffnung": "leer", "symbole": "leer"
+    },
+    "verlauf": {
+      "auswahl": {"boss_id": "zahl", "spez": "text", "massstab": "text"},
+      "bosse": [{"boss_id": "zahl", "name": "text", "kategorie": "text", "kaempfe": "zahl", "ohne_rolle": "zahl"}],
+      "spezen": [{"spez": "text", "kaempfe": "zahl", "ohne_rolle": "zahl"}],
+      "rollen": [{"massstab": "text", "kaempfe": "zahl"}],
+      "ohne_rolle": [{
+        "spez": "text", "anzahl": "zahl",
+        "vorschlag": {"massstab": "text", "anzahl": "zahl", "von": "zahl", "anteil": "zahl"}
+      }],
+      "uebungen": "zahl", "mindest": "zahl", "spiegel_punkte": "zahl", "nachladen": "bool",
+      "zaehlung": {"kaempfe": "zahl", "ohne_rolle": "zahl", "gezaehlt": "zahl", "andere_rolle": "zahl", "ohne_bericht": "zahl"},
+      "zeitraum": {"vorher_ab": "text", "jetzt_ab": "text", "ende": "text"},
+      "bereiche": [{
+        "bereich": "text", "art": "text", "besser": "text", "einheit": "text",
+        "stufen": ["zahl"],
+        "punkte": [{"datum": "text", "wert": "zahl", "stufe": "text", "kampf_id": "zahl", "erfolg": "bool", "boss_id": "zahl"}],
+        "monate": [{"monat": "text", "mittel": "zahl", "anzahl": "zahl"}],
+        "vergleich": {
+          "n_vorher": "zahl", "n_jetzt": "zahl", "vorher": "zahl", "jetzt": "zahl", "prozent": "zahl", "richtung": "text",
+          "wertung": "text"
+        },
+        "fehlend": {
+          "ohne_note": "zahl", "ohne_wert": "zahl", "wipe": "zahl", "wingman_aus": "zahl", "laedt": "zahl",
+          "kein_vergleich": "zahl"
+        }
+      }],
+      "kacheln": {
+        "versuche": "zahl", "kills": "zahl", "art": "text", "einheit": "text",
+        "bestwert": {"wert": "zahl", "datum": "text", "kampf_id": "zahl", "boss_id": "zahl"},
+        "letzte": {
+          "jetzt": "zahl", "n_jetzt": "zahl", "n_vorher": "zahl", "soll": "zahl", "vorher": "zahl", "prozent": "zahl",
+          "richtung": "text", "wertung": "text"
+        }
+      },
+      "mechaniken": {
+        "weniger": ["@verlauf_mechanik"], "bleibt": ["@verlauf_mechanik"], "bosse": "zahl", "zu_wenig": "zahl"
+      }
+    },
+    "abend": {
+      "abende": [{"id": "text", "art": "text", "datum": "text", "start_utc": "text", "ende_utc": "text",
+        "auto_ende_utc": "text", "laeuft": "bool", "bosse": ["text"], "versuche": "zahl"}],
+      "id": "text",
+      "abend": {
+        "id": "text", "datum": "text", "ohne_bericht": "zahl", "top_mechaniken": "zahl",
+        "neuester_boss": {"boss_id": "zahl", "modus": "text", "kampf_id": "zahl"},
+        "bosse": [{
+          "boss_id": "zahl", "name": "text", "modus": "text", "katalog": "text", "trend": "text", "trend_grund": "text",
+          "versuche": [{
+            "kampf_id": "zahl", "nr": "zahl", "start_utc": "text", "dauer_ms": "zahl", "erfolg": "bool",
+            "boss_rest": "zahl", "boss_rest_je_ziel": [{"name": "text", "rest": "zahl"}], "fortschritt": "zahl",
+            "phase": {"name": "text", "nr": "zahl"}, "downs": "zahl", "tode": "zahl", "downs_vor_wipe": "zahl",
+            "tode_vor_wipe": "zahl", "fehler": "zahl", "gruppenthemen": "zahl", "gewertet_ms": "zahl",
+            "fehler_je_min": "zahl", "wipe_ab_ms": "zahl", "nach_wipe": "zahl", "aufzeichnungen": "zahl",
+            "erster_tod": {"name": "text", "zeit_ms": "zahl", "ursache": "@ursache", "wertung": "text"},
+            "episoden": [{
+              "nr": "zahl", "art": "text", "zeit_ms": "zahl", "ende_ms": "zahl", "ausgang": "text", "ursache": "@ursache",
+              "folgetod": "bool", "folgetod_grund": "text", "aufgabe": "bool", "zaehlt": "bool", "name": "text"
+            }],
+            "breakbar": [{"start_ms": "zahl", "dauer_ms": "zahl", "ziele": ["text"], "summe": "zahl", "ergebnis": "text"}],
+            "boon_noten": {"*": {"quickness": "text", "alacrity": "text"}},
+            "striche": [{"name": "text", "leben": "zahl"}], "tod_leben": "zahl", "ich_gruppe": "zahl",
+            "phasen": [{"name": "text", "start_ms": "zahl", "ende_ms": "zahl", "breakbar": "bool"}],
+            "boons": {"*": {
+              "quickness": {"wert": "zahl", "stufe": "text", "s_ab": "zahl", "hoechst": "zahl", "vorlaeufig": "bool"},
+              "alacrity": {"wert": "zahl", "stufe": "text", "s_ab": "zahl", "hoechst": "zahl", "vorlaeufig": "bool"}
+            }}
+          }],
+          "reihen": {"tode": ["zahl"], "downs": ["zahl"], "tode_vor_wipe": ["zahl"],
+            "downs_vor_wipe": ["zahl"], "fehler": ["zahl"], "fehler_je_min": ["zahl"], "fortschritt": ["zahl"],
+            "dauer_s": ["zahl"]},
+          "mechaniken": [{
+            "ei_name": "text", "name": "text", "was": "text", "betrifft": "text", "summe": "zahl", "downs": "zahl",
+            "gruppenthema": "bool", "betroffen": "zahl", "je_versuch": ["zahl"], "nach_wipe": "zahl",
+            "versuche_mit": "zahl", "je_versuch_konten": ["zahl"],
+            "je_spieler": [{"name": "text", "konto": "text", "anzahl": "zahl", "versuche_getroffen": "zahl",
+              "je_versuch": ["zahl"], "teilnahme": "zahl"}],
+            "kosten": "zahl", "vorlaeufig": "bool", "guide": "@guide_ziel", "nur_cm": "bool"
+          }],
+          "spieler": [{"name": "text", "namen": "leer", "konto": "text", "gruppe": "zahl", "versuche": "zahl", "ich": "bool"}],
+          "cc": [{"name": "text", "konto": "text", "breakbar": "zahl", "anteil": "zahl"}],
+          "merkzettel": [{
+            "ei_name": "text", "name": "text", "zahl": "zahl", "satz": "text", "ausweichen": "text",
+            "vorlaeufig": "bool", "guide": "@guide_ziel"
+          }]
+        }]
+      }
+    },
+    "einstellungen": {
+      "schalter": {
+        "animationen_reduzieren": "bool", "assistent_fertig": "bool", "tipps_schaden": "bool"
+      },
+      "alte_logs": "text",
+      "ordner": [{"art": "text", "gesetzt": "bool", "gefunden": "bool", "anzahl_logs": "zahl"}],
+      "arcdps": ["@punkt_zustand"]
+    },
+    "einfuehrung": {"schritt": "zahl", "von": "zahl", "punkte": ["@punkt_zustand"]},
+    "guides": {"slug": "text", "rolle": "text", "schritt": "wert", "modus": "text"},
+    "konto": {"status": "text", "verbindung": "bool", "rolle": "text"},
+    "charakter": {}, "builds": {}, "impressum": {}, "datenschutz": {}, "nutzung": {}, "hilfe": {}, "ticket": {}, "admin": {}, "admin_mitglied": {},
+    "admin_meldungen": {},
+    "hilfe_spiegel": {}, "gilde": {}
+  }
+}

@@ -1,0 +1,282 @@
+{
+ "id": "necromancer-reaper-greatsword",
+ "klasse": "Necromancer",
+ "spezialisierung": "Reaper",
+ "anzeige_name": "Greatsword Reaper",
+ "rolle": "power_dps",
+ "nur_bosse": [],
+ "einsteiger": false,
+ "empfohlen": false,
+ "schwierigkeit": 1,
+ "leicht": "wenig_tasten",
+ "chatcode": "[&DQg1KTIlIjabAAAAdgAAAHABAAB1AQAAlQAAAAAAAAAAAAAAAAAAAAAAAAABMgAA]",
+ "build": {
+  "spez": [
+   {
+    "id": 53,
+    "wahl": [
+     1,
+     2,
+     2
+    ],
+    "traits": [
+     914,
+     829,
+     853
+    ]
+   },
+   {
+    "id": 50,
+    "wahl": [
+     1,
+     1,
+     2
+    ],
+    "traits": [
+     875,
+     894,
+     893
+    ]
+   },
+   {
+    "id": 34,
+    "wahl": [
+     2,
+     1,
+     3
+    ],
+    "traits": [
+     2020,
+     1969,
+     2021
+    ]
+   }
+  ],
+  "heal": 10547,
+  "utilities": [
+   10533,
+   10589,
+   10622
+  ],
+  "elite": 10646,
+  "legenden": [],
+  "tiere": [],
+  "waffen": [
+   {
+    "satz": 1,
+    "haupt": "Greatsword",
+    "neben": null
+   }
+  ]
+ },
+ "pflicht": {
+  "traits": [],
+  "skills": [],
+  "waffen": []
+ },
+ "alternativen": {},
+ "ausruestung": {
+  "werte": [
+   {
+    "plaetze": [
+     "Helm",
+     "Ring1"
+    ],
+    "erlaubt": [
+     753
+    ]
+   },
+   {
+    "plaetze": [
+     "Shoulders",
+     "Coat",
+     "Gloves",
+     "Leggings",
+     "Boots",
+     "Backpack",
+     "Amulet",
+     "Accessory1",
+     "Accessory2",
+     "Ring2",
+     "WeaponA1",
+     "WeaponA2",
+     "WeaponB1",
+     "WeaponB2"
+    ],
+    "erlaubt": [
+     1077
+    ]
+   }
+  ],
+  "rune": [
+   74978
+  ],
+  "sigille": [
+   {
+    "satz": 1,
+    "erlaubt": [
+     24615,
+     24618
+    ]
+   }
+  ],
+  "relikt": [
+   104241
+  ],
+  "infusionen": [
+   39620
+  ],
+  "essen": [
+   41569
+  ],
+  "verbrauch": [
+   77569
+  ]
+ },
+ "anzeige": {
+  "item:104241": {
+   "name": "Relikt des Adlers",
+   "icon": "https://render.guildwars2.com/file/DFF4EB43AD0803F60D105658052321A0BE1AF02C/3592832.png"
+  },
+  "item:24615": {
+   "name": "Überlegenes Sigill der Heftigkeit",
+   "icon": "https://render.guildwars2.com/file/D7420E430D002E07382035EF0D0F77370C4EE6B8/220662.png"
+  },
+  "item:24618": {
+   "name": "Überlegenes Sigill der Treffsicherheit",
+   "icon": "https://render.guildwars2.com/file/4B0EFF29FD064E5E93E4F8616BE309A451450AED/220661.png"
+  },
+  "item:39620": {
+   "name": "Mächtige +5 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/1B18A669E1900107755B12ABAA7DD2071E974C53/511835.png"
+  },
+  "item:41569": {
+   "name": "Schüssel mit süßer scharfer Butternusskürbissuppe",
+   "icon": "https://render.guildwars2.com/file/FD0A2497B8C711A73AE9A6020118A895091E68E5/561719.png"
+  },
+  "item:74978": {
+   "name": "Überlegene Rune des Drachenjägers",
+   "icon": "https://render.guildwars2.com/file/E698E699D9A75AC90CA47A3FBA0259216C29041D/1201528.png"
+  },
+  "item:77569": {
+   "name": "Kuchenform mit Früchtekuchen",
+   "icon": "https://render.guildwars2.com/file/0740D7B130A25DC9A1910F4A02B892F53E6B1EDB/1322539.png"
+  },
+  "skill:10533": {
+   "name": "Knochenteufel herbeirufen",
+   "icon": "https://render.guildwars2.com/file/941C6A21F67EAD342859D2783715A10D79D0C236/103802.png"
+  },
+  "skill:10547": {
+   "name": "Blutunhold herbeirufen",
+   "icon": "https://render.guildwars2.com/file/9BB42A45780BC6D0F5F8157BC26A64A3C31DAF02/103088.png"
+  },
+  "skill:10589": {
+   "name": "Schattenunhold herbeirufen",
+   "icon": "https://render.guildwars2.com/file/79FD0497A0BD625E0AD19A3A93C60946CB6C46E1/103819.png"
+  },
+  "skill:10622": {
+   "name": "Siegel der Tücke",
+   "icon": "https://render.guildwars2.com/file/596707B904509879083B6F6697012448A7420A63/58459.png"
+  },
+  "skill:10646": {
+   "name": "Fleisch-Golem herbeirufen",
+   "icon": "https://render.guildwars2.com/file/0C9376D8AC320CB10F43D6F9D37B5458316AC9DF/103840.png"
+  },
+  "spez:34": {
+   "name": "Schnitter",
+   "icon": "https://render.guildwars2.com/file/530A582BD864B73AF5CC6C44F9C61954322D9A15/1012009.png"
+  },
+  "spez:50": {
+   "name": "Seelenernte",
+   "icon": "https://render.guildwars2.com/file/A5A95CB5FADD99F59E07400907F0782B659574A9/1012010.png"
+  },
+  "spez:53": {
+   "name": "Bosheit",
+   "icon": "https://render.guildwars2.com/file/2D34377B04051FFDCDB553C7DCDABCD5DFBB68D7/1012011.png"
+  },
+  "trait:1969": {
+   "name": "Seelenfresser",
+   "icon": "https://render.guildwars2.com/file/6237B918FA7042581BF3D8AFB234B93644C8756C/1012573.png"
+  },
+  "trait:2020": {
+   "name": "Kühlende Nova",
+   "icon": "https://render.guildwars2.com/file/BC1757B4EF53B20D64E83AC495B6B2E4505B04F3/1012571.png"
+  },
+  "trait:2021": {
+   "name": "Ansturm des Schnitters",
+   "icon": "https://render.guildwars2.com/file/4676081D0C9BDFE3F25E0BD0C7EFAE0139D89A0B/1012578.png"
+  },
+  "trait:829": {
+   "name": "Boshafte Tapferkeit",
+   "icon": "https://render.guildwars2.com/file/6272F31C9A6D02196C0891040C4A9C0108901BDA/1012598.png"
+  },
+  "trait:853": {
+   "name": "Dem Tode nah",
+   "icon": "https://render.guildwars2.com/file/ADD8DB0EA734C99FE123FF0A513E0D124FD4AC2E/1012601.png"
+  },
+  "trait:875": {
+   "name": "Unnachgiebige Entladung",
+   "icon": "https://render.guildwars2.com/file/C161543798EAA41863E26E3250FD534E4C1E357C/1012582.png"
+  },
+  "trait:893": {
+   "name": "Todeswahrnehmung",
+   "icon": "https://render.guildwars2.com/file/D2360AB8930CAA809136287E6DA03DA37360E1A7/1012589.png"
+  },
+  "trait:894": {
+   "name": "Seelenstacheln",
+   "icon": "https://render.guildwars2.com/file/59A0DA7819F43F1B5E689B14CE0D0ABCC0EF3173/1012585.png"
+  },
+  "trait:914": {
+   "name": "Boshafter Talisman",
+   "icon": "https://render.guildwars2.com/file/4FDFAB1B3BFF06F6044A491B04967C5D03526B0B/1012594.png"
+  },
+  "werte:1077": {
+   "name": "Berserkerhafter",
+   "attribute": [
+    "Power",
+    "Precision",
+    "CritDamage"
+   ]
+  },
+  "werte:753": {
+   "name": "Meuchelnder",
+   "attribute": [
+    "Power",
+    "Precision",
+    "CritDamage"
+   ]
+  }
+ },
+ "texte": {
+  "kurz": "Du machst Power-Schaden mit Großschwert und Schleier und brauchst dafür drei Tasten.",
+  "so_spielst_du": [
+   "Steh dicht am Boss, deine Waffen treffen nur aus der Nähe.",
+   "Setz Waffenfertigkeit 4 ein und geh danach mit F1 in den Schleier.",
+   "Nutz im Schleier dreimal Fertigkeit 2 und einmal 4, dann geh wieder raus.",
+   "Nutz am Großschwert Fertigkeit 2, unter 50 % Boss-Leben ist sie sofort wieder bereit.",
+   "Lass den Auto-Angriff zwischen den Tasten bis zum Ende durchlaufen."
+  ],
+  "ueben": "Üb am Golem, bis du die Tasten nicht mehr suchen musst. Achte dann auf den Boss statt auf deine Leiste."
+ },
+ "links": {
+  "rotation": "https://www.youtube.com/watch?v=Xpj4heqsqsI",
+  "weitere": [
+   "https://en.gw2skills.net/editor/?PSSAElFwoYVsL2IOSXlNbA-DyQYhog8rfHKIhzICJQFKAZen4IhxG4tExyGA-e"
+  ]
+ },
+ "quelle": {
+  "art": "video",
+  "ersteller": "Nick The Infamous",
+  "url": "https://www.youtube.com/watch?v=Xpj4heqsqsI",
+  "abgerufen": "2026-12-23",
+  "stand_quelle": "Video vom 2026-08-01, Build-Link der Videobeschreibung",
+  "lizenz": null
+ },
+ "balance_stand": "2026-07-15",
+ "pruefung": {
+  "datum": "2026-12-23",
+  "status": "quelle_alt",
+  "faktencheck": "faktencheck-builds-li.md#necromancer-reaper-greatsword"
+ },
+ "richtwert": null
+}

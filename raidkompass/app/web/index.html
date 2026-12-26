@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <title>Raidkompass</title>
+  <!-- theme.css und shell.js liefert kern unter /kern/ aus (kern.ui.auslieferung) -->
+  <link rel="stylesheet" href="/kern/theme.css">
+  <link rel="stylesheet" href="coach.css">
+  <link rel="stylesheet" href="hilfe.css">
+  <link rel="stylesheet" href="update.css">
+  <link rel="stylesheet" href="grafik.css">
+  <link rel="stylesheet" href="arena_bild.css">
+  <link rel="stylesheet" href="kampf.css">
+  <link rel="stylesheet" href="abend.css">
+  <link rel="stylesheet" href="termine.css">
+  <link rel="stylesheet" href="fehler_bild.css">
+  <link rel="stylesheet" href="lead_plan.css">
+  <link rel="stylesheet" href="stift.css">
+  <link rel="stylesheet" href="mitschauen.css">
+  <link rel="stylesheet" href="abend_wahl.css">
+  <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="guide_seite.css">
+  <link rel="stylesheet" href="verlauf.css">
+  <link rel="stylesheet" href="charakter.css">
+  <link rel="stylesheet" href="builds.css">
+  <link rel="stylesheet" href="ausruestung_bild.css">
+  <link rel="stylesheet" href="addons.css">
+</head>
+<body>
+  <div class="huelle">
+    <header class="kopf">
+      <!-- Logo aus der Markenvorlage (Grund freigestellt), je Bildschirmdichte eine Groesse -->
+      <img class="marke-logo" src="bilder/logo-34.png" width="34" height="34" alt=""
+           srcset="bilder/logo-34.png 1x, bilder/logo-51.png 1.5x, bilder/logo-68.png 2x, bilder/logo-102.png 3x">
+      <span class="kopf-name" id="marke-name">Raidkompass</span>
+      <span class="sub" id="marke-sub"></span>
+      <div class="rechts"><span class="pill gelb" id="kopf-import" hidden></span></div>
+    </header>
+    <div class="rumpf">
+      <aside class="sidebar">
+        <nav id="navigation"></nav>
+        <div class="sidebar-fuss" id="sidebar-fuss"></div>
+        <!-- Nur in der eingeklappten Leiste (kern, body.nav-zu): oeffnet die drei Links daneben (coach.js) -->
+        <button class="nav-umschalter sidebar-recht" id="sidebar-recht" type="button" aria-expanded="false"
+                aria-controls="sidebar-links">§</button>
+        <div class="sidebar-links" id="sidebar-links">
+          <button class="sidebar-link" id="sidebar-datenschutz" type="button"></button>
+          <button class="sidebar-link" id="sidebar-impressum" type="button"></button>
+          <button class="sidebar-link" id="sidebar-nutzung" type="button"></button>
+        </div>
+      </aside>
+      <main class="inhalt" id="inhalt"></main>
+    </div>
+  </div>
+
+  <script src="/kern/shell.js"></script>
+  <script src="teile/dom.js"></script>
+  <script src="teile/darstellung.js"></script>
+  <script src="teile/grafik.js"></script>
+  <script src="teile/kampf_kopf.js"></script>
+  <script src="teile/abend_leisten.js"></script>
+  <script src="teile/fehler_bild.js"></script>
+  <script src="teile/abend_lage.js"></script>
+  <script src="teile/abend_steuer.js"></script>
+  <script src="teile/arena_grund.js"></script>
+  <script src="teile/arena_teile.js"></script>
+  <script src="teile/szene_zeit.js"></script>
+  <script src="teile/gelaende.js"></script>
+  <script src="teile/szene_player.js"></script>
+  <script src="teile/mitschauen.js"></script>
+  <script src="teile/plan_zeichnung.js"></script>
+  <script src="teile/stift.js"></script>
+  <script src="teile/lead_plan.js"></script>
+  <script src="teile/abend_wahl.js"></script>
+  <script src="teile/termin_teile.js"></script>
+  <script src="teile/termine_verwalten.js"></script>
+  <script src="teile/datenschutz.js"></script>
+  <script src="teile/sprachwahl.js"></script>
+  <script src="teile/datenschutz_kurz.js"></script>
+  <script src="teile/bedingungen.js"></script>
+  <script src="teile/freiwillig_neu.js"></script>
+  <script src="teile/vereinbarung.js"></script>
+  <script src="teile/mitglied.js"></script>
+  <script src="teile/ohne_gilde.js"></script>
+  <script src="teile/arcdps.js"></script>
+  <script src="teile/boonliste.js"></script>
+  <script src="teile/geld.js"></script>
+  <script src="teile/anleitung.js"></script>
+  <script src="teile/symbol_nachladen.js"></script>
+  <script src="teile/arenanet.js"></script>
+  <script src="teile/ausruestung_bild.js"></script>
+  <script src="teile/charakter_rechte.js"></script>
+  <script src="teile/charakter_ausruestung.js"></script>
+  <script src="teile/charakter_fraktale.js"></script>
+  <script src="teile/charakter_woche.js"></script>
+  <script src="teile/charakter_wahl.js"></script>
+  <script src="teile/build_bild.js"></script>
+  <script src="teile/build_abgleich.js"></script>
+  <script src="teile/build_ueben.js"></script>
+  <!-- Die Reihenfolge der Seiten hier ist die der Reiter und ihrer Tastenziffern (kern: App.seite): vorbereiten, spielen, auswerten, dann Persoenliches, ganz unten Admin. Unterseiten (menue: false) stehen hinter ihrer Hauptseite. -->
+  <script src="seiten/start.js"></script>
+  <script src="teile/guide_editor.js"></script>
+  <script src="seiten/guide_szenen.js"></script>
+  <script src="seiten/guide.js"></script>
+  <script src="seiten/builds.js"></script>
+  <script src="seiten/charakter.js"></script>
+  <script src="seiten/termine.js"></script>
+  <script src="seiten/abend.js"></script>
+  <script src="seiten/kaempfe.js"></script>
+  <script src="seiten/kampf.js"></script>
+  <script src="seiten/verlauf.js"></script>
+  <script src="seiten/addons.js"></script>
+  <script src="seiten/einstellungen.js"></script>
+  <script src="seiten/konto.js"></script>
+  <script src="seiten/gilde.js"></script>
+  <script src="seiten/admin.js"></script>
+  <script src="seiten/meldungen.js"></script>
+  <script src="seiten/hilfe.js"></script>
+  <script src="seiten/hilfe_spiegel.js"></script>
+  <script src="hilfe.js"></script>
+  <script src="assistent.js"></script>
+  <script src="update.js"></script>
+  <script src="teile/glocke.js"></script>
+  <script src="teile/rechte.js"></script>
+  <script src="teile/zugang.js"></script>
+  <script src="coach.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+{
+ "_zweck": "Vereinbarung mit den Verwaltern einer Gilde. Die Version wird bei der Zustimmung gespeichert; inhaltliche Aenderungen brauchen eine neue. Platzhalter: {server}, {name}, {verantwortlicher}, {datenschutz}.",
+ "version": 7,
+ "_neu": "Was sich gegenueber der vorigen Fassung aendert, kurz fuer den Schritt in der App (hoechstens 3 Saetze je Punkt, je Satzteil hoechstens 12 Woerter). Bei jeder neuen Version neu schreiben.",
+ "neu": [
+  "Der Betreiber darf eure Gilde auch pausieren, wenn Daten in Gefahr sind oder ein Gesetz es verlangt. Bei einem Verstoß habt ihr meist 14 Tage, um ihn abzustellen.",
+  "Ihr könnt jederzeit aufhören: Ein Discord-Admin schreibt dem Betreiber oder entfernt den Bot.",
+  "Der angeheftete Hinweis ist neu, heftet ihn bitte neu an. Künftig gilt das immer, wenn sich Text oder Verwalter ändern.",
+  "Neu sind auch Regeln zu Haftung, Recht und Nachrichten an die Gilde.",
+  "Weiter gilt: Zeichnungen zählen wie Notizen. Verwalter und Raid-Leads leben in EU, EWR oder Schweiz. Entfernt ihr den Bot, löscht ihr seine Posts selbst."
+ ],
+ "raidlead_regeln": {
+  "_zweck": "Regeln fuer Raid-Leads (Klick vor der ersten Frage); eigene Version, gespeichert in mitgliedschaften.regeln_version.",
+  "version": 2,
+  "titel": "Regeln für Raid-Leads",
+  "punkte": [
+   "Fragen an die Raid-Leads sind vertraulich. Nutze sie nur, um zu helfen.",
+   "Gib nichts weiter, auch keine Screenshots.",
+   "Die Fragenden sehen, dass du ihre Frage gelesen hast.",
+   "Du lebst in der EU, in Norwegen, Island, Liechtenstein oder der Schweiz. Ziehst du weg, gib das Amt in der App ab."
+  ]
+ },
+ "titel": "Vereinbarung zwischen Raidkompass und eurer Gilde",
+ "einleitung": "Zwischen {verantwortlicher}, Betreiber von Raidkompass (Anschrift im Impressum), und der Gilde auf dem Discord-Server \"{server}\". Für die Gilde stimmt {name} zu, Besitzer oder Administrator des Servers, und versichert, dass er das für die Gilde tun darf. Der Gilden-Verwalter nimmt die Vereinbarung bei seiner Benennung an und verpflichtet sich selbst auf Teil C. Spätere Fassungen nimmt ein Verwalter für die Gilde an.",
+ "abschnitte": [
+  {
+   "titel": "Teil A: Wer entscheidet was",
+   "punkte": [
+    "Der Betreiber entscheidet allein über Technik, Konten, Anmeldung, Sicherheit, Speicherfristen, Support und darüber, welche Daten eine Gilde überhaupt sehen kann. Er ist für die Verarbeitung in Raidkompass in jedem Fall verantwortlich.",
+    "Die Gilde entscheidet, wer in Raidkompass zur Gilde gehört und wer Raid-Lead oder Verwalter ist, also wer Fragen an die Raid-Leads liest. Das umfasst auch, dass Raidkompass Austritte und Discord-Rollen vom Server übernimmt.",
+    "Soweit die Datenschutz-Grundverordnung für die Gilde gilt, sind Betreiber und Gilde gemeinsam verantwortlich (Art. 26 DSGVO) für: Zugang und Rollen, Fragen an die Raid-Leads, Raid-Abende mit Notizen und Zeichnungen an die Gruppe und „Gruppe schaut mit“, Raid-Termine (auch Anmeldungen im Discord ohne Raidkompass) und Meldungen zu Notizen, Zeichnungen und Fragen. Gilt sie für die Gilde nicht, weil deren Handeln rein privat ist, bleibt der Betreiber allein verantwortlich; die Pflichten in Teil B und C gelten dann als Regeln für die Nutzung von Raidkompass.",
+    "Was die Gilde außerhalb von Raidkompass mit Informationen macht, verantwortet sie allein.",
+    "Für den Inhalt ihrer Texte und Zeichnungen in Raidkompass (Notizen, Zeichnungen, Fragen, Antworten, Nachrichten, Raid-Termine) ist jede Person selbst verantwortlich, wie es die Nutzungsbedingungen sagen. Das ändert nichts daran, wer was entscheidet und wer wofür verantwortlich ist (Teil A), und nichts an euren Pflichten aus Teil B und C."
+   ]
+  },
+  {
+   "titel": "Teil B: Pflichten der Gilde",
+   "punkte": [
+    "Daten aus Raidkompass nur für Gildenzwecke nutzen: Raids planen, Fragen beantworten, Zugang verwalten.",
+    "Fragen an die Raid-Leads vertraulich behandeln: nicht weitergeben, keine Screenshots oder Kopien außerhalb von Raidkompass, außer der Fragende ist einverstanden.",
+    "Raid-Lead oder Verwalter wird nur, wer die Aufgabe hat. Rollen werden entzogen, sobald jemand die Aufgabe abgibt.",
+    "Verwalter und Raid-Leads leben in der EU, in Norwegen, Island, Liechtenstein oder der Schweiz. Das gilt, solange die Gilde Raidkompass nutzt. Raid-Leads bestätigen es selbst in der App. Zieht jemand weg oder soll jemand von außerhalb die Aufgabe bekommen, gibt die Gilde ihm die Rolle nicht oder nimmt sie zurück.",
+    "Austritte nicht umgehen: keine geteilten Konten, keine Daten ausgetretener Mitglieder weiterreichen.",
+    "Nichts erfragen, was nicht zum Spiel gehört (zum Beispiel Gesundheit, echte Namen, Adressen).",
+    "Raid-Termine nur für Raids und Treffen der Gilde anlegen. Ihre Posts lenkt ein Verwalter in einen Kanal der Gilde; dort stehen Name und Wahl der Angemeldeten, auch von Spielern ohne Raidkompass.",
+    "Notizen und Zeichnungen an die Gruppe sachlich halten: keine Namen anderer Spieler, nichts Beleidigendes, nichts Rechtswidriges und nichts, was die Nutzungsbedingungen sonst verbieten (Hetze, NS-Verherrlichung, verbotene Symbole). Dasselbe gilt für Nachrichten an die Gilde und für Raid-Termine; Namen stehen dort nur, wo es nötig ist.",
+    "Gemeldete Notizen, Zeichnungen und gemeldete Fragen oder Antworten an die Raid-Leads zügig und sachlich prüfen, bei einem Verstoß entfernen und die Entscheidung begründen. Ein Verstoß ist, was beleidigend oder rechtswidrig ist oder gegen die Nutzungsbedingungen verstößt, ebenso Notizen und Zeichnungen mit Namen anderer Spieler. Im Zweifel offen lassen; dann entscheidet der Betreiber. Er kann auch entfernen, was die Gilde stehen lässt. Nicht versuchen herauszufinden, wer gemeldet hat.",
+    "Anfragen von Mitgliedern zu ihren Daten innerhalb von 7 Tagen an den Betreiber weiterleiten, zum Beispiel Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch oder Beschwerde.",
+    "Einen möglichen Vorfall (zum Beispiel gehacktes Discord-Konto eines Verwalters oder Raid-Leads, geteilter Screenshot) sofort, spätestens nach 24 Stunden, dem Betreiber melden.",
+    "Den Hinweis \"Raidkompass auf diesem Server\" (Text vom Betreiber) in einem Kanal anheften, den alle Mitglieder sehen. Ändert sich der Text oder ein Verwalter, ersetzt die Gilde ihn innerhalb von 14 Tagen.",
+    "Meldungen des Bots nur in einen Kanal lenken, den nur Verwalter und Raid-Leads sehen.",
+    "Entfernt die Gilde den Bot oder nimmt ihm einen Kanal, löscht sie seine Posts dort selbst, vor allem Termin-Posts mit Namen."
+   ]
+  },
+  {
+   "titel": "Teil C: Pflichten des Gilden-Verwalters",
+   "punkte": [
+    "Er hält sich an Teil B (Pflichten der Gilde) und achtet darauf, dass Raid-Leads es auch tun.",
+    "Er schaltet nur Personen frei, die zur Gilde gehören.",
+    "Er prüft Meldungen seiner Gilde nach den Regeln in Teil B. Über Meldungen zu seinen eigenen Notizen und Zeichnungen entscheidet der Betreiber.",
+    "Verlässt er die Gilde oder gibt die Aufgabe ab, endet seine Rolle; ein Discord-Admin oder der Betreiber bestimmt einen neuen."
+   ]
+  },
+  {
+   "titel": "Teil D: Pflichten des Betreibers",
+   "punkte": [
+    "Raidkompass sicher betreiben und Gilden strikt trennen: keine Gilde sieht Daten einer anderen.",
+    "Mitglieder informieren (Datenschutzhinweis mit Abschnitt \"Gilden\" und dem Wesentlichen dieser Vereinbarung).",
+    "Rechte der Mitglieder erfüllen: Auskunft, Export, Berichtigung, Löschung, Einschränkung, Widerspruch.",
+    "Ein Meldeverfahren für Notizen, Zeichnungen und Fragen an die Raid-Leads bereitstellen. Gemeldetes sieht der Betreiber mit dem Namen der meldenden Person, die Gilde ohne. Eine Meldung zeigt ihm nur das gemeldete Stück, nicht den Rest.",
+    "Daten löschen, wenn sie nicht mehr gebraucht werden, besonders nach einem Austritt und wenn die Gilde endet. Aufbewahrt werden nur Nachweise dieser Vereinbarung, so kurz wie möglich.",
+    "Vorfälle (Datenpannen) prüfen und festhalten. Betroffene und betroffene Gilden immer informieren, so schnell es geht, auch wenn das Gesetz das nur bei hohem Risiko verlangt (Art. 34 DSGVO). Wen er nicht direkt erreicht, mit einem öffentlichen Hinweis, an dem man keine Betroffenen erkennt. Discord informieren, wenn Discords Bedingungen es verlangen, ohne Angaben, an denen man Betroffene erkennt (keine Namen, keine Discord-IDs). Der Aufsichtsbehörde meldet er einen Vorfall unverzüglich und möglichst binnen 72 Stunden, außer er führt voraussichtlich zu keinem Risiko (Art. 33 DSGVO). Die 72 Stunden rechnet er vorsichtshalber ab dem früheren Zeitpunkt: wann er oder die Gilde davon erfahren hat. Diese Pflichten übernimmt der Betreiber auch für die Gilde.",
+    "Änderungen dieser Vereinbarung vorher in der App ankündigen. Neue Gilden nehmen die geltende Fassung bei der Anmeldung an. In bestehenden Gilden gilt eine neue Fassung, sobald ein Verwalter sie für die Gilde annimmt; bis dahin hat er keine Verwalter-Funktionen. Nimmt eure Gilde eine neue Fassung nicht innerhalb von 30 Tagen an, pausieren die Gildenfunktionen bis zur Annahme.",
+    "Eine Gilde nur pausieren oder beenden, wenn sie gegen diese Vereinbarung verstößt, und dabei den Grund nennen. Vorher bekommt sie 14 Tage, um den Verstoß abzustellen; bei einem schweren Verstoß geht es sofort. Ohne Verstoß pausiert eine Gilde nur in vier Fällen: Sie nimmt eine neue Fassung nicht rechtzeitig an (D7), der Bot ist entfernt (F1), Daten sind in Gefahr, oder ein Gesetz oder eine Behörde verlangt es. Die Pause endet, sobald der Grund weg ist.",
+    "Stellt er Raidkompass ein, kündigt er das 30 Tage vorher an. Kürzer geht es nur, wenn ein Gesetz, eine Behörde, ArenaNet oder Discord es verlangt oder Daten in Gefahr sind.",
+    "Sich um die Dienstleister kümmern, etwa den Server, und die Verträge dafür schließen. Er prüft, ob eine Folgenabschätzung nötig ist, und achtet auf die Regeln für Daten außerhalb der EU. Fragt eine Aufsichtsbehörde, antwortet er, auch für die Gilde; die Gilde hilft dabei."
+   ]
+  },
+  {
+   "titel": "Teil E: Anlaufstelle",
+   "punkte": [
+    "Für alle Fragen zum Datenschutz ist der Betreiber zuständig (Support in der App oder E-Mail aus dem Impressum). Mitglieder können sich auch an die Gilde wenden; die Gilde leitet weiter."
+   ]
+  },
+  {
+   "titel": "Teil F: Ende",
+   "punkte": [
+    "Die Gilde kann jederzeit aufhören, ohne Grund: Ein Discord-Admin schreibt dem Betreiber, dann beendet er sie spätestens nach 7 Tagen. Oder er entfernt den Bot, dann endet die Gilde nach 30 Tagen Pause. Sie endet auch, wenn der Betreiber sie nach Teil D beendet. Dann löscht Raidkompass alle Daten der Gilde bis auf die Nachweise nach D5.",
+    "Verbindlich ist die deutsche Fassung dieser Vereinbarung. Übersetzungen sollen dasselbe sagen und dienen dem Verständnis.",
+    "Untereinander haften Betreiber und Gilde so, wie es die Nutzungsbedingungen unter „Ohne Gewähr“ sagen. Rechte der Mitglieder ändert das nicht, auch nicht auf Schadenersatz nach der DSGVO. Es gilt deutsches Recht."
+   ]
+  }
+ ],
+ "serverhinweis": "Raidkompass auf diesem Server. Diese Gilde nutzt Raidkompass (Betreiber: {verantwortlicher}, Kontakt und Datenschutzhinweis: {datenschutz}). Mitverantwortlich für eure Gilde: {gilde}, Kontakt: die Verwalter, zurzeit {verwalter}. Dafür ist der Raidkompass-Bot hier. Discord schickt ihm Nachrichten über alle Mitglieder dieses Servers, zum Beispiel wer den Server verlässt oder welche Rollen jemand hat. Der Bot prüft darin nur, ob es um ein Raidkompass-Konto geht, und speichert sonst nichts: keine Namen, keine Mitgliederlisten. Zweck: Der Zugang zu Raidkompass endet, wenn jemand die Gilde verlässt. Raid-Termine postet der Bot in einen Kanal dieses Servers; wer den Kanal sieht, sieht Name und Wahl der Angemeldeten. Meldest du dich dort mit den Knöpfen an, auch ohne Raidkompass, speichert Raidkompass deine Discord-ID, deinen Discord-Namen und deine Wahl, bis 14 Tage nach Beginn des Termins. Mit „Meine Daten löschen“ löscht der Server deine Einträge sofort, und der Bot nimmt deinen Namen aus seinen Posts. Verliert der Bot den Kanal oder entfernt die Gilde ihn, kann er seine Posts nicht mehr ändern oder löschen; dann löscht die Gilde sie. Grundlage: berechtigtes Interesse (Art. 6 Abs. 1 f DSGVO), mit Raidkompass-Konto der Nutzungsvertrag (lit. b). Du hast die Rechte aus Art. 15 bis 21 DSGVO, darunter Widerspruch, und kannst dich bei einer Datenschutzaufsicht beschweren."
+}

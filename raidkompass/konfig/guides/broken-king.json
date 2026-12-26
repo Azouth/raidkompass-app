@@ -1,0 +1,2781 @@
+{
+ "stand": 7,
+ "slug": "broken-king",
+ "trigger_ids": [
+  19691
+ ],
+ "nr": 3,
+ "sicherheit": "entwurf",
+ "pruefung": {
+  "mess": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "sicht": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "fakten": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  }
+ },
+ "einleitung": "Du stehst hinter einer Eisstatue und fängst Greens.",
+ "spielbuild": {
+  "build": 210914,
+  "datum": "2026-12-07",
+  "quelle": "Q6",
+  "hinweis": "Gruppenort aus 3 eigenen Logs (Spielstand 197490), Boss-Ort aus allen 4 Logs; der neueste Spielstand ist der des Top-Logs."
+ },
+ "quellen": {
+  "Q1": {
+   "titel": "Snow Crows: Statues of Grenth",
+   "url": "https://snowcrows.com/guides/raids/hall-of-chains/statues-of-grenth",
+   "datum": "2023-08-24",
+   "abruf": "2026-12-13"
+  },
+  "Q2": {
+   "titel": "Hardstuck: Statues of Grenth",
+   "url": "https://hardstuck.gg/gw2/guides/w5-hall-of-chains/statues-of-grenth/",
+   "abruf": "2026-12-13"
+  },
+  "Q3": {
+   "titel": "GuildJen: Hall of Chains (Wing 5) Raid Guide",
+   "url": "https://guildjen.com/hall-of-chains-wing-5-raid-guide/",
+   "datum": "2025-08-24",
+   "abruf": "2026-12-13"
+  },
+  "Q4": {
+   "titel": "Elite Insights: StatueOfIce.cs (Radien, Kegel, Risse)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidWings/W5/Bosses/StatueOfIce.cs",
+   "abruf": "2026-12-12"
+  },
+  "Q5": {
+   "titel": "Guild Wars 2 Wiki: Broken King",
+   "url": "https://wiki.guildwars2.com/wiki/Broken_King",
+   "abruf": "2026-12-12"
+  },
+  "Q6": {
+   "titel": "dps.report: Top-Log 2:47 (49 Greens, Boss steht still)",
+   "url": "https://dps.report (Log ohne Link)",
+   "datum": "2026-12-07",
+   "abruf": "2026-12-12"
+  },
+  "Q7": {
+   "titel": "Tenth Tenet: Statues of Limitation Achievement (Video)",
+   "url": "https://www.youtube.com/watch?v=k_oBb08eYqs",
+   "datum": "2026-07-15",
+   "abruf": "2026-12-13"
+  },
+  "Q8": {
+   "titel": "Wingman: Kampfzeiten (Median und Bestzeit)",
+   "url": "https://gw2wingman.nevermindcreations.de/",
+   "abruf": "2026-12-12"
+  },
+  "Q9": {
+   "titel": "Silhouette Gaming: Wing 5 erklärt (Video)",
+   "url": "https://www.youtube.com/watch?v=ktYU6ljhnyc",
+   "datum": "2025-10-24",
+   "abruf": "2026-12-13"
+  },
+  "L1": {
+   "titel": "Messung Broken King: 3 eigene Logs, 1 Top-Log (Median)",
+   "log": "guide-messung/broken-king.json",
+   "modus": "normal",
+   "abruf": "2026-12-13"
+  },
+  "L2": {
+   "titel": "Eigene Logs: 3 Kämpfe, 97 Greens gezählt",
+   "log": "logs/arena-messung/eigene/broken-king (3 EI-Auswertungen, Kopie)",
+   "modus": "normal",
+   "abruf": "2026-12-13"
+  },
+  "Q10": {
+   "titel": "Elite Insights: Kartenbild Broken King (nur Lage abgelesen)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/ParserHelpers/Images/LogImages.cs",
+   "abruf": "2026-12-17"
+  },
+  "L3": {
+   "titel": "Messung Szenen: 2 Replays",
+   "log": "guide-messung/broken-king-szenen.json",
+   "modus": "normal",
+   "abruf": "2026-12-20"
+  }
+ },
+ "begriffe": [
+  {
+   "wort": "Frozen Wind",
+   "erklaerung": "Ein Kreis um dich, ein Stack für jeden gefangenen Green. Er hält etwa 45 Sekunden. Beim vierten Stack frierst du ein."
+  },
+  {
+   "wort": "Eisriss",
+   "erklaerung": "Erst blitzt ein Kreis am Boden auf, dann bleibt dort ein schmaler Streifen etwa 30 Sekunden liegen. Wer darin steht, nimmt Schaden: geh heraus."
+  },
+  {
+   "wort": "Kegel",
+   "erklaerung": "Ein keilförmiger Bereich am Boden vor dem König. Kurz darauf schlägt er hinein: steh nie davor."
+  },
+  {
+   "wort": "Boon-Strip",
+   "erklaerung": "Dem Boss seine Boons wegnehmen, hier vor allem Fury (Wut) und Might (Macht)."
+  },
+  {
+   "wort": "Jackal Portal",
+   "erklaerung": "Ein Portal am Rand der Plattform, so nennt es Snow Crows. Im Spiel ist es ein Sand Portal. In der Nähe steht der Tank."
+  },
+  {
+   "wort": "Green",
+   "erklaerung": "Ein grüner Kreis, über dem ein Eisbrocken sinkt, während sich die Füllung leert. Steh drin, wenn er landet, sonst trifft er alle schwer. Überlappen sich Greens, stell dich in die Überlappung."
+  },
+  {
+   "wort": "Gruppe beim König",
+   "erklaerung": "Alle ohne Sonderaufgabe, hinter dem König, gegenüber vom Tank."
+  },
+  {
+   "wort": "Dreieck",
+   "erklaerung": "Eine orange Fläche am Boden in Dreiecksform. Sie explodiert in Frost: geh heraus."
+  }
+ ],
+ "arena": {
+  "gelaende": {"art": "prozedural", "stil": "eis", "umgebung": "abgrund"},
+  "rechteck": [
+   2500,
+   6400,
+   6650,
+   9500
+  ],
+  "drehung": 0,
+  "r": 1700,
+  "r_quelle": "L1",
+  "legende": "Norden ist oben, ihr klettert unten über die Klippen herauf. Der König steht in der Mitte und schaut nach oben zum Tank. Die Gruppe steht unten, hinter ihm.",
+  "formen": [
+   {
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": 2550,
+      "y": 8730
+     },
+     {
+      "x": 2580,
+      "y": 7830
+     },
+     {
+      "x": 3250,
+      "y": 6900
+     },
+     {
+      "x": 3810,
+      "y": 6960
+     },
+     {
+      "x": 4320,
+      "y": 6600
+     },
+     {
+      "x": 4570,
+      "y": 6590
+     },
+     {
+      "x": 5080,
+      "y": 6700
+     },
+     {
+      "x": 5030,
+      "y": 6840
+     },
+     {
+      "x": 5240,
+      "y": 7030
+     },
+     {
+      "x": 5590,
+      "y": 6970
+     },
+     {
+      "x": 5740,
+      "y": 7090
+     },
+     {
+      "x": 6130,
+      "y": 7100
+     },
+     {
+      "x": 6530,
+      "y": 7660
+     },
+     {
+      "x": 6570,
+      "y": 7870
+     },
+     {
+      "x": 6090,
+      "y": 8920
+     },
+     {
+      "x": 5020,
+      "y": 9430
+     },
+     {
+      "x": 3410,
+      "y": 9400
+     }
+    ],
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "kante",
+    "quelle": "Q10",
+    "material": "eis"
+   }
+  ],
+  "orte": {
+   "mitte": {
+    "x": 4648,
+    "y": 8074,
+    "quelle": "L1",
+    "messung": "normal/alle/boss_start/Broken King"
+   },
+   "gruppe": {
+    "x": 4708,
+    "y": 7937,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 75 %/gruppe"
+   },
+   "gruppe_ende": {
+    "winkel": 285,
+    "anteil": 0.106,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "tank": {
+    "winkel": 90,
+    "anteil": 0.188,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "aufstieg": {
+    "x": 5200,
+    "y": 7000,
+    "quelle": "Q10"
+   },
+   "k_boss": {
+    "x": 4648,
+    "y": 8074,
+    "quelle": "L3",
+    "messung": "kegel/orte/k_boss"
+   },
+   "k_tank": {
+    "x": 4452,
+    "y": 8738,
+    "quelle": "L3",
+    "messung": "kegel/orte/k_tank"
+   },
+   "k_gruppe_1": {
+    "x": 4498,
+    "y": 7812,
+    "quelle": "L3",
+    "messung": "kegel/orte/k_gruppe_1"
+   },
+   "k_gruppe_2": {
+    "x": 4469,
+    "y": 7786,
+    "quelle": "L3",
+    "messung": "kegel/orte/k_gruppe_2"
+   },
+   "k_gruppe_3": {
+    "x": 4426,
+    "y": 7689,
+    "quelle": "L3",
+    "messung": "kegel/orte/k_gruppe_3"
+   },
+   "k_gruppe_4": {
+    "x": 4309,
+    "y": 7626,
+    "quelle": "L3",
+    "messung": "kegel/orte/k_gruppe_4"
+   },
+   "g_green_1": {
+    "x": 5060,
+    "y": 7400,
+    "quelle": "L3",
+    "messung": "greens/orte/g_green_1"
+   },
+   "g_green_2": {
+    "x": 4990,
+    "y": 8700,
+    "quelle": "L3",
+    "messung": "greens/orte/g_green_2"
+   },
+   "g_du_1": {
+    "x": 4774,
+    "y": 7609,
+    "quelle": "L3",
+    "messung": "greens/orte/g_du_1"
+   },
+   "g_du_2": {
+    "x": 4710,
+    "y": 7601,
+    "quelle": "L3",
+    "messung": "greens/orte/g_du_2"
+   },
+   "g_du_3": {
+    "x": 4834,
+    "y": 7520,
+    "quelle": "L3",
+    "messung": "greens/orte/g_du_3"
+   },
+   "g_du_4": {
+    "x": 5047,
+    "y": 7410,
+    "quelle": "L3",
+    "messung": "greens/orte/g_du_4"
+   },
+   "g_du_5": {
+    "x": 5039,
+    "y": 7391,
+    "quelle": "L3",
+    "messung": "greens/orte/g_du_5"
+   },
+   "g_mit_1": {
+    "x": 5191,
+    "y": 8474,
+    "quelle": "L3",
+    "messung": "greens/orte/g_mit_1"
+   },
+   "g_mit_2": {
+    "x": 5104,
+    "y": 8654,
+    "quelle": "L3",
+    "messung": "greens/orte/g_mit_2"
+   },
+   "g_mit_3": {
+    "x": 4990,
+    "y": 8720,
+    "quelle": "L3",
+    "messung": "greens/orte/g_mit_3"
+   },
+   "g_mit_4": {
+    "x": 5028,
+    "y": 8699,
+    "quelle": "L3",
+    "messung": "greens/orte/g_mit_4"
+   },
+   "g_gruppe_1": {
+    "x": 4974,
+    "y": 7951,
+    "quelle": "L3",
+    "messung": "greens/orte/g_gruppe_1"
+   },
+   "g_gruppe_2": {
+    "x": 5107,
+    "y": 7945,
+    "quelle": "L3",
+    "messung": "greens/orte/g_gruppe_2"
+   },
+   "g_gruppe_3": {
+    "x": 4976,
+    "y": 7916,
+    "quelle": "L3",
+    "messung": "greens/orte/g_gruppe_3"
+   },
+   "g_gruppe_4": {
+    "x": 4935,
+    "y": 8069,
+    "quelle": "L3",
+    "messung": "greens/orte/g_gruppe_4"
+   },
+   "g_gruppe_5": {
+    "x": 4951,
+    "y": 7853,
+    "quelle": "L3",
+    "messung": "greens/orte/g_gruppe_5"
+   },
+   "g_gruppe_6": {
+    "x": 4960,
+    "y": 7801,
+    "quelle": "L3",
+    "messung": "greens/orte/g_gruppe_6"
+   },
+   "k_vorn": {
+    "x": 4578,
+    "y": 8314,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "rs_riss_1": {
+    "x": 4670,
+    "y": 7980,
+    "quelle": "L3",
+    "messung": "risse/orte/rs_riss_1"
+   },
+   "rs_riss_2": {
+    "x": 4550,
+    "y": 8040,
+    "quelle": "L3",
+    "messung": "risse/orte/rs_riss_2"
+   },
+   "rs_riss_3": {
+    "x": 4580,
+    "y": 8150,
+    "quelle": "L3",
+    "messung": "risse/orte/rs_riss_3"
+   },
+   "rs_riss_4": {
+    "x": 4640,
+    "y": 8170,
+    "quelle": "L3",
+    "messung": "risse/orte/rs_riss_4"
+   },
+   "rs_riss_5": {
+    "x": 4750,
+    "y": 8060,
+    "quelle": "L3",
+    "messung": "risse/orte/rs_riss_5"
+   },
+   "rs_riss_6": {
+    "x": 4700,
+    "y": 7990,
+    "quelle": "L3",
+    "messung": "risse/orte/rs_riss_6"
+   },
+   "rs_riss_7": {
+    "x": 4640,
+    "y": 7800,
+    "quelle": "L3",
+    "messung": "risse/orte/rs_riss_7"
+   },
+   "rs_riss_8": {
+    "x": 4360,
+    "y": 7980,
+    "quelle": "L3",
+    "messung": "risse/orte/rs_riss_8"
+   },
+   "rs_riss_9": {
+    "x": 4420,
+    "y": 8240,
+    "quelle": "L3",
+    "messung": "risse/orte/rs_riss_9"
+   },
+   "rs_riss_10": {
+    "x": 4660,
+    "y": 8370,
+    "quelle": "L3",
+    "messung": "risse/orte/rs_riss_10"
+   },
+   "rs_riss_11": {
+    "x": 4950,
+    "y": 8070,
+    "quelle": "L3",
+    "messung": "risse/orte/rs_riss_11"
+   },
+   "rs_riss_12": {
+    "x": 4830,
+    "y": 7830,
+    "quelle": "L3",
+    "messung": "risse/orte/rs_riss_12"
+   },
+   "rs_riss_13": {
+    "x": 4600,
+    "y": 7610,
+    "quelle": "L3",
+    "messung": "risse/orte/rs_riss_13"
+   },
+   "rs_riss_14": {
+    "x": 4270,
+    "y": 8350,
+    "quelle": "L3",
+    "messung": "risse/orte/rs_riss_14"
+   },
+   "rs_riss_15": {
+    "x": 4170,
+    "y": 7950,
+    "quelle": "L3",
+    "messung": "risse/orte/rs_riss_15"
+   },
+   "rs_riss_16": {
+    "x": 4660,
+    "y": 8560,
+    "quelle": "L3",
+    "messung": "risse/orte/rs_riss_16"
+   },
+   "rs_riss_17": {
+    "x": 3970,
+    "y": 7970,
+    "quelle": "L3",
+    "messung": "risse/orte/rs_riss_17"
+   },
+   "rs_riss_18": {
+    "x": 4000,
+    "y": 7880,
+    "quelle": "L3",
+    "messung": "risse/orte/rs_riss_18"
+   },
+   "rs_riss_19": {
+    "x": 4680,
+    "y": 8740,
+    "quelle": "L3",
+    "messung": "risse/orte/rs_riss_19"
+   },
+   "rs_boss": {
+    "x": 4648,
+    "y": 8074,
+    "quelle": "L3",
+    "messung": "risse/orte/rs_boss"
+   },
+   "rs_du_1": {
+    "x": 4168,
+    "y": 7885,
+    "quelle": "L3",
+    "messung": "risse/orte/rs_du_1"
+   },
+   "rs_du_2": {
+    "x": 4193,
+    "y": 7977,
+    "quelle": "L3",
+    "messung": "risse/orte/rs_du_2"
+   },
+   "rs_du_3": {
+    "x": 4193,
+    "y": 7977,
+    "quelle": "L3",
+    "messung": "risse/orte/rs_du_3"
+   },
+   "rs_du_4": {
+    "x": 4289,
+    "y": 8162,
+    "quelle": "L3",
+    "messung": "risse/orte/rs_du_4"
+   },
+   "rs_du_5": {
+    "x": 4262,
+    "y": 8182,
+    "quelle": "L3",
+    "messung": "risse/orte/rs_du_5"
+   },
+   "rs_du_6": {
+    "x": 4262,
+    "y": 8182,
+    "quelle": "L3",
+    "messung": "risse/orte/rs_du_6"
+   },
+   "u_green_1": {
+    "x": 4300,
+    "y": 8220,
+    "quelle": "L3",
+    "messung": "ueberlappung/orte/u_green_1"
+   },
+   "u_green_2": {
+    "x": 4230,
+    "y": 8170,
+    "quelle": "L3",
+    "messung": "ueberlappung/orte/u_green_2"
+   },
+   "u_boss": {
+    "x": 4648,
+    "y": 8074,
+    "quelle": "L3",
+    "messung": "ueberlappung/orte/u_boss"
+   },
+   "u_du_1": {
+    "x": 4422,
+    "y": 8168,
+    "quelle": "L3",
+    "messung": "ueberlappung/orte/u_du_1"
+   },
+   "u_gruppe_1": {
+    "x": 4602,
+    "y": 8034,
+    "quelle": "L3",
+    "messung": "ueberlappung/orte/u_gruppe_1"
+   },
+   "u_du_2": {
+    "x": 4422,
+    "y": 8168,
+    "quelle": "L3",
+    "messung": "ueberlappung/orte/u_du_2"
+   },
+   "u_gruppe_2": {
+    "x": 4602,
+    "y": 8023,
+    "quelle": "L3",
+    "messung": "ueberlappung/orte/u_gruppe_2"
+   },
+   "u_du_3": {
+    "x": 4259,
+    "y": 8211,
+    "quelle": "L3",
+    "messung": "ueberlappung/orte/u_du_3"
+   },
+   "u_gruppe_3": {
+    "x": 4602,
+    "y": 7983,
+    "quelle": "L3",
+    "messung": "ueberlappung/orte/u_gruppe_3"
+   },
+   "u_du_4": {
+    "x": 4244,
+    "y": 8216,
+    "quelle": "L3",
+    "messung": "ueberlappung/orte/u_du_4"
+   },
+   "u_gruppe_4": {
+    "x": 4582,
+    "y": 7987,
+    "quelle": "L3",
+    "messung": "ueberlappung/orte/u_gruppe_4"
+   },
+   "u_du_5": {
+    "x": 4268,
+    "y": 8178,
+    "quelle": "L3",
+    "messung": "ueberlappung/orte/u_du_5"
+   },
+   "u_gruppe_5": {
+    "x": 4488,
+    "y": 7995,
+    "quelle": "L3",
+    "messung": "ueberlappung/orte/u_gruppe_5"
+   }
+  },
+  "orientierung": {
+   "eingang": {
+    "ort": "aufstieg",
+    "richtung": 300,
+    "text": "Aufstieg über die Klippen",
+    "quelle": "Q1"
+   }
+  }
+ },
+ "rollen": [
+  {
+   "id": "dps",
+   "name": "DPS",
+   "kurz": "Mach Schaden, fang Greens."
+  },
+  {
+   "id": "tank",
+   "name": "Tank",
+   "kurz": "Dreh den König nach oben."
+  },
+  {
+   "id": "heiler",
+   "name": "Heiler",
+   "kurz": "Heil die Gruppe, fang Greens."
+  }
+ ],
+ "modi": {
+  "normal": {
+   "enrage_s": 210,
+   "quelle": "Q5"
+  }
+ },
+ "sonderaufgaben": "Sprich ab, wer welche Seite fängt, und nimm höchstens drei Stacks.",
+ "schritte": [
+  {
+   "id": "kampf",
+   "titel": "Kampf: Greens nehmen, Risse meiden",
+   "hp": "100 bis 2 %",
+   "hp_bereich": [
+    100,
+    2
+   ],
+   "ei_phasen": [],
+   "mechaniken": [
+    "Green",
+    "Glaciate",
+    "Ice Breaker",
+    "Cracks",
+    "Cone AoE",
+    "Cone Shards",
+    "dreiecke",
+    "koenig"
+   ],
+   "was": "Ab 20 Sekunden erscheint je 2 % Leben ein Green, dazu Eisrisse.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh hinter dem König, nie vor ihm. Such dir früh einen Green, tritt kurz vor dem Ablaufen hinein. Nimm höchstens drei Stacks.",
+     "kurz": "Bleib hinter dem König, fang Greens, höchstens drei Stacks.",
+     "objekte": [
+      {
+       "art": "kegel",
+       "mechanik": "Cone AoE",
+       "ort": "mitte",
+       "richtung": 90,
+       "breite": 100,
+       "r": 450,
+       "text": "Kegel: nie davor"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "dreiecke",
+       "punkte": [
+        {
+         "winkel": 150,
+         "anteil": 0.324
+        },
+        {
+         "winkel": 175,
+         "anteil": 0.324
+        },
+        {
+         "winkel": 162,
+         "anteil": 0.424
+        }
+       ],
+       "boden": "warnung",
+       "beispiel": true,
+       "text": "Dreieck: raus"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "dreiecke",
+       "punkte": [
+        {
+         "winkel": 20,
+         "anteil": 0.294
+        },
+        {
+         "winkel": 45,
+         "anteil": 0.294
+        },
+        {
+         "winkel": 32,
+         "anteil": 0.4
+        }
+       ],
+       "boden": "warnung",
+       "beispiel": true
+      },
+      {
+       "art": "boss",
+       "ort": "mitte"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe",
+       "text": "Gruppe",
+       "begriff": "Gruppe beim König"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Green",
+       "ort": {
+        "winkel": 215,
+        "anteil": 0.324
+       },
+       "text": "Green: hineintreten",
+       "boden": "teilen"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Green",
+       "ort": {
+        "winkel": 330,
+        "anteil": 0.353
+       },
+       "text": "Green",
+       "boden": "teilen"
+      },
+      {
+       "art": "strahl",
+       "mechanik": "Cracks",
+       "von": {
+        "winkel": 285,
+        "anteil": 0.235
+       },
+       "nach": {
+        "winkel": 285.0,
+        "anteil": 0.371
+       },
+       "breite": 40,
+       "farbe": "blau",
+       "text": "Eisriss: raus"
+      },
+      {
+       "art": "spieler",
+       "ort": "tank",
+       "text": "Tank",
+       "rang": "neben"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 235,
+        "anteil": 0.265
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Halt den König mit dem Blick nach oben, weg von der Gruppe. Fang auch du Greens auf deiner Seite.",
+     "kurz": "Dreh den König nach oben, fang Greens auf deiner Seite.",
+     "objekte": [
+      {
+       "art": "kegel",
+       "mechanik": "Cone AoE",
+       "ort": "mitte",
+       "richtung": 90,
+       "breite": 100,
+       "r": 450,
+       "text": "Kegel: zeigt zu dir"
+      },
+      {
+       "art": "strahl",
+       "mechanik": "Cracks",
+       "von": {
+        "winkel": 10,
+        "anteil": 0.265
+       },
+       "nach": {
+        "winkel": 356.7,
+        "anteil": 0.378
+       },
+       "breite": 40,
+       "farbe": "blau",
+       "text": "Eisriss: raus"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "dreiecke",
+       "punkte": [
+        {
+         "winkel": 150,
+         "anteil": 0.324
+        },
+        {
+         "winkel": 175,
+         "anteil": 0.324
+        },
+        {
+         "winkel": 162,
+         "anteil": 0.424
+        }
+       ],
+       "boden": "warnung",
+       "beispiel": true,
+       "text": "Dreieck: raus"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "dreiecke",
+       "punkte": [
+        {
+         "winkel": 20,
+         "anteil": 0.294
+        },
+        {
+         "winkel": 45,
+         "anteil": 0.294
+        },
+        {
+         "winkel": 32,
+         "anteil": 0.4
+        }
+       ],
+       "boden": "warnung",
+       "beispiel": true
+      },
+      {
+       "art": "boss",
+       "ort": "mitte"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe",
+       "text": "Gruppe",
+       "begriff": "Gruppe beim König"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Green",
+       "ort": {
+        "winkel": 120,
+        "anteil": 0.353
+       },
+       "text": "Green: deine Seite",
+       "boden": "teilen"
+      },
+      {
+       "art": "du",
+       "ort": "tank"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib hinter dem König bei der Gruppe, heil nach Eisrissen. Fang mit, wenn du weniger als drei Stacks hast.",
+     "kurz": "Heil hinter dem König, fang Greens mit.",
+     "objekte": [
+      {
+       "art": "kegel",
+       "mechanik": "Cone AoE",
+       "ort": "mitte",
+       "richtung": 90,
+       "breite": 100,
+       "r": 450,
+       "text": "Kegel: nie davor"
+      },
+      {
+       "art": "strahl",
+       "mechanik": "Cracks",
+       "von": {
+        "winkel": 240,
+        "anteil": 0.176
+       },
+       "nach": {
+        "winkel": 233.5,
+        "anteil": 0.309
+       },
+       "breite": 40,
+       "farbe": "blau",
+       "text": "Eisriss: raus"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "dreiecke",
+       "punkte": [
+        {
+         "winkel": 150,
+         "anteil": 0.324
+        },
+        {
+         "winkel": 175,
+         "anteil": 0.324
+        },
+        {
+         "winkel": 162,
+         "anteil": 0.424
+        }
+       ],
+       "boden": "warnung",
+       "beispiel": true,
+       "text": "Dreieck: raus"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "dreiecke",
+       "punkte": [
+        {
+         "winkel": 20,
+         "anteil": 0.294
+        },
+        {
+         "winkel": 45,
+         "anteil": 0.294
+        },
+        {
+         "winkel": 32,
+         "anteil": 0.4
+        }
+       ],
+       "boden": "warnung",
+       "beispiel": true
+      },
+      {
+       "art": "boss",
+       "ort": "mitte"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe",
+       "text": "Gruppe",
+       "begriff": "Gruppe beim König"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Green",
+       "ort": {
+        "winkel": 330,
+        "anteil": 0.353
+       },
+       "text": "Green",
+       "boden": "teilen"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 300,
+        "anteil": 0.235
+       },
+       "beispiel": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ende",
+   "titel": "Bei 1 %: die letzten Greens",
+   "hp": "1 bis 0 %",
+   "hp_bereich": [
+    1,
+    0
+   ],
+   "ei_phasen": [],
+   "mechaniken": [
+    "Green",
+    "Ice Breaker"
+   ],
+   "was": "Bei 1 % hält die Zeit an, es kommen keine neuen Greens.",
+   "szenen": {
+    "dps": {
+     "satz": "Hör bei 1 % nicht auf. Fang die letzten Greens am Boden, dann fällt der König.",
+     "kurz": "Fang die letzten Greens, dann fällt der König.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "mitte"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_ende",
+       "text": "Gruppe",
+       "begriff": "Gruppe beim König"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Green",
+       "ort": {
+        "winkel": 200,
+        "anteil": 0.353
+       },
+       "text": "Letzter Green",
+       "boden": "teilen"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 215,
+        "anteil": 0.265
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Halt den König weiter nach oben. Fang Greens in deiner Nähe.",
+     "kurz": "Halt den König, fang nahe Greens."
+    },
+    "heiler": {
+     "satz": "Heil die Gruppe bis zum Schluss. Fang einen der letzten Greens, wenn du weniger als drei Stacks hast.",
+     "kurz": "Heil bis zum Schluss, fang letzte Greens mit."
+    }
+   }
+  }
+ ],
+ "mechaniken": [
+  {
+   "id": "koenig",
+   "form": "boss",
+   "text": {
+    "name": "Broken King",
+    "was": "Eine Eisstatue, die an ihrem Platz bleibt. Sie dreht sich zum Tank und schlägt mit einem Kegel nach vorn."
+   },
+   "art": "wissen",
+   "info": "Der König ist eine Eisstatue, die sich zum Tank dreht.",
+   "tun": "Steh hinter ihm, nie davor."
+  },
+  {
+   "ei_name": "Green",
+   "form": "kreis",
+   "r": 120,
+   "farbe": "gruen",
+   "quelle": "Q4",
+   "anzahl": {
+    "min": 1,
+    "max": 1
+   },
+   "zuweisung": "frei",
+   "art": "teilen",
+   "info": "Alle 2 % Leben erscheint ein Green, den jemand fangen muss.",
+   "tun": "Tritt hinein, bevor er leer ist.",
+   "verhalten": {
+    "art": "leert",
+    "beleg": "Die Füllung des Greens leert sich fünfzehn Sekunden lang, dann landet der Eisbrocken.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "leert": 15000,
+    "lebt": 15000,
+    "quelle": "L3",
+    "beleg": "Die Füllung eines Greens leert sich 15 s, dann landet der Eisbrocken (2 Replays, je 50 bis 51 Greens)."
+   },
+   "legende": "Green"
+  },
+  {
+   "id": "frozen_wind",
+   "form": "kreis",
+   "r": 100,
+   "farbe": "tuerkis",
+   "quelle": "Q4",
+   "text": {
+    "name": "Frozen Wind",
+    "was": "Ein Kreis um dich, ein Stack je gefangenem Green."
+   },
+   "art": "wissen",
+   "info": "Jeder gefangene Green gibt dir einen Stack Frozen Wind.",
+   "tun": "Nimm höchstens drei Stacks.",
+   "legende": "Frozen Wind",
+   "zeit": {
+    "lebt": 36200,
+    "quelle": "L3",
+    "beleg": "Replays: Kreis r 100 am Spieler nach einem Green, im Median 36,2 s (Elite Insights höchstens 45 s)."
+   }
+  },
+  {
+   "ei_name": "Glaciate",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Beim vierten Stack Frozen Wind frierst du ein.",
+   "tun": "Meide den vierten Stack Frozen Wind."
+  },
+  {
+   "id": "ueberlappung",
+   "form": "symbol",
+   "quelle": "Q5",
+   "text": {
+    "name": "Zweiter Green",
+    "was": "Liegen zwei Greens übereinander, fängt einer beide auf der Überlappung."
+   },
+   "art": "teilen",
+   "info": "Überlappen zwei Greens, fängt einer auf der Überlappung beide.",
+   "tun": "Stell dich auf die Überlappung, wenn du zwei Stacks nehmen kannst."
+  },
+  {
+   "ei_name": "Ice Breaker",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Ein verpasster Green trifft alle mit großem Schaden.",
+   "tun": "Besetzt jeden Green früh."
+  },
+  {
+   "ei_name": "Cracks",
+   "form": "strahl",
+   "farbe": "blau",
+   "art": "raus",
+   "info": "Eisrisse am Boden brechen auf und bleiben etwa 30 Sekunden.",
+   "tun": "Geh von den Rissen runter.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Erst blitzt ein Kreis auf, dann liegt der schmale Streifen etwa 30 Sekunden am selben Ort.",
+    "quelle": "Q4"
+   },
+   "legende": "Eisriss",
+   "material": "eis",
+   "zeit": {
+    "lebt": 29000,
+    "quelle": "L3",
+    "beleg": "2 Replays: jeder Eisriss liegt 29,0 s (Elite Insights); Wiki: knapp 30 s."
+   }
+  },
+  {
+   "ei_name": "Cone AoE",
+   "form": "kegel",
+   "r": 450,
+   "farbe": "blau",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Vor dem König schlägt ein Kegel in den Boden.",
+   "tun": "Steh nie vor dem König.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Der Kegel liegt vor dem König und schlägt kurz darauf in dieselbe Fläche.",
+    "quelle": "Q4"
+   },
+   "material": "eis"
+  },
+  {
+   "id": "dreiecke",
+   "form": "bodenfeld",
+   "farbe": "orange",
+   "quelle": "Q1",
+   "text": {
+    "name": "Orange Dreiecke",
+    "was": "Orange Dreiecke liegen verteilt auf der Plattform und explodieren in Frost.",
+    "ausweichen": "Geh aus jedem orangen Dreieck."
+   },
+   "art": "ausweichen",
+   "info": "Orange Dreiecke explodieren in Frost.",
+   "tun": "Geh aus jedem orangen Dreieck.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die orangen Dreiecke liegen verteilt auf der Plattform und explodieren dort in Frost.",
+    "quelle": "Q1"
+   }
+  },
+  {
+   "ei_name": "Cone Shards",
+   "form": "kegel",
+   "r": 450,
+   "farbe": "blau",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Eissplitter fliegen vor dem König.",
+   "tun": "Steh nicht vor ihm, außer du hältst ihn.",
+   "breite": 100,
+   "zeit": {
+    "erstes": 3400,
+    "takt": 4100,
+    "laedt": 1900,
+    "quelle": "L3",
+    "beleg": "Ein Kegel alle 4,1 s (Median, 2 Replays); er schlägt 1,9 s nach Beginn zu (Elite Insights)."
+   },
+   "legende": "Kegel",
+   "material": "eis"
+  }
+ ],
+ "geplant_gespielt": {
+  "geplant": "Alle fangen Greens, jeder gefangene Green gibt einen Stack Frozen Wind. Der Tank dreht den König von der Gruppe weg.",
+  "quelle": "Q2",
+  "punkte": [
+   {
+    "thema": "Schaden",
+    "heute": "Kein Burst-Kampf: Zu viel Schaden erzeugt mehr Greens, als ihr fangen könnt. Hardstuck nennt etwa 75.000 Gruppen-DPS; unter 60.000 droht der Enrage nach 3:30.",
+    "quelle": "Q2",
+    "sicherheit": "wahrscheinlich"
+   },
+   {
+    "thema": "Tempo",
+    "heute": "Gruppen brauchen im Median 2:29, die schnellsten 1:46.",
+    "quelle": "Q8",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Boons",
+    "heute": "Mit dem Kegel stackt der König bis zu 10 Might, Fury und Resistance. Ein Boon-Strip hilft, ist aber kein Muss.",
+    "quelle": "Q1",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Ablauf",
+    "heute": "Silhouette Gaming nennt den Kampf ausdrücklich keinen DPS-Check: Greens nehmen und nicht in Rissen stehen reicht.",
+    "quelle": "Q9",
+    "sicherheit": "wahrscheinlich"
+   }
+  ]
+ },
+ "cheese": [
+  {
+   "titel": "Achievement Statues of Limitation",
+   "text": "Einer hält den Eater of Souls. Die anderen töten den Broken King und fliegen per Skyscale zurück.",
+   "wer": "Stammgruppen, die das Achievement wollen",
+   "risiko": "Mittel bis hoch: Fehler bei der Wiederbelebung oder beim Rückflug kosten den Versuch.",
+   "voraussetzungen": [
+    "Alle haben einen Skyscale",
+    "Ein Spieler hält den Eater allein"
+   ],
+   "ausloeser": "Der Eater of Souls steht bei etwa 20 %.",
+   "abbruch": "Stirbt der Eater zu früh oder klappt die Wiederbelebung nicht, brecht ihr ab.",
+   "rueckfall": "Ab dem nächsten Versuch: die drei Statuen normal nacheinander spielen.",
+   "quelle": "Q7",
+   "modus": "normal"
+  }
+ ],
+ "videos": [
+  {
+   "titel": "CONQUOUR The Hall of Chains! All Wing 5 Roles and Mechanics",
+   "kanal": "Silhouette Gaming",
+   "datum": "2025-10-24",
+   "url": "https://www.youtube.com/watch?v=ktYU6ljhnyc",
+   "art": "erklaerung",
+   "modus": "normal",
+   "zeitmarke_s": 515
+  },
+  {
+   "titel": "Guild Wars 2 - 'Statues of Limitation' Achievement Guide",
+   "kanal": "Tenth Tenet",
+   "datum": "2026-07-15",
+   "url": "https://www.youtube.com/watch?v=k_oBb08eYqs",
+   "art": "erklaerung",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  }
+ ],
+ "unklar": [
+  {
+   "id": "arena-form",
+   "thema": "Form der Fläche",
+   "text": "Elite Insights kennt die Form der Fläche nicht. Die Skizze zeigt einen Kreis um eure Gruppe.",
+   "quellen": [
+    "Q4",
+    "L1"
+   ],
+   "bezug": [
+    "kopf"
+   ]
+  },
+  {
+   "id": "tank-platz",
+   "thema": "Wo der Tank steht",
+   "text": "Snow Crows nennt den Tank nahe dem Jackal Portal. Wo das Portal liegt, ist nicht belegt.",
+   "quellen": [
+    "Q1",
+    "Q5"
+   ],
+   "bezug": [
+    "ort:tank"
+   ]
+  },
+  {
+   "id": "glaciate-dauer",
+   "thema": "Wie lange der vierte Stack einfriert",
+   "text": "Eine ältere Skizze nennt 10 Sekunden. Andere Quellen nennen keine Dauer.",
+   "quellen": [
+    "Q2"
+   ],
+   "bezug": [
+    "mechanik:Glaciate"
+   ]
+  },
+  {
+   "id": "cheese-prozent",
+   "thema": "Bei wie viel Prozent der Eater wartet",
+   "text": "Tenth Tenet hält den Eater bei etwa 20 %, GuildJen bringt ihn bis etwa 5 %. Welche Fassung heute üblich ist, ist offen.",
+   "quellen": [
+    "Q7",
+    "Q3"
+   ],
+   "bezug": [
+    "cheese:0"
+   ]
+  },
+  {
+   "id": "dreiecke-ort",
+   "thema": "Wo die orangen Dreiecke liegen",
+   "text": "Snow Crows nennt orange Dreiecke über die Arena verteilt. Zahl, Größe und Ort sind nicht belegt, die Skizze zeigt zwei Beispiele.",
+   "quellen": [
+    "Q1"
+   ],
+   "bezug": [
+    "mechanik:dreiecke"
+   ]
+  }
+ ],
+ "geklaert": [
+  {
+   "id": "green-takt",
+   "text": "Ein Green je 2 % Leben: das Wiki, Snow Crows und Hardstuck sagen es, und das Top-Log hat 49 für 98 %. GuildJen (1 %) irrt.",
+   "quellen": [
+    "Q5",
+    "Q1",
+    "Q6"
+   ]
+  },
+  {
+   "id": "statues-limitation",
+   "text": "Alle drei Statuen müssen fallen, die 5 Minuten laufen ab der ersten. Das sagen GuildJen und Tenth Tenet; 'zwei von drei' meint die zwei übrigen.",
+   "quellen": [
+    "Q3",
+    "Q7"
+   ]
+  }
+ ],
+ "mechanik_liste": [
+  {
+   "id": "green",
+   "name": "Green fangen",
+   "karten": [
+    "Green",
+    "Ice Breaker",
+    "Glaciate",
+    "frozen_wind"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "kampf",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 8500,
+    "zeitachse": {
+     "start": 6000,
+     "raffung": [
+      {
+       "von": 4000,
+       "bis": 6000,
+       "faktor": 5
+      }
+     ]
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "broken-king",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "k_boss"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "g_gruppe_1"
+       },
+       {
+        "t": 2000,
+        "ort": "g_gruppe_2"
+       },
+       {
+        "t": 4400,
+        "ort": "g_gruppe_3"
+       },
+       {
+        "t": 5000,
+        "ort": "g_gruppe_4"
+       },
+       {
+        "t": 5800,
+        "ort": "g_gruppe_5"
+       },
+       {
+        "t": 7000,
+        "ort": "g_gruppe_6"
+       }
+      ]
+     },
+     {
+      "id": "mitspieler",
+      "art": "spieler",
+      "text": "Mitspieler",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 2000,
+        "ort": "g_mit_1"
+       },
+       {
+        "t": 4400,
+        "ort": "g_mit_2"
+       },
+       {
+        "t": 4600,
+        "ort": "g_mit_3"
+       },
+       {
+        "t": 4800,
+        "ort": "g_mit_4"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "anzeige": [
+       {
+        "art": "stapel",
+        "von": 6800,
+        "bis": 8500,
+        "wert": 1,
+        "legende": "Stacks Frozen Wind",
+        "nur_in": [
+         "drei"
+        ]
+       },
+       {
+        "art": "stapel",
+        "von": 0,
+        "bis": 6800,
+        "wert": 3,
+        "legende": "Stacks Frozen Wind",
+        "nur_in": [
+         "vier"
+        ]
+       },
+       {
+        "art": "stapel",
+        "von": 6800,
+        "bis": 8500,
+        "wert": 4,
+        "legende": "Stacks Frozen Wind",
+        "nur_in": [
+         "vier"
+        ]
+       }
+      ],
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "g_du_1"
+       },
+       {
+        "t": 1000,
+        "ort": "g_du_2"
+       },
+       {
+        "t": 2000,
+        "ort": "g_du_3"
+       },
+       {
+        "t": 3000,
+        "ort": "g_du_4"
+       },
+       {
+        "t": 6800,
+        "ort": "g_du_5"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "green_1",
+      "art": "kreis",
+      "boden": "teilen",
+      "mechanik": "Green",
+      "ort": "g_green_1",
+      "von": 0,
+      "effekt": "eisbrocken"
+     },
+     {
+      "id": "green_2",
+      "art": "kreis",
+      "boden": "teilen",
+      "mechanik": "Green",
+      "ort": "g_green_2",
+      "von": 2400,
+      "effekt": "eisbrocken"
+     },
+     {
+      "id": "ziel_green",
+      "art": "ziel",
+      "ort": "g_du_4",
+      "von": 0,
+      "bis": 6800,
+      "beispiel": true
+     },
+     {
+      "id": "stack_neu",
+      "art": "kreis",
+      "mechanik": "frozen_wind",
+      "an": "du",
+      "von": 6800,
+      "nur_in": [
+       "drei"
+      ]
+     },
+     {
+      "id": "stacks_drei",
+      "art": "kreis",
+      "mechanik": "frozen_wind",
+      "an": "du",
+      "von": 0,
+      "nur_in": [
+       "vier"
+      ]
+     },
+     {
+      "id": "eingefroren",
+      "art": "marke",
+      "symbol": "eingefroren",
+      "legende": "Eingefroren",
+      "mechanik": "Glaciate",
+      "an": "du",
+      "von": 6800,
+      "beispiel": true,
+      "nur_in": [
+       "vier"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "hin",
+      "t": 0,
+      "ansage": "Green erscheint",
+      "text": "Lauf in den Green, den grünen Kreis, bevor er leer ist.",
+      "befehl": "Lauf in den Green."
+     },
+     {
+      "id": "drin",
+      "t": 3000,
+      "ansage": "Im Green bleiben",
+      "text": "Bleib drin, bis der Kreis leer ist und der Brocken landet.",
+      "befehl": "Bleib im Green."
+     },
+     {
+      "id": "stack",
+      "t": 6800,
+      "bild": 7300,
+      "ansage": "Ein Stack Frozen Wind",
+      "text": "Nimm höchstens drei Stacks, beim vierten frierst du ein.",
+      "befehl": "Nimm höchstens drei Stacks.",
+      "nur_in": [
+       "drei"
+      ]
+     },
+     {
+      "id": "vierter",
+      "t": 6800,
+      "bild": 7300,
+      "ansage": "Vierter Stack",
+      "text": "Merk dir: Beim vierten Stack frierst du ein und stirbst.",
+      "nur_in": [
+       "vier"
+      ],
+      "befehl": "Lass mit drei Stacks andere hinein."
+     }
+    ],
+    "varianten": [
+     {
+      "id": "drei",
+      "art": "richtig",
+      "name": "Höchstens drei Stacks"
+     },
+     {
+      "id": "vier",
+      "art": "falsch",
+      "name": "Vierter Stack"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ueberlappung",
+   "name": "Überlappende Greens",
+   "karten": [
+    "ueberlappung"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "kampf",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 10700,
+    "zeitachse": {
+     "start": 142500,
+     "raffung": [
+      {
+       "von": 4000,
+       "bis": 6000,
+       "faktor": 5
+      }
+     ]
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "broken-king",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "u_boss"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "u_gruppe_1"
+       },
+       {
+        "t": 2000,
+        "ort": "u_gruppe_2"
+       },
+       {
+        "t": 3000,
+        "ort": "u_gruppe_3"
+       },
+       {
+        "t": 4000,
+        "ort": "u_gruppe_4"
+       },
+       {
+        "t": 6000,
+        "ort": "u_gruppe_5"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "u_du_1"
+       },
+       {
+        "t": 2000,
+        "ort": "u_du_2"
+       },
+       {
+        "t": 3000,
+        "ort": "u_du_3"
+       },
+       {
+        "t": 4000,
+        "ort": "u_du_4"
+       },
+       {
+        "t": 6000,
+        "ort": "u_du_5"
+       }
+      ],
+      "anzeige": [
+       {
+        "art": "stapel",
+        "von": 7020,
+        "bis": 9180,
+        "wert": 1,
+        "legende": "Stacks Frozen Wind"
+       },
+       {
+        "art": "stapel",
+        "von": 9180,
+        "bis": 10700,
+        "wert": 2,
+        "legende": "Stacks Frozen Wind"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "green_1",
+      "art": "kreis",
+      "boden": "teilen",
+      "mechanik": "Green",
+      "ort": "u_green_1",
+      "von": 0,
+      "effekt": "eisbrocken"
+     },
+     {
+      "id": "green_2",
+      "art": "kreis",
+      "boden": "teilen",
+      "mechanik": "Green",
+      "ort": "u_green_2",
+      "von": 2200,
+      "effekt": "eisbrocken"
+     },
+     {
+      "id": "ziel_ueberlappung",
+      "art": "ziel",
+      "ort": "u_du_5",
+      "von": 2200,
+      "bis": 7020,
+      "beispiel": true
+     },
+     {
+      "id": "stack_1",
+      "art": "kreis",
+      "mechanik": "frozen_wind",
+      "an": "du",
+      "von": 7020,
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "zweiter",
+      "t": 0,
+      "ansage": "Green erscheint",
+      "text": "Merk dir: Oft erscheint ein zweiter Green dicht daneben.",
+      "befehl": "Achte auf einen zweiten Green."
+     },
+     {
+      "id": "ueberlappung",
+      "t": 2200,
+      "bild": 3500,
+      "ansage": "Greens überlappen",
+      "text": "Stell dich auf die Überlappung, dann fängst du beide Greens.",
+      "befehl": "Stell dich auf die Überlappung."
+     },
+     {
+      "id": "erster",
+      "t": 7020,
+      "bild": 7320,
+      "ansage": "Erster Brocken landet",
+      "text": "Bleib stehen, der zweite Brocken landet kurz danach.",
+      "befehl": "Bleib auf der Überlappung."
+     },
+     {
+      "id": "zwei",
+      "t": 9200,
+      "bild": 9480,
+      "ansage": "Zwei Stacks Frozen Wind",
+      "text": "Zähl deine Stacks, mit drei lässt du andere hinein.",
+      "befehl": "Zähl deine Stacks."
+     }
+    ]
+   }
+  },
+  {
+   "id": "kegel",
+   "name": "Nicht vor den König",
+   "karten": [
+    "Cone Shards",
+    "Cone AoE"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "tank": null
+    },
+    "schritte": [
+     "kampf",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 7000,
+    "zeitachse": {
+     "start": 7500
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "broken-king",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "k_boss"
+       }
+      ]
+     },
+     {
+      "id": "tank",
+      "art": "spieler",
+      "text": "Tank",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "k_tank"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "k_gruppe_1"
+       },
+       {
+        "t": 3000,
+        "ort": "k_gruppe_2"
+       },
+       {
+        "t": 4000,
+        "ort": "k_gruppe_3"
+       },
+       {
+        "t": 6000,
+        "ort": "k_gruppe_4"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "nur_in": [
+       "richtig"
+      ],
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "k_gruppe_1"
+       },
+       {
+        "t": 3000,
+        "ort": "k_gruppe_2"
+       },
+       {
+        "t": 4000,
+        "ort": "k_gruppe_3"
+       },
+       {
+        "t": 6000,
+        "ort": "k_gruppe_4"
+       }
+      ]
+     },
+     {
+      "id": "du_f",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "nur_in": [
+       "falsch"
+      ],
+      "beispiel": true,
+      "quelle": "Q1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "k_vorn"
+       },
+       {
+        "t": 2400,
+        "ort": "k_vorn"
+       },
+       {
+        "t": 4800,
+        "ort": "k_gruppe_3"
+       },
+       {
+        "t": 6000,
+        "ort": "k_gruppe_4"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "kegel_1",
+      "art": "kegel",
+      "mechanik": "Cone Shards",
+      "ort": "k_boss",
+      "richtung": 106.4,
+      "von": 0,
+      "bis": 2520,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Der Kegel steht 2,5 s und trifft ab 1,9 s (Elite Insights)."
+      }
+     },
+     {
+      "id": "kegel_2",
+      "art": "kegel",
+      "mechanik": "Cone Shards",
+      "ort": "k_boss",
+      "richtung": 106.4,
+      "von": 4000,
+      "bis": 6520,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Der Kegel steht 2,5 s und trifft ab 1,9 s (Elite Insights)."
+      }
+     },
+     {
+      "id": "ziel_hinten",
+      "art": "ziel",
+      "ort": "k_gruppe_3",
+      "von": 1900,
+      "nur_in": [
+       "falsch"
+      ]
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "Cone Shards",
+      "an": "du_f",
+      "von": 1900,
+      "bis": 4000,
+      "beispiel": true,
+      "nur_in": [
+       "falsch"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "hinten",
+      "t": 0,
+      "ansage": "Kegel vor dem König",
+      "text": "Bleib hinter oder neben dem König, nie davor.",
+      "nur_in": [
+       "richtig"
+      ],
+      "befehl": "Stell dich hinter den König."
+     },
+     {
+      "id": "naechster",
+      "t": 4000,
+      "ansage": "Nächster Kegel",
+      "text": "Bleib dort, er schlägt alle 4 Sekunden zu.",
+      "nur_in": [
+       "richtig"
+      ],
+      "befehl": "Bleib hinter dem König."
+     },
+     {
+      "id": "vorn",
+      "t": 0,
+      "ansage": "Vor dem König",
+      "text": "Merk dir: Vor dem König trifft dich jeder Kegel.",
+      "nur_in": [
+       "falsch"
+      ],
+      "befehl": "Geh hinter den König."
+     },
+     {
+      "id": "weg",
+      "t": 1900,
+      "bild": 2200,
+      "ansage": "Eissplitter treffen dich",
+      "text": "Geh sofort hinter den König zur Gruppe.",
+      "nur_in": [
+       "falsch"
+      ],
+      "befehl": "Lauf hinter den König."
+     },
+     {
+      "id": "hinter",
+      "t": 4000,
+      "ansage": "Hinter dem König sicher",
+      "text": "Bleib hier, der nächste Kegel geht an dir vorbei.",
+      "nur_in": [
+       "falsch"
+      ],
+      "befehl": "Bleib hinter dem König."
+     }
+    ],
+    "varianten": [
+     {
+      "id": "richtig",
+      "art": "richtig",
+      "name": "Hinter dem König"
+     },
+     {
+      "id": "falsch",
+      "art": "falsch",
+      "name": "Vor dem König"
+     }
+    ]
+   }
+  },
+  {
+   "id": "risse",
+   "name": "Runter von den Rissen",
+   "karten": [
+    "Cracks"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "tank": null
+    },
+    "schritte": [
+     "kampf",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 6000,
+    "zeitachse": {
+     "start": 63500
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "broken-king",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rs_boss"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rs_du_1"
+       },
+       {
+        "t": 1000,
+        "ort": "rs_du_2"
+       },
+       {
+        "t": 1500,
+        "ort": "rs_du_3"
+       },
+       {
+        "t": 2500,
+        "ort": "rs_du_4"
+       },
+       {
+        "t": 4000,
+        "ort": "rs_du_5"
+       },
+       {
+        "t": 6000,
+        "ort": "rs_du_6"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "blitz_1",
+      "art": "kreis",
+      "mechanik": "Cracks",
+      "ort": "rs_riss_1",
+      "von": 944,
+      "bis": 1944,
+      "r": 115,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: weißer Kreis 115 eine Sekunde lang."
+      },
+      "legende": "Eisriss lädt"
+     },
+     {
+      "id": "riss_1",
+      "art": "rechteck",
+      "mechanik": "Cracks",
+      "ort": "rs_riss_1",
+      "von": 944,
+      "richtung": 103.7,
+      "rechteck": [
+       230,
+       40
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Streifen 40 x 230, 30 Sekunden am selben Ort."
+      }
+     },
+     {
+      "id": "blitz_2",
+      "art": "kreis",
+      "mechanik": "Cracks",
+      "ort": "rs_riss_2",
+      "von": 944,
+      "bis": 1944,
+      "r": 115,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: weißer Kreis 115 eine Sekunde lang."
+      },
+      "legende": "Eisriss lädt"
+     },
+     {
+      "id": "riss_2",
+      "art": "rechteck",
+      "mechanik": "Cracks",
+      "ort": "rs_riss_2",
+      "von": 944,
+      "richtung": 17.7,
+      "rechteck": [
+       230,
+       40
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Streifen 40 x 230, 30 Sekunden am selben Ort."
+      }
+     },
+     {
+      "id": "blitz_3",
+      "art": "kreis",
+      "mechanik": "Cracks",
+      "ort": "rs_riss_3",
+      "von": 944,
+      "bis": 1944,
+      "r": 115,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: weißer Kreis 115 eine Sekunde lang."
+      },
+      "legende": "Eisriss lädt"
+     },
+     {
+      "id": "riss_3",
+      "art": "rechteck",
+      "mechanik": "Cracks",
+      "ort": "rs_riss_3",
+      "von": 944,
+      "richtung": 131.7,
+      "rechteck": [
+       230,
+       40
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Streifen 40 x 230, 30 Sekunden am selben Ort."
+      }
+     },
+     {
+      "id": "blitz_4",
+      "art": "kreis",
+      "mechanik": "Cracks",
+      "ort": "rs_riss_4",
+      "von": 944,
+      "bis": 1944,
+      "r": 115,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: weißer Kreis 115 eine Sekunde lang."
+      },
+      "legende": "Eisriss lädt"
+     },
+     {
+      "id": "riss_4",
+      "art": "rechteck",
+      "mechanik": "Cracks",
+      "ort": "rs_riss_4",
+      "von": 944,
+      "richtung": 94.6,
+      "rechteck": [
+       230,
+       40
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Streifen 40 x 230, 30 Sekunden am selben Ort."
+      }
+     },
+     {
+      "id": "blitz_5",
+      "art": "kreis",
+      "mechanik": "Cracks",
+      "ort": "rs_riss_5",
+      "von": 944,
+      "bis": 1944,
+      "r": 115,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: weißer Kreis 115 eine Sekunde lang."
+      },
+      "legende": "Eisriss lädt"
+     },
+     {
+      "id": "riss_5",
+      "art": "rechteck",
+      "mechanik": "Cracks",
+      "ort": "rs_riss_5",
+      "von": 944,
+      "richtung": 174.7,
+      "rechteck": [
+       230,
+       40
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Streifen 40 x 230, 30 Sekunden am selben Ort."
+      }
+     },
+     {
+      "id": "blitz_6",
+      "art": "kreis",
+      "mechanik": "Cracks",
+      "ort": "rs_riss_6",
+      "von": 944,
+      "bis": 1944,
+      "r": 115,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: weißer Kreis 115 eine Sekunde lang."
+      },
+      "legende": "Eisriss lädt"
+     },
+     {
+      "id": "riss_6",
+      "art": "rechteck",
+      "mechanik": "Cracks",
+      "ort": "rs_riss_6",
+      "von": 944,
+      "richtung": 124.6,
+      "rechteck": [
+       230,
+       40
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Streifen 40 x 230, 30 Sekunden am selben Ort."
+      }
+     },
+     {
+      "id": "blitz_7",
+      "art": "kreis",
+      "mechanik": "Cracks",
+      "ort": "rs_riss_7",
+      "von": 1222,
+      "bis": 2222,
+      "r": 115,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: weißer Kreis 115 eine Sekunde lang."
+      },
+      "legende": "Eisriss lädt"
+     },
+     {
+      "id": "riss_7",
+      "art": "rechteck",
+      "mechanik": "Cracks",
+      "ort": "rs_riss_7",
+      "von": 1222,
+      "richtung": 56.7,
+      "rechteck": [
+       230,
+       40
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Streifen 40 x 230, 30 Sekunden am selben Ort."
+      }
+     },
+     {
+      "id": "blitz_8",
+      "art": "kreis",
+      "mechanik": "Cracks",
+      "ort": "rs_riss_8",
+      "von": 1222,
+      "bis": 2222,
+      "r": 115,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: weißer Kreis 115 eine Sekunde lang."
+      },
+      "legende": "Eisriss lädt"
+     },
+     {
+      "id": "riss_8",
+      "art": "rechteck",
+      "mechanik": "Cracks",
+      "ort": "rs_riss_8",
+      "von": 1222,
+      "richtung": 18.6,
+      "rechteck": [
+       230,
+       40
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Streifen 40 x 230, 30 Sekunden am selben Ort."
+      }
+     },
+     {
+      "id": "blitz_9",
+      "art": "kreis",
+      "mechanik": "Cracks",
+      "ort": "rs_riss_9",
+      "von": 1222,
+      "bis": 2222,
+      "r": 115,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: weißer Kreis 115 eine Sekunde lang."
+      },
+      "legende": "Eisriss lädt"
+     },
+     {
+      "id": "riss_9",
+      "art": "rechteck",
+      "mechanik": "Cracks",
+      "ort": "rs_riss_9",
+      "von": 1222,
+      "richtung": 167.7,
+      "rechteck": [
+       230,
+       40
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Streifen 40 x 230, 30 Sekunden am selben Ort."
+      }
+     },
+     {
+      "id": "blitz_10",
+      "art": "kreis",
+      "mechanik": "Cracks",
+      "ort": "rs_riss_10",
+      "von": 1222,
+      "bis": 2222,
+      "r": 115,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: weißer Kreis 115 eine Sekunde lang."
+      },
+      "legende": "Eisriss lädt"
+     },
+     {
+      "id": "riss_10",
+      "art": "rechteck",
+      "mechanik": "Cracks",
+      "ort": "rs_riss_10",
+      "von": 1222,
+      "richtung": 71.7,
+      "rechteck": [
+       230,
+       40
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Streifen 40 x 230, 30 Sekunden am selben Ort."
+      }
+     },
+     {
+      "id": "blitz_11",
+      "art": "kreis",
+      "mechanik": "Cracks",
+      "ort": "rs_riss_11",
+      "von": 1222,
+      "bis": 2222,
+      "r": 115,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: weißer Kreis 115 eine Sekunde lang."
+      },
+      "legende": "Eisriss lädt",
+      "text": "Eisriss lädt"
+     },
+     {
+      "id": "riss_11",
+      "art": "rechteck",
+      "mechanik": "Cracks",
+      "ort": "rs_riss_11",
+      "von": 1222,
+      "richtung": 9.7,
+      "rechteck": [
+       230,
+       40
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Streifen 40 x 230, 30 Sekunden am selben Ort."
+      }
+     },
+     {
+      "id": "blitz_12",
+      "art": "kreis",
+      "mechanik": "Cracks",
+      "ort": "rs_riss_12",
+      "von": 1222,
+      "bis": 2222,
+      "r": 115,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: weißer Kreis 115 eine Sekunde lang."
+      },
+      "legende": "Eisriss lädt"
+     },
+     {
+      "id": "riss_12",
+      "art": "rechteck",
+      "mechanik": "Cracks",
+      "ort": "rs_riss_12",
+      "von": 1222,
+      "richtung": 130.7,
+      "rechteck": [
+       230,
+       40
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Streifen 40 x 230, 30 Sekunden am selben Ort."
+      }
+     },
+     {
+      "id": "blitz_13",
+      "art": "kreis",
+      "mechanik": "Cracks",
+      "ort": "rs_riss_13",
+      "von": 1504,
+      "bis": 2504,
+      "r": 115,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: weißer Kreis 115 eine Sekunde lang."
+      },
+      "legende": "Eisriss lädt"
+     },
+     {
+      "id": "riss_13",
+      "art": "rechteck",
+      "mechanik": "Cracks",
+      "ort": "rs_riss_13",
+      "von": 1504,
+      "richtung": 99.7,
+      "rechteck": [
+       230,
+       40
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Streifen 40 x 230, 30 Sekunden am selben Ort."
+      }
+     },
+     {
+      "id": "blitz_14",
+      "art": "kreis",
+      "mechanik": "Cracks",
+      "ort": "rs_riss_14",
+      "von": 1504,
+      "bis": 2504,
+      "r": 115,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: weißer Kreis 115 eine Sekunde lang."
+      },
+      "legende": "Eisriss lädt"
+     },
+     {
+      "id": "riss_14",
+      "art": "rechteck",
+      "mechanik": "Cracks",
+      "ort": "rs_riss_14",
+      "von": 1504,
+      "richtung": 119.7,
+      "rechteck": [
+       230,
+       40
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Streifen 40 x 230, 30 Sekunden am selben Ort."
+      }
+     },
+     {
+      "id": "blitz_15",
+      "art": "kreis",
+      "mechanik": "Cracks",
+      "ort": "rs_riss_15",
+      "von": 1504,
+      "bis": 2504,
+      "r": 115,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: weißer Kreis 115 eine Sekunde lang."
+      },
+      "legende": "Eisriss lädt"
+     },
+     {
+      "id": "riss_15",
+      "art": "rechteck",
+      "mechanik": "Cracks",
+      "ort": "rs_riss_15",
+      "von": 1504,
+      "richtung": 178.6,
+      "rechteck": [
+       230,
+       40
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Streifen 40 x 230, 30 Sekunden am selben Ort."
+      }
+     },
+     {
+      "id": "blitz_16",
+      "art": "kreis",
+      "mechanik": "Cracks",
+      "ort": "rs_riss_16",
+      "von": 1504,
+      "bis": 2504,
+      "r": 115,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: weißer Kreis 115 eine Sekunde lang."
+      },
+      "legende": "Eisriss lädt"
+     },
+     {
+      "id": "riss_16",
+      "art": "rechteck",
+      "mechanik": "Cracks",
+      "ort": "rs_riss_16",
+      "von": 1504,
+      "richtung": 108.7,
+      "rechteck": [
+       230,
+       40
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Streifen 40 x 230, 30 Sekunden am selben Ort."
+      }
+     },
+     {
+      "id": "blitz_17",
+      "art": "kreis",
+      "mechanik": "Cracks",
+      "ort": "rs_riss_17",
+      "von": 1782,
+      "bis": 2782,
+      "r": 115,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: weißer Kreis 115 eine Sekunde lang."
+      },
+      "legende": "Eisriss lädt"
+     },
+     {
+      "id": "riss_17",
+      "art": "rechteck",
+      "mechanik": "Cracks",
+      "ort": "rs_riss_17",
+      "von": 1782,
+      "richtung": 172.7,
+      "rechteck": [
+       230,
+       40
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Streifen 40 x 230, 30 Sekunden am selben Ort."
+      }
+     },
+     {
+      "id": "blitz_18",
+      "art": "kreis",
+      "mechanik": "Cracks",
+      "ort": "rs_riss_18",
+      "von": 1782,
+      "bis": 2782,
+      "r": 115,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: weißer Kreis 115 eine Sekunde lang."
+      },
+      "legende": "Eisriss lädt"
+     },
+     {
+      "id": "riss_18",
+      "art": "rechteck",
+      "mechanik": "Cracks",
+      "ort": "rs_riss_18",
+      "von": 1782,
+      "richtung": 50.7,
+      "rechteck": [
+       230,
+       40
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Streifen 40 x 230, 30 Sekunden am selben Ort."
+      }
+     },
+     {
+      "id": "blitz_19",
+      "art": "kreis",
+      "mechanik": "Cracks",
+      "ort": "rs_riss_19",
+      "von": 1782,
+      "bis": 2782,
+      "r": 115,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: weißer Kreis 115 eine Sekunde lang."
+      },
+      "legende": "Eisriss lädt"
+     },
+     {
+      "id": "riss_19",
+      "art": "rechteck",
+      "mechanik": "Cracks",
+      "ort": "rs_riss_19",
+      "von": 1782,
+      "richtung": 58.7,
+      "rechteck": [
+       230,
+       40
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Streifen 40 x 230, 30 Sekunden am selben Ort."
+      }
+     },
+     {
+      "id": "ziel_frei",
+      "art": "ziel",
+      "ort": "rs_du_4",
+      "von": 1500,
+      "bis": 4000,
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "blitz",
+      "t": 0,
+      "ansage": "Risse laufen nach außen",
+      "text": "Achte auf die blauen Kreise der Eisrisse.",
+      "bild": 1450,
+      "befehl": "Behalt die blauen Kreise im Blick."
+     },
+     {
+      "id": "runter",
+      "t": 1500,
+      "ansage": "Runter vom Riss",
+      "text": "Geh sofort von dem Riss unter dir herunter.",
+      "bild": 1800,
+      "befehl": "Geh vom Riss herunter."
+     },
+     {
+      "id": "liegt",
+      "t": 4000,
+      "ansage": "Risse bleiben",
+      "text": "Merk dir: Die Risse bleiben eine halbe Minute liegen.",
+      "befehl": "Lauf um die Risse herum."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dreiecke",
+   "name": "Raus aus den Dreiecken",
+   "karten": [
+    "dreiecke"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "tank": null
+    },
+    "schritte": [
+     "kampf",
+     "ende"
+    ]
+   }
+  }
+ ],
+ "ohne_szene": []
+}

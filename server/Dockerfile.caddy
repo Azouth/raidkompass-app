@@ -1,0 +1,9 @@
+# Caddy mit eingebautem Caddyfile: der Eingang wird wie der Server als Image gebaut, damit auf dem
+# Host keine hochgeladenen Dateien liegen, die Root-Dienste lesen.
+# Feste Version wie das lokal getestete Caddy (.werkzeuge/caddy): das Filterformat der Protokolle
+# (keine Adressen) soll sich nicht mit einem neuen Image unbemerkt aendern.
+FROM caddy:2.11.9
+COPY Caddyfile /etc/caddy/Caddyfile
+# Ersatzseiten (404, Server nicht erreichbar): im Image statt auf dem Host, damit sie mit jedem
+# `ausliefern` ohne root neu kommen.
+COPY fehlerseiten/ /srv/fehlerseiten/

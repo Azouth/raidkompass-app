@@ -1,0 +1,3480 @@
+{
+ "stand": 15,
+ "slug": "bandit-trio",
+ "trigger_ids": [
+  16088,
+  16137,
+  16125
+ ],
+ "nr": 2,
+ "sicherheit": "entwurf",
+ "einleitung": "Drei Banditenführer greifen nacheinander ein Lager an. Du schützt 9 Minuten lang den Käfig mit den Gefangenen.",
+ "pruefung": {
+  "mess": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "sicht": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "fakten": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  }
+ },
+ "spielbuild": {
+  "build": 211479,
+  "datum": "2026-12-08",
+  "quelle": "L2",
+  "hinweis": "Orte der drei Anführer aus dem Top-Log; der Anfang aus 10 eigenen Logs (Spielstände 199026 bis 207242)."
+ },
+ "quellen": {
+  "Q1": {
+   "titel": "Hardstuck: Bandit Trio",
+   "url": "https://hardstuck.gg/gw2/guides/w2-salvation-pass/bandit-trio",
+   "abruf": "2026-12-13"
+  },
+  "Q2": {
+   "titel": "GuildJen: Salvation Pass (Wing 2) Raid Guide",
+   "url": "https://guildjen.com/salvation-pass-wing-2-raid-guide/",
+   "datum": "2026-04-12",
+   "abruf": "2026-12-13"
+  },
+  "Q3": {
+   "titel": "Snow Crows: Bandit Trio",
+   "url": "https://snowcrows.com/guides/raids/salvation-pass/bandit-trio",
+   "datum": "2023-06-18",
+   "abruf": "2026-12-13"
+  },
+  "Q4": {
+   "titel": "Elite Insights: BanditTrio.cs (Karte, Radien)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidWings/W2/Bosses/BanditTrio.cs",
+   "abruf": "2026-12-12"
+  },
+  "Q5": {
+   "titel": "Guild Wars 2 Wiki: Salvation Pass",
+   "url": "https://wiki.guildwars2.com/wiki/Salvation_Pass",
+   "abruf": "2026-12-12"
+  },
+  "L1": {
+   "titel": "Messung Bandit Trio Normal: 10 eigene, 1 Top-Log (Median)",
+   "log": "guide-messung/bandit-trio.json",
+   "modus": "normal",
+   "abruf": "2026-12-17"
+  },
+  "L2": {
+   "titel": "Top-Log Normal (6:40), Orte je Anführer",
+   "log": "dps.report (Log ohne Link)",
+   "modus": "normal",
+   "datum": "2026-12-08",
+   "abruf": "2026-12-13"
+  },
+  "Q6": {
+   "titel": "Elite Insights: Kartenbild Bandit Trio (nur Lage abgelesen)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/ParserHelpers/Images/LogImages.cs",
+   "abruf": "2026-12-17"
+  },
+  "Q7": {
+   "titel": "Guild Wars 2 Wiki: Karte Trio.jpg (nur Lage abgelesen)",
+   "url": "https://wiki.guildwars2.com/wiki/File:Trio.jpg",
+   "abruf": "2026-12-17"
+  },
+  "L3": {
+   "titel": "Messung Szenen: 11 Logs und 2 Replays",
+   "log": "guide-messung/bandit-trio-szenen.json",
+   "modus": "normal",
+   "abruf": "2026-12-20"
+  },
+  "Q8": {
+   "titel": "Guild Wars 2 Wiki: Zane",
+   "url": "https://wiki.guildwars2.com/wiki/Zane",
+   "abruf": "2026-12-13"
+  }
+ },
+ "begriffe": [
+  {
+   "wort": "Käfig",
+   "erklaerung": "Der Käfig mit den Gefangenen. Fällt sein Leben auf null, ist der Versuch verloren."
+  },
+  {
+   "wort": "Saboteur",
+   "erklaerung": "Ein unsichtbarer Bandit (nur mit Nuhoch-Enttarnung zu sehen), der am Käfig eine Bombe legt. Dabei hat er eine Breakbar. Brecht sie in 10 Sekunden, sonst kostet die Bombe 55 % Käfigleben."
+  },
+  {
+   "wort": "Saboteure",
+   "erklaerung": "Unsichtbare Banditen mit Bomben für den Käfig. Gegen Ende kommen mehrere."
+  },
+  {
+   "wort": "Mörser",
+   "erklaerung": "Geschütze, die Bombardiere außerhalb des Lagers aufbauen. Beim Aufbau knien sie und haben eine Breakbar. Brecht sie dann, sonst beschießt der Mörser das Lager."
+  },
+  {
+   "wort": "Mörser-Brecher",
+   "erklaerung": "Spieler, die aus dem Lager springen und die Mörser mit CC brechen."
+  },
+  {
+   "wort": "Bienenkorb",
+   "erklaerung": "Ein Wurfgegenstand im Lager. Er schwächt Berg und betäubt Saboteure."
+  },
+  {
+   "wort": "Ölfässer",
+   "erklaerung": "Wurfgegenstände. Narellas Feuer zündet das Öl, das schadet ihr selbst."
+  },
+  {
+   "wort": "Launch Pad",
+   "erklaerung": "Ein Feld, das dich in hohem Bogen wegschleudert, hier aus dem Lager hinaus."
+  },
+  {
+   "wort": "Feuerwirbel",
+   "erklaerung": "Orange-rote Wirbel aus Feuer, die Narella losschickt. Sie folgen zufälligen Spielern und machen Schaden und CC. Zieh sie von der Gruppe weg (kiten)."
+  },
+  {
+   "wort": "Breakbar",
+   "erklaerung": "Leiste unter dem Lebensbalken. Leert ihr sie mit CC, ist der Gegner kurz wehrlos."
+  },
+  {
+   "wort": "CC",
+   "erklaerung": "Crowd Control: Fähigkeiten wie Betäuben, Wegstoßen oder Umwerfen. Sie leeren die Breakbar."
+  },
+  {
+   "wort": "Stability",
+   "erklaerung": "Ein Boon (im deutschen Spiel: Stabilität), der vor Umwerfen schützt."
+  },
+  {
+   "wort": "Feuerflächen",
+   "erklaerung": "Narella schießt auf Spieler; wo der Schuss landet, bleibt eine rote, brennende Fläche liegen. Zieh sie nicht zum Käfig."
+  },
+  {
+   "wort": "Sapper Bomb",
+   "erklaerung": "Ein grüner Kreis um einen Spieler, über seinem Kopf eine Bombe (deutsch: Pionierbombe). Er wirft sie weg; trifft sie den Käfig, nimmt er Schaden. Auf ein Launch Pad geworfen, schleudert sie dich hoch."
+  },
+  {
+   "wort": "Flak",
+   "erklaerung": "Narellas Schüsse auf den Boden. Wo sie einschlagen, bleibt eine Feuerfläche. Geh sofort raus."
+  },
+  {
+   "wort": "Bombardier",
+   "erklaerung": "Ein Bandit außerhalb des Lagers, der einen Mörser aufbaut. Kniet er, hat er eine Breakbar."
+  },
+  {
+   "wort": "Werfer",
+   "erklaerung": "Spieler oben am Rand, die Bienenkörbe und Ölfässer werfen."
+  },
+  {
+   "wort": "Gruppe im Lager",
+   "erklaerung": "Die Spieler, die gemeinsam im Lager Schaden machen oder heilen."
+  }
+ ],
+ "arena": {
+  "gelaende": {"art": "prozedural", "stil": "lager", "umgebung": "moos"},
+  "rechteck": [
+   -2950,
+   -12300,
+   3150,
+   -7200
+  ],
+  "drehung": 0,
+  "r": 2700,
+  "r_quelle": "L3",
+  "legende": "Norden ist oben, ihr startet rechts auf dem Turm am Tor. Berg kommt von rechts, Zane von unten, Narella von links oben. Der Käfig steht links, die Mörser bauen draußen rechts auf.",
+  "formen": [
+   {
+    "material": "sand",
+    "art": "vieleck",
+    "titel": "Lager",
+    "punkte": [
+     {
+      "x": -1000,
+      "y": -12250
+     },
+     {
+      "x": -950,
+      "y": -12150
+     },
+     {
+      "x": -350,
+      "y": -12250
+     },
+     {
+      "x": -50,
+      "y": -11950
+     },
+     {
+      "x": 100,
+      "y": -12050
+     },
+     {
+      "x": 250,
+      "y": -11750
+     },
+     {
+      "x": 400,
+      "y": -11800
+     },
+     {
+      "x": 500,
+      "y": -11650
+     },
+     {
+      "x": 700,
+      "y": -11750
+     },
+     {
+      "x": 950,
+      "y": -11150
+     },
+     {
+      "x": 1200,
+      "y": -11000
+     },
+     {
+      "x": 1150,
+      "y": -10700
+     },
+     {
+      "x": 800,
+      "y": -10100
+     },
+     {
+      "x": 850,
+      "y": -9950
+     },
+     {
+      "x": 1150,
+      "y": -9800
+     },
+     {
+      "x": 950,
+      "y": -9400
+     },
+     {
+      "x": 650,
+      "y": -9500
+     },
+     {
+      "x": 650,
+      "y": -9350
+     },
+     {
+      "x": 500,
+      "y": -9150
+     },
+     {
+      "x": 600,
+      "y": -9000
+     },
+     {
+      "x": 800,
+      "y": -8950
+     },
+     {
+      "x": 850,
+      "y": -8800
+     },
+     {
+      "x": 750,
+      "y": -8650
+     },
+     {
+      "x": 550,
+      "y": -8700
+     },
+     {
+      "x": 400,
+      "y": -8850
+     },
+     {
+      "x": 250,
+      "y": -8800
+     },
+     {
+      "x": 50,
+      "y": -7700
+     },
+     {
+      "x": -50,
+      "y": -7250
+     },
+     {
+      "x": -2100,
+      "y": -7350
+     },
+     {
+      "x": -2100,
+      "y": -8900
+     },
+     {
+      "x": -2300,
+      "y": -8950
+     },
+     {
+      "x": -2300,
+      "y": -9100
+     },
+     {
+      "x": -2200,
+      "y": -9150
+     },
+     {
+      "x": -2400,
+      "y": -9400
+     },
+     {
+      "x": -2700,
+      "y": -9350
+     },
+     {
+      "x": -2900,
+      "y": -9600
+     },
+     {
+      "x": -2700,
+      "y": -9850
+     },
+     {
+      "x": -2350,
+      "y": -11650
+     }
+    ],
+    "ebene": "boden",
+    "muster": "keins",
+    "rand": "wand",
+    "quelle": "L3",
+    "rand_material": "palisade"
+   },
+   {
+    "art": "vieleck",
+    "legende": "Draußen",
+    "titel": "Draußen",
+    "punkte": [
+     {
+      "x": 1765,
+      "y": -10722
+     },
+     {
+      "x": 1930,
+      "y": -11115
+     },
+     {
+      "x": 2159,
+      "y": -11383
+     },
+     {
+      "x": 2645,
+      "y": -11632
+     },
+     {
+      "x": 2751,
+      "y": -11629
+     },
+     {
+      "x": 3083,
+      "y": -10560
+     },
+     {
+      "x": 2798,
+      "y": -10219
+     },
+     {
+      "x": 2164,
+      "y": -9866
+     },
+     {
+      "x": 2061,
+      "y": -9919
+     },
+     {
+      "x": 1823,
+      "y": -10444
+     }
+    ],
+    "ebene": "boden",
+    "muster": "keins",
+    "rand": "kante",
+    "quelle": "L3",
+    "material": "gras"
+   },
+   {
+    "material": "holz",
+    "art": "vieleck",
+    "legende": "Holzdeck",
+    "titel": "Holzdeck",
+    "punkte": [
+     {
+      "x": -1320,
+      "y": -10040
+     },
+     {
+      "x": -1980,
+      "y": -10170
+     },
+     {
+      "x": -1780,
+      "y": -11270
+     },
+     {
+      "x": -1280,
+      "y": -11170
+     },
+     {
+      "x": -1400,
+      "y": -10660
+     },
+     {
+      "x": -1220,
+      "y": -10580
+     }
+    ],
+    "ebene": "zonen",
+    "muster": "gitter",
+    "rand": "kante",
+    "quelle": "Q6"
+   }
+  ],
+  "objekte": [{"art": "objekt", "symbol": "tor", "ort": "tor_west", "legende": "Tor", "rang": "neben"}, {"art": "objekt", "symbol": "tor", "ort": "tor_ost", "legende": "Tor", "rang": "neben"}, {"art": "objekt", "symbol": "tor", "ort": "tor_sued", "legende": "Tor", "rang": "neben"}],
+  "orte": {
+   "tor_sued": {"x": 248, "y": -11776, "quelle": "L3", "messung": "normal/tore/sued/ort"},
+   "tor_ost": {"x": 816, "y": -8737, "quelle": "L3", "messung": "normal/tore/ost/ort"},
+   "tor_west": {"x": -2100, "y": -8767, "quelle": "L3", "messung": "normal/tore/west/ort"},
+   "mitte": {
+    "x": -170,
+    "y": -9758,
+    "quelle": "Q4"
+   },
+   "kaefig": {
+    "x": -1524,
+    "y": -9784,
+    "quelle": "L3",
+    "messung": "normal/kaefig/ort"
+   },
+   "gruppe_start": {
+    "x": -271,
+    "y": -9176,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Zeit 1 von 3/gruppe"
+   },
+   "berg": {
+    "x": 118,
+    "y": -9055,
+    "quelle": "L2",
+    "messung": "normal/top/phasen/Berg/boss/Berg"
+   },
+   "gruppe_berg": {
+    "x": 56,
+    "y": -9116,
+    "quelle": "L2",
+    "messung": "normal/top/phasen/Berg/gruppe"
+   },
+   "tank_berg": {
+    "x": 177,
+    "y": -9010,
+    "quelle": "L2",
+    "messung": "normal/top/phasen/Berg/rollen/tank"
+   },
+   "zane": {
+    "x": 443,
+    "y": -11740,
+    "quelle": "L2",
+    "messung": "normal/top/phasen/Zane/boss/Zane"
+   },
+   "gruppe_zane": {
+    "x": 404,
+    "y": -11814,
+    "quelle": "L2",
+    "messung": "normal/top/phasen/Zane/gruppe"
+   },
+   "tank_zane": {
+    "x": -83,
+    "y": -11484,
+    "quelle": "L2",
+    "messung": "normal/top/phasen/Zane/rollen/tank"
+   },
+   "narella": {
+    "x": -1277,
+    "y": -8666,
+    "quelle": "L2",
+    "messung": "normal/top/phasen/Narella/boss/Narella"
+   },
+   "gruppe_narella": {
+    "x": -1305,
+    "y": -8753,
+    "quelle": "L2",
+    "messung": "normal/top/phasen/Narella/gruppe"
+   },
+   "tank_narella": {
+    "x": -1203,
+    "y": -8775,
+    "quelle": "L2",
+    "messung": "normal/top/phasen/Narella/rollen/tank"
+   },
+   "vor_osttor": {
+    "x": 1300,
+    "y": -9250,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "start_turm": {
+    "x": 758,
+    "y": -9702,
+    "quelle": "L1",
+    "messung": "normal/alle/start"
+   },
+   "sprungplatte_nord": {
+    "x": -641,
+    "y": -8744,
+    "quelle": "L3",
+    "messung": "normal/sprungplatten/nord/ort"
+   },
+   "sprungplatte_sued": {
+    "x": 380,
+    "y": -10860,
+    "quelle": "L3",
+    "messung": "normal/sprungplatten/sued/ort"
+   },
+   "sprungplatte_aussen": {
+    "x": 2476,
+    "y": -10963,
+    "quelle": "L3",
+    "messung": "normal/sprungplatten/aussen/ort"
+   },
+   "landung_ost": {
+    "x": 2901,
+    "y": -10627,
+    "quelle": "L3",
+    "messung": "normal/sprungplatten/landung_ost/ort"
+   },
+   "sab_tor": {
+    "x": -2170,
+    "y": -8889,
+    "quelle": "L3",
+    "messung": "normal/saboteure/west_weg/punkte/0/ort"
+   },
+   "sab_weg_1": {
+    "x": -1785,
+    "y": -9121,
+    "quelle": "L3",
+    "messung": "normal/saboteure/west_weg/punkte/1/ort"
+   },
+   "sab_weg_2": {
+    "x": -1464,
+    "y": -9462,
+    "quelle": "L3",
+    "messung": "normal/saboteure/west_weg/punkte/2/ort"
+   },
+   "sab_bombe": {
+    "x": -1349,
+    "y": -9804,
+    "quelle": "L3",
+    "messung": "normal/saboteure/bombenplatz"
+   },
+   "moerser_1": {
+    "x": 2078,
+    "y": -9975,
+    "quelle": "L3",
+    "messung": "normal/moerser/wellen/0/orte/0"
+   },
+   "bombardier_1": {
+    "x": 2759,
+    "y": -10264,
+    "quelle": "L3",
+    "messung": "normal/moerser/anmarsch_1/punkte/0/ort"
+   },
+   "bombardier_2": {
+    "x": 2325,
+    "y": -10088,
+    "quelle": "L3",
+    "messung": "normal/moerser/anmarsch_1/punkte/1/ort"
+   },
+   "brecher_1": {
+    "x": -320,
+    "y": -9913,
+    "quelle": "L3",
+    "messung": "normal/brecher_weg/punkte/0/ort",
+    "beispiel": true
+   },
+   "brecher_2": {
+    "x": 409,
+    "y": -10688,
+    "quelle": "L3",
+    "messung": "normal/brecher_weg/punkte/1/ort",
+    "beispiel": true
+   },
+   "brecher_cc": {
+    "x": 2154,
+    "y": -10544,
+    "quelle": "L3",
+    "messung": "normal/brecher_weg/punkte/4/ort",
+    "beispiel": true
+   },
+   "brecher_zurueck": {
+    "x": 270,
+    "y": -10287,
+    "quelle": "L3",
+    "messung": "normal/brecher_weg/punkte/6/ort",
+    "beispiel": true
+   },
+   "bombe_start": {
+    "x": -1279,
+    "y": -9594,
+    "quelle": "L3",
+    "messung": "normal/sapper_bomben/beispiel/start",
+    "beispiel": true
+   },
+   "bombe_ende": {
+    "x": -981,
+    "y": -9487,
+    "quelle": "L3",
+    "messung": "normal/sapper_bomben/beispiel/ende",
+    "beispiel": true
+   },
+   "zane_auftritt": {
+    "x": -30,
+    "y": -11417,
+    "quelle": "L3",
+    "messung": "normal/anfuehrer/Zane/auftritt_ort"
+   },
+   "zane_sprung": {
+    "x": -434,
+    "y": -10727,
+    "quelle": "L3",
+    "messung": "normal/zane_hagel/spruenge/1/nach"
+   },
+   "narella_auftritt": {
+    "x": -1322,
+    "y": -8736,
+    "quelle": "L3",
+    "messung": "normal/anfuehrer/Narella/auftritt_ort"
+   },
+   "gruppe_narella_m": {
+    "x": -1290,
+    "y": -8799,
+    "quelle": "L3",
+    "messung": "normal/anfuehrer/Narella/gruppe_median"
+   },
+   "wirbel_start": {
+    "x": -1361,
+    "y": -8905,
+    "quelle": "L3",
+    "messung": "normal/narella/feuerwirbel_erster_weg/punkte/0/ort"
+   },
+   "oel_wurf": {
+    "x": -1294,
+    "y": -8257,
+    "quelle": "L3",
+    "messung": "normal/narella/oelwurf/ort_median",
+    "beispiel": true
+   },
+   "oel_pfuetze": {
+    "x": -1279,
+    "y": -8574,
+    "quelle": "L3",
+    "messung": "normal/narella/oelpfuetzen/7/ort"
+   },
+   "sab_cc": {
+    "x": -1250,
+    "y": -9550,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "am_kaefig": {
+    "x": -1400,
+    "y": -9700,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "vor_berg": {
+    "x": 342,
+    "y": -8886,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "zane_sued": {
+    "x": -30,
+    "y": -11720,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "zwischen_zane_kaefig": {
+    "x": -900,
+    "y": -10330,
+    "quelle": "Q8",
+    "beispiel": true
+   },
+   "kite_1": {
+    "x": -1650,
+    "y": -8450,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "wirbel_west": {
+    "x": -1950,
+    "y": -9000,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "wirbel_nord": {
+    "x": -1950,
+    "y": -8500,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "kite_2": {
+    "x": -1950,
+    "y": -8150,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "kite_3": {
+    "x": -1950,
+    "y": -7600,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "moerser_1_platz": {
+    "x": 2000,
+    "y": -10180,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "wirbel_du_0": {
+    "x": -1234,
+    "y": -8716,
+    "quelle": "Q3",
+    "beispiel": true
+   }
+  },
+  "orientierung": {
+   "eingang": {
+    "ort": "start_turm",
+    "richtung": 320,
+    "text": "Start: Turm am Tor rechts",
+    "quelle": "Q3"
+   },
+   "merkpunkte": [
+    {
+     "ort": "sprungplatte_nord",
+     "text": "Launch Pad",
+     "symbol": "sprungplatte",
+     "quelle": "L3"
+    },
+    {
+     "ort": "sprungplatte_sued",
+     "text": "Launch Pad",
+     "symbol": "sprungplatte",
+     "quelle": "L3"
+    },
+    {
+     "ort": "sprungplatte_aussen",
+     "text": "Launch Pad",
+     "symbol": "sprungplatte",
+     "quelle": "L3"
+    }
+   ]
+  }
+ },
+ "rollen": [
+  {
+   "id": "dps",
+   "name": "DPS",
+   "kurz": "Mach Schaden."
+  },
+  {
+   "id": "werfer",
+   "name": "Werfer",
+   "kurz": "Wirf Bienenkörbe und Ölfässer.",
+   "aufgabe": "beehive_throw",
+   "ueber": "dps"
+  },
+  {
+   "id": "moerser",
+   "name": "Mörser-Brecher",
+   "kurz": "Brich die Mörser draußen.",
+   "aufgabe": "shell_shocked",
+   "ueber": "dps"
+  },
+  {
+   "id": "tank",
+   "name": "Tank",
+   "kurz": "Zieh die Anführer vom Käfig weg."
+  },
+  {
+   "id": "heiler",
+   "name": "Heiler",
+   "kurz": "Halt die Gruppe am Leben."
+  }
+ ],
+ "modi": {
+  "normal": {
+   "enrage_s": 540,
+   "quelle": "Q5"
+  }
+ },
+ "sonderaufgaben": "Nuhoch-Enttarnung: Leg einen Spieler fest, der Saboteure sichtbar macht und ihre Breakbar bricht.",
+ "schritte": [
+  {
+   "id": "anfang",
+   "titel": "Anfang: Lager halten",
+   "hp": "Uhr 9:00 bis 6:50",
+   "ei_phasen": [],
+   "abschnitte": [
+    "Zeit 1 von 3"
+   ],
+   "mechaniken": [
+    "kaefig",
+    "Hit Cage"
+   ],
+   "was": "Zuerst stürmen nur Banditen und Scharfschützen das Lager, die Anführer warten.",
+   "szenen": {
+    "dps": {
+     "satz": "Bleib mit der Gruppe zwischen Käfig und Tor rechts, töte kommende Banditen. Zieh nichts zum Käfig.",
+     "kurz": "Töte Banditen zwischen Käfig und Tor rechts.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "vor_osttor"
+      },
+      {
+       "art": "objekt",
+       "symbol": "kaefig",
+       "ort": "kaefig",
+       "text": "Käfig"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_start"
+      }
+     ]
+    },
+    "werfer": {
+     "satz": "Geh nach oben auf die Wege am Rand. Hol dir einen Bienenkorb und behalt ihn für Berg.",
+     "kurz": "Geh nach oben, hol einen Bienenkorb für Berg."
+    },
+    "moerser": {
+     "satz": "Bleib vorerst bei der Gruppe. Die Mörser kommen erst später.",
+     "kurz": "Bleib bei der Gruppe."
+    },
+    "tank": {
+     "satz": "Bleib bei der Gruppe zwischen Käfig und Tor rechts. Dein Einsatz beginnt mit Berg.",
+     "kurz": "Bleib bei der Gruppe."
+    },
+    "heiler": {
+     "satz": "Bleib bei der Gruppe und heile sie. Halte Zustandsentfernung bereit.",
+     "kurz": "Heil die Gruppe."
+    }
+   },
+   "alles": {
+    "satz": "So stehen alle: zwischen Käfig und Tor rechts, die Werfer oben am Rand.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "vor_osttor"
+     },
+     {
+      "art": "objekt",
+      "symbol": "kaefig",
+      "ort": "kaefig",
+      "text": "Käfig"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_start",
+      "text": "Gruppe",
+      "begriff": "Gruppe im Lager"
+     }
+    ]
+   }
+  },
+  {
+   "id": "berg",
+   "titel": "Berg und erster Saboteur",
+   "hp": "Uhr 6:50 bis 4:50",
+   "ei_phasen": [
+    "Berg"
+   ],
+   "mechaniken": [
+    "berg",
+    "Smash",
+    "Beehive.T",
+    "Beehive.H.B",
+    "saboteur",
+    "Hit Cage"
+   ],
+   "was": "Berg schlägt alles vor sich, danach schleicht ein Saboteur zum Käfig.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh mit der Gruppe neben Berg, nie vor ihm. Legt ein Saboteur am Käfig seine Bombe, hilf mit CC: Dir bleiben 10 Sekunden. Hast du eine Sapper Bomb, wirf sie weg vom Käfig.",
+     "kurz": "Steh neben Berg, brich Saboteure am Käfig mit CC.",
+     "objekte": [
+      {
+       "art": "objekt",
+       "symbol": "kaefig",
+       "ort": "kaefig",
+       "text": "Käfig"
+      },
+      {
+       "art": "boss",
+       "ort": "berg",
+       "text": "Berg",
+       "marke": "berg",
+       "mechanik": "berg"
+      },
+      {
+       "art": "kegel",
+       "mechanik": "Smash",
+       "ort": "berg",
+       "richtung": 37,
+       "breite": 80,
+       "text": "Schlag"
+      },
+      {
+       "art": "add",
+       "mechanik": "saboteur",
+       "ort": {
+        "x": 900,
+        "y": -10500
+       },
+       "text": "Saboteur: zum Käfig",
+       "nach": {
+        "x": -60,
+        "y": -9850
+       }
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Hit Cage",
+       "ort": "du",
+       "text": "Sapper Bomb",
+       "boden": "warnung"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_berg"
+      },
+      {
+       "art": "pfeil",
+       "von": "du",
+       "nach": {
+        "x": 56,
+        "y": -8100
+       },
+       "text": "weg vom Käfig werfen"
+      }
+     ]
+    },
+    "werfer": {
+     "satz": "Wirf deinen Bienenkorb auf Berg. Den nächsten behältst du für den Saboteur.",
+     "kurz": "Wirf den Bienenkorb auf Berg."
+    },
+    "moerser": {
+     "satz": "Mach Schaden auf Berg. Nimm bei etwa 5:20 Restzeit eine Sapper Bomb, wirf sie auf das Launch Pad unten. Sie schleudert dich zum ersten Mörser, der ab etwa 5:05 aufbaut.",
+     "kurz": "DPS auf Berg, flieg ab 5:20 mit Sapper Bomb zum Mörser."
+    },
+    "tank": {
+     "satz": "Zieh Berg vom Käfig weg, dreh ihn nach außen.",
+     "kurz": "Zieh Berg vom Käfig weg.",
+     "objekte": [
+      {
+       "art": "objekt",
+       "symbol": "kaefig",
+       "ort": "kaefig",
+       "text": "Käfig"
+      },
+      {
+       "art": "boss",
+       "ort": "berg",
+       "text": "Berg",
+       "marke": "berg",
+       "mechanik": "berg"
+      },
+      {
+       "art": "kegel",
+       "mechanik": "Smash",
+       "ort": "berg",
+       "richtung": 37,
+       "breite": 80,
+       "text": "Schlag"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_berg",
+       "text": "Gruppe",
+       "begriff": "Gruppe im Lager"
+      },
+      {
+       "art": "du",
+       "ort": "tank_berg"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib bei der Gruppe neben Berg und heile sie.",
+     "kurz": "Heil die Gruppe."
+    }
+   },
+   "alles": {
+    "satz": "So stehen alle: Tank dreht Berg vom Käfig weg, Gruppe neben ihm.",
+    "objekte": [
+     {
+      "art": "objekt",
+      "symbol": "kaefig",
+      "ort": "kaefig",
+      "text": "Käfig"
+     },
+     {
+      "art": "boss",
+      "ort": "berg",
+      "text": "Berg",
+      "marke": "berg",
+      "mechanik": "berg"
+     },
+     {
+      "art": "kegel",
+      "mechanik": "Smash",
+      "ort": "berg",
+      "richtung": 37,
+      "breite": 80,
+      "text": "Schlag"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_berg",
+      "text": "Gruppe mit Tank",
+      "begriff": "Gruppe im Lager"
+     },
+     {
+      "art": "add",
+      "mechanik": "saboteur",
+      "ort": {
+       "x": 900,
+       "y": -10500
+      },
+      "text": "Saboteur: zum Käfig",
+      "nach": {
+       "x": -60,
+       "y": -9850
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "zane",
+   "titel": "Zane unten, Mörser",
+   "hp": "Uhr 4:50 bis 2:47",
+   "ei_phasen": [
+    "Zane"
+   ],
+   "mechaniken": [
+    "zane",
+    "Zane Cone",
+    "Blinded",
+    "moerser",
+    "Launched",
+    "saboteur",
+    "Hit Cage"
+   ],
+   "was": "Zane kommt durchs Tor unten und schießt Kugelhagel, Mörser beschießen das Lager.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh mit der Gruppe unterhalb von Zane, nie zwischen Zane und Käfig: Sein Kugelhagel zerstört sonst den Käfig. Wer weit weg steht, zieht seinen Sprung auf sich.",
+     "kurz": "Steh unterhalb von Zane, nie zwischen ihm und dem Käfig.",
+     "objekte": [
+      {
+       "art": "objekt",
+       "symbol": "kaefig",
+       "ort": "kaefig",
+       "text": "Käfig"
+      },
+      {
+       "art": "boss",
+       "ort": "zane",
+       "text": "Zane",
+       "marke": "zane",
+       "mechanik": "zane"
+      },
+      {
+       "art": "kegel",
+       "mechanik": "Zane Cone",
+       "ort": "zane",
+       "richtung": 287,
+       "breite": 81,
+       "text": "Kugelhagel"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_zane"
+      }
+     ]
+    },
+    "werfer": {
+     "satz": "Bleib oben. Kommt ein Saboteur, wirf vor dem Käfig einen Bienenkorb auf ihn.",
+     "kurz": "Wirf Bienenkörbe auf Saboteure."
+    },
+    "moerser": {
+     "satz": "Warte draußen, bis der Bombardier kniet, brich dann seine Breakbar mit CC. Ab 3:04 kommen drei nacheinander. Flieg mit einer Sapper Bomb über das Launch Pad zurück.",
+     "kurz": "Brich draußen den knienden Bombardier, ab 3:04 kommen drei."
+    },
+    "tank": {
+     "satz": "Halt Zane am Tor unten. Unterhalb von ihm steht die Gruppe, sein Kugelhagel zeigt vom Käfig weg. Er springt zum entferntesten Spieler: Lauf ihm nicht nach.",
+     "kurz": "Halt Zane am Tor unten, die Gruppe steht unterhalb.",
+     "objekte": [
+      {
+       "art": "objekt",
+       "symbol": "kaefig",
+       "ort": "kaefig",
+       "text": "Käfig"
+      },
+      {
+       "art": "boss",
+       "ort": "zane",
+       "text": "Zane",
+       "marke": "zane",
+       "mechanik": "zane"
+      },
+      {
+       "art": "kegel",
+       "mechanik": "Zane Cone",
+       "ort": "zane",
+       "richtung": 287,
+       "breite": 81,
+       "text": "Kugelhagel"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_zane",
+       "text": "Gruppe",
+       "begriff": "Gruppe im Lager"
+      },
+      {
+       "art": "du",
+       "ort": "tank_zane"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib bei der Gruppe am Tor unten. Entfern Blindheit und heile nach dem Kugelhagel.",
+     "kurz": "Heil die Gruppe, entfern Blindheit."
+    }
+   },
+   "alles": {
+    "satz": "So stehen alle: am Tor unten bei Zane, Kugelhagel vom Käfig weg. Die Mörser-Brecher sind draußen.",
+    "objekte": [
+     {
+      "art": "objekt",
+      "symbol": "kaefig",
+      "ort": "kaefig",
+      "text": "Käfig"
+     },
+     {
+      "art": "boss",
+      "ort": "zane",
+      "text": "Zane",
+      "marke": "zane",
+      "mechanik": "zane"
+     },
+     {
+      "art": "kegel",
+      "mechanik": "Zane Cone",
+      "ort": "zane",
+      "richtung": 287,
+      "breite": 81,
+      "text": "Kugelhagel"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_zane",
+      "text": "Gruppe mit Tank",
+      "begriff": "Gruppe im Lager"
+     }
+    ]
+   }
+  },
+  {
+   "id": "narella",
+   "titel": "Narella oben links",
+   "hp": "Uhr 2:47 bis Ende",
+   "ei_phasen": [
+    "Narella"
+   ],
+   "mechaniken": [
+    "narella",
+    "Tornado.N",
+    "Flak",
+    "SlowBurn.A",
+    "OilKeg.T",
+    "saboteur",
+    "Hit Cage"
+   ],
+   "was": "Narella erscheint oben links, speit Feuer und legt Feuerflächen.",
+   "szenen": {
+    "dps": {
+     "satz": "Greif Narella oben links an. Folgt dir ein Feuerwirbel, lauf von der Gruppe weg. Töte Narella schnell, sonst kommen späte Saboteure.",
+     "kurz": "Töte Narella schnell, zieh Feuerwirbel von der Gruppe weg.",
+     "objekte": [
+      {
+       "art": "objekt",
+       "symbol": "kaefig",
+       "ort": "kaefig",
+       "text": "Käfig"
+      },
+      {
+       "art": "boss",
+       "ort": "narella",
+       "text": "Narella",
+       "marke": "narella",
+       "mechanik": "narella"
+      },
+      {
+       "art": "kugel",
+       "mechanik": "Tornado.N",
+       "ort": {
+        "x": -2100,
+        "y": -8300
+       },
+       "text": "Feuerwirbel: folgt dir",
+       "nach": "gruppe_narella"
+      },
+      {
+       "art": "kegel",
+       "mechanik": "SlowBurn.A",
+       "ort": "narella",
+       "richtung": 304,
+       "breite": 60,
+       "r": 500,
+       "farbe": "orange",
+       "text": "Flammenwerfer: nicht davor"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "Flak",
+       "ort": {
+        "x": -700,
+        "y": -8300
+       },
+       "r": 200,
+       "text": "Feuerfläche: raus",
+       "boden": "leuchtend"
+      },
+      {
+       "art": "add",
+       "mechanik": "saboteur",
+       "ort": {
+        "x": 500,
+        "y": -10500
+       },
+       "text": "Saboteur: zum Käfig",
+       "nach": {
+        "x": -60,
+        "y": -9880
+       }
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_narella"
+      }
+     ]
+    },
+    "werfer": {
+     "satz": "Wirf von der Kante oberhalb von Narella Ölfässer auf sie. Ihr eigenes Feuer zündet das Öl und schadet ihr.",
+     "kurz": "Wirf Ölfässer von oben auf Narella.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "narella",
+       "text": "Narella",
+       "marke": "narella",
+       "mechanik": "narella"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_narella",
+       "text": "Gruppe",
+       "begriff": "Gruppe im Lager"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": -1277,
+        "y": -8016
+       },
+       "beispiel": true
+      },
+      {
+       "art": "pfeil",
+       "von": "du",
+       "nach": "narella",
+       "text": "Fass werfen"
+      }
+     ]
+    },
+    "moerser": {
+     "satz": "Brich weiter die Mörser draußen. Die letzten zwei bauen an anderen Stellen auf. Ist Narella schon schwach, lass den letzten Mörser aus.",
+     "kurz": "Brich die Mörser, lass den letzten notfalls aus."
+    },
+    "tank": {
+     "satz": "Halte Narella oben links und zieh ihre Feuerflächen nicht zum Käfig.",
+     "kurz": "Halt Narella oben links.",
+     "objekte": [
+      {
+       "art": "objekt",
+       "symbol": "kaefig",
+       "ort": "kaefig",
+       "text": "Käfig"
+      },
+      {
+       "art": "boss",
+       "ort": "narella",
+       "text": "Narella",
+       "marke": "narella",
+       "mechanik": "narella"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_narella",
+       "text": "Gruppe",
+       "begriff": "Gruppe im Lager"
+      },
+      {
+       "art": "kegel",
+       "mechanik": "SlowBurn.A",
+       "ort": "narella",
+       "richtung": 304,
+       "breite": 60,
+       "r": 500,
+       "farbe": "orange",
+       "text": "Flammenwerfer: nicht davor"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "Flak",
+       "ort": {
+        "x": -700,
+        "y": -8300
+       },
+       "r": 200,
+       "text": "Feuerfläche: raus",
+       "boden": "leuchtend"
+      },
+      {
+       "art": "du",
+       "ort": "tank_narella"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Gib Stability gegen die Feuerwirbel und entfern Brennen. Überleben geht vor Schaden.",
+     "kurz": "Gib Stability, entfern Brennen."
+    }
+   },
+   "alles": {
+    "satz": "So stehen alle: bei Narella oben links, die Werfer oben an der Kante.",
+    "objekte": [
+     {
+      "art": "objekt",
+      "symbol": "kaefig",
+      "ort": "kaefig",
+      "text": "Käfig"
+     },
+     {
+      "art": "boss",
+      "ort": "narella",
+      "text": "Narella",
+      "marke": "narella",
+      "mechanik": "narella"
+     },
+     {
+      "art": "kugel",
+      "mechanik": "Tornado.N",
+      "ort": {
+       "x": -2100,
+       "y": -8300
+      },
+      "text": "Feuerwirbel: folgt Spielern",
+      "nach": "gruppe_narella"
+     },
+     {
+      "art": "kegel",
+      "mechanik": "SlowBurn.A",
+      "ort": "narella",
+      "richtung": 304,
+      "breite": 60,
+      "r": 500,
+      "farbe": "orange",
+      "text": "Flammenwerfer: nicht davor"
+     },
+     {
+      "art": "bodenfeld",
+      "mechanik": "Flak",
+      "ort": {
+       "x": -700,
+       "y": -8300
+      },
+      "r": 200,
+      "text": "Feuerfläche: raus",
+      "boden": "leuchtend"
+     },
+     {
+      "art": "add",
+      "mechanik": "saboteur",
+      "ort": {
+       "x": 500,
+       "y": -10500
+      },
+      "text": "Saboteur: zum Käfig",
+      "nach": {
+       "x": -60,
+       "y": -9880
+      }
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_narella",
+      "text": "Gruppe mit Tank",
+      "begriff": "Gruppe im Lager"
+     },
+     {
+      "art": "spieler",
+      "ort": {
+       "x": -1277,
+       "y": -8016
+      },
+      "text": "Werfer",
+      "beispiel": true
+     }
+    ]
+   },
+   "ausschnitt": [
+    -2400,
+    -10900,
+    1000,
+    -7700
+   ]
+  }
+ ],
+ "mechaniken": [
+  {
+   "id": "kaefig",
+   "form": "objekt",
+   "text": {
+    "name": "Käfig",
+    "was": "Der Käfig mit den Gefangenen. Bomben, Schläge und Kugeln auf ihn kosten seine Leben."
+   },
+   "art": "wissen",
+   "info": "Bomben und Kugeln kosten den Käfig mit den Gefangenen Leben.",
+   "tun": "Halt Bomben und Gegner vom Käfig fern."
+  },
+  {
+   "id": "berg",
+   "form": "boss",
+   "text": {
+    "name": "Berg",
+    "was": "Der erste Anführer, ein schwerer Schläger. Er kommt durchs Tor rechts."
+   },
+   "art": "wissen",
+   "info": "Berg, ein schwerer Schläger, kommt durchs Tor rechts.",
+   "tun": "Greif ihn von der Seite an, nie von vorn.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Berg erscheint am Tor rechts und bleibt dort stehen, der Tank dreht ihn vom Käfig weg.",
+    "quelle": "Q3"
+   }
+  },
+  {
+   "id": "zane",
+   "form": "boss",
+   "text": {
+    "name": "Zane",
+    "was": "Der zweite Anführer, ein Schütze. Er kommt durchs Tor unten."
+   },
+   "art": "wissen",
+   "info": "Zane, ein Schütze, kommt durchs Tor unten.",
+   "tun": "Steh unterhalb von Zane, nie zwischen ihm und dem Käfig.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Zane erscheint am Tor unten und bleibt dort stehen, die Gruppe steht unterhalb von ihm.",
+    "quelle": "Q3"
+   }
+  },
+  {
+   "id": "narella",
+   "form": "boss",
+   "text": {
+    "name": "Narella",
+    "was": "Die dritte Anführerin mit Flammenwerfer. Sie kommt oben links."
+   },
+   "art": "wissen",
+   "info": "Narella, die Anführerin mit Flammenwerfer, erscheint oben links.",
+   "tun": "Töte sie schnell und weich ihrem Feuer aus.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Narella erscheint oben links im Lager und bleibt dort stehen.",
+    "quelle": "Q3"
+   }
+  },
+  {
+   "id": "saboteur",
+   "form": "add",
+   "text": {
+    "name": "Saboteur",
+    "was": "Unsichtbarer Bandit mit einer Bombe für den Käfig.",
+    "ausweichen": "Mit Nuhoch-Enttarnung sichtbar machen, Breakbar brechen, dann töten."
+   },
+   "art": "cc",
+   "info": "Ein unsichtbarer Saboteur schleicht mit einer Bombe zum Käfig.",
+   "tun": "Mach ihn mit Nuhoch-Enttarnung sichtbar, brich die Breakbar, töte ihn.",
+   "verhalten": {
+    "art": "bewegt",
+    "beleg": "Der Saboteur läuft vom Rand zum Käfig und legt dort seine Bombe.",
+    "quelle": "Q3"
+   }
+  },
+  {
+   "id": "moerser",
+   "form": "add",
+   "text": {
+    "name": "Mörser",
+    "was": "Geschütze außerhalb des Lagers, etwa jede Minute ein neues.",
+    "ausweichen": "Mörser-Brecher springen hinaus und brechen den knienden Bombardier mit CC."
+   },
+   "art": "aufgabe",
+   "info": "Etwa jede Minute baut außerhalb des Lagers ein Mörser auf.",
+   "tun": "Spring hinaus und brich den knienden Bombardier mit CC."
+  },
+  {
+   "ei_name": "Smash",
+   "form": "kegel",
+   "r": 550,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Berg schlägt mit der Waffe von oben.",
+   "tun": "Weich aus, sobald Berg die Waffe hebt.",
+   "legende": "Schlag",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Berg schlägt mit dem Hammer in einen festen Kegel vor sich.",
+    "quelle": "Q4"
+   },
+   "breite": 80,
+   "zeit": {
+    "laedt": 2250,
+    "lebt": 2250,
+    "quelle": "Q4",
+    "beleg": "Elite Insights: Der Kegel wächst ab Cast-Beginn 2,25 s bis zum Schlag. In 11 Logs dauert jeder der 23 Schläge so lang."
+   }
+  },
+  {
+   "ei_name": "Zane Cone",
+   "form": "kegel",
+   "r": 1500,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Zane schießt einen Kugelhagel in einem Kegel vor sich.",
+   "tun": "Steh nicht vor Zane im Kegel, oder blocke.",
+   "legende": "Kugelhagel",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Zane schießt in einen festen Kegel vor sich; die Gruppe steht unterhalb, der Kegel zeigt vom Käfig weg.",
+    "quelle": "Q3"
+   },
+   "breite": 81,
+   "zeit": {
+    "lebt": 400,
+    "quelle": "Q4",
+    "beleg": "Elite Insights: drei Kegel mit 28, 54 und 81 Grad, je 0,4 s, im Abstand von 0,8 s."
+   }
+  },
+  {
+   "ei_name": "Hit Cage",
+   "form": "kreis",
+   "r": 180,
+   "farbe": "gelb",
+   "quelle": "Q4",
+   "art": "aufgabe",
+   "info": "Eine Sapper Bomb am Käfig kostet ihn Leben.",
+   "tun": "Wirf Sapper Bombs auf ein Launch Pad, nie auf den Käfig.",
+   "symbol": "bombe",
+   "verhalten": {
+    "art": "folgt",
+    "quelle": "Q4",
+    "beleg": "Elite Insights hängt den Kreis an den Spieler: Er läuft mit dem Bombenträger mit."
+   },
+   "zeit": {
+    "laedt": 5000,
+    "lebt": 5000,
+    "quelle": "L3",
+    "beleg": "685 Sapper Bombs in 11 Logs: Wirft der Träger sie nicht, hält sie 5,0 s. Elite Insights füllt den Kreis bis dahin."
+   }
+  },
+  {
+   "material": "feuer",
+   "ei_name": "Tornado.N",
+   "form": "kugel",
+   "r": 120,
+   "farbe": "orange",
+   "quelle": "L3",
+   "art": "ausweichen",
+   "info": "Narellas Feuerwirbel folgen zufälligen Spielern und machen Schaden und CC.",
+   "tun": "Folgt dir einer, lauf von der Gruppe weg.",
+   "verhalten": {
+    "art": "folgt",
+    "beleg": "Die Feuerwirbel heften sich an zufällige Spieler und ziehen ihnen hinterher; man kitet sie von der Gruppe weg.",
+    "quelle": "Q3"
+   }
+  },
+  {
+   "material": "feuer",
+   "ei_name": "Flak",
+   "form": "bodenfeld",
+   "farbe": "rot",
+   "art": "ausweichen",
+   "info": "Narellas Flak legt Feuerflächen auf den Boden.",
+   "tun": "Geh aus dem Feuer, lenk Flak nicht auf den Käfig.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Wo Narellas Flak einschlägt, bleibt eine brennende Fläche am Boden liegen.",
+    "quelle": "Q1"
+   }
+  },
+  {
+   "ei_name": "SlowBurn.A",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Narellas Flammenwerfer verbrennt dich, in Bewegung nimmst du mehr Schaden.",
+   "tun": "Steh nicht vor Narella, wenn sie Feuer speit.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Narella speit ihr Feuer in einen Kegel vor sich.",
+    "quelle": "Q3"
+   }
+  },
+  {
+   "ei_name": "Blinded",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Zane blendet dich, dein nächster Angriff geht daneben.",
+   "tun": "Entfern Blindheit, steh mit der Gruppe weg vom Käfig."
+  },
+  {
+   "ei_name": "Beehive.T",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Ein Bienenkorb hilft gegen Berg und gegen Saboteure.",
+   "tun": "Wirf ihn auf Berg oder vor den Käfig."
+  },
+  {
+   "ei_name": "Beehive.H.B",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Dein Bienenkorb hat Berg erwischt.",
+   "tun": "Wirf weiter Bienenkörbe auf Berg."
+  },
+  {
+   "ei_name": "OilKeg.T",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Narellas Feuer zündet Ölfässer an, das schadet ihr.",
+   "tun": "Wirf Ölfässer von oben auf Narella."
+  },
+  {
+   "ei_name": "Launched",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Ein Launch Pad schleudert dich weg.",
+   "tun": "Nutz es nur nach Plan, etwa zu den Mörsern.",
+   "symbol": "sprungplatte"
+  }
+ ],
+ "geplant_gespielt": {
+  "geplant": "Erst ein ruhiger Anfang, dann volle Kraft auf Narella. Bienenkörbe, Ölfässer und Warg-Käfige liegen als Hilfe im Lager.",
+  "quelle": "Q2",
+  "punkte": [
+   {
+    "thema": "Aufteilung",
+    "heute": "Ein Teil kümmert sich oben um Scharfschützen, Bienenkörbe und Ölfässer. Der Rest steht unten am Tor rechts.",
+    "quelle": "Q3",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Tempo",
+    "heute": "Der Ablauf hängt an der Uhr: Im Top-Log kamen die Anführer bei 6:52, 4:51 und 2:48.",
+    "quelle": "L2",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Letzter Mörser",
+    "heute": "Ist Narella schon schwach, lassen viele Gruppen den letzten Mörser aus.",
+    "quelle": "Q1",
+    "sicherheit": "wahrscheinlich"
+   }
+  ]
+ },
+ "cheese": [
+  {
+   "titel": "Eng am Tor rechts stehen",
+   "text": "Die Gruppe steht eng am Tor rechts, Scharfschützen sehen sie nicht. Sie kommen herunter und sterben in der Gruppe.",
+   "wer": "Alle",
+   "risiko": "Stehst du zu eng, verpasst du leicht einen Saboteur.",
+   "voraussetzungen": [
+    "Alle stehen dicht zusammen"
+   ],
+   "ausloeser": "Die Scharfschützen erscheinen auf den Brücken.",
+   "abbruch": "Ein Saboteur ist sichtbar.",
+   "rueckfall": "Bekämpf die Scharfschützen von oben.",
+   "quelle": "Q1",
+   "modus": "normal"
+  },
+  {
+   "titel": "Warg-Käfige bei Zane öffnen",
+   "text": "Am Tor unten stehen Käfige mit Wargs. Freigelassen machen sie viel Schaden an Zane.",
+   "wer": "Alle",
+   "risiko": "Öffnet ihr zu früh, sterben die Wargs, bevor Zane kommt.",
+   "voraussetzungen": [
+    "Zane steht bei den Käfigen"
+   ],
+   "ausloeser": "Zane erreicht die Warg-Käfige.",
+   "abbruch": "Zane ist schon fast tot.",
+   "rueckfall": "Greif Zane ohne Wargs an.",
+   "quelle": "Q1",
+   "modus": "normal"
+  }
+ ],
+ "videos": [
+  {
+   "titel": "Underground Legends Wing 2 Infallible Run | Bandit Trio [uL]",
+   "kanal": "Underground Legends",
+   "datum": "2026-06-26",
+   "url": "https://www.youtube.com/watch?v=Vx_YuSRDY5Y",
+   "art": "pov",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  },
+  {
+   "titel": "Wing 2 - Bandit Trio (New to Raids Basic Paragon POV)",
+   "kanal": "Tuko (PoV Vods)",
+   "datum": "2026-05-07",
+   "url": "https://www.youtube.com/watch?v=5i4QPuv-Z5c",
+   "art": "pov",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  },
+  {
+   "titel": "GW2: Bandit Trio Mortars on all classes",
+   "kanal": "Marcel",
+   "datum": "2016-07-04",
+   "url": "https://www.youtube.com/watch?v=YVbgK4QZh3k",
+   "art": "erklaerung",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  }
+ ],
+ "unklar": [
+  {
+   "id": "tornado-aussehen",
+   "thema": "Größe der Feuerwirbel",
+   "text": "Elite Insights zeichnet Narellas Angriffe nicht. Die Feuerwirbel treffen bis etwa 120 Einheiten um ihre Mitte (gemessen). Flammenwerfer und Feuerflächen sind weiter nur geschätzt.",
+   "quellen": [
+    "Q4",
+    "L3"
+   ],
+   "bezug": [
+    "mechanik:Tornado.N",
+    "mechanik:SlowBurn.A",
+    "mechanik:Flak"
+   ]
+  },
+  {
+   "id": "g_werfer-lage",
+   "thema": "Ort der Bienenkörbe und Ölfässer",
+   "text": "Ölfässer werfen die Werfer im Median 480 Einheiten nördlich von Narella (31 Würfe). Wo Bienenkörbe und Fässer liegen, ist nicht gemessen.",
+   "quellen": [
+    "Q3",
+    "L3"
+   ],
+   "bezug": [
+    "schritt:narella"
+   ]
+  }
+ ],
+ "geklaert": [
+  {
+   "id": "narella-tor",
+   "text": "Narella stand im Top-Log im Nordwesten des Lagers. Snow Crows (Nordwesten) und Hardstuck (Westtor) meinen dasselbe Tor.",
+   "quellen": [
+    "L2",
+    "Q3",
+    "Q1"
+   ]
+  },
+  {
+   "id": "zeitplan-saboteur",
+   "text": "Das Wiki nennt je Ereignis Warnung und Beginn: erster Saboteur 6:25 und 6:03, erster Mörser 5:23 und 5:05. Snow Crows nennt die Warnung, Hardstuck den Beginn.",
+   "quellen": [
+    "Q5",
+    "Q3",
+    "Q1"
+   ]
+  },
+  {
+   "id": "moerser-lage",
+   "text": "Zwei Replays: Der erste Mörser steht östlich vor dem Lager, der zweite südöstlich, die drei der dritten Welle weiter südöstlich. Die letzten zwei tauchen auf dem Turm über dem Osttor und auf dem erhöhten Steg auf.",
+   "quellen": [
+    "L3",
+    "Q5"
+   ]
+  },
+  {
+   "id": "kaefig-lage",
+   "text": "Im Replay ist der Käfig ein eigenes Objekt mit vier Gefangenen westlich der Mitte, in beiden Replays am selben Ort.",
+   "quellen": [
+    "L3"
+   ]
+  },
+  {
+   "id": "hit-cage-verhalten",
+   "text": "Elite Insights hängt den Bombenkreis an den Träger, er läuft mit. In 11 Logs traf keine Bombe den Käfig.",
+   "quellen": [
+    "Q4",
+    "L3"
+   ]
+  }
+ ],
+ "mechanik_liste": [
+  {
+   "id": "saboteur",
+   "name": "Saboteur stoppen",
+   "karten": [
+    "saboteur"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "berg",
+     "zane",
+     "narella"
+    ]
+   },
+   "szene": {
+    "dauer": 11000,
+    "zeitachse": {
+     "start": 382200
+    },
+    "akteure": [
+     {
+      "id": "kaefig",
+      "welt_breite": 140,
+      "art": "objekt",
+      "legende": "Käfig",
+      "symbol": "kaefig",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kaefig"
+       }
+      ]
+     },
+     {
+      "id": "narella",
+      "art": "boss",
+      "marke": "narella",
+      "text": "Narella",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "narella_auftritt"
+       }
+      ]
+     },
+     {
+      "id": "saboteur",
+      "art": "add",
+      "text": "Saboteur (unsichtbar)",
+      "legende": "Saboteur",
+      "silhouette": "humanoid",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sab_tor"
+       },
+       {
+        "t": 2000,
+        "ort": "sab_weg_1"
+       },
+       {
+        "t": 4000,
+        "ort": "sab_weg_2"
+       },
+       {
+        "t": 6000,
+        "ort": "sab_bombe"
+       },
+       {
+        "t": 11000,
+        "ort": "sab_bombe"
+       }
+      ],
+      "breakbar": {
+       "von": 8100,
+       "bis": 8400,
+       "beleg": {
+        "quelle": "L3",
+        "satz": "Replay eOjW: Breakbar von 390,3 bis 390,6 s."
+       }
+      }
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_narella_m"
+       },
+       {
+        "t": 4000,
+        "ort": "gruppe_narella_m"
+       },
+       {
+        "t": 7600,
+        "ort": "sab_cc",
+        "art": "lauf"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "ziel_kaefig",
+      "art": "ziel",
+      "bis": 8400,
+      "ort": "sab_cc",
+      "von": 4000,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "saboteur_gebrochen",
+      "art": "marke",
+      "symbol": "gebrochen",
+      "an": "saboteur",
+      "von": 8400,
+      "legende": "Breakbar gebrochen",
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replay eOjW: Breakbar von 390,3 bis 390,6 s."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "schleicht",
+      "t": 0,
+      "ansage": "Saboteur schleicht herein",
+      "text": "Achte auf den Saboteur, er schleicht zum Käfig.",
+      "befehl": "Halt CC für den Saboteur bereit."
+     },
+     {
+      "id": "bombe",
+      "t": 5400,
+      "ansage": "Saboteur am Käfig",
+      "text": "Lauf zum Käfig, dort legt er seine Bombe.",
+      "befehl": "Lauf zum Käfig."
+     },
+     {
+      "id": "brechen",
+      "t": 6900,
+      "ansage": "Breakbar brechen",
+      "text": "Brich sofort seine Breakbar mit CC.",
+      "befehl": "Brich die Breakbar mit CC.",
+      "bild": 8250
+     },
+     {
+      "id": "toeten",
+      "t": 8400,
+      "ansage": "Breakbar gebrochen",
+      "text": "Töte den Saboteur jetzt, bevor er die Bombe legt.",
+      "befehl": "Greif den Saboteur an."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bombe",
+   "name": "Sapper Bomb wegtragen",
+   "karten": [
+    "Hit Cage"
+   ],
+   "symbol": "bombe",
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "tank": null
+    },
+    "schritte": [
+     "anfang",
+     "berg",
+     "zane",
+     "narella"
+    ]
+   },
+   "szene": {
+    "dauer": 6500,
+    "zeitachse": {
+     "start": 389500
+    },
+    "akteure": [
+     {
+      "id": "kaefig",
+      "art": "objekt",
+      "symbol": "kaefig",
+      "text": "Käfig",
+      "legende": "Käfig",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kaefig"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bombe_start"
+       },
+       {
+        "t": 4000,
+        "ort": "bombe_ende",
+        "art": "lauf"
+       }
+      ],
+      "nur_in": [
+       "weg"
+      ]
+     },
+     {
+      "id": "du_kaefig",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "am_kaefig"
+       }
+      ],
+      "nur_in": [
+       "am_kaefig"
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "kreis",
+      "art": "kreis",
+      "mechanik": "Hit Cage",
+      "an": "du",
+      "von": 0,
+      "legende": "Sapper Bomb",
+      "nur_in": [
+       "weg"
+      ],
+      "bis": 5000,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "685 Bomben in 11 Logs: ohne Wurf hält sie 5,0 s."
+      }
+     },
+     {
+      "id": "kreis_kaefig",
+      "art": "kreis",
+      "mechanik": "Hit Cage",
+      "an": "du_kaefig",
+      "von": 0,
+      "legende": "Sapper Bomb",
+      "nur_in": [
+       "am_kaefig"
+      ],
+      "bis": 5000,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "685 Bomben in 11 Logs: ohne Wurf hält sie 5,0 s."
+      }
+     },
+     {
+      "id": "ziel_weg",
+      "art": "ziel",
+      "ort": "bombe_ende",
+      "von": 0,
+      "bis": 4000,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      },
+      "nur_in": [
+       "weg"
+      ]
+     },
+     {
+      "id": "kaefig_treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "Hit Cage",
+      "an": "kaefig",
+      "von": 5000,
+      "beispiel": true,
+      "nur_in": [
+       "am_kaefig"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "wegtragen",
+      "t": 0,
+      "ansage": "Bombe über dir",
+      "text": "Trag die Sapper Bomb vom Käfig weg.",
+      "befehl": "Lauf weg vom Käfig.",
+      "nur_in": [
+       "weg"
+      ]
+     },
+     {
+      "id": "warten",
+      "t": 4000,
+      "ansage": "Bombe explodiert",
+      "text": "Bleib weg vom Käfig, bis die Bombe explodiert.",
+      "befehl": "Warte auf den Knall.",
+      "nur_in": [
+       "weg"
+      ],
+      "bild": 4900
+     },
+     {
+      "id": "stehen",
+      "t": 0,
+      "ansage": "Sapper Bomb am Käfig",
+      "text": "Bleib mit der Bombe nie am Käfig stehen.",
+      "befehl": "Halt Abstand mit der Bombe.",
+      "nur_in": [
+       "am_kaefig"
+      ]
+     },
+     {
+      "id": "treffer",
+      "t": 5000,
+      "ansage": "Käfig nimmt Schaden",
+      "text": "Merk dir: Der volle Kreis trifft den Käfig.",
+      "befehl": "Lauf nächstes Mal vom Käfig weg.",
+      "nur_in": [
+       "am_kaefig"
+      ],
+      "bild": 5300
+     }
+    ],
+    "varianten": [
+     {
+      "id": "weg",
+      "art": "richtig",
+      "name": "Weg vom Käfig"
+     },
+     {
+      "id": "am_kaefig",
+      "art": "falsch",
+      "name": "Am Käfig bleiben"
+     }
+    ]
+   }
+  },
+  {
+   "id": "moerser",
+   "name": "Mörser draußen brechen",
+   "karten": [
+    "moerser",
+    "Launched"
+   ],
+   "symbol": "sprungplatte",
+   "zuordnung": {
+    "rollen": {
+     "moerser": null
+    },
+    "schritte": [
+     "berg",
+     "zane",
+     "narella"
+    ]
+   },
+   "szene": {
+    "dauer": 26100,
+    "zeitachse": {
+     "start": 215100
+    },
+    "akteure": [
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "brecher_1"
+       },
+       {
+        "t": 2700,
+        "ort": "brecher_2",
+        "art": "lauf"
+       },
+       {
+        "t": 4500,
+        "ort": "sprungplatte_sued",
+        "art": "lauf"
+       },
+       {
+        "t": 8100,
+        "ort": "landung_ost",
+        "art": "flug"
+       },
+       {
+        "t": 10800,
+        "ort": "landung_ost"
+       },
+       {
+        "t": 16200,
+        "ort": "brecher_cc",
+        "art": "lauf"
+       },
+       {
+        "t": 18000,
+        "ort": "brecher_cc"
+       },
+       {
+        "t": 20300,
+        "ort": "sprungplatte_aussen",
+        "art": "lauf"
+       },
+       {
+        "t": 26100,
+        "ort": "brecher_zurueck",
+        "art": "flug"
+       }
+      ]
+     },
+     {
+      "id": "bombardier",
+      "art": "add",
+      "text": "Bombardier",
+      "legende": "Bombardier",
+      "silhouette": "humanoid",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 12600,
+        "ort": "bombardier_1"
+       },
+       {
+        "t": 14600,
+        "ort": "bombardier_2",
+        "art": "lauf"
+       },
+       {
+        "t": 16600,
+        "ort": "moerser_1",
+        "art": "lauf"
+       }
+      ],
+      "breakbar": {
+       "von": 17900,
+       "bis": 18500,
+       "beleg": {
+        "quelle": "L3",
+        "satz": "Replay eOjW: Breakbar von 233,0 bis 233,6 s."
+       }
+      }
+     },
+     {
+      "id": "moerser",
+      "art": "objekt",
+      "symbol": "moerser",
+      "legende": "Mörser",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 16600,
+        "ort": "moerser_1_platz"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "bombe_hin",
+      "art": "kreis",
+      "mechanik": "Hit Cage",
+      "an": "du",
+      "von": 3100,
+      "bis": 4374,
+      "legende": "Sapper Bomb",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Top-Log: Der Brecher wirft die Bombe nach 1,3 und 1,5 s. Gemessen von 218,2 bis 219,5 s und von 233,8 bis 235,4 s."
+      },
+      "text": "Sapper Bomb"
+     },
+     {
+      "id": "bombe_zurueck",
+      "art": "kreis",
+      "mechanik": "Hit Cage",
+      "an": "du",
+      "von": 18740,
+      "bis": 20260,
+      "legende": "Sapper Bomb",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Top-Log: Der Brecher wirft die Bombe nach 1,3 und 1,5 s. Gemessen von 218,2 bis 219,5 s und von 233,8 bis 235,4 s."
+      },
+      "text": "Sapper Bomb"
+     },
+     {
+      "id": "ziel_pad",
+      "art": "ziel",
+      "ort": "sprungplatte_sued",
+      "von": 0,
+      "bis": 4500,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "ziel_bombardier",
+      "art": "ziel",
+      "bis": 18000,
+      "ort": "brecher_cc",
+      "von": 10800,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "ziel_pad_aussen",
+      "art": "ziel",
+      "ort": "sprungplatte_aussen",
+      "von": 18000,
+      "bis": 20300,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "bombardier_gebrochen",
+      "art": "marke",
+      "symbol": "gebrochen",
+      "an": "bombardier",
+      "von": 18500,
+      "legende": "Breakbar gebrochen",
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replay eOjW: Breakbar von 233,0 bis 233,6 s."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "zur_platte",
+      "t": 0,
+      "ansage": "Zum Launch Pad unten",
+      "text": "Lauf zum Launch Pad unten.",
+      "befehl": "Nimm deine Sapper Bomb mit."
+     },
+     {
+      "id": "bombe_werfen",
+      "t": 3000,
+      "ansage": "Bombe aufs Launch Pad",
+      "text": "Wirf deine Sapper Bomb aufs Launch Pad unter dir.",
+      "befehl": "Wirf die Bombe unter dich.",
+      "bild": 3600
+     },
+     {
+      "id": "flug",
+      "t": 4500,
+      "ansage": "Flug nach draußen",
+      "text": "Lass dich nach rechts aus dem Lager schleudern.",
+      "befehl": "Flieg nach draußen."
+     },
+     {
+      "id": "warten",
+      "t": 8100,
+      "ansage": "Auf den Bombardier warten",
+      "text": "Warte draußen, bis der Bombardier zu seinem Mörser kommt.",
+      "befehl": "Bleib draußen beim Mörser.",
+      "bild": 14600
+     },
+     {
+      "id": "brechen",
+      "t": 16000,
+      "ansage": "Bombardier kniet",
+      "text": "Brich seine Breakbar mit CC, sobald er kniet.",
+      "befehl": "Setz CC auf den Bombardier.",
+      "bild": 18200
+     },
+     {
+      "id": "zurueck",
+      "t": 18500,
+      "ansage": "Mit Bombe zurück",
+      "text": "Wirf die nächste Sapper Bomb aufs Launch Pad und flieg zurück.",
+      "befehl": "Wirf die nächste Sapper Bomb."
+     }
+    ]
+   }
+  },
+  {
+   "id": "berg_schlag",
+   "name": "Bergs Schlag ausweichen",
+   "karten": [
+    "Smash"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "berg"
+    ]
+   },
+   "szene": {
+    "dauer": 4000,
+    "zeitachse": {
+     "start": 144610
+    },
+    "akteure": [
+     {
+      "id": "berg",
+      "art": "boss",
+      "marke": "berg",
+      "text": "Berg",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "berg"
+       }
+      ],
+      "blick": "tank"
+     },
+     {
+      "id": "tank",
+      "art": "spieler",
+      "text": "Tank",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "tank_berg"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_berg"
+       }
+      ],
+      "nur_in": [
+       "seite"
+      ]
+     },
+     {
+      "id": "du_vorn",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "vor_berg"
+       }
+      ],
+      "nur_in": [
+       "vorn"
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "schlag",
+      "art": "kegel",
+      "mechanik": "Smash",
+      "ort": "berg",
+      "blick": "tank",
+      "von": 0
+     },
+     {
+      "id": "ziel_seite",
+      "art": "ziel",
+      "ort": "gruppe_berg",
+      "von": 0,
+      "bis": 1800,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Dort steht die Gruppe bei Berg im Median der Top-Logs."
+      }
+     },
+     {
+      "id": "du_getroffen",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "Smash",
+      "an": "du_vorn",
+      "von": 2200,
+      "beispiel": true,
+      "nur_in": [
+       "vorn"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "holt_aus",
+      "t": 0,
+      "ansage": "Berg holt aus",
+      "text": "Bleib neben oder hinter Berg, nie vor ihm.",
+      "befehl": "Stell dich neben Berg.",
+      "nur_in": [
+       "seite"
+      ]
+     },
+     {
+      "id": "trifft",
+      "t": 1800,
+      "bild": 2200,
+      "ansage": "Schlag trifft vorn",
+      "text": "Bleib an der Seite, bis der Schlag vorbei ist.",
+      "befehl": "Bleib an seiner Seite.",
+      "nur_in": [
+       "seite"
+      ]
+     },
+     {
+      "id": "vorn",
+      "t": 0,
+      "ansage": "Vor Berg stehen",
+      "text": "Stell dich nie vor Berg, der Schlag trifft dich.",
+      "befehl": "Geh an die Seite von Berg.",
+      "nur_in": [
+       "vorn"
+      ]
+     },
+     {
+      "id": "getroffen",
+      "t": 1800,
+      "bild": 2200,
+      "ansage": "Schlag trifft dich",
+      "text": "Merk dir: Der Kegel zeigt dorthin, wo Berg hinschaut.",
+      "befehl": "Stell dich neben Berg.",
+      "nur_in": [
+       "vorn"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "seite",
+      "art": "richtig",
+      "name": "Neben Berg"
+     },
+     {
+      "id": "vorn",
+      "art": "falsch",
+      "name": "Vor Berg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "zane_hagel",
+   "name": "Zanes Kugelhagel",
+   "karten": [
+    "Zane Cone",
+    "Blinded"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "tank": null
+    },
+    "schritte": [
+     "zane"
+    ]
+   },
+   "szene": {
+    "dauer": 9400,
+    "zeitachse": {
+     "start": 253270,
+     "raffung": [
+      {
+       "von": 1400,
+       "bis": 9400,
+       "faktor": 0.5
+      }
+     ]
+    },
+    "akteure": [
+     {
+      "id": "kaefig",
+      "art": "objekt",
+      "symbol": "kaefig",
+      "text": "Käfig",
+      "legende": "Käfig",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kaefig"
+       }
+      ]
+     },
+     {
+      "id": "zane",
+      "art": "boss",
+      "marke": "zane",
+      "text": "Zane",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "zane_auftritt"
+       }
+      ],
+      "nur_in": [
+       "sued"
+      ],
+      "blick": "du"
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "zane_sued"
+       }
+      ],
+      "nur_in": [
+       "sued"
+      ],
+      "anzeige": [
+       {
+        "art": "ausweichen",
+        "von": 1400,
+        "bis": 2400,
+        "legende": "Ausweichen",
+        "nur_in": [
+         "sued"
+        ]
+       },
+       {
+        "art": "ausweichen",
+        "von": 3000,
+        "bis": 4000,
+        "legende": "Ausweichen",
+        "nur_in": [
+         "sued"
+        ]
+       },
+       {
+        "art": "ausweichen",
+        "von": 4600,
+        "bis": 5600,
+        "legende": "Ausweichen",
+        "nur_in": [
+         "sued"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "zane_f",
+      "art": "boss",
+      "marke": "zane",
+      "text": "Zane",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "zane_auftritt"
+       },
+       {
+        "t": 1600,
+        "ort": "zane_auftritt"
+       },
+       {
+        "t": 2600,
+        "ort": "zane_sprung",
+        "art": "sprung"
+       }
+      ],
+      "nur_in": [
+       "zwischen"
+      ],
+      "blick": "du_f"
+     },
+     {
+      "id": "du_f",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q8",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "zwischen_zane_kaefig"
+       }
+      ],
+      "nur_in": [
+       "zwischen"
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "hagel_1",
+      "art": "kegel",
+      "mechanik": "Zane Cone",
+      "ort": "zane_auftritt",
+      "blick": "du",
+      "von": 1600,
+      "breite": 28,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: erster Kegel 28 Grad, zweiter 54 Grad."
+      },
+      "nur_in": [
+       "sued"
+      ]
+     },
+     {
+      "id": "hagel_2",
+      "art": "kegel",
+      "mechanik": "Zane Cone",
+      "ort": "zane_auftritt",
+      "blick": "du",
+      "von": 3200,
+      "breite": 54,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: erster Kegel 28 Grad, zweiter 54 Grad."
+      },
+      "nur_in": [
+       "sued"
+      ]
+     },
+     {
+      "id": "hagel_3",
+      "art": "kegel",
+      "mechanik": "Zane Cone",
+      "ort": "zane_auftritt",
+      "blick": "du",
+      "von": 4800,
+      "nur_in": [
+       "sued"
+      ]
+     },
+     {
+      "id": "hagel_f1",
+      "art": "kegel",
+      "mechanik": "Zane Cone",
+      "ort": "zane_sprung",
+      "blick": "du_f",
+      "von": 4600,
+      "breite": 28,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: erster Kegel 28 Grad, zweiter 54 Grad."
+      },
+      "nur_in": [
+       "zwischen"
+      ]
+     },
+     {
+      "id": "hagel_f2",
+      "art": "kegel",
+      "mechanik": "Zane Cone",
+      "ort": "zane_sprung",
+      "blick": "du_f",
+      "von": 6200,
+      "breite": 54,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: erster Kegel 28 Grad, zweiter 54 Grad."
+      },
+      "nur_in": [
+       "zwischen"
+      ]
+     },
+     {
+      "id": "hagel_f3",
+      "art": "kegel",
+      "mechanik": "Zane Cone",
+      "ort": "zane_sprung",
+      "blick": "du_f",
+      "von": 7800,
+      "nur_in": [
+       "zwischen"
+      ]
+     },
+     {
+      "id": "ziel_unter_zane",
+      "art": "ziel",
+      "ort": "zane_sued",
+      "von": 0,
+      "bis": 1600,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      },
+      "nur_in": [
+       "sued"
+      ]
+     },
+     {
+      "id": "treffer_kaefig",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "an": "kaefig",
+      "von": 4600,
+      "beispiel": true,
+      "nur_in": [
+       "zwischen"
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Zanes Kegel trifft, was darin steht, hier Käfig und Du."
+      }
+     },
+     {
+      "id": "treffer_du_f",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "an": "du_f",
+      "von": 4600,
+      "beispiel": true,
+      "nur_in": [
+       "zwischen"
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Zanes Kegel trifft, was darin steht, hier Käfig und Du."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "sueden",
+      "t": 0,
+      "ansage": "Unterhalb von Zane",
+      "text": "Stell dich unterhalb von Zane hin, weg vom Käfig.",
+      "befehl": "Geh unter Zane.",
+      "nur_in": [
+       "sued"
+      ]
+     },
+     {
+      "id": "hagel",
+      "t": 1600,
+      "ansage": "Erster Kegel, schmal",
+      "text": "Weich dem schmalen Kegel seitlich aus oder blocke ihn.",
+      "befehl": "Weich seitlich aus.",
+      "nur_in": [
+       "sued"
+      ]
+     },
+     {
+      "id": "hagel_2",
+      "t": 3200,
+      "ansage": "Zweiter Kegel, breiter",
+      "text": "Weich auch dem breiteren Kegel seitlich aus.",
+      "befehl": "Weich wieder aus.",
+      "nur_in": [
+       "sued"
+      ]
+     },
+     {
+      "id": "hagel_3",
+      "t": 4800,
+      "ansage": "Dritter Kegel, am breitesten",
+      "text": "Blocke den breitesten Kegel oder weich weit seitlich aus.",
+      "befehl": "Blocke oder weich aus.",
+      "nur_in": [
+       "sued"
+      ]
+     },
+     {
+      "id": "weit_weg",
+      "t": 0,
+      "ansage": "Weit weg von Zane",
+      "text": "Stell dich nie zwischen Zane und den Käfig.",
+      "befehl": "Geh unter Zane.",
+      "nur_in": [
+       "zwischen"
+      ]
+     },
+     {
+      "id": "springt",
+      "t": 1600,
+      "ansage": "Zane springt zu dir",
+      "text": "Merk dir: Zane springt zum entferntesten Spieler.",
+      "befehl": "Bleib nah bei Zane.",
+      "nur_in": [
+       "zwischen"
+      ]
+     },
+     {
+      "id": "kaefig_treffer",
+      "t": 4600,
+      "ansage": "Hagel trifft den Käfig",
+      "text": "Lass den Hagel nie zum Käfig zeigen.",
+      "befehl": "Steh nie zwischen Zane und Käfig.",
+      "nur_in": [
+       "zwischen"
+      ]
+     },
+     {
+      "id": "kaefig_2",
+      "t": 6200,
+      "ansage": "Zweiter Kegel trifft",
+      "text": "Merk dir: Jeder weitere Kegel trifft den Käfig wieder.",
+      "befehl": "Steh nie zwischen Zane und Käfig.",
+      "nur_in": [
+       "zwischen"
+      ]
+     },
+     {
+      "id": "kaefig_3",
+      "t": 7800,
+      "ansage": "Dritter Kegel trifft",
+      "text": "Merk dir: Der breiteste Kegel trifft Käfig und dich.",
+      "befehl": "Geh unter Zane, weg vom Käfig.",
+      "nur_in": [
+       "zwischen"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "sued",
+      "art": "richtig",
+      "name": "Unterhalb von Zane"
+     },
+     {
+      "id": "zwischen",
+      "art": "falsch",
+      "name": "Zwischen Zane und Käfig"
+     }
+    ],
+    "ausschnitt": [
+     -1900,
+     -12000,
+     700,
+     -9500
+    ]
+   }
+  },
+  {
+   "id": "feuerwirbel",
+   "name": "Feuerwirbel wegziehen",
+   "karten": [
+    "Tornado.N"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "narella"
+    ]
+   },
+   "szene": {
+    "dauer": 8000,
+    "zeitachse": {
+     "start": 375400
+    },
+    "akteure": [
+     {
+      "id": "narella",
+      "art": "boss",
+      "marke": "narella",
+      "text": "Narella",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "narella_auftritt"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "text": "Gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_narella_m"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wirbel_du_0"
+       },
+       {
+        "t": 1500,
+        "ort": "wirbel_du_0"
+       },
+       {
+        "t": 3500,
+        "ort": "kite_1",
+        "art": "lauf"
+       },
+       {
+        "t": 5200,
+        "ort": "kite_2",
+        "art": "lauf"
+       },
+       {
+        "t": 8000,
+        "ort": "kite_3",
+        "art": "lauf"
+       }
+      ],
+      "nur_in": [
+       "weg"
+      ]
+     },
+     {
+      "id": "wirbel",
+      "art": "objekt",
+      "symbol": "wirbel",
+      "text": "Feuerwirbel",
+      "legende": "Feuerwirbel",
+      "beispiel": true,
+      "quelle": "Q3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wirbel_start"
+       },
+       {
+        "t": 1500,
+        "ort": "wirbel_start"
+       },
+       {
+        "t": 4700,
+        "ort": "kite_1",
+        "art": "lauf"
+       },
+       {
+        "t": 8000,
+        "ort": "kite_2",
+        "art": "lauf"
+       }
+      ],
+      "nur_in": [
+       "weg"
+      ],
+      "farbe": "orange"
+     },
+     {
+      "id": "wirbel_f",
+      "art": "objekt",
+      "legende": "Feuerwirbel",
+      "symbol": "wirbel",
+      "beispiel": true,
+      "quelle": "Q3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wirbel_start"
+       },
+       {
+        "t": 1500,
+        "ort": "wirbel_start"
+       },
+       {
+        "t": 3000,
+        "ort": "gruppe_narella_m",
+        "art": "lauf"
+       }
+      ],
+      "nur_in": [
+       "gruppe"
+      ],
+      "farbe": "orange"
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "wirbel_kreis",
+      "art": "kreis",
+      "mechanik": "Tornado.N",
+      "an": "wirbel",
+      "von": 0,
+      "legende": "Feuerwirbel",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Zwei Replays: Feuerwirbel leben bis zum Kampfende, mindestens 17 s."
+      },
+      "nur_in": [
+       "weg"
+      ]
+     },
+     {
+      "id": "wirbel_kreis_f",
+      "art": "kreis",
+      "mechanik": "Tornado.N",
+      "an": "wirbel_f",
+      "von": 0,
+      "legende": "Feuerwirbel",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Zwei Replays: Feuerwirbel leben bis zum Kampfende, mindestens 17 s."
+      },
+      "nur_in": [
+       "gruppe"
+      ]
+     },
+     {
+      "id": "ziel_kite_1",
+      "art": "ziel",
+      "ort": "kite_1",
+      "von": 1500,
+      "bis": 3500,
+      "nur_in": [
+       "weg"
+      ],
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "ziel_kite_2",
+      "art": "ziel",
+      "ort": "kite_2",
+      "von": 3500,
+      "bis": 5200,
+      "nur_in": [
+       "weg"
+      ],
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "ziel_kite_3",
+      "art": "ziel",
+      "ort": "kite_3",
+      "von": 5200,
+      "bis": 8000,
+      "nur_in": [
+       "weg"
+      ],
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "gruppe_getroffen",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "Tornado.N",
+      "an": "gruppe",
+      "von": 3000,
+      "beispiel": true,
+      "nur_in": [
+       "gruppe"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "folgt",
+      "t": 0,
+      "ansage": "Feuerwirbel folgt dir",
+      "text": "Achte auf den Feuerwirbel, der dir folgt.",
+      "befehl": "Lauf aus der Gruppe heraus.",
+      "nur_in": [
+       "weg"
+      ]
+     },
+     {
+      "id": "wegziehen",
+      "t": 1500,
+      "ansage": "Weg von der Gruppe",
+      "text": "Lauf mit ihm weg von der Gruppe nach oben links.",
+      "befehl": "Zieh ihn nach oben links.",
+      "nur_in": [
+       "weg"
+      ],
+      "bild": 3400
+     },
+     {
+      "id": "bewegen",
+      "t": 3500,
+      "ansage": "In Bewegung bleiben",
+      "text": "Bleib in Bewegung, er ist langsamer als du.",
+      "befehl": "Lauf weiter im Bogen.",
+      "nur_in": [
+       "weg"
+      ]
+     },
+     {
+      "id": "bogen",
+      "t": 5200,
+      "ansage": "Weiter im Bogen",
+      "text": "Lauf weiter im Bogen, der Wirbel bleibt hinter dir.",
+      "befehl": "Lauf weiter.",
+      "nur_in": [
+       "weg"
+      ]
+     },
+     {
+      "id": "bleiben",
+      "t": 0,
+      "ansage": "In der Gruppe bleiben",
+      "text": "Bleib nie mit dem Feuerwirbel in der Gruppe.",
+      "befehl": "Lauf mit dem Wirbel aus der Gruppe.",
+      "nur_in": [
+       "gruppe"
+      ]
+     },
+     {
+      "id": "alle",
+      "t": 3000,
+      "ansage": "Alle im Feuer",
+      "text": "Merk dir: Er trifft dann alle um dich herum.",
+      "befehl": "Zieh den Wirbel weg von der Gruppe.",
+      "nur_in": [
+       "gruppe"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "weg",
+      "art": "richtig",
+      "name": "Wegziehen"
+     },
+     {
+      "id": "gruppe",
+      "art": "falsch",
+      "name": "In der Gruppe bleiben"
+     }
+    ]
+   }
+  },
+  {
+   "id": "oelfass",
+   "name": "Ölfass auf Narella",
+   "karten": [
+    "OilKeg.T"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "werfer": null
+    },
+    "schritte": [
+     "narella"
+    ]
+   },
+   "szene": {
+    "dauer": 5800,
+    "zeitachse": {
+     "start": 376700
+    },
+    "akteure": [
+     {
+      "id": "narella",
+      "art": "boss",
+      "marke": "narella",
+      "text": "Narella",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "narella_auftritt"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "text": "Gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_narella_m"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "oel_wurf"
+       }
+      ]
+     },
+     {
+      "bis": 3000,
+      "id": "fass",
+      "art": "objekt",
+      "symbol": "fass",
+      "text": "Ölfass",
+      "legende": "Ölfass",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 1800,
+        "ort": "oel_wurf"
+       },
+       {
+        "t": 3000,
+        "ort": "oel_pfuetze",
+        "art": "flug"
+       }
+      ],
+      "flugbahn": true
+     },
+     {
+      "id": "oel",
+      "art": "objekt",
+      "symbol": "oel",
+      "legende": "Ölfleck",
+      "von": 3000,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "oel_pfuetze"
+       }
+      ],
+      "text": "Ölfleck"
+     }
+    ],
+    "flaechen": [],
+    "schritte": [
+     {
+      "id": "norden",
+      "t": 0,
+      "ansage": "Oberhalb von Narella",
+      "text": "Stell dich oberhalb von Narella hin.",
+      "befehl": "Geh über Narella."
+     },
+     {
+      "id": "werfen",
+      "t": 1500,
+      "ansage": "Fass werfen",
+      "text": "Wirf das Ölfass auf Narella.",
+      "befehl": "Triff Narella mit dem Fass.",
+      "bild": 2400
+     },
+     {
+      "id": "oel",
+      "t": 3000,
+      "ansage": "Öl bei Narella",
+      "text": "Wirf weiter, das Öl bleibt bei Narella liegen.",
+      "befehl": "Wirf das nächste Fass."
+     }
+    ]
+   }
+  }
+ ],
+ "ohne_szene": [
+  {
+   "karte": "Beehive.T",
+   "grund": "Der Wurf hat keine Fläche, und wo die Bienenkörbe liegen, ist nicht gemessen."
+  },
+  {
+   "karte": "SlowBurn.A",
+   "grund": "Elite Insights zeichnet Narellas Flammenwerfer nicht; Form und Reichweite sind nur aus Treffern geschätzt."
+  },
+  {
+   "karte": "Flak",
+   "grund": "Elite Insights zeichnet Narellas Feuerflächen nicht; Größe und Dauer sind unbekannt."
+  }
+ ]
+}

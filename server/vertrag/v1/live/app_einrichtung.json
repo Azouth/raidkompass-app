@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "typ": "einrichtung",
+  "hash": "a1b2c3",
+  "ampel": "gelb",
+  "punkte": [
+    {
+      "bereich": "healing",
+      "code": "healing_fehlt",
+      "stufe": "gelb",
+      "werte": {
+        "anzahl": 0
+      }
+    }
+  ]
+}

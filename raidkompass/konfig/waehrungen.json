@@ -1,0 +1,4 @@
+{
+  "_zweck": "Waehrungs-IDs der GW2-API an einer Stelle. Gelesen von bezugswege (Gold, Relikte, Astraler Ruhm), qualwiderstand (Relikte), wochenplan (Kontostand), werkzeuge/wege_pruefen (Gewoelbe in Astralem Ruhm) und werkzeuge/gw2api_probe. Quelle: oeffentliches /v2/currencies?ids=all&lang=de, 2026-12-14. gold sind die Muenzen der Brieftasche, ihr Wert ist in Kupfer.",
+  "ids": {"gold": 1, "relikte": 7, "makellose_relikte": 24, "magnetit": 28, "ruhm": 63}
+}

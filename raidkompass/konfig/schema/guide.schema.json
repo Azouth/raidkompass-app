@@ -1,0 +1,917 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raidkompass.schema/guide.schema.json",
+  "title": "Boss-Guide",
+  "description": "Eine Datei je Boss in raidkompass/konfig/guides/<slug>.json. Name und Wing kommen aus bosse.json, Mechanik-Texte mit ei_name aus dem Mechanik-Katalog (nur Verweis). Koordinaten sind EI-Koordinaten (Spieleinheiten, Norden oben, Y waechst nach Norden). Winkel mathematisch: 0 = Osten, gegen den Uhrzeigersinn, 90 = Norden. Was das Schema nicht ausdruecken kann (Verweise, Katalog, Textlaengen, Video-Hosts, kein HTML), prueft guide_gueltig.pruefen mit konfig/guide_regeln.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["stand", "slug", "trigger_ids", "nr", "sicherheit", "spielbuild", "quellen", "arena", "rollen", "modi",
+               "schritte", "mechaniken"],
+  "properties": {
+    "stand": {"type": "integer", "minimum": 1, "description": "Inhaltsstand, steigt mit jeder Aenderung (spaeter: neueres Paket vom Server gewinnt)."},
+    "slug": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Dateiname ohne .json, z. B. vale-guardian."},
+    "trigger_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "integer", "minimum": 1}},
+    "nr": {"type": "integer", "minimum": 1, "description": "Reihenfolge des Bosses im Wing."},
+    "sicherheit": {"enum": ["entwurf", "geprueft", "gruppe"], "description": "entwurf: Positionen geschaetzt; geprueft: Positionen an Logs, Nachweise in pruefung; gruppe: von der Gruppe gegengelesen."},
+    "einleitung": {"$ref": "#/$defs/text", "description": "Ein Satz unter dem Bossnamen: worum es in diesem Kampf geht (Pflicht vor 'geprueft')."},
+    "pruefung": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Nachweise fuer sicherheit geprueft/gruppe (Fliessband 3 bis 6): Messabgleich, Sichtpruefung der echten Seite, Faktencheck. beleg = Datei relativ zur Projektwurzel.",
+      "properties": {
+        "mess": {"$ref": "#/$defs/nachweis"},
+        "sicht": {"$ref": "#/$defs/nachweis"},
+        "fakten": {"$ref": "#/$defs/nachweis"}
+      }
+    },
+    "spielbuild": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["build", "datum", "quelle"],
+      "description": "Spielstand (gameBuild), auf den sich der Guide bezieht.",
+      "properties": {
+        "build": {"type": "integer", "minimum": 1},
+        "datum": {"$ref": "#/$defs/datum"},
+        "quelle": {"$ref": "#/$defs/quellen_id"},
+        "hinweis": {"$ref": "#/$defs/text"}
+      }
+    },
+    "quellen": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"$ref": "#/$defs/quellen_id"},
+      "additionalProperties": {"$ref": "#/$defs/quelle"},
+      "description": "Q<n>: Text, Bild oder Video (url); L<n>: Log (log). Jede Zahl im Guide verweist hierher."
+    },
+    "begriffe": {
+      "type": "array",
+      "description": "Fachwoerter dieses Bosses mit Kurzerklaerung (Tooltip beim ersten Auftauchen); allgemeine stehen in guide_regeln.json.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["wort", "erklaerung"],
+        "properties": {"wort": {"$ref": "#/$defs/text"}, "erklaerung": {"$ref": "#/$defs/text"}}
+      }
+    },
+    "arena": {"$ref": "#/$defs/arena"},
+    "rollen": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "kurz"],
+        "properties": {
+          "id": {"$ref": "#/$defs/id"},
+          "name": {"$ref": "#/$defs/text"},
+          "kurz": {"$ref": "#/$defs/text", "description": "Klartext unter dem Rollennamen, z. B. Schaden machen."},
+          "aufgabe": {"$ref": "#/$defs/id", "description": "Aufgaben-Schluessel aus dem Katalog (katalog.schluessel) oder kiter (bewertung.json aufgaben.kiter)."},
+          "ueber": {"$ref": "#/$defs/id", "description": "Sonderaufgabe: Grundrolle, unter der sie in der Rollenwahl steht (Pflicht fuer jede Rolle ausser den Grundrollen)."},
+          "rotation": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["gruppe", "platz", "von"],
+            "dependentRequired": {"spieluhr": ["zeiten"], "offen_s": ["zeiten"], "zeitbasis": ["zeiten"]},
+            "description": "Fester Platz in einer Reihum-Aufgabe (Dhuum: Green 1 bis 3 nehmen der Reihe nach je einen Green). Je Platz eine eigene Rolle; die Rollenwahl zeigt die Plaetze einer Gruppe zusammen, die Seite sagt 'Du nimmst den ersten, vierten, siebten ...'. Szenen stehen je Platz (Rollen-id) oder einmal fuer die ganze Gruppe (Schluessel gruppe); ein Platz ohne eigene Szene erbt die der Gruppe.",
+            "properties": {
+              "gruppe": {"$ref": "#/$defs/id", "description": "Schluessel der Gruppe, auch als Szenen-Schluessel (z. B. green)."},
+              "name": {"$ref": "#/$defs/text", "description": "Anzeigename der Gruppe (z. B. Green); ohne Angabe der Schluessel."},
+              "platz": {"type": "integer", "minimum": 1, "description": "Der wievielte in der Reihe (1 = nimmt den ersten)."},
+              "von": {"type": "integer", "minimum": 2, "maximum": 12, "description": "So viele Plaetze hat die Gruppe; jeder Platz 1 bis von braucht eine Rolle."},
+              "wort": {"$ref": "#/$defs/text", "description": "Der Gegenstand, den man nimmt, in der Einzahl (Green, Kanone, Pilz, Kugel); der Satz lautet 'Du nimmst die 1., 3., 5. Kanone'. Ohne Angabe gilt name."},
+              "artikel": {"enum": ["der", "die", "das"], "description": "Geschlecht von wort (die Kanone, der Green); Standard der. Die Seite setzt den passenden Artikel (den, die, das)."},
+              "einmal": {"type": "boolean", "description": "Jeder Platz nimmt nur einmal (Slothasor: nach dem Pilz gesperrt); der Satz nennt dann nur seine Nummer ohne 'und so weiter'."},
+              "zeiten": {
+                "type": "array", "minItems": 1, "maxItems": 12,
+                "description": "Einsaetze dieses Platzes in Kampfzeit (Sekunden ab Kampfbeginn, wann die Aufgabe erscheint), aufsteigend; der k-te Eintrag ist der Einsatz Nummer platz + k * von. Die Seite zeigt sie oben im Schrittkasten ('Du bist Green 2: dran bei 2:30, 4:00 ...') und bildet daraus auch den Satz ('Du nimmst den fuenften, achten ...'): beide kommen aus dieser Liste. Nur belegte Zeiten; unsichere mit unsicher (Fragezeichen).",
+                "items": {
+                  "type": "object", "additionalProperties": false, "required": ["s"],
+                  "properties": {
+                    "s": {"type": "integer", "minimum": 0, "maximum": 3600, "description": "Sekunden ab Kampfbeginn, zu denen die Aufgabe erscheint (nicht wann sie schliesst; das sagt offen_s)."},
+                    "unsicher": {"type": "boolean", "description": "Zeit oder Zuteilung nicht belegt (offener Punkt); die Seite zeigt es nicht."},
+                    "wo": {"type": "string", "minLength": 1, "maxLength": 16, "description": "Kurzer Ort des Einsatzes in Bildworten (unten, links, oben), wenn er je Einsatz wechselt (Sabetha: Kanone)."},
+                    "vertretung": {"type": "boolean", "description": "Diesen Einsatz nimmt eine abgesprochene Vertretung (Dhuum: den 2. Green ein DPS, weil Green 2 dann noch Messenger zieht). Er fehlt in Dran-Zeile und Satz; die Seite nennt ihn als eigene Zeile."}
+                  }
+                }
+              },
+              "offen_s": {"type": "integer", "minimum": 1, "maximum": 120, "description": "So viele Sekunden bleibt ein Einsatz nach dem Erscheinen offen (Dhuum: der Green-Kreis 5 s, EI). Nur mit Beleg; die Seite sagt dann 'du hast jeweils 5 Sekunden'."},
+              "zeitbasis": {"$ref": "#/$defs/text", "description": "Ab wann die Kampfzeit zaehlt, wenn das nicht der sichtbare Kampfbeginn ist, in wenigen Worten (Dhuum: 'seit Start des Vorlaufs'). Die Seite schreibt es im Kasten direkt hinter 'Kampfzeit'. Nur mit Beleg und mit zeiten; fuer alle Plaetze gleich."},
+              "spieluhr": {"type": "boolean", "description": "Die Spieluhr zaehlt das Zeitlimit des Modus (enrage_s) ab Kampfbeginn herunter (belegt in der Referenz); die Seite nennt dann zu jeder Zeit auch die Restzeit der Spieluhr. Nur mit zeiten."}
+            }
+          }
+        }
+      }
+    },
+    "modi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["normal"],
+      "properties": {
+        "normal": {"$ref": "#/$defs/modus"},
+        "cm": {"$ref": "#/$defs/modus_schwer"},
+        "lcm": {"$ref": "#/$defs/modus_schwer"}
+      }
+    },
+    "sonderaufgaben": {"$ref": "#/$defs/text", "description": "Zeile 'Sonderaufgaben' unter 'So laeuft der Kampf' (Teams, Zieher), wenn es dafuer keine eigene Rolle gibt."},
+    "schritte": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/schritt"}},
+    "mechanik_liste": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/eintrag"}, "description": "Guide-Szenen: Aufgaben je Boss mit Szene. Vorhanden = neue Ansicht (Liste, Szene, Ablauf); die alte Rollen-Ansicht bleibt erreichbar."},
+    "ohne_szene": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["karte", "grund"], "properties": {"karte": {"$ref": "#/$defs/text"}, "grund": {"$ref": "#/$defs/text"}}}, "description": "Karten (ei_name oder id), die bewusst keinen Eintrag in mechanik_liste bekommen, mit kurzem Grund."},
+    "mechaniken": {
+      "type": "array",
+      "description": "Mechanik-Kacheln in dieser Reihenfolge und Aussehen in der Skizze. Mit ei_name: Text aus dem Katalog, hier verboten. Mit id: eigener Text (Mechanik, die EI nicht zaehlt, oder Figur).",
+      "items": {"$ref": "#/$defs/mechanik"}
+    },
+    "geplant_gespielt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["geplant", "quelle", "punkte"],
+      "properties": {
+        "geplant": {"$ref": "#/$defs/text"},
+        "quelle": {"$ref": "#/$defs/quellen_id"},
+        "punkte": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["thema", "heute", "quelle", "sicherheit"],
+            "properties": {
+              "thema": {"$ref": "#/$defs/text"},
+              "heute": {"$ref": "#/$defs/text"},
+              "quelle": {"$ref": "#/$defs/quellen_id"},
+              "sicherheit": {"$ref": "#/$defs/sicherheit_aussage"}
+            }
+          }
+        }
+      }
+    },
+    "cheese": {
+      "type": "array",
+      "description": "Abkuerzungen und Tricks: nie ohne Voraussetzungen und Rueckfalltaktik.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["titel", "text", "wer", "risiko", "voraussetzungen", "rueckfall", "quelle"],
+        "properties": {
+          "titel": {"$ref": "#/$defs/text"},
+          "text": {"$ref": "#/$defs/text"},
+          "wer": {"$ref": "#/$defs/text"},
+          "risiko": {"$ref": "#/$defs/text"},
+          "voraussetzungen": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/text"}},
+          "ausloeser": {"$ref": "#/$defs/text", "description": "Woran die Gruppe sieht, dass der Trick jetzt dran ist (beobachtbar, kein 'jemand weiss es'). Pflicht vor 'geprueft'."},
+          "abbruch": {"$ref": "#/$defs/text", "description": "Ab wann die Gruppe den Trick abbricht. Pflicht vor 'geprueft'."},
+          "rueckfall": {"$ref": "#/$defs/text", "description": "Ersatz: was die Gruppe sofort im laufenden Versuch spielt, wenn der Trick schiefgeht. Geht nur ein Neustart, ausdruecklich 'Ab dem naechsten Versuch: ...'."},
+          "quelle": {"$ref": "#/$defs/quellen_id"},
+          "modus": {"$ref": "#/$defs/modus_name"}
+        }
+      }
+    },
+    "videos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["titel", "kanal", "datum", "url", "art", "modus", "zeitmarke_s"],
+        "properties": {
+          "titel": {"$ref": "#/$defs/text"},
+          "kanal": {"$ref": "#/$defs/text"},
+          "datum": {"$ref": "#/$defs/datum"},
+          "url": {"type": "string", "pattern": "^https://[^\\s]+$", "description": "Host muss in guide_regeln.json video_hosts stehen."},
+          "art": {"enum": ["erklaerung", "pov", "rekord"]},
+          "modus": {"$ref": "#/$defs/modus_name"},
+          "zeitmarke_s": {"type": "integer", "minimum": 0, "description": "Sekunde, an der das Video die gemeinte Stelle zeigt (0 = Anfang)."}
+        }
+      }
+    },
+    "unklar": {
+      "type": "array",
+      "description": "Offene Punkte; nur fuer Autoren und guide_pruefen; die Seite zeigt sie nicht, sondern einmal 'Work in progress' im Kopf. id = Kennung [offen:<id>] aus der Referenz (stabil), eigene Punkte des Guides beginnen mit g_.",
+      "items": {"$ref": "#/$defs/offener_punkt"}
+    },
+    "geklaert": {
+      "type": "array",
+      "description": "Offene Punkte der Referenz ([offen:<id>]), die der Guide mit Beleg aufloest; nicht auf der Seite.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "text", "quellen"],
+        "properties": {
+          "id": {"$ref": "#/$defs/offen_id"},
+          "text": {"$ref": "#/$defs/text"},
+          "quellen": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/quellen_id"}}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1},
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+    "datum": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "quellen_id": {"type": "string", "pattern": "^[QL][0-9]+$"},
+    "verhalten": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["art", "beleg", "quelle"],
+      "description": "Wie sich eine Flaeche oder Figur im Spiel verhaelt: fest = bleibt, wie sie ist; bewegt = laeuft ihren Weg (nach) ab; folgt = folgt einem Spieler; waechst/schrumpft = wird groesser/kleiner (Endradius r_ende, sonst schematisch); wechsel = Phasen wechseln sich ab (objekt art wechsel); laedt = fuellt sich bis zum Treffer, leert = leert sich bei gleichem Radius. An der Mechanik die Vorgabe, am Objekt fuer genau diesen Zustand. beleg: ein Satz, woher das Verhalten bekannt ist; quelle: id aus quellen.",
+      "properties": {
+        "art": {"enum": ["fest", "bewegt", "folgt", "waechst", "schrumpft", "wechsel", "laedt", "leert"]},
+        "beleg": {"$ref": "#/$defs/text"},
+        "quelle": {"$ref": "#/$defs/quellen_id"}
+      }
+    },
+    "modus_name": {"enum": ["normal", "cm", "lcm"]},
+    "offen_id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]*$"},
+    "bezug": {"type": "string", "pattern": "^(kopf|schritt:[a-z][a-z0-9_]*|mechanik:.+|ort:[a-z][a-z0-9_]*|cheese:[0-9]+|modus:(normal|cm|lcm))$",
+              "description": "Stelle, die die Unsicherheit betrifft: kopf (Fakten oben), schritt:<id>, mechanik:<ei_name oder id>, ort:<Name> (jede Szene mit diesem Ort), cheese:<Nummer ab 0>, modus:<m> (Karte 'Im CM ist anders')."},
+    "offener_punkt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "thema", "text", "quellen", "bezug"],
+      "properties": {
+        "id": {"$ref": "#/$defs/offen_id"},
+        "thema": {"$ref": "#/$defs/text"},
+        "text": {"$ref": "#/$defs/text"},
+        "quellen": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/quellen_id"}},
+        "bezug": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/bezug"}}
+      }
+    },
+    "nachweis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["datum", "beleg"],
+      "properties": {"datum": {"$ref": "#/$defs/datum"}, "beleg": {"$ref": "#/$defs/text"}}
+    },
+    "ziel": {
+      "type": "object", "additionalProperties": false,
+      "required": ["slug", "modus", "rolle", "abschnitt", "schritt", "mechanik"],
+      "description": "Sprungziel aus der Auswertung in den Guide (guides.ziel); die Guide-Seite oeffnet es mit App.oeffnen(\"guides\", ziel). abschnitt schritte: Schritt `schritt`; mechaniken: Kachel der Mechanik; uebersicht: Kopf des Guides.",
+      "properties": {
+        "slug": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+        "modus": {"$ref": "#/$defs/modus_name"},
+        "rolle": {"$ref": "#/$defs/id"},
+        "abschnitt": {"enum": ["schritte", "mechaniken", "uebersicht"]},
+        "schritt": {"anyOf": [{"$ref": "#/$defs/id"}, {"type": "null"}]},
+        "mechanik": {"$ref": "#/$defs/text", "description": "ei_name aus dem Kampf; die Seite hebt die Mechanik hervor."}
+      },
+      "if": {"properties": {"abschnitt": {"const": "schritte"}}},
+      "then": {"properties": {"schritt": {"$ref": "#/$defs/id"}}},
+      "else": {"properties": {"schritt": {"type": "null"}}}
+    },
+    "sicherheit_aussage": {"enum": ["sicher", "wahrscheinlich", "unklar"]},
+    "farbe": {"$ref": "#/$defs/id", "description": "Name aus guide_regeln.json farben (nie ein Farbwert)."},
+    "winkel": {"type": "number", "minimum": 0, "exclusiveMaximum": 360},
+    "rechteck": {"type": "array", "prefixItems": [{"type": "number"}, {"type": "number"}, {"type": "number"}, {"type": "number"}],
+                 "items": false, "minItems": 4, "description": "[x_min, y_min, x_max, y_max] in EI-Koordinaten."},
+    "laenge": {"type": "number", "exclusiveMinimum": 0, "description": "EI-Einheiten."},
+    "quelle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["titel", "abruf"],
+      "properties": {
+        "titel": {"$ref": "#/$defs/text"},
+        "url": {"type": "string", "pattern": "^https://[^\\s]+$"},
+        "log": {"$ref": "#/$defs/text", "description": "Bei L<n>: Log-Kennung (dps.report-Pfad oder lokale Kennung ohne Namen)."},
+        "modus": {"$ref": "#/$defs/modus_name"},
+        "datum": {"$ref": "#/$defs/datum", "description": "Stand der Quelle, wenn bekannt."},
+        "abruf": {"$ref": "#/$defs/datum"}
+      },
+      "oneOf": [{"required": ["url"]}, {"required": ["log"]}]
+    },
+    "punkt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y"],
+      "properties": {"x": {"type": "number"}, "y": {"type": "number"}}
+    },
+    "polar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["winkel", "anteil"],
+      "description": "Um den Ort 'mitte', anteil in Vielfachen von arena.r.",
+      "properties": {"winkel": {"$ref": "#/$defs/winkel"}, "anteil": {"type": "number", "minimum": 0, "maximum": 3}}
+    },
+    "ortsangabe": {
+      "description": "Name aus arena.orte, 'du'/'boss' (Figur derselben Szene), Punkt in EI-Koordinaten oder Winkel/Anteil um die Mitte.",
+      "oneOf": [{"$ref": "#/$defs/id"}, {"$ref": "#/$defs/punkt"}, {"$ref": "#/$defs/polar"}]
+    },
+    "ort": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["quelle"],
+      "description": "Benannter Ort. quelle L<n> = am Log gemessen (durchgezogen), Q<n> = aus einem Text/Bild, geschaetzt = ohne Quelle (beides gestrichelt).",
+      "properties": {
+        "x": {"type": "number"},
+        "y": {"type": "number"},
+        "winkel": {"$ref": "#/$defs/winkel"},
+        "anteil": {"type": "number", "minimum": 0, "maximum": 3},
+        "quelle": {"oneOf": [{"$ref": "#/$defs/quellen_id"}, {"const": "geschaetzt"}]},
+        "messung": {"type": "string", "pattern": "^((normal|cm|lcm)/(alle|eigen|top)|[a-z][a-z0-9_]*)/[^/]+(/[^/]+)*$", "description": "Pflicht bei quelle L<n>, sonst verboten: Pfad zum Messwert in guide-messung/<slug>.json ab ueberlagert; nennt die Quelle als log eine andere Datei im Messordner (<slug>-szenen.json), Pfad dort ab der Wurzel (in Listen Stelle, name oder id, z. B. giftpilze/orte/R1). Orte von Figuren und Zielplaetzen immer mit Abschnitt: <modus>/<quelle>/phasen/<Abschnitt>/gruppe, .../boss/<Name>, .../rollen/<tank|kiter>; feste Punkte: boss_start/<Name>, punkte/<Name>. Der Gruppen-Schwerpunkt ist die Kampfmitte, nie die Arenamitte."},
+        "beispiel": {"type": "boolean", "description": "Beispielaufstellung: nicht gemessen, nur eine von mehreren moeglichen Aufstellungen (die Seite sagt es)."}
+      },
+      "oneOf": [{"required": ["x", "y"], "not": {"anyOf": [{"required": ["winkel"]}, {"required": ["anteil"]}]}},
+                {"required": ["winkel", "anteil"], "not": {"anyOf": [{"required": ["x"]}, {"required": ["y"]}]}}]
+    },
+    "arena": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rechteck", "r", "legende", "formen", "orte"],
+      "properties": {
+        "rechteck": {"$ref": "#/$defs/rechteck", "description": "Bildausschnitt der Skizze."},
+        "drehung": {"type": "number", "minimum": -180, "maximum": 180, "description": "Grad gegen den Uhrzeigersinn, um die das Bild gedreht gezeigt wird; 0 = Norden oben. Orte bleiben in EI-Koordinaten."},
+        "r": {"$ref": "#/$defs/laenge", "description": "Bezugsradius fuer Winkel/Anteil-Angaben (runde Arena: Plattformradius)."},
+        "r_quelle": {"$ref": "#/$defs/quellen_id"},
+        "legende": {"$ref": "#/$defs/text", "description": "Satz unter der Skizze (Lage in Bildworten: oben links, nicht Himmelsrichtung allein)."},
+        "formen": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/form"}},
+        "objekte": {"type": "array", "items": {"$ref": "#/$defs/objekt"}, "description": "Feste Objekte, die jede Szene zeigt (Pylone, Kanonen, Statuen)."},
+        "orientierung": {"$ref": "#/$defs/orientierung"},
+        "teilkarten": {"type": "object", "additionalProperties": {"$ref": "#/$defs/teilkarte"}, "description": "Weitere Karten des Bosses mit denselben x/y-Koordinaten (Raum unter der Arena); eine Szene waehlt sie mit karte. Orte stehen in arena.orte."},
+        "gelaende": {"type": "object", "additionalProperties": false, "required": ["art"], "properties": {"art": {"enum": ["prozedural", "bild"]}, "umgebung": {"$ref": "#/$defs/umgebung"}, "umgebung_legende": {"$ref": "#/$defs/text"}, "stil": {"$ref": "#/$defs/id", "description": "Stil aus konfig/gelaende.json (hoehle, halle, ebene)."}}, "description": "Gelaende unter der Szene: prozedural im Browser oder eigenes vorgerendertes Bild web/gelaende/<slug>.webp."},
+        "orte": {"type": "object", "required": ["mitte"], "propertyNames": {"$ref": "#/$defs/id"},
+                 "additionalProperties": {"$ref": "#/$defs/ort"}}
+      }
+    },
+    "orientierung": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "description": "Zum Zurechtfinden: wo die Gruppe in die Arena kommt und bis zu drei Merkpunkte, die man im Spiel von weitem sieht. Jede Szene zeigt sie (ausserhalb eines Ausschnitts nur in der Uebersicht). Ein unbelegter Eingang bleibt weg (nur Merkpunkte).",
+      "properties": {
+        "eingang": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["ort", "richtung", "quelle"],
+          "properties": {
+            "ort": {"$ref": "#/$defs/ortsangabe", "description": "Schwelle: wo der Weg auf die Arena trifft (nicht das Ende des Wegs draussen)."},
+            "richtung": {"$ref": "#/$defs/winkel", "description": "Woher der Weg kommt, Grad wie EI (0 = Osten, 90 = Norden); der Pfeil zeigt von dort herein."},
+            "text": {"$ref": "#/$defs/text", "description": "Beschriftung, Standard 'Eingang' (z. B. 'Eingang über die Brücke')."},
+            "quelle": {"oneOf": [{"$ref": "#/$defs/quellen_id"}, {"const": "geschaetzt"}]}
+          }
+        },
+        "merkpunkte": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["ort", "text", "quelle"],
+            "properties": {
+              "ort": {"$ref": "#/$defs/ortsangabe"},
+              "text": {"$ref": "#/$defs/text", "description": "Name, wie Spieler ihn sagen (Thron, Brücke, Osttor)."},
+              "szenen": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/id"}},
+              "zeitfenster": {"$ref": "#/$defs/zeitfenster"},
+              "symbol": {"$ref": "#/$defs/objekt/properties/symbol", "description": "Symbol statt der Stecknadel, wenn der Ort ein Ding ist (Pilz, Turm)."},
+              "quelle": {"oneOf": [{"$ref": "#/$defs/quellen_id"}, {"const": "geschaetzt"}]}
+            }
+          }
+        }
+      }
+    },
+    "masse": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/laenge"}, "description": "Rechteck: [Laenge entlang richtung, Breite quer dazu] in EI-Einheiten; an der Karte, an der Flaeche nur mit beleg."},
+    "stueck": {"type": "integer", "minimum": 1, "maximum": 60, "description": "Geschosse: so viele kleine Punkte fliegen (rundum gleichmaessig, mit breite als Faecher um richtung); von der Karte, eigener Wert nur mit beleg."},
+    "dreht": {"type": "number", "minimum": -3600, "maximum": 3600, "description": "Drehung eines Kegels oder Strahls in Grad je Sekunde Kampfzeit, positiv gegen den Uhrzeigersinn (ein Strahl dreht um seinen Anfang)."},
+    "takt": {"type": "integer", "minimum": 50, "maximum": 60000, "description": "Mit dreht: in Stufen statt gleichmaessig, je takt ms Kampfzeit ein Sprung um dreht * takt / 1000 Grad (Keep Construct: 45 Grad je Sekunde). Ohne dreht: die Flaeche beginnt je takt ms Kampfzeit neu, Wachsen und Laden von vorn (Ura: fuenf Pulse in einer Flaeche)."},
+    "blick": {
+      "oneOf": [{"type": "number", "minimum": -720, "maximum": 720}, {"$ref": "#/$defs/id"}],
+      "description": "Blickrichtung einer Figur (Pfeilspitze am Rand): Grad in der Welt (gegen den Uhrzeigersinn, 0 = Osten), Akteur (schaut ihm nach) oder Ort aus arena.orte. Am Akteur ab dem ersten Wegpunkt, an einem Wegpunkt ab dessen Zeit."
+    },
+    "teilkarte": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rechteck", "formen", "quelle"],
+      "description": "Teilkarte: eigener Bildausschnitt, eigene Formen und eigenes Gelaende; Arena-Formen, feste Objekte und Orientierung der Hauptkarte gelten dort nicht.",
+      "properties": {
+        "titel": {"$ref": "#/$defs/text"},
+        "uebersicht": {"$ref": "#/$defs/text", "description": "Legende der kleinen Uebersicht (Uebersicht des Lampen-Raums); ohne Angabe 'Uebersicht der ganzen Arena'."},
+        "rechteck": {"$ref": "#/$defs/rechteck"},
+        "drehung": {"type": "number", "minimum": -180, "maximum": 180},
+        "formen": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/form"}},
+        "objekte": {"type": "array", "items": {"$ref": "#/$defs/objekt"}},
+        "gelaende": {"type": "object", "additionalProperties": false, "required": ["art"], "properties": {"art": {"const": "prozedural"}, "umgebung": {"$ref": "#/$defs/umgebung"}, "umgebung_legende": {"$ref": "#/$defs/text"}, "stil": {"$ref": "#/$defs/id"}}},
+        "quelle": {"$ref": "#/$defs/quellen_id"}
+      }
+    },
+    "form_lage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["t", "x", "y", "drehung"],
+      "description": "Lage einer Form zur Kampfzeit t: Bezugspunkt (x, y) und Drehung in Grad (gegen den Uhrzeigersinn wie EI). Die erste Lage ist die, in der die Form gezeichnet ist.",
+      "properties": {"t": {"$ref": "#/$defs/ms"}, "x": {"type": "number"}, "y": {"type": "number"}, "drehung": {"type": "number"}}
+    },
+    "material": {"enum": ["gift", "moos", "stein", "holz", "metall", "sand", "wasser", "eis", "lava", "feuer", "abgrund", "magie", "wind", "dampf", "oel", "gras", "blitz", "keins"]},
+    "umgebung": {"enum": ["abgrund", "leere", "miasma", "wasser", "treibsand", "lava", "wolken", "kristalle", "schatz", "moos", "halle", "fels", "sporen", "seelenstrom"]},
+    "zeitfenster": {"type": "object", "additionalProperties": false, "minProperties": 1,
+      "description": "Sichtbar von einschliesslich bis ausschliesslich, Kampfzeit in ms.",
+      "properties": {"von": {"$ref": "#/$defs/ms"}, "bis": {"$ref": "#/$defs/ms"}}},
+    "zustaende": {"type": "array", "minItems": 1, "items": {
+      "type": "object", "additionalProperties": false, "required": ["t", "art"],
+      "description": "Ab Kampfzeit t in ms. halten friert den Wasserstand des vorigen sinkt ein. legende: Wort in der Szenen-Legende, sonst ein Standardwort je art.",
+      "properties": {
+        "t": {"$ref": "#/$defs/ms"}, "art": {"enum": ["normal", "warnung", "weg", "sinkt", "halten", "lava", "aktiv"]},
+        "dauer": {"type": "integer", "minimum": 1}, "farbe": {"$ref": "#/$defs/farbe"},
+        "mulden": {"type": "integer", "minimum": 0, "maximum": 5},
+        "legende": {"$ref": "#/$defs/text"},
+        "beleg": {"$ref": "#/$defs/flaeche/properties/beleg"}
+      }
+    }},
+    "form": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["art", "quelle"],
+      "properties": {
+        "material": {"$ref": "#/$defs/material"},
+        "rand_breite": {"$ref": "#/$defs/laenge"},
+        "anschluss": {"const": true, "description": "Die Form geht offen in die Formen ueber, die sie beruehrt (Nische an einer Speerwand): dort fehlt deren Rand und ihr eigener."},
+        "rand_material": {"enum": ["holz", "gold", "palisade", "barriere", "augen"]},
+        "feldbreite": {"$ref": "#/$defs/laenge"},
+        "zeitfenster": {"$ref": "#/$defs/zeitfenster"},
+        "zustaende": {"$ref": "#/$defs/zustaende"},
+        "kacheln": {"type": "array", "minItems": 1, "items": {
+          "type": "object", "additionalProperties": false, "required": ["spalte", "reihe", "zustaende"],
+          "description": "Sechseckraster ab der Mitte (0,0), Spalte nach rechts, Reihe nach unten. Ungerade Reihen um eine halbe Breite nach rechts versetzt.",
+          "properties": {"spalte": {"type": "integer"}, "reihe": {"type": "integer"}, "zustaende": {"$ref": "#/$defs/zustaende"}}
+        }},
+        "decke": {
+          "type": "object", "additionalProperties": false,
+          "description": "Deckschicht auf dem Boden fuer Szenen mit passenden Freistellungen.",
+          "required": ["material", "mechanik", "legende"],
+          "properties": {
+            "material": {"$ref": "#/$defs/material"},
+            "mechanik": {"$ref": "#/$defs/text"},
+            "legende": {"$ref": "#/$defs/text"}
+          }
+        },
+        "lagen": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/form_lage"}, "description": "Bewegte Form (Plattformen): Lagen ueber die Kampfzeit, dazwischen linear, davor die erste, danach die letzte. Eine Szene zeigt die Lage bei ihrem Beginn."},
+        "lagen_quelle": {"$ref": "#/$defs/quellen_id"},
+        "art": {"enum": ["kreis", "ring", "vieleck", "rechteck", "raster", "sichel", "sektoren", "einschub", "weg"]},
+        "id": {"$ref": "#/$defs/id", "description": "Fuer Verweise aus szene.gefahr."},
+        "titel": {"$ref": "#/$defs/text"},
+        "legende": {"$ref": "#/$defs/text", "description": "Name nach Funktion in der Legende (Rune, Thron, Siegel, Wegbrechender Ring), mit einem Bild der Form; ersetzt den Farbeintrag. Fehlt er an einer Form, die sich vom Grundboden abhebt, meldet Z13 (Hinweis)."},
+        "ebene": {"enum": ["boden", "zonen"]},
+        "muster": {"enum": ["platten", "ringe", "gitter", "keins", "sechseck", "ornament", "blatt", "speichen", "domino", "rune"], "description": "Bodenmuster (fester Zufallsstart)."},
+        "rand": {"enum": ["kante", "dornen", "lava", "abgrund", "wand"]},
+        "farbe": {"$ref": "#/$defs/farbe"},
+        "mitte": {"$ref": "#/$defs/ortsangabe"},
+        "r": {"$ref": "#/$defs/laenge"},
+        "r_innen": {"$ref": "#/$defs/laenge"},
+        "punkte": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/ortsangabe"}},
+        "breite": {"$ref": "#/$defs/laenge"},
+        "hoehe": {"$ref": "#/$defs/laenge"},
+        "winkel": {"type": "number", "description": "Drehung des Rechtecks oder Rasters in Grad."},
+        "spalten": {"type": "integer", "minimum": 1, "maximum": 40, "description": "Raster: Kacheln nebeneinander."},
+        "zeilen": {"type": "integer", "minimum": 1, "maximum": 40, "description": "Raster: Kacheln untereinander."},
+        "kachel": {"$ref": "#/$defs/laenge", "description": "Raster: Seitenlaenge einer quadratischen Kachel (Fugen als Linien)."},
+        "von": {"$ref": "#/$defs/winkel"},
+        "bis": {"$ref": "#/$defs/winkel"},
+        "ecke": {"enum": ["oben_links", "oben_rechts", "unten_links", "unten_rechts"], "description": "Einschub: wo er im Bild sitzt (nicht massstabsgetreu)."},
+        "teile": {
+          "type": "array",
+          "minItems": 2,
+          "description": "Sektoren von 'von' bis 'bis' gegen den Uhrzeigersinn; Fugen liegen an den Grenzen.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "name", "von", "bis", "farbe"],
+            "properties": {
+              "id": {"$ref": "#/$defs/id"},
+              "name": {"$ref": "#/$defs/text"},
+              "von": {"$ref": "#/$defs/winkel"},
+              "bis": {"$ref": "#/$defs/winkel"},
+              "farbe": {"$ref": "#/$defs/farbe"}
+            }
+          }
+        },
+        "quelle": {"oneOf": [{"$ref": "#/$defs/quellen_id"}, {"const": "geschaetzt"}]}
+      },
+      "allOf": [
+        {"if": {"properties": {"art": {"const": "kreis"}}}, "then": {"required": ["mitte", "r"]}},
+        {"if": {"properties": {"art": {"const": "ring"}}}, "then": {"required": ["mitte", "r", "r_innen"]}},
+        {"if": {"properties": {"art": {"const": "vieleck"}}}, "then": {"required": ["punkte"], "properties": {"punkte": {"minItems": 3}}}},
+        {"if": {"properties": {"art": {"const": "rechteck"}}}, "then": {"required": ["mitte", "breite", "hoehe"]}},
+        {"if": {"properties": {"art": {"const": "raster"}}}, "then": {"required": ["mitte", "spalten", "zeilen", "kachel"]}},
+        {"if": {"properties": {"art": {"const": "sichel"}}}, "then": {"required": ["mitte", "r", "r_innen", "von", "bis"]}},
+        {"if": {"properties": {"art": {"const": "sektoren"}}}, "then": {"required": ["mitte", "r", "teile"]}},
+        {"if": {"properties": {"art": {"const": "einschub"}}}, "then": {"required": ["titel", "mitte", "r", "ecke"]}},
+        {"if": {"properties": {"art": {"const": "weg"}}}, "then": {"required": ["punkte"]}}
+      ]
+    },
+    "objekt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["art"],
+      "description": "Baustein einer Szene. Figuren: boss, add, verbuendet, du, spieler, gruppe, objekt, marker. Telegraphen: kreis, ring, kegel, keile, strahl, wand, bodenfeld, faden, kugel. Bewegung: pfeil, bogen, ziel. Text: beschriftung, warnung. Radius und Farbe eines Telegraphen kommen aus der Mechanik, wenn sie hier fehlen.",
+      "properties": {
+        "art": {"enum": ["boss", "add", "verbuendet", "du", "spieler", "gruppe", "objekt", "marker",
+                         "kreis", "ring", "kegel", "keile", "strahl", "wand", "bodenfeld", "faden", "kugel",
+                         "pfeil", "bogen", "ziel", "beschriftung", "warnung", "wechsel"]},
+        "ort": {"$ref": "#/$defs/ortsangabe"},
+        "von": {"oneOf": [{"$ref": "#/$defs/ortsangabe"}, {"type": "number"}], "description": "Ortsangabe (pfeil, strahl, wand, faden) oder Winkel (bogen)."},
+        "nach": {"oneOf": [{"$ref": "#/$defs/ortsangabe"}, {"type": "number"}], "description": "Ortsangabe (pfeil, strahl, wand, faden, kugel: Driftziel) oder Winkel (bogen)."},
+        "um": {"$ref": "#/$defs/ortsangabe", "description": "Bogen: Mittelpunkt (sonst mitte)."},
+        "anteil": {"type": "number", "minimum": 0, "maximum": 3, "description": "Bogen: Radius als Anteil von arena.r."},
+        "r": {"$ref": "#/$defs/laenge"},
+        "r_innen": {"$ref": "#/$defs/laenge"},
+        "r_ende": {"$ref": "#/$defs/laenge", "description": "Belegter Endradius einer wachsenden oder schrumpfenden Flaeche (Verhalten waechst/schrumpft); ohne ihn wird die Bewegung nur schematisch gezeigt."},
+        "phasen": {"type": "array", "minItems": 2, "items": {"type": "object", "additionalProperties": false, "required": ["r_innen", "r"],
+                   "properties": {"r_innen": {"type": "number", "minimum": 0}, "r": {"$ref": "#/$defs/laenge"}}},
+                   "description": "wechsel: Flaechen, die sich abwechseln (r_innen 0 = Kreis, sonst Ring), z. B. Gorseval Ghastly Rampage."},
+        "verhalten": {"$ref": "#/$defs/verhalten"},
+        "rang": {"enum": ["haupt", "neben"], "description": "haupt (Standard) wird voll gezeichnet und beschriftet; neben gedaempft (mit nummer nicht), ohne Text, Legende und Animation (ein eigenes Wort in legende bleibt)."},
+        "punkte": {"type": "array", "minItems": 3, "items": {"$ref": "#/$defs/ortsangabe"}},
+        "richtung": {"type": "number", "description": "Kegel: Mittelachse in Grad."},
+        "breite": {"type": "number", "exclusiveMinimum": 0, "description": "Kegel/Keile: Oeffnung in Grad; Strahl: Breite in EI-Einheiten."},
+        "start": {"type": "number", "description": "Keile: Winkel des ersten Keils."},
+        "zahl": {"type": "integer", "minimum": 1},
+        "fuellung": {"enum": ["gefuellt", "umriss", "laedt"], "description": "laedt = Telegraph, der sich bis zum Treffer fuellt; eine im Spiel wachsende Flaeche ist Verhalten waechst."},
+        "boden": {"enum": ["teilen", "teleport", "warnung", "pfuetze", "gift", "leuchtend"], "description": "Kreis und Bodenfeld: Aussehen wie im Spiel (ohne Angabe wie bisher, dann gilt fuellung). teilen = gruener Kreis zum Teilen (leuchtender Rand, Uhr, Spielermarken), teleport = Feld, das wegwirft (Wirbel), warnung = orange Flaeche, die gleich trifft (Warndreieck), pfuetze = Oel oder Lache, die liegen bleibt (Glanz, Blasen), gift = Gift- oder Pilzfeld (gestrichelter Rand, Blasen), leuchtend = leuchtender Schadensboden (Schraffur, Warndreieck). Jede Art hat ein eigenes Zeichen und einen Legendeneintrag, nie nur Farbe."},
+        "farbe": {"$ref": "#/$defs/farbe"},
+        "mechanik": {"$ref": "#/$defs/text", "description": "ei_name oder id aus mechaniken. Hat die Mechanik eine anzahl, steht sie im Kreis (4x plus Spielermarken)."},
+        "anzahl": {"$ref": "#/$defs/anzahl", "description": "Nur Kreis: eigene Anzahl dieses Kreises statt der seiner Mechanik (Cairn: jeder gruene Kreis hat seine Mindestzahl)."},
+        "marke": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Boss und Add: Einzelmarke eines Gegners (Name aus guide_regeln.json bossbilder.einzelmarken dieses Bosses, nie ein Pfad); fehlt die Datei, bleibt die Silhouette."},
+        "symbol": {"enum": ["kanone", "pylon", "statue", "saeule", "knopf", "kiste", "portal", "banner", "kugel",
+                            "sprungplatte", "brunnen", "kaefig", "mine", "warg", "turm", "bombe",
+                            "wegmarke", "pilz", "sense", "wirbel", "fass", "hand", "geysir", "moerser", "krabbe", "krokodil", "schwert", "herz", "schneehaufen", "tafel", "rune", "tor", "glocke", "oel", "seeker", "lampe", "fackel", "kugel_strich", "kugel_ring", "ei"]},
+        "zeichen": {"enum": ["pfeil", "kreis", "herz", "quadrat", "stern", "dreieck", "spirale", "x"]},
+        "silhouette": {"enum": ["humanoid", "konstrukt", "bestie", "geist", "klein", "wurm", "pawn", "pride", "saul", "enforcer", "enervator", "golem", "jotun", "hydra", "wyvern", "flamme", "spinne"]},
+        "welt_breite": {"$ref": "#/$defs/laenge", "description": "Breite des Symbolkastens in EI-Einheiten statt groesse."},
+        "groesse": {"enum": ["klein", "normal", "gross", "riesig"], "description": "Boss, Add und Objekt-Symbol: Groesse der Figur (Standard normal). Die Figur bleibt ein Zeichen, nicht massstabsgetreu; riesig fuer Bosse wie Greer oder Ura neben echten Radien, klein fuer viele gleiche Symbole (Giftpilze)."},
+        "nummer": {"type": "string", "pattern": "^[A-Z0-9]{1,3}$", "description": "Objekt-Symbol: kurze Nummer, damit man es ansagen kann (Giftpilz 27, blauer Pilz 1). Klein auf dem Symbol, ab groesse gross als runde Marke daneben; dann ohne Namen daneben. Auf dem Weg von Du zeigt ein Ring, welches gerade Ziel ist."},
+        "legende": {"$ref": "#/$defs/text", "description": "Objekt-Symbol: Wort in der Legende (z. B. Giftpilz), mit dem Symbol in seiner Farbe als Bild. Auch fuer Nebenobjekte."},
+        "text": {"$ref": "#/$defs/text", "description": "Beschriftung am Objekt."},
+        "seite": {"enum": ["unten", "oben", "rechts", "links"], "description": "Bevorzugte Seite der Beschriftung (Standard unten, dann oben, rechts, links), z. B. oben, wenn unter der Figur die Arenawand liegt. Weicht wie jede Beschriftung aus, wenn der Platz belegt ist."},
+        "bewegung": {"enum": ["laufweg", "gegner", "teleport", "stoss"], "description": "Pfeil/Bogen: laufweg = dein Weg (Standard), gegner = ein Gegner bewegt sich, teleport = springt sofort dorthin, stoss = Rueckstoss (jemand wird dorthin geschleudert). Jede Art sieht anders aus und hat eine eigene Legende."},
+        "beispiel": {"type": "boolean", "description": "Figur oder Zielplatz an einer Beispielaufstellung (nicht gemessen)."},
+        "begriff": {"$ref": "#/$defs/text", "description": "Wort aus begriffe (Guide oder guide_regeln.json): seine Erklaerung zeigt die Skizze bei Maus, Tab oder Tippen auf dieses Objekt. Ohne Angabe gilt der Begriff, mit dem die Beschriftung beginnt, sonst der Text der Mechanik, sonst der Legenden-Eintrag (guide_gueltig.erklaer_quelle)."}
+      },
+      "allOf": [
+        {"if": {"properties": {"art": {"enum": ["boss", "du", "spieler", "gruppe", "marker", "kreis", "ring", "kegel", "kugel", "ziel"]}}},
+         "then": {"required": ["ort"]}},
+        {"if": {"properties": {"art": {"enum": ["add", "verbuendet"]}}}, "then": {"required": ["ort", "text"]}},
+        {"if": {"required": ["groesse"]}, "then": {"properties": {"art": {"enum": ["boss", "add", "verbuendet", "objekt"]}}}},
+        {"if": {"required": ["welt_breite"]}, "then": {"properties": {"art": {"const": "objekt"}}, "not": {"required": ["groesse"]}}},
+        {"if": {"required": ["nummer"]}, "then": {"properties": {"art": {"const": "objekt"}}}},
+        {"if": {"required": ["legende"]}, "then": {"properties": {"art": {"const": "objekt"}}}},
+        {"if": {"required": ["boden"]}, "then": {"properties": {"art": {"enum": ["kreis", "bodenfeld"]}}}},
+        {"if": {"required": ["anzahl"]}, "then": {"properties": {"art": {"const": "kreis"}}}},
+        {"if": {"required": ["marke"]}, "then": {"properties": {"art": {"enum": ["boss", "add"]}}}},
+        {"if": {"properties": {"art": {"const": "objekt"}}}, "then": {"required": ["ort", "symbol"]}},
+        {"if": {"properties": {"art": {"const": "marker"}}}, "then": {"required": ["zeichen"]}},
+        {"if": {"properties": {"art": {"const": "ring"}}}, "then": {"required": ["r", "r_innen"]}},
+        {"if": {"properties": {"art": {"const": "kegel"}}}, "then": {"required": ["richtung", "breite"]}},
+        {"if": {"properties": {"art": {"const": "keile"}}}, "then": {"required": ["zahl"]}},
+        {"if": {"properties": {"art": {"enum": ["pfeil", "strahl", "wand", "faden"]}}},
+         "then": {"required": ["von", "nach"], "properties": {"von": {"$ref": "#/$defs/ortsangabe"}, "nach": {"$ref": "#/$defs/ortsangabe"}}}},
+        {"if": {"properties": {"art": {"const": "bogen"}}},
+         "then": {"required": ["von", "nach", "anteil"], "properties": {"von": {"$ref": "#/$defs/winkel"}, "nach": {"$ref": "#/$defs/winkel"}}}},
+        {"if": {"properties": {"art": {"const": "kugel"}}}, "then": {"properties": {"nach": {"$ref": "#/$defs/ortsangabe"}}}},
+        {"if": {"properties": {"art": {"const": "bodenfeld"}}}, "then": {"oneOf": [{"required": ["ort", "r"]}, {"required": ["punkte"]}]}},
+        {"if": {"properties": {"art": {"enum": ["beschriftung", "warnung"]}}}, "then": {"required": ["ort", "text"]}},
+        {"if": {"properties": {"art": {"const": "wechsel"}}}, "then": {"required": ["ort", "phasen"]}},
+        {"if": {"required": ["phasen"]}, "then": {"properties": {"art": {"const": "wechsel"}}}}
+      ]
+    },
+    "szene": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["satz", "kurz"],
+      "properties": {
+        "satz": {"$ref": "#/$defs/text", "description": "Handlungssatz der Rolle (beginnt mit der Handlung)."},
+        "kurz": {"$ref": "#/$defs/text", "description": "Zelle in 'So laeuft der Kampf'."},
+        "gefahr": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"},
+                   "description": "ids von Sektor-Teilen oder Formen, die in dieser Szene Schaden machen (Schraffur, Warndreieck, 'Gefahr: Name'; die anderen Teile 'Sicher: Name')."},
+        "objekte": {"type": "array", "items": {"$ref": "#/$defs/objekt"}, "description": "Fehlt bei einer Rolle ausser dps: Engine zeigt die Objekte der DPS-Szene."}
+      }
+    },
+    "schritt_modus": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Inhalt eines Schritts in CM/LCM. Was hier fehlt, gilt nur mit erbt (ausdruecklich): erbt normal = Grundinhalt des Schritts, erbt cm = Inhalt im CM. Szenen erben je Rolle.",
+      "properties": {
+        "erbt": {"enum": ["normal", "cm"]},
+        "was": {"$ref": "#/$defs/text"},
+        "szenen": {"type": "object", "minProperties": 1, "propertyNames": {"$ref": "#/$defs/id"}, "additionalProperties": {"$ref": "#/$defs/szene"}},
+        "alles": {"$ref": "#/$defs/szene_alles"},
+        "ausschnitt": {"$ref": "#/$defs/rechteck", "description": "Bildausschnitt dieses Schritts in diesem Modus (z. B. anderer Kampfplatz im CM). Fehlt er, gilt der geerbte (erbt), sonst der des Schritts."}
+      }
+    },
+    "szene_alles": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["satz", "objekte"],
+      "properties": {
+        "satz": {"$ref": "#/$defs/text"},
+        "gefahr": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+        "objekte": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/objekt"}}
+      }
+    },
+    "schritt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "titel", "hp", "ei_phasen", "mechaniken", "was", "szenen"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "titel": {"$ref": "#/$defs/text"},
+        "hp": {"$ref": "#/$defs/text", "description": "Lebensbereich in Worten, z. B. 100 bis 66 %."},
+        "hp_bereich": {"type": "array", "prefixItems": [{"type": "number", "minimum": 0, "maximum": 100}, {"type": "number", "minimum": 0, "maximum": 100}],
+                       "items": false, "minItems": 2, "description": "[von, bis] Leben des Bosses in Prozent (Split bei 66 %: [66, 66]). Ordnet Treffer aus der Auswertung und Lebensabschnitte der Messung diesem Schritt zu."},
+        "ei_phasen": {"type": "array", "items": {"$ref": "#/$defs/text"}, "description": "EI-Phasennamen, die zu diesem Schritt gehoeren (Verlinkung, Messabschnitte)."},
+        "abschnitte": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/text"}, "description": "Weitere Messabschnitte dieses Schritts (z. B. Vor dem Boss 2 von 3), wo hp_bereich und ei_phasen nicht reichen."},
+        "mechaniken": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/text"}, "description": "ei_name aus dem Katalog oder id aus mechaniken."},
+        "was": {"$ref": "#/$defs/text", "description": "Spalte 'Was passiert' in 'So laeuft der Kampf'."},
+        "nur_in": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/modus_name"}, "description": "Schritt gibt es nur in diesen Modi (sonst in allen). Der Grundinhalt (was, szenen) gilt dann fuer den ersten davon."},
+        "szenen": {"type": "object", "minProperties": 1, "propertyNames": {"$ref": "#/$defs/id"}, "additionalProperties": {"$ref": "#/$defs/szene"}},
+        "modi": {"type": "object", "additionalProperties": false, "minProperties": 1,
+                 "properties": {"cm": {"$ref": "#/$defs/schritt_modus"}, "lcm": {"$ref": "#/$defs/schritt_modus"}},
+                 "description": "Pflicht fuer jeden weiteren Modus, in dem es den Schritt gibt: eigener Inhalt oder erbt."},
+        "alles": {"$ref": "#/$defs/szene_alles", "description": "Gesamtansicht; fehlt sie, zeigt die Engine alle Rollen-Objekte des Schritts zusammen."},
+        "ausschnitt": {"$ref": "#/$defs/rechteck", "description": "Bildausschnitt dieses Schritts (lange Strecken, enge Hoefe), innerhalb von arena.rechteck, gleiche drehung. Feste Arena-Objekte ausserhalb entfallen, Szenen-Objekte muessen darin liegen."}
+      }
+    },
+    "modus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enrage_s", "quelle"],
+      "properties": {
+        "enrage_s": {"$ref": "#/$defs/enrage"},
+        "quelle": {"$ref": "#/$defs/quellen_id"}
+      }
+    },
+    "enrage": {
+      "oneOf": [{"type": "integer", "minimum": 1}, {"type": "null"}, {"const": "unbekannt"}],
+      "description": "Zeitlimit in Sekunden; null: der Kampf hat keins; \"unbekannt\": nicht belegt (die Seite nennt dann kein Zeitlimit; dazu ein offener Punkt in unklar mit Bezug kopf)."
+    },
+    "modus_schwer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enrage_s", "quelle", "unterschiede"],
+      "properties": {
+        "enrage_s": {"$ref": "#/$defs/enrage"},
+        "quelle": {"$ref": "#/$defs/quellen_id"},
+        "unterschiede": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/text"}, "description": "Karte 'Im CM ist anders'."},
+        "entfaellt": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/text"}, "description": "Woerter fuer Dinge, die es in diesem Modus nicht gibt (z. B. Kuppel). Kein Text, den die Seite in diesem Modus zeigt, darf sie enthalten (Pruefung)."},
+        "legende": {"$ref": "#/$defs/text", "description": "Satz unter der Skizze in diesem Modus, wenn er anders ist als arena.legende."}
+      }
+    },
+    "anzahl": {
+      "description": "Wie viele Spieler hinein muessen: {min, max} (genau 4 = 4 und 4), {min} ohne max = mindestens min (Anzeige 'ab 4x'), oder jeder (jeder hat seinen eigenen Kreis).",
+      "oneOf": [
+        {"type": "object", "additionalProperties": false, "required": ["min"],
+         "properties": {"min": {"type": "integer", "minimum": 1, "maximum": 10}, "max": {"type": "integer", "minimum": 1, "maximum": 10}}},
+        {"const": "jeder"}
+      ]
+    },
+    "mechanik": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["form"],
+      "properties": {
+        "material": {"$ref": "#/$defs/material"},
+        "ei_name": {"$ref": "#/$defs/text"},
+        "id": {"$ref": "#/$defs/id"},
+        "form": {"enum": ["boss", "add", "objekt", "kreis", "ring", "kegel", "keile", "strahl", "wand", "bodenfeld", "faden",
+                          "kugel", "zone", "symbol", "geschosse", "rechteck"]},
+        "r": {"$ref": "#/$defs/laenge"},
+        "r_ende": {"$ref": "#/$defs/laenge", "description": "Belegter Endradius (Vorgabe fuer Objekte der Mechanik, wie r)."},
+        "r_innen": {"$ref": "#/$defs/laenge", "description": "Ring und Kegel: Innenradius (innen sicher), Vorgabe fuer Objekte der Mechanik wie r."},
+        "laenge": {"$ref": "#/$defs/laenge", "description": "Strahl mit zu: feste Laenge, er zeigt nur zum Akteur (Qadim Caustic Chaos 2600)."},
+        "dreht": {"$ref": "#/$defs/dreht"},
+        "takt": {"$ref": "#/$defs/takt"},
+        "stueck": {"$ref": "#/$defs/stueck"},
+        "rechteck": {"$ref": "#/$defs/masse"},
+        "verhalten": {"$ref": "#/$defs/verhalten"},
+        "farbe": {"$ref": "#/$defs/farbe"},
+        "legende": {"$ref": "#/$defs/text", "description": "Name nach Funktion in der Legende (Welle, Kette, Hand of Erosion), gilt fuer jede Flaeche und jedes Objekt dieser Karte; eine Flaeche kann ihn mit eigener legende ueberschreiben (Abnahme E-A)."},
+        "quelle": {"$ref": "#/$defs/quellen_id"},
+        "text": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "was"],
+          "properties": {"name": {"$ref": "#/$defs/text"}, "was": {"$ref": "#/$defs/text"}, "ausweichen": {"$ref": "#/$defs/text"}}
+        },
+        "anzahl": {"$ref": "#/$defs/anzahl", "description": "Teil- und Fang-Mechaniken: wie viele Spieler hinein muessen. Unbelegt: weglassen und als unklar mit Bezug mechanik:<name> eintragen, nicht raten."},
+        "folge": {"$ref": "#/$defs/text", "description": "Was bei zu wenigen oder zu vielen passiert (die Kachel zeigt es)."},
+        "zuweisung": {"enum": ["frei", "gruppe", "rotation", "zufall"], "description": "Wer geht: frei = wer gerade passt, gruppe = eine fest eingeteilte Gruppe, rotation = feste Reihenfolge (Rollen mit rotation), zufall = das Spiel waehlt einen Spieler (Zeitbombe, Brunnen)."},
+        "art": {"enum": ["ausweichen", "sicher", "teilen", "raus", "aufgabe", "cc", "wissen"], "description": "Mechanik-Karte: Art fuer Streifen und Etikett. ausweichen = aus der Flaeche oder dem Angriff gehen; sicher = in einen sicheren Bereich gehen; teilen = mit anderen in einen Kreis stellen; raus = von der Gruppe weggehen und etwas ablegen; aufgabe = feste Aufgabe einer Rolle (Tank, Kiter, Springer); cc = Breakbar brechen; wissen = nur verstehen (Boss, Phasen), nichts Eigenes tun. Mit art auch info und tun."},
+        "info": {"$ref": "#/$defs/text", "description": "Zeile 'i' der Mechanik-Karte: was passiert, genau ein Satz, aktiv (der Boss darf Subjekt sein). Ersetzt auf der Karte was, ausweichen und folge."},
+        "tun": {"$ref": "#/$defs/text", "description": "Zeile '>' der Mechanik-Karte, fett: was du tust, genau ein Satz als Du-Befehl."},
+        "symbol": {"$ref": "#/$defs/objekt/properties/symbol", "description": "Bild rechts auf der Mechanik-Karte statt des Bildes ihrer art (Symbole wie in der Skizze, z. B. bombe, kanone)."},
+        "breite": {"type": "number", "exclusiveMinimum": 0, "maximum": 360, "description": "Kegel: Oeffnung in Grad (Vorgabe fuer Objekte und Szenen-Flaechen der Mechanik)."},
+        "zeit": {"$ref": "#/$defs/karten_zeit"},
+        "nur_cm": {"const": true, "description": "Die Mechanik gibt es nur im Challenge Mode (Pille \"nur CM\" auf der Karte). Nur fuer eigene Mechaniken mit id; bei ei_name entscheidet der Katalog (konfig/mechanik_katalog.json, nur_cm), damit die Angabe nur einmal steht."}
+      },
+      "oneOf": [{"required": ["ei_name"], "not": {"anyOf": [{"required": ["id"]}, {"required": ["text"]}]}},
+                {"required": ["id", "text"], "not": {"required": ["ei_name"]}}],
+      "dependentRequired": {"r": ["quelle"], "art": ["info", "tun"], "info": ["art", "tun"], "tun": ["art", "info"], "symbol": ["art"], "nur_cm": ["id"], "breite": ["quelle"]}
+    },
+    "ms": {"type": "integer", "minimum": 0, "description": "Zeit in ganzen Millisekunden."},
+    "karten_zeit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["quelle", "beleg"],
+      "description": "Zeiten einer Mechanik in Kampfzeit: erstes Auftreten, Takt, Lebensdauer, Wachsen von r bis r_ende, Laden bis zum Treffer, Nachwachsen nach dem Ende. Nur hier, nie in der Szene.",
+      "properties": {
+        "erstes": {"$ref": "#/$defs/ms"}, "takt": {"$ref": "#/$defs/ms"}, "lebt": {"$ref": "#/$defs/ms"},
+        "waechst": {"$ref": "#/$defs/ms"}, "laedt": {"$ref": "#/$defs/ms"}, "leert": {"$ref": "#/$defs/ms"}, "nachwachsen": {"$ref": "#/$defs/ms"},
+        "laeuft": {"$ref": "#/$defs/ms", "description": "Strahl: so lange laeuft die Flaeche von ort bis nach."},
+        "quelle": {"$ref": "#/$defs/quellen_id"}, "beleg": {"$ref": "#/$defs/text"}
+      }
+    },
+    "nur_in_variante": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}, "description": "Teil gibt es nur in diesen Varianten der Szene."},
+    "eintrag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "karten", "zuordnung"],
+      "description": "Eintrag der Mechanik-Liste. Die erste Karte liefert art, info, tun und das Symbol der Zeile.",
+      "properties": {
+        "id": {"$ref": "#/$defs/id", "description": "Stabil, nie umbenennen (Schnappschuss tests/daten/szene_ids.json)."},
+        "name": {"$ref": "#/$defs/text", "description": "Aufgabe in Spielerworten (Listenzeile), Laenge textlaengen.eintrag_name."},
+        "karten": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}, "description": "ei_name oder id aus mechaniken."},
+        "symbol": {"$ref": "#/$defs/objekt/properties/symbol"},
+        "modi": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/modus_name"}},
+        "zuordnung": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["rollen", "schritte"],
+          "properties": {
+            "rollen": {"type": "object", "propertyNames": {"$ref": "#/$defs/id"}, "additionalProperties": {"oneOf": [
+              {"type": "null"},
+              {"type": "object", "additionalProperties": false, "required": ["schritt"], "properties": {"schritt": {"$ref": "#/$defs/id"}}},
+              {"type": "object", "additionalProperties": false, "required": ["variante"], "properties": {"variante": {"$ref": "#/$defs/id"}}}
+            ]}, "description": "Alte Rolle -> null, Szenenschritt oder Variante (Sprungziel, Lead-Plan, Spiegel)."},
+            "schritte": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}, "description": "Schritte (HP-Stufen), in denen die Aufgabe vorkommt."}
+          }
+        },
+        "szene": {"$ref": "#/$defs/film"}
+      }
+    },
+    "film": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dauer", "akteure", "flaechen", "schritte"],
+      "description": "Szene eines Eintrags. Zeiten in ganzen ms Szenenzeit, Orte nur als Namen aus arena.orte.",
+      "properties": {
+        "dauer": {"type": "integer", "minimum": 1000},
+        "karte": {"$ref": "#/$defs/id", "description": "Teilkarte (arena.teilkarten), auf der die Szene spielt; ohne Angabe die Arena."},
+        "ohne_objekte": {"type": "array", "items": {"$ref": "#/$defs/id"}, "description": "Orte fester Arena-Objekte und Merkpunkte, die diese Szene weglaesst: vor der Szene schon weg (gefressener Pilz) oder als Akteur, der mit bis verschwinden kann (Kanone, die zerstoert wird)."},
+        "ohne_einschub": {"const": true, "description": "Die Szene zeichnet keine Einschuebe der Arena: was dort spielt, steht an seinem echten Ort, der Ausschnitt kann es gross zeigen (Escort McLeod im Burghof)."},
+        "ausschnitt": {"$ref": "#/$defs/rechteck"},
+        "lupe": {"type": "object", "additionalProperties": false, "required": ["ort", "r", "von", "bis"], "description": "Runder Einschub, der den Kreis r um ort von von bis bis vergroessert zeigt (Matthias: Splitter in der Zeitlupe unter der Boss-Figur).", "properties": {"ort": {"$ref": "#/$defs/id"}, "r": {"$ref": "#/$defs/laenge"}, "von": {"$ref": "#/$defs/ms"}, "bis": {"$ref": "#/$defs/ms"}}},
+        "zeitachse": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "start": {"$ref": "#/$defs/ms", "description": "Kampfzeit bei t = 0. Ohne start zeigt die Szene keine Kampfzeit (auch nicht mit raffung): Szenen ab Kampfbeginn setzen start 0."},
+            "lage": {"$ref": "#/$defs/ms", "description": "Kampfzeit, in deren Lage die Formen mit lagen stehen (Szene aus einem Log, die Lage aus einem anderen); ohne: Kampfzeit bei t = 0."},
+            "zustand": {"$ref": "#/$defs/ms", "description": "Kampfzeit, deren Zustaende (zustaende der Formen und Kacheln) die ganze Szene zeigt; ohne: die Zustaende laufen mit der Kampfzeit (Eater kotze: Domino-Mulden wechselten mitten in der Szene)."},
+            "raffung": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["von", "bis", "faktor"], "properties": {"von": {"$ref": "#/$defs/ms"}, "bis": {"$ref": "#/$defs/ms"}, "faktor": {"type": "number", "exclusiveMinimum": 0, "description": "Kampfzeit je Szenenzeit: ueber 1 gerafft, unter 1 Zeitlupe (Regeln szene.raffung und szene.zeitlupe)."}}}},
+            "spruenge": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["bei", "ms"], "properties": {"bei": {"$ref": "#/$defs/ms"}, "ms": {"type": "integer", "minimum": 1}}}}
+          }
+        },
+        "akteure": {"type": "array", "items": {"$ref": "#/$defs/akteur"}},
+        "flaechen": {"type": "array", "items": {"$ref": "#/$defs/flaeche"}},
+        "schritte": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/szenen_schritt"}},
+        "varianten": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["id", "art", "name"], "properties": {"id": {"$ref": "#/$defs/id"}, "art": {"enum": ["richtig", "falsch", "wahl"]}, "name": {"$ref": "#/$defs/text"}}}}
+      }
+    },
+    "akteur": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "art", "weg"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "art": {"enum": ["boss", "add", "verbuendet", "du", "spieler", "gruppe", "objekt"]},
+        "text": {"$ref": "#/$defs/objekt/properties/text"},
+        "marke": {"$ref": "#/$defs/objekt/properties/marke"},
+        "symbol": {"$ref": "#/$defs/objekt/properties/symbol"},
+        "silhouette": {"$ref": "#/$defs/objekt/properties/silhouette", "description": "Nur add ohne symbol und verbuendet: Gestalt des Gegners oder der Verbuendeten (Hydra: bestie, Fleischwurm: wurm). Die Menschenfigur nur ausdruecklich mit humanoid (Spielerfiguren, menschliche Gegner); ein add ohne symbol und silhouette meldet Z14."},
+        "groesse": {"$ref": "#/$defs/objekt/properties/groesse"},
+        "farbe": {"$ref": "#/$defs/farbe", "description": "Nur add und objekt: Farbe aus guide_regeln szene.akteur_farben, immer mit legende."},
+        "legende": {"$ref": "#/$defs/text", "description": "Name nach Funktion in der Legende (Rote Kugel, Hand); Pflicht an add und objekt, mit farbe immer. An boss, gruppe, spieler und verbuendet ersetzt es das feste Wort (Vorgruppe, Saul schuetzen); das Bild bleibt."},
+        "weg": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["t"], "oneOf": [{"required": ["ort"]}, {"required": ["an"]}], "properties": {"t": {"$ref": "#/$defs/ms"}, "ort": {"$ref": "#/$defs/id"}, "an": {"$ref": "#/$defs/id", "description": "Statt ort: am Akteur (getragen). Zwei Punkte nacheinander am selben Akteur: dazwischen folgt der Teil seinem Weg (Lichtkugel)."}, "art": {"enum": ["lauf", "sprung", "flug", "stoss", "sturz"]}, "blick": {"$ref": "#/$defs/blick", "description": "Blickrichtung ab diesem Wegpunkt (wie blick am Akteur)."}, "superspeed": {"const": true, "description": "Der Lauf zu diesem Punkt hat Superspeed: Z3 erlaubt dann tempo.superspeed_max statt spieler_max."}}}},
+        "blick": {"$ref": "#/$defs/blick"},
+        "zeige_weg": {"type": "boolean"},
+        "von": {"$ref": "#/$defs/ms", "description": "Erscheint erst ab dieser Szenenzeit (ohne: ab dem ersten Wegpunkt)."},
+        "bis": {"oneOf": [{"$ref": "#/$defs/ms"}, {"type": "object", "minProperties": 1, "additionalProperties": {"$ref": "#/$defs/ms"}}], "description": "Verschwindet ab dieser Szenenzeit (ohne: bleibt bis zum Ende); Flaechen mit an verschwinden mit. Je Variante: {variante: ms}, andere Varianten behalten den Akteur."},
+        "flugziel": {"$ref": "#/$defs/id"},
+        "flugbahn": {"type": "boolean"},
+        "koerper_r": {"$ref": "#/$defs/laenge"},
+        "welt_breite": {"$ref": "#/$defs/objekt/properties/welt_breite"},
+        "ueber_luecke": {"const": true, "description": "Festes Objekt mit genau einem belegten Ort abseits des Bodens."},
+        "anzeige": {"type": "array", "items": {"type": "object", "additionalProperties": false,
+          "required": ["von", "bis", "art", "legende"],
+          "description": "Szenenzeit von einschliesslich bis ausschliesslich. Nur zeit darf hinter dem Ende weiterlaufen, dort in einfachem Tempo. Stapel mit wert oder mit start, schritt und takt.",
+          "if": {"properties": {"art": {"const": "stapel"}}},
+          "then": {"oneOf": [
+            {"required": ["wert"], "not": {"anyOf": [{"required": ["start"]}, {"required": ["schritt"]}, {"required": ["takt"]}]}},
+            {"required": ["start", "schritt", "takt"], "not": {"required": ["wert"]}}
+          ]},
+          "properties": {"von": {"$ref": "#/$defs/ms"}, "bis": {"$ref": "#/$defs/ms"},
+            "art": {"enum": ["stapel", "zeit", "laden", "seele", "flug", "ei", "hochgezogen", "springen", "ausweichen"]},
+            "legende": {"$ref": "#/$defs/text"}, "farbe": {"$ref": "#/$defs/farbe"},
+            "beleg": {"$ref": "#/$defs/flaeche/properties/beleg"},
+            "nur_in": {"$ref": "#/$defs/nur_in_variante"},
+            "start": {"type": "integer", "minimum": 0, "maximum": 999},
+            "schritt": {"type": "integer", "minimum": -999, "maximum": 999, "not": {"const": 0}},
+            "takt": {"type": "integer", "minimum": 1, "description": "Kampfzeit in ms je Schritt ab von."},
+            "stufen": {"type": "array", "minItems": 1, "items": {
+              "type": "object", "additionalProperties": false, "required": ["ab", "ton"],
+              "properties": {"ab": {"type": "integer", "minimum": 0, "maximum": 999}, "ton": {"enum": ["silber", "gold", "rot"]}}
+            }},
+            "wert": {"type": "integer", "minimum": 0, "maximum": 999}, "maximum": {"type": "integer", "minimum": 1, "maximum": 999}
+          }}},
+        "breakbar": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["von", "bis"],
+          "description": "Breakbar ueber der Figur (Boss, Gegner oder Spieler): voll bei von, leert sich bis bis auf ende (Standard 0 = gebrochen), danach weg.",
+          "properties": {
+            "von": {"$ref": "#/$defs/ms"},
+            "bis": {"$ref": "#/$defs/ms"},
+            "ende": {"type": "number", "minimum": 0, "maximum": 1, "description": "Fuellung bei bis; ueber 0 heisst nicht gebrochen."},
+            "beleg": {"$ref": "#/$defs/flaeche/properties/beleg"}
+          }
+        },
+        "beispiel": {"type": "boolean", "description": "Weg und Zeiten sind eine Empfehlung aus einem Guide (quelle)."},
+        "quelle": {"$ref": "#/$defs/quellen_id"},
+        "nur_in": {"$ref": "#/$defs/nur_in_variante"}
+      }
+    },
+    "flaeche": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "art", "von"],
+      "description": "Flaeche der Szene; Groesse und Zeiten kommen von der Karte (mechanik), eigene Werte nur mit beleg.",
+      "properties": {
+        "material": {"$ref": "#/$defs/material"},
+        "fuellung": {"$ref": "#/$defs/objekt/properties/fuellung"},
+        "zielweg": {"$ref": "#/$defs/akteur/properties/weg"},
+        "bahn": {"enum": ["ley", "flug", "leine", "gefahr", "wand", "strom"]},
+        "warn_gruppe": {"$ref": "#/$defs/id"},
+        "wellen": {"type": "integer", "minimum": 2, "maximum": 6},
+        "effekt": {"enum": ["licht", "sog", "saeule", "eisbrocken", "portal", "stacheln", "kern", "stabilitaet", "blase"]},
+        "farbfolge": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["t", "farbe"],
+          "description": "Farbwechsel der Flaeche (Szenenzeit). legende: Wort dieser Stufe in der Legende (sonst Name und Farbwort).",
+          "properties": {"t": {"$ref": "#/$defs/ms"}, "farbe": {"$ref": "#/$defs/farbe"}, "legende": {"$ref": "#/$defs/text"}}}},
+        "freistellen": {
+          "type": "object", "additionalProperties": false,
+          "description": "Die Decke bis zum Nachwachsen entfernen. bei bis: am Wegpunkt des Akteurs bei bis (er frisst den Pilz in der Szene); bei vorher: schon vor der Szene gefressen, frei ab Szenenbeginn (von und bis 0, ohne Akteur; Slothasor Boss fuehren).",
+          "required": ["bei"],
+          "properties": {"bei": {"enum": ["bis", "vorher"]}, "akteur": {"$ref": "#/$defs/id"}},
+          "if": {"properties": {"bei": {"const": "bis"}}}, "then": {"required": ["akteur"]}, "else": {"not": {"required": ["akteur"]}}
+        },
+        "id": {"$ref": "#/$defs/id"},
+        "art": {"enum": ["kreis", "ring", "kegel", "welle", "bodenfeld", "giftboden", "marke", "strahl", "faden", "geschosse", "rechteck", "pfeil", "ziel", "marker"]},
+        "bewegung": {"$ref": "#/$defs/objekt/properties/bewegung"},
+        "mechanik": {"$ref": "#/$defs/text"},
+        "ort": {"$ref": "#/$defs/id"},
+        "zeichen": {"$ref": "#/$defs/objekt/properties/zeichen", "description": "Nur und immer bei marker: Kommandeursmarker der Szene (Pfeil, Kreis, Herz), nur in diesem Eintrag statt in allen Szenen der Arena."},
+        "an": {"$ref": "#/$defs/id", "description": "Akteur, dem die Flaeche folgt."},
+        "nach": {"$ref": "#/$defs/id", "description": "Strahl und faden: Ort, bis zu dem die Linie von ort (oder an) reicht. Rechteck: Ort, zu dem es von von bis bis gleichmaessig wandert."},
+        "zu": {"$ref": "#/$defs/id", "description": "Strahl und faden: Akteur am Ende der Linie; das Ende folgt ihm (statt nach)."},
+        "hinein": {"const": true, "description": "In diese Flaeche gehoert man (Eroberungskreis, Kreis des Partners): Z3 meldet niemanden darin."},
+        "laeuft": {"$ref": "#/$defs/ms", "description": "Strahl: das Band laeuft ab von in dieser Kampfzeit von ort bis nach (eigener Wert nur mit beleg)."},
+        "von": {"$ref": "#/$defs/ms"},
+        "bis": {"$ref": "#/$defs/ms"},
+        "blick": {"$ref": "#/$defs/id", "description": "Kegel: Akteur, zu dem die Richtung bei von zeigt (danach fest)."},
+        "richtung": {"type": "number"},
+        "r": {"$ref": "#/$defs/laenge"},
+        "r_ende": {"$ref": "#/$defs/laenge"},
+        "r_innen": {"$ref": "#/$defs/laenge", "description": "Ring, welle und kegel: Innenradius; sonst von der Karte (eigener Wert nur mit beleg)."},
+        "laenge": {"$ref": "#/$defs/laenge", "description": "Strahl mit zu: feste Laenge statt bis zum Akteur; sonst von der Karte (eigener Wert nur mit beleg)."},
+        "reisst_bei": {"$ref": "#/$defs/ms", "description": "Ein Faden reisst zu dieser Szenenzeit sichtbar (Luecke in der Mitte, kurz danach weg; guide_regeln szene.faden_riss)."},
+        "wurf_takt": {"type": "integer", "minimum": 50, "maximum": 60000, "description": "Geschosse aus einer wandernden Quelle (Greer): je wurf_takt ms Kampfzeit ein Wurf vom Ort der Quelle zu dieser Zeit, jeder fliegt lebt (Karte) lang; dreht dreht je Wurf weiter. Mit beleg."},
+        "dreht": {"$ref": "#/$defs/dreht", "description": "Kegel, strahl und geschosse: dreht sich ab von (Grad je Sekunde Kampfzeit); sonst von der Karte (eigener Wert nur mit beleg)."},
+        "takt": {"$ref": "#/$defs/takt"},
+        "stueck": {"$ref": "#/$defs/stueck"},
+        "rechteck": {"$ref": "#/$defs/masse"},
+        "anzahl": {"oneOf": [{"$ref": "#/$defs/anzahl"}, {"const": "keine"}], "description": "Nur kreis: eigene Anzahl dieser Flaeche statt der ihrer Karte (mit beleg), oder keine (die Pille fehlt)."},
+        "breite": {"type": "number", "exclusiveMinimum": 0, "maximum": 360},
+        "boden": {"$ref": "#/$defs/objekt/properties/boden"},
+        "waende": {"type": "object", "additionalProperties": false, "required": ["anzahl", "laenge"], "properties": {"anzahl": {"type": "integer", "minimum": 2, "maximum": 36}, "laenge": {"$ref": "#/$defs/laenge"}}, "description": "Nur ring und welle: statt des ganzen Rings so viele Wandstuecke, je laenge (Welt, entlang der Ringmitte) lang, gleich verteilt ab Osten; dazwischen Luecken (Greer-Kaefig: 8 Stuecke 200 lang, Ring 338 bis 438)."},
+        "bis_wand": {"const": true, "description": "Die Flaeche endet an der Arenawand: was ueber den Arena-Boden hinausragt, schneidet der Player ab (Keep Construct: Klingen r 1600, Wand bei 1250)."},
+        "gegnerzahl": {"type": "integer", "minimum": 2, "maximum": 99, "description": "Gruppe als eine Marke mit Anzahl."},
+        "symbol": {"oneOf": [{"$ref": "#/$defs/objekt/properties/symbol"}, {"enum": ["totenkopf", "stern", "auge", "furcht", "aegis", "getroffen", "tot", "gestuerzt", "betaeubt", "eingefroren", "festgehalten", "springen", "ausweichen", "aufwind", "niedergeschlagen", "traeger", "farbe", "teleport", "gestaerkt", "gebrochen", "erledigt", "geschuetzt"]}], "description": "Bei marke: totenkopf (Gift), stern (verfolgt), auge (wegdrehen), furcht (laeuft weg) und aegis (Schild) sitzen ueber dem Kopf des Traegers. Folge-Zeichen (getroffen, tot, erledigt fuer einen besiegten Gegner oder ein zerstoertes Ziel, gebrochen fuer eine gebrochene Breakbar, geschuetzt fuer Barriere, Schutz oder Stabilitaet, gestuerzt, niedergeschlagen, betaeubt, festgehalten, furcht, eingefroren, teleport, springen, ausweichen, aufwind, gestaerkt) haben feste Farbe und festes Legendenwort."},
+        "farbe": {"$ref": "#/$defs/farbe"},
+        "legende": {"$ref": "#/$defs/text", "description": "Name nach Funktion in der Legende der Szene (Sapper Bomb, Kette); ohne Angabe der legende ihrer Karte. Pflicht ausser an ziel und pfeil. Am pfeil ersetzt es das feste Wort seiner Pfeilart (Speer fliegt zurueck statt Gegner laeuft hin)."},
+        "text": {"$ref": "#/$defs/text", "description": "Name im Bild als Schild neben der Flaeche oder Marke (Splitter, Gruenes Feuer), wenn die Legende allein nicht reicht. Nur fuer Dinge, die man sonst verwechselt; kurz halten."},
+        "beispiel": {"type": "boolean"},
+        "beleg": {"type": "object", "additionalProperties": false, "required": ["quelle", "satz"], "properties": {"quelle": {"$ref": "#/$defs/quellen_id"}, "satz": {"$ref": "#/$defs/text"}}},
+        "nur_in": {"$ref": "#/$defs/nur_in_variante"}
+      },
+      "oneOf": [{"required": ["ort"], "not": {"required": ["an"]}}, {"required": ["an"], "not": {"required": ["ort"]}}]
+    },
+    "szenen_schritt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "t", "ansage", "text"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "t": {"$ref": "#/$defs/ms"},
+        "ansage": {"$ref": "#/$defs/text", "description": "Stichwort der Ansage-Zeile (textlaengen.ansage)."},
+        "text": {"$ref": "#/$defs/text", "description": "Ein Satz als Du-Befehl."},
+        "befehl": {"$ref": "#/$defs/text", "description": "Kurzer Du-Befehl dieses Schritts; steht fett ueber der Legende, solange der Schritt laeuft (textlaengen.tun, Abnahme E-E). Nicht derselbe Satz wie text."},
+        "bild": {"$ref": "#/$defs/ms", "description": "Zeit des Standbilds; Standard: Ende des Schritts."},
+        "nur_in": {"$ref": "#/$defs/nur_in_variante"}
+      }
+    }
+  }
+}

@@ -1,0 +1,298 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raidkompass.schema/abend.schema.json",
+  "title": "Raid-Abend",
+  "description": "Ergebnis von abend.abend(kaempfe, berichte, katalog): ein Abend je Boss mit Versuchen, Reihen, Trend, Mechaniken, CC und Merkzettel. Fuer alle (\"Dein Abend\"), nur lokale Logs. Ein leerer Merkzettel bei katalog 'keiner' heisst 'kein Katalog', sonst 'keine Fehler'. Die Liste der Abende (abend.abende) steht unter $defs/abende.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "datum", "bosse"],
+  "properties": {
+    "id": {"$ref": "#/$defs/abend_id"},
+    "datum": {"$ref": "#/$defs/datum"},
+    "bosse": {"type": "array", "items": {"$ref": "#/$defs/boss"}},
+    "neuester_boss": {
+      "description": "Boss und Modus des neuesten Versuchs am Abend; die Seite springt dorthin, solange seit dem letzten neuen Versuch niemand einen Boss selbst gewaehlt hat. Setzt nur die Api auswertung_abend. Optional.",
+      "anyOf": [{"type": "null"},
+                {"type": "object", "additionalProperties": false, "required": ["boss_id", "modus", "kampf_id"],
+                 "properties": {"boss_id": {"type": "integer"}, "modus": {"$ref": "kampfbericht.schema.json#/$defs/modus"},
+                                "kampf_id": {"type": "integer", "minimum": 1}}}]
+    }
+  },
+  "$defs": {
+    "datum": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "description": "Lokales Datum nach Verschiebung um abend.grenze_h (Raids ueber Mitternacht); beim gestarteten Abend das Datum des Starts."},
+    "abend_id": {"type": "string", "pattern": "^(t:[0-9]{4}-[0-9]{2}-[0-9]{2}|s:[1-9][0-9]{0,17})$",
+                 "description": "Abend-ID: s:<nr> vom Lead gestartet (lokale Nummer), t:<datum> Tag-Abend aller uebrigen Versuche."},
+    "zeit": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"},
+    "anzahl": {"type": "integer", "minimum": 0},
+    "abende": {
+      "description": "Ergebnis von abend.abende(kaempfe, cfg, gestartet): neuester Beginn zuerst (Vertrag 4.1).",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "art", "datum", "start_utc", "ende_utc", "auto_ende_utc", "laeuft", "bosse", "versuche"],
+        "properties": {
+          "id": {"$ref": "#/$defs/abend_id"},
+          "art": {"enum": ["gestartet", "tag"]},
+          "datum": {"$ref": "#/$defs/datum"},
+          "start_utc": {"$ref": "#/$defs/zeit", "description": "Start-Klick oder Beginn des Tag-Abends."},
+          "ende_utc": {"anyOf": [{"$ref": "#/$defs/zeit"}, {"type": "null"}],
+                       "description": "Ende, Auto-Ende oder Ende des Tag-Abends; null, solange der Abend laeuft."},
+          "auto_ende_utc": {"anyOf": [{"$ref": "#/$defs/zeit"}, {"type": "null"}],
+                            "description": "Spaetestes Ende des gestarteten Abends; null beim Tag-Abend."},
+          "laeuft": {"type": "boolean"},
+          "bosse": {"type": "array", "items": {"type": "string"}, "description": "Anzeigenamen der Bosse in Reihenfolge."},
+          "versuche": {"type": "integer", "minimum": 0, "description": "0 nur bei einem laufenden Abend ohne Versuch."}
+        }
+      }
+    },
+    "versuch_episode": {
+      "$ref": "kampfbericht.schema.json#/$defs/episode_felder",
+      "properties": {"name": {"type": "string"}},
+      "required": ["name"],
+      "unevaluatedProperties": false
+    },
+    "stufe_oder_null": {"anyOf": [{"$ref": "kampfbericht.schema.json#/$defs/stufe"}, {"type": "null"}]},
+    "versuch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kampf_id", "nr", "start_utc", "dauer_ms", "erfolg", "boss_rest", "boss_rest_je_ziel", "fortschritt",
+                   "phase", "downs", "tode", "downs_vor_wipe", "tode_vor_wipe", "fehler", "gruppenthemen", "gewertet_ms", "fehler_je_min", "erster_tod",
+                   "episoden", "breakbar", "boon_noten", "aufzeichnungen"],
+      "properties": {
+        "kampf_id": {"type": "integer", "minimum": 1},
+        "aufzeichnungen": {"type": "integer", "minimum": 1,
+                           "description": "Logs dieses Versuchs (mehrere Spieler zeichnen auf), zu einem zusammengefasst."},
+        "nr": {"type": "integer", "minimum": 1},
+        "start_utc": {"type": "string", "minLength": 1},
+        "dauer_ms": {"type": "integer", "minimum": 0},
+        "erfolg": {"type": "boolean"},
+        "boss_rest": {"type": ["number", "null"], "minimum": 0, "maximum": 100,
+                      "description": "Rest-Leben des Bosses in Prozent (bei Zwillingen das Mittel beider); null, wenn unbekannt."},
+        "boss_rest_je_ziel": {"$ref": "kampfbericht.schema.json#/properties/boss_rest_je_ziel"},
+        "fortschritt": {"type": ["number", "null"], "minimum": 0, "maximum": 100,
+                        "description": "Verbranntes Boss-Leben in Prozentpunkten (Kill 100); null, wenn unbekannt. Entscheidet zuerst ueber den Trend."},
+        "phase": {"$ref": "kampfbericht.schema.json#/properties/erreichte_phase"},
+        "downs": {"$ref": "#/$defs/anzahl"},
+        "tode": {"$ref": "#/$defs/anzahl"},
+        "downs_vor_wipe": {"$ref": "#/$defs/anzahl",
+                           "description": "Downs vor dem geschaetzten Wipe-Beginn (beim Kill alle)."},
+        "tode_vor_wipe": {"$ref": "#/$defs/anzahl",
+                          "description": "Tode vor dem geschaetzten Wipe-Beginn (beim Kill alle)."},
+        "fehler": {"$ref": "#/$defs/anzahl",
+                   "description": "Gewertete Einzelfehler vor dem Wipe (ohne Gruppenthemen, Gruppen-Fails und nach_wipe)."},
+        "gruppenthemen": {"$ref": "#/$defs/anzahl",
+                          "description": "Treffer von Gruppenthemen vor dem Wipe, nicht in fehler."},
+        "gewertet_ms": {"$ref": "#/$defs/anzahl",
+                        "description": "Gewertete Kampfzeit: bis zum geschaetzten Wipe-Beginn, beim Kill die ganze Dauer."},
+        "fehler_je_min": {"type": ["number", "null"], "minimum": 0,
+                          "description": "fehler je Minute gewerteter Zeit (fairer Vergleich kurzer und langer Versuche)."},
+        "wipe_ab_ms": {"anyOf": [{"$ref": "#/$defs/anzahl"}, {"type": "null"}],
+                       "description": "Beginn des verlorenen Rests eines Wipes (erster Folgetod) aus dem Bericht; null bei Kill oder unbekannt. Optional."},
+        "nach_wipe": {"$ref": "#/$defs/anzahl",
+                      "description": "Fehler-Treffer ab wipe_ab_ms: zaehlen nicht, die Seite zeigt sie grau. Optional."},
+        "erster_tod": {
+          "anyOf": [
+            {"type": "null"},
+            {"type": "object", "additionalProperties": false, "required": ["name", "zeit_ms", "ursache", "wertung"],
+             "description": "Der zeitlich erste Tod, auch wenn er nicht zaehlt; wertung sagt, wie er zaehlt.",
+             "properties": {"name": {"type": "string"}, "zeit_ms": {"$ref": "#/$defs/anzahl"},
+                            "ursache": {"$ref": "kampfbericht.schema.json#/$defs/ursache"},
+                            "wertung": {"enum": ["zaehlt", "folgetod", "aufgabe"]}}}
+          ]
+        },
+        "episoden": {"type": "array", "items": {"$ref": "#/$defs/versuch_episode"}},
+        "breakbar": {
+          "description": "Breakbar-Fenster des Versuchs mit Beginn, Zielen, Dauer, CC-Summe und Ergebnis.",
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["start_ms", "dauer_ms", "ziele", "summe", "ergebnis"],
+            "properties": {"start_ms": {"$ref": "#/$defs/anzahl"}, "dauer_ms": {"$ref": "#/$defs/anzahl"},
+                           "ziele": {"type": "array", "items": {"type": "string"}},
+                           "summe": {"type": "number", "minimum": 0},
+                           "ergebnis": {"enum": ["gebrochen", "verpasst", "unbekannt"]}}
+          }
+        },
+        "boon_noten": {
+          "type": "object",
+          "description": "Untergruppe (als Text) zu Stufe je Boon.",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[0-9]+$": {
+              "type": "object", "additionalProperties": false, "required": ["quickness", "alacrity"],
+              "properties": {"quickness": {"$ref": "#/$defs/stufe_oder_null"},
+                             "alacrity": {"$ref": "#/$defs/stufe_oder_null"}}
+            }
+          }
+        },
+        "striche": {
+          "description": "Beginn jeder Phase ausser der ersten als Boss-Leben in Prozent (api_lead.versuch_bild, Leiste V-A). Optional.",
+          "type": "array",
+          "items": {"type": "object", "additionalProperties": false, "required": ["name", "leben"],
+                    "properties": {"name": {"type": "string"}, "leben": {"type": "number", "minimum": 0, "maximum": 100}}}
+        },
+        "tod_leben": {"type": ["number", "null"], "description": "Boss-Leben beim ersten Tod (api_lead.versuch_bild). Optional."},
+        "phasen": {
+          "description": "Phasen des Versuchs fuer das Phasenband der Zeitleiste (api_lead.versuch_bild, 0.1.13 L3). Optional.",
+          "type": "array",
+          "items": {"type": "object", "additionalProperties": false, "required": ["name", "start_ms", "ende_ms", "breakbar"],
+                    "properties": {"name": {"type": "string"}, "start_ms": {"$ref": "#/$defs/anzahl"},
+                                   "ende_ms": {"$ref": "#/$defs/anzahl"}, "breakbar": {"type": "boolean"}}}
+        },
+        "ich_gruppe": {"type": ["integer", "null"], "description": "Untergruppe des eigenen Kontos in diesem Versuch. Optional."},
+        "boons": {
+          "description": "Je Untergruppe (als Text) und Boon Wert, Stufe, S-Grenze (api_lead.versuch_bild). Optional.",
+          "type": "object",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[0-9]+$": {
+              "type": "object", "additionalProperties": false,
+              "properties": {"quickness": {"$ref": "#/$defs/boon_wert"}, "alacrity": {"$ref": "#/$defs/boon_wert"}}
+            }
+          }
+        }
+      }
+    },
+    "boon_wert": {
+      "type": "object", "required": ["wert", "stufe", "s_ab", "hoechst", "vorlaeufig"],
+      "properties": {"wert": {"type": ["number", "null"]}, "stufe": {"type": ["string", "null"]},
+                     "s_ab": {"type": ["number", "null"]},
+                     "hoechst": {"type": ["number", "null"]}, "vorlaeufig": {"type": "boolean"}}
+    },
+    "zahlen": {"type": "array", "items": {"type": "number", "minimum": 0}},
+    "zahlen_oder_null": {"type": "array", "items": {"type": ["number", "null"], "minimum": 0}},
+    "mechanik": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ei_name", "name", "betrifft", "summe", "downs", "gruppenthema", "betroffen", "je_versuch",
+                   "je_spieler", "kosten", "vorlaeufig"],
+      "properties": {
+        "ei_name": {"type": "string", "minLength": 1},
+        "name": {"type": "string"},
+        "was": {"type": "string", "description": "Erklaerung aus dem Katalog fuer das \"?\" (leer ohne Katalog)."},
+        "guide": {"anyOf": [{"$ref": "https://raidkompass.schema/guide.schema.json#/$defs/ziel"}, {"type": "null"}], "description": "Sprungziel im Boss-Guide; setzt nur die Api auswertung_abend, null ohne Guide."},
+        "betrifft": {"enum": ["spieler", "gegner"],
+                     "description": "Aus dem Katalog; 'gegner' hat keine Spieler (je_spieler leer, betroffen 0)."},
+        "summe": {"$ref": "#/$defs/anzahl", "description": "Trefferepisoden vor dem Wipe ueber alle Versuche."},
+        "downs": {"$ref": "#/$defs/anzahl",
+                  "description": "Beobachtete Downs (oder Tode ohne Down), die diese Mechanik als vermutete Ursache haben und zaehlen; getrennt von summe."},
+        "gruppenthema": {"type": "boolean", "description": "Mindestens in einem Versuch Gruppenthema."},
+        "betroffen": {"$ref": "#/$defs/anzahl"},
+        "je_versuch": {"type": "array", "items": {"$ref": "#/$defs/anzahl"}},
+        "versuche_mit": {"$ref": "#/$defs/anzahl",
+                         "description": "Versuche mit mindestens einem Treffer vor dem Wipe (x in \"x von y\"). Optional."},
+        "je_versuch_konten": {"type": "array", "items": {"$ref": "#/$defs/anzahl"},
+                              "description": "Getroffene Konten je Versuch vor dem Wipe (0 bei Gegner-Mechaniken). Optional."},
+        "nach_wipe": {"$ref": "#/$defs/anzahl",
+                      "description": "Treffer ab dem ersten Folgetod eines Wipes, ueber alle Versuche; nicht in summe, je_versuch, je_spieler und kosten. Optional."},
+        "je_spieler": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["name", "konto", "anzahl", "teilnahme"],
+            "properties": {"name": {"type": "string"}, "konto": {"type": "string"},
+                           "anzahl": {"$ref": "#/$defs/anzahl"},
+                           "versuche_getroffen": {"$ref": "#/$defs/anzahl",
+                                                  "description": "Versuche, in denen das Konto vor dem Wipe getroffen wurde. Optional."},
+                           "je_versuch": {"type": "array", "items": {"$ref": "#/$defs/anzahl"},
+                                          "description": "Treffer des Kontos je Versuch vor dem Wipe. Optional."},
+                           "teilnahme": {"type": "integer", "minimum": 1,
+                                         "description": "In so vielen Versuchen war der Spieler dabei (Nenner)."}}
+          }
+        },
+        "kosten": {"type": "number", "minimum": 0},
+        "vorlaeufig": {"type": "boolean"},
+        "nur_cm": {"type": "boolean", "description": "Gibt es nur im Challenge Mode (Pille \"nur CM\"); setzt nur die Api auswertung_abend. Optional."}
+      },
+      "if": {"properties": {"betrifft": {"const": "gegner"}}},
+      "then": {"properties": {"je_spieler": {"maxItems": 0}, "betroffen": {"const": 0}}}
+    },
+    "aussage": {
+      "description": "Eine Aussage des Lage-Kastens (abend_lage.py). Namen nur in namen; belege genau eine Reihe mit einem Wert je Versuch.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["art", "schluessel", "gewicht", "werte", "namen", "ansage", "belege", "vorlaeufig"],
+      "properties": {
+        "art": {"enum": ["mechanik_wiederholt", "erster_tod", "breakbar_dauer", "fortschritt", "downs_tode"]},
+        "schluessel": {"type": "string", "pattern": "^abend_lage\\.[a-z_.]+$"},
+        "gewicht": {"type": "number", "minimum": 0},
+        "werte": {"type": "object", "additionalProperties": {"type": ["string", "number"]}},
+        "namen": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["name", "x"],
+                                             "properties": {"name": {"type": "string"}, "x": {"$ref": "#/$defs/anzahl"}}}},
+        "ansage": {"anyOf": [{"type": "null"},
+                             {"type": "object", "additionalProperties": false, "required": ["schluessel", "werte"],
+                              "properties": {"schluessel": {"type": "string", "pattern": "^abend_lage\\.ansage\\.[a-z_.]+$"},
+                                             "werte": {"type": "object", "additionalProperties": {"type": ["string", "number"]},
+                                                       "propertyNames": {"enum": ["mechanik", "tipp", "x", "y", "zahl", "phase"]}}}}]},
+        "belege": {"type": "object", "minProperties": 1, "maxProperties": 1,
+                   "additionalProperties": {"type": "array", "items": {"type": ["number", "null"]}}},
+        "guide": {"anyOf": [{"$ref": "https://raidkompass.schema/guide.schema.json#/$defs/ziel"}, {"type": "null"}]},
+        "vorlaeufig": {"type": "boolean"}
+      }
+    },
+    "boss": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["boss_id", "name", "modus", "katalog", "versuche", "reihen", "trend", "trend_grund", "mechaniken",
+                   "cc", "merkzettel"],
+      "properties": {
+        "boss_id": {"type": "integer"},
+        "name": {"type": "string"},
+        "modus": {"$ref": "kampfbericht.schema.json#/$defs/modus"},
+        "katalog": {"enum": ["geprueft", "entwurf", "keiner"]},
+        "versuche": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/versuch"}},
+        "reihen": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["tode", "downs", "tode_vor_wipe", "downs_vor_wipe", "fehler", "fehler_je_min", "fortschritt", "dauer_s"],
+          "properties": {"tode": {"$ref": "#/$defs/zahlen"}, "downs": {"$ref": "#/$defs/zahlen"},
+                         "tode_vor_wipe": {"$ref": "#/$defs/zahlen"}, "downs_vor_wipe": {"$ref": "#/$defs/zahlen"},
+                         "fehler": {"$ref": "#/$defs/zahlen"}, "fehler_je_min": {"$ref": "#/$defs/zahlen_oder_null"},
+                         "fortschritt": {"$ref": "#/$defs/zahlen_oder_null"}, "dauer_s": {"$ref": "#/$defs/zahlen"}}
+        },
+        "trend": {"enum": ["besser", "gleich", "schlechter", "offen"]},
+        "trend_grund": {"enum": ["kill", "phase", "fortschritt", "fehler", null],
+                        "description": "Was den Trend entschieden hat: Kill oder Wipe (kill), erreichte Phase (phase), Boss-Leben (fortschritt) oder Fehlerpunkte je Minute (fehler); null bei offen."},
+        "spieler": {
+          "description": "Alle Spieler des Bosses am Abend, nach Gruppe und Name (Gruppe aus dem letzten Versuch). Optional.",
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["name", "konto", "gruppe", "versuche"],
+            "properties": {"name": {"type": "string"}, "konto": {"type": "string"},
+                           "namen": {"type": "array", "items": {"type": "string"},
+                                     "description": "Alle Charakternamen des Kontos am Abend; die Hilfesitzung ersetzt damit auch fruehere Charaktere. Optional."},
+                           "gruppe": {"type": ["integer", "null"]},
+                           "ich": {"type": "boolean", "description": "Eigenes Konto (api_lead, Leiste V-A). Optional."},
+                           "versuche": {"type": "integer", "minimum": 1, "description": "Teilnahme an Versuchen."}}
+          }
+        },
+        "mechaniken": {"type": "array", "items": {"$ref": "#/$defs/mechanik"}},
+        "lage": {"type": "array", "maxItems": 3, "items": {"$ref": "#/$defs/aussage"},
+                 "description": "Lage-Kasten (abend_lage.aussagen, Vertrag 4.5); setzt nur die Api auswertung_abend, nie im Spiegel; `ansage` nur fuer Raid-Leads, sonst null. Optional."},
+        "cc": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["name", "konto", "breakbar", "anteil"],
+            "properties": {"name": {"type": "string"}, "konto": {"type": "string"},
+                           "breakbar": {"type": "number", "minimum": 0},
+                           "anteil": {"type": "number", "minimum": 0, "maximum": 100}}
+          }
+        },
+        "merkzettel": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["ei_name", "name", "zahl", "satz", "ausweichen", "vorlaeufig"],
+            "properties": {"ei_name": {"type": "string", "minLength": 1}, "name": {"type": "string"},
+                           "zahl": {"$ref": "#/$defs/anzahl"}, "satz": {"type": "string"},
+                           "ausweichen": {"type": "string"}, "vorlaeufig": {"type": "boolean"},
+                           "guide": {"anyOf": [{"$ref": "https://raidkompass.schema/guide.schema.json#/$defs/ziel"}, {"type": "null"}], "description": "Sprungziel im Boss-Guide; setzt nur die Api auswertung_abend, null ohne Guide."}}
+          }
+        }
+      },
+      "if": {"properties": {"katalog": {"const": "keiner"}}},
+      "then": {"properties": {"merkzettel": {"maxItems": 0}}}
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "plan_version": 1,
+  "plaene": {
+    "gorseval": {
+      "normal": {
+        "format": 1,
+        "marker": [
+          {
+            "id": "m1",
+            "zeichen": "stern",
+            "ort": [
+              -1830.5,
+              4120.0
+            ],
+            "text": "Stack",
+            "schritt": null
+          },
+          {
+            "id": "m2",
+            "zeichen": "pfeil",
+            "ort": [
+              -1500.0,
+              3900.0
+            ],
+            "text": "",
+            "schritt": "split_1"
+          }
+        ],
+        "notizen": [
+          {
+            "id": "n1",
+            "anker": {
+              "art": "schritt",
+              "id": "split_1"
+            },
+            "text": "Gruppe 1 links, Gruppe 2 rechts"
+          },
+          {
+            "id": "n2",
+            "anker": {
+              "art": "mechanik",
+              "id": "spectral_darkness"
+            },
+            "text": "Kugeln erst nach dem Break"
+          },
+          {
+            "id": "n3",
+            "anker": {
+              "art": "ei_name",
+              "id": "Ghastly Rampage"
+            },
+            "text": "Weg vom Boss"
+          },
+          {
+            "id": "n4",
+            "anker": {
+              "art": "rolle",
+              "id": "heiler"
+            },
+            "text": "Heiler bleibt mittig"
+          }
+        ]
+      }
+    }
+  },
+  "meldung_nur_betreiber": false
+}

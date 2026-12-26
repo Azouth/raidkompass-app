@@ -1,0 +1,5568 @@
+{
+ "stand": 10,
+ "slug": "ura",
+ "trigger_ids": [
+  26712
+ ],
+ "nr": 3,
+ "sicherheit": "entwurf",
+ "einleitung": "Löse mit Splittern Blasen und Geysire, bau Druck mit CC ab.",
+ "pruefung": {
+  "mess": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "sicht": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "fakten": {
+   "datum": "2026-12-14",
+   "beleg": "eigene Auswertung"
+  }
+ },
+ "spielbuild": {
+  "build": 210914,
+  "datum": "2026-12-08",
+  "quelle": "L1",
+  "hinweis": "Positionen aus je einem Top-Log CM (Spielstand 210914) und LCM (199694); für den Normalmodus keine Messung."
+ },
+ "quellen": {
+  "Q1": {
+   "titel": "GuildJen: Mount Balrior (Wing 8) Guide",
+   "url": "https://guildjen.com/mount-balrior-wing-8-guide/",
+   "datum": "2026-04-06",
+   "abruf": "2026-12-13"
+  },
+  "Q2": {
+   "titel": "Silverhalf: Ura Strategie (CM)",
+   "url": "https://silverhalf.github.io/mount-balrior/ura/strategy.html",
+   "abruf": "2026-12-13"
+  },
+  "Q3": {
+   "titel": "Mukluk: Get To The Point, Ura Raid Guide (Video)",
+   "url": "https://www.youtube.com/watch?v=zu2ps3YZtpE",
+   "datum": "2024-11-30",
+   "abruf": "2026-12-12"
+  },
+  "Q4": {
+   "titel": "Elite Insights: UraTheSteamshrieker.cs (Radien, Phasen)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidWings/W8/Bosses/UraTheSteamshrieker.cs",
+   "abruf": "2026-12-12"
+  },
+  "Q5": {
+   "titel": "Guild Wars 2 Wiki: Ura, the Steamshrieker",
+   "url": "https://wiki.guildwars2.com/wiki/Ura,_the_Steamshrieker",
+   "abruf": "2026-12-12"
+  },
+  "Q6": {
+   "titel": "Elite Insights: Kartenbild Ura",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/ParserHelpers/Images/LogImages.cs",
+   "abruf": "2026-12-17"
+  },
+  "Q7": {
+   "titel": "dps.report: CM-Log 5:39 (Druck alle 10 s, Leben)",
+   "url": "https://dps.report (Log ohne Link)",
+   "datum": "2026-12-08",
+   "abruf": "2026-12-12"
+  },
+  "Q8": {
+   "titel": "dps.report: LCM-Log 10:06 (Start, Splitter)",
+   "url": "https://dps.report (Log ohne Link)",
+   "datum": "2026-04-30",
+   "abruf": "2026-12-12"
+  },
+  "Q9": {
+   "titel": "Wingman: Kampfzeiten (Median und Bestzeit)",
+   "url": "https://gw2wingman.nevermindcreations.de/",
+   "abruf": "2026-12-12"
+  },
+  "L1": {
+   "titel": "Top-Log CM (5:39), nach Top-Gruppen gemessen",
+   "log": "dps.report (Log ohne Link)",
+   "modus": "cm",
+   "datum": "2026-12-08",
+   "abruf": "2026-12-13"
+  },
+  "L2": {
+   "titel": "Top-Log LCM (10:06), nach Top-Gruppen gemessen",
+   "log": "dps.report (Log ohne Link)",
+   "modus": "lcm",
+   "datum": "2026-04-30",
+   "abruf": "2026-12-13"
+  },
+  "L3": {
+   "titel": "Messung Szenen: 40 Top-Logs (21 Normal, 18 CM, 1 LCM)",
+   "log": "guide-messung/ura-szenen.json",
+   "abruf": "2026-12-20"
+  }
+ },
+ "begriffe": [
+  {
+   "wort": "Splitter",
+   "erklaerung": "Bloodstone Shard: liegt am Boden. Wer ihn trägt, kann Blasen und die Kruste von Geysiren auflösen. Danach ist der Träger eine Weile gesperrt."
+  },
+  {
+   "wort": "Splitter-Träger",
+   "erklaerung": "Der Spieler, der gerade einen Splitter trägt und Blasen und Geysire auflöst."
+  },
+  {
+   "wort": "Blasen",
+   "erklaerung": "Pressure Blast: am Spieler erscheint ein Blasen-Kreis, kurz darauf schwebt der Spieler in einer Blase. Ohne Hilfe eines Splitter-Trägers geht er down."
+  },
+  {
+   "wort": "Blase",
+   "erklaerung": "Pressure Blast: ein Spieler schwebt in einer Blase und braucht einen Splitter-Träger."
+  },
+  {
+   "wort": "Geysire",
+   "erklaerung": "Dampfquellen am Boden. Toxic Geysers wachsen, bis ihr sie brecht. Markierte Spieler legen Sulfuric Geysers ab."
+  },
+  {
+   "wort": "Geysir",
+   "erklaerung": "Eine Dampfquelle am Boden. Toxic und Titanspawn Geysers brichst du mit CC, wenn ihre Kruste weg ist."
+  },
+  {
+   "wort": "Toxic Geysers",
+   "erklaerung": "Ein Ring am Boden, nur der Umriss, der langsam wächst und Schaden macht, bis ihr ihn brecht. Deutsch: Toxischer Geysir."
+  },
+  {
+   "wort": "Titanspawn Geyser",
+   "erklaerung": "Ein großer Kreis, der nach Uras Sprung erscheint und sich füllt. Daraus kommen große Gegner, wenn ihr ihn nicht schnell brecht."
+  },
+  {
+   "wort": "Titanspawn Geysers",
+   "erklaerung": "Kreise nach Uras Sprung, aus denen große Gegner kommen."
+  },
+  {
+   "wort": "Titanspawn",
+   "erklaerung": "Ein Titanspawn Geyser oder der große Gegner daraus."
+  },
+  {
+   "wort": "Druck",
+   "erklaerung": "Rising Pressure: Ura wird alle paar Sekunden stärker. Brecht ihr Uras Breakbar, verliert sie den Druck."
+  },
+  {
+   "wort": "CC",
+   "erklaerung": "Kontrollfähigkeiten wie Betäuben, Wegstoßen oder Umwerfen. Sie leeren die Breakbar."
+  },
+  {
+   "wort": "Säure",
+   "erklaerung": "Sulfuric Acid: ein Zustand, der Schaden macht und euch verwundbarer macht. Heiler entfernen ihn."
+  },
+  {
+   "wort": "Stability",
+   "erklaerung": "Ein Boon (im deutschen Spiel: Stabilität), der vor Umwerfen und Wegstoßen schützt."
+  },
+  {
+   "wort": "Zustände",
+   "erklaerung": "Schädliche Effekte auf Spielern. Heiler entfernen sie."
+  },
+  {
+   "wort": "Abwurfplatz",
+   "erklaerung": "Abgesprochene Stelle abseits der Gruppe. Markierte Spieler haben einen Geysir-Kreis um sich und legen dort ihren Geysir ab."
+  },
+  {
+   "wort": "Tank",
+   "erklaerung": "Der Spieler, den der Boss angreift. Er steht ab 40 % vor Ura."
+  },
+  {
+   "wort": "Fumaroller",
+   "erklaerung": "Großer Gegner aus einem Titanspawn Geyser. Er rollt in gerader Bahn durch die Arena auf Spieler zu: geh seitlich aus der Bahn."
+  },
+  {
+   "wort": "Ventshot",
+   "erklaerung": "Nur im LCM: Schützen am Ende, die springen, Suchkugeln schießen und Spieler vor sich mit einem Kegel umwerfen."
+  },
+  {
+   "wort": "Sulfuric Geyser",
+   "erklaerung": "Entsteht dort, wo ein markierter Spieler nach 5 Sekunden steht. Dabei läuft eine Druckwelle durch die Arena: spring darüber oder weich aus. Im CM bleibt er liegen."
+  },
+  {
+   "wort": "Dispel",
+   "erklaerung": "Sonderaktion: Mit ihr löst du Blasen und die Kruste von Geysiren auf."
+  }
+ ],
+ "arena": {
+  "gelaende": {
+   "art": "prozedural",
+   "stil": "staub",
+   "umgebung": "fels"
+  },
+  "rechteck": [
+   2550,
+   6200,
+   9010,
+   13082
+  ],
+  "drehung": 0,
+  "r": 3100,
+  "r_quelle": "Q6",
+  "legende": "Norden ist oben. Ura startet etwas unterhalb der Mitte, die Splitter liegen rechts unterhalb davon. Oben und unten liegt Wasser.",
+  "formen": [
+   {
+    "art": "kreis",
+    "mitte": "mitte",
+    "r": 3100,
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "wand",
+    "quelle": "Q6",
+    "material": "stein"
+   },
+   {
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": 6087,
+      "y": 7480
+     },
+     {
+      "x": 5906,
+      "y": 7550
+     },
+     {
+      "x": 5802,
+      "y": 7473
+     },
+     {
+      "x": 5510,
+      "y": 7451
+     },
+     {
+      "x": 5347,
+      "y": 7262
+     },
+     {
+      "x": 5251,
+      "y": 7336
+     },
+     {
+      "x": 5136,
+      "y": 7340
+     },
+     {
+      "x": 5070,
+      "y": 7292
+     },
+     {
+      "x": 5010,
+      "y": 7132
+     },
+     {
+      "x": 5140,
+      "y": 6944
+     },
+     {
+      "x": 5443,
+      "y": 6966
+     },
+     {
+      "x": 5599,
+      "y": 7044
+     },
+     {
+      "x": 5824,
+      "y": 7247
+     },
+     {
+      "x": 6024,
+      "y": 7332
+     },
+     {
+      "x": 6094,
+      "y": 7417
+     }
+    ],
+    "ebene": "zonen",
+    "quelle": "Q6",
+    "material": "sand",
+    "legende": "Heller Boden"
+   },
+   {
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": 7349,
+      "y": 8313
+     },
+     {
+      "x": 7327,
+      "y": 8350
+     },
+     {
+      "x": 7093,
+      "y": 8202
+     },
+     {
+      "x": 6705,
+      "y": 8209
+     },
+     {
+      "x": 6279,
+      "y": 7972
+     },
+     {
+      "x": 5747,
+      "y": 8076
+     },
+     {
+      "x": 5673,
+      "y": 8020
+     },
+     {
+      "x": 5340,
+      "y": 8032
+     },
+     {
+      "x": 4918,
+      "y": 8302
+     },
+     {
+      "x": 4829,
+      "y": 8276
+     },
+     {
+      "x": 4774,
+      "y": 8176
+     },
+     {
+      "x": 4966,
+      "y": 8035
+     },
+     {
+      "x": 5277,
+      "y": 7906
+     },
+     {
+      "x": 5399,
+      "y": 7754
+     },
+     {
+      "x": 5688,
+      "y": 7765
+     },
+     {
+      "x": 6043,
+      "y": 7846
+     },
+     {
+      "x": 6172,
+      "y": 7821
+     },
+     {
+      "x": 6305,
+      "y": 7698
+     },
+     {
+      "x": 6402,
+      "y": 7680
+     },
+     {
+      "x": 6568,
+      "y": 7739
+     },
+     {
+      "x": 6890,
+      "y": 7961
+     },
+     {
+      "x": 7149,
+      "y": 8043
+     },
+     {
+      "x": 7312,
+      "y": 8209
+     }
+    ],
+    "ebene": "zonen",
+    "quelle": "Q6",
+    "material": "sand",
+    "legende": "Heller Boden"
+   },
+   {
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": 5406,
+      "y": 8457
+     },
+     {
+      "x": 5244,
+      "y": 8646
+     },
+     {
+      "x": 4862,
+      "y": 8698
+     },
+     {
+      "x": 4626,
+      "y": 8605
+     },
+     {
+      "x": 4422,
+      "y": 8335
+     },
+     {
+      "x": 4474,
+      "y": 8316
+     },
+     {
+      "x": 4637,
+      "y": 8483
+     },
+     {
+      "x": 4870,
+      "y": 8583
+     },
+     {
+      "x": 5010,
+      "y": 8557
+     },
+     {
+      "x": 5303,
+      "y": 8409
+     }
+    ],
+    "ebene": "zonen",
+    "quelle": "Q6",
+    "material": "sand",
+    "legende": "Heller Boden"
+   },
+   {
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": 7700,
+      "y": 9515
+     },
+     {
+      "x": 7408,
+      "y": 9426
+     },
+     {
+      "x": 7082,
+      "y": 9500
+     },
+     {
+      "x": 6590,
+      "y": 9400
+     },
+     {
+      "x": 6494,
+      "y": 9267
+     },
+     {
+      "x": 6257,
+      "y": 9204
+     },
+     {
+      "x": 5865,
+      "y": 9275
+     },
+     {
+      "x": 5810,
+      "y": 9216
+     },
+     {
+      "x": 5832,
+      "y": 9082
+     },
+     {
+      "x": 5547,
+      "y": 9197
+     },
+     {
+      "x": 5151,
+      "y": 9178
+     },
+     {
+      "x": 4903,
+      "y": 9068
+     },
+     {
+      "x": 4829,
+      "y": 8956
+     },
+     {
+      "x": 5118,
+      "y": 8979
+     },
+     {
+      "x": 5392,
+      "y": 8927
+     },
+     {
+      "x": 5839,
+      "y": 8572
+     },
+     {
+      "x": 6146,
+      "y": 8564
+     },
+     {
+      "x": 6398,
+      "y": 8431
+     },
+     {
+      "x": 6550,
+      "y": 8564
+     },
+     {
+      "x": 6809,
+      "y": 8646
+     },
+     {
+      "x": 6953,
+      "y": 8768
+     },
+     {
+      "x": 7068,
+      "y": 8945
+     },
+     {
+      "x": 7130,
+      "y": 9197
+     },
+     {
+      "x": 7504,
+      "y": 9275
+     },
+     {
+      "x": 7645,
+      "y": 9397
+     }
+    ],
+    "ebene": "zonen",
+    "quelle": "Q6",
+    "material": "sand",
+    "legende": "Heller Boden"
+   },
+   {
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": 5906,
+      "y": 10414
+     },
+     {
+      "x": 5880,
+      "y": 10226
+     },
+     {
+      "x": 5909,
+      "y": 10104
+     },
+     {
+      "x": 5858,
+      "y": 9970
+     },
+     {
+      "x": 5891,
+      "y": 9830
+     },
+     {
+      "x": 6198,
+      "y": 9671
+     },
+     {
+      "x": 6453,
+      "y": 9641
+     },
+     {
+      "x": 6468,
+      "y": 9708
+     },
+     {
+      "x": 6387,
+      "y": 9893
+     },
+     {
+      "x": 6202,
+      "y": 10070
+     },
+     {
+      "x": 6117,
+      "y": 10337
+     },
+     {
+      "x": 6017,
+      "y": 10414
+     }
+    ],
+    "ebene": "zonen",
+    "quelle": "Q6",
+    "material": "sand",
+    "legende": "Heller Boden"
+   },
+   {
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": 8200,
+      "y": 10581
+     },
+     {
+      "x": 8022,
+      "y": 10995
+     },
+     {
+      "x": 7845,
+      "y": 11088
+     },
+     {
+      "x": 7919,
+      "y": 11147
+     },
+     {
+      "x": 8055,
+      "y": 11140
+     },
+     {
+      "x": 8155,
+      "y": 11284
+     },
+     {
+      "x": 7771,
+      "y": 11424
+     },
+     {
+      "x": 7574,
+      "y": 11413
+     },
+     {
+      "x": 7456,
+      "y": 11306
+     },
+     {
+      "x": 7286,
+      "y": 11302
+     },
+     {
+      "x": 7005,
+      "y": 11173
+     },
+     {
+      "x": 6390,
+      "y": 11114
+     },
+     {
+      "x": 6161,
+      "y": 11003
+     },
+     {
+      "x": 5976,
+      "y": 10840
+     },
+     {
+      "x": 6516,
+      "y": 10855
+     },
+     {
+      "x": 7008,
+      "y": 10603
+     },
+     {
+      "x": 7219,
+      "y": 10544
+     },
+     {
+      "x": 7730,
+      "y": 10555
+     },
+     {
+      "x": 8063,
+      "y": 10470
+     },
+     {
+      "x": 8166,
+      "y": 10499
+     }
+    ],
+    "ebene": "zonen",
+    "quelle": "Q6",
+    "material": "sand",
+    "legende": "Heller Boden"
+   },
+   {
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": 6875,
+      "y": 11676
+     },
+     {
+      "x": 6779,
+      "y": 11835
+     },
+     {
+      "x": 6557,
+      "y": 11791
+     },
+     {
+      "x": 6557,
+      "y": 11732
+     },
+     {
+      "x": 6794,
+      "y": 11635
+     }
+    ],
+    "ebene": "zonen",
+    "quelle": "Q6",
+    "material": "sand",
+    "legende": "Heller Boden"
+   },
+   {
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": 4999,
+      "y": 8720
+     },
+     {
+      "x": 4885,
+      "y": 8812
+     },
+     {
+      "x": 4644,
+      "y": 8842
+     },
+     {
+      "x": 4141,
+      "y": 8620
+     },
+     {
+      "x": 3867,
+      "y": 8653
+     },
+     {
+      "x": 3730,
+      "y": 8627
+     },
+     {
+      "x": 3841,
+      "y": 8479
+     },
+     {
+      "x": 4060,
+      "y": 8424
+     },
+     {
+      "x": 4252,
+      "y": 8476
+     },
+     {
+      "x": 4578,
+      "y": 8694
+     }
+    ],
+    "ebene": "zonen",
+    "quelle": "Q6",
+    "material": "sand",
+    "legende": "Heller Boden"
+   },
+   {
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": 5839,
+      "y": 9978
+     },
+     {
+      "x": 5403,
+      "y": 10148
+     },
+     {
+      "x": 5118,
+      "y": 10170
+     },
+     {
+      "x": 5018,
+      "y": 10133
+     },
+     {
+      "x": 5170,
+      "y": 10048
+     },
+     {
+      "x": 5173,
+      "y": 9992
+     },
+     {
+      "x": 4407,
+      "y": 9737
+     },
+     {
+      "x": 4307,
+      "y": 9852
+     },
+     {
+      "x": 4489,
+      "y": 10000
+     },
+     {
+      "x": 4296,
+      "y": 9992
+     },
+     {
+      "x": 4048,
+      "y": 9822
+     },
+     {
+      "x": 3419,
+      "y": 9833
+     },
+     {
+      "x": 3294,
+      "y": 10000
+     },
+     {
+      "x": 3283,
+      "y": 10074
+     },
+     {
+      "x": 3331,
+      "y": 10159
+     },
+     {
+      "x": 3175,
+      "y": 9981
+     },
+     {
+      "x": 3257,
+      "y": 9770
+     },
+     {
+      "x": 3242,
+      "y": 9582
+     },
+     {
+      "x": 3098,
+      "y": 9367
+     },
+     {
+      "x": 2924,
+      "y": 9252
+     },
+     {
+      "x": 2819,
+      "y": 9045
+     },
+     {
+      "x": 2846,
+      "y": 8924
+     },
+     {
+      "x": 2903,
+      "y": 8723
+     },
+     {
+      "x": 2928,
+      "y": 8647
+     },
+     {
+      "x": 2946,
+      "y": 8598
+     },
+     {
+      "x": 3394,
+      "y": 8712
+     },
+     {
+      "x": 3468,
+      "y": 8823
+     },
+     {
+      "x": 3490,
+      "y": 8968
+     },
+     {
+      "x": 3323,
+      "y": 9178
+     },
+     {
+      "x": 3334,
+      "y": 9223
+     },
+     {
+      "x": 3719,
+      "y": 9216
+     },
+     {
+      "x": 4078,
+      "y": 9341
+     },
+     {
+      "x": 4433,
+      "y": 9282
+     },
+     {
+      "x": 5029,
+      "y": 9611
+     },
+     {
+      "x": 5584,
+      "y": 9774
+     },
+     {
+      "x": 5880,
+      "y": 9811
+     }
+    ],
+    "ebene": "zonen",
+    "quelle": "Q6",
+    "material": "sand",
+    "legende": "Heller Boden"
+   },
+   {
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": 6690,
+      "y": 10185
+     },
+     {
+      "x": 6609,
+      "y": 10192
+     },
+     {
+      "x": 6587,
+      "y": 10255
+     },
+     {
+      "x": 6409,
+      "y": 10159
+     },
+     {
+      "x": 6205,
+      "y": 10115
+     },
+     {
+      "x": 6350,
+      "y": 9985
+     }
+    ],
+    "ebene": "zonen",
+    "quelle": "Q6",
+    "material": "sand",
+    "legende": "Heller Boden"
+   },
+   {
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": 4519,
+      "y": 6875
+     },
+     {
+      "x": 4617,
+      "y": 6832
+     },
+     {
+      "x": 4803,
+      "y": 6762
+     },
+     {
+      "x": 4993,
+      "y": 6705
+     },
+     {
+      "x": 5187,
+      "y": 6659
+     },
+     {
+      "x": 5383,
+      "y": 6627
+     },
+     {
+      "x": 5581,
+      "y": 6608
+     },
+     {
+      "x": 5683,
+      "y": 6603
+     },
+     {
+      "x": 5720,
+      "y": 6610
+     },
+     {
+      "x": 6109,
+      "y": 6619
+     },
+     {
+      "x": 6360,
+      "y": 6810
+     },
+     {
+      "x": 5870,
+      "y": 6690
+     },
+     {
+      "x": 5680,
+      "y": 6910
+     },
+     {
+      "x": 5140,
+      "y": 6920
+     },
+     {
+      "x": 4840,
+      "y": 7130
+     },
+     {
+      "x": 4600,
+      "y": 7060
+     }
+    ],
+    "ebene": "zonen",
+    "farbe": "blau",
+    "quelle": "Q6",
+    "legende": "Wasser",
+    "material": "wasser"
+   },
+   {
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": 6050,
+      "y": 12350
+     },
+     {
+      "x": 5919,
+      "y": 12678
+     },
+     {
+      "x": 5786,
+      "y": 12681
+     },
+     {
+      "x": 5581,
+      "y": 12674
+     },
+     {
+      "x": 5383,
+      "y": 12655
+     },
+     {
+      "x": 5306,
+      "y": 12644
+     },
+     {
+      "x": 5224,
+      "y": 12630
+     },
+     {
+      "x": 5180,
+      "y": 12490
+     },
+     {
+      "x": 4780,
+      "y": 12410
+     },
+     {
+      "x": 4950,
+      "y": 12300
+     },
+     {
+      "x": 5280,
+      "y": 12460
+     },
+     {
+      "x": 5730,
+      "y": 12270
+     },
+     {
+      "x": 5970,
+      "y": 12280
+     }
+    ],
+    "ebene": "zonen",
+    "farbe": "blau",
+    "quelle": "Q6",
+    "legende": "Wasser",
+    "material": "wasser"
+   }
+  ],
+  "orte": {
+   "mitte": {
+    "x": 5780,
+    "y": 9641,
+    "quelle": "Q6"
+   },
+   "ura_start": {
+    "x": 5734,
+    "y": 9257,
+    "quelle": "L1",
+    "messung": "cm/top/boss_start/Godscream Ura"
+   },
+   "splitter_1": {
+    "x": 6349,
+    "y": 8917,
+    "quelle": "Q8"
+   },
+   "splitter_2": {
+    "x": 6267,
+    "y": 8987,
+    "quelle": "Q8"
+   },
+   "boss_a": {
+    "x": 5734,
+    "y": 9257,
+    "quelle": "Q8",
+    "beispiel": true
+   },
+   "gruppe_a": {
+    "x": 5750,
+    "y": 8650,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "du_a": {
+    "x": 6300,
+    "y": 8550,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "tank_a": {
+    "x": 5700,
+    "y": 9950,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "abwurf_a": {
+    "x": 4300,
+    "y": 10400,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "geysir_a": {
+    "x": 7000,
+    "y": 9400,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "blase_a": {
+    "x": 5000,
+    "y": 8300,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "spawn_a": {
+    "x": 6900,
+    "y": 10300,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "boss_b": {
+    "x": 5734,
+    "y": 9257,
+    "quelle": "Q8",
+    "beispiel": true
+   },
+   "gruppe_b": {
+    "x": 5750,
+    "y": 8650,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "du_b": {
+    "x": 6300,
+    "y": 8550,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "tank_b": {
+    "x": 5700,
+    "y": 9950,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "abwurf_b": {
+    "x": 4300,
+    "y": 10400,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "geysir_b": {
+    "x": 7000,
+    "y": 9400,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "blase_b": {
+    "x": 5000,
+    "y": 8300,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "spawn_b": {
+    "x": 6900,
+    "y": 10300,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "boss_c": {
+    "x": 5734,
+    "y": 9257,
+    "quelle": "Q8",
+    "beispiel": true
+   },
+   "gruppe_c": {
+    "x": 5750,
+    "y": 8650,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "du_c": {
+    "x": 6300,
+    "y": 8550,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "tank_c": {
+    "x": 5700,
+    "y": 9950,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "abwurf_c": {
+    "x": 4300,
+    "y": 10400,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "geysir_c": {
+    "x": 7000,
+    "y": 9400,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "blase_c": {
+    "x": 5000,
+    "y": 8300,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "spawn_c": {
+    "x": 6900,
+    "y": 10300,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "boss_a_cm": {
+    "x": 6994,
+    "y": 9257,
+    "quelle": "L1",
+    "messung": "cm/top/phasen/100% - 70%/boss/Godscream Ura"
+   },
+   "gruppe_a_cm": {
+    "x": 6865,
+    "y": 9409,
+    "quelle": "L1",
+    "messung": "cm/top/phasen/100% - 70%/gruppe",
+    "beispiel": true
+   },
+   "du_a_cm": {
+    "x": 7450,
+    "y": 8800,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "abwurf_a_cm": {
+    "x": 5500,
+    "y": 10500,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "geysir_a_cm": {
+    "x": 8100,
+    "y": 9700,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "blase_a_cm": {
+    "x": 6300,
+    "y": 8500,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "boss_b_cm": {
+    "x": 6590,
+    "y": 9964,
+    "quelle": "L1",
+    "messung": "cm/top/phasen/70% - 40%/boss/Godscream Ura"
+   },
+   "gruppe_b_cm": {
+    "x": 6756,
+    "y": 10155,
+    "quelle": "L1",
+    "messung": "cm/top/phasen/70% - 40%/gruppe",
+    "beispiel": true
+   },
+   "du_b_cm": {
+    "x": 7200,
+    "y": 9500,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "abwurf_b_cm": {
+    "x": 5200,
+    "y": 11000,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "spawn_b_cm": {
+    "x": 7700,
+    "y": 10800,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "blase_b_cm": {
+    "x": 5900,
+    "y": 9300,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "boss_c_cm": {
+    "x": 6590,
+    "y": 9964,
+    "quelle": "L1",
+    "messung": "cm/top/phasen/40% - 1%/boss/Godscream Ura"
+   },
+   "gruppe_c_cm": {
+    "x": 6744,
+    "y": 10257,
+    "quelle": "L1",
+    "messung": "cm/top/phasen/40% - 1%/gruppe",
+    "beispiel": true
+   },
+   "du_c_cm": {
+    "x": 7300,
+    "y": 10500,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "tank_c_cm": {
+    "x": 6150,
+    "y": 9500,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "boss_h_cm": {
+    "x": 6590,
+    "y": 9964,
+    "quelle": "L1",
+    "messung": "cm/top/phasen/Healed/boss/Godscream Ura"
+   },
+   "gruppe_h_cm": {
+    "x": 6772,
+    "y": 10197,
+    "quelle": "L1",
+    "messung": "cm/top/phasen/Healed/gruppe",
+    "beispiel": true
+   },
+   "du_h_cm": {
+    "x": 7300,
+    "y": 10450,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "tank_h_cm": {
+    "x": 6150,
+    "y": 9500,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "boss_a_lcm": {
+    "x": 6913,
+    "y": 9257,
+    "quelle": "L2",
+    "messung": "lcm/top/phasen/100% - 70%/boss/Godscream Ura"
+   },
+   "gruppe_a_lcm": {
+    "x": 6866,
+    "y": 9431,
+    "quelle": "L2",
+    "messung": "lcm/top/phasen/100% - 70%/gruppe",
+    "beispiel": true
+   },
+   "du_a_lcm": {
+    "x": 7400,
+    "y": 8800,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "abwurf_a_lcm": {
+    "x": 5400,
+    "y": 10500,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "geysir_a_lcm": {
+    "x": 8000,
+    "y": 9800,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "blase_a_lcm": {
+    "x": 6200,
+    "y": 8500,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "boss_b_lcm": {
+    "x": 5734,
+    "y": 9257,
+    "quelle": "L2",
+    "messung": "lcm/top/phasen/70% - 40%/boss/Godscream Ura"
+   },
+   "gruppe_b_lcm": {
+    "x": 5504,
+    "y": 9424,
+    "quelle": "L2",
+    "messung": "lcm/top/phasen/70% - 40%/gruppe",
+    "beispiel": true
+   },
+   "du_b_lcm": {
+    "x": 5000,
+    "y": 8900,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "abwurf_b_lcm": {
+    "x": 4300,
+    "y": 10500,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "spawn_b_lcm": {
+    "x": 6700,
+    "y": 10100,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "blase_b_lcm": {
+    "x": 6300,
+    "y": 8500,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "boss_c_lcm": {
+    "x": 5734,
+    "y": 9257,
+    "quelle": "L2",
+    "messung": "lcm/top/phasen/40% - 1%/boss/Godscream Ura"
+   },
+   "gruppe_c_lcm": {
+    "x": 5527,
+    "y": 9488,
+    "quelle": "L2",
+    "messung": "lcm/top/phasen/40% - 1%/gruppe",
+    "beispiel": true
+   },
+   "du_c_lcm": {
+    "x": 4900,
+    "y": 9300,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "tank_c_lcm": {
+    "x": 6100,
+    "y": 8850,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "boss_h_lcm": {
+    "x": 5734,
+    "y": 9257,
+    "quelle": "L2",
+    "messung": "lcm/top/phasen/Healed/boss/Godscream Ura"
+   },
+   "gruppe_h_lcm": {
+    "x": 5494,
+    "y": 8991,
+    "quelle": "L2",
+    "messung": "lcm/top/phasen/Healed/gruppe",
+    "beispiel": true
+   },
+   "du_h_lcm": {
+    "x": 4900,
+    "y": 8700,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "tank_h_lcm": {
+    "x": 6100,
+    "y": 9650,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "gi_g1": {
+    "x": 7746,
+    "y": 9734,
+    "quelle": "L3",
+    "messung": "gift_geysire/orte/G1"
+   },
+   "gi_splitter_warten": {
+    "x": 6589,
+    "y": 9138,
+    "quelle": "L3",
+    "messung": "gift_geysire/beispiel_xE4X/orte/splitter_warten",
+    "beispiel": true
+   },
+   "gi_splitter_los": {
+    "x": 6521,
+    "y": 9337,
+    "quelle": "L3",
+    "messung": "gift_geysire/beispiel_xE4X/orte/splitter_los",
+    "beispiel": true
+   },
+   "gi_splitter_mitte": {
+    "x": 7006,
+    "y": 9723,
+    "quelle": "L3",
+    "messung": "gift_geysire/beispiel_xE4X/orte/splitter_mitte",
+    "beispiel": true
+   },
+   "gi_splitter_geysir": {
+    "x": 7678,
+    "y": 9713,
+    "quelle": "L3",
+    "messung": "gift_geysire/beispiel_xE4X/orte/splitter_am_geysir",
+    "beispiel": true
+   },
+   "gi_gruppe": {
+    "x": 6770,
+    "y": 9174,
+    "quelle": "L3",
+    "messung": "gift_geysire/beispiel_xE4X/orte/gruppe",
+    "beispiel": true
+   },
+   "gi_ura": {
+    "x": 7001,
+    "y": 9082,
+    "quelle": "L3",
+    "messung": "gift_geysire/beispiel_xE4X/orte/ura"
+   },
+   "ti_t1": {
+    "x": 5930,
+    "y": 10060,
+    "quelle": "L3",
+    "messung": "titanspawn/orte/T1"
+   },
+   "ti_t2": {
+    "x": 5070,
+    "y": 9230,
+    "quelle": "L3",
+    "messung": "titanspawn/orte/T2"
+   },
+   "ti_t3": {
+    "x": 5570,
+    "y": 8290,
+    "quelle": "L3",
+    "messung": "titanspawn/orte/T3"
+   },
+   "ti_t4": {
+    "x": 6750,
+    "y": 8620,
+    "quelle": "L3",
+    "messung": "titanspawn/orte/T4"
+   },
+   "ti_t5": {
+    "x": 6960,
+    "y": 9610,
+    "quelle": "L3",
+    "messung": "titanspawn/orte/T5"
+   },
+   "ti_gruppe": {
+    "x": 5718,
+    "y": 8850,
+    "quelle": "L3",
+    "messung": "titanspawn/beispiel_59I3/orte/gruppe",
+    "beispiel": true
+   },
+   "bl_du_start": {
+    "x": 6175,
+    "y": 9066,
+    "quelle": "L3",
+    "messung": "blasen/beispiel_xE4X/orte/du_start",
+    "beispiel": true
+   },
+   "bl_du_draussen": {
+    "x": 5887,
+    "y": 8864,
+    "quelle": "L3",
+    "messung": "blasen/beispiel_xE4X/orte/du_draussen",
+    "beispiel": true
+   },
+   "bl_du_zurueck": {
+    "x": 6012,
+    "y": 8917,
+    "quelle": "L3",
+    "messung": "blasen/beispiel_xE4X/orte/du_zurueck",
+    "beispiel": true
+   },
+   "bl_partner_start": {
+    "x": 6502,
+    "y": 9091,
+    "quelle": "L3",
+    "messung": "blasen/beispiel_xE4X/orte/partner_start",
+    "beispiel": true
+   },
+   "bl_partner_draussen": {
+    "x": 5872,
+    "y": 8843,
+    "quelle": "L3",
+    "messung": "blasen/beispiel_xE4X/orte/partner_draussen",
+    "beispiel": true
+   },
+   "bl_splitter_start": {
+    "x": 6211,
+    "y": 9068,
+    "quelle": "L3",
+    "messung": "blasen/beispiel_xE4X/orte/splitter_start",
+    "beispiel": true
+   },
+   "bl_splitter_draussen": {
+    "x": 5921,
+    "y": 8899,
+    "quelle": "L3",
+    "messung": "blasen/beispiel_xE4X/orte/splitter_draussen",
+    "beispiel": true
+   },
+   "bl_gruppe": {
+    "x": 6150,
+    "y": 9080,
+    "quelle": "L3",
+    "messung": "blasen/beispiel_xE4X/orte/gruppe",
+    "beispiel": true
+   },
+   "sw_du_start": {
+    "x": 6082,
+    "y": 8949,
+    "quelle": "L3",
+    "messung": "schwefel/beispiel_2axU/orte/du_start",
+    "beispiel": true
+   },
+   "sw_du_los": {
+    "x": 6081,
+    "y": 8861,
+    "quelle": "L3",
+    "messung": "schwefel/beispiel_2axU/orte/du_los",
+    "beispiel": true
+   },
+   "sw_abwurf": {
+    "x": 6045,
+    "y": 7861,
+    "quelle": "L3",
+    "messung": "schwefel/beispiel_2axU/orte/abwurf",
+    "beispiel": true
+   },
+   "sw_du_zurueck": {
+    "x": 6067,
+    "y": 8882,
+    "quelle": "L3",
+    "messung": "schwefel/beispiel_2axU/orte/du_zurueck",
+    "beispiel": true
+   },
+   "sw_gruppe": {
+    "x": 6050,
+    "y": 8930,
+    "quelle": "L3",
+    "messung": "schwefel/beispiel_2axU/orte/gruppe",
+    "beispiel": true
+   },
+   "gf_du_start": {
+    "x": 5312,
+    "y": 9232,
+    "quelle": "L3",
+    "messung": "gefaengnis/beispiel_1g02/orte/du_start",
+    "beispiel": true
+   },
+   "gf_du_mitte": {
+    "x": 4726,
+    "y": 9712,
+    "quelle": "L3",
+    "messung": "gefaengnis/beispiel_1g02/orte/du_mitte",
+    "beispiel": true
+   },
+   "gf_du_raus": {
+    "x": 4996,
+    "y": 9286,
+    "quelle": "L3",
+    "messung": "gefaengnis/beispiel_1g02/orte/du_raus",
+    "beispiel": true
+   },
+   "gf_du_zurueck": {
+    "x": 5270,
+    "y": 8966,
+    "quelle": "L3",
+    "messung": "gefaengnis/beispiel_1g02/orte/du_zurueck",
+    "beispiel": true
+   },
+   "gf_wand": {
+    "x": 4660,
+    "y": 9680,
+    "quelle": "L3",
+    "messung": "gefaengnis/beispiel_1g02/orte/wand"
+   },
+   "gf_gruppe": {
+    "x": 5329,
+    "y": 8980,
+    "quelle": "L3",
+    "messung": "gefaengnis/beispiel_1g02/orte/gruppe",
+    "beispiel": true
+   },
+   "dw_geysir": {
+    "x": 6490,
+    "y": 7690,
+    "quelle": "L3",
+    "messung": "druckwelle/orte/dw_geysir"
+   },
+   "dw_gruppe": {
+    "x": 6060,
+    "y": 8999,
+    "quelle": "L3",
+    "messung": "druckwelle/orte/dw_gruppe",
+    "beispiel": true
+   },
+   "dw_du_0": {
+    "x": 6407,
+    "y": 7700,
+    "quelle": "L3",
+    "messung": "druckwelle/orte/dw_du_0",
+    "beispiel": true
+   },
+   "dw_du_2": {
+    "x": 6213,
+    "y": 8152,
+    "quelle": "L3",
+    "messung": "druckwelle/orte/dw_du_2",
+    "beispiel": true
+   },
+   "dw_du_4": {
+    "x": 6101,
+    "y": 8712,
+    "quelle": "L3",
+    "messung": "druckwelle/orte/dw_du_4",
+    "beispiel": true
+   },
+   "dw_du_6": {
+    "x": 6242,
+    "y": 9054,
+    "quelle": "L3",
+    "messung": "druckwelle/orte/dw_du_6",
+    "beispiel": true
+   },
+   "st_mitte": {
+    "x": 5710,
+    "y": 9110,
+    "quelle": "L3",
+    "messung": "strudel/orte/st_mitte"
+   },
+   "st_gruppe_0": {
+    "x": 6146,
+    "y": 8917,
+    "quelle": "L3",
+    "messung": "strudel/orte/st_gruppe_0",
+    "beispiel": true
+   },
+   "st_du_0": {
+    "x": 6141,
+    "y": 8999,
+    "quelle": "L3",
+    "messung": "strudel/orte/st_du_0",
+    "beispiel": true
+   },
+   "st_gruppe_2": {
+    "x": 5533,
+    "y": 8818,
+    "quelle": "L3",
+    "messung": "strudel/orte/st_gruppe_2",
+    "beispiel": true
+   },
+   "st_du_2": {
+    "x": 5568,
+    "y": 8801,
+    "quelle": "L3",
+    "messung": "strudel/orte/st_du_2",
+    "beispiel": true
+   },
+   "st_gruppe_4": {
+    "x": 5485,
+    "y": 9143,
+    "quelle": "L3",
+    "messung": "strudel/orte/st_gruppe_4",
+    "beispiel": true
+   },
+   "st_du_4": {
+    "x": 5480,
+    "y": 9133,
+    "quelle": "L3",
+    "messung": "strudel/orte/st_du_4",
+    "beispiel": true
+   },
+   "st_gruppe_6": {
+    "x": 5615,
+    "y": 9296,
+    "quelle": "L3",
+    "messung": "strudel/orte/st_gruppe_6",
+    "beispiel": true
+   },
+   "st_du_6": {
+    "x": 5590,
+    "y": 9150,
+    "quelle": "L3",
+    "messung": "strudel/orte/st_du_6",
+    "beispiel": true
+   },
+   "ti_fumaroller": {
+    "x": 6818,
+    "y": 8704,
+    "quelle": "L3",
+    "messung": "titanspawn/fumaroller/orte/F4"
+   }
+  }
+ },
+ "rollen": [
+  {
+   "id": "dps",
+   "name": "DPS",
+   "kurz": "Mach Schaden und gib CC."
+  },
+  {
+   "id": "tank",
+   "name": "Tank",
+   "kurz": "Steh ab 40 % vor Ura."
+  },
+  {
+   "id": "heiler",
+   "name": "Heiler",
+   "kurz": "Halt die Gruppe am Leben."
+  },
+  {
+   "id": "splitter",
+   "name": "Splitter-Träger",
+   "kurz": "Löse Blasen und Geysire auf.",
+   "aufgabe": "bloodstone_shard_pick_up",
+   "ueber": "dps"
+  }
+ ],
+ "modi": {
+  "normal": {
+   "enrage_s": 600,
+   "quelle": "Q5"
+  },
+  "cm": {
+   "enrage_s": 600,
+   "quelle": "Q5",
+   "unterschiede": [
+    "Bei 1 % heilt sich Ura auf etwa 15 %.",
+    "Die meisten Gruppen töten jeden Titanspawn bis zur letzten Phase.",
+    "Ein DPS-Spieler übernimmt ab 40 % den Tank.",
+    "Im CM teilen Fernkämpfer und Heiler einen Splitter, die Nahkämpfer den anderen."
+   ],
+   "legende": "Norden ist oben. Im CM zieht die Gruppe Ura meist nach rechts. Die Splitter liegen rechts unterhalb der Mitte."
+  },
+  "lcm": {
+   "enrage_s": 600,
+   "quelle": "Q5",
+   "unterschiede": [
+    "Ura sammelt alle 8 statt alle 10 Sekunden Druck.",
+    "Toxic Geysers entstehen durchgehend, etwa alle 12 Sekunden.",
+    "Bei 1 % heilt Ura sich auf etwa 30 %.",
+    "In der Endphase erscheinen legendäre Schützen (Ventshots)."
+   ],
+   "legende": "Norden ist oben. Im LCM bleibt Ura nach 70 % meist in der Mitte. Die Splitter liegen rechts unterhalb davon."
+  }
+ },
+ "sonderaufgaben": "Legt für jeden Splitter eine Reihenfolge und einen Abwurfplatz fest.",
+ "schritte": [
+  {
+   "id": "anfang",
+   "titel": "Anfang: Splitter, Geysire und Blasen",
+   "hp": "100 bis 70 %",
+   "hp_bereich": [
+    100,
+    70
+   ],
+   "ei_phasen": [
+    "100% - 70%"
+   ],
+   "mechaniken": [
+    "ura",
+    "Pick-up Shard",
+    "Dispel",
+    "Dispel.P",
+    "Dispel.Toxc",
+    "Toxc.BrkDmg",
+    "SulfGey.T",
+    "SulfErup.H",
+    "ErupVent.H",
+    "ToxGeyser.H",
+    "Pres.Blast.T",
+    "Pres.Blast.Up",
+    "Ste.Prison.T",
+    "Ste.Prison.H",
+    "ScalAura.H",
+    "SulfAcid.A",
+    "SulfFroth.H",
+    "Rising Pressure"
+   ],
+   "was": "Zwei Splitter liegen am Boden, Ura sammelt Druck.",
+   "szenen": {
+    "dps": {
+     "satz": "Bleib bei der Gruppe hinter Ura. Bist du markiert, lauf zum Abwurfplatz, leg den Geysir dort ab und komm zurück.",
+     "kurz": "Bleib bei der Gruppe, leg als Markierter den Geysir ab.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_a"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_a",
+       "text": "Gruppe"
+      },
+      {
+       "art": "pfeil",
+       "von": "du",
+       "nach": "abwurf_a"
+      },
+      {
+       "art": "kreis",
+       "ort": "abwurf_a",
+       "fuellung": "umriss",
+       "text": "Abwurfplatz",
+       "farbe": "rot",
+       "r": 580,
+       "verhalten": {
+        "art": "fest",
+        "beleg": "Der rote Schadensring liegt fest um den Geysir.",
+        "quelle": "Q4"
+       }
+      },
+      {
+       "art": "kreis",
+       "ort": "du",
+       "mechanik": "SulfGey.T",
+       "text": "Markiert: zum Abwurfplatz"
+      },
+      {
+       "art": "du",
+       "ort": "du_a"
+      }
+     ]
+    },
+    "splitter": {
+     "satz": "Heb einen Splitter auf. Damit löst du Blasen um gefangene Spieler und die Kruste der Geysire. Gib ihn danach an den Nächsten eurer Reihenfolge: 45 Sekunden lang darfst du keinen nehmen.",
+     "kurz": "Trag den Splitter, löse Blasen und Geysire, gib ihn weiter.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_a"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_a",
+       "text": "Gruppe"
+      },
+      {
+       "art": "objekt",
+       "ort": "splitter_1",
+       "symbol": "kugel",
+       "text": "Splitter"
+      },
+      {
+       "art": "kreis",
+       "ort": "blase_a",
+       "mechanik": "Pres.Blast.Up",
+       "fuellung": "gefuellt",
+       "text": "Blase lösen"
+      },
+      {
+       "art": "pfeil",
+       "von": "du",
+       "nach": "blase_a"
+      },
+      {
+       "art": "du",
+       "ort": "du_a"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Heile die Gruppe und entferne Zustände, vor allem die Säure. Gib Stability, bevor Ura springt.",
+     "kurz": "Heil, entferne Säure, gib Stability."
+    },
+    "tank": {
+     "satz": "Mach bis 40 % Schaden und bau Uras Druck mit CC ab. Stell dich ab 40 % vor Ura.",
+     "kurz": "Mach Schaden und CC, steh ab 40 % vor Ura."
+    }
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "was": "Viele Gruppen lösen Toxic Geysers mit beiden Splittern zugleich auf.",
+     "szenen": {
+      "dps": {
+       "satz": "Bleib bei der Gruppe hinter Ura. Bist du markiert, lauf zum Abwurfplatz, leg den Geysir dort ab und komm zurück.",
+       "kurz": "Bleib bei der Gruppe, leg als Markierter den Geysir ab.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_a_cm"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_a_cm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "pfeil",
+         "von": "du",
+         "nach": "abwurf_a_cm"
+        },
+        {
+         "art": "kreis",
+         "ort": "abwurf_a_cm",
+         "fuellung": "umriss",
+         "text": "Abwurfplatz",
+         "farbe": "rot",
+         "r": 580,
+         "verhalten": {
+          "art": "fest",
+          "beleg": "Der rote Schadensring liegt fest um den Geysir.",
+          "quelle": "Q4"
+         }
+        },
+        {
+         "art": "kreis",
+         "ort": "du",
+         "mechanik": "SulfGey.T",
+         "text": "Markiert: zum Abwurfplatz"
+        },
+        {
+         "art": "du",
+         "ort": "du_a_cm"
+        }
+       ]
+      },
+      "splitter": {
+       "satz": "Heb einen Splitter auf. Damit löst du Blasen um gefangene Spieler und die Kruste der Geysire. Gib ihn danach an den Nächsten eurer Reihenfolge: 45 Sekunden lang darfst du keinen nehmen.",
+       "kurz": "Trag den Splitter, löse Blasen und Geysire, gib ihn weiter.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_a_cm"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_a_cm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "objekt",
+         "ort": "splitter_1",
+         "symbol": "kugel",
+         "text": "Splitter"
+        },
+        {
+         "art": "kreis",
+         "ort": "blase_a_cm",
+         "mechanik": "Pres.Blast.Up",
+         "fuellung": "gefuellt",
+         "text": "Blase lösen"
+        },
+        {
+         "art": "pfeil",
+         "von": "du",
+         "nach": "blase_a_cm"
+        },
+        {
+         "art": "du",
+         "ort": "du_a_cm"
+        }
+       ]
+      }
+     },
+     "alles": {
+      "satz": "Die Gruppe steht bei Ura. Markierte Spieler legen Geysire am Abwurfplatz ab, Splitter-Träger lösen Blasen.",
+      "objekte": [
+       {
+        "art": "boss",
+        "ort": "boss_a_cm"
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_a_cm",
+        "text": "Gruppe"
+       },
+       {
+        "art": "kreis",
+        "ort": "abwurf_a_cm",
+        "fuellung": "umriss",
+        "text": "Abwurfplatz",
+        "farbe": "rot",
+        "r": 580,
+        "verhalten": {
+         "art": "fest",
+         "beleg": "Der rote Schadensring liegt fest um den Geysir.",
+         "quelle": "Q4"
+        }
+       },
+       {
+        "art": "objekt",
+        "ort": "splitter_1",
+        "symbol": "kugel",
+        "text": "Splitter"
+       },
+       {
+        "art": "kreis",
+        "ort": "blase_a_cm",
+        "mechanik": "Pres.Blast.Up",
+        "fuellung": "gefuellt",
+        "text": "Blase"
+       }
+      ]
+     }
+    },
+    "lcm": {
+     "erbt": "cm",
+     "was": "Ura sammelt alle 8 Sekunden Druck, Toxic Geysers entstehen durchgehend.",
+     "szenen": {
+      "dps": {
+       "satz": "Bleib bei der Gruppe hinter Ura. Bist du markiert, lauf zum Abwurfplatz, leg den Geysir dort ab und komm zurück.",
+       "kurz": "Bleib bei der Gruppe, leg als Markierter den Geysir ab.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_a_lcm"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_a_lcm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "pfeil",
+         "von": "du",
+         "nach": "abwurf_a_lcm"
+        },
+        {
+         "art": "kreis",
+         "ort": "abwurf_a_lcm",
+         "fuellung": "umriss",
+         "text": "Abwurfplatz",
+         "farbe": "rot",
+         "r": 580,
+         "verhalten": {
+          "art": "fest",
+          "beleg": "Der rote Schadensring liegt fest um den Geysir.",
+          "quelle": "Q4"
+         }
+        },
+        {
+         "art": "kreis",
+         "ort": "du",
+         "mechanik": "SulfGey.T",
+         "text": "Markiert: zum Abwurfplatz"
+        },
+        {
+         "art": "du",
+         "ort": "du_a_lcm"
+        }
+       ]
+      },
+      "splitter": {
+       "satz": "Heb einen Splitter auf. Damit löst du Blasen um gefangene Spieler und die Kruste der Geysire. Gib ihn danach an den Nächsten eurer Reihenfolge: 45 Sekunden lang darfst du keinen nehmen.",
+       "kurz": "Trag den Splitter, löse Blasen und Geysire, gib ihn weiter.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_a_lcm"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_a_lcm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "objekt",
+         "ort": "splitter_1",
+         "symbol": "kugel",
+         "text": "Splitter"
+        },
+        {
+         "art": "kreis",
+         "ort": "blase_a_lcm",
+         "mechanik": "Pres.Blast.Up",
+         "fuellung": "gefuellt",
+         "text": "Blase lösen"
+        },
+        {
+         "art": "pfeil",
+         "von": "du",
+         "nach": "blase_a_lcm"
+        },
+        {
+         "art": "du",
+         "ort": "du_a_lcm"
+        }
+       ]
+      }
+     },
+     "alles": {
+      "satz": "Die Gruppe steht bei Ura. Markierte Spieler legen Geysire am Abwurfplatz ab, Splitter-Träger lösen Blasen.",
+      "objekte": [
+       {
+        "art": "boss",
+        "ort": "boss_a_lcm"
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_a_lcm",
+        "text": "Gruppe"
+       },
+       {
+        "art": "kreis",
+        "ort": "abwurf_a_lcm",
+        "fuellung": "umriss",
+        "text": "Abwurfplatz",
+        "farbe": "rot",
+        "r": 580,
+        "verhalten": {
+         "art": "fest",
+         "beleg": "Der rote Schadensring liegt fest um den Geysir.",
+         "quelle": "Q4"
+        }
+       },
+       {
+        "art": "objekt",
+        "ort": "splitter_1",
+        "symbol": "kugel",
+        "text": "Splitter"
+       },
+       {
+        "art": "kreis",
+        "ort": "blase_a_lcm",
+        "mechanik": "Pres.Blast.Up",
+        "fuellung": "gefuellt",
+        "text": "Blase"
+       }
+      ]
+     }
+    }
+   },
+   "ausschnitt": [
+    4000,
+    7400,
+    8400,
+    11800
+   ],
+   "alles": {
+    "satz": "Die Gruppe steht bei Ura. Markierte Spieler legen Geysire am Abwurfplatz ab, Splitter-Träger lösen Blasen.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "boss_a"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_a",
+      "text": "Gruppe"
+     },
+     {
+      "art": "kreis",
+      "ort": "abwurf_a",
+      "fuellung": "umriss",
+      "text": "Abwurfplatz",
+      "farbe": "rot",
+      "r": 580,
+      "verhalten": {
+       "art": "fest",
+       "beleg": "Der rote Schadensring liegt fest um den Geysir.",
+       "quelle": "Q4"
+      }
+     },
+     {
+      "art": "objekt",
+      "ort": "splitter_1",
+      "symbol": "kugel",
+      "text": "Splitter"
+     },
+     {
+      "art": "kreis",
+      "ort": "blase_a",
+      "mechanik": "Pres.Blast.Up",
+      "fuellung": "gefuellt",
+      "text": "Blase"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mitte",
+   "titel": "Mitte: Strudel und Titanspawn",
+   "hp": "70 bis 40 %",
+   "hp_bereich": [
+    70,
+    40
+   ],
+   "ei_phasen": [
+    "70% - 40%",
+    "70% - 1%"
+   ],
+   "mechaniken": [
+    "ura",
+    "Pick-up Shard",
+    "Dispel",
+    "Dispel.P",
+    "Dispel.Toxc",
+    "Toxc.BrkDmg",
+    "SulfGey.T",
+    "SulfErup.H",
+    "ErupVent.H",
+    "ToxGeyser.H",
+    "Pres.Blast.T",
+    "Pres.Blast.Up",
+    "Ste.Prison.T",
+    "Ste.Prison.H",
+    "ScalAura.H",
+    "SulfAcid.A",
+    "SulfFroth.H",
+    "Rising Pressure",
+    "Return",
+    "UraJump.H",
+    "UraJump.CC",
+    "Dispel.Titn",
+    "Titn.BrkDmg",
+    "fumaroller",
+    "MantGrind.H",
+    "FullSteam.H",
+    "BreGround.H"
+   ],
+   "was": "Bei 70 % fängt Ura alle in einer Blase, danach entstehen Titanspawn Geysers.",
+   "szenen": {
+    "dps": {
+     "satz": "Weich am Ende des Strudels aus. Lauf mit der Gruppe zum Titanspawn Geyser. Brich ihn mit CC, bevor ein großer Gegner kommt.",
+     "kurz": "Lauf zum Titanspawn Geyser, brich ihn mit CC.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_b"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_b",
+       "text": "Gruppe"
+      },
+      {
+       "art": "kreis",
+       "ort": "spawn_b",
+       "mechanik": "UraJump.H",
+       "text": "Titanspawn: CC"
+      },
+      {
+       "art": "pfeil",
+       "von": "du",
+       "nach": "spawn_b"
+      },
+      {
+       "art": "add",
+       "ort": {
+        "x": 7850,
+        "y": 9750
+       },
+       "text": "Fumaroller: aus der Bahn",
+       "silhouette": "bestie",
+       "farbe": "rot",
+       "mechanik": "fumaroller",
+       "nach": {
+        "x": 6500,
+        "y": 8850
+       }
+      },
+      {
+       "art": "du",
+       "ort": "du_b"
+      }
+     ]
+    },
+    "splitter": {
+     "satz": "Bei 70 % fängt Ura alle in einer Blase: hast du den Splitter, löse sie sofort mit Dispel. Danach löse weiter Blasen und Kruste, dann gib ihn ab.",
+     "kurz": "Löse bei 70 % die Blase über allen, dann weiter wie bisher.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_b"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_b",
+       "text": "Gruppe"
+      },
+      {
+       "art": "kreis",
+       "ort": "blase_b",
+       "mechanik": "Pres.Blast.Up",
+       "fuellung": "gefuellt",
+       "text": "Blase lösen"
+      },
+      {
+       "art": "pfeil",
+       "von": "du",
+       "nach": "blase_b"
+      },
+      {
+       "art": "du",
+       "ort": "du_b"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Heile die Gruppe und entferne Zustände, vor allem die Säure. Gib Stability, bevor Ura springt.",
+     "kurz": "Heil, entferne Säure, gib Stability."
+    },
+    "tank": {
+     "satz": "Mach weiter Schaden und gib CC auf die Titanspawn Geysers. Stell dich ab 40 % vor Ura.",
+     "kurz": "Mach Schaden und CC, steh ab 40 % vor Ura."
+    }
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "was": "Die meisten Gruppen töten jeden Titanspawn bis zur letzten Phase.",
+     "szenen": {
+      "dps": {
+       "satz": "Weich am Ende des Strudels aus. Lauf zum Titanspawn Geyser, sobald ein Splitter-Träger die Kruste gelöst hat. Gib dann CC und Schaden, bis er tot ist.",
+       "kurz": "Warte, bis die Kruste weg ist, gib dann CC und Schaden.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_b_cm"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_b_cm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "kreis",
+         "ort": "spawn_b_cm",
+         "mechanik": "UraJump.H",
+         "text": "Titanspawn: CC"
+        },
+        {
+         "art": "pfeil",
+         "von": "du",
+         "nach": "spawn_b_cm"
+        },
+        {
+         "art": "add",
+         "ort": {
+          "x": 8000,
+          "y": 9700
+         },
+         "text": "Fumaroller: aus der Bahn",
+         "silhouette": "bestie",
+         "farbe": "rot",
+         "mechanik": "fumaroller",
+         "nach": {
+          "x": 7350,
+          "y": 9850
+         }
+        },
+        {
+         "art": "du",
+         "ort": "du_b_cm"
+        }
+       ]
+      },
+      "splitter": {
+       "satz": "Bei 70 % fängt Ura alle in einer Blase: hast du den Splitter, löse sie sofort mit Dispel. Danach löse weiter Blasen und Kruste, dann gib ihn ab.",
+       "kurz": "Löse bei 70 % die Blase über allen, dann weiter wie bisher.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_b_cm"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_b_cm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "kreis",
+         "ort": "blase_b_cm",
+         "mechanik": "Pres.Blast.Up",
+         "fuellung": "gefuellt",
+         "text": "Blase lösen"
+        },
+        {
+         "art": "pfeil",
+         "von": "du",
+         "nach": "blase_b_cm"
+        },
+        {
+         "art": "du",
+         "ort": "du_b_cm"
+        }
+       ]
+      }
+     },
+     "alles": {
+      "satz": "Die Gruppe läuft zum Titanspawn Geyser: Kruste lösen, CC, töten.",
+      "objekte": [
+       {
+        "art": "boss",
+        "ort": "boss_b_cm"
+       },
+       {
+        "art": "add",
+        "ort": {
+         "x": 8000,
+         "y": 9700
+        },
+        "text": "Fumaroller: aus der Bahn",
+        "silhouette": "bestie",
+        "farbe": "rot",
+        "mechanik": "fumaroller",
+        "nach": {
+         "x": 7350,
+         "y": 9850
+        }
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_b_cm",
+        "text": "Gruppe"
+       },
+       {
+        "art": "kreis",
+        "ort": "spawn_b_cm",
+        "mechanik": "UraJump.H",
+        "text": "Titanspawn: CC"
+       },
+       {
+        "art": "pfeil",
+        "von": "gruppe_b_cm",
+        "nach": "spawn_b_cm"
+       },
+       {
+        "art": "kreis",
+        "ort": "blase_b_cm",
+        "mechanik": "Pres.Blast.Up",
+        "fuellung": "gefuellt",
+        "text": "Blase"
+       }
+      ]
+     }
+    },
+    "lcm": {
+     "erbt": "cm",
+     "was": "Der Takt für Druck und Toxic Geysers ist kürzer.",
+     "szenen": {
+      "dps": {
+       "satz": "Weich am Ende des Strudels aus. Lauf zum Titanspawn Geyser, sobald ein Splitter-Träger die Kruste gelöst hat. Gib dann CC und Schaden, bis er tot ist.",
+       "kurz": "Warte, bis die Kruste weg ist, gib dann CC und Schaden.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_b_lcm"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_b_lcm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "kreis",
+         "ort": "spawn_b_lcm",
+         "mechanik": "UraJump.H",
+         "text": "Titanspawn: CC"
+        },
+        {
+         "art": "pfeil",
+         "von": "du",
+         "nach": "spawn_b_lcm"
+        },
+        {
+         "art": "add",
+         "ort": {
+          "x": 7650,
+          "y": 9550
+         },
+         "text": "Fumaroller: aus der Bahn",
+         "silhouette": "bestie",
+         "farbe": "rot",
+         "mechanik": "fumaroller",
+         "nach": {
+          "x": 6254,
+          "y": 9624
+         }
+        },
+        {
+         "art": "du",
+         "ort": "du_b_lcm"
+        }
+       ]
+      },
+      "splitter": {
+       "satz": "Bei 70 % fängt Ura alle in einer Blase: hast du den Splitter, löse sie sofort mit Dispel. Danach löse weiter Blasen und Kruste, dann gib ihn ab.",
+       "kurz": "Löse bei 70 % die Blase über allen, dann weiter wie bisher.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_b_lcm"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_b_lcm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "kreis",
+         "ort": "blase_b_lcm",
+         "mechanik": "Pres.Blast.Up",
+         "fuellung": "gefuellt",
+         "text": "Blase lösen"
+        },
+        {
+         "art": "pfeil",
+         "von": "du",
+         "nach": "blase_b_lcm"
+        },
+        {
+         "art": "du",
+         "ort": "du_b_lcm"
+        }
+       ]
+      }
+     },
+     "alles": {
+      "satz": "Die Gruppe läuft zum Titanspawn Geyser: Kruste lösen, CC, töten.",
+      "objekte": [
+       {
+        "art": "boss",
+        "ort": "boss_b_lcm"
+       },
+       {
+        "art": "add",
+        "ort": {
+         "x": 7650,
+         "y": 9550
+        },
+        "text": "Fumaroller: aus der Bahn",
+        "silhouette": "bestie",
+        "farbe": "rot",
+        "mechanik": "fumaroller",
+        "nach": {
+         "x": 6254,
+         "y": 9624
+        }
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_b_lcm",
+        "text": "Gruppe"
+       },
+       {
+        "art": "kreis",
+        "ort": "spawn_b_lcm",
+        "mechanik": "UraJump.H",
+        "text": "Titanspawn: CC"
+       },
+       {
+        "art": "pfeil",
+        "von": "gruppe_b_lcm",
+        "nach": "spawn_b_lcm"
+       },
+       {
+        "art": "kreis",
+        "ort": "blase_b_lcm",
+        "mechanik": "Pres.Blast.Up",
+        "fuellung": "gefuellt",
+        "text": "Blase"
+       }
+      ]
+     }
+    }
+   },
+   "ausschnitt": [
+    4000,
+    7400,
+    8400,
+    11800
+   ],
+   "alles": {
+    "satz": "Die Gruppe läuft zum Titanspawn Geyser und bricht ihn mit CC.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "boss_b"
+     },
+     {
+      "art": "add",
+      "ort": {
+       "x": 7850,
+       "y": 9750
+      },
+      "text": "Fumaroller: aus der Bahn",
+      "silhouette": "bestie",
+      "farbe": "rot",
+      "mechanik": "fumaroller",
+      "nach": {
+       "x": 6500,
+       "y": 8850
+      }
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_b",
+      "text": "Gruppe"
+     },
+     {
+      "art": "kreis",
+      "ort": "spawn_b",
+      "mechanik": "UraJump.H",
+      "text": "Titanspawn: CC"
+     },
+     {
+      "art": "pfeil",
+      "von": "gruppe_b",
+      "nach": "spawn_b"
+     },
+     {
+      "art": "kreis",
+      "ort": "blase_b",
+      "mechanik": "Pres.Blast.Up",
+      "fuellung": "gefuellt",
+      "text": "Blase"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ende",
+   "titel": "Ende: Tank vor Ura",
+   "hp": "40 bis 0 %",
+   "hp_bereich": [
+    40,
+    0
+   ],
+   "ei_phasen": [
+    "40% - 1%",
+    "40% - 0%"
+   ],
+   "mechaniken": [
+    "ura",
+    "Pick-up Shard",
+    "Dispel",
+    "Dispel.P",
+    "Dispel.Toxc",
+    "Toxc.BrkDmg",
+    "SulfGey.T",
+    "SulfErup.H",
+    "ErupVent.H",
+    "ToxGeyser.H",
+    "Pres.Blast.T",
+    "Pres.Blast.Up",
+    "Ste.Prison.T",
+    "Ste.Prison.H",
+    "ScalAura.H",
+    "SulfAcid.A",
+    "SulfFroth.H",
+    "Rising Pressure",
+    "ventshot",
+    "PresRel.H",
+    "ForcErup.H",
+    "SearSnipe.H",
+    "StnSlam.CC",
+    "Titanic Resistance"
+   ],
+   "was": "Ab 40 % steht ein Tank vor Ura, sonst springt sie weg.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh hinter Ura, nie vor ihr. Gib CC auf Toxic Geysers an der Gruppe und auf Uras Breakbar. Bei einem Sulfuric Geyser spring über die Druckwelle.",
+     "kurz": "Steh hinter Ura, gib CC, spring über Druckwellen.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_c"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_c",
+       "text": "Gruppe"
+      },
+      {
+       "art": "ring",
+       "mechanik": "ToxGeyser.H",
+       "ort": {
+        "x": 5100,
+        "y": 8500
+       },
+       "r": 480,
+       "r_innen": 430,
+       "text": "Toxic Geyser: mit CC brechen"
+      },
+      {
+       "art": "spieler",
+       "ort": "tank_c",
+       "text": "Tank"
+      },
+      {
+       "art": "du",
+       "ort": "du_c"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Stell dich vor Ura. Bleib in ihrem Blickfeld, damit sie nicht wegspringt. Halte Stability für ihre Schlagkette bereit.",
+     "kurz": "Steh vor Ura, bleib im Blickfeld, halt Stability bereit.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_c"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_c",
+       "text": "Gruppe"
+      },
+      {
+       "art": "du",
+       "ort": "tank_c"
+      }
+     ]
+    },
+    "splitter": {
+     "satz": "Löse weiter Blasen und Geysire auf, wie zuvor in eurer Reihenfolge.",
+     "kurz": "Löse Blasen und Geysire auf, wechselt euch ab."
+    },
+    "heiler": {
+     "satz": "Heile die Gruppe und entferne Zustände, vor allem die Säure. Gib Stability, bevor Ura springt.",
+     "kurz": "Heil, entferne Säure, gib Stability."
+    }
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "was": "Bei 1 % heilt sich Ura.",
+     "szenen": {
+      "dps": {
+       "satz": "Steh hinter Ura, nie vor ihr. Toxic Geysers brecht ihr mit CC, nachdem ein Splitter-Träger ihre Kruste gelöst hat. Ein Sulfuric Geyser bleibt liegen: leg ihn abseits ab, spring über die Druckwelle.",
+       "kurz": "Brich Toxic Geysers nach dem Splitter, spring über Druckwellen.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_c_cm"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_c_cm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "ring",
+         "mechanik": "ToxGeyser.H",
+         "ort": {
+          "x": 6094,
+          "y": 10107
+         },
+         "r": 480,
+         "r_innen": 430,
+         "text": "Toxic Geyser: mit CC brechen"
+        },
+        {
+         "art": "spieler",
+         "ort": "tank_c_cm",
+         "text": "Tank"
+        },
+        {
+         "art": "du",
+         "ort": "du_c_cm"
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Stell dich vor Ura. Bleib in ihrem Blickfeld, damit sie nicht wegspringt. Halte Stability für ihre Schlagkette bereit.",
+       "kurz": "Steh vor Ura, bleib im Blickfeld, halt Stability bereit.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_c_cm"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_c_cm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "du",
+         "ort": "tank_c_cm"
+        }
+       ]
+      }
+     },
+     "alles": {
+      "satz": "Der Tank steht vor Ura, alle anderen hinter ihr.",
+      "objekte": [
+       {
+        "art": "boss",
+        "ort": "boss_c_cm"
+       },
+       {
+        "art": "ring",
+        "mechanik": "ToxGeyser.H",
+        "ort": {
+         "x": 6094,
+         "y": 10107
+        },
+        "r": 480,
+        "r_innen": 430,
+        "text": "Toxic Geyser: mit CC brechen"
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_c_cm",
+        "text": "DPS und Heiler"
+       },
+       {
+        "art": "spieler",
+        "ort": "tank_c_cm",
+        "text": "Tank"
+       }
+      ]
+     }
+    },
+    "lcm": {
+     "erbt": "cm",
+     "was": "Zusätzlich erscheinen starke Schützen (Ventshots).",
+     "szenen": {
+      "dps": {
+       "satz": "Steh hinter Ura, nie vor ihr. Toxic Geysers brecht ihr mit CC, nachdem ein Splitter-Träger ihre Kruste gelöst hat. Ein Sulfuric Geyser bleibt liegen: leg ihn abseits ab, spring über die Druckwelle.",
+       "kurz": "Brich Toxic Geysers nach dem Splitter, spring über Druckwellen.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_c_lcm"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_c_lcm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "ring",
+         "mechanik": "ToxGeyser.H",
+         "ort": {
+          "x": 5450,
+          "y": 10250
+         },
+         "r": 480,
+         "r_innen": 430,
+         "text": "Toxic Geyser: mit CC brechen"
+        },
+        {
+         "art": "spieler",
+         "ort": "tank_c_lcm",
+         "text": "Tank"
+        },
+        {
+         "art": "add",
+         "ort": {
+          "x": 4600,
+          "y": 8600
+         },
+         "text": "Ventshot: nicht davor",
+         "silhouette": "humanoid",
+         "farbe": "orange",
+         "mechanik": "ventshot"
+        },
+        {
+         "art": "kegel",
+         "mechanik": "StnSlam.CC",
+         "ort": {
+          "x": 4600,
+          "y": 8600
+         },
+         "richtung": 90,
+         "breite": 90
+        },
+        {
+         "art": "du",
+         "ort": "du_c_lcm"
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Stell dich vor Ura. Bleib in ihrem Blickfeld, damit sie nicht wegspringt. Halte Stability für ihre Schlagkette bereit.",
+       "kurz": "Steh vor Ura, bleib im Blickfeld, halt Stability bereit.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_c_lcm"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_c_lcm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "du",
+         "ort": "tank_c_lcm"
+        }
+       ]
+      }
+     },
+     "alles": {
+      "satz": "Der Tank steht vor Ura, alle anderen hinter ihr.",
+      "objekte": [
+       {
+        "art": "boss",
+        "ort": "boss_c_lcm"
+       },
+       {
+        "art": "ring",
+        "mechanik": "ToxGeyser.H",
+        "ort": {
+         "x": 5450,
+         "y": 10250
+        },
+        "r": 480,
+        "r_innen": 430,
+        "text": "Toxic Geyser: mit CC brechen"
+       },
+       {
+        "art": "add",
+        "ort": {
+         "x": 4600,
+         "y": 8600
+        },
+        "text": "Ventshot: nicht davor",
+        "silhouette": "humanoid",
+        "farbe": "orange",
+        "mechanik": "ventshot"
+       },
+       {
+        "art": "kegel",
+        "mechanik": "StnSlam.CC",
+        "ort": {
+         "x": 4600,
+         "y": 8600
+        },
+        "richtung": 90,
+        "breite": 90
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_c_lcm",
+        "text": "DPS und Heiler"
+       },
+       {
+        "art": "spieler",
+        "ort": "tank_c_lcm",
+        "text": "Tank"
+       }
+      ]
+     }
+    }
+   },
+   "ausschnitt": [
+    4000,
+    7400,
+    8400,
+    11800
+   ],
+   "alles": {
+    "satz": "Der Tank steht vor Ura, alle anderen hinter ihr.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "boss_c"
+     },
+     {
+      "art": "ring",
+      "mechanik": "ToxGeyser.H",
+      "ort": {
+       "x": 5100,
+       "y": 8500
+      },
+      "r": 480,
+      "r_innen": 430,
+      "text": "Toxic Geyser: mit CC brechen"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_c",
+      "text": "DPS und Heiler"
+     },
+     {
+      "art": "spieler",
+      "ort": "tank_c",
+      "text": "Tank"
+     }
+    ]
+   }
+  },
+  {
+   "id": "heilung",
+   "titel": "Heilung bei 1 % (CM und LCM)",
+   "hp": "nach der Heilung bis 0 %",
+   "nur_in": [
+    "cm",
+    "lcm"
+   ],
+   "ei_phasen": [
+    "Healed"
+   ],
+   "mechaniken": [
+    "ura",
+    "Rising Pressure",
+    "Titanic Resistance"
+   ],
+   "was": "Bei 1 % heilt sich Ura und kämpft weiter.",
+   "szenen": {
+    "dps": {
+     "satz": "Mach so viel Schaden wie möglich. Erfahrene Gruppen lassen Geysire jetzt liegen, solange sie niemanden stören.",
+     "kurz": "Mach vollen Schaden, lass Geysire liegen, die nicht stören.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_h_cm"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_h_cm",
+       "text": "Gruppe"
+      },
+      {
+       "art": "spieler",
+       "ort": "tank_h_cm",
+       "text": "Tank"
+      },
+      {
+       "art": "du",
+       "ort": "du_h_cm"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Bleib weiter vor Ura, damit sie nicht wegspringt.",
+     "kurz": "Bleib vor Ura.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_h_cm"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_h_cm",
+       "text": "Gruppe"
+      },
+      {
+       "art": "du",
+       "ort": "tank_h_cm"
+      }
+     ]
+    },
+    "splitter": {
+     "satz": "Löse nur noch Blasen um gefangene Spieler, sonst mach Schaden.",
+     "kurz": "Löse nur Blasen, sonst mach Schaden."
+    },
+    "heiler": {
+     "satz": "Heile die Gruppe bis zum Schluss.",
+     "kurz": "Heil bis zum Schluss."
+    }
+   },
+   "modi": {
+    "lcm": {
+     "erbt": "cm",
+     "was": "Ura heilt sich auf etwa 30 %.",
+     "szenen": {
+      "dps": {
+       "satz": "Mach so viel Schaden wie möglich. Erfahrene Gruppen lassen Geysire jetzt liegen, solange sie niemanden stören.",
+       "kurz": "Mach vollen Schaden, lass Geysire liegen, die nicht stören.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_h_lcm"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_h_lcm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "spieler",
+         "ort": "tank_h_lcm",
+         "text": "Tank"
+        },
+        {
+         "art": "du",
+         "ort": "du_h_lcm"
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Bleib weiter vor Ura, damit sie nicht wegspringt.",
+       "kurz": "Bleib vor Ura.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_h_lcm"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_h_lcm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "du",
+         "ort": "tank_h_lcm"
+        }
+       ]
+      }
+     },
+     "alles": {
+      "satz": "Der Tank steht vor Ura, alle anderen hinter ihr.",
+      "objekte": [
+       {
+        "art": "boss",
+        "ort": "boss_h_lcm"
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_h_lcm",
+        "text": "DPS und Heiler"
+       },
+       {
+        "art": "spieler",
+        "ort": "tank_h_lcm",
+        "text": "Tank"
+       }
+      ]
+     }
+    }
+   },
+   "ausschnitt": [
+    4000,
+    7400,
+    8400,
+    11800
+   ],
+   "alles": {
+    "satz": "Der Tank steht vor Ura, alle anderen hinter ihr.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "boss_h_cm"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_h_cm",
+      "text": "DPS und Heiler"
+     },
+     {
+      "art": "spieler",
+      "ort": "tank_h_cm",
+      "text": "Tank"
+     }
+    ]
+   }
+  }
+ ],
+ "mechaniken": [
+  {
+   "id": "ura",
+   "form": "boss",
+   "text": {
+    "name": "Ura",
+    "was": "Ein Titan aus Dampf und Gestein mit sehr großer Trefferfläche. Ab 40 % steht ein Tank vor ihr."
+   },
+   "art": "wissen",
+   "info": "Ab 40 % steht ein Tank vor Ura.",
+   "tun": "Steh hinter Ura, außer du bist der Tank."
+  },
+  {
+   "id": "fumaroller",
+   "form": "add",
+   "text": {
+    "name": "Fumaroller",
+    "was": "Große Gegner aus Titanspawn Geysers. Sie rollen durch die Arena und stürmen auf Spieler zu.",
+    "ausweichen": "Aus der Bahn gehen; den Geysir vorher brechen."
+   },
+   "art": "ausweichen",
+   "info": "Große Gegner rollen aus Titanspawn Geysers durch die Arena.",
+   "tun": "Geh seitlich aus der Bahn.",
+   "verhalten": {
+    "art": "bewegt",
+    "beleg": "Fumaroller rollen durch die Arena. Der Weg in der Skizze ist ein Beispiel.",
+    "quelle": "Q1"
+   }
+  },
+  {
+   "id": "ventshot",
+   "form": "add",
+   "text": {
+    "name": "Ventshots",
+    "was": "Schützen in der Endphase des LCM. Sie springen, schießen Suchkugeln und werfen Spieler mit einem Kegel um.",
+    "ausweichen": "Nicht vor ihnen stehen, Stability bereithalten."
+   },
+   "art": "ausweichen",
+   "info": "Im LCM springen Schützen, schießen Suchkugeln und werfen Spieler um.",
+   "tun": "Steh nicht vor ihnen, halt Stability bereit.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Der Ventshot steht beim Schlag still und zielt in eine Richtung.",
+    "quelle": "Q4"
+   }
+  },
+  {
+   "ei_name": "Pick-up Shard",
+   "form": "symbol",
+   "anzahl": {
+    "min": 1,
+    "max": 1
+   },
+   "folge": "Nimmst du den Splitter zweimal hintereinander, verlierst du jede Sekunde Leben.",
+   "zuweisung": "gruppe",
+   "art": "aufgabe",
+   "info": "Wer einen Splitter nimmt, hat Dispel.",
+   "tun": "Nimm den Splitter nur in deiner Reihenfolge."
+  },
+  {
+   "ei_name": "Dispel",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Dispel löst Blasen und die Kruste von Geysiren.",
+   "tun": "Setz es auf Geysire und gefangene Spieler."
+  },
+  {
+   "ei_name": "Dispel.P",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Du hast gefangene Spieler aus der Blase befreit.",
+   "tun": "Gib den Splitter danach weiter."
+  },
+  {
+   "ei_name": "Dispel.Toxc",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Die Kruste eines Toxic Geysers ist weg.",
+   "tun": "Brich den Geysir jetzt mit CC."
+  },
+  {
+   "ei_name": "Dispel.Titn",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Die Kruste eines Titanspawn Geysers ist weg.",
+   "tun": "Brich den Geysir jetzt mit CC."
+  },
+  {
+   "ei_name": "Toxc.BrkDmg",
+   "form": "symbol",
+   "art": "cc",
+   "info": "Du hast die Breakbar eines Toxic Geysers getroffen.",
+   "tun": "Mach weiter CC, bis er bricht."
+  },
+  {
+   "ei_name": "Titn.BrkDmg",
+   "form": "symbol",
+   "art": "cc",
+   "info": "Du hast die Breakbar eines Titanspawn Geysers getroffen.",
+   "tun": "Mach weiter CC, bis er bricht."
+  },
+  {
+   "ei_name": "SulfGey.T",
+   "form": "kreis",
+   "r": 100,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "raus",
+   "info": "Ein Sulfuric Geyser entsteht gleich unter dir.",
+   "tun": "Lauf zum Abwurfplatz, bevor er entsteht.",
+   "verhalten": {
+    "art": "waechst",
+    "beleg": "Am markierten Spieler laufen fünf orange Pulse nach außen bis 300. Danach bricht der Geysir auf.",
+    "quelle": "Q4"
+   },
+   "r_ende": 300,
+   "zeit": {
+    "lebt": 5000,
+    "quelle": "L3",
+    "beleg": "Jeder Puls wächst in 1 s bis 300. Nach fünf Pulsen entsteht der Geysir.",
+    "waechst": 1000
+   }
+  },
+  {
+   "ei_name": "SulfErup.H",
+   "form": "ring",
+   "r": 850,
+   "farbe": "grau",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Bricht ein Sulfuric Geyser aus, läuft eine Druckwelle durch die Arena.",
+   "tun": "Spring über die Welle, ihr Bild täuscht bei fernen Geysiren.",
+   "verhalten": {
+    "art": "waechst",
+    "beleg": "Die graue Druckwelle läuft von der Eruption als Ring bis 3400 nach außen. Der Startring ist schematisch.",
+    "quelle": "Q4"
+   },
+   "r_ende": 3400,
+   "zeit": {
+    "waechst": 8000,
+    "lebt": 8000,
+    "quelle": "Q4",
+    "beleg": "Elite Insights: Die Druckwelle läuft 8 s lang bis 3400 nach außen."
+   }
+  },
+  {
+   "ei_name": "ErupVent.H",
+   "form": "ring",
+   "art": "ausweichen",
+   "info": "Ein Geysir schickt eine Druckwelle durch die Arena.",
+   "tun": "Spring über die Druckwelle."
+  },
+  {
+   "ei_name": "ToxGeyser.H",
+   "form": "ring",
+   "r": 480,
+   "farbe": "rot",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Ein Toxic Geyser macht Schaden im Ring um sich.",
+   "tun": "Brich ihn mit CC oder meide den Ring.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Der rote Ring liegt am Toxic Geyser. Nach EI wird er mit jedem Puls etwas größer, CC setzt ihn zurück.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "erstes": 10000,
+    "takt": 12000,
+    "quelle": "L3",
+    "beleg": "Erster Toxic Geyser nach 10 s, danach alle 12 s. Gemessen in 40 Logs."
+   },
+   "material": "gift"
+  },
+  {
+   "ei_name": "Pres.Blast.T",
+   "form": "kreis",
+   "r": 45,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "raus",
+   "info": "Ein Blasen-Kreis erscheint auf dir, dann schwebst du in einer Blase.",
+   "tun": "Lauf von den anderen weg.",
+   "verhalten": {
+    "art": "waechst",
+    "beleg": "Der orange Kreis wächst am markierten Spieler bis 180. Danach schwebt der Spieler in der Blase.",
+    "quelle": "Q4"
+   },
+   "r_ende": 180,
+   "zeit": {
+    "lebt": 5000,
+    "waechst": 5000,
+    "quelle": "L3",
+    "beleg": "Der Kreis wächst 5 s lang, dann kommt die Blase. Gemessen in 40 Logs."
+   }
+  },
+  {
+   "ei_name": "Pres.Blast.Up",
+   "form": "kreis",
+   "r": 100,
+   "farbe": "blau",
+   "quelle": "Q4",
+   "art": "aufgabe",
+   "info": "Du schwebst in einer Blase und gehst ohne Hilfe down.",
+   "tun": "Warte auf den Splitter-Träger.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Blase hängt fest an dem Spieler, der in ihr schwebt.",
+    "quelle": "Q4"
+   },
+   "material": "wasser"
+  },
+  {
+   "ei_name": "Ste.Prison.T",
+   "form": "ring",
+   "r": 500,
+   "farbe": "grau",
+   "quelle": "Q4",
+   "art": "raus",
+   "info": "Um dich entsteht ein Dampf-Gefängnis.",
+   "tun": "Verlass den Gefängnis-Ring, bevor er schließt.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Der Ring liegt fest um den markierten Spieler, erst orange, dann grau.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "lebt": 3000,
+    "quelle": "L3",
+    "beleg": "Der Ring folgt dem Markierten 3 s lang. Gemessen in 40 Logs."
+   },
+   "r_innen": 400
+  },
+  {
+   "ei_name": "Ste.Prison.H",
+   "form": "ring",
+   "art": "ausweichen",
+   "info": "Die Dampfwand des Gefängnisses stößt dich zurück.",
+   "tun": "Lauf nicht gegen die Dampfwand.",
+   "r": 500,
+   "farbe": "grau",
+   "quelle": "Q4",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Wand steht 10 s dort, wo der Ring nach 3 s lag.",
+    "quelle": "L3"
+   },
+   "zeit": {
+    "lebt": 10000,
+    "quelle": "Q4",
+    "beleg": "Elite Insights: Die Wand des Gefängnisses steht 10 s."
+   },
+   "r_innen": 400,
+   "material": "dampf"
+  },
+  {
+   "ei_name": "ScalAura.H",
+   "form": "zone",
+   "art": "raus",
+   "info": "In Uras Hitbox schadet dir ihre Aura.",
+   "tun": "Steh nicht in ihrer Hitbox."
+  },
+  {
+   "ei_name": "SulfAcid.A",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Säure macht Schaden und dich verwundbarer.",
+   "tun": "Lass die Säure entfernen."
+  },
+  {
+   "ei_name": "SulfFroth.H",
+   "form": "kugel",
+   "art": "wissen",
+   "info": "Ura wirkt den Angriff Sulfuric Froth.",
+   "tun": "Bleib bei der Gruppe."
+  },
+  {
+   "ei_name": "Rising Pressure",
+   "form": "symbol",
+   "art": "cc",
+   "info": "Jeder Stack Rising Pressure macht Ura stärker.",
+   "tun": "Brich ihre Breakbar, um Stacks zu entfernen."
+  },
+  {
+   "ei_name": "Return",
+   "form": "kreis",
+   "r": 225,
+   "farbe": "braun",
+   "quelle": "Q4",
+   "art": "aufgabe",
+   "info": "Bei 70 % zieht Ura alle in einen Strudel und hebt sie hoch.",
+   "tun": "Löse als Splitter-Träger die Blase sofort, sonst gehen alle down.",
+   "verhalten": {
+    "art": "waechst",
+    "beleg": "Der Strudel wächst als sandfarbene Fläche bis 900 um Ura. Der Startkreis ist schematisch.",
+    "quelle": "Q4"
+   },
+   "r_ende": 900
+  },
+  {
+   "ei_name": "UraJump.H",
+   "form": "kreis",
+   "r": 200,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Ura springt, der große Kreis wirft alle darin hoch.",
+   "tun": "Nutz Stability oder lauf aus dem Kreis.",
+   "verhalten": {
+    "art": "waechst",
+    "beleg": "Der Sprungkreis wächst um Ura bis 800. Der Startkreis ist schematisch, der Ort ein Beispiel.",
+    "quelle": "Q4"
+   },
+   "r_ende": 800,
+   "zeit": {
+    "lebt": 3100,
+    "waechst": 3100,
+    "quelle": "Q4",
+    "beleg": "Elite Insights: Der Sprungkreis wächst 3,1 s lang um Ura."
+   }
+  },
+  {
+   "ei_name": "UraJump.CC",
+   "form": "kreis",
+   "art": "ausweichen",
+   "info": "Uras Sprung wirft dich ohne Stability um.",
+   "tun": "Hab Stability oder lauf heraus."
+  },
+  {
+   "ei_name": "MantGrind.H",
+   "form": "strahl",
+   "art": "ausweichen",
+   "info": "Ein Fumaroller rollt über dich.",
+   "tun": "Geh seitlich aus der Bahn."
+  },
+  {
+   "ei_name": "FullSteam.H",
+   "form": "strahl",
+   "art": "ausweichen",
+   "info": "Ein Fumaroller stürmt gerade auf dich zu.",
+   "tun": "Weich dem Ansturm seitlich aus."
+  },
+  {
+   "ei_name": "BreGround.H",
+   "form": "strahl",
+   "art": "ausweichen",
+   "info": "Ein Fumaroller schlägt einen Stern in den Boden.",
+   "tun": "Lauf aus den Strahlen."
+  },
+  {
+   "ei_name": "PresRel.H",
+   "form": "kreis",
+   "r": 225,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Ein Ventshot springt und macht einen Kreis.",
+   "tun": "Lauf aus dem Kreis."
+  },
+  {
+   "ei_name": "ForcErup.H",
+   "form": "kugel",
+   "art": "ausweichen",
+   "info": "Ein Ventshot schießt eine Suchkugel auf dich.",
+   "tun": "Weich der Kugel aus."
+  },
+  {
+   "ei_name": "SearSnipe.H",
+   "form": "strahl",
+   "art": "ausweichen",
+   "info": "Ein Ventshot schießt auf einen Spieler.",
+   "tun": "Weich dem Schuss aus."
+  },
+  {
+   "ei_name": "StnSlam.CC",
+   "form": "kegel",
+   "r": 350,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Der Kegel eines Ventshot wirft dich ohne Stability um.",
+   "tun": "Steh nicht vor dem Ventshot.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Der Kegel liegt nach dem Zielen fest vor dem Ventshot.",
+    "quelle": "Q4"
+   }
+  },
+  {
+   "ei_name": "Titanic Resistance",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Ura bekommt Titanic Resistance.",
+   "tun": "Bleib bei deiner Aufgabe."
+  }
+ ],
+ "mechanik_liste": [
+  {
+   "id": "blasen",
+   "name": "Blasen lösen",
+   "karten": [
+    "Pres.Blast.T",
+    "Pres.Blast.Up",
+    "Dispel.P",
+    "Pick-up Shard",
+    "Dispel"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": {
+      "variante": "markiert"
+     },
+     "heiler": {
+      "variante": "markiert"
+     },
+     "tank": {
+      "variante": "markiert"
+     },
+     "splitter": {
+      "variante": "splitter"
+     }
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "ende",
+     "heilung"
+    ]
+   },
+   "szene": {
+    "dauer": 9000,
+    "ausschnitt": [
+     5450,
+     8500,
+     6750,
+     9600
+    ],
+    "zeitachse": {
+     "start": 0
+    },
+    "akteure": [
+     {
+      "id": "ura",
+      "art": "boss",
+      "text": "Ura",
+      "groesse": "gross",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ura_start"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "text": "Gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bl_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "markiert"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bl_du_start"
+       },
+       {
+        "t": 4000,
+        "ort": "bl_du_draussen"
+       },
+       {
+        "t": 6500,
+        "ort": "bl_du_draussen"
+       },
+       {
+        "t": 9000,
+        "ort": "bl_du_zurueck"
+       }
+      ]
+     },
+     {
+      "id": "splitter",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "markiert"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bl_splitter_start"
+       },
+       {
+        "t": 5500,
+        "ort": "bl_splitter_draussen"
+       },
+       {
+        "t": 9000,
+        "ort": "bl_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "du_s",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "splitter"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bl_splitter_start"
+       },
+       {
+        "t": 5500,
+        "ort": "bl_splitter_draussen"
+       },
+       {
+        "t": 9000,
+        "ort": "bl_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "markiert1",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "splitter"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bl_du_start"
+       },
+       {
+        "t": 4000,
+        "ort": "bl_du_draussen"
+       },
+       {
+        "t": 6500,
+        "ort": "bl_du_draussen"
+       },
+       {
+        "t": 9000,
+        "ort": "bl_du_zurueck"
+       }
+      ],
+      "text": "Markiert"
+     },
+     {
+      "id": "partner",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bl_partner_start"
+       },
+       {
+        "t": 4500,
+        "ort": "bl_partner_draussen"
+       }
+      ],
+      "text": "Markiert"
+     },
+     {
+      "id": "splitter_liegt",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "rot",
+      "text": "Splitter",
+      "von": 5500,
+      "beispiel": true,
+      "quelle": "Q5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bl_splitter_draussen"
+       }
+      ],
+      "legende": "Blutsteinsplitter"
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "kreis_du",
+      "art": "kreis",
+      "mechanik": "Pres.Blast.T",
+      "an": "du",
+      "von": 0,
+      "legende": "Blasen-Kreis",
+      "nur_in": [
+       "markiert"
+      ]
+     },
+     {
+      "id": "kreis_m1",
+      "art": "kreis",
+      "mechanik": "Pres.Blast.T",
+      "an": "markiert1",
+      "von": 0,
+      "legende": "Blasen-Kreis",
+      "nur_in": [
+       "splitter"
+      ],
+      "hinein": true
+     },
+     {
+      "id": "kreis_partner",
+      "art": "kreis",
+      "mechanik": "Pres.Blast.T",
+      "an": "partner",
+      "von": 0,
+      "legende": "Blasen-Kreis",
+      "hinein": true
+     },
+     {
+      "id": "blase_du",
+      "art": "kreis",
+      "mechanik": "Pres.Blast.Up",
+      "an": "du",
+      "von": 5000,
+      "bis": 5500,
+      "legende": "Blase",
+      "nur_in": [
+       "markiert"
+      ],
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Der Splitter-Träger löst die Blase nach rund 0,6 s."
+      }
+     },
+     {
+      "id": "blase_m1",
+      "art": "kreis",
+      "mechanik": "Pres.Blast.Up",
+      "an": "markiert1",
+      "von": 5000,
+      "bis": 5500,
+      "legende": "Blase",
+      "nur_in": [
+       "splitter"
+      ],
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Der Splitter-Träger löst die Blase nach rund 0,6 s."
+      }
+     },
+     {
+      "id": "blase_partner",
+      "art": "kreis",
+      "mechanik": "Pres.Blast.Up",
+      "an": "partner",
+      "von": 5000,
+      "bis": 5500,
+      "legende": "Blase",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Der Splitter-Träger löst die Blase nach rund 0,6 s."
+      }
+     },
+     {
+      "id": "traeger_m",
+      "art": "marke",
+      "symbol": "traeger",
+      "farbe": "rot",
+      "legende": "Splitter-Träger",
+      "mechanik": "Pick-up Shard",
+      "an": "splitter",
+      "von": 0,
+      "bis": 5500,
+      "beispiel": true,
+      "nur_in": [
+       "markiert"
+      ]
+     },
+     {
+      "id": "traeger_s",
+      "art": "marke",
+      "symbol": "traeger",
+      "farbe": "rot",
+      "legende": "Splitter-Träger",
+      "mechanik": "Pick-up Shard",
+      "an": "du_s",
+      "von": 0,
+      "bis": 5500,
+      "beispiel": true,
+      "nur_in": [
+       "splitter"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "kreis",
+      "t": 0,
+      "ansage": "Kreis auf dir",
+      "text": "Geh mit dem zweiten Markierten aus der Gruppe.",
+      "bild": 2500,
+      "nur_in": [
+       "markiert"
+      ],
+      "befehl": "Geh aus der Gruppe."
+     },
+     {
+      "id": "zusammen",
+      "t": 3000,
+      "ansage": "Zusammen stehen",
+      "text": "Bleib dicht bei ihm, dann reicht ein Dispel für beide.",
+      "bild": 4800,
+      "nur_in": [
+       "markiert"
+      ],
+      "befehl": "Bleib dicht beim Partner."
+     },
+     {
+      "id": "blase",
+      "t": 5000,
+      "ansage": "Blase: warten",
+      "text": "Warte in der Blase, gleich löst der Splitter-Träger sie.",
+      "bild": 5300,
+      "nur_in": [
+       "markiert"
+      ],
+      "befehl": "Warte in der Blase."
+     },
+     {
+      "id": "mitgehen",
+      "t": 0,
+      "ansage": "Zwei Spieler markiert",
+      "text": "Geh mit den beiden Markierten aus der Gruppe.",
+      "bild": 2500,
+      "nur_in": [
+       "splitter"
+      ],
+      "befehl": "Geh mit den Markierten."
+     },
+     {
+      "id": "bereit",
+      "t": 3000,
+      "ansage": "Neben die Markierten",
+      "text": "Stell dich neben die beiden, bevor die Blasen kommen.",
+      "bild": 4800,
+      "nur_in": [
+       "splitter"
+      ],
+      "befehl": "Stell dich neben die beiden."
+     },
+     {
+      "id": "dispel",
+      "t": 5000,
+      "ansage": "Dispel drücken",
+      "text": "Drück sofort die Sonderaktion, der Splitter fällt dann zu Boden.",
+      "bild": 5300,
+      "nur_in": [
+       "splitter"
+      ],
+      "befehl": "Drück die Sonderaktion."
+     },
+     {
+      "id": "zurueck",
+      "t": 6500,
+      "ansage": "Zurück zur Gruppe",
+      "text": "Geh danach zurück zur Gruppe.",
+      "bild": 8800,
+      "befehl": "Lauf zurück zur Gruppe."
+     }
+    ],
+    "varianten": [
+     {
+      "id": "markiert",
+      "art": "wahl",
+      "name": "Kreis auf dir"
+     },
+     {
+      "id": "splitter",
+      "art": "wahl",
+      "name": "Splitter-Träger"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gift",
+   "name": "Toxic Geysers lösen",
+   "karten": [
+    "ToxGeyser.H",
+    "Dispel.Toxc",
+    "Toxc.BrkDmg"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "splitter": null,
+     "dps": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte"
+    ]
+   },
+   "szene": {
+    "dauer": 13000,
+    "zeitachse": {
+     "start": 10000
+    },
+    "akteure": [
+     {
+      "id": "ura",
+      "art": "boss",
+      "text": "Ura",
+      "groesse": "gross",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gi_ura"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "text": "Gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gi_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "geysir",
+      "art": "add",
+      "text": "Toxic Geyser 1",
+      "beispiel": true,
+      "quelle": "L3",
+      "bis": 11100,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gi_g1"
+       }
+      ],
+      "legende": "Toxic Geyser",
+      "symbol": "geysir",
+      "breakbar": {
+       "von": 10440,
+       "bis": 11100,
+       "beleg": {
+        "quelle": "L3",
+        "satz": "Im Beispiel löst der Dispel die Kruste nach 20,4 s, der Geysir bricht nach 21,1 s."
+       }
+      }
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gi_splitter_warten"
+       },
+       {
+        "t": 5000,
+        "ort": "gi_splitter_warten"
+       },
+       {
+        "t": 6000,
+        "ort": "gi_splitter_los"
+       },
+       {
+        "t": 8000,
+        "ort": "gi_splitter_mitte"
+       },
+       {
+        "t": 10440,
+        "ort": "gi_splitter_geysir"
+       }
+      ]
+     },
+     {
+      "id": "splitter_liegt",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "rot",
+      "text": "Splitter",
+      "von": 10440,
+      "beispiel": true,
+      "quelle": "Q5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gi_splitter_geysir"
+       }
+      ],
+      "legende": "Blutsteinsplitter"
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "ring",
+      "art": "kreis",
+      "mechanik": "ToxGeyser.H",
+      "ort": "gi_g1",
+      "von": 0,
+      "bis": 11100,
+      "legende": "Geysir-Schaden",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Im CM ist der Geysir rund 1 s nach dem Dispel weg."
+      }
+     },
+     {
+      "art": "ziel",
+      "id": "ziel_geysir",
+      "ort": "gi_g1",
+      "von": 5000,
+      "bis": 10440,
+      "beispiel": true
+     },
+     {
+      "id": "traeger",
+      "art": "marke",
+      "symbol": "traeger",
+      "farbe": "rot",
+      "legende": "Splitter-Träger",
+      "mechanik": "Dispel.Toxc",
+      "an": "du",
+      "von": 0,
+      "bis": 10440,
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "kommt",
+      "t": 0,
+      "ansage": "Toxic Geyser 1 erscheint",
+      "text": "Merk dir den Platz, er kommt immer zuerst dort.",
+      "bild": 1000,
+      "befehl": "Merk dir den Platz."
+     },
+     {
+      "id": "hin",
+      "t": 5000,
+      "ansage": "Splitter: zum Geysir",
+      "text": "Lauf mit dem Splitter zum Geysir.",
+      "bild": 8000,
+      "befehl": "Lauf zum Toxic Geyser."
+     },
+     {
+      "id": "dispel",
+      "t": 8800,
+      "ansage": "Dispel auf den Geysir",
+      "text": "Drück im Ring die Sonderaktion, dann brich den Geysir mit CC.",
+      "bild": 10300,
+      "befehl": "Drück die Sonderaktion im Ring."
+     }
+    ]
+   }
+  },
+  {
+   "id": "titanspawn",
+   "name": "Titanspawn brechen",
+   "karten": [
+    "UraJump.H",
+    "UraJump.CC",
+    "Dispel.Titn",
+    "Titn.BrkDmg"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "tank": null,
+     "splitter": null
+    },
+    "schritte": [
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 9000,
+    "zeitachse": {
+     "start": 80500
+    },
+    "akteure": [
+     {
+      "id": "ura",
+      "art": "boss",
+      "text": "Ura",
+      "groesse": "gross",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ura_start"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "text": "Gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ti_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ti_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "geysir",
+      "art": "add",
+      "text": "Titanspawn",
+      "beispiel": true,
+      "quelle": "L3",
+      "von": 3200,
+      "bis": 7400,
+      "breakbar": {
+       "von": 3250,
+       "bis": 7400,
+       "beleg": {
+        "quelle": "L3",
+        "satz": "Normal: gebrochen nach Median 7 s, im Beispiel nach 4,2 s."
+       }
+      },
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ti_t4"
+       }
+      ],
+      "legende": "Titanspawn Geyser",
+      "symbol": "geysir"
+     },
+     {
+      "id": "fumaroller",
+      "art": "add",
+      "text": "Elite Fumaroller",
+      "legende": "Fumaroller",
+      "silhouette": "bestie",
+      "von": 3200,
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ti_fumaroller"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "sprung",
+      "art": "kreis",
+      "mechanik": "UraJump.H",
+      "an": "ura",
+      "von": 0,
+      "legende": "Sprung"
+     },
+     {
+      "id": "gebrochen",
+      "art": "marke",
+      "symbol": "gebrochen",
+      "legende": "Breakbar gebrochen",
+      "ort": "ti_t4",
+      "von": 7400,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Normal: gebrochen nach Median 7 s, im Beispiel nach 4,2 s."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "sprung",
+      "t": 0,
+      "ansage": "Ura springt",
+      "text": "Halt Stability bereit, sonst wirft dich der Sprung hoch.",
+      "bild": 2500,
+      "befehl": "Halt Stability bereit."
+     },
+     {
+      "id": "cc",
+      "t": 3200,
+      "ansage": "Titanspawn: CC drauf",
+      "text": "Gib sofort CC auf den Geysir, sonst kommen mehr Fumaroller.",
+      "bild": 5000,
+      "befehl": "Setz dein CC ein."
+     },
+     {
+      "id": "weg",
+      "t": 7400,
+      "ansage": "Geysir gebrochen",
+      "text": "Mach danach wieder Schaden auf Ura.",
+      "bild": 8500,
+      "befehl": "Mach Schaden auf Ura."
+     }
+    ],
+    "ausschnitt": [
+     4850,
+     8350,
+     7000,
+     10150
+    ]
+   }
+  },
+  {
+   "id": "schwefel",
+   "name": "Sulfuric Geyser ablegen",
+   "karten": [
+    "SulfGey.T",
+    "SulfAcid.A"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": {
+      "variante": "rand"
+     },
+     "heiler": {
+      "variante": "rand"
+     },
+     "tank": {
+      "variante": "rand"
+     },
+     "splitter": {
+      "variante": "rand"
+     }
+    },
+    "schritte": [
+     "mitte",
+     "ende",
+     "heilung"
+    ]
+   },
+   "szene": {
+    "dauer": 11000,
+    "zeitachse": {
+     "start": 140200
+    },
+    "akteure": [
+     {
+      "id": "ura",
+      "art": "boss",
+      "text": "Ura",
+      "groesse": "gross",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ura_start"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "text": "Gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sw_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "rand"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sw_du_start"
+       },
+       {
+        "t": 2000,
+        "ort": "sw_du_los"
+       },
+       {
+        "t": 5000,
+        "ort": "sw_abwurf"
+       },
+       {
+        "t": 5500,
+        "ort": "sw_abwurf"
+       },
+       {
+        "t": 10000,
+        "ort": "sw_du_zurueck"
+       }
+      ]
+     },
+     {
+      "id": "geysir",
+      "art": "add",
+      "text": "Sulfuric Geyser",
+      "beispiel": true,
+      "quelle": "L3",
+      "von": 5000,
+      "nur_in": [
+       "rand"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sw_abwurf"
+       }
+      ],
+      "legende": "Sulfuric Geyser",
+      "symbol": "geysir"
+     },
+     {
+      "id": "du_stack",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "stack"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sw_du_start"
+       }
+      ]
+     },
+     {
+      "id": "geysir_stack",
+      "art": "add",
+      "text": "Sulfuric Geyser",
+      "beispiel": true,
+      "quelle": "L3",
+      "von": 5000,
+      "nur_in": [
+       "stack"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sw_du_start"
+       }
+      ],
+      "legende": "Sulfuric Geyser",
+      "symbol": "geysir"
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "puls",
+      "art": "welle",
+      "mechanik": "SulfGey.T",
+      "an": "du",
+      "von": 0,
+      "legende": "Geysir-Kreis",
+      "nur_in": [
+       "rand"
+      ],
+      "bis": 5000,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "EI: Fünf Pulse am Markierten, je 1 s bis 300."
+      },
+      "takt": 1000
+     },
+     {
+      "id": "puls_stack",
+      "art": "welle",
+      "mechanik": "SulfGey.T",
+      "an": "du_stack",
+      "von": 0,
+      "legende": "Geysir-Kreis",
+      "nur_in": [
+       "stack"
+      ],
+      "bis": 5000,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "EI: Fünf Pulse am Markierten, je 1 s bis 300."
+      },
+      "takt": 1000
+     },
+     {
+      "id": "schaden",
+      "art": "kreis",
+      "ort": "sw_abwurf",
+      "von": 5000,
+      "r": 580,
+      "farbe": "rot",
+      "legende": "Geysir-Schaden",
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Der Sulfuric Geyser hat einen Schadensring mit Radius 580."
+      },
+      "nur_in": [
+       "rand"
+      ],
+      "material": "gift"
+     },
+     {
+      "id": "schaden_stack",
+      "art": "kreis",
+      "ort": "sw_du_start",
+      "von": 5000,
+      "r": 580,
+      "farbe": "rot",
+      "legende": "Geysir-Schaden",
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Der Sulfuric Geyser hat einen Schadensring mit Radius 580."
+      },
+      "nur_in": [
+       "stack"
+      ],
+      "material": "gift"
+     },
+     {
+      "art": "ziel",
+      "id": "ziel_abwurf",
+      "ort": "sw_abwurf",
+      "von": 0,
+      "bis": 5000,
+      "beispiel": true
+     },
+     {
+      "id": "saeure",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Säure",
+      "mechanik": "SulfAcid.A",
+      "an": "du_stack",
+      "von": 5000,
+      "beispiel": true,
+      "nur_in": [
+       "stack"
+      ]
+     },
+     {
+      "id": "ura_boons",
+      "art": "marke",
+      "symbol": "gestaerkt",
+      "legende": "Ura bekommt Boons",
+      "an": "ura",
+      "von": 6000,
+      "nur_in": [
+       "stack"
+      ],
+      "beleg": {
+       "quelle": "Q5",
+       "satz": "Im Sulfuric Geyser bekommt Ura jede Sekunde Resolution, Protection und 25 Might."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "kreis",
+      "t": 0,
+      "ansage": "Geysir-Kreis auf dir",
+      "text": "Lauf zum Abwurfplatz, weit weg von der Gruppe.",
+      "bild": 3500,
+      "nur_in": [
+       "rand"
+      ],
+      "befehl": "Lauf zum Abwurfplatz."
+     },
+     {
+      "id": "kreis_stack",
+      "t": 0,
+      "ansage": "Geysir-Kreis auf dir",
+      "text": "Merk dir: Hier steht der Geysir bei Ura und stärkt sie.",
+      "bild": 4500,
+      "nur_in": [
+       "stack"
+      ],
+      "befehl": "Lauf zum Abwurfplatz."
+     },
+     {
+      "id": "geysir",
+      "t": 5000,
+      "ansage": "Geysir entsteht",
+      "text": "Geh sofort zurück zur Gruppe.",
+      "bild": 9500,
+      "befehl": "Lauf zurück zur Gruppe.",
+      "nur_in": [
+       "rand"
+      ]
+     },
+     {
+      "id": "geysir_stack",
+      "t": 5000,
+      "ansage": "Geysir in der Gruppe",
+      "text": "Jetzt trifft die Säure dich und die ganze Gruppe.",
+      "bild": 6200,
+      "nur_in": [
+       "stack"
+      ],
+      "befehl": "Geh aus dem Geysir-Feld."
+     },
+     {
+      "id": "staerker",
+      "t": 9000,
+      "ansage": "Ura wird stärker",
+      "nur_in": [
+       "stack"
+      ],
+      "text": "Zieh Ura aus dem Feld, sonst bekommt sie Boons.",
+      "befehl": "Zieh Ura aus dem Feld.",
+      "bild": 10500
+     }
+    ],
+    "varianten": [
+     {
+      "id": "rand",
+      "art": "richtig",
+      "name": "Zum Abwurfplatz"
+     },
+     {
+      "id": "stack",
+      "art": "falsch",
+      "name": "In der Gruppe"
+     }
+    ]
+   }
+  },
+  {
+   "id": "druckwelle",
+   "name": "Druckwelle überspringen",
+   "karten": [
+    "SulfErup.H",
+    "ErupVent.H"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "tank": null
+    },
+    "schritte": [
+     "mitte",
+     "ende",
+     "heilung"
+    ]
+   },
+   "szene": {
+    "dauer": 10000,
+    "zeitachse": {
+     "start": 101500
+    },
+    "akteure": [
+     {
+      "id": "ura",
+      "art": "boss",
+      "text": "Ura",
+      "groesse": "gross",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ura_start"
+       }
+      ]
+     },
+     {
+      "id": "geysir",
+      "art": "add",
+      "text": "Sulfuric Geyser",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "dw_geysir"
+       }
+      ],
+      "quelle": "L3",
+      "beispiel": true,
+      "legende": "Sulfuric Geyser",
+      "symbol": "geysir"
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "text": "Gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "dw_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "dw_du_0"
+       },
+       {
+        "t": 500,
+        "ort": "dw_du_0"
+       },
+       {
+        "t": 2500,
+        "ort": "dw_du_2"
+       },
+       {
+        "t": 4500,
+        "ort": "dw_du_4"
+       },
+       {
+        "t": 6500,
+        "ort": "dw_du_6"
+       }
+      ],
+      "anzeige": [
+       {
+        "art": "springen",
+        "von": 3500,
+        "bis": 4200,
+        "legende": "Springen"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "schaden",
+      "art": "kreis",
+      "ort": "dw_geysir",
+      "von": 1858,
+      "r": 580,
+      "farbe": "rot",
+      "legende": "Geysir-Schaden",
+      "material": "gift",
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Der Sulfuric Geyser hat einen Schadensring mit Radius 580."
+      }
+     },
+     {
+      "id": "welle",
+      "art": "welle",
+      "mechanik": "SulfErup.H",
+      "ort": "dw_geysir",
+      "von": 1858,
+      "bis": 9858,
+      "hinein": true,
+      "legende": "Druckwelle",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Die Welle läuft in 8 s vom Geysir bis 3400 nach außen."
+      },
+      "r": 100
+     }
+    ],
+    "schritte": [
+     {
+      "id": "geysir",
+      "t": 0,
+      "ansage": "Geysir entsteht",
+      "text": "Halt Ausweichen oder Sprung für die Druckwelle bereit.",
+      "befehl": "Halt deinen Sprung bereit.",
+      "bild": 1500
+     },
+     {
+      "id": "welle",
+      "t": 1858,
+      "ansage": "Druckwelle",
+      "text": "Spring über die Welle, wenn sie dich erreicht.",
+      "bild": 3850,
+      "befehl": "Spring über die Druckwelle."
+     },
+     {
+      "id": "vorbei",
+      "t": 6500,
+      "ansage": "Druckwelle vorbei",
+      "text": "Bleib bei der Gruppe.",
+      "befehl": "Mach weiter Schaden.",
+      "bild": 9800
+     }
+    ]
+   }
+  },
+  {
+   "id": "gefaengnis",
+   "name": "Dampf-Gefängnis",
+   "karten": [
+    "Ste.Prison.T",
+    "Ste.Prison.H"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "tank": null,
+     "splitter": null
+    },
+    "schritte": [
+     "mitte",
+     "ende",
+     "heilung"
+    ]
+   },
+   "szene": {
+    "dauer": 8000,
+    "zeitachse": {
+     "start": 151700
+    },
+    "akteure": [
+     {
+      "id": "ura",
+      "art": "boss",
+      "text": "Ura",
+      "groesse": "gross",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ura_start"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "text": "Gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gf_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gf_du_start"
+       },
+       {
+        "t": 3000,
+        "ort": "gf_du_mitte"
+       },
+       {
+        "t": 4400,
+        "ort": "gf_du_raus"
+       },
+       {
+        "t": 6200,
+        "ort": "gf_du_zurueck"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "ring",
+      "art": "ring",
+      "mechanik": "Ste.Prison.T",
+      "an": "du",
+      "von": 0,
+      "legende": "Gefängnis-Ring",
+      "farbe": "orange"
+     },
+     {
+      "id": "ring_fest",
+      "art": "ring",
+      "mechanik": "Ste.Prison.T",
+      "ort": "gf_wand",
+      "von": 3000,
+      "bis": 4500,
+      "farbe": "orange",
+      "legende": "Gefängnis-Ring",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Das Gefängnis fällt dort, wo der Markierte nach 3 s steht, und schließt nach 4,5 s."
+      }
+     },
+     {
+      "id": "wand",
+      "art": "ring",
+      "mechanik": "Ste.Prison.H",
+      "ort": "gf_wand",
+      "von": 4500,
+      "legende": "Dampfwand"
+     }
+    ],
+    "schritte": [
+     {
+      "id": "ring",
+      "t": 0,
+      "ansage": "Ring auf dir",
+      "text": "Lauf mit dem Ring aus der Gruppe.",
+      "bild": 2800,
+      "befehl": "Geh aus der Gruppe."
+     },
+     {
+      "id": "raus",
+      "t": 3000,
+      "ansage": "Raus aus dem Ring",
+      "text": "Geh sofort heraus, gleich schließt sich die Dampfwand.",
+      "bild": 3400,
+      "befehl": "Geh aus dem Ring."
+     },
+     {
+      "id": "zu",
+      "t": 4500,
+      "ansage": "Gefängnis zu",
+      "text": "Lauf zurück zur Gruppe, die Dampfwand bleibt 10 s.",
+      "bild": 7000,
+      "befehl": "Lauf zurück zur Gruppe."
+     }
+    ]
+   }
+  },
+  {
+   "id": "druck",
+   "name": "Druck abbauen",
+   "karten": [
+    "Rising Pressure"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "tank": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "ende",
+     "heilung"
+    ]
+   }
+  },
+  {
+   "id": "strudel",
+   "name": "Strudel bei 70 %",
+   "karten": [
+    "Return"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "splitter": null,
+     "dps": null
+    },
+    "schritte": [
+     "mitte"
+    ]
+   },
+   "szene": {
+    "dauer": 10000,
+    "zeitachse": {
+     "start": 74000
+    },
+    "akteure": [
+     {
+      "id": "ura",
+      "art": "boss",
+      "text": "Ura",
+      "groesse": "gross",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ura_start"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "text": "Gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "st_gruppe_0"
+       },
+       {
+        "t": 2000,
+        "ort": "st_gruppe_2"
+       },
+       {
+        "t": 4000,
+        "ort": "st_gruppe_4"
+       },
+       {
+        "t": 6000,
+        "ort": "st_gruppe_6"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "st_du_0"
+       },
+       {
+        "t": 2000,
+        "ort": "st_du_2"
+       },
+       {
+        "t": 4000,
+        "ort": "st_du_4"
+       },
+       {
+        "t": 6000,
+        "ort": "st_du_6"
+       }
+      ],
+      "anzeige": [
+       {
+        "art": "hochgezogen",
+        "von": 6288,
+        "bis": 6888,
+        "legende": "Hochgehoben"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "strudel",
+      "art": "kreis",
+      "mechanik": "Return",
+      "ort": "st_mitte",
+      "von": 570,
+      "bis": 6288,
+      "hinein": true,
+      "legende": "Strudel",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replay 6v56: Der Strudel steht von 74,6 bis 80,3 s."
+      },
+      "effekt": "sog"
+     },
+     {
+      "id": "blase_du",
+      "art": "kreis",
+      "mechanik": "Pres.Blast.Up",
+      "an": "du",
+      "von": 6288,
+      "bis": 6888,
+      "hinein": true,
+      "legende": "Blase",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replay 6v56: Die Blasen stehen 0,6 s."
+      }
+     },
+     {
+      "id": "blase_gruppe",
+      "art": "kreis",
+      "mechanik": "Pres.Blast.Up",
+      "an": "gruppe",
+      "von": 6288,
+      "bis": 6888,
+      "hinein": true,
+      "legende": "Blase",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replay 6v56: Die Blasen stehen 0,6 s."
+      }
+     },
+     {
+      "id": "traeger",
+      "art": "marke",
+      "symbol": "traeger",
+      "farbe": "rot",
+      "legende": "Splitter-Träger",
+      "mechanik": "Pick-up Shard",
+      "an": "gruppe",
+      "von": 0,
+      "bis": 6888,
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "zieht",
+      "t": 0,
+      "ansage": "Strudel bei 70 %",
+      "text": "Lass dich zu Ura ziehen, wegkommen kannst du nicht.",
+      "bild": 6000,
+      "befehl": "Lass dich ziehen."
+     },
+     {
+      "id": "blasen",
+      "t": 6288,
+      "ansage": "Alle in Blasen",
+      "text": "Splitter-Träger: Drück sofort die Sonderaktion, das befreit alle.",
+      "bild": 6500,
+      "befehl": "Warte auf den Splitter-Träger."
+     },
+     {
+      "id": "frei",
+      "t": 7800,
+      "bild": 8500,
+      "ansage": "Alle frei",
+      "text": "Mach weiter Schaden, der Dispel hat alle befreit.",
+      "befehl": "Mach weiter Schaden."
+     }
+    ]
+   }
+  },
+  {
+   "id": "fumaroller",
+   "name": "Fumaroller ausweichen",
+   "karten": [
+    "fumaroller",
+    "MantGrind.H",
+    "FullSteam.H",
+    "BreGround.H"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "tank": null
+    },
+    "schritte": [
+     "mitte",
+     "ende"
+    ]
+   }
+  },
+  {
+   "id": "ventshots",
+   "name": "Ventshots (LCM)",
+   "karten": [
+    "ventshot",
+    "PresRel.H",
+    "ForcErup.H",
+    "SearSnipe.H",
+    "StnSlam.CC"
+   ],
+   "modi": [
+    "lcm"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "tank": null
+    },
+    "schritte": [
+     "ende"
+    ]
+   }
+  }
+ ],
+ "ohne_szene": [
+  {
+   "karte": "ScalAura.H",
+   "grund": "Dauerschaden in Uras Hitbox ohne Ablauf. Die Karte sagt alles."
+  },
+  {
+   "karte": "fumaroller",
+   "grund": "Der Laufweg ist nicht gemessen. Der Elite Fumaroller steht in der Szene Titanspawn."
+  },
+  {
+   "karte": "Rising Pressure",
+   "grund": "Stapel an Ura ohne Ort. Die Karte sagt alles."
+  },
+  {
+   "karte": "ventshot",
+   "grund": "Nur im Legendary CM, dazu gibt es nur ein Log."
+  }
+ ],
+ "geplant_gespielt": {
+  "geplant": "Gedacht ist ein Kampf, der von Absprache lebt. Ihr wechselt Splitter ab, löst Blasen und baut Druck mit CC ab.",
+  "quelle": "Q2",
+  "punkte": [
+   {
+    "thema": "Tank",
+    "heute": "Im CM tankt ein DPS-Spieler erst ab 40 %.",
+    "quelle": "Q2",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Titanspawn",
+    "heute": "Die meisten CM-Gruppen töten jeden Titanspawn. Nach der Heilung lassen erfahrene Gruppen Geysire liegen.",
+    "quelle": "Q2",
+    "sicherheit": "wahrscheinlich"
+   },
+   {
+    "thema": "Tempo",
+    "heute": "Im Normalmodus dauert der Kampf im Mittel 4:11 (Bestzeit 2:38), im CM 7:16 (Bestzeit 5:33).",
+    "quelle": "Q9",
+    "sicherheit": "wahrscheinlich"
+   }
+  ]
+ },
+ "cheese": [
+  {
+   "titel": "Beide Splitter zugleich auf Toxic Geysers",
+   "text": "In Phase 1 lösen beide Splitter-Träger Toxic Geysers gemeinsam auf.",
+   "wer": "Stammgruppen mit festen Splitter-Trägern",
+   "risiko": "Nimmt jemand den Splitter zu früh wieder, verliert er schnell Leben.",
+   "voraussetzungen": [
+    "Zwei feste Splitter-Träger",
+    "Ansage, wer wann den Splitter nimmt"
+   ],
+   "ausloeser": "Ein Toxic Geyser entsteht in der ersten Phase.",
+   "abbruch": "Ein Splitter-Träger ist noch gesperrt.",
+   "rueckfall": "Ein Splitter-Träger löst den Geysir allein, wie im Standard.",
+   "quelle": "Q2",
+   "modus": "cm"
+  },
+  {
+   "titel": "Willbender mit Splitter auf Abstand (LCM)",
+   "text": "Ein Willbender trägt den Splitter aus der Ferne. Die Gruppe spielt mit fester Aufstellung.",
+   "wer": "LCM-Stammgruppen, meist in Europa",
+   "risiko": "Sehr hoch: kleine Fehler beenden den Versuch.",
+   "voraussetzungen": [
+    "Feste Komposition",
+    "Ein geübter Willbender"
+   ],
+   "ausloeser": "Die Gruppe spielt den LCM auf dem Willbender-Weg.",
+   "abbruch": "Der Willbender fällt aus.",
+   "rueckfall": "Spielt wie im CM: Tötet jeden Titanspawn bis zur letzten Phase.",
+   "quelle": "Q2",
+   "modus": "lcm"
+  }
+ ],
+ "videos": [
+  {
+   "titel": "Get To The Point: Ura Raid Guide - Guild Wars 2",
+   "kanal": "MuklukYoutube",
+   "datum": "2024-11-30",
+   "url": "https://www.youtube.com/watch?v=zu2ps3YZtpE",
+   "art": "erklaerung",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  },
+  {
+   "titel": "Godscream Ura (CM) | 3:52 | Condition Conduit",
+   "kanal": "Mavis",
+   "datum": "2025-12-06",
+   "url": "https://www.youtube.com/watch?v=tyNde-Br7yo",
+   "art": "rekord",
+   "modus": "cm",
+   "zeitmarke_s": 0
+  },
+  {
+   "titel": "[GW2] Ura LCM | Willbender Range Shard | Viper's version",
+   "kanal": "N6 xBourne",
+   "datum": "2026-04-30",
+   "url": "https://www.youtube.com/watch?v=VxpmRNEGhzI",
+   "art": "pov",
+   "modus": "lcm",
+   "zeitmarke_s": 0
+  }
+ ],
+ "unklar": [
+  {
+   "id": "heilung-hoehe",
+   "thema": "Wie weit Ura sich heilt",
+   "text": "Silverhalf nennt 15 % (CM) und 30 % (LCM). Elite Insights setzt den zweiten Balken bei 16 und 31 %. Früher lag die LCM-Schwelle bei 41 %.",
+   "quellen": [
+    "Q2",
+    "Q4"
+   ],
+   "bezug": [
+    "schritt:heilung"
+   ]
+  },
+  {
+   "id": "tank-kegel",
+   "thema": "Blickfeld für den Tank",
+   "text": "Ein Kegel (etwa 140 Grad, 400 Einheiten) stammt aus einem alten Treffer. Er ist nicht neu geprüft.",
+   "quellen": [
+    "Q2"
+   ],
+   "bezug": [
+    "schritt:ende"
+   ]
+  },
+  {
+   "id": "geysir-plaetze",
+   "thema": "Plätze der Geysire",
+   "text": "Toxic Geysers entstehen von selbst in festen Abständen, am Anfang alle 12 Sekunden. Sulfuric Geysers legen Markierte ab. Abwurfplatz und Geysire in der Skizze sind geschätzt.",
+   "quellen": [
+    "Q8",
+    "Q2"
+   ],
+   "bezug": [
+    "schritt:anfang",
+    "schritt:mitte"
+   ]
+  },
+  {
+   "id": "range-shard",
+   "thema": "Rolle Splitter auf Abstand",
+   "text": "Der Ablauf der LCM-Rolle mit Splitter auf Abstand ist nicht ausgewertet.",
+   "quellen": [
+    "Q2"
+   ],
+   "bezug": [
+    "modus:lcm"
+   ]
+  },
+  {
+   "id": "aenderung-2025-06",
+   "thema": "Änderung Juni 2025",
+   "text": "Ventshots auf 4 statt 7 begrenzt: nur im Wiki als nicht angekündigte Änderung genannt.",
+   "quellen": [
+    "Q5"
+   ],
+   "bezug": [
+    "modus:lcm"
+   ]
+  },
+  {
+   "id": "splitter-reihenfolge",
+   "thema": "Wer den Splitter wann nimmt",
+   "text": "Gruppen legen je Splitter eine Reihenfolge aus mehreren Spielern fest. Eigene Plätze dafür zeigt die Seite noch nicht: sprecht die Reihenfolge vorher ab.",
+   "quellen": [
+    "Q2"
+   ],
+   "bezug": [
+    "schritt:anfang"
+   ]
+  },
+  {
+   "id": "g_a595-titanspawn-kreis",
+   "thema": "Kreis am Titanspawn Geyser",
+   "text": "Ob der Kreis am Geysir oder um Ura liegt, ist offen. Elite Insights zeichnet ihn um Ura.",
+   "quellen": [
+    "Q4",
+    "Q1"
+   ],
+   "bezug": [
+    "mechanik:UraJump.H"
+   ]
+  },
+  {
+   "id": "g_a596-dampfgefaengnis",
+   "thema": "Verhalten im Dampf-Gefängnis",
+   "text": "Silverhalf sagt: früh aus dem Ring gehen. GuildJen sagt: Der Markierte bleibt mitten in der Gruppe stehen.",
+   "quellen": [
+    "Q2",
+    "Q1"
+   ],
+   "bezug": [
+    "mechanik:Ste.Prison.T"
+   ]
+  },
+  {
+   "id": "g_ura-fumaroller-bahn",
+   "thema": "Bahn des Fumarollers",
+   "text": "Dass er in gerader Bahn rollt, steht in keiner Quelle. Elite Insights zeichnet nur seinen Bodenschlag.",
+   "quellen": [
+    "Q4",
+    "Q1"
+   ],
+   "bezug": [
+    "mechanik:fumaroller",
+    "mechanik:MantGrind.H",
+    "mechanik:FullSteam.H"
+   ]
+  },
+  {
+   "id": "g_ura-saeure-angriff",
+   "thema": "Was Sulfuric Froth bewirkt",
+   "text": "Was dieser Angriff genau tut, steht in keiner Quelle.",
+   "quellen": [
+    "Q4",
+    "Q1"
+   ],
+   "bezug": [
+    "mechanik:SulfFroth.H"
+   ]
+  },
+  {
+   "id": "g_gift-geysir-wachstum",
+   "thema": "Wachstum des Toxic-Geyser-Rings",
+   "text": "Elite Insights vergrößert den Ring mit jedem Puls um etwa 12 Einheiten. Eine Obergrenze steht in keiner Quelle. CC setzt ihn zurück.",
+   "quellen": [
+    "Q4"
+   ],
+   "bezug": [
+    "mechanik:ToxGeyser.H"
+   ]
+  }
+ ],
+ "geklaert": [
+  {
+   "id": "rising-takt",
+   "text": "Ura bekommt im Normalmodus und im CM alle 10 Sekunden einen Stack Druck (zwei CM-Logs), im LCM alle 8 Sekunden (ein Log).",
+   "quellen": [
+    "Q5",
+    "Q7",
+    "Q8"
+   ]
+  },
+  {
+   "id": "kampfmitte",
+   "text": "Ura startet bei (5734, 9257); das ist der Kampfmittelpunkt, die Bildmitte liegt etwa 380 Einheiten nördlich.",
+   "quellen": [
+    "Q8",
+    "Q6"
+   ]
+  }
+ ]
+}

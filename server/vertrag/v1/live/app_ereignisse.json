@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "typ": "ereignisse",
+  "liste": [
+    {
+      "nr": 1,
+      "art": "kampf",
+      "sv": 1,
+      "zeit": "2026-12-11T19:59:00Z",
+      "daten": {
+        "boss_id": 15429,
+        "boss": "Gorseval",
+        "modus": "normal"
+      }
+    }
+  ]
+}

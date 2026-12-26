@@ -1,0 +1,18 @@
+{
+  "kanal_id": null,
+  "kanal_name": null,
+  "zeitzone": "Europe/Berlin",
+  "rollen": [],
+  "ohne_bot": true,
+  "rueckblick_kanal_id": null,
+  "rueckblick_kanal_name": null,
+  "sprache": "de",
+  "sprachen": [
+    {
+      "code": "de",
+      "name": "Deutsch"
+    }
+  ],
+  "probe": null,
+  "rueckblick_probe": null
+}

@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "werkstatt-kern"
+dynamic = ["version"]
+description = "Spielunabhaengiger Kern: Oberflaeche, Fortschritt, Strategie, Mechanik, Simulation, Windows-Hilfen"
+readme = "README.md"
+requires-python = ">=3.11"
+# Ohne Zusatz keine Abhaengigkeiten: windows, sqlite_schema und ui.api_basis laufen mit reinem Python.
+dependencies = []
+
+[project.optional-dependencies]
+# Die Bruecke (kern.ui.bruecke) haengt am Aufrufweg von pywebview 6.2; Tests pruefen ihn bei jedem Wechsel.
+ui = ["pywebview>=6.2,<7"]
+spiel = ["numpy", "scipy", "pywebview>=6.2,<7"]
+dev = ["pytest", "ruff", "pyinstaller", "playwright>=1.65,<1.66", "pillow"]
+
+[tool.hatch.version]
+path = "src/kern/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kern"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint.per-file-ignores]
+# Die Test-App steckt als HTML- und JavaScript-Text im Test; lange Zeilen sind dort gewollt.
+"tests/test_ui_huelle.py" = ["E501"]
+"tests/test_ui_erklaerung.py" = ["E501"]
+"tests/test_ui_seitenleiste.py" = ["E501"]
+"tests/test_ui_aussehen.py" = ["E501"]
+"tests/test_ui_schrift.py" = ["E501"]
+"tests/test_ui_sprache.py" = ["E501"]
+"tests/test_ui_verlauf.py" = ["E501"]

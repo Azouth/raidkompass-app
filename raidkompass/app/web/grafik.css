@@ -1,0 +1,314 @@
+/* Grafik-Bausteine (teile/grafik.js). Farben nur ueber Variablen aus theme.css, Abstufungen per color-mix. Jede
+   Aussage steht zusaetzlich als Zeichen und Wort im HTML. Schrift mindestens 14 px. */
+
+/* Nur fuer Screenreader sichtbar (Wort zur Note, Text in Rasterzellen) */
+/* Oben links am naechsten positionierten Vorfahren: ohne left/top laege der versteckte Text an seiner normalen
+   Stelle, ragte aus breiten Tabellen heraus, und die Seite rollte quer. */
+.grafik-sr {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.grafik-leer {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-klein);
+  color: var(--text-gedaempft);
+  font-size: 14px;
+}
+.grafik-leer.laedt { animation: grafik-puls 1.6s ease-in-out infinite; }
+@keyframes grafik-puls { 50% { opacity: 0.55; } }
+body.ruhig .grafik-leer.laedt { animation: none; }
+@media (prefers-reduced-motion: reduce) { .grafik-leer.laedt { animation: none; } }
+.grafik-hinweis { margin: 8px 0 0; }
+.grafik-legende { margin-top: 10px; }
+/* Zeichen der Legende etwas groesser als der Text, damit "(✕)" und "?" auf einen Blick lesbar sind. */
+.grafik-legende .zeichen { font-style: normal; font-weight: 700; font-size: 17px; color: var(--text-gedaempft); }
+.unsicher-zeichen { margin-left: 4px; font-weight: 700; color: var(--gelb); }
+.vorlaeufig-zeichen { margin-right: 1px; font-weight: 700; color: var(--gelb); }
+
+/* "Als Tabelle" unter Zeitgrafiken */
+.als-tabelle { margin-top: 10px; font-size: 14px; }
+.als-tabelle summary { cursor: pointer; color: var(--text-gedaempft); width: max-content; }
+.als-tabelle summary:hover { color: var(--text); }
+.als-tabelle .quer { max-height: 320px; overflow-y: auto; margin-top: 8px; }
+
+/* ---------- Noten-Abzeichen: Form + Buchstabe + Wort; Stufe ueber Helligkeit und Form, D grau ---------- */
+.abzeichen {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px 3px 9px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: var(--flaeche-leicht);
+  color: var(--text-gedaempft);
+  font-size: 14px;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+.abzeichen .form { font-size: 14px; line-height: 1; }
+.abzeichen .buchstabe { font-family: var(--schrift-mono); font-weight: 700; }
+.abzeichen.stufe-s, .abzeichen.stufe-a {
+  color: var(--akzent-hell);
+  background: color-mix(in srgb, var(--akzent) 18%, transparent);
+  border-color: color-mix(in srgb, var(--akzent) 45%, transparent);
+}
+/* S und A teilen die Farbe; S ist kraeftiger gefuellt und leuchtet, A hat nur Rahmen, damit nicht nur die Farbe
+   unterscheidet. */
+/* S: Schrift in --text, auf der kraeftigen Fuellung blieb --akzent-hell unter 4,5:1 (Hero 3,9). */
+.abzeichen.stufe-s { color: var(--text); background: color-mix(in srgb, var(--akzent) 34%, transparent); border-color: var(--akzent-hell); box-shadow: 0 0 14px var(--akzent-glow); }
+.abzeichen.stufe-a { background: transparent; }
+/* Blau mit etwas Schriftfarbe: reines --cyan auf seiner eigenen Toenung blieb unter 4,5:1 (3,5). */
+.abzeichen.stufe-b { color: color-mix(in srgb, var(--cyan) 70%, var(--text)); background: color-mix(in srgb, var(--cyan) 14%, transparent); }
+.abzeichen.stufe-c { color: var(--gelb); background: var(--gelb-bg); }
+/* D in neutralem Ton, aber mit vollem Kontrast wie die anderen Stufen */
+.abzeichen.stufe-d { color: var(--text); background: var(--flaeche-leicht); border-color: var(--border-strong); }
+.abzeichen.keine { color: var(--label); background: var(--flaeche-leicht); }
+.abzeichen.vorlaeufig { border: 1px dashed currentColor; }
+.abzeichen.gross { font-size: 18px; padding: 6px 16px 6px 12px; gap: 8px; }
+.abzeichen.gross .form { font-size: 18px; }
+.abzeichen.gross .buchstabe { font-size: 22px; }
+/* Kurz: nur der Buchstabe im Quadrat (Boon-Balken); kurz und gross: Notenkachel der Kampfseite */
+.abzeichen.kurz { justify-content: center; min-width: 30px; height: 30px; padding: 0 7px; border-radius: 8px; font-size: 17px; }
+.abzeichen.kurz.gross { min-width: 58px; height: 58px; border-radius: 14px; font-size: 32px; }
+.abzeichen.kurz.gross .buchstabe { font-size: 32px; }
+.abzeichen.kurz.keine .form { font-size: inherit; }
+
+
+/* ---------- Bullet-Chart: Fuellung = du, duenne Linie = Mitte, dicke Linie = Bestwert ---------- */
+.bullet { display: flex; flex-direction: column; gap: 12px; }
+.bullet-kopf { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.bullet-wert { font-size: 30px; font-weight: 700; color: var(--akzent-hell); }
+.spur.bullet-spur { height: 14px; border-radius: 4px; margin: 8px 0 4px; }
+.spur.bullet-spur u { border-radius: 4px; }
+.spur s.mitte, .spur s.best { transform: translateX(-50%); }
+.spur s.mitte { background: var(--cyan); width: 2px; }
+.spur.bullet-spur s.mitte { top: -7px; bottom: -7px; }
+.spur.bullet-spur s.best { top: -9px; bottom: -9px; width: 5px; border-radius: 2px; background: var(--gelb); }
+.bullet-legende { color: var(--text-gedaempft); }
+.bullet-legende b { color: var(--text); font-weight: 600; }
+.bullet-grenzen { color: var(--text-gedaempft); }
+.legende i.lg-du { width: 18px; height: 10px; background: var(--verlauf); }
+.legende i.lg-mitte { width: 2px; height: 16px; border-radius: 1px; background: var(--cyan); }
+.legende i.lg-best { width: 5px; height: 18px; border-radius: 2px; background: var(--gelb); }
+/* S-Grenze: senkrechter Strich mit "S" darueber, wie am Balken */
+.legende i.lg-s-grenze { position: relative; width: 2px; height: 16px; margin-top: 12px; background: var(--text); }
+.legende i.lg-s-grenze span { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); font-size: 14px; font-style: normal; font-weight: 700; line-height: 1; }
+
+/* ---------- Inline-Balken in Tabellenzellen ---------- */
+.inline-balken { display: inline-flex; align-items: center; gap: 10px; min-width: 150px; }
+.inline-balken .mono { min-width: 64px; text-align: right; }
+.inline-balken .spur { flex: 1; min-width: 60px; }
+.inline-balken .spur u { background: var(--akzent); }
+/* Beschriftete Spur (Schaden-Note): "S" ueber der S-Grenze wie am Boon-Balken, "Mitte" unter der Mitte-Linie */
+.inline-balken .spur.beschriftet { margin: 16px 0 18px; }
+.spur s.mitte span { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); font-size: 14px; line-height: 1.2; color: var(--cyan); white-space: nowrap; }
+.spur .s-grenze { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--text); }
+.spur .s-grenze span { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); font-size: 14px; font-style: normal; font-weight: 700; line-height: 1.1; }
+
+/* ---------- Schaden je Phase ---------- */
+.phasen-balken { display: grid; grid-template-columns: minmax(90px, max-content) minmax(120px, 1fr) max-content max-content; gap: 12px 14px; align-items: center; }
+.phase-zeile { display: contents; }
+.phase-name { font-size: 14px; color: var(--text-gedaempft); }
+.phase-dauer { display: block; color: var(--text-gedaempft); font-family: var(--schrift-mono); }
+.phase-zeile.breakbar .phase-name { color: var(--label); }
+.phase-hinweis { grid-column: 2 / -1; color: var(--text-gedaempft); }
+.phase-wert { text-align: right; }
+.spur.phase-spur s.best { top: -5px; bottom: -5px; width: 4px; border-radius: 2px; background: var(--gelb); }
+
+/* ---------- Boon-Balken: Spur 0 bis 100, Fuellung grau (deine Gruppe Akzent), S-Bereich hell mit Strich an der Grenze ---------- */
+.boon-raster { display: grid; gap: 12px 24px; align-items: center; container-type: inline-size; }
+.boon-kopf { font-size: 14px; color: var(--label); letter-spacing: 0.06em; text-transform: uppercase; }
+.boon-gruppe { font-size: 15px; color: var(--text-gedaempft); }
+.boon-gruppe.ich { color: var(--text); font-weight: 600; }
+.boon-balken { display: grid; grid-template-columns: minmax(60px, 1fr) auto minmax(30px, auto); gap: 10px; align-items: center; }
+.boon-balken.leer { grid-template-columns: 1fr; }
+/* Schmales Raster (kleines Fenster): Balken ueber Zahl und Buchstabe, sonst ragte "ohne Note" aus der Karte */
+@container (max-width: 720px) {
+  .boon-balken { grid-template-columns: max-content max-content; justify-content: start; gap: 6px 8px; }
+  /* Platz fuer das "S" ueber dem Strich, sonst stuende es im Buchstaben der Zeile darueber */
+  .boon-balken .boon-spur { grid-column: 1 / -1; margin-top: 16px; }
+}
+.boon-spur { position: relative; height: 10px; border-radius: 5px; background: var(--spur); }
+.boon-spur u { position: absolute; inset: 0 auto 0 0; border-radius: 5px; background: var(--text-schwach); }
+.boon-balken.ich .boon-spur u { background: var(--akzent); }
+/* S-Grenze: senkrechter Strich ueber der Fuellung, kleines "S" darueber; keine Schraffur (heisst in der Zeitachse "nicht angreifbar") */
+.boon-spur .s-grenze { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--text); }
+.boon-spur .s-grenze span { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); font-size: 14px; font-style: normal; font-weight: 700; line-height: 1.1; }
+.boon-zahl { font-size: 14px; white-space: nowrap; }
+.boon-von { color: var(--label); }
+.boon-ohne { font-size: 14px; color: var(--label); white-space: nowrap; }
+/* Einzelnes "?" (Grafik.frage): gleiche Groesse wie das "?" der Fachbegriffe, Rahmen statt Farbe */
+.frage { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-left: 4px; border-radius: 50%; vertical-align: 1px;
+  border: 1px solid var(--border-strong); color: var(--text-gedaempft); font-size: 14px; font-weight: 600; line-height: 1; cursor: help; }
+.frage:hover, .frage:focus-visible, .frage[aria-expanded="true"] { border-color: var(--akzent-hell); color: var(--text); }
+
+/* Erste Spalte bleibt beim Querrollen stehen (Raster, Versuche, Mechaniken) */
+.grafik-tabelle th[scope="row"], .grafik-tabelle thead tr:first-child th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--panel);
+  text-align: left;
+  font-weight: 600;
+}
+.grafik-tabelle tbody th[scope="row"] {
+  padding: 9px 10px;
+  font-size: 14px;
+  text-transform: none;
+  letter-spacing: var(--sperrung);
+  color: var(--text-gedaempft);
+}
+/* Versuche wachsen mit der Zahl der Versuche */
+.grafik-tabelle.versuche { width: auto; }
+.grafik-tabelle.versuche td, .grafik-tabelle.versuche th { min-width: 76px; }
+.grafik-tabelle.versuche tbody th[scope="row"] { min-width: 120px; padding-right: 24px; }
+.grafik-tabelle tr.ich th[scope="row"] { background: color-mix(in srgb, var(--akzent) 10%, var(--panel)); box-shadow: inset 3px 0 0 var(--akzent-hell); }
+
+.grafik-legende .zeichen.unsicher { border: 1px dashed var(--border-strong); border-radius: 4px; padding: 0 4px; }
+.grafik-mehr { margin-top: 10px; }
+.legende i.lg-schraffur { width: 22px; height: 16px; border: 1px solid var(--border-strong); background: repeating-linear-gradient(135deg, var(--spur) 0 2px, transparent 2px 8px); }
+
+/* Gemeinsamer Zeitpunkt (Klick auf ein Ereignis oder einen Cast) */
+.zeit-marke { position: absolute; top: 0; bottom: 0; width: 2px; transform: translateX(-1px); background: var(--akzent-hell); box-shadow: 0 0 8px var(--akzent-glow); }
+.zeit-marke::after {
+  content: attr(data-zeit);
+  position: absolute;
+  top: -2px;
+  left: 6px;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: var(--akzent-hell);
+  color: var(--auf-akzent);
+  font-family: var(--schrift-mono);
+  font-size: 14px;
+}
+
+/* ---------- Rotation: zwei Reihen, Breite per --rot-breite (Zoom in grafik.js) ---------- */
+.rotation { --rot-name: 92px; --rot-rand: 22px; --rot-breite: 1200px; display: flex; flex-direction: column; gap: 10px; }
+.rot-quer { padding-bottom: 4px; }
+.rot-bahnen { position: relative; width: calc(var(--rot-name) + 2 * var(--rot-rand) + var(--rot-breite)); }
+.rot-reihe { display: flex; align-items: stretch; min-height: 44px; }
+.rot-reihe + .rot-reihe { border-top: 1px solid var(--border); }
+.rot-name {
+  position: sticky;
+  left: 0;
+  z-index: 4;
+  flex: 0 0 var(--rot-name);
+  display: flex;
+  align-items: center;
+  padding-right: 10px;
+  background: var(--panel);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-gedaempft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rot-reihe.ich .rot-name { color: var(--text); box-shadow: inset 3px 0 0 var(--akzent-hell); padding-left: 10px; }
+/* --zeilen und --zeile setzt grafik.js (spurenVerteilen): ueberlappende Kaesten liegen in weiteren Zeilen. */
+.rot-spur { --zeilen: 1; position: relative; flex: 0 0 var(--rot-breite); height: calc(8px + var(--zeilen) * 36px); margin-left: var(--rot-rand); }
+.rot-cast {
+  --zeile: 0;
+  position: absolute;
+  top: calc(6px + var(--zeile) * 36px);
+  height: 32px;
+  min-width: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--akzent) 22%, var(--panel));
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  overflow: hidden;
+  cursor: pointer;
+}
+.rot-reihe.top .rot-cast { background: color-mix(in srgb, var(--cyan) 22%, var(--panel)); }
+.rot-cast img { width: 26px; height: 26px; border-radius: 3px; display: block; }
+.rot-cast .kurz { padding: 0 3px; letter-spacing: 0; }
+.rot-cast.auto { top: calc(14px + var(--zeile) * 36px); height: 18px; opacity: 0.75; font-weight: 400; }
+.rot-cast.auto img { width: 16px; height: 16px; }
+.rot-cast.abgebrochen { border: 1px dashed var(--rot); }
+.rot-x { position: absolute; right: 0; top: -2px; font-size: 14px; line-height: 1; color: var(--rot); font-weight: 700; }
+.rot-cast:hover, .rot-cast[aria-pressed="true"] { border-color: var(--akzent-hell); z-index: 3; }
+.rot-cast:focus-visible { outline: 2px solid var(--akzent-hell); outline-offset: 1px; z-index: 3; }
+.rot-luecke {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 4px;
+  background: repeating-linear-gradient(135deg, var(--border-strong) 0 3px, transparent 3px 8px);
+}
+.rot-luecke-text { font-size: 14px; color: var(--text); background: var(--panel); padding: 0 4px; border-radius: 3px; white-space: nowrap; }
+.rot-reihe-leer { align-self: center; padding-left: 8px; color: var(--text-gedaempft); }
+.rot-achse, .rot-achse .rot-spur { min-height: 26px; height: 26px; }
+.rot-strich { position: absolute; top: 4px; transform: translateX(-50%); font-size: 14px; color: var(--text-gedaempft); font-family: var(--schrift-mono); white-space: nowrap; }
+/* Phasenbeginne des eigenen Logs als Kopfzeile */
+.rot-phasen, .rot-phasen .rot-spur { min-height: 28px; height: 28px; }
+.rot-phasen .rot-name { font-weight: 400; color: var(--text-gedaempft); }
+.rot-phase { position: absolute; top: 4px; bottom: 0; padding-left: 6px; border-left: 1px dashed var(--border-strong); font-size: 14px; color: var(--text-gedaempft); white-space: nowrap; pointer-events: none; z-index: 0; }
+.rot-gewaehlt { margin: 0; min-height: 1.4em; color: var(--text-gedaempft); }
+.rot-kuerzel { margin: 6px 0 0; line-height: 1.6; }
+.rot-kuerzel-eintrag { white-space: nowrap; }
+.rot-strich::before { content: ""; position: absolute; left: 50%; top: -6px; height: 5px; width: 1px; background: var(--border-strong); }
+.rotation[data-striche="5"] .rot-strich:not(.s5),
+.rotation[data-striche="10"] .rot-strich:not(.s10),
+.rotation[data-striche="30"] .rot-strich:not(.s30),
+.rotation[data-striche="60"] .rot-strich:not(.s60) { display: none; }
+.rot-bahn { position: absolute; top: 0; bottom: 0; left: calc(var(--rot-name) + var(--rot-rand)); width: var(--rot-breite); pointer-events: none; z-index: 5; }
+/* Weit herausgezoomt: nur noch duenne Striche, Symbole und Texte haetten keinen Platz */
+.rotation.eng .rot-cast { min-width: 2px; border-width: 0; border-radius: 1px; }
+.rotation.eng .rot-cast.abgebrochen { border-width: 0; background: color-mix(in srgb, var(--rot) 55%, var(--panel)); }
+.rotation.eng .rot-cast img, .rotation.eng .rot-cast .kurz, .rotation.eng .rot-x, .rotation.eng .rot-luecke-text { display: none; }
+.legende i.lg-cast { width: 22px; height: 16px; border-radius: 4px; border: 1px solid var(--border-strong); background: color-mix(in srgb, var(--akzent) 22%, var(--panel)); font-style: normal; font-size: 14px; line-height: 14px; text-align: right; color: var(--rot); }
+.legende i.lg-cast.abgebrochen { border-style: dashed; border-color: var(--rot); }
+.legende i.lg-cast.auto { height: 9px; opacity: 0.75; }
+.legende i.lg-luecke { width: 22px; height: 16px; background: repeating-linear-gradient(135deg, var(--border-strong) 0 3px, transparent 3px 8px); }
+
+/* ---------- Sparkline und Versuchsvergleich ---------- */
+.sparkline { display: inline-block; width: 72px; vertical-align: middle; }
+.sparkline svg { display: block; overflow: visible; }
+.sparkline.leer { color: var(--label); }
+.sparkline .sl-linie { fill: none; stroke: var(--akzent-hell); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.sparkline .sl-punkt { fill: var(--akzent); }
+.sparkline .sl-letzter { fill: var(--text); stroke: var(--akzent-hell); stroke-width: 1.5; }
+.versuche th.vs-kopf { vertical-align: top; }
+.versuche th.vs-kopf > * { display: block; margin-left: auto; width: max-content; }
+.versuche th.vs-kopf .pill { margin-top: 4px; text-transform: none; letter-spacing: 0.02em; }
+.versuche .vs-rest { text-transform: none; letter-spacing: 0; margin-top: 2px; }
+.vs-trend { margin: 10px 0 0; }
+.vs-trend .zeichen { color: var(--text); }
+
+/* ---------- Merkzettel ---------- */
+.mz-liste { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 12px; }
+.mz-punkt::marker { color: var(--label); font-family: var(--schrift-mono); }
+.mz-zeile { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.mz-haken { display: inline-flex; align-items: flex-start; gap: 10px; cursor: pointer; flex: 1 1 260px; }
+.mz-haken input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--akzent); }
+.mz-haken input:not(:checked) + .mz-satz { color: var(--label); }
+.mz-erklaerung { margin: 0 0 10px; }
+.mz-vorschau { margin-top: 12px; font-size: 14px; }
+.mz-vorschau summary { cursor: pointer; color: var(--text-gedaempft); width: max-content; }
+.mz-text { margin: 8px 0 0; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-klein); background: var(--flaeche-tief); color: var(--text); font-family: var(--schrift-mono); font-size: 14px; white-space: pre-wrap; }
+.mz-punkt.unsicher .mz-satz { border-bottom: 1px dashed var(--label); }
+.mz-ausweichen { margin: 4px 0 0 28px; }
+.mz-fuss { display: flex; align-items: center; gap: 14px; margin-top: 14px; flex-wrap: wrap; }
+/* Phasengrenze in einer Rotationsspur (eigene und die des Besten liegen verschieden) */
+.rot-grenze { position: absolute; top: 0; bottom: 0; border-left: 1px dashed var(--text-gedaempft); pointer-events: none; }
+.legende i.lg-grenze { display: inline-block; width: 0; height: 14px; border-left: 1px dashed var(--text-gedaempft); margin-right: 6px; vertical-align: middle; }

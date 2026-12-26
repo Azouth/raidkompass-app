@@ -1,0 +1,380 @@
+/* Arena-Skizzen der Boss-Guides (arena_grund.js, arena_teile.js). Nur Variablen aus theme.css. Spielfarben als
+   Klasse f-<name> setzen --f. Linienbreiten ohne Einheit sind SVG-Einheiten (lange Seite der Skizze = 100). */
+
+.arena-svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  font-family: var(--schrift);
+  letter-spacing: normal;
+  overflow: hidden;
+}
+
+/* Tiefe (Abgrund, Fugen, Loecher, schwarze Spielfarbe) bleibt in beiden Themen dunkel: im hellen Thema waere --bg
+   ein heller Rand, die Legende sagt aber "Dunkler Rand: Abgrund". Halos um Text und Figuren nehmen weiter --bg. */
+:root { --tief: var(--bg); }
+:root[data-thema="hell"] { --tief: var(--bg-sidebar); }
+.thema-dunkel { --tief: var(--bg); }
+/* Koerper einer Verbuendeten: hebt sich in beiden Themen mindestens 3:1 von jedem Gegner ab, auch mit
+   Deuteranopie. Das einzige Weiss des dunklen Themas ist --hover-farbe; aendert es sich, meldet der Kontrasttest
+   das. */
+:root, .thema-dunkel { --verbuendet: color-mix(in srgb, var(--gruen) 8%, var(--hover-farbe)); }
+:root[data-thema="hell"] { --verbuendet: color-mix(in srgb, var(--gruen) 35%, var(--text)); }
+
+/* ---------- Spielfarben ---------- */
+.f-gruen { --f: var(--gruen); }
+.f-rot { --f: var(--rot); }
+.f-blau { --f: var(--cyan); }
+.f-gelb { --f: var(--gelb); }
+.f-lila { --f: var(--akzent); }
+.f-orange { --f: color-mix(in srgb, var(--rot) 50%, var(--gelb)); }
+.f-weiss { --f: var(--text); }
+.f-grau { --f: var(--label); }
+.f-tuerkis { --f: color-mix(in srgb, var(--cyan) 55%, var(--gruen)); }
+.f-rosa { --f: var(--marke); }
+.f-braun { --f: color-mix(in srgb, color-mix(in srgb, var(--rot) 50%, var(--gelb)) 70%, var(--bg)); }
+.f-schwarz { --f: color-mix(in srgb, var(--tief) 75%, var(--label)); }
+
+.mz-strich { stroke: var(--f); stroke-width: 0.3; fill: none; }
+.mz-punkt { fill: var(--f); }
+.gefahr-grund { fill: var(--f); fill-opacity: 0.16; }
+.gefahr-streifen { fill: var(--f); fill-opacity: 0.85; }
+
+/* ---------- Boden und Formen ---------- */
+.boden-flaeche { fill: color-mix(in srgb, var(--label) 42%, var(--panel)); }
+.form-farbe { fill: var(--f); fill-opacity: 0.18; }
+.form-muster, .sektor-muster { opacity: 0.35; }
+.boden-muster { fill: none; stroke: var(--bg); stroke-width: 0.34; opacity: 0.55; stroke-linecap: round; stroke-linejoin: round; }
+.boden-ringe { stroke-width: 0.28; opacity: 0.45; }
+.form-rand { fill: none; stroke: color-mix(in srgb, var(--label) 70%, var(--panel)); stroke-width: 0.9; }
+.rand-kante { fill: none; stroke: var(--tief); stroke-width: 1.6; opacity: 0.8; }
+.rand-lava { fill: none; stroke-width: 2.2; }
+.rand-abgrund { fill: none; stroke: var(--tief); stroke-width: 2.6; opacity: 0.9; }
+.rand-wand { fill: none; stroke: var(--text-gedaempft); stroke-width: 1.4; }
+.weg-rand { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.weg-kante, .weg-abgrund { stroke: var(--tief); }
+.weg-wand { stroke: var(--text-gedaempft); }
+.rand-dornen { fill: color-mix(in srgb, var(--gelb) 55%, var(--panel)); stroke: var(--bg); stroke-width: 0.2; }
+.sektor-flaeche { fill: var(--f); fill-opacity: 0.16; }
+.sektor-bogen { fill: none; stroke: var(--f); stroke-width: 0.8; stroke-linecap: round; opacity: 0.7; }
+.fuge { stroke: var(--tief); stroke-width: 0.7; opacity: 0.85; }
+.gefahr-flaeche { opacity: 0.6; }
+.weg-band { fill: none; stroke: color-mix(in srgb, var(--label) 42%, var(--panel)); stroke-linecap: round; stroke-linejoin: round; }
+.weg-mitte { fill: none; stroke: var(--text-gedaempft); stroke-width: 0.35; stroke-dasharray: 1.6 1.2; opacity: 0.7; }
+.einschub-grund { fill: var(--bg); opacity: 0.85; }
+.einschub-rahmen { fill: none; stroke: var(--text-gedaempft); stroke-width: 0.4; stroke-dasharray: 0.2 0.8; stroke-linecap: round; }
+
+/* ---------- Figuren ---------- */
+.boss-aura { fill: var(--cyan); opacity: 0.12; }
+.boss-ring { fill: var(--marke); fill-opacity: 0.35; stroke: var(--marke); stroke-width: 0.5; }
+.boss-koerper { fill: color-mix(in srgb, var(--akzent) 22%, var(--bg)); stroke: var(--text); stroke-width: 0.55; stroke-linejoin: round; }
+.boss-hoerner { fill: none; stroke: var(--text); stroke-width: 0.6; stroke-linecap: round; }
+.boss-kern { fill: var(--text); }
+/* Chibi-Marke des Bosses: dunkler Grund unter dem runden Bild, damit es auf jedem Boden absetzt. */
+.boss-marke-grund { fill: var(--bg); stroke: var(--text); stroke-width: 0.6; opacity: 0.9; }
+.add-schatten { fill: var(--f); opacity: 0.3; }
+/* Fuss eines Gegners: Zackenring in seiner Farbe; Verbuendete stehen in einem runden hellen Hof (Form statt nur Farbe). */
+.add-zacken { fill: var(--f); fill-opacity: 0.28; stroke: var(--f); stroke-width: 0.4; stroke-linejoin: round; }
+.add-koerper { fill: var(--f); fill-opacity: 0.4; stroke: var(--f); stroke-width: 0.45; stroke-linejoin: round; }
+.add-kern { fill: var(--text); }
+.verbuendet-koerper { fill: var(--verbuendet); stroke: var(--bg); stroke-width: 0.45; stroke-linejoin: round; }
+.verbuendet-ring { fill: none; stroke: var(--gruen); stroke-width: 0.5; }
+.verbuendet-hof { fill: var(--verbuendet); fill-opacity: 0.14; stroke: var(--gruen); stroke-width: 0.35; }
+.verbuendet-abzeichen { fill: var(--gruen); stroke: var(--bg); stroke-width: 0.35; }
+.verbuendet-plus { fill: none; stroke: var(--bg); stroke-width: 0.75; stroke-linecap: round; }
+/* Breakbar wie im Spiel: schmaler blauer Balken auf dunklem Grund, die Fuellung leert sich beim Brechen. */
+.geschoss { fill: var(--f, var(--rot)); stroke: var(--tief); stroke-width: 0.45; }
+.blick-pfeil { fill: var(--text); stroke: var(--tief); stroke-width: 0.4; stroke-linejoin: round; }
+/* Blicklinie bis zu dem, den die Figur ansieht: gestrichelt, damit sie nicht wie ein Strahl wirkt. */
+.blick-linie { fill: none; stroke: var(--text); stroke-width: 0.6; stroke-dasharray: 1.6 1.2; stroke-linecap: round; filter: drop-shadow(0 0 0.5px var(--tief)); }
+/* Drehpfeil an drehenden Flaechen: heller Bogen mit dunklem Saum, auf jedem Boden lesbar. */
+.dreh-pfeil, .lauf-pfeil { fill: none; stroke: var(--text); stroke-width: 0.8; stroke-linecap: round; stroke-linejoin: round; paint-order: stroke; filter: drop-shadow(0 0 0.5px var(--tief)); }
+.breakbar-grund { fill: var(--bg); fill-opacity: 0.85; stroke: var(--text); stroke-width: 0.3; }
+.breakbar-fuellung { fill: var(--cyan); }
+.du-ring { fill: none; stroke: var(--akzent-hell); stroke-opacity: 0.6; stroke-width: 0.5; }
+.du-punkt { fill: var(--akzent-hell); }
+.gruppe-punkt { fill: var(--text-gedaempft); stroke: var(--bg); stroke-width: 0.3; }
+.marker-grund { fill: var(--bg); fill-opacity: 0.75; stroke: var(--text-gedaempft); stroke-width: 0.3; }
+.marker-form { fill: var(--text); stroke: var(--text); stroke-width: 0.3; stroke-linejoin: round; }
+.marker-spirale, .marker-x { fill: none; stroke-width: 0.6; stroke-linecap: round; }
+.symbol-stein { fill: color-mix(in srgb, var(--label) 60%, var(--panel)); stroke: var(--bg); stroke-width: 0.3; }
+.symbol-farbe { fill: var(--f); stroke: var(--bg); stroke-width: 0.25; }
+.symbol-loch { fill: var(--tief); }
+.symbol-glanz { fill: var(--text); opacity: 0.7; }
+.symbol-strich { fill: none; stroke: var(--text-gedaempft); stroke-width: 0.5; }
+.symbol-wirbel { fill: none; stroke: var(--bg); stroke-width: 0.55; stroke-linecap: round; }
+.symbol-gitter { fill: none; stroke: var(--bg); stroke-width: 0.35; stroke-linecap: round; }
+/* Orientierung: neutral (Schriftfarbe), damit Eingang und Merkpunkte nie wie Mechanik oder eigener Laufweg wirken. */
+.eingang-tor { fill: var(--bg); fill-opacity: 0.7; stroke: var(--text); stroke-width: 0.75; stroke-linejoin: round; }
+.eingang-pfeil { fill: none; stroke: var(--text); stroke-width: 0.75; stroke-linecap: round; stroke-linejoin: round; }
+.merkpunkt-nadel { fill: var(--text); stroke: var(--bg); stroke-width: 0.35; }
+.merkpunkt-kopf { fill: var(--bg); }
+.eingang-punkt, .merkpunkt-punkt { fill: var(--text); stroke: var(--bg); stroke-width: 0.3; }
+.ausschnitt-rahmen { fill: none; stroke: var(--text-gedaempft); stroke-width: 0.6; stroke-dasharray: 0.8 0.6; }
+
+/* ---------- Telegraphen ---------- */
+.telegraph-flaeche { fill: var(--f); fill-opacity: 0.3; }
+.farb-muster { opacity: 0.55; }
+.telegraph-kern { fill: var(--f); fill-opacity: 0.55; transform-box: fill-box; transform-origin: center; }
+.telegraph-rand { fill: none; stroke: var(--f); stroke-width: 0.45; }
+.telegraph-rand.dick { stroke-width: 0.9; }
+.wand-grund { fill: none; stroke: var(--tief); stroke-width: 2.6; }
+.wand { fill: none; stroke-width: 2; }
+.bodenfeld { fill-opacity: 0.45; }
+.gefahr-weg { fill: none; opacity: 0.6; stroke-linecap: round; stroke-linejoin: round; }
+.faden { fill: none; stroke: var(--f); stroke-width: 0.45; stroke-linejoin: round; }
+.kugel-feld { fill: var(--f); fill-opacity: 0.08; }
+.kugel-ring { fill: none; stroke: var(--f); stroke-width: 0.4; }
+.kugel-schweif { fill: var(--f); opacity: 0.45; }
+.kugel-hof { fill: var(--f); opacity: 0.3; }
+.kugel-kern { fill: var(--f); stroke: var(--text); stroke-width: 0.35; }
+
+/* ---------- Bodenarten (objekt.boden): Farbe der Art aus --f, die Bedeutung traegt das Zeichen ---------- */
+.vl-teilen-0 { stop-color: color-mix(in srgb, var(--f) 60%, var(--text)); stop-opacity: 0.55; }
+.vl-teilen-1 { stop-color: var(--f); stop-opacity: 0.35; }
+.vl-teilen-2 { stop-color: var(--f); stop-opacity: 0.12; }
+.vl-teleport-0 { stop-color: color-mix(in srgb, var(--f) 55%, var(--text)); stop-opacity: 0.6; }
+.vl-teleport-1 { stop-color: var(--f); stop-opacity: 0.22; }
+.vl-warnung-0 { stop-color: color-mix(in srgb, var(--f) 70%, var(--gelb)); stop-opacity: 0.55; }
+.vl-warnung-1 { stop-color: var(--f); stop-opacity: 0.3; }
+.vl-pfuetze-0 { stop-color: color-mix(in srgb, var(--akzent) 45%, var(--tief)); stop-opacity: 1; }
+.vl-pfuetze-1 { stop-color: color-mix(in srgb, var(--f) 60%, var(--tief)); stop-opacity: 0.95; }
+.vl-pfuetze-2 { stop-color: var(--tief); stop-opacity: 0.95; }
+.vl-gift-0 { stop-color: color-mix(in srgb, var(--f) 50%, var(--gelb)); stop-opacity: 0.7; }
+.vl-gift-1 { stop-color: var(--f); stop-opacity: 0.45; }
+.vl-gift-2 { stop-color: var(--f); stop-opacity: 0.15; }
+.boden-farbmuster { opacity: 0.35; }
+/* Leuchtender Rand: breiter, schwacher Saum unter einer hellen Linie. */
+.boden-glut { fill: none; stroke: var(--f); stroke-width: 2.2; stroke-opacity: 0.35; stroke-linejoin: round; }
+.boden-rand-hell { fill: none; stroke: color-mix(in srgb, var(--f) 60%, var(--text)); stroke-width: 0.8; stroke-linejoin: round; }
+.boden-innenring { fill: none; stroke: color-mix(in srgb, var(--f) 60%, var(--text)); stroke-width: 0.3; stroke-dasharray: 0.8 1; opacity: 0.8; }
+.boden-uhr { fill: none; stroke: var(--text); stroke-width: 1.1; stroke-linecap: round; opacity: 0.9; }
+.boden-kern { transform-box: fill-box; transform-origin: center; }
+.boden-wirbel { fill: none; stroke: color-mix(in srgb, var(--text) 80%, var(--f)); stroke-width: 0.55; stroke-linecap: round; opacity: 0.9; }
+.boden-warn-aussen { fill: var(--f); fill-opacity: 0.12; }
+.boden-rand-dick { fill: none; stroke: color-mix(in srgb, var(--f) 80%, var(--text)); stroke-width: 1; }
+.boden-innenring-voll { fill: none; stroke: color-mix(in srgb, var(--f) 50%, var(--text)); stroke-width: 0.35; }
+.boden-zeichen { stroke-width: 0.45; }
+.boden-pfuetze-rand { fill: none; stroke: color-mix(in srgb, var(--f) 40%, var(--akzent)); stroke-width: 0.55; }
+.boden-glanz { fill: color-mix(in srgb, var(--akzent) 60%, var(--text)); opacity: 0.45; }
+.boden-blase { fill: none; stroke: color-mix(in srgb, var(--akzent) 50%, var(--text)); stroke-width: 0.3; }
+.boden-gift-rand { fill: none; stroke: color-mix(in srgb, var(--f) 70%, var(--gelb)); stroke-width: 0.7; stroke-dasharray: 1.6 0.9; }
+.boden-blase-voll { fill: color-mix(in srgb, var(--f) 40%, var(--text)); stroke: var(--bg); stroke-width: 0.2; }
+.boden-schraffur { opacity: 0.75; }
+/* Strahlenkranz des leuchtenden Bodens: aussen am Rand, damit er auch kleine Kreise vom Warndreieck unterscheidet. */
+.boden-strahl { fill: none; stroke: color-mix(in srgb, var(--f) 55%, var(--gelb)); stroke-width: 0.7; stroke-linecap: round; }
+.boden-sonne { fill: color-mix(in srgb, var(--f) 55%, var(--gelb)); stroke: var(--bg); stroke-width: 0.2; }
+.legende-bild .boden-strahl { stroke-width: 0.6; }
+.boden-spieler { fill: var(--text); stroke: var(--bg); stroke-width: 0.35; }
+.legende-bild .boden-glut { stroke-width: 1; }
+.legende-bild .boden-uhr, .legende-bild .boden-rand-dick { stroke-width: 0.7; }
+
+/* ---------- Bewegung ---------- */
+.pfeil-linie { fill: none; stroke: var(--akzent-hell); stroke-width: 0.9; stroke-linecap: round; }
+.pfeil-spitze { fill: var(--akzent-hell); }
+/* Weg eines Gegners: rot und duenner; Teleport: gestrichelt, weil niemand den Weg dazwischen laeuft. */
+.pfeil-linie.pfeil-gegner { stroke: var(--rot); stroke-width: 0.7; }
+.pfeil-spitze.pfeil-gegner { fill: var(--rot); }
+.pfeil-linie.pfeil-teleport { stroke-dasharray: 0.4 1.4; stroke-width: 0.8; }
+/* Rueckstoss: gelb und lang gestrichelt, damit er sich ohne Farbe vom Laufweg (durchgezogen) und Teleport (Punkte) abhebt. */
+.pfeil-linie.pfeil-stoss { stroke: var(--gelb); stroke-width: 0.8; stroke-dasharray: 1.8 0.9; }
+.pfeil-spitze.pfeil-stoss { fill: var(--gelb); }
+/* Lupe der Szene: runder Einschub, am Ort ein gestrichelter Kreis fuer das, was vergroessert ist. */
+.sz-lupe-grund { fill: var(--tief); }
+.sz-lupe-rand { fill: none; stroke: var(--text); stroke-width: 0.8; }
+.sz-lupe-quelle { fill: none; stroke: var(--text); stroke-width: 0.5; stroke-dasharray: 1.4 1; }
+.sz-lupe-text { fill: var(--text); }
+/* Ziel-Fahne: hell mit dunklem Rand (Text auf Grund), lesbar auf jeder Gefahrenfarbe (Abnahme E-I). */
+.ziel-halo { fill: none; stroke: var(--bg); stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; }
+.ziel-strich { fill: none; stroke: var(--text); stroke-width: 0.55; stroke-linejoin: round; stroke-linecap: round; }
+.ziel-fahne { fill: var(--text); }
+
+/* Eigener Saum, damit Gift, Teleport und Ziel ihre Linien behalten. */
+.ort-saum { fill: none; stroke: var(--text); stroke-width: 0.48; stroke-linecap: round; opacity: 0.85; pointer-events: none; }
+.arena-form.geschaetzt { filter: drop-shadow(0 0 0.55px var(--text)); }
+.gift-auge { fill: var(--tief); }
+.gift-zahn { stroke: var(--tief); stroke-width: 0.4; }
+.radial { stroke: var(--text); fill: none; stroke-linejoin: round; stroke-linecap: round; stroke-width: 0.6; }
+:is(.endlinie, .startlinie) { fill: none; stroke: var(--text); stroke-width: 0.36; opacity: 0.85; }
+.wechsel-feld { fill: var(--f); stroke: var(--label); stroke-width: 0.35; }
+.wechsel-feld.f-schwarz { fill: var(--tief); }
+/* Im hellen Thema ist alles darauf dunkel (Ring, Muster, Figuren): eine deckend dunkle Flaeche verschluckte es
+   (Gorseval "Schleim im Wechsel"), darum nur halb deckend, der Boden scheint durch. */
+:root[data-thema="hell"] .wechsel-feld.f-schwarz { fill: color-mix(in srgb, var(--tief) 50%, transparent); }
+.wechsel-muster { opacity: 0.32; }
+.wechsel-ring { fill: none; stroke: var(--text); stroke-width: 1.2; }
+.teil-kugel:has(.radius-waechst) .kugel-kern { fill: var(--tief); }
+.radius-waechst .kugel-feld { fill-opacity: 0.38; }
+.radius-waechst .boden-gift-rand {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 2px;
+  stroke-dasharray: 6px 4px;
+}
+.teil-kreis .boden-rand-dick.f-blau { stroke: color-mix(in srgb, var(--cyan) 65%, var(--bg)); }
+.wechsel-phase:first-child .wechsel-feld { stroke: var(--text-gedaempft); }
+.teil-pfeil .wandert { display: none; }
+
+/* ---------- Beschriftung ---------- */
+.beschriftung text { dominant-baseline: central; font-weight: 600; }
+.arena-text { fill: var(--text); paint-order: stroke; stroke: var(--bg); stroke-width: 0.28em; stroke-linejoin: round; }
+/* Das Schild hinter einem Namen faengt keine Klicks: darunter liegende Marker (Lead-Plan) bleiben greifbar wie vor den Schildern. */
+.namensschild { pointer-events: none; }
+.schild { fill: var(--bg); fill-opacity: 0.86; stroke: var(--border-strong); stroke-width: 0.2; }
+.schild-text { fill: var(--text); }
+.warn-dreieck { fill: var(--gelb); stroke: var(--bg); stroke-width: 0.25; stroke-linejoin: round; }
+.warn-zeichen { fill: none; stroke: var(--bg); stroke-width: 0.5; stroke-linecap: round; }
+.haken { fill: none; stroke: var(--gruen); stroke-width: 0.7; stroke-linecap: round; stroke-linejoin: round; }
+.leitlinie { stroke: var(--text-gedaempft); stroke-width: 0.25; opacity: 0.8; }
+.du-pille { fill: var(--akzent-hell); }
+.du-text { fill: var(--bg); font-weight: 700; }
+.anzahl-pille { fill: var(--bg); fill-opacity: 0.88; stroke: var(--text); stroke-width: 0.25; }
+.anzahl-text { fill: var(--text); font-weight: 700; }
+.nord-kreis { fill: var(--bg); fill-opacity: 0.6; stroke: var(--border-strong); stroke-width: 0.25; }
+.nord-spitze { fill: var(--label); }
+
+/* ---------- Legende (HTML unter der Skizze) ---------- */
+.arena-legende { font-size: 15px; line-height: 1.45; color: var(--text-gedaempft); }
+.arena-legende p { margin: 0 0 6px; }
+.arena-legende ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.arena-legende li { display: flex; align-items: center; gap: 8px; }
+/* Uebersicht ueber der Legende: klein, mit Titel und Wort fuer den Rahmen, nie ueber der Szene. Schrift und
+   Legendenbild erbt sie von der Legende, feste Werte lagen in der Rollen-Ansicht unter deren Mindestmassen. */
+.uebersicht-kasten { margin: 0 0 10px; }
+.uebersicht-kasten figcaption { font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.uebersicht-kasten .arena-uebersicht { display: block; max-width: 100%; height: auto; border-radius: 6px; }
+.arena-legende .uebersicht-rahmen { display: flex; align-items: center; gap: 6px; margin: 4px 0 0; }
+/* Weitere Zeichen hinter einem Knopf; offen stehen nur die wichtigsten Eintraege. */
+.legende-mehr { margin-top: 6px; }
+.legende-mehr summary { cursor: pointer; width: fit-content; color: var(--akzent-hell); font-size: 15px; }
+.legende-mehr summary:focus-visible { outline: 2px solid var(--akzent-hell); outline-offset: 2px; }
+.legende-mehr ul { margin-top: 6px; }
+.legende-bild { flex: none; }
+/* Anzahl-Pille in der Legende: wie in der Skizze (dunkler Grund, heller Rand, fette Zahl); 15 px wie alle Nebentexte
+   der Guide-Seite (sicht.nebentext_min_px). */
+.legende-pille {
+  flex: none; min-width: 34px; padding: 0 7px; border-radius: 999px; border: 1px solid var(--text); background: var(--bg);
+  color: var(--text); font-weight: 700; font-size: 15px; line-height: 20px; text-align: center; white-space: nowrap;
+}
+/* Mehrere Anzahl-Pillen in einem Eintrag (Szenen-Legende); der Player blendet Pillen ohne Teil im Schritt aus. */
+.legende-pillen { flex: none; display: inline-flex; gap: 4px; }
+.legende-pillen > [hidden] { display: none; }
+/* Hilfen der Zeichnung und Zeichen der Karte (Szenen-Legende): kleine Zeilen "Hilfen: ..." und "Karte: ..."
+   unter den Eintraegen der Szene. */
+/* Beide Zeilen in einem Raster: Woerter links in einer gemeinsamen Spalte, Eintraege beginnen gleich weit rechts.
+   Ohne sichtbare Zeile (der Player blendet sie je Schritt aus) faellt das Raster weg. */
+.legende-zeilen {
+  display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 10px; margin-top: 6px;
+  color: var(--text-gedaempft);
+}
+.legende-zeilen:not(:has(> .legende-zeile:not([hidden]))) { display: none; }
+.legende-zeile { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; }
+.legende-zeile[hidden] { display: none; }
+.legende-zeile ul { gap: 4px 12px; min-width: 0; justify-content: flex-start; }
+.legende-zeile-wort { font-weight: 600; }
+.legende-farbe { fill: var(--f); fill-opacity: 0.3; }
+.legende-rand { fill: none; stroke: var(--text-gedaempft); stroke-width: 0.6; }
+
+/* Das Standbild ist der Grundzustand, auch beim Umschalten im laufenden Guide. */
+@property --arena-phase {
+  syntax: "<integer>";
+  initial-value: 0;
+  inherits: true;
+}
+.arena-svg {
+  --dauer: 2.4s;
+  --faktor: 1;
+  --dx: 0px;
+  --dy: 0px;
+  --phasen: 2;
+  --index: 0;
+  --arena-phase: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* In Szenen bewegt nur der Player: kein Pulsen dazu. */
+  body:not(.ruhig) .arena-svg:not(.sz-svg) .gefahr-flaeche { animation: arena-pulsen var(--dauer) ease-in-out infinite; }
+  /* Namen bewegter Objekte liegen in der Text-Ebene, nicht im Objekt; sie laufen im selben Takt mit. */
+  body:not(.ruhig) .arena-svg :is(.beschriftung, .leitlinie).wandert {
+    animation: arena-bewegt var(--dauer) ease-in-out infinite;
+  }
+  body:not(.ruhig) .arena-svg .teil:not(.ohne-animation) {
+    & .laedt { animation: arena-laedt var(--dauer) ease-in infinite; }
+    & .laedt.leert { animation-direction: reverse; }
+    & .radius-waechst { animation: arena-waechst var(--dauer) linear infinite; }
+    & .radius-schrumpft { animation: arena-schrumpft var(--dauer) linear infinite; }
+    & .schematisch { --ende-deckkraft: 0; }
+    & .wandert { display: block; animation: arena-bewegt var(--dauer) ease-in-out infinite; }
+    & :is(.radial, .weg-standbild) { display: none; }
+    & .wechsel { animation: arena-wechsel var(--dauer) steps(var(--phasen)) infinite; }
+    & .wechsel-phase {
+      /* Nur die aktuelle Phase ist sichtbar, auch bei mehr als zwei Phasen. */
+      opacity: calc(1 - max(var(--index) - var(--arena-phase), var(--arena-phase) - var(--index)));
+    }
+    & .wechsel-muster { opacity: 0.1; }
+  }
+}
+/* Gleicher Ablauf, Richtung aus --faktor; eigene Namen je Art. */
+@keyframes arena-waechst {
+  0% { transform: scale(1); }
+  75% { opacity: 1; }
+  100% { transform: scale(var(--faktor)); opacity: var(--ende-deckkraft, 1); }
+}
+@keyframes arena-schrumpft {
+  0% { transform: scale(1); }
+  75% { opacity: 1; }
+  100% { transform: scale(var(--faktor)); opacity: var(--ende-deckkraft, 1); }
+}
+@keyframes arena-wechsel { from { --arena-phase: 0; } to { --arena-phase: var(--phasen); } }
+@keyframes arena-bewegt { to { transform: translate(var(--dx), var(--dy)); } }
+@keyframes arena-laedt { from { transform: scale(0.2); } to { transform: scale(1.67); } }
+@keyframes arena-pulsen { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.7; } }
+
+/* ---------- Guide-Szenen (teile/szene_player.js) ---------- */
+/* Mit Gelaende (teile/gelaende.js) traegt das Bild den Boden; die gezeichnete Flaeche bleibt nur als Klickflaeche. */
+.arena-svg.mit-gelaende [data-ebene="boden"] .boden-flaeche { fill: transparent; }
+.arena-svg.mit-gelaende [data-ebene="boden"] .boden-muster { display: none; }
+.gelaende-grund, .gelaende-gift { pointer-events: none; }
+/* Giftboden zeigt das Giftbild unter der Maske; von der Engine-Form bleibt nur der Rand. */
+.arena-svg.mit-gelaende .sz-gift-maske :is(.boden-gift, .boden-blase-voll, .boden-farbmuster) { display: none; }
+/* Der Player skaliert Flaechen: Linien behalten ihre Breite. */
+.sz-svg [data-szene-innen] * { vector-effect: non-scaling-stroke; }
+
+/* Leuchten unter Boss und "Du": der Blick findet sie auf dem dunklen Gelaende sofort. */
+.leuchten { pointer-events: none; }
+.leuchten-boss-0 { stop-color: var(--rot); stop-opacity: 0.42; }
+.leuchten-boss-1 { stop-color: var(--rot); stop-opacity: 0.14; }
+.leuchten-boss-2 { stop-color: var(--rot); stop-opacity: 0; }
+.leuchten-du-0 { stop-color: var(--akzent-hell); stop-opacity: 0.55; }
+.leuchten-du-1 { stop-color: var(--akzent-hell); stop-opacity: 0.18; }
+.leuchten-du-2 { stop-color: var(--akzent-hell); stop-opacity: 0; }
+/* Symbole mit Nummer leuchten leicht in ihrer Spielfarbe (der Verlauf traegt die Klasse f-<name>). */
+.leuchten-farbe-0 { stop-color: var(--f); stop-opacity: 0.5; }
+.leuchten-farbe-1 { stop-color: var(--f); stop-opacity: 0.16; }
+.leuchten-farbe-2 { stop-color: var(--f); stop-opacity: 0; }
+
+/* Nummer eines Symbols: klein auf ihm, gross als runde Marke mit Ring in seiner Farbe (wie Stationen einer Route). */
+.abzeichen-klein, .abzeichen-zahl {
+  fill: var(--text); font-weight: 700; text-anchor: middle; dominant-baseline: central; pointer-events: none;
+  paint-order: stroke; stroke: var(--bg); stroke-linejoin: round;
+}
+.abzeichen-klein { stroke-width: 0.3em; }
+.abzeichen-zahl { stroke-width: 0; }
+.abzeichen { fill: var(--tief); stroke: var(--f); stroke-width: 0.55; }
+/* Ziel des Beispielwegs (szene_player.js): Ring um das Symbol, das Nebenobjekt voll sichtbar. */
+/* Kraeftig genug, dass das Ziel (Pilz, Siegel) schon beim Hinlaufen auffaellt: hell, breit, mit dunkler Kante darunter. */
+.ziel-ring { display: none; fill: none; stroke: var(--akzent-hell); stroke-width: 1.1; stroke-dasharray: 1.8 0.7; }
+.ziel-ring-grund { display: none; fill: none; stroke: var(--bg); stroke-width: 1.9; opacity: 0.7; }
+.sz-ziel .ziel-ring-grund { display: inline; }
+.sz-ziel .ziel-ring { display: inline; }
+.teil.sz-ziel { opacity: 1; }
+
+/* Giftpilz in der Szene mit heller Kontur: bei Rot-Gruen-Schwaeche war er grau auf grauem Boden. */
+.sz-svg .symbol-farbe.f-rot { stroke: var(--text); stroke-width: 0.5; paint-order: stroke; }
+
+/* Schnittkante (arena_grund.js): die Karte laeuft dort zur Buehne hin aus, statt an einer Wand zu enden. */
+.ausblenden { pointer-events: none; }
+.ausblenden-0 { stop-color: var(--tief); stop-opacity: 0; }
+.ausblenden-1 { stop-color: var(--tief); stop-opacity: 1; }
+
+/* Wegvorschau: gestrichelter Beispielweg mit Spitzen in festem Abstand (wie die Vorlage). */
+.weg-vorschau-linie { stroke: var(--text); stroke-width: 0.5; stroke-dasharray: 1.4 1.1; opacity: 0.85; }
+.weg-vorschau-spitze { fill: var(--text); opacity: 0.9; }

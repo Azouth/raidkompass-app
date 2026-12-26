@@ -1,0 +1,268 @@
+{
+ "id": "mesmer-chronomancer-staff",
+ "klasse": "Mesmer",
+ "spezialisierung": "Chronomancer",
+ "anzeige_name": "Staff Chronomancer",
+ "rolle": "condi_dps",
+ "nur_bosse": [],
+ "einsteiger": false,
+ "empfohlen": false,
+ "schwierigkeit": 1,
+ "leicht": "einfache_rotation",
+ "chatcode": "[&DQcBJRg9KDojDwAAgwEAAIEBAABrAQAA7RIAAAAAAAAAAAAAAAAAAAAAAAABWQAA]",
+ "build": {
+  "spez": [
+   {
+    "id": 1,
+    "wahl": [
+     1,
+     1,
+     2
+    ],
+    "traits": [
+     701,
+     1889,
+     1950
+    ]
+   },
+   {
+    "id": 24,
+    "wahl": [
+     1,
+     3,
+     3
+    ],
+    "traits": [
+     721,
+     1690,
+     753
+    ]
+   },
+   {
+    "id": 40,
+    "wahl": [
+     2,
+     2,
+     3
+    ],
+    "traits": [
+     1995,
+     1913,
+     1890
+    ]
+   }
+  ],
+  "heal": 21750,
+  "utilities": [
+   10234,
+   10232,
+   10202
+  ],
+  "elite": 29519,
+  "legenden": [],
+  "tiere": [],
+  "waffen": [
+   {
+    "satz": 1,
+    "haupt": "Staff",
+    "neben": null
+   }
+  ]
+ },
+ "pflicht": {
+  "traits": [],
+  "skills": [],
+  "waffen": []
+ },
+ "alternativen": {},
+ "ausruestung": {
+  "werte": [
+   {
+    "plaetze": [
+     "Helm",
+     "Shoulders",
+     "Coat",
+     "Gloves",
+     "Leggings",
+     "Boots",
+     "Backpack",
+     "Amulet",
+     "Accessory1",
+     "Accessory2",
+     "Ring1",
+     "Ring2",
+     "WeaponA1",
+     "WeaponA2",
+     "WeaponB1",
+     "WeaponB2"
+    ],
+    "erlaubt": [
+     1268
+    ]
+   }
+  ],
+  "rune": [
+   67339
+  ],
+  "sigille": [
+   {
+    "satz": 1,
+    "erlaubt": [
+     24583,
+     44944
+    ]
+   }
+  ],
+  "relikt": [
+   100153
+  ],
+  "infusionen": [
+   39619
+  ],
+  "essen": [
+   86997
+  ],
+  "verbrauch": [
+   48917
+  ]
+ },
+ "anzeige": {
+  "item:100153": {
+   "name": "Relikt des Fraktals",
+   "icon": "https://render.guildwars2.com/file/B2D409644147BF18935A95A52505ABCB9EECE142/3122351.png"
+  },
+  "item:24583": {
+   "name": "Überlegenes Sigill der Dämonen",
+   "icon": "https://render.guildwars2.com/file/52D5D9FE5E0B9091415092A9E21DE830010D2E0E/220674.png"
+  },
+  "item:39619": {
+   "name": "Unheilvolle +5 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/110F6F3CCE9129BEA23E0D44754630BCECC90838/511850.png"
+  },
+  "item:44944": {
+   "name": "Überlegenes Sigill der Explosion",
+   "icon": "https://render.guildwars2.com/file/7ABFCEDF80329157F734FD56B293765D9B940FAD/619703.png"
+  },
+  "item:48917": {
+   "name": "Toxischer Abstimmkristall",
+   "icon": "https://render.guildwars2.com/file/CAE216F71766AD4407ECD8C70894792DE41B0366/665781.png"
+  },
+  "item:67339": {
+   "name": "Überlegene Rune des Fallenstellers",
+   "icon": "https://render.guildwars2.com/file/4A322301EDD61898193B9B94A0A6A1F1DC06BF24/866844.png"
+  },
+  "item:86997": {
+   "name": "Teller mit Rinder-Rendang",
+   "icon": "https://render.guildwars2.com/file/ED54F2CA2B6AEAE258C90A20BB213E60956CDD13/1947191.png"
+  },
+  "skill:10202": {
+   "name": "Spiegelbilder",
+   "icon": "https://render.guildwars2.com/file/AC1FF1F0953751DEF53E5C4A079A80F84239D05C/103736.png"
+  },
+  "skill:10232": {
+   "name": "Siegel der Dominanz",
+   "icon": "https://render.guildwars2.com/file/CE55909D170BF3E2C9F9A22C559CDF43D1726CEC/103612.png"
+  },
+  "skill:10234": {
+   "name": "Siegel der Mitternacht",
+   "icon": "https://render.guildwars2.com/file/6F03529059F71F0CCEC9046F1932619ECB245EC4/57900.png"
+  },
+  "skill:21750": {
+   "name": "Siegel des Äthers",
+   "icon": "https://render.guildwars2.com/file/EE5271572B2B10FBCE95097ECD54775832E8B9EF/699528.png"
+  },
+  "skill:29519": {
+   "name": "Siegel der Demut",
+   "icon": "https://render.guildwars2.com/file/A8B2B2403BF7A920040EB6E0E534920DA8D27B32/1012893.png"
+  },
+  "spez:1": {
+   "name": "Zweikampf",
+   "icon": "https://render.guildwars2.com/file/43C5400906A104C60F30DFE0A145D1E767353573/1012003.png"
+  },
+  "spez:24": {
+   "name": "Illusionen",
+   "icon": "https://render.guildwars2.com/file/A6D57C63D9EFB3FE75C9DAF8CBE603D8F45A635F/1012005.png"
+  },
+  "spez:40": {
+   "name": "Chronomant",
+   "icon": "https://render.guildwars2.com/file/D9C960059A69F4DB6604DAD6AF06D0F940E76754/1012001.png"
+  },
+  "trait:1690": {
+   "name": "Zermalmt die Desillusionierten",
+   "icon": "https://render.guildwars2.com/file/DBC6799E4A18BA9B9ABE280DAE35362DA9DAE00E/1012515.png"
+  },
+  "trait:1889": {
+   "name": "Blendende Auflösung",
+   "icon": "https://render.guildwars2.com/file/FE37FD6AB5F9F1AF63B89924E0DEF0904757524C/1012501.png"
+  },
+  "trait:1890": {
+   "name": "Chrono-Trugbild",
+   "icon": "https://render.guildwars2.com/file/120E2199010315D0C1FACA9BBFB5DF9E5E47027F/1012481.png"
+  },
+  "trait:1913": {
+   "name": "Illusionäre Umkehr",
+   "icon": "https://render.guildwars2.com/file/4B684BD7490D52689D9CF02D205CB03811D7BA06/1012477.png"
+  },
+  "trait:1950": {
+   "name": "Unbeholfenheit",
+   "icon": "https://render.guildwars2.com/file/0214C11C1C217134B2565C5201C70E9A653B2C06/1012516.png"
+  },
+  "trait:1995": {
+   "name": "Die Zeit holt auf",
+   "icon": "https://render.guildwars2.com/file/3836E04A5BF0E8CCB815A8C1627904AB0CE5EE6A/1012474.png"
+  },
+  "trait:701": {
+   "name": "Trügerische Wut",
+   "icon": "https://render.guildwars2.com/file/705378A42A30BE9912BE7D0910057C00CD1CDDF2/1012498.png"
+  },
+  "trait:721": {
+   "name": "Sturm Zerschmettern",
+   "icon": "https://render.guildwars2.com/file/D5969DA633174AC5F52AB700F937A524E6E95DDE/1012513.png"
+  },
+  "trait:753": {
+   "name": "Boshafte Hexerei",
+   "icon": "https://render.guildwars2.com/file/E1EFE39620B9A00D140A5C493ABB3180E2B2B511/1012518.png"
+  },
+  "werte:1268": {
+   "name": "Viperhafter",
+   "attribute": [
+    "Power",
+    "Precision",
+    "ConditionDamage",
+    "ConditionDuration"
+   ]
+  }
+ },
+ "texte": {
+  "kurz": "Du machst Condi-Schaden nur mit dem Stab und lässt Klone zerplatzen.",
+  "so_spielst_du": [
+   "Setz Waffenfertigkeit 3 ein, wirk Siegel des Äthers und setz gleich noch mal 3 ein.",
+   "Drück F2, sobald du drei Klone hast.",
+   "Hol dir mit Spiegelbilder neue Klone und nutz dazu F1.",
+   "Die Waffe musst du nie wechseln.",
+   "Die genaue Reihenfolge siehst du im Video."
+  ],
+  "ueben": "Spiel die Abfolge aus dem Video am Golem erst langsam nach. Vergleich danach deinen DPS mit dem letzten Mal."
+ },
+ "links": {
+  "rotation": "https://www.youtube.com/watch?v=HlH-LiurDxo",
+  "weitere": [
+   "https://en.gw2skills.net/editor/?PiwAYtrlVwSYIMP2IWKX9NdA-DSJYmRN/Z0lKoDpgCPGEkgYP8W49sCA-e"
+  ]
+ },
+ "quelle": {
+  "art": "video",
+  "ersteller": "MrMystic",
+  "url": "https://www.youtube.com/watch?v=HlH-LiurDxo",
+  "abgerufen": "2026-12-23",
+  "stand_quelle": "Video vom 2026-08-13, Build-Link der Videobeschreibung",
+  "lizenz": null
+ },
+ "balance_stand": "2026-07-15",
+ "pruefung": {
+  "datum": "2026-12-23",
+  "status": "quelle_alt",
+  "faktencheck": "faktencheck-builds-li.md#mesmer-chronomancer-staff"
+ },
+ "richtwert": null
+}

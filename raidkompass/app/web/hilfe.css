@@ -1,0 +1,137 @@
+/* Hilfe-Knopf, Leiste der Hilfesitzung, Angebots-Dialog, Meldungen, Tickets und Spiegelansicht (Schritt 18).
+   Farben und Abstaende nur ueber die Variablen aus theme.css. */
+
+/* Kopfknopf "Hilfe holen" mit Zahl neuer Antworten */
+.kopf-hilfe { font-size: 14px; padding: 6px 14px; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.kopf-zahl {
+  /* Wie der Akzent-Knopf: weisse Zahl auf dem dunklen Knopfverlauf (auf --akzent nur 3,1:1 im dunklen Glas). */
+  min-width: 22px; padding: 1px 7px; border-radius: 11px; background: var(--verlauf-knopf, var(--akzent)); color: #fff;
+  font-size: 14px; font-weight: 600; text-align: center;
+}
+
+.kopf-hilfe.aktiv { border-color: var(--akzent); background: var(--akzent-flaeche); color: var(--text); }
+
+/* Leiste und Meldungen ueber der App: eigene Sitzung, Anfrage, Angebot (schieben die App nach unten, verdecken nichts) */
+body.mit-hilfe-leiste { display: flex; flex-direction: column; height: 100vh; }
+body.mit-hilfe-leiste .huelle { height: auto; flex: 1 1 auto; min-height: 0; }
+.hilfe-leiste { flex: 0 0 auto; background: var(--panel); border-bottom: 1px solid var(--akzent); }
+.hilfe-leiste[hidden] { display: none; }
+.hilfe-zeile { display: flex; align-items: center; gap: 12px; padding: 8px 20px; font-size: 15px; color: var(--text); }
+.hilfe-zeile + .hilfe-zeile { border-top: 1px solid var(--border); }
+.hilfe-zeile .knoepfe { margin-left: auto; display: flex; gap: 10px; }
+.hilfe-zeile .knopf { padding: 6px 14px; font-size: 14px; }
+.hilfe-text { overflow-wrap: anywhere; }
+.hilfe-punkt { width: 10px; height: 10px; border-radius: 50%; background: var(--gelb); flex-shrink: 0; }
+.hilfe-zeile.aktiv .hilfe-punkt { background: var(--gruen); box-shadow: 0 0 0 4px var(--gruen-bg); }
+.hilfe-zeile.anfrage .hilfe-punkt { background: var(--rot); }
+/* "x Hilfe beenden": gross, roter Rand, mit Zeichen (nie suchen muessen) */
+.hilfe-zeile .knopf.hilfe-beenden, .knopf.hilfe-beenden {
+  border: 2px solid var(--rot); color: var(--text); font-weight: 600; padding: 8px 18px; font-size: 15px;
+  white-space: nowrap; flex-shrink: 0;
+}
+.knopf.hilfe-beenden:hover { background: var(--rot-bg); }
+.knopf.hilfe-beenden .zeichen { color: var(--rot); font-weight: 700; }
+
+/* Angebot des Admins: Dialog in der Mitte */
+.hilfe-dialog {
+  position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px;
+  background: rgba(8, 6, 14, 0.7);
+}
+.hilfe-dialog-karte {
+  width: min(520px, 100%); background: var(--panel); border: 1px solid var(--border-strong);
+  border-radius: var(--radius); padding: 26px 28px; color: var(--text); font-size: 15px; line-height: 1.55;
+}
+.hilfe-dialog-karte h2 { margin: 0 0 10px; font-size: 20px; }
+.hilfe-dialog-karte .knoepfe { display: flex; gap: 12px; margin-top: 18px; }
+
+/* Meldungen oben unter der Leiste, im Fluss (Antwort, Nachricht und Hinweis des Admins, Ende der Sitzung) */
+.hilfe-meldungen { flex: 0 0 auto; display: flex; flex-direction: column; }
+.hilfe-meldungen:empty { display: none; }
+.hilfe-meldung {
+  display: flex; align-items: center; gap: 12px; padding: 8px 20px; background: var(--panel-hoch, var(--panel));
+  border-bottom: 1px solid var(--border); border-left: 4px solid var(--akzent); color: var(--text); font-size: 15px;
+}
+.hilfe-meldung.nachricht { border-left-color: var(--gruen); }
+/* Wichtige Meldung (beschaedigte Daten beim Start): liegt auch ueber Anmeldung und Einfuehrung */
+.hilfe-meldung.dringend { position: relative; z-index: 55; border-left-color: var(--gelb); }
+.hilfe-meldung p { margin: 0; flex: 1 1 auto; overflow-wrap: anywhere; white-space: pre-wrap; }
+.hilfe-meldung .knoepfe { display: flex; gap: 8px; flex-shrink: 0; }
+.hilfe-meldung .knopf { padding: 5px 12px; font-size: 14px; }
+
+/* Hervorheben: Leuchtrahmen, ohne Pulsieren bei reduzierter Bewegung */
+.hilfe-leuchten {
+  outline: 3px solid var(--gelb); outline-offset: 3px; background-color: var(--gelb-bg);
+  animation: hilfe-puls 1.2s ease-in-out infinite;
+}
+@keyframes hilfe-puls { 50% { outline-color: transparent; } }
+body.ruhig .hilfe-leuchten { animation: none; }
+/* Beim Mitglied bleibt der Hinweis, bis er weggeklickt wird: Zeichen und Wort statt nur Farbe */
+.hilfe-marke {
+  display: inline-flex; align-items: center; gap: 4px; margin: 0 8px 4px 0; padding: 2px 10px; border-radius: 11px;
+  background: var(--gelb); color: var(--auf-akzent); font-size: 14px; font-weight: 700; white-space: nowrap;
+}
+.hilfe-marke .zeichen { font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .hilfe-leuchten { animation: none; } }
+
+/* Formular und Tickets */
+.hilfe-feld {
+  width: 100%; box-sizing: border-box; background: var(--input); color: var(--text); border: 1px solid var(--border);
+  border-radius: var(--radius-klein); padding: 10px 12px; font: inherit; font-size: 15px; resize: vertical;
+}
+.hilfe-feld:focus { outline: none; border-color: var(--akzent); }
+.hilfe-feld::placeholder { color: var(--text-gedaempft); opacity: 1; }
+.hilfe-zaehler { display: block; text-align: right; margin-top: 4px; }
+.hilfe-kontext { margin: 12px 0 6px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-klein); }
+.hilfe-kontext p { margin: 0 0 6px; }
+.hilfe-kontext-liste { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6; }
+.hilfe-kontext .zugang-haken, .karte > .zugang-haken { margin: 4px 0; }
+.ticket-liste { display: flex; flex-direction: column; gap: 8px; }
+.ticket-zeile {
+  display: flex; flex-direction: column; gap: 4px; text-align: left; width: 100%; padding: 10px 12px; cursor: pointer;
+  background: var(--input); border: 1px solid var(--border); border-radius: var(--radius-klein); color: var(--text); font: inherit;
+}
+.ticket-zeile:hover { border-color: var(--akzent); }
+.ticket-zeile:focus-visible { outline: 2px solid var(--akzent-hell); outline-offset: 2px; }
+.ticket-kopf { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ticket-kopf .klein { margin-left: auto; }
+.ticket-vorschau { color: var(--text-gedaempft); font-size: 14px; overflow-wrap: anywhere; }
+.hilfe-live-stand { margin: 0 0 10px; padding: 8px 12px; border-left: 3px solid var(--gelb); color: var(--text); font-size: 15px; }
+.ticket-verlauf { display: flex; flex-direction: column; gap: 10px; margin: 8px 0 16px; }
+.ticket-nachricht { max-width: 80%; padding: 10px 14px; border-radius: var(--radius-klein); background: var(--input); border: 1px solid var(--border); }
+.ticket-nachricht.team { align-self: flex-end; border-color: var(--akzent-rand); }
+.ticket-text { margin: 6px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); font-size: 15px; }
+.ticket-text.grau { color: var(--text-gedaempft); font-style: italic; }
+/* "Melden" an fremden Nachrichten einer Frage an die Raid-Leads: leise, rechts neben der Zeit */
+.ticket-melden { font-size: 13px; }
+
+/* Spiegelansicht: Rahmen zeigt, dass es die Ansicht des Mitglieds ist; Klicks werden zu Hinweisen */
+.spiegel-rahmen {
+  margin-top: 14px; padding: 14px; border: 2px dashed var(--akzent); border-radius: var(--radius); cursor: crosshair;
+}
+.spiegel-rahmen .anim { opacity: 1; animation: none; }
+/* Streifen ueber dem Spiegel: wessen Ansicht das ist ("du" meint hier das Mitglied) */
+.spiegel-streifen {
+  margin: 14px 0 0; padding: 10px 14px; border-radius: var(--radius-klein); background: var(--akzent);
+  color: var(--auf-akzent); font-size: 15px; font-weight: 600;
+}
+/* Status eines Tickets: der aktuelle ist gefuellt und traegt einen Haken */
+.knopf.status-jetzt { background: var(--akzent); border-color: var(--akzent); color: var(--auf-akzent); }
+.knopf.status-jetzt:disabled { border-style: solid; color: var(--auf-akzent); }
+.steuerleiste .hilfe-feld { flex: 1 1 260px; width: auto; height: 50px; }
+.hilfe-dialog-fehler:not(:empty) { margin: 0 0 12px; padding: 8px 12px; border-left: 3px solid var(--rot); color: var(--text); }
+
+/* Platz des Hilfe-Knopfs im Leitstand: nimmt keinen eigenen Raum ein, der Knopf steht im Fluss der Zeile. */
+.hilfe-platz { display: contents; }
+
+/* "Wo hakt es?": Auswahl ueber dem Textfeld, gleicher Rahmen wie das Textfeld */
+.hilfe-bereich-zeile { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 12px; }
+.hilfe-bereich-zeile .label { margin: 0; }
+.hilfe-bereich {
+  min-width: 220px; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-klein);
+  background: var(--input); color: var(--text); font: inherit; font-size: 15px;
+}
+.hilfe-bereich:focus { outline: none; border-color: var(--akzent); }
+
+/* Spiegel: Zusammenfassung (Einstellungen, Einfuehrung, Konto) und Ort-Zeile */
+.spiegel-zeile { margin: 4px 0; }
+.spiegel-ort { font-size: 1.05rem; }

@@ -1,0 +1,6877 @@
+{
+ "stand": 21,
+ "slug": "sabetha",
+ "trigger_ids": [
+  15375
+ ],
+ "nr": 3,
+ "sicherheit": "entwurf",
+ "einleitung": "Du kämpfst auf einer Plattform gegen Sabetha und ihre Bomben. Zwei Spieler fliegen immer wieder zu den Kanonen.",
+ "pruefung": {
+  "mess": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "sicht": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "fakten": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  }
+ },
+ "spielbuild": {
+  "build": 211544,
+  "datum": "2026-12-10",
+  "quelle": "L2",
+  "hinweis": "Kanonen und Sabethas Orte aus dem Top-Log; Gruppenorte aus 10 eigenen Logs der Spielstände 200764 bis 209026."
+ },
+ "quellen": {
+  "Q1": {
+   "titel": "Hardstuck: Sabetha the Saboteur",
+   "url": "https://hardstuck.gg/gw2/guides/w1-spirit-vale/sabetha-the-saboteur",
+   "abruf": "2026-12-13"
+  },
+  "Q2": {
+   "titel": "GuildJen: Spirit Vale (Wing 1) Raid Guide",
+   "url": "https://guildjen.com/spirit-vale-wing-1-raid-guide/",
+   "datum": "2026-04-12",
+   "abruf": "2026-12-13"
+  },
+  "Q3": {
+   "titel": "Snow Crows: Sabetha",
+   "url": "https://snowcrows.com/guides/raids/spirit-vale/sabetha",
+   "datum": "2024-01-10",
+   "abruf": "2026-12-13"
+  },
+  "Q4": {
+   "titel": "Elite Insights: Sabetha.cs (Plattform, Radien)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidWings/W1/Bosses/Sabetha.cs",
+   "abruf": "2026-12-12"
+  },
+  "Q5": {
+   "titel": "Guild Wars 2 Wiki: Sabetha the Saboteur",
+   "url": "https://wiki.guildwars2.com/wiki/Sabetha_the_Saboteur",
+   "abruf": "2026-12-12"
+  },
+  "Q6": {
+   "titel": "ArenaNet: Encounter Design (Sabetha, 2016)",
+   "url": "https://www.guildwars2.com/en/news/encounter-design-killing-players-in-fun-and-interesting-ways/",
+   "datum": "2016-03-03",
+   "abruf": "2026-12-13"
+  },
+  "Q7": {
+   "titel": "dps.report: Sabetha-Log, Orte der Kanonen",
+   "url": "https://dps.report (Log ohne Link)",
+   "datum": "2026-12-10",
+   "abruf": "2026-12-12"
+  },
+  "Q8": {
+   "titel": "UnboundJoy: Sabetha - How to Do Cannons (Video)",
+   "url": "https://www.youtube.com/watch?v=Vb2-AtEhMHU",
+   "datum": "2024-06-27",
+   "abruf": "2026-12-13"
+  },
+  "L1": {
+   "titel": "Messung Sabetha Normal: 10 eigene Logs, 1 Top-Log (Median)",
+   "log": "guide-messung/sabetha.json",
+   "modus": "normal",
+   "abruf": "2026-12-13"
+  },
+  "L2": {
+   "titel": "Top-Log Normal (4:00), nach Top-Gruppen gemessen",
+   "log": "dps.report (Log ohne Link)",
+   "modus": "normal",
+   "datum": "2026-12-10",
+   "abruf": "2026-12-13"
+  },
+  "Q9": {
+   "titel": "Elite Insights: Kartenbild Sabetha (nur Lage abgelesen)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/ParserHelpers/Images/LogImages.cs",
+   "abruf": "2026-12-17"
+  },
+  "Q10": {
+   "titel": "Guild Wars 2 Wiki: Kernan",
+   "url": "https://wiki.guildwars2.com/wiki/Kernan",
+   "abruf": "2026-12-18"
+  },
+  "L3": {
+   "titel": "Messung Springer: 56 Kanonen-Sprünge in 11 Logs",
+   "log": "guide-messung/sabetha-springer.json",
+   "modus": "normal",
+   "abruf": "2026-12-20"
+  },
+  "Q11": {
+   "titel": "Guild Wars 2 Wiki: Spirit Vale, Abschnitt Sabetha",
+   "url": "https://wiki.guildwars2.com/wiki/Spirit_Vale",
+   "abruf": "2026-12-19"
+  },
+  "L4": {
+   "titel": "Messung Szenen: 26 Top-Replays von dps.report",
+   "log": "guide-messung/sabetha-szenen.json",
+   "modus": "normal",
+   "abruf": "2026-12-20"
+  }
+ },
+ "begriffe": [
+  {
+   "wort": "Kanone",
+   "erklaerung": "Steht außen und beschießt die Plattform der Gruppe. Wo orange Kreise erscheinen, schlägt es ein. Treffer senken das Plattform-Leben. Ein Springer zerstört die Kanone."
+  },
+  {
+   "wort": "Launch Pad",
+   "erklaerung": "Eine runde Steinscheibe am Plattformrand. Wer dort von einer Sapper Bomb getroffen wird, fliegt zur Kanone."
+  },
+  {
+   "wort": "Springer",
+   "erklaerung": "Spieler, die zu den Kanonen fliegen und sie zerstören. Meist zwei, die sich abwechseln."
+  },
+  {
+   "wort": "Sapper Bomb",
+   "erklaerung": "Ein grüner Kreis, der 5 Sekunden um einen Spieler wächst (deutsch: Pionierbombe). Mit der Sonderaktion wirft der Träger die Bombe auf das Launch Pad, dort schleudert sie den Springer zur Kanone."
+  },
+  {
+   "wort": "Sonderaktion",
+   "erklaerung": "Eine eigene Taste für Kampf-Aktionen (Special Action Key), zum Beispiel Bombe werfen."
+  },
+  {
+   "wort": "Zeitbombe",
+   "erklaerung": "Ein oranger Kreis, der 3 Sekunden um einen Spieler wächst und dann explodiert. Wer mit drinsteht, wird umgeworfen. Trägst du ihn, lauf aus der Gruppe."
+  },
+  {
+   "wort": "schwere Bomben",
+   "erklaerung": "Bomben, die auf der Plattform liegen bleiben. Tritt sie von der Plattform, sonst sinkt das Plattform-Leben."
+  },
+  {
+   "wort": "Flammenwand",
+   "erklaerung": "Erst zeigt die Ankündigung, ein oranger Streifen, wo sie entsteht. Dann geht die rote Wand von Sabetha aus und dreht sich einmal gegen den Uhrzeigersinn um sie. Wer sie berührt, stirbt fast immer."
+  },
+  {
+   "wort": "Flak",
+   "erklaerung": "Sabethas Schüsse auf den Flak-Kiter: Sie lassen rotes Flak-Feuer am Boden liegen."
+  },
+  {
+   "wort": "Flak-Kiter",
+   "erklaerung": "Ein Spieler mit Abstand zur Gruppe, auf den Sabethas Flak-Schüsse gehen."
+  },
+  {
+   "wort": "Champion",
+   "erklaerung": "Kernan, Knuckles und Karde: Helfer von Sabetha, die bei 75, 50 und 25 % an ihrer Stelle kämpfen."
+  },
+  {
+   "wort": "CC",
+   "erklaerung": "Crowd Control: Fähigkeiten wie Betäuben, Wegstoßen oder Umwerfen. Sie leeren die Breakbar."
+  },
+  {
+   "wort": "Kernan",
+   "erklaerung": "Champion bei 75 %: schießt drei Kegel aus Kugeln nacheinander in eine Richtung, jeder stärker und breiter. Tritt zur Seite."
+  },
+  {
+   "wort": "Knuckles",
+   "erklaerung": "Champion bei 50 %: lädt alle 30 Sekunden einen Hammerschlag auf. Brich seine Breakbar, sonst wirft er alle hoch und nach außen."
+  },
+  {
+   "wort": "Karde",
+   "erklaerung": "Champion bei 25 %: Flammenwerfer auf einen Spieler und Flammentürme in der Arena. Nimmt mehr Zustandsschaden."
+  },
+  {
+   "wort": "Kiter",
+   "erklaerung": "Ein Spieler, der Angriffe oder Gegner von der Gruppe weglockt."
+  },
+  {
+   "wort": "Gruppe an Sabetha",
+   "erklaerung": "Die Spieler, die dicht an Sabetha stehen, Schaden machen oder heilen."
+  },
+  {
+   "wort": "Breakbar",
+   "erklaerung": "Leiste unter dem Lebensbalken. Leert ihr sie mit CC, ist der Gegner kurz wehrlos."
+  },
+  {"wort": "Plattform-Leben", "erklaerung": "Die Plattform hat eine eigene Lebensleiste. Kanonen und schwere Bomben senken sie. Fällt sie auf 0, stürzt die Plattform ab und der Kampf ist verloren."}
+ ],
+ "arena": {
+  "gelaende": {
+   "art": "prozedural",
+   "stil": "festung",
+               "umgebung": "abgrund"
+  },
+  "rechteck": [
+   -8250,
+   200,
+   -1900,
+   6500
+  ],
+  "drehung": 0,
+  "r": 3000,
+  "r_quelle": "Q7",
+  "legende": "Norden ist oben, ihr kommt oben rechts über die Brücke. Sabetha steht in der Mitte der achteckigen Plattform. Die vier Kanonen stehen außen, die Zahlen nennen die Reihenfolge.",
+  "formen": [
+   {
+    "material": "stein",
+    "art": "vieleck",
+    "punkte": [
+     {
+      "winkel": 16,
+      "anteil": 0.4
+     },
+     {
+      "winkel": 61,
+      "anteil": 0.4
+     },
+     {
+      "winkel": 106,
+      "anteil": 0.4
+     },
+     {
+      "winkel": 151,
+      "anteil": 0.4
+     },
+     {
+      "winkel": 196,
+      "anteil": 0.4
+     },
+     {
+      "winkel": 241,
+      "anteil": 0.4
+     },
+     {
+      "winkel": 286,
+      "anteil": 0.4
+     },
+     {
+      "winkel": 331,
+      "anteil": 0.4
+     }
+    ],
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "abgrund",
+    "quelle": "Q9",
+    "rand_material": "holz"
+   },
+   {
+    "material": "holz",
+    "art": "weg",
+    "legende": "Brücke",
+    "punkte": [
+     {
+      "winkel": 37,
+      "anteil": 0.37
+     },
+     {
+      "winkel": 43,
+      "anteil": 0.66
+     }
+    ],
+    "breite": 260,
+    "ebene": "boden",
+    "rand": "abgrund",
+    "quelle": "Q9"
+   },
+   {
+    "material": "stein",
+    "art": "kreis",
+    "mitte": "plattform_unten",
+    "r": 333,
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "abgrund",
+    "quelle": "Q9"
+   },
+   {
+    "material": "stein",
+    "art": "kreis",
+    "mitte": "plattform_links",
+    "r": 333,
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "abgrund",
+    "quelle": "Q9"
+   },
+   {
+    "material": "stein",
+    "art": "kreis",
+    "mitte": "plattform_oben",
+    "r": 333,
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "abgrund",
+    "quelle": "Q9"
+   },
+   {
+    "material": "stein",
+    "art": "kreis",
+    "mitte": "plattform_rechts",
+    "r": 333,
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "abgrund",
+    "quelle": "Q9"
+   }
+  ],
+  "objekte": [
+   {
+    "legende": "Kanone",
+    "art": "objekt",
+    "symbol": "kanone",
+    "farbe": "grau",
+    "ort": "kanone_unten",
+    "text": "Kanone 1, 5, 9",
+    "rang": "neben",
+    "nummer": "1"
+   },
+   {
+    "legende": "Kanone",
+    "art": "objekt",
+    "symbol": "kanone",
+    "farbe": "grau",
+    "ort": "kanone_links",
+    "text": "Kanone 2, 7, 10",
+    "rang": "neben",
+    "nummer": "2"
+   },
+   {
+    "legende": "Kanone",
+    "art": "objekt",
+    "symbol": "kanone",
+    "farbe": "grau",
+    "ort": "kanone_oben",
+    "text": "Kanone 3, 6, 11",
+    "rang": "neben",
+    "nummer": "3"
+   },
+   {
+    "legende": "Kanone",
+    "art": "objekt",
+    "symbol": "kanone",
+    "farbe": "grau",
+    "ort": "kanone_rechts",
+    "text": "Kanone 4, 8, 12",
+    "rang": "neben",
+    "nummer": "4"
+   },
+   {
+    "art": "marker",
+    "zeichen": "pfeil",
+    "ort": "platte_unten",
+    "rang": "neben"
+   },
+   {
+    "art": "marker",
+    "zeichen": "kreis",
+    "ort": "platte_links",
+    "rang": "neben"
+   },
+   {
+    "art": "marker",
+    "zeichen": "herz",
+    "ort": "platte_oben",
+    "rang": "neben"
+   },
+   {
+    "art": "marker",
+    "zeichen": "quadrat",
+    "ort": "platte_rechts",
+    "rang": "neben"
+   }
+  ],
+  "orte": {
+   "hammer_rand": {"winkel": 312, "anteil": 0.37, "quelle": "Q11", "beispiel": true},
+   "bombe_rand": {
+    "winkel": 107,
+    "anteil": 0.38,
+    "quelle": "Q11",
+    "beispiel": true
+   },
+   "mitte": {
+    "x": -5078,
+    "y": 3357,
+    "quelle": "L1",
+    "messung": "normal/alle/boss_start/Sabetha the Saboteur"
+   },
+   "kanone_unten": {
+    "x": -5284,
+    "y": 356,
+    "quelle": "L4",
+    "messung": "normal/kanonen/akteur/unten/ort"
+   },
+   "platte_unten": {
+    "x": -5230,
+    "y": 2240,
+    "quelle": "L4",
+    "messung": "normal/sprungplatten/punkte/unten"
+   },
+   "kanone_links": {
+    "x": -8085,
+    "y": 3518,
+    "quelle": "L4",
+    "messung": "normal/kanonen/akteur/links/ort"
+   },
+   "platte_links": {
+    "x": -6190,
+    "y": 3420,
+    "quelle": "L4",
+    "messung": "normal/sprungplatten/punkte/links"
+   },
+   "kanone_oben": {
+    "x": -4924,
+    "y": 6279,
+    "quelle": "L4",
+    "messung": "normal/kanonen/akteur/oben/ort"
+   },
+   "platte_oben": {
+    "x": -4990,
+    "y": 4370,
+    "quelle": "L4",
+    "messung": "normal/sprungplatten/punkte/oben"
+   },
+   "kanone_rechts": {
+    "x": -2065,
+    "y": 3101,
+    "quelle": "L4",
+    "messung": "normal/kanonen/akteur/rechts/ort"
+   },
+   "platte_rechts": {
+    "x": -4035,
+    "y": 3190,
+    "quelle": "L4",
+    "messung": "normal/sprungplatten/punkte/rechts"
+   },
+   "gruppe_1": {
+    "x": -5078,
+    "y": 3324,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 75 %/gruppe"
+   },
+   "tank_1": {
+    "x": -5146,
+    "y": 3356,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 75 %/rollen/tank"
+   },
+   "kiter_1": {
+    "x": -5450,
+    "y": 3526,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 75 %/rollen/kiter"
+   },
+   "gruppe_2": {
+    "x": -5075,
+    "y": 3379,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 75 bis 50 %/gruppe"
+   },
+   "tank_2": {
+    "x": -5152,
+    "y": 3400,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 75 bis 50 %/rollen/tank"
+   },
+   "kiter_2": {
+    "x": -5486,
+    "y": 3356,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 75 bis 50 %/rollen/kiter"
+   },
+   "gruppe_3": {
+    "x": -5136,
+    "y": 3319,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 50 bis 25 %/gruppe"
+   },
+   "tank_3": {
+    "x": -5123,
+    "y": 3302,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 50 bis 25 %/rollen/tank"
+   },
+   "kiter_3": {
+    "x": -5464,
+    "y": 3310,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 50 bis 25 %/rollen/kiter"
+   },
+   "gruppe_4": {
+    "x": -5084,
+    "y": 3336,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 25 bis 0 %/gruppe"
+   },
+   "tank_4": {
+    "x": -5116,
+    "y": 3362,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 25 bis 0 %/rollen/tank"
+   },
+   "kiter_4": {
+    "x": -5476,
+    "y": 3496,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 25 bis 0 %/rollen/kiter"
+   },
+   "sabetha_kernan": {
+    "x": -5474,
+    "y": 488,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Pause nach 75 %/boss/Sabetha the Saboteur"
+   },
+   "sabetha_knuckles": {
+    "x": -5474,
+    "y": 488,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Pause nach 50 %/boss/Sabetha the Saboteur"
+   },
+   "sabetha_karde": {
+    "x": -7989,
+    "y": 3775,
+    "quelle": "L2",
+    "messung": "normal/top/phasen/Karde/boss/Sabetha the Saboteur"
+   },
+   "bruecke": {
+    "winkel": 37,
+    "anteil": 0.39,
+    "quelle": "Q9"
+   },
+   "beschuss_1": {
+    "x": -5070,
+    "y": 3090,
+    "quelle": "L4",
+    "messung": "normal/kanonen/kreise/unten/orte/0"
+   },
+   "beschuss_2": {
+    "x": -5290,
+    "y": 3350,
+    "quelle": "L4",
+    "messung": "normal/kanonen/kreise/unten/orte/1"
+   },
+   "beschuss_3": {
+    "x": -5330,
+    "y": 2880,
+    "quelle": "L4",
+    "messung": "normal/kanonen/kreise/unten/orte/2"
+   },
+   "beschuss_4": {
+    "x": -4870,
+    "y": 2870,
+    "quelle": "L4",
+    "messung": "normal/kanonen/kreise/unten/orte/3"
+   },
+   "beschuss_5": {
+    "x": -5570,
+    "y": 2670,
+    "quelle": "L4",
+    "messung": "normal/kanonen/kreise/unten/orte/4"
+   },
+   "beschuss_6": {
+    "x": -4640,
+    "y": 2610,
+    "quelle": "L4",
+    "messung": "normal/kanonen/kreise/unten/orte/5"
+   },
+   "beschuss_7": {
+    "x": -5140,
+    "y": 2640,
+    "quelle": "L4",
+    "messung": "normal/kanonen/kreise/unten/orte/6"
+   },
+   "beschuss_8": {
+    "x": -4850,
+    "y": 3280,
+    "quelle": "L4",
+    "messung": "normal/kanonen/kreise/unten/orte/7"
+   },
+   "beschuss_du_0": {
+    "x": -5009,
+    "y": 3419,
+    "quelle": "L4",
+    "messung": "normal/kanonen/beispiel/du/orte/0"
+   },
+   "beschuss_du_1": {
+    "x": -5112,
+    "y": 3438,
+    "quelle": "L4",
+    "messung": "normal/kanonen/beispiel/du/orte/1"
+   },
+   "beschuss_du_2": {
+    "x": -4977,
+    "y": 3252,
+    "quelle": "L4",
+    "messung": "normal/kanonen/beispiel/du/orte/2"
+   },
+   "beschuss_du_3": {
+    "x": -4932,
+    "y": 3301,
+    "quelle": "L4",
+    "messung": "normal/kanonen/beispiel/du/orte/3"
+   },
+   "beschuss_du_4": {
+    "x": -4953,
+    "y": 3379,
+    "quelle": "L4",
+    "messung": "normal/kanonen/beispiel/du/orte/4"
+   },
+   "beschuss_du_5": {
+    "x": -4985,
+    "y": 3374,
+    "quelle": "L4",
+    "messung": "normal/kanonen/beispiel/du/orte/5"
+   },
+   "beschuss_gruppe_0": {
+    "x": -5018,
+    "y": 3319,
+    "quelle": "L4",
+    "messung": "normal/kanonen/beispiel/gruppe/orte/0"
+   },
+   "beschuss_gruppe_1": {
+    "x": -5207,
+    "y": 3293,
+    "quelle": "L4",
+    "messung": "normal/kanonen/beispiel/gruppe/orte/1"
+   },
+   "beschuss_gruppe_2": {
+    "x": -5035,
+    "y": 3290,
+    "quelle": "L4",
+    "messung": "normal/kanonen/beispiel/gruppe/orte/2"
+   },
+   "beschuss_gruppe_3": {
+    "x": -5047,
+    "y": 3315,
+    "quelle": "L4",
+    "messung": "normal/kanonen/beispiel/gruppe/orte/3"
+   },
+   "beschuss_gruppe_4": {
+    "x": -4997,
+    "y": 3322,
+    "quelle": "L4",
+    "messung": "normal/kanonen/beispiel/gruppe/orte/4"
+   },
+   "beschuss_gruppe_5": {
+    "x": -5012,
+    "y": 3333,
+    "quelle": "L4",
+    "messung": "normal/kanonen/beispiel/gruppe/orte/5"
+   },
+   "beschuss_springer_0": {
+    "x": -5090,
+    "y": 3178,
+    "quelle": "L4",
+    "messung": "normal/kanonen/beispiel/springer/orte/0"
+   },
+   "beschuss_springer_1": {
+    "x": -5182,
+    "y": 2840,
+    "quelle": "L4",
+    "messung": "normal/kanonen/beispiel/springer/orte/1"
+   },
+   "beschuss_springer_2": {
+    "x": -5183,
+    "y": 2313,
+    "quelle": "L4",
+    "messung": "normal/kanonen/beispiel/springer/orte/2"
+   },
+   "beschuss_springer_3": {
+    "x": -5425,
+    "y": 359,
+    "quelle": "L4",
+    "messung": "normal/kanonen/beispiel/springer/orte/3"
+   },
+   "beschuss_springer_4": {
+    "x": -5384,
+    "y": 292,
+    "quelle": "L4",
+    "messung": "normal/kanonen/beispiel/springer/orte/4"
+   },
+   "wand_warnung": {
+    "x": -4401,
+    "y": 4224,
+    "quelle": "L4",
+    "messung": "normal/flammenwand/abgeleitet/wand_warnung"
+   },
+   "wand_du_0": {
+    "x": -5234,
+    "y": 3201,
+    "quelle": "L4",
+    "messung": "normal/flammenwand/abgeleitet/wand_du_0"
+   },
+   "wand_gruppe_0": {
+    "x": -5184,
+    "y": 3251,
+    "quelle": "L4",
+    "messung": "normal/flammenwand/abgeleitet/wand_gruppe_0"
+   },
+   "wand_du_1": {
+    "x": -5156,
+    "y": 3151,
+    "quelle": "L4",
+    "messung": "normal/flammenwand/abgeleitet/wand_du_1"
+   },
+   "wand_gruppe_1": {
+    "x": -5131,
+    "y": 3217,
+    "quelle": "L4",
+    "messung": "normal/flammenwand/abgeleitet/wand_gruppe_1"
+   },
+   "wand_du_2": {
+    "x": -5086,
+    "y": 3137,
+    "quelle": "L4",
+    "messung": "normal/flammenwand/abgeleitet/wand_du_2"
+   },
+   "wand_gruppe_2": {
+    "x": -5083,
+    "y": 3207,
+    "quelle": "L4",
+    "messung": "normal/flammenwand/abgeleitet/wand_gruppe_2"
+   },
+   "wand_du_3": {
+    "x": -4934,
+    "y": 3190,
+    "quelle": "L4",
+    "messung": "normal/flammenwand/abgeleitet/wand_du_3"
+   },
+   "wand_gruppe_3": {
+    "x": -4980,
+    "y": 3243,
+    "quelle": "L4",
+    "messung": "normal/flammenwand/abgeleitet/wand_gruppe_3"
+   },
+   "wand_du_4": {
+    "x": -4861,
+    "y": 3323,
+    "quelle": "L4",
+    "messung": "normal/flammenwand/abgeleitet/wand_du_4"
+   },
+   "wand_gruppe_4": {
+    "x": -4930,
+    "y": 3334,
+    "quelle": "L4",
+    "messung": "normal/flammenwand/abgeleitet/wand_gruppe_4"
+   },
+   "wand_du_5": {
+    "x": -4895,
+    "y": 3479,
+    "quelle": "L4",
+    "messung": "normal/flammenwand/abgeleitet/wand_du_5"
+   },
+   "wand_gruppe_5": {
+    "x": -4953,
+    "y": 3440,
+    "quelle": "L4",
+    "messung": "normal/flammenwand/abgeleitet/wand_gruppe_5"
+   },
+   "wand_du_6": {
+    "x": -5017,
+    "y": 3568,
+    "quelle": "L4",
+    "messung": "normal/flammenwand/abgeleitet/wand_du_6"
+   },
+   "wand_gruppe_6": {
+    "x": -5037,
+    "y": 3501,
+    "quelle": "L4",
+    "messung": "normal/flammenwand/abgeleitet/wand_gruppe_6"
+   },
+   "wand_du_7": {
+    "x": -5156,
+    "y": 3563,
+    "quelle": "L4",
+    "messung": "normal/flammenwand/abgeleitet/wand_du_7"
+   },
+   "wand_gruppe_7": {
+    "x": -5131,
+    "y": 3497,
+    "quelle": "L4",
+    "messung": "normal/flammenwand/abgeleitet/wand_gruppe_7"
+   },
+   "wand_du_8": {
+    "x": -5265,
+    "y": 3472,
+    "quelle": "L4",
+    "messung": "normal/flammenwand/abgeleitet/wand_du_8"
+   },
+   "wand_gruppe_8": {
+    "x": -5206,
+    "y": 3436,
+    "quelle": "L4",
+    "messung": "normal/flammenwand/abgeleitet/wand_gruppe_8"
+   },
+   "wand_du_9": {
+    "x": -5298,
+    "y": 3349,
+    "quelle": "L4",
+    "messung": "normal/flammenwand/abgeleitet/wand_du_9"
+   },
+   "wand_gruppe_9": {
+    "x": -5228,
+    "y": 3352,
+    "quelle": "L4",
+    "messung": "normal/flammenwand/abgeleitet/wand_gruppe_9"
+   },
+   "wand_du_10": {
+    "x": -5254,
+    "y": 3225,
+    "quelle": "L4",
+    "messung": "normal/flammenwand/abgeleitet/wand_du_10"
+   },
+   "wand_gruppe_10": {
+    "x": -5198,
+    "y": 3267,
+    "quelle": "L4",
+    "messung": "normal/flammenwand/abgeleitet/wand_gruppe_10"
+   },
+   "wand_rand_0": {
+    "x": -5449,
+    "y": 3951,
+    "quelle": "L4",
+    "messung": "normal/flammenwand/abgeleitet/wand_rand_0"
+   },
+   "wand_rand_1": {
+    "x": -5449,
+    "y": 3951,
+    "quelle": "L4",
+    "messung": "normal/flammenwand/abgeleitet/wand_rand_1"
+   },
+   "wand_rand_2": {
+    "x": -5692,
+    "y": 3692,
+    "quelle": "L4",
+    "messung": "normal/flammenwand/abgeleitet/wand_rand_2"
+   },
+   "wand_rand_3": {
+    "x": -5778,
+    "y": 3348,
+    "quelle": "L4",
+    "messung": "normal/flammenwand/abgeleitet/wand_rand_3"
+   },
+   "wand_rand_4": {
+    "x": -5683,
+    "y": 3006,
+    "quelle": "L4",
+    "messung": "normal/flammenwand/abgeleitet/wand_rand_4"
+   },
+   "wand_rand_5": {
+    "x": -5433,
+    "y": 2754,
+    "quelle": "L4",
+    "messung": "normal/flammenwand/abgeleitet/wand_rand_5"
+   },
+   "bombe_gruppe_0": {
+    "x": -4973,
+    "y": 3248,
+    "quelle": "L4",
+    "messung": "normal/zeitbombe/beispiel/gruppe/orte/0"
+   },
+   "bombe_gruppe_1": {
+    "x": -5008,
+    "y": 3353,
+    "quelle": "L4",
+    "messung": "normal/zeitbombe/beispiel/gruppe/orte/1"
+   },
+   "bombe_gruppe_2": {
+    "x": -5009,
+    "y": 3338,
+    "quelle": "L4",
+    "messung": "normal/zeitbombe/beispiel/gruppe/orte/2"
+   },
+   "bombe_du_0": {
+    "x": -5033,
+    "y": 3278,
+    "quelle": "L4",
+    "messung": "normal/zeitbombe/beispiel/traeger/orte/0"
+   },
+   "bombe_du_1": {
+    "x": -5033,
+    "y": 3278,
+    "quelle": "L4",
+    "messung": "normal/zeitbombe/beispiel/traeger/orte/1"
+   },
+   "bombe_du_2": {
+    "x": -4813,
+    "y": 2873,
+    "quelle": "L4",
+    "messung": "normal/zeitbombe/beispiel/traeger/orte/2"
+   },
+   "bombe_du_3": {
+    "x": -5022,
+    "y": 3280,
+    "quelle": "L4",
+    "messung": "normal/zeitbombe/beispiel/traeger/orte/3"
+   },
+   "bombe_sabetha": {
+    "x": -5078,
+    "y": 3357,
+    "quelle": "L4",
+    "messung": "normal/zeitbombe/beispiel/sabetha"
+   },
+   "flak_du_0": {
+    "x": -5800,
+    "y": 3356,
+    "quelle": "L4",
+    "messung": "normal/flak/beispiel/kiter/orte/0"
+   },
+   "flak_du_1": {
+    "x": -5752,
+    "y": 3360,
+    "quelle": "L4",
+    "messung": "normal/flak/beispiel/kiter/orte/1"
+   },
+   "flak_du_2": {
+    "x": -5842,
+    "y": 3289,
+    "quelle": "L4",
+    "messung": "normal/flak/beispiel/kiter/orte/2"
+   },
+   "flak_du_3": {
+    "x": -5839,
+    "y": 3239,
+    "quelle": "L4",
+    "messung": "normal/flak/beispiel/kiter/orte/3"
+   },
+   "flak_du_4": {
+    "x": -5512,
+    "y": 3204,
+    "quelle": "L4",
+    "messung": "normal/flak/beispiel/kiter/orte/4"
+   },
+   "flak_du_5": {
+    "x": -5290,
+    "y": 3270,
+    "quelle": "L4",
+    "messung": "normal/flak/beispiel/kiter/orte/5"
+   },
+   "flak_du_6": {
+    "x": -5490,
+    "y": 3189,
+    "quelle": "L4",
+    "messung": "normal/flak/beispiel/kiter/orte/6"
+   },
+   "flak_du_7": {
+    "x": -5630,
+    "y": 3086,
+    "quelle": "L4",
+    "messung": "normal/flak/beispiel/kiter/orte/7"
+   },
+   "flak_du_8": {
+    "x": -5713,
+    "y": 3042,
+    "quelle": "L4",
+    "messung": "normal/flak/beispiel/kiter/orte/8"
+   },
+   "flak_du_9": {
+    "x": -5751,
+    "y": 3037,
+    "quelle": "L4",
+    "messung": "normal/flak/beispiel/kiter/orte/9"
+   },
+   "flak_du_10": {
+    "x": -5751,
+    "y": 3037,
+    "quelle": "L4",
+    "messung": "normal/flak/beispiel/kiter/orte/10"
+   },
+   "flak_du_11": {
+    "x": -5775,
+    "y": 3083,
+    "quelle": "L4",
+    "messung": "normal/flak/beispiel/kiter/orte/11"
+   },
+   "flak_du_12": {
+    "x": -5784,
+    "y": 3099,
+    "quelle": "L4",
+    "messung": "normal/flak/beispiel/kiter/orte/12"
+   },
+   "flak_du_13": {
+    "x": -5784,
+    "y": 3101,
+    "quelle": "L4",
+    "messung": "normal/flak/beispiel/kiter/orte/13"
+   },
+   "flak_1": {
+    "x": -5760,
+    "y": 3210,
+    "quelle": "L4",
+    "messung": "normal/flak/beispiel/felder/0/ort"
+   },
+   "flak_2": {
+    "x": -5840,
+    "y": 3320,
+    "quelle": "L4",
+    "messung": "normal/flak/beispiel/felder/1/ort"
+   },
+   "flak_3": {
+    "x": -5880,
+    "y": 3280,
+    "quelle": "L4",
+    "messung": "normal/flak/beispiel/felder/2/ort"
+   },
+   "flak_4": {
+    "x": -5980,
+    "y": 3280,
+    "quelle": "L4",
+    "messung": "normal/flak/beispiel/felder/3/ort"
+   },
+   "flak_5": {
+    "x": -5450,
+    "y": 3190,
+    "quelle": "L4",
+    "messung": "normal/flak/beispiel/felder/4/ort"
+   },
+   "flak_6": {
+    "x": -5610,
+    "y": 3110,
+    "quelle": "L4",
+    "messung": "normal/flak/beispiel/felder/5/ort"
+   },
+   "flak_7": {
+    "x": -5600,
+    "y": 2960,
+    "quelle": "L4",
+    "messung": "normal/flak/beispiel/felder/6/ort"
+   },
+   "flak_8": {
+    "x": -5710,
+    "y": 2980,
+    "quelle": "L4",
+    "messung": "normal/flak/beispiel/felder/7/ort"
+   },
+   "flak_gruppe": {
+    "x": -5091,
+    "y": 3238,
+    "quelle": "L4",
+    "messung": "normal/flak/beispiel/gruppe"
+   },
+   "sapper_du_0": {
+    "x": -5547,
+    "y": 3542,
+    "quelle": "L4",
+    "messung": "normal/sapper/beispiel/traeger/orte/0"
+   },
+   "sapper_du_1": {
+    "x": -5382,
+    "y": 3316,
+    "quelle": "L4",
+    "messung": "normal/sapper/beispiel/traeger/orte/1"
+   },
+   "sapper_du_2": {
+    "x": -5347,
+    "y": 3204,
+    "quelle": "L4",
+    "messung": "normal/sapper/beispiel/traeger/orte/2"
+   },
+   "sapper_du_3": {
+    "x": -5308,
+    "y": 2922,
+    "quelle": "L4",
+    "messung": "normal/sapper/beispiel/traeger/orte/3"
+   },
+   "sapper_du_4": {
+    "x": -4971,
+    "y": 3377,
+    "quelle": "L4",
+    "messung": "normal/sapper/beispiel/traeger/orte/4"
+   },
+   "sapper_oben": {
+    "x": -4979,
+    "y": 4109,
+    "quelle": "L4",
+    "messung": "normal/sapper/sapper_orte/oben/ort"
+   },
+   "sapper_gruppe": {
+    "x": -5163,
+    "y": 3424,
+    "quelle": "L4",
+    "messung": "normal/sapper/beispiel/gruppe"
+   },
+   "schwer_bombe": {
+    "x": -5221,
+    "y": 3834,
+    "quelle": "L4",
+    "messung": "normal/schwere_bomben/beispiel/bombe"
+   },
+   "schwer_du_0": {
+    "x": -5121,
+    "y": 3412,
+    "quelle": "L4",
+    "messung": "normal/schwere_bomben/beispiel/kicker/orte/0"
+   },
+   "schwer_du_1": {
+    "x": -5120,
+    "y": 3412,
+    "quelle": "L4",
+    "messung": "normal/schwere_bomben/beispiel/kicker/orte/1"
+   },
+   "schwer_du_2": {
+    "x": -5151,
+    "y": 3446,
+    "quelle": "L4",
+    "messung": "normal/schwere_bomben/beispiel/kicker/orte/2"
+   },
+   "schwer_du_3": {
+    "x": -5184,
+    "y": 3709,
+    "quelle": "L4",
+    "messung": "normal/schwere_bomben/beispiel/kicker/orte/3"
+   },
+   "schwer_du_4": {
+    "x": -5203,
+    "y": 3797,
+    "quelle": "L4",
+    "messung": "normal/schwere_bomben/beispiel/kicker/orte/4"
+   },
+   "schwer_du_5": {
+    "x": -5127,
+    "y": 3521,
+    "quelle": "L4",
+    "messung": "normal/schwere_bomben/beispiel/kicker/orte/5"
+   },
+   "schwer_gruppe": {
+    "x": -5212,
+    "y": 3384,
+    "quelle": "L4",
+    "messung": "normal/schwere_bomben/beispiel/gruppe/0"
+   },
+   "schwer_kernan": {
+    "x": -5072,
+    "y": 3332,
+    "quelle": "L4",
+    "messung": "normal/schwere_bomben/beispiel/kernan"
+   },
+   "kernan_ort": {
+    "x": -5119,
+    "y": 3303,
+    "quelle": "L4",
+    "messung": "normal/kernan/beispiel/kernan"
+   },
+   "kernan_ziel": {
+    "x": -5004,
+    "y": 3281,
+    "quelle": "L4",
+    "messung": "normal/kernan/beispiel/ziel/ort"
+   },
+   "kernan_du": {
+    "x": -5052,
+    "y": 3394,
+    "quelle": "L4",
+    "messung": "normal/kernan/beispiel/seitlich/ort"
+   },
+   "kernan_gruppe": {
+    "x": -5099,
+    "y": 3396,
+    "quelle": "L4",
+    "messung": "normal/kernan/beispiel/gruppe_seitlich"
+   },
+   "knuckles_ort": {
+    "x": -5077,
+    "y": 3362,
+    "quelle": "L4",
+    "messung": "normal/knuckles/beispiel/knuckles"
+   },
+   "knuckles_gruppe": {
+    "x": -5022,
+    "y": 3292,
+    "quelle": "L4",
+    "messung": "normal/knuckles/beispiel/gruppe"
+   },
+   "karde_ort": {
+    "x": -5077,
+    "y": 3362,
+    "quelle": "L4",
+    "messung": "normal/karde/beispiel/karde"
+   },
+   "karde_du_0": {
+    "x": -4914,
+    "y": 3326,
+    "quelle": "L4",
+    "messung": "normal/karde/beispiel/ziel/orte/0"
+   },
+   "karde_du_1": {
+    "x": -4914,
+    "y": 3326,
+    "quelle": "L4",
+    "messung": "normal/karde/beispiel/ziel/orte/1"
+   },
+   "karde_du_2": {
+    "x": -4978,
+    "y": 3481,
+    "quelle": "L4",
+    "messung": "normal/karde/beispiel/ziel/orte/2"
+   },
+   "karde_du_3": {
+    "x": -5013,
+    "y": 3516,
+    "quelle": "L4",
+    "messung": "normal/karde/beispiel/ziel/orte/3"
+   },
+   "karde_gruppe": {
+    "x": -5069,
+    "y": 3486,
+    "quelle": "L4",
+    "messung": "normal/karde/beispiel/gruppe"
+   },
+   "bandit_nw": {
+    "x": -5668,
+    "y": 3949,
+    "quelle": "L4",
+    "messung": "normal/banditen/ecken/nw/ort"
+   },
+   "bandit_so": {
+    "x": -4534,
+    "y": 2664,
+    "quelle": "L4",
+    "messung": "normal/banditen/ecken/so/ort"
+   },
+   "bandit_no": {
+    "x": -4461,
+    "y": 3864,
+    "quelle": "L4",
+    "messung": "normal/banditen/ecken/no/ort"
+   },
+   "bandit_sw": {
+    "x": -5765,
+    "y": 2773,
+    "quelle": "L4",
+    "messung": "normal/banditen/ecken/sw/ort"
+   },
+   "thug_1": {
+    "x": -5433,
+    "y": 3717,
+    "quelle": "L4",
+    "messung": "normal/banditen/beispiel/thug/orte/0"
+   },
+   "thug_2": {
+    "x": -5215,
+    "y": 3424,
+    "quelle": "L4",
+    "messung": "normal/banditen/beispiel/thug/orte/1"
+   },
+   "thug_3": {
+    "x": -5190,
+    "y": 3239,
+    "quelle": "L4",
+    "messung": "normal/banditen/beispiel/thug/orte/2"
+   },
+   "brand_1": {
+    "x": -4751,
+    "y": 2917,
+    "quelle": "L4",
+    "messung": "normal/banditen/beispiel/brand/orte/0"
+   },
+   "brand_2": {
+    "x": -4847,
+    "y": 3028,
+    "quelle": "L4",
+    "messung": "normal/banditen/beispiel/brand/orte/1"
+   },
+   "brand_3": {
+    "x": -4899,
+    "y": 3186,
+    "quelle": "L4",
+    "messung": "normal/banditen/beispiel/brand/orte/2"
+   },
+   "bandit_gruppe": {
+    "x": -5120,
+    "y": 3247,
+    "quelle": "L4",
+    "messung": "normal/banditen/beispiel/gruppe"
+   },
+   "plattform_unten": {
+    "x": -5358,
+    "y": 172,
+    "quelle": "Q9"
+   },
+   "plattform_links": {
+    "x": -8254,
+    "y": 3614,
+    "quelle": "Q9"
+   },
+   "plattform_oben": {
+    "x": -4830,
+    "y": 6419,
+    "quelle": "Q9"
+   },
+   "plattform_rechts": {
+    "x": -1936,
+    "y": 2999,
+    "quelle": "Q9"
+   }
+  },
+  "orientierung": {
+   "eingang": {
+    "ort": "bruecke",
+    "richtung": 40,
+    "text": "Eingang über die Brücke",
+    "quelle": "Q9"
+   }
+  }
+ },
+ "rollen": [
+  {
+   "id": "dps",
+   "name": "DPS",
+   "kurz": "Mach Schaden."
+  },
+  {
+   "id": "springer1",
+   "name": "Springer 1",
+   "kurz": "Spring zu den Kanonen 1, 3, 5, 7.",
+   "aufgabe": "shell_shocked",
+   "ueber": "dps",
+   "rotation": {
+    "gruppe": "springer",
+    "name": "Kanonen-Sprung",
+    "platz": 1,
+    "von": 2,
+    "wort": "Kanone",
+    "artikel": "die",
+    "zeiten": [
+     {
+      "s": 30,
+      "wo": "unten"
+     },
+     {
+      "s": 90,
+      "wo": "oben"
+     },
+     {
+      "s": 150,
+      "wo": "unten"
+     },
+     {
+      "s": 210,
+      "wo": "links"
+     },
+     {
+      "s": 270,
+      "wo": "unten"
+     },
+     {
+      "s": 330,
+      "wo": "oben"
+     }
+    ],
+    "spieluhr": true
+   }
+  },
+  {
+   "id": "springer2",
+   "name": "Springer 2",
+   "kurz": "Spring zu den Kanonen 2, 4, 6, 8.",
+   "aufgabe": "shell_shocked",
+   "ueber": "dps",
+   "rotation": {
+    "gruppe": "springer",
+    "name": "Kanonen-Sprung",
+    "platz": 2,
+    "von": 2,
+    "wort": "Kanone",
+    "artikel": "die",
+    "zeiten": [
+     {
+      "s": 60,
+      "wo": "links"
+     },
+     {
+      "s": 120,
+      "wo": "rechts"
+     },
+     {
+      "s": 180,
+      "wo": "oben"
+     },
+     {
+      "s": 240,
+      "wo": "rechts"
+     },
+     {
+      "s": 300,
+      "wo": "links"
+     },
+     {
+      "s": 360,
+      "wo": "rechts"
+     }
+    ],
+    "spieluhr": true
+   }
+  },
+  {
+   "id": "tank",
+   "name": "Boss halten",
+   "kurz": "Halt Sabetha fest."
+  },
+  {
+   "id": "heiler",
+   "name": "Heiler",
+   "kurz": "Heil die Gruppe und jeden nach der Zeitbombe."
+  },
+  {
+   "id": "kiter",
+   "name": "Flak-Kiter",
+   "kurz": "Zieh die Flak auf dich.",
+   "aufgabe": "kiter",
+   "ueber": "heiler"
+  }
+ ],
+ "modi": {
+  "normal": {
+   "enrage_s": 540,
+   "quelle": "Q5"
+  }
+ },
+ "schritte": [
+  {
+   "id": "vorbereitung",
+   "titel": "Vor dem Kampf: Aufgaben verteilen",
+   "hp": "vor dem Start",
+   "ei_phasen": [],
+   "mechaniken": [
+    "Launched",
+    "Sap Bomb"
+   ],
+   "was": "Leg zwei Springer und einen Flak-Kiter fest, alle 30 s kommt eine Kanone.",
+   "szenen": {
+    "dps": {
+     "satz": "Stell dich mit der Gruppe unter Sabetha in die Mitte der Plattform. Merk dir, wer springt und wer kitet.",
+     "kurz": "Stell dich unter Sabetha, merk dir Springer und Kiter.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "mitte"
+      },
+      {
+       "art": "gruppe",
+       "ort": {
+        "winkel": 270,
+        "anteil": 0.06
+       },
+       "text": "Start: unter Sabetha",
+       "beispiel": true,
+       "begriff": "Gruppe an Sabetha"
+      },
+      {
+       "art": "objekt",
+       "symbol": "sprungplatte",
+       "ort": "platte_unten",
+       "text": "Launch Pad"
+      },
+      {
+       "art": "objekt",
+       "symbol": "sprungplatte",
+       "ort": "platte_links",
+       "text": "Launch Pad"
+      },
+      {
+       "art": "objekt",
+       "symbol": "sprungplatte",
+       "ort": "platte_oben",
+       "text": "Launch Pad"
+      },
+      {
+       "art": "objekt",
+       "symbol": "sprungplatte",
+       "ort": "platte_rechts",
+       "text": "Launch Pad"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Stell dich unter Sabetha. Du greifst als Erster an und hältst sie in der Mitte.",
+     "kurz": "Stell dich unter Sabetha, greif zuerst an."
+    },
+    "heiler": {
+     "satz": "Stell dich zur Gruppe unter Sabetha. Sprich ab, wer welche Untergruppe heilt.",
+     "kurz": "Stell dich zur Gruppe, sprich die Heilung ab."
+    },
+    "kiter": {
+     "satz": "Stell dich links neben die Gruppe. Du ziehst gleich Sabethas Flak-Feuer auf dich. Stehst du ganz links, bekommst du meist die Sapper Bomb: Wirf sie auf das Launch Pad des Springers.",
+     "kurz": "Stell dich links neben die Gruppe."
+    },
+    "springer": {
+     "satz": "Sprich ab: Einer nimmt die Kanonen 1, 3, 5, 7, der andere 2, 4, 6, 8. Alle 30 s kommt eine: unten, links, oben, rechts, dann unten, oben, links, rechts. Nach dem Sprung bist du 50 s gesperrt.",
+     "kurz": "Sprich ab, wer die ungeraden und wer die geraden Kanonen nimmt."
+    }
+   }
+  },
+  {
+   "id": "anfang",
+   "titel": "Anfang: Flammenwand und Bomben",
+   "hp": "100 bis 75 %",
+   "hp_bereich": [
+    100,
+    75
+   ],
+   "ei_phasen": [
+    "Phase 1"
+   ],
+   "mechaniken": [
+    "Flamewall",
+    "Timed Bomb",
+    "TimeB Down",
+    "TimeB Kill",
+    "Sap Bomb",
+    "Launched",
+    "Cannon",
+    "Flak",
+    "Kick Bomb"
+   ],
+   "was": "Sabetha wirft Bomben und dreht eine Flammenwand, alle 30 s kommt eine Kanone.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh mit der Gruppe dicht an Sabetha. Kommt die Flammenwand, lauf ihr gegen den Uhrzeigersinn hinterher. Hast du eine Zeitbombe, lauf sofort aus der Gruppe.",
+     "kurz": "Steh dicht an Sabetha, lauf der Flammenwand hinterher, geh mit Zeitbombe raus.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "mitte"
+      },
+      {
+       "art": "wand",
+       "mechanik": "Flamewall",
+       "von": "mitte",
+       "nach": {
+        "winkel": 270,
+        "anteil": 0.37
+       },
+       "text": "Flammenwand"
+      },
+      {
+       "art": "bogen",
+       "von": 270,
+       "nach": 340,
+       "anteil": 0.3,
+       "bewegung": "gegner"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "Flak",
+       "ort": "kiter_1",
+       "r": 100,
+       "boden": "leuchtend",
+       "rang": "neben"
+      },
+      {
+       "art": "spieler",
+       "ort": "kiter_1",
+       "text": "Flak-Kiter: Flak meiden",
+       "rang": "neben"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Cannon",
+       "ort": {
+        "winkel": 292,
+        "anteil": 0.33
+       },
+       "text": "Kanonen-Kreis: raus",
+       "boden": "warnung"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_1"
+      },
+      {
+       "art": "pfeil",
+       "von": "du",
+       "nach": {
+        "winkel": 345,
+        "anteil": 0.3
+       },
+       "text": "Zeitbombe: raus"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Timed Bomb",
+       "ort": {
+        "winkel": 345,
+        "anteil": 0.3
+       },
+       "boden": "warnung"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Halt Sabetha in der Mitte, dreh sie zur nächsten Kanone: Dort entsteht die Flammenwand. Lauf der Wand hinterher.",
+     "kurz": "Halt Sabetha in der Mitte, dreh sie zur nächsten Kanone.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "mitte"
+      },
+      {
+       "art": "wand",
+       "mechanik": "Flamewall",
+       "von": "mitte",
+       "nach": {
+        "winkel": 270,
+        "anteil": 0.37
+       },
+       "text": "Flammenwand"
+      },
+      {
+       "art": "bogen",
+       "von": 270,
+       "nach": 340,
+       "anteil": 0.3,
+       "bewegung": "gegner"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_1",
+       "text": "Gruppe",
+       "begriff": "Gruppe an Sabetha"
+      },
+      {
+       "art": "du",
+       "ort": "tank_1"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib dicht bei der Gruppe und heile sie. Läuft jemand mit einer Zeitbombe heraus, heile ihn nach der Explosion.",
+     "kurz": "Heil die Gruppe und jeden nach der Zeitbombe."
+    },
+    "kiter": {
+     "satz": "Steh links neben der Gruppe mit etwas Abstand: So landet Sabethas Flak bei dir. Tritt schwere Bomben von der Plattform. Hast du die Sapper Bomb, wirf sie auf das Launch Pad.",
+     "kurz": "Zieh die Flak auf dich, tritt schwere Bomben weg, wirf Sapper Bombs.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "mitte"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_1",
+       "text": "Gruppe",
+       "begriff": "Gruppe an Sabetha"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "Flak",
+       "ort": "du",
+       "r": 100,
+       "text": "Flak: meiden",
+       "boden": "leuchtend"
+      },
+      {
+       "art": "objekt",
+       "symbol": "bombe",
+       "ort": {
+        "winkel": 20,
+        "anteil": 0.3
+       },
+       "text": "Bombe: wegtreten",
+       "begriff": "schwere Bomben"
+      },
+      {
+       "art": "pfeil",
+       "von": {
+        "winkel": 20,
+        "anteil": 0.33
+       },
+       "nach": {
+        "winkel": 20,
+        "anteil": 0.6
+       }
+      },
+      {
+       "art": "du",
+       "ort": "kiter_1"
+      }
+     ]
+    },
+    "springer1": {
+     "satz": "Mach Schaden bei der Gruppe. Deine Kanonen kommen nach der Uhr, nicht nach der Phase: Zeit und Launch Pad stehen bei deiner Rolle. Geh 5 s vorher hin, lass dich hochwerfen, zerstör die Kanone.",
+     "kurz": "Mach Schaden, spring zu deinen Zeiten zur Kanone.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "mitte"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_1",
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_unten",
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_oben",
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_links",
+       "beispiel": true
+      }
+     ]
+    },
+    "springer2": {
+     "satz": "Mach Schaden bei der Gruppe. Deine Kanonen kommen nach der Uhr, nicht nach der Phase: Zeit und Launch Pad stehen bei deiner Rolle. Geh 5 s vorher hin, lass dich hochwerfen, zerstör die Kanone.",
+     "kurz": "Mach Schaden, spring zu deinen Zeiten zur Kanone.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "mitte"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_1",
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_links",
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_rechts",
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_oben",
+       "beispiel": true
+      }
+     ]
+    }
+   },
+   "alles": {
+    "satz": "So stehen alle: dicht an Sabetha, Flak-Kiter links, ein Springer auf dem Launch Pad.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "mitte"
+     },
+     {
+      "art": "wand",
+      "mechanik": "Flamewall",
+      "von": "mitte",
+      "nach": {
+       "winkel": 270,
+       "anteil": 0.37
+      },
+      "text": "Flammenwand"
+     },
+     {
+      "art": "bogen",
+      "von": 270,
+      "nach": 340,
+      "anteil": 0.3,
+      "bewegung": "gegner",
+      "rang": "neben"
+     },
+     {
+      "art": "bodenfeld",
+      "mechanik": "Flak",
+      "ort": "kiter_1",
+      "r": 100,
+      "boden": "leuchtend",
+      "rang": "neben"
+     },
+     {
+      "art": "spieler",
+      "ort": "kiter_1",
+      "text": "Flak-Kiter: Flak meiden",
+      "rang": "neben"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_1",
+      "text": "Gruppe, Boss halten, Heiler",
+      "begriff": "Gruppe an Sabetha"
+     },
+     {
+      "art": "spieler",
+      "ort": "platte_unten",
+      "text": "Springer",
+      "beispiel": true,
+      "rang": "neben"
+     },
+     {
+      "art": "pfeil",
+      "von": "platte_unten",
+      "nach": "kanone_unten",
+      "bewegung": "teleport",
+      "rang": "neben"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "Cannon",
+      "ort": {
+       "winkel": 292,
+       "anteil": 0.33
+      },
+      "text": "Kanonen-Kreis: raus",
+      "boden": "warnung"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "Timed Bomb",
+      "ort": {
+       "winkel": 345,
+       "anteil": 0.3
+      },
+      "boden": "warnung"
+     }
+    ]
+   }
+  },
+  {
+   "id": "kernan",
+   "titel": "Kernan bei 75 %",
+   "hp": "bei 75 %",
+   "hp_bereich": [
+    75,
+    75
+   ],
+   "ei_phasen": [
+    "Kernan"
+   ],
+   "mechaniken": [
+    "kernan",
+    "Launched",
+    "Sap Bomb",
+    "Cannon"
+   ],
+   "was": "Sabetha springt weg, Kernan erscheint und schießt Kegel nach vorn.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh hinter oder neben Kernan, nie vor ihr, und mach schnell Schaden.",
+     "kurz": "Steh hinter Kernan und mach vollen Schaden.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "mitte",
+       "text": "Kernan",
+       "silhouette": "humanoid",
+       "farbe": "rot"
+      },
+      {
+       "art": "kegel",
+       "mechanik": "kernan",
+       "ort": "mitte",
+       "richtung": 270,
+       "breite": 81,
+       "r": 1500,
+       "text": "vorn: Kugelhagel"
+      },
+      {
+       "art": "boss",
+       "ort": "sabetha_kernan",
+       "text": "Sabetha: außen",
+       "mechanik": "sabetha",
+       "rang": "neben"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Cannon",
+       "ort": {
+        "winkel": 202,
+        "anteil": 0.33
+       },
+       "text": "Kanonen-Kreis: raus",
+       "boden": "warnung",
+       "rang": "neben"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 90,
+        "anteil": 0.2
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Halt Kernan in der Mitte, dreh sie von der Gruppe weg.",
+     "kurz": "Halt Kernan in der Mitte, dreh sie weg."
+    },
+    "heiler": {
+     "satz": "Bleib bei der Gruppe an Kernan und heile sie.",
+     "kurz": "Heil die Gruppe an Kernan."
+    },
+    "kiter": {
+     "satz": "Hilf der Gruppe an Kernan. Sabetha ist weg, es kommt kein Flak.",
+     "kurz": "Greif Kernan mit der Gruppe an."
+    },
+    "springer2": {
+     "satz": "Hilf der Gruppe an Kernan. Die Kanonen laufen nach der Uhr weiter: Zeit und Launch Pad stehen bei deiner Rolle. Geh 5 Sekunden vorher auf das Launch Pad, lass dich hochwerfen, zerstör die Kanone.",
+     "kurz": "DPS auf Kernan, spring zu deinen Zeiten zur Kanone.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "mitte",
+       "text": "Kernan",
+       "silhouette": "humanoid",
+       "farbe": "rot"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 240,
+        "anteil": 0.35
+       },
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_links",
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_rechts",
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_oben",
+       "beispiel": true
+      }
+     ]
+    },
+    "springer1": {
+     "satz": "Hilf der Gruppe an Kernan. Die Kanonen laufen nach der Uhr weiter: Zeit und Launch Pad stehen bei deiner Rolle. Geh 5 Sekunden vorher auf das Launch Pad, lass dich hochwerfen, zerstör die Kanone.",
+     "kurz": "DPS auf Kernan, spring zu deinen Zeiten zur Kanone.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "mitte",
+       "text": "Kernan",
+       "silhouette": "humanoid",
+       "farbe": "rot"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 300,
+        "anteil": 0.35
+       },
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_unten",
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_oben",
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_links",
+       "beispiel": true
+      }
+     ]
+    }
+   },
+   "alles": {
+    "satz": "Steh hinter oder neben Kernan, nie vor ihr, und mach schnell Schaden.",
+    "objekte": [
+     {
+      "art": "add",
+      "ort": "mitte",
+      "text": "Kernan",
+      "silhouette": "humanoid",
+      "farbe": "rot"
+     },
+     {
+      "art": "kegel",
+      "mechanik": "kernan",
+      "ort": "mitte",
+      "richtung": 270,
+      "breite": 81,
+      "r": 1500,
+      "text": "vorn: Kugelhagel"
+     },
+     {
+      "art": "boss",
+      "ort": "sabetha_kernan",
+      "text": "Sabetha: außen",
+      "mechanik": "sabetha",
+      "rang": "neben"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "Cannon",
+      "ort": {
+       "winkel": 202,
+       "anteil": 0.33
+      },
+      "text": "Kanonen-Kreis: raus",
+      "boden": "warnung",
+      "rang": "neben"
+     },
+     {
+      "art": "ziel",
+      "ort": "kanone_unten",
+      "beispiel": true,
+      "rang": "neben"
+     },
+     {
+      "art": "ziel",
+      "ort": "kanone_oben",
+      "beispiel": true,
+      "rang": "neben"
+     },
+     {
+      "art": "ziel",
+      "ort": "kanone_links",
+      "beispiel": true,
+      "rang": "neben"
+     },
+     {
+      "art": "ziel",
+      "ort": "kanone_rechts",
+      "beispiel": true,
+      "rang": "neben"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mitte_1",
+   "titel": "Zweite Phase: wie am Anfang",
+   "hp": "75 bis 50 %",
+   "hp_bereich": [
+    75,
+    50
+   ],
+   "ei_phasen": [
+    "Phase 2"
+   ],
+   "mechaniken": [
+    "Flamewall",
+    "Timed Bomb",
+    "TimeB Down",
+    "TimeB Kill",
+    "Sap Bomb",
+    "Launched",
+    "Cannon",
+    "Flak",
+    "Kick Bomb"
+   ],
+   "was": "Gleicher Ablauf wie am Anfang: Zeitbomben, Sapper Bombs, Flammenwand und alle 30 Sekunden eine Kanone.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh mit der Gruppe dicht an Sabetha. Kommt die Flammenwand, lauf ihr gegen den Uhrzeigersinn hinterher. Hast du eine Zeitbombe, lauf sofort aus der Gruppe.",
+     "kurz": "Steh dicht an Sabetha, lauf der Flammenwand hinterher, geh mit Zeitbombe raus.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "mitte"
+      },
+      {
+       "art": "wand",
+       "mechanik": "Flamewall",
+       "von": "mitte",
+       "nach": {
+        "winkel": 90,
+        "anteil": 0.37
+       },
+       "text": "Flammenwand"
+      },
+      {
+       "art": "bogen",
+       "von": 90,
+       "nach": 160,
+       "anteil": 0.3,
+       "bewegung": "gegner"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "Flak",
+       "ort": "kiter_2",
+       "r": 100,
+       "boden": "leuchtend",
+       "rang": "neben"
+      },
+      {
+       "art": "spieler",
+       "ort": "kiter_2",
+       "text": "Flak-Kiter: Flak meiden",
+       "rang": "neben"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Cannon",
+       "ort": {
+        "winkel": 112,
+        "anteil": 0.33
+       },
+       "text": "Kanonen-Kreis: raus",
+       "boden": "warnung"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_2"
+      },
+      {
+       "art": "pfeil",
+       "von": "du",
+       "nach": {
+        "winkel": 330,
+        "anteil": 0.3
+       },
+       "text": "Zeitbombe: raus"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Timed Bomb",
+       "ort": {
+        "winkel": 330,
+        "anteil": 0.3
+       },
+       "boden": "warnung"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Halt Sabetha in der Mitte, dreh sie zur nächsten Kanone: Dort entsteht die Flammenwand. Lauf der Wand hinterher.",
+     "kurz": "Halt Sabetha in der Mitte, dreh sie zur nächsten Kanone.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "mitte"
+      },
+      {
+       "art": "wand",
+       "mechanik": "Flamewall",
+       "von": "mitte",
+       "nach": {
+        "winkel": 90,
+        "anteil": 0.37
+       },
+       "text": "Flammenwand"
+      },
+      {
+       "art": "bogen",
+       "von": 90,
+       "nach": 160,
+       "anteil": 0.3,
+       "bewegung": "gegner"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_2",
+       "text": "Gruppe",
+       "begriff": "Gruppe an Sabetha"
+      },
+      {
+       "art": "du",
+       "ort": "tank_2"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib dicht bei der Gruppe und heile sie. Läuft jemand mit einer Zeitbombe heraus, heile ihn nach der Explosion.",
+     "kurz": "Heil die Gruppe und jeden nach der Zeitbombe."
+    },
+    "kiter": {
+     "satz": "Steh links neben der Gruppe mit etwas Abstand: So landet Sabethas Flak bei dir. Tritt schwere Bomben von der Plattform. Hast du die Sapper Bomb, wirf sie auf das Launch Pad.",
+     "kurz": "Zieh die Flak auf dich, tritt schwere Bomben weg, wirf Sapper Bombs.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "mitte"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_2",
+       "text": "Gruppe",
+       "begriff": "Gruppe an Sabetha"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "Flak",
+       "ort": "du",
+       "r": 100,
+       "text": "Flak: meiden",
+       "boden": "leuchtend"
+      },
+      {
+       "art": "objekt",
+       "symbol": "bombe",
+       "ort": {
+        "winkel": 20,
+        "anteil": 0.3
+       },
+       "text": "Bombe: wegtreten",
+       "begriff": "schwere Bomben"
+      },
+      {
+       "art": "pfeil",
+       "von": {
+        "winkel": 20,
+        "anteil": 0.33
+       },
+       "nach": {
+        "winkel": 20,
+        "anteil": 0.6
+       }
+      },
+      {
+       "art": "du",
+       "ort": "kiter_2"
+      }
+     ]
+    },
+    "springer1": {
+     "satz": "Mach Schaden bei der Gruppe. Deine Kanonen kommen nach der Uhr, nicht nach der Phase: Zeit und Launch Pad stehen bei deiner Rolle. Geh 5 s vorher hin, lass dich hochwerfen, zerstör die Kanone.",
+     "kurz": "Mach Schaden, spring zu deinen Zeiten zur Kanone.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "mitte"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_2",
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_unten",
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_oben",
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_links",
+       "beispiel": true
+      }
+     ]
+    },
+    "springer2": {
+     "satz": "Mach Schaden bei der Gruppe. Deine Kanonen kommen nach der Uhr, nicht nach der Phase: Zeit und Launch Pad stehen bei deiner Rolle. Geh 5 s vorher hin, lass dich hochwerfen, zerstör die Kanone.",
+     "kurz": "Mach Schaden, spring zu deinen Zeiten zur Kanone.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "mitte"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_2",
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_links",
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_rechts",
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_oben",
+       "beispiel": true
+      }
+     ]
+    }
+   },
+   "alles": {
+    "satz": "So stehen alle: dicht an Sabetha, Flak-Kiter links, ein Springer auf dem Launch Pad.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "mitte"
+     },
+     {
+      "art": "wand",
+      "mechanik": "Flamewall",
+      "von": "mitte",
+      "nach": {
+       "winkel": 90,
+       "anteil": 0.37
+      },
+      "text": "Flammenwand"
+     },
+     {
+      "art": "bogen",
+      "von": 90,
+      "nach": 160,
+      "anteil": 0.3,
+      "bewegung": "gegner",
+      "rang": "neben"
+     },
+     {
+      "art": "bodenfeld",
+      "mechanik": "Flak",
+      "ort": "kiter_2",
+      "r": 100,
+      "boden": "leuchtend",
+      "rang": "neben"
+     },
+     {
+      "art": "spieler",
+      "ort": "kiter_2",
+      "text": "Flak-Kiter: Flak meiden",
+      "rang": "neben"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_2",
+      "text": "Gruppe, Boss halten, Heiler",
+      "begriff": "Gruppe an Sabetha"
+     },
+     {
+      "art": "spieler",
+      "ort": "platte_oben",
+      "text": "Springer",
+      "beispiel": true,
+      "rang": "neben"
+     },
+     {
+      "art": "pfeil",
+      "von": "platte_oben",
+      "nach": "kanone_oben",
+      "bewegung": "teleport",
+      "rang": "neben"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "Cannon",
+      "ort": {
+       "winkel": 112,
+       "anteil": 0.33
+      },
+      "text": "Kanonen-Kreis: raus",
+      "boden": "warnung"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "Timed Bomb",
+      "ort": {
+       "winkel": 330,
+       "anteil": 0.3
+      },
+      "boden": "warnung"
+     }
+    ]
+   }
+  },
+  {
+   "id": "knuckles",
+   "titel": "Knuckles bei 50 %",
+   "hp": "bei 50 %",
+   "hp_bereich": [
+    50,
+    50
+   ],
+   "ei_phasen": [
+    "Knuckles"
+   ],
+   "mechaniken": [
+    "knuckles",
+    "CC.K",
+    "CC.K Fail",
+    "Launched",
+    "Sap Bomb",
+    "Cannon"
+   ],
+   "was": "Knuckles erscheint: Brich seine Breakbar, sonst wirft er Spieler von der Plattform.",
+   "szenen": {
+    "dps": {
+     "satz": "Greif Knuckles an, aber steh nicht direkt in seiner Mitte. Erscheint seine Breakbar, setz sofort CC ein.",
+     "kurz": "DPS auf Knuckles, setz bei der Breakbar sofort CC ein.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "mitte",
+       "text": "Knuckles",
+       "silhouette": "humanoid",
+       "farbe": "rot"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "CC.K",
+       "ort": "mitte",
+       "r": 180,
+       "fuellung": "umriss",
+       "text": "Breakbar: CC!"
+      },
+      {
+       "art": "boss",
+       "ort": "sabetha_knuckles",
+       "text": "Sabetha: außen",
+       "mechanik": "sabetha",
+       "rang": "neben"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Cannon",
+       "ort": {
+        "winkel": 200,
+        "anteil": 0.3
+       },
+       "text": "Kanonen-Kreis: raus",
+       "boden": "warnung",
+       "rang": "neben"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 90,
+        "anteil": 0.09
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Halt Knuckles in der Mitte. Spar dein CC für seine Breakbar auf.",
+     "kurz": "Halt Knuckles in der Mitte, spar dein CC für die Breakbar."
+    },
+    "heiler": {
+     "satz": "Bleib bei der Gruppe an Knuckles und heile sie.",
+     "kurz": "Heil die Gruppe an Knuckles."
+    },
+    "kiter": {
+     "satz": "Hilf der Gruppe an Knuckles. Sabetha ist weg, es kommt kein Flak.",
+     "kurz": "Greif Knuckles mit der Gruppe an."
+    },
+    "springer2": {
+     "satz": "Hilf der Gruppe an Knuckles. Die Kanonen laufen nach der Uhr weiter: Zeit und Launch Pad stehen bei deiner Rolle. Geh 5 Sekunden vorher auf das Launch Pad, lass dich hochwerfen, zerstör die Kanone.",
+     "kurz": "DPS auf Knuckles, spring zu deinen Zeiten zur Kanone.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "mitte",
+       "text": "Knuckles",
+       "silhouette": "humanoid",
+       "farbe": "rot"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 240,
+        "anteil": 0.35
+       },
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_links",
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_rechts",
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_oben",
+       "beispiel": true
+      }
+     ]
+    },
+    "springer1": {
+     "satz": "Hilf der Gruppe an Knuckles. Die Kanonen laufen nach der Uhr weiter: Zeit und Launch Pad stehen bei deiner Rolle. Geh 5 Sekunden vorher auf das Launch Pad, lass dich hochwerfen, zerstör die Kanone.",
+     "kurz": "DPS auf Knuckles, spring zu deinen Zeiten zur Kanone.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "mitte",
+       "text": "Knuckles",
+       "silhouette": "humanoid",
+       "farbe": "rot"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 300,
+        "anteil": 0.35
+       },
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_unten",
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_oben",
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_links",
+       "beispiel": true
+      }
+     ]
+    }
+   },
+   "alles": {
+    "satz": "Greif Knuckles an, aber steh nicht direkt in seiner Mitte. Erscheint seine Breakbar, setz sofort CC ein.",
+    "objekte": [
+     {
+      "art": "add",
+      "ort": "mitte",
+      "text": "Knuckles",
+      "silhouette": "humanoid",
+      "farbe": "rot"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "CC.K",
+      "ort": "mitte",
+      "r": 180,
+      "fuellung": "umriss",
+      "text": "Breakbar: CC!"
+     },
+     {
+      "art": "boss",
+      "ort": "sabetha_knuckles",
+      "text": "Sabetha: außen",
+      "mechanik": "sabetha",
+      "rang": "neben"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "Cannon",
+      "ort": {
+       "winkel": 200,
+       "anteil": 0.3
+      },
+      "text": "Kanonen-Kreis: raus",
+      "boden": "warnung",
+      "rang": "neben"
+     },
+     {
+      "art": "ziel",
+      "ort": "kanone_unten",
+      "beispiel": true,
+      "rang": "neben"
+     },
+     {
+      "art": "ziel",
+      "ort": "kanone_oben",
+      "beispiel": true,
+      "rang": "neben"
+     },
+     {
+      "art": "ziel",
+      "ort": "kanone_links",
+      "beispiel": true,
+      "rang": "neben"
+     },
+     {
+      "art": "ziel",
+      "ort": "kanone_rechts",
+      "beispiel": true,
+      "rang": "neben"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mitte_2",
+   "titel": "Dritte Phase: zwei Zeitbomben",
+   "hp": "50 bis 25 %",
+   "hp_bereich": [
+    50,
+    25
+   ],
+   "ei_phasen": [
+    "Phase 3"
+   ],
+   "mechaniken": [
+    "Flamewall",
+    "Timed Bomb",
+    "TimeB Down",
+    "TimeB Kill",
+    "Sap Bomb",
+    "Launched",
+    "Cannon",
+    "Flak",
+    "Kick Bomb"
+   ],
+   "was": "Wie vorher, aber jetzt tragen zwei Spieler gleichzeitig eine Zeitbombe.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh mit der Gruppe dicht an Sabetha. Kommt die Flammenwand, lauf ihr gegen den Uhrzeigersinn hinterher. Hast du eine der zwei Zeitbomben, lauf allein in eine andere Richtung.",
+     "kurz": "Steh dicht an Sabetha, lauf der Flammenwand hinterher, geh mit Zeitbombe raus.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "mitte"
+      },
+      {
+       "art": "wand",
+       "mechanik": "Flamewall",
+       "von": "mitte",
+       "nach": {
+        "winkel": 270,
+        "anteil": 0.37
+       },
+       "text": "Flammenwand"
+      },
+      {
+       "art": "bogen",
+       "von": 270,
+       "nach": 340,
+       "anteil": 0.3,
+       "bewegung": "gegner"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "Flak",
+       "ort": "kiter_3",
+       "r": 100,
+       "boden": "leuchtend",
+       "rang": "neben"
+      },
+      {
+       "art": "spieler",
+       "ort": "kiter_3",
+       "text": "Flak-Kiter: Flak meiden",
+       "rang": "neben"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Cannon",
+       "ort": {
+        "winkel": 292,
+        "anteil": 0.33
+       },
+       "text": "Kanonen-Kreis: raus",
+       "boden": "warnung"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_3"
+      },
+      {
+       "art": "pfeil",
+       "von": "du",
+       "nach": {
+        "winkel": 330,
+        "anteil": 0.3
+       }
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Timed Bomb",
+       "text": "Zeitbombe: raus",
+       "ort": {
+        "winkel": 330,
+        "anteil": 0.3
+       },
+       "boden": "warnung"
+      },
+      {
+       "art": "spieler",
+       "ort": {
+        "winkel": 240,
+        "anteil": 0.32
+       },
+       "beispiel": true,
+       "rang": "neben"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Timed Bomb",
+       "ort": {
+        "winkel": 240,
+        "anteil": 0.32
+       },
+       "text": "zweite Zeitbombe",
+       "boden": "warnung"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Halt Sabetha in der Mitte, dreh sie zur nächsten Kanone: Dort entsteht die Flammenwand. Lauf der Wand hinterher.",
+     "kurz": "Halt Sabetha in der Mitte, dreh sie zur nächsten Kanone.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "mitte"
+      },
+      {
+       "art": "wand",
+       "mechanik": "Flamewall",
+       "von": "mitte",
+       "nach": {
+        "winkel": 270,
+        "anteil": 0.37
+       },
+       "text": "Flammenwand"
+      },
+      {
+       "art": "bogen",
+       "von": 270,
+       "nach": 340,
+       "anteil": 0.3,
+       "bewegung": "gegner"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_3",
+       "text": "Gruppe",
+       "begriff": "Gruppe an Sabetha"
+      },
+      {
+       "art": "du",
+       "ort": "tank_3"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib dicht bei der Gruppe und heile sie. Läuft jemand mit einer Zeitbombe heraus, heile ihn nach der Explosion.",
+     "kurz": "Heil die Gruppe und jeden nach der Zeitbombe."
+    },
+    "kiter": {
+     "satz": "Steh links neben der Gruppe mit etwas Abstand: So landet Sabethas Flak bei dir. Tritt schwere Bomben von der Plattform. Hast du die Sapper Bomb, wirf sie auf das Launch Pad.",
+     "kurz": "Zieh die Flak auf dich, tritt schwere Bomben weg, wirf Sapper Bombs.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "mitte"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_3",
+       "text": "Gruppe",
+       "begriff": "Gruppe an Sabetha"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "Flak",
+       "ort": "du",
+       "r": 100,
+       "text": "Flak: meiden",
+       "boden": "leuchtend"
+      },
+      {
+       "art": "objekt",
+       "symbol": "bombe",
+       "ort": {
+        "winkel": 20,
+        "anteil": 0.3
+       },
+       "text": "Bombe: wegtreten",
+       "begriff": "schwere Bomben"
+      },
+      {
+       "art": "pfeil",
+       "von": {
+        "winkel": 20,
+        "anteil": 0.33
+       },
+       "nach": {
+        "winkel": 20,
+        "anteil": 0.6
+       }
+      },
+      {
+       "art": "du",
+       "ort": "kiter_3"
+      }
+     ]
+    },
+    "springer1": {
+     "satz": "Mach Schaden bei der Gruppe. Deine Kanonen kommen nach der Uhr, nicht nach der Phase: Zeit und Launch Pad stehen bei deiner Rolle. Geh 5 s vorher hin, lass dich hochwerfen, zerstör die Kanone.",
+     "kurz": "Mach Schaden, spring zu deinen Zeiten zur Kanone.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "mitte"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_3",
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_unten",
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_oben",
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_links",
+       "beispiel": true
+      }
+     ]
+    },
+    "springer2": {
+     "satz": "Mach Schaden bei der Gruppe. Deine Kanonen kommen nach der Uhr, nicht nach der Phase: Zeit und Launch Pad stehen bei deiner Rolle. Geh 5 s vorher hin, lass dich hochwerfen, zerstör die Kanone.",
+     "kurz": "Mach Schaden, spring zu deinen Zeiten zur Kanone.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "mitte"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_3",
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_links",
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_rechts",
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_oben",
+       "beispiel": true
+      }
+     ]
+    }
+   },
+   "alles": {
+    "satz": "So stehen alle: dicht an Sabetha, Flak-Kiter links, ein Springer auf dem Launch Pad.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "mitte"
+     },
+     {
+      "art": "wand",
+      "mechanik": "Flamewall",
+      "von": "mitte",
+      "nach": {
+       "winkel": 270,
+       "anteil": 0.37
+      },
+      "text": "Flammenwand"
+     },
+     {
+      "art": "bogen",
+      "von": 270,
+      "nach": 340,
+      "anteil": 0.3,
+      "bewegung": "gegner",
+      "rang": "neben"
+     },
+     {
+      "art": "bodenfeld",
+      "mechanik": "Flak",
+      "ort": "kiter_3",
+      "r": 100,
+      "boden": "leuchtend",
+      "rang": "neben"
+     },
+     {
+      "art": "spieler",
+      "ort": "kiter_3",
+      "text": "Flak-Kiter: Flak meiden",
+      "rang": "neben"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_3",
+      "text": "Gruppe, Boss halten, Heiler",
+      "begriff": "Gruppe an Sabetha"
+     },
+     {
+      "art": "spieler",
+      "ort": "platte_unten",
+      "text": "Springer",
+      "beispiel": true,
+      "rang": "neben"
+     },
+     {
+      "art": "pfeil",
+      "von": "platte_unten",
+      "nach": "kanone_unten",
+      "bewegung": "teleport",
+      "rang": "neben"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "Cannon",
+      "ort": {
+       "winkel": 292,
+       "anteil": 0.33
+      },
+      "text": "Kanonen-Kreis: raus",
+      "boden": "warnung"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "Timed Bomb",
+      "ort": {
+       "winkel": 330,
+       "anteil": 0.3
+      },
+      "boden": "warnung"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "Timed Bomb",
+      "ort": {
+       "winkel": 240,
+       "anteil": 0.32
+      },
+      "text": "zweite Zeitbombe",
+      "boden": "warnung"
+     }
+    ]
+   }
+  },
+  {
+   "id": "karde",
+   "titel": "Karde bei 25 %",
+   "hp": "bei 25 %",
+   "hp_bereich": [
+    25,
+    25
+   ],
+   "ei_phasen": [
+    "Karde"
+   ],
+   "mechaniken": [
+    "karde",
+    "Karde Flame",
+    "Launched",
+    "Sap Bomb",
+    "Cannon"
+   ],
+   "was": "Karde erscheint und sprüht Flammen in einem Kegel nach vorn.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh hinter oder neben Karde, nie vor ihm, greif ihn schnell an.",
+     "kurz": "Steh hinter Karde und greif ihn an.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "mitte",
+       "text": "Karde",
+       "silhouette": "humanoid",
+       "farbe": "rot"
+      },
+      {
+       "art": "kegel",
+       "mechanik": "Karde Flame",
+       "ort": "mitte",
+       "richtung": 270,
+       "breite": 60,
+       "r": 600,
+       "text": "vorn: Flammen"
+      },
+      {
+       "art": "boss",
+       "ort": "sabetha_karde",
+       "text": "Sabetha: außen",
+       "mechanik": "sabetha",
+       "rang": "neben"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Cannon",
+       "ort": {
+        "winkel": 112,
+        "anteil": 0.33
+       },
+       "text": "Kanonen-Kreis: raus",
+       "boden": "warnung",
+       "rang": "neben"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 90,
+        "anteil": 0.09
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Halt Karde in der Mitte und dreh ihn von der Gruppe weg.",
+     "kurz": "Halt Karde in der Mitte, dreh ihn weg."
+    },
+    "heiler": {
+     "satz": "Bleib bei der Gruppe an Karde und heile sie.",
+     "kurz": "Heil die Gruppe an Karde."
+    },
+    "kiter": {
+     "satz": "Hilf der Gruppe an Karde. Sabetha ist weg, es kommt kein Flak.",
+     "kurz": "Mach mit der Gruppe Schaden auf Karde."
+    },
+    "springer2": {
+     "satz": "Hilf der Gruppe an Karde. Die Kanonen laufen nach der Uhr weiter: Zeit und Launch Pad stehen bei deiner Rolle. Geh 5 Sekunden vorher auf das Launch Pad, lass dich hochwerfen, zerstör die Kanone.",
+     "kurz": "Greif Karde an, spring zu deinen Zeiten zur Kanone.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "mitte",
+       "text": "Karde",
+       "silhouette": "humanoid",
+       "farbe": "rot"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 240,
+        "anteil": 0.35
+       },
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_links",
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_rechts",
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_oben",
+       "beispiel": true
+      }
+     ]
+    },
+    "springer1": {
+     "satz": "Hilf der Gruppe an Karde. Die Kanonen laufen nach der Uhr weiter: Zeit und Launch Pad stehen bei deiner Rolle. Geh 5 Sekunden vorher auf das Launch Pad, lass dich hochwerfen, zerstör die Kanone.",
+     "kurz": "Greif Karde an, spring zu deinen Zeiten zur Kanone.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "mitte",
+       "text": "Karde",
+       "silhouette": "humanoid",
+       "farbe": "rot"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 300,
+        "anteil": 0.35
+       },
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_unten",
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_oben",
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_links",
+       "beispiel": true
+      }
+     ]
+    }
+   },
+   "alles": {
+    "satz": "Steh hinter oder neben Karde, nie vor ihm, greif ihn schnell an.",
+    "objekte": [
+     {
+      "art": "add",
+      "ort": "mitte",
+      "text": "Karde",
+      "silhouette": "humanoid",
+      "farbe": "rot"
+     },
+     {
+      "art": "kegel",
+      "mechanik": "Karde Flame",
+      "ort": "mitte",
+      "richtung": 270,
+      "breite": 60,
+      "r": 600,
+      "text": "vorn: Flammen"
+     },
+     {
+      "art": "boss",
+      "ort": "sabetha_karde",
+      "text": "Sabetha: außen",
+      "mechanik": "sabetha",
+      "rang": "neben"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "Cannon",
+      "ort": {
+       "winkel": 112,
+       "anteil": 0.33
+      },
+      "text": "Kanonen-Kreis: raus",
+      "boden": "warnung",
+      "rang": "neben"
+     },
+     {
+      "art": "ziel",
+      "ort": "kanone_unten",
+      "beispiel": true,
+      "rang": "neben"
+     },
+     {
+      "art": "ziel",
+      "ort": "kanone_oben",
+      "beispiel": true,
+      "rang": "neben"
+     },
+     {
+      "art": "ziel",
+      "ort": "kanone_links",
+      "beispiel": true,
+      "rang": "neben"
+     },
+     {
+      "art": "ziel",
+      "ort": "kanone_rechts",
+      "beispiel": true,
+      "rang": "neben"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ende",
+   "titel": "Ende: letzte Kanonen",
+   "hp": "25 bis 0 %",
+   "hp_bereich": [
+    25,
+    0
+   ],
+   "ei_phasen": [
+    "Phase 4"
+   ],
+   "mechaniken": [
+    "Flamewall",
+    "Timed Bomb",
+    "TimeB Down",
+    "TimeB Kill",
+    "Sap Bomb",
+    "Launched",
+    "Cannon",
+    "Flak",
+    "Kick Bomb"
+   ],
+   "was": "Nach Kanone 8 beginnt die Reihe von vorn, ab 9:00 feuern alle vier Kanonen.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh mit der Gruppe dicht an Sabetha. Kommt die Flammenwand, lauf ihr gegen den Uhrzeigersinn hinterher. Jetzt zählt Schaden: Sabetha muss fallen.",
+     "kurz": "Steh dicht an Sabetha, lauf der Flammenwand hinterher, geh mit Zeitbombe raus.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "mitte"
+      },
+      {
+       "art": "wand",
+       "mechanik": "Flamewall",
+       "von": "mitte",
+       "nach": {
+        "winkel": 90,
+        "anteil": 0.37
+       },
+       "text": "Flammenwand"
+      },
+      {
+       "art": "bogen",
+       "von": 90,
+       "nach": 160,
+       "anteil": 0.3,
+       "bewegung": "gegner"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "Flak",
+       "ort": "kiter_4",
+       "r": 100,
+       "boden": "leuchtend",
+       "rang": "neben"
+      },
+      {
+       "art": "spieler",
+       "ort": "kiter_4",
+       "text": "Flak-Kiter: Flak meiden",
+       "rang": "neben"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Cannon",
+       "ort": {
+        "winkel": 202,
+        "anteil": 0.33
+       },
+       "text": "Kanonen-Kreis: raus",
+       "boden": "warnung"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_4"
+      },
+      {
+       "art": "pfeil",
+       "von": "du",
+       "nach": {
+        "winkel": 330,
+        "anteil": 0.3
+       },
+       "text": "Zeitbombe: raus"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Timed Bomb",
+       "ort": {
+        "winkel": 330,
+        "anteil": 0.3
+       },
+       "boden": "warnung"
+      },
+      {
+       "art": "spieler",
+       "ort": {
+        "winkel": 240,
+        "anteil": 0.32
+       },
+       "beispiel": true,
+       "rang": "neben"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Timed Bomb",
+       "ort": {
+        "winkel": 240,
+        "anteil": 0.32
+       },
+       "text": "zweite Zeitbombe",
+       "boden": "warnung"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Halt Sabetha in der Mitte, dreh sie zur nächsten Kanone: Dort entsteht die Flammenwand. Lauf der Wand hinterher.",
+     "kurz": "Halt Sabetha in der Mitte, dreh sie zur nächsten Kanone.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "mitte"
+      },
+      {
+       "art": "wand",
+       "mechanik": "Flamewall",
+       "von": "mitte",
+       "nach": {
+        "winkel": 90,
+        "anteil": 0.37
+       },
+       "text": "Flammenwand"
+      },
+      {
+       "art": "bogen",
+       "von": 90,
+       "nach": 160,
+       "anteil": 0.3,
+       "bewegung": "gegner"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_4",
+       "text": "Gruppe",
+       "begriff": "Gruppe an Sabetha"
+      },
+      {
+       "art": "du",
+       "ort": "tank_4"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib dicht bei der Gruppe und heile sie. Läuft jemand mit einer Zeitbombe heraus, heile ihn nach der Explosion.",
+     "kurz": "Heil die Gruppe und jeden nach der Zeitbombe."
+    },
+    "kiter": {
+     "satz": "Steh links neben der Gruppe mit etwas Abstand: So landet Sabethas Flak bei dir. Tritt schwere Bomben von der Plattform. Hast du die Sapper Bomb, wirf sie auf das Launch Pad.",
+     "kurz": "Zieh die Flak auf dich, tritt schwere Bomben weg, wirf Sapper Bombs.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "mitte"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_4",
+       "text": "Gruppe",
+       "begriff": "Gruppe an Sabetha"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "Flak",
+       "ort": "du",
+       "r": 100,
+       "text": "Flak: meiden",
+       "boden": "leuchtend"
+      },
+      {
+       "art": "objekt",
+       "symbol": "bombe",
+       "ort": {
+        "winkel": 20,
+        "anteil": 0.3
+       },
+       "text": "Bombe: wegtreten",
+       "begriff": "schwere Bomben"
+      },
+      {
+       "art": "pfeil",
+       "von": {
+        "winkel": 20,
+        "anteil": 0.33
+       },
+       "nach": {
+        "winkel": 20,
+        "anteil": 0.6
+       }
+      },
+      {
+       "art": "du",
+       "ort": "kiter_4"
+      }
+     ]
+    },
+    "springer1": {
+     "satz": "Mach Schaden bei der Gruppe. Deine Kanonen kommen nach der Uhr, nicht nach der Phase: Zeit und Launch Pad stehen bei deiner Rolle. Geh 5 s vorher hin, lass dich hochwerfen, zerstör die Kanone.",
+     "kurz": "Mach Schaden, spring zu deinen Zeiten zur Kanone.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "mitte"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_4",
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_unten",
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_oben",
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_links",
+       "beispiel": true
+      }
+     ]
+    },
+    "springer2": {
+     "satz": "Mach Schaden bei der Gruppe. Deine Kanonen kommen nach der Uhr, nicht nach der Phase: Zeit und Launch Pad stehen bei deiner Rolle. Geh 5 s vorher hin, lass dich hochwerfen, zerstör die Kanone.",
+     "kurz": "Mach Schaden, spring zu deinen Zeiten zur Kanone.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "mitte"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_4",
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_links",
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_rechts",
+       "beispiel": true
+      },
+      {
+       "art": "ziel",
+       "ort": "kanone_oben",
+       "beispiel": true
+      }
+     ]
+    }
+   },
+   "alles": {
+    "satz": "So stehen alle: dicht an Sabetha, Flak-Kiter links, ein Springer auf dem Launch Pad.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "mitte"
+     },
+     {
+      "art": "wand",
+      "mechanik": "Flamewall",
+      "von": "mitte",
+      "nach": {
+       "winkel": 90,
+       "anteil": 0.37
+      },
+      "text": "Flammenwand"
+     },
+     {
+      "art": "bogen",
+      "von": 90,
+      "nach": 160,
+      "anteil": 0.3,
+      "bewegung": "gegner",
+      "rang": "neben"
+     },
+     {
+      "art": "bodenfeld",
+      "mechanik": "Flak",
+      "ort": "kiter_4",
+      "r": 100,
+      "boden": "leuchtend",
+      "rang": "neben"
+     },
+     {
+      "art": "spieler",
+      "ort": "kiter_4",
+      "text": "Flak-Kiter: Flak meiden",
+      "rang": "neben"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_4",
+      "text": "Gruppe, Boss halten, Heiler",
+      "begriff": "Gruppe an Sabetha"
+     },
+     {
+      "art": "spieler",
+      "ort": "platte_links",
+      "text": "Springer",
+      "beispiel": true,
+      "rang": "neben"
+     },
+     {
+      "art": "pfeil",
+      "von": "platte_links",
+      "nach": "kanone_links",
+      "bewegung": "teleport",
+      "rang": "neben"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "Cannon",
+      "ort": {
+       "winkel": 202,
+       "anteil": 0.33
+      },
+      "text": "Kanonen-Kreis: raus",
+      "boden": "warnung"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "Timed Bomb",
+      "ort": {
+       "winkel": 330,
+       "anteil": 0.3
+      },
+      "boden": "warnung"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "Timed Bomb",
+      "ort": {
+       "winkel": 240,
+       "anteil": 0.32
+      },
+      "text": "zweite Zeitbombe",
+      "boden": "warnung"
+     }
+    ]
+   }
+  }
+ ],
+ "mechaniken": [
+  {
+   "id": "sabetha",
+   "form": "boss",
+   "text": {
+    "name": "Sabetha",
+    "was": "Steht in der Mitte der Plattform. Bei 75, 50 und 25 % springt sie weg und schickt einen Champion."
+   },
+   "art": "wissen",
+   "info": "Sabetha springt bei 75, 50 und 25 % weg und schickt einen Champion.",
+   "tun": "Greif den Champion an, bis Sabetha zurückkommt.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Sabetha steht während des Champion-Kampfs am Rand der Plattform (aus den Logs gemessen).",
+    "quelle": "L1"
+   }
+  },
+  {
+   "ei_name": "Flamewall",
+   "form": "wand",
+   "farbe": "orange",
+   "art": "sicher",
+   "info": "Eine Flammenwand dreht sich um Sabetha und tötet jeden, den sie trifft.",
+   "tun": "Lauf dicht an Sabetha und bleib gegenüber der Wand.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Wand dreht sich in 10 s einmal gegen den Uhrzeigersinn um Sabetha. Die Karte zeigt eine Stellung und den Drehpfeil.",
+    "quelle": "Q4"
+   },
+   "breite": 60,
+   "quelle": "Q4",
+   "zeit": {
+    "erstes": 30000,
+    "takt": 44000,
+    "quelle": "L4",
+    "beleg": "Replays: erste Wand nach 29 bis 32 s. Danach alle 43 bis 45 s."
+   }
+  },
+  {
+   "ei_name": "Timed Bomb",
+   "form": "kreis",
+   "r": 280,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "raus",
+   "symbol": "bombe",
+   "info": "Du bekommst eine Zeitbombe, die nach 3 Sekunden explodiert.",
+   "tun": "Lauf sofort aus der Gruppe, komm erst nach der Explosion zurück.",
+   "legende": "Zeitbombe",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Der Kreis liegt um den Spieler mit der Bombe und füllt sich in 3 Sekunden bis zur Explosion.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "laedt": 3000,
+    "lebt": 3000,
+    "takt": 16000,
+    "quelle": "L4",
+    "beleg": "Replays: Der Kreis füllt sich 3 s bis zum Knall. Neue Bombe alle 15 bis 17 s."
+   }
+  },
+  {
+   "ei_name": "TimeB Down",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Die Zeitbombe eines Mitspielers hat dich umgeworfen.",
+   "tun": "Halt Abstand zu Spielern mit Zeitbombe."
+  },
+  {
+   "ei_name": "TimeB Kill",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Die Zeitbombe eines Mitspielers hat dich getötet.",
+   "tun": "Halt Abstand zu Spielern mit Zeitbombe."
+  },
+  {
+   "ei_name": "Sap Bomb",
+   "form": "kreis",
+   "r": 180,
+   "farbe": "gruen",
+   "quelle": "Q4",
+   "anzahl": {
+    "min": 1,
+    "max": 1
+   },
+   "folge": "Landet die Bombe nicht auf dem Launch Pad, fliegt kein Springer hoch. Die Kanone feuert weiter auf die Plattform.",
+   "zuweisung": "gruppe",
+   "art": "aufgabe",
+   "symbol": "bombe",
+   "info": "Ein Spieler bekommt eine Sapper Bomb, meist der Flak-Kiter.",
+   "tun": "Wirf sie mit der Sonderaktion auf den Springer auf dem Launch Pad.",
+   "zeit": {
+    "lebt": 1000,
+    "quelle": "Q4",
+    "beleg": "Elite Insights zeichnet den Bodenkreis der geworfenen Sapper Bomb 1000 ms (Sabetha.cs, Sapper Bomb Ground AoE)."
+   }
+  },
+  {
+   "ei_name": "Launched",
+   "form": "symbol",
+   "anzahl": {
+    "min": 1,
+    "max": 1
+   },
+   "folge": "Stehen mehrere auf dem Launch Pad, fliegen alle hoch und sind 50 s gesperrt. Dann fehlt ein Springer.",
+   "zuweisung": "rotation",
+   "art": "aufgabe",
+   "symbol": "sprungplatte",
+   "info": "Die Bombe schleudert genau einen Springer vom Launch Pad zur Kanone.",
+   "tun": "Zerstör oben die Kanone, dann komm zurück zur Gruppe."
+  },
+  {
+   "ei_name": "Cannon",
+   "form": "kreis",
+   "r": 240,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "symbol": "kanone",
+   "info": "Kanonen am Rand schießen orange Kanonen-Kreise auf die Plattform.",
+   "tun": "Geh aus den Kanonen-Kreisen.",
+   "legende": "Kanonen-Kreis",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Die Kanone markiert einen Kreis auf der Plattform, der sich füllt, bevor die Kugeln einschlagen.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "laedt": 3500,
+    "lebt": 3500,
+    "erstes": 38600,
+    "quelle": "L4",
+    "beleg": "Replays: Erster Kreis 8 s nach der Kanone. Jeder Kreis füllt sich 3,5 s."
+   }
+  },
+  {
+   "material": "feuer",
+   "ei_name": "Flak",
+   "form": "bodenfeld",
+   "r": 100,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Sabetha schießt Flak-Feuer, das lange liegen bleibt.",
+   "tun": "Geh aus dem Flak-Feuer.",
+   "legende": "Flak-Feuer",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Flak-Schüsse hinterlassen Feuerflächen, die lange liegen bleiben.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "lebt": 25000,
+    "takt": 8000,
+    "quelle": "L4",
+    "beleg": "Replays: Die Felder liegen 25 s. Neue Salve alle 7 bis 9 s."
+   }
+  },
+  {
+   "ei_name": "Kick Bomb",
+   "form": "symbol",
+   "art": "aufgabe",
+   "symbol": "bombe",
+   "info": "Schwere Bomben liegen auf der Plattform und schaden ihr beim Explodieren.",
+   "tun": "Tritt schwere Bomben von der Plattform, bevor sie explodieren."
+  },
+  {
+   "id": "kernan",
+   "form": "kegel",
+   "r": 1500,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "text": {
+    "name": "Kernan",
+    "was": "Champion bei 75 %. Schießt drei Kegel aus Kugeln nach vorn, jeder breiter als der vorige.",
+    "ausweichen": "Steh hinter oder neben ihr."
+   },
+   "art": "ausweichen",
+   "info": "Kernan schießt drei Kegel nach vorn, jeder breiter als der vorige.",
+   "tun": "Steh hinter oder neben ihr.",
+   "legende": "Kernans Kegel",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Kernan schießt drei Kegel nacheinander (28, 54 und 81 Grad); die Karte zeigt den breitesten.",
+    "quelle": "Q4"
+   }
+  },
+  {
+   "id": "knuckles",
+   "form": "add",
+   "text": {
+    "name": "Knuckles",
+    "was": "Champion bei 50 %. Hat eine Breakbar; bricht sie niemand, wirft er Spieler von der Plattform.",
+    "ausweichen": "Spart CC für seine Breakbar auf."
+   },
+   "art": "cc",
+   "info": "Bricht niemand seine Breakbar, wirft Knuckles Spieler von der Plattform.",
+   "tun": "Spar dein CC für seine Breakbar auf."
+  },
+  {
+   "ei_name": "CC.K",
+   "form": "symbol",
+   "art": "cc",
+   "info": "Knuckles bekommt eine Breakbar, einen blauen Balken unter seinem Leben.",
+   "tun": "Setz sofort CC ein.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Elite Insights zeichnet die Breakbar als Kreis um Knuckles, der bei ihm bleibt.",
+    "quelle": "Q4"
+   }
+  },
+  {
+   "ei_name": "CC.K Fail",
+   "form": "symbol",
+   "art": "cc",
+   "info": "Niemand hat die Breakbar rechtzeitig gebrochen.",
+   "tun": "Setz dein CC gleichzeitig mit den anderen ein."
+  },
+  {
+   "id": "karde",
+   "form": "add",
+   "text": {
+    "name": "Karde",
+    "was": "Champion bei 25 %. Sprüht Flammen in einem Kegel nach vorn."
+   },
+   "art": "wissen",
+   "info": "Karde kommt bei 25 % und sprüht Flammen nach vorn.",
+   "tun": "Greif Karde von der Seite an."
+  },
+  {
+   "material": "feuer",
+   "ei_name": "Karde Flame",
+   "form": "kegel",
+   "r": 600,
+   "farbe": "gelb",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Karde sprüht Flammen in einem Kegel auf einen Spieler.",
+   "tun": "Steh nicht vor Karde.",
+   "legende": "Flammenkegel",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Karde speit die Flammen in einen Kegel von 60 Grad nach vorn.",
+    "quelle": "Q4"
+   },
+   "breite": 60,
+   "zeit": {
+    "lebt": 4000,
+    "quelle": "Q4",
+    "beleg": "Elite Insights zeichnet den Flammenkegel 4 s lang."
+   }
+  },
+  {
+   "ei_name": "Kick.B",
+   "form": "add",
+   "art": "ausweichen",
+   "info": "Banditen treten dich weg, auch von der Plattform.",
+   "tun": "Halt Abstand zu Banditen oder nutz Stability."
+  }
+ ],
+ "geplant_gespielt": {
+  "geplant": "ArenaNet wollte zuerst Trupps über Brücken zu den Kanonen schicken. Zu langsam, darum werfen Spieler einander jetzt per Sapper Bomb hoch. Die Flammenwand sollte gut zu sehen, aber nicht zu umgehen sein.",
+  "quelle": "Q6",
+  "punkte": [
+   {
+    "thema": "Kanonen",
+    "heute": "Zwei Springer wechseln sich ab, weil nach jedem Sprung 50 Sekunden Sperre folgen. Auch Top-Gruppen springen weiterhin zu den Kanonen.",
+    "quelle": "Q1",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Aufstellung",
+    "heute": "Die Gruppe steht dicht an Sabetha, nur der Flak-Kiter links mit Abstand.",
+    "quelle": "L1",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Ende",
+    "heute": "Ab etwa 15 bis 20 % lassen viele Gruppen die Kanonen aus.",
+    "quelle": "Q2",
+    "sicherheit": "wahrscheinlich"
+   }
+  ]
+ },
+ "cheese": [
+  {
+   "titel": "Letzte Kanonen auslassen",
+   "text": "Niemand springt mehr, alle machen Schaden. Sabetha stirbt, bevor die Kanonen feuern.",
+   "wer": "Gruppen mit viel Schaden",
+   "risiko": "Die Plattform nimmt weiter Schaden. Reicht die Zeit nicht, bricht sie.",
+   "voraussetzungen": [
+    "Genug Schaden für die letzten 20 %",
+    "Die Plattform hat noch viel Leben"
+   ],
+   "ausloeser": "Sabetha hat etwa 20 % oder weniger, und die nächste Kanone erscheint.",
+   "abbruch": "Das Leben der Plattform fällt schnell, oder der Schaden reicht sichtbar nicht.",
+   "rueckfall": "Der nächste Springer geht sofort zur Kanone, wie gewohnt.",
+   "quelle": "Q2",
+   "modus": "normal"
+  }
+ ],
+ "videos": [
+  {
+   "titel": "Sabetha - How to Do Cannons - Guild Wars 2 Raid Guide",
+   "kanal": "UnboundJoy",
+   "datum": "2024-06-27",
+   "url": "https://www.youtube.com/watch?v=Vb2-AtEhMHU",
+   "art": "erklaerung",
+   "modus": "normal",
+   "zeitmarke_s": 87
+  },
+  {
+   "titel": "GW2 | Sabetha | Heal Troubadour (Solo Heal, Kite)",
+   "kanal": "ValfynGaming",
+   "datum": "2026-09-02",
+   "url": "https://www.youtube.com/watch?v=WtULXuQN1Bw",
+   "art": "pov",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  },
+  {
+   "titel": "[GW2] Sabetha | Ritualist POV | July 2026 Patch",
+   "kanal": "Luthi",
+   "datum": "2026-10-14",
+   "url": "https://www.youtube.com/watch?v=vpKXfqt2sJY",
+   "art": "pov",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  }
+ ],
+ "unklar": [
+  {
+   "id": "flammenwand-immunitaet",
+   "thema": "Flammenwand und Unverwundbarkeit",
+   "text": "Laut ArenaNet (2016) tötet die Wand auch durch Unverwundbarkeit. Laut GuildJen (2026) kommt man mit Unverwundbarkeit durch.",
+   "quellen": [
+    "Q6",
+    "Q2"
+   ],
+   "bezug": [
+    "mechanik:Flamewall"
+   ]
+  },
+  {
+   "id": "sprungplatten-lage",
+   "thema": "Lage der Launch Pads",
+   "text": "Die Launch Pads liegen am Plattformrand zu jeder Kanone hin. Ihre genauen Orte sind nicht gemessen.",
+   "quellen": [
+    "Q8"
+   ],
+   "bezug": [
+    "ort:platte_unten",
+    "ort:platte_links",
+    "ort:platte_oben",
+    "ort:platte_rechts"
+   ]
+  },
+  {
+   "id": "g_breakbar-champion",
+   "thema": "Wer die Breakbar hat",
+   "text": "Der Mechanik-Katalog nennt Karde, Elite Insights nennt Knuckles mit Platform Quake.",
+   "quellen": [
+    "Q4"
+   ],
+   "bezug": [
+    "mechanik:CC.K"
+   ]
+  }
+ ],
+ "geklaert": [
+  {
+   "id": "erste-kanone",
+   "text": "Im Top-Log erscheint die erste Kanone bei 30,5 Sekunden; die 3 Sekunden Unterschied zwischen Hardstuck und Snow Crows sind Rundung.",
+   "quellen": [
+    "L2",
+    "Q1",
+    "Q3"
+   ]
+  }
+ ],
+ "mechanik_liste": [
+  {
+   "id": "springer",
+   "name": "Zur Kanone springen",
+   "karten": [
+    "Launched"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "springer1": {
+      "variante": "s1"
+     },
+     "springer2": {
+      "variante": "s2"
+     }
+    },
+    "schritte": [
+     "anfang",
+     "mitte_1",
+     "mitte_2",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 54000,
+    "zeitachse": {
+     "start": 31000,
+     "raffung": [
+      {
+       "von": 0,
+       "bis": 54000,
+       "faktor": 2
+      }
+     ],
+     "spruenge": [
+      {
+       "bei": 13500,
+       "ms": 3000
+      },
+      {
+       "bei": 27000,
+       "ms": 3000
+      },
+      {
+       "bei": 40500,
+       "ms": 3000
+      }
+     ]
+    },
+    "akteure": [
+     {
+      "id": "sabetha",
+      "art": "boss",
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mitte"
+       },
+       {
+        "t": 7250,
+        "ort": "mitte"
+       },
+       {
+        "t": 7300,
+        "ort": "sabetha_kernan",
+        "art": "sprung"
+       },
+       {
+        "t": 15100,
+        "ort": "sabetha_kernan"
+       },
+       {
+        "t": 15150,
+        "ort": "mitte",
+        "art": "sprung"
+       },
+       {
+        "t": 36250,
+        "ort": "mitte"
+       },
+       {
+        "t": 36300,
+        "ort": "sabetha_knuckles",
+        "art": "sprung"
+       },
+       {
+        "t": 43100,
+        "ort": "sabetha_knuckles"
+       },
+       {
+        "t": 43150,
+        "ort": "mitte",
+        "art": "sprung"
+       }
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_1"
+       }
+      ]
+     },
+     {
+      "id": "du_s1",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "s1"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_1"
+       },
+       {
+        "t": 2250,
+        "ort": "platte_unten"
+       },
+       {
+        "t": 4000,
+        "ort": "platte_unten"
+       },
+       {
+        "t": 6000,
+        "ort": "kanone_unten",
+        "art": "flug"
+       },
+       {
+        "t": 8500,
+        "ort": "kanone_unten"
+       },
+       {
+        "t": 10750,
+        "ort": "platte_unten",
+        "art": "flug"
+       },
+       {
+        "t": 13500,
+        "ort": "gruppe_1",
+        "art": "sprung"
+       },
+       {
+        "t": 27000,
+        "ort": "gruppe_1",
+        "art": "sprung"
+       },
+       {
+        "t": 29250,
+        "ort": "platte_oben"
+       },
+       {
+        "t": 31000,
+        "ort": "platte_oben"
+       },
+       {
+        "t": 32750,
+        "ort": "kanone_oben",
+        "art": "flug"
+       },
+       {
+        "t": 35625,
+        "ort": "kanone_oben"
+       },
+       {
+        "t": 37750,
+        "ort": "platte_oben",
+        "art": "flug"
+       },
+       {
+        "t": 40500,
+        "ort": "gruppe_1",
+        "art": "sprung"
+       }
+      ]
+     },
+     {
+      "id": "du_s2",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "s2"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_1"
+       },
+       {
+        "t": 13500,
+        "ort": "gruppe_1",
+        "art": "sprung"
+       },
+       {
+        "t": 15750,
+        "ort": "platte_links"
+       },
+       {
+        "t": 17500,
+        "ort": "platte_links"
+       },
+       {
+        "t": 19250,
+        "ort": "kanone_links",
+        "art": "flug"
+       },
+       {
+        "t": 22875,
+        "ort": "kanone_links"
+       },
+       {
+        "t": 25125,
+        "ort": "platte_links",
+        "art": "flug"
+       },
+       {
+        "t": 27000,
+        "ort": "gruppe_1",
+        "art": "sprung"
+       },
+       {
+        "t": 40500,
+        "ort": "gruppe_1",
+        "art": "sprung"
+       },
+       {
+        "t": 42750,
+        "ort": "platte_rechts"
+       },
+       {
+        "t": 44500,
+        "ort": "platte_rechts"
+       },
+       {
+        "t": 46500,
+        "ort": "kanone_rechts",
+        "art": "flug"
+       },
+       {
+        "t": 49750,
+        "ort": "kanone_rechts"
+       },
+       {
+        "t": 51875,
+        "ort": "platte_rechts",
+        "art": "flug"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "bombe_unten",
+      "legende": "Sapper Bomb",
+      "art": "kreis",
+      "mechanik": "Sap Bomb",
+      "ort": "platte_unten",
+      "von": 3500
+     },
+     {
+      "id": "bombe_links",
+      "legende": "Sapper Bomb",
+      "art": "kreis",
+      "mechanik": "Sap Bomb",
+      "ort": "platte_links",
+      "von": 17000
+     },
+     {
+      "id": "bombe_oben",
+      "legende": "Sapper Bomb",
+      "art": "kreis",
+      "mechanik": "Sap Bomb",
+      "ort": "platte_oben",
+      "von": 30500
+     },
+     {
+      "id": "bombe_rechts",
+      "legende": "Sapper Bomb",
+      "art": "kreis",
+      "mechanik": "Sap Bomb",
+      "ort": "platte_rechts",
+      "von": 44000
+     },
+     {
+      "id": "ziel_pad_unten",
+      "art": "ziel",
+      "bis": 3500,
+      "ort": "platte_unten",
+      "von": 0,
+      "nur_in": [
+       "s1"
+      ],
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "ziel_pad_oben",
+      "art": "ziel",
+      "bis": 30500,
+      "ort": "platte_oben",
+      "von": 27000,
+      "nur_in": [
+       "s1"
+      ],
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "ziel_pad_links",
+      "art": "ziel",
+      "bis": 17000,
+      "ort": "platte_links",
+      "von": 13500,
+      "nur_in": [
+       "s2"
+      ],
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "ziel_pad_rechts",
+      "art": "ziel",
+      "bis": 44000,
+      "ort": "platte_rechts",
+      "von": 40500,
+      "nur_in": [
+       "s2"
+      ],
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "kanone_unten_weg",
+      "art": "marke",
+      "symbol": "erledigt",
+      "legende": "Erledigt",
+      "ort": "kanone_unten",
+      "von": 8500,
+      "bis": 11000,
+      "beispiel": true,
+      "nur_in": [
+       "s1"
+      ],
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replays: Der Springer kehrt zurück, sobald die Kanone zerstört ist."
+      }
+     },
+     {
+      "id": "kanone_oben_weg",
+      "art": "marke",
+      "symbol": "erledigt",
+      "legende": "Erledigt",
+      "ort": "kanone_oben",
+      "von": 35625,
+      "bis": 38125,
+      "beispiel": true,
+      "nur_in": [
+       "s1"
+      ],
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replays: Der Springer kehrt zurück, sobald die Kanone zerstört ist."
+      }
+     },
+     {
+      "id": "kanone_links_weg",
+      "art": "marke",
+      "symbol": "erledigt",
+      "legende": "Erledigt",
+      "ort": "kanone_links",
+      "von": 22875,
+      "bis": 25375,
+      "beispiel": true,
+      "nur_in": [
+       "s2"
+      ],
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replays: Der Springer kehrt zurück, sobald die Kanone zerstört ist."
+      }
+     },
+     {
+      "id": "kanone_rechts_weg",
+      "art": "marke",
+      "symbol": "erledigt",
+      "legende": "Erledigt",
+      "ort": "kanone_rechts",
+      "von": 49750,
+      "bis": 52250,
+      "beispiel": true,
+      "nur_in": [
+       "s2"
+      ],
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replays: Der Springer kehrt zurück, sobald die Kanone zerstört ist."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "s1_platte_unten",
+      "t": 0,
+      "ansage": "Zum Launch Pad unten",
+      "text": "Stell dich allein auf das Launch Pad unten.",
+      "befehl": "Geh allein hin, ohne Gruppe.",
+      "nur_in": [
+       "s1"
+      ]
+     },
+     {
+      "id": "s1_bombe_unten",
+      "t": 3500,
+      "ansage": "Bombe auf dem Launch Pad",
+      "text": "Bleib stehen, die Bombe schleudert dich zur Kanone.",
+      "befehl": "Warte auf die Sapper Bomb.",
+      "nur_in": [
+       "s1"
+      ]
+     },
+     {
+      "id": "s1_kanone_unten",
+      "t": 6000,
+      "ansage": "Kanone zerstören",
+      "text": "Zerstör die Kanone.",
+      "befehl": "Greif die Kanone an.",
+      "nur_in": [
+       "s1"
+      ]
+     },
+     {
+      "id": "s1_zurueck_unten",
+      "t": 8500,
+      "ansage": "Zurück zur Gruppe",
+      "text": "Komm zurück zur Gruppe.",
+      "befehl": "Greif danach wieder Sabetha an.",
+      "nur_in": [
+       "s1"
+      ]
+     },
+     {
+      "id": "s1_gruppe_links",
+      "t": 13500,
+      "ansage": "Bei der Gruppe",
+      "text": "Mach bei der Gruppe Schaden, bis deine Kanone dran ist.",
+      "befehl": "Greif mit der Gruppe an.",
+      "nur_in": [
+       "s1"
+      ]
+     },
+     {
+      "id": "s1_platte_oben",
+      "t": 27000,
+      "ansage": "Zum Launch Pad oben",
+      "text": "Stell dich allein auf das Launch Pad oben.",
+      "befehl": "Geh allein hin, ohne Gruppe.",
+      "nur_in": [
+       "s1"
+      ]
+     },
+     {
+      "id": "s1_bombe_oben",
+      "t": 30500,
+      "ansage": "Bombe auf dem Launch Pad",
+      "text": "Bleib stehen, die Bombe schleudert dich zur Kanone.",
+      "befehl": "Warte auf die Sapper Bomb.",
+      "nur_in": [
+       "s1"
+      ]
+     },
+     {
+      "id": "s1_kanone_oben",
+      "t": 32750,
+      "ansage": "Kanone zerstören",
+      "text": "Zerstör die Kanone.",
+      "befehl": "Greif die Kanone an.",
+      "nur_in": [
+       "s1"
+      ]
+     },
+     {
+      "id": "s1_zurueck_oben",
+      "t": 35625,
+      "ansage": "Zurück zur Gruppe",
+      "text": "Komm zurück zur Gruppe.",
+      "befehl": "Greif danach wieder Sabetha an.",
+      "nur_in": [
+       "s1"
+      ]
+     },
+     {
+      "id": "s1_gruppe_rechts",
+      "t": 40500,
+      "ansage": "Bei der Gruppe",
+      "text": "Mach bei der Gruppe Schaden, bis deine Kanone dran ist.",
+      "befehl": "Greif mit der Gruppe an.",
+      "nur_in": [
+       "s1"
+      ]
+     },
+     {
+      "id": "s2_gruppe_unten",
+      "t": 0,
+      "ansage": "Bei der Gruppe",
+      "text": "Mach bei der Gruppe Schaden, bis deine Kanone dran ist.",
+      "befehl": "Greif mit der Gruppe an.",
+      "nur_in": [
+       "s2"
+      ]
+     },
+     {
+      "id": "s2_platte_links",
+      "t": 13500,
+      "ansage": "Zum Launch Pad links",
+      "text": "Stell dich allein auf das Launch Pad links.",
+      "befehl": "Geh allein hin, ohne Gruppe.",
+      "nur_in": [
+       "s2"
+      ]
+     },
+     {
+      "id": "s2_bombe_links",
+      "t": 17000,
+      "ansage": "Bombe auf dem Launch Pad",
+      "text": "Bleib stehen, die Bombe schleudert dich zur Kanone.",
+      "befehl": "Warte auf die Sapper Bomb.",
+      "nur_in": [
+       "s2"
+      ]
+     },
+     {
+      "id": "s2_kanone_links",
+      "t": 19250,
+      "ansage": "Kanone zerstören",
+      "text": "Zerstör die Kanone.",
+      "befehl": "Greif die Kanone an.",
+      "nur_in": [
+       "s2"
+      ]
+     },
+     {
+      "id": "s2_zurueck_links",
+      "t": 22875,
+      "ansage": "Zurück zur Gruppe",
+      "text": "Komm zurück zur Gruppe.",
+      "befehl": "Greif danach wieder Sabetha an.",
+      "nur_in": [
+       "s2"
+      ]
+     },
+     {
+      "id": "s2_gruppe_oben",
+      "t": 27000,
+      "ansage": "Bei der Gruppe",
+      "text": "Mach bei der Gruppe Schaden, bis deine Kanone dran ist.",
+      "befehl": "Greif mit der Gruppe an.",
+      "nur_in": [
+       "s2"
+      ]
+     },
+     {
+      "id": "s2_platte_rechts",
+      "t": 40500,
+      "ansage": "Zum Launch Pad rechts",
+      "text": "Stell dich allein auf das Launch Pad rechts.",
+      "befehl": "Geh allein hin, ohne Gruppe.",
+      "nur_in": [
+       "s2"
+      ]
+     },
+     {
+      "id": "s2_bombe_rechts",
+      "t": 44000,
+      "ansage": "Bombe auf dem Launch Pad",
+      "text": "Bleib stehen, die Bombe schleudert dich zur Kanone.",
+      "befehl": "Warte auf die Sapper Bomb.",
+      "nur_in": [
+       "s2"
+      ]
+     },
+     {
+      "id": "s2_kanone_rechts",
+      "t": 46500,
+      "ansage": "Kanone zerstören",
+      "text": "Zerstör die Kanone.",
+      "befehl": "Greif die Kanone an.",
+      "nur_in": [
+       "s2"
+      ]
+     },
+     {
+      "id": "s2_zurueck_rechts",
+      "t": 49750,
+      "ansage": "Zurück zur Gruppe",
+      "text": "Komm zurück zur Gruppe.",
+      "befehl": "Greif danach wieder Sabetha an.",
+      "nur_in": [
+       "s2"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "s1",
+      "art": "wahl",
+      "name": "Springer 1"
+     },
+     {
+      "id": "s2",
+      "art": "wahl",
+      "name": "Springer 2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "flammenwand",
+   "name": "Mit der Flammenwand laufen",
+   "karten": [
+    "Flamewall"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "tank": null,
+     "heiler": null,
+     "kiter": null,
+     "springer1": null,
+     "springer2": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte_1",
+     "mitte_2",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 14500,
+    "ausschnitt": [
+     -6330,
+     2110,
+     -3830,
+     4610
+    ],
+    "zeitachse": {
+     "start": 124400
+    },
+    "akteure": [
+     {
+      "id": "sabetha",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mitte"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wand_gruppe_0"
+       },
+       {
+        "t": 1400,
+        "ort": "wand_gruppe_1"
+       },
+       {
+        "t": 2800,
+        "ort": "wand_gruppe_2"
+       },
+       {
+        "t": 4050,
+        "ort": "wand_gruppe_3"
+       },
+       {
+        "t": 5300,
+        "ort": "wand_gruppe_4"
+       },
+       {
+        "t": 6550,
+        "ort": "wand_gruppe_5"
+       },
+       {
+        "t": 7800,
+        "ort": "wand_gruppe_6"
+       },
+       {
+        "t": 9050,
+        "ort": "wand_gruppe_7"
+       },
+       {
+        "t": 10300,
+        "ort": "wand_gruppe_8"
+       },
+       {
+        "t": 11550,
+        "ort": "wand_gruppe_9"
+       },
+       {
+        "t": 12800,
+        "ort": "wand_gruppe_10"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L4"
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wand_du_0"
+       },
+       {
+        "t": 1400,
+        "ort": "wand_du_1"
+       },
+       {
+        "t": 2800,
+        "ort": "wand_du_2"
+       },
+       {
+        "t": 4050,
+        "ort": "wand_du_3"
+       },
+       {
+        "t": 5300,
+        "ort": "wand_du_4"
+       },
+       {
+        "t": 6550,
+        "ort": "wand_du_5"
+       },
+       {
+        "t": 7800,
+        "ort": "wand_du_6"
+       },
+       {
+        "t": 9050,
+        "ort": "wand_du_7"
+       },
+       {
+        "t": 10300,
+        "ort": "wand_du_8"
+       },
+       {
+        "t": 11550,
+        "ort": "wand_du_9"
+       },
+       {
+        "t": 12800,
+        "ort": "wand_du_10"
+       }
+      ],
+      "zeige_weg": true,
+      "nur_in": [
+       "mitlaufen"
+      ],
+      "beispiel": true,
+      "quelle": "L4"
+     },
+     {
+      "id": "du_rand",
+      "art": "du",
+      "text": "Du",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wand_rand_0"
+       },
+       {
+        "t": 2800,
+        "ort": "wand_rand_1"
+       },
+       {
+        "t": 4100,
+        "ort": "wand_rand_2"
+       },
+       {
+        "t": 5400,
+        "ort": "wand_rand_3"
+       },
+       {
+        "t": 6700,
+        "ort": "wand_rand_4"
+       },
+       {
+        "t": 8000,
+        "ort": "wand_rand_5"
+       }
+      ],
+      "zeige_weg": true,
+      "nur_in": [
+       "rand"
+      ],
+      "beispiel": true,
+      "quelle": "L4"
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "warnung",
+      "art": "strahl",
+      "mechanik": "Flamewall",
+      "ort": "mitte",
+      "nach": "wand_warnung",
+      "von": 0,
+      "bis": 2800,
+      "farbe": "orange",
+      "legende": "Ankündigung",
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights zeigt die Richtung 2,8 s vorher an."
+      }
+     },
+     {
+      "material": "feuer",
+      "id": "wand",
+      "art": "strahl",
+      "mechanik": "Flamewall",
+      "ort": "mitte",
+      "nach": "wand_warnung",
+      "von": 2800,
+      "bis": 12800,
+      "dreht": 36,
+      "farbe": "rot",
+      "legende": "Flammenwand",
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "EI: Die Wand dreht in 10 s einmal gegen den Uhrzeigersinn."
+      }
+     },
+     {
+      "id": "ziel_sabetha",
+      "art": "ziel",
+      "bis": 2800,
+      "ort": "wand_du_1",
+      "von": 0,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {"id": "rand_tot", "art": "marke", "symbol": "tot", "legende": "Tot", "mechanik": "Flamewall", "an": "du_rand", "von": 8000, "beispiel": true, "nur_in": ["rand"]}
+    ],
+    "schritte": [
+     {
+      "id": "pfeil",
+      "t": 0,
+      "ansage": "Ankündigung: die Wand kommt",
+      "text": "Geh dicht an Sabetha, gegenüber der Ankündigung.",
+      "befehl": "Lauf dicht an Sabetha.",
+      "nur_in": [
+       "mitlaufen"
+      ]
+     },
+     {
+      "id": "mitlaufen",
+      "t": 2800,
+      "ansage": "Die Wand dreht sich",
+      "text": "Lauf dicht bei Sabetha mit, immer gegenüber der Wand.",
+      "befehl": "Geh mit der Wand mit.",
+      "nur_in": [
+       "mitlaufen"
+      ]
+     },
+     {
+      "id": "halbe_runde",
+      "t": 7800,
+      "ansage": "Weiter mitlaufen",
+      "text": "Bleib nah an Sabetha, dort ist dein Weg am kürzesten.",
+      "befehl": "Lauf weiter mit der Wand.",
+      "nur_in": [
+       "mitlaufen"
+      ]
+     },
+     {
+      "id": "vorbei",
+      "t": 12800,
+      "ansage": "Die Wand ist vorbei",
+      "text": "Geh zurück auf deinen Platz an Sabetha.",
+      "befehl": "Stell dich wieder an Sabetha.",
+      "nur_in": [
+       "mitlaufen"
+      ]
+     },
+     {
+      "id": "am_rand",
+      "t": 0,
+      "ansage": "Du stehst am Rand",
+      "text": "Bleib nie am Rand, wenn die Wand kommt.",
+      "befehl": "Lauf zu Sabetha in die Mitte.",
+      "nur_in": [
+       "rand"
+      ]
+     },
+     {
+      "id": "weglaufen",
+      "t": 2800,
+      "ansage": "Vor der Wand weglaufen",
+      "text": "Merk dir: Am Rand ist die Wand schneller als du.",
+      "befehl": "Lauf zur Mitte statt nach außen.",
+      "nur_in": [
+       "rand"
+      ]
+     },
+     {
+      "id": "erwischt",
+      "t": 8000,
+      "ansage": "Die Wand tötet dich",
+      "text": "Merk dir: Die Wand tötet sofort, Ausweichen hilft fast nie.",
+      "befehl": "Lauf früher zu Sabetha.",
+      "bild": 8100,
+      "nur_in": [
+       "rand"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "mitlaufen",
+      "art": "richtig",
+      "name": "Mit der Wand laufen"
+     },
+     {
+      "id": "rand",
+      "art": "falsch",
+      "name": "Am Rand weglaufen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "zeitbombe",
+   "name": "Zeitbombe raustragen",
+   "karten": [
+    "Timed Bomb",
+    "TimeB Down",
+    "TimeB Kill"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "tank": null,
+     "heiler": null,
+     "kiter": null,
+     "springer1": null,
+     "springer2": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte_1",
+     "mitte_2",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 6500,
+    "ausschnitt": [
+     -5780,
+     2600,
+     -4380,
+     4000
+    ],
+    "zeitachse": {
+     "start": 17992
+    },
+    "akteure": [
+     {
+      "id": "sabetha",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mitte"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bombe_gruppe_0"
+       },
+       {
+        "t": 3000,
+        "ort": "bombe_gruppe_1"
+       },
+       {
+        "t": 5000,
+        "ort": "bombe_gruppe_2"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L4"
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bombe_du_0"
+       },
+       {
+        "t": 1000,
+        "ort": "bombe_du_1"
+       },
+       {
+        "t": 3000,
+        "ort": "bombe_du_2"
+       },
+       {
+        "t": 5000,
+        "ort": "bombe_du_3"
+       }
+      ],
+      "zeige_weg": true,
+      "nur_in": [
+       "raus"
+      ],
+      "beispiel": true,
+      "quelle": "L4"
+     },
+     {
+      "id": "du_bleibt",
+      "art": "du",
+      "text": "Du",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bombe_du_0"
+       }
+      ],
+      "nur_in": [
+       "bleiben"
+      ],
+      "beispiel": true,
+      "quelle": "L4"
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "bombe",
+      "art": "kreis",
+      "mechanik": "Timed Bomb",
+      "an": "du",
+      "von": 0,
+      "nur_in": [
+       "raus"
+      ]
+     },
+     {
+      "id": "bombe_bleibt",
+      "art": "kreis",
+      "mechanik": "Timed Bomb",
+      "an": "du_bleibt",
+      "von": 0,
+      "nur_in": [
+       "bleiben"
+      ]
+     },
+     {
+      "id": "ziel_draussen",
+      "art": "ziel",
+      "ort": "bombe_du_2",
+      "von": 0,
+      "bis": 3000,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {"id": "gruppe_getroffen", "art": "marke", "symbol": "getroffen", "legende": "Getroffen", "mechanik": "Timed Bomb", "an": "gruppe", "von": 3000, "beispiel": true, "nur_in": ["bleiben"]}
+    ],
+    "schritte": [
+     {
+      "id": "markiert",
+      "t": 0,
+      "ansage": "Zeitbombe auf dir",
+      "text": "Lauf sofort aus der Gruppe, weg von allen anderen.",
+      "befehl": "Lauf aus der Gruppe.",
+      "nur_in": [
+       "raus"
+      ]
+     },
+     {
+      "id": "knall",
+      "t": 2600,
+      "ansage": "Knall draußen",
+      "text": "Komm nach dem Knall zurück zur Gruppe.",
+      "befehl": "Geh wieder zur Gruppe.",
+      "nur_in": [
+       "raus"
+      ],
+      "bild": 2950
+     },
+     {
+      "id": "zwei",
+      "t": 5000,
+      "ansage": "Alle 15 s eine neue",
+      "text": "Merk dir: Ab 50 % bekommen zwei Spieler zugleich eine Bombe.",
+      "befehl": "Lauf mit deiner Bombe allein weg.",
+      "nur_in": [
+       "raus"
+      ]
+     },
+     {
+      "id": "bleibt",
+      "t": 0,
+      "ansage": "Bombe in der Gruppe",
+      "text": "Bleib mit der Bombe nie bei der Gruppe stehen.",
+      "befehl": "Lauf mit der Bombe weg.",
+      "nur_in": [
+       "bleiben"
+      ]
+     },
+     {
+      "id": "getroffen",
+      "t": 3000,
+      "ansage": "Alle im Kreis getroffen",
+      "text": "Merk dir: Beim Knall nehmen alle anderen im Kreis schweren Schaden.",
+      "befehl": "Trag die Bombe aus der Gruppe.",
+      "bild": 3300,
+      "nur_in": [
+       "bleiben"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "raus",
+      "art": "richtig",
+      "name": "Aus der Gruppe laufen"
+     },
+     {
+      "id": "bleiben",
+      "art": "falsch",
+      "name": "In der Gruppe bleiben"
+     }
+    ]
+   }
+  },
+  {
+   "id": "kanonen",
+   "name": "Kanonen-Kreisen ausweichen",
+   "karten": [
+    "Cannon"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "tank": null,
+     "heiler": null,
+     "kiter": null,
+     "springer1": null,
+     "springer2": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte_1",
+     "mitte_2",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 16500,
+    "ausschnitt": [
+     -6750,
+     -50,
+     -3400,
+     4700
+    ],
+    "zeitachse": {
+     "start": 30000,
+     "raffung": [
+      {
+       "von": 1000,
+       "bis": 3500,
+       "faktor": 2
+      }
+     ]
+    },
+    "akteure": [
+     {
+      "id": "sabetha",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mitte"
+       }
+      ]
+     },
+     {
+      "id": "springer",
+      "art": "spieler",
+      "text": "Springer",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "beschuss_springer_0"
+       },
+       {
+        "t": 3500,
+        "ort": "beschuss_springer_1"
+       },
+       {
+        "t": 5500,
+        "ort": "beschuss_springer_2"
+       },
+       {
+        "t": 9000,
+        "ort": "beschuss_springer_3",
+        "art": "flug"
+       },
+       {
+        "t": 16000,
+        "ort": "beschuss_springer_4"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L4"
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "beschuss_gruppe_0"
+       },
+       {
+        "t": 3500,
+        "ort": "beschuss_gruppe_1"
+       },
+       {
+        "t": 9340,
+        "ort": "beschuss_gruppe_2"
+       },
+       {
+        "t": 10340,
+        "ort": "beschuss_gruppe_3"
+       },
+       {
+        "t": 11340,
+        "ort": "beschuss_gruppe_4"
+       },
+       {
+        "t": 16500,
+        "ort": "beschuss_gruppe_5"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L4"
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "beschuss_du_0"
+       },
+       {
+        "t": 3500,
+        "ort": "beschuss_du_1"
+       },
+       {
+        "t": 9340,
+        "ort": "beschuss_du_2"
+       },
+       {
+        "t": 10340,
+        "ort": "beschuss_du_3"
+       },
+       {
+        "t": 11340,
+        "ort": "beschuss_du_4"
+       },
+       {
+        "t": 16500,
+        "ort": "beschuss_du_5"
+       }
+      ],
+      "zeige_weg": true,
+      "nur_in": [
+       "raus"
+      ],
+      "beispiel": true,
+      "quelle": "L4"
+     },
+     {
+      "id": "du_steht",
+      "art": "du",
+      "text": "Du",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "beschuss_du_0"
+       },
+       {
+        "t": 3500,
+        "ort": "beschuss_du_1"
+       },
+       {
+        "t": 9340,
+        "ort": "beschuss_du_2"
+       }
+      ],
+      "nur_in": [
+       "stehen"
+      ],
+      "beispiel": true,
+      "quelle": "L4"
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "kreis_1",
+      "art": "kreis",
+      "mechanik": "Cannon",
+      "ort": "beschuss_6",
+      "von": 6130
+     },
+     {
+      "id": "kreis_2",
+      "art": "kreis",
+      "mechanik": "Cannon",
+      "ort": "beschuss_7",
+      "von": 7730
+     },
+     {
+      "id": "kreis_3",
+      "art": "kreis",
+      "mechanik": "Cannon",
+      "ort": "beschuss_1",
+      "von": 9340
+     },
+     {
+      "id": "kreis_4",
+      "art": "kreis",
+      "mechanik": "Cannon",
+      "ort": "beschuss_3",
+      "von": 9340
+     },
+     {
+      "id": "kreis_5",
+      "art": "kreis",
+      "mechanik": "Cannon",
+      "ort": "beschuss_5",
+      "von": 9340
+     },
+     {
+      "id": "kreis_6",
+      "art": "kreis",
+      "mechanik": "Cannon",
+      "ort": "beschuss_4",
+      "von": 9340
+     },
+     {
+      "id": "kreis_7",
+      "art": "kreis",
+      "mechanik": "Cannon",
+      "ort": "beschuss_6",
+      "von": 9340
+     },
+     {
+      "id": "kreis_8",
+      "art": "kreis",
+      "mechanik": "Cannon",
+      "ort": "beschuss_4",
+      "von": 10930
+     },
+     {
+      "id": "kreis_9",
+      "art": "kreis",
+      "mechanik": "Cannon",
+      "ort": "beschuss_5",
+      "von": 12530
+     },
+     {
+      "id": "kreis_10",
+      "art": "kreis",
+      "mechanik": "Cannon",
+      "ort": "beschuss_3",
+      "von": 14130
+     },
+     {
+      "id": "ziel_raus",
+      "art": "ziel",
+      "bis": 12900,
+      "ort": "beschuss_du_4",
+      "von": 9340,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {"id": "einschlag_treffer", "art": "marke", "symbol": "getroffen", "legende": "Getroffen", "mechanik": "Cannon", "an": "du_steht", "von": 12840, "beispiel": true, "nur_in": ["stehen"]}
+    ],
+    "schritte": [
+     {
+      "id": "kanone",
+      "t": 0,
+      "ansage": "Kanone unten erscheint",
+      "text": "Merk dir: Alle 30 s feuert eine neue Kanone vom Rand.",
+      "befehl": "Bleib in der Mitte."
+     },
+     {
+      "id": "kreise",
+      "t": 5500,
+      "ansage": "Orange Kreise fallen",
+      "text": "Geh nie in einen orangen Kreis hinein.",
+      "befehl": "Halt Abstand zu den Kreisen."
+     },
+     {
+      "id": "raus",
+      "t": 9340,
+      "ansage": "Kreis in der Gruppe",
+      "text": "Geh sofort ein paar Schritte aus dem Kreis.",
+      "befehl": "Tritt aus dem Kanonen-Kreis.",
+      "bild": 12700,
+      "nur_in": [
+       "raus"
+      ]
+     },
+     {
+      "id": "im_kreis",
+      "t": 9340,
+      "ansage": "Kreis unter dir",
+      "text": "Bleib nie im Kreis stehen, er füllt sich in 3,5 s.",
+      "befehl": "Geh sofort aus dem Kreis.",
+      "nur_in": [
+       "stehen"
+      ]
+     },
+     {
+      "id": "einschlag",
+      "t": 11400,
+      "ansage": "Einschlag trifft dich",
+      "text": "Merk dir: Der Einschlag schadet dir und der Plattform.",
+      "befehl": "Geh nächstes Mal früher raus.",
+      "bild": 12870,
+      "nur_in": [
+       "stehen"
+      ]
+     },
+     {
+      "id": "zerstoert",
+      "t": 12900,
+      "ansage": "Springer an der Kanone",
+      "text": "Bleib in der Mitte, bis die Kreise aufhören.",
+      "befehl": "Bleib bei der Gruppe."
+     }
+    ],
+    "varianten": [
+     {
+      "id": "raus",
+      "art": "richtig",
+      "name": "Aus dem Kreis gehen"
+     },
+     {
+      "id": "stehen",
+      "art": "falsch",
+      "name": "Im Kreis stehen"
+     }
+    ],
+    "lupe": {
+     "ort": "beschuss_du_3",
+     "r": 500,
+     "von": 9340,
+     "bis": 12900
+    }
+   }
+  },
+  {
+   "id": "flak",
+   "name": "Flak nach außen ziehen",
+   "karten": [
+    "Flak"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "kiter": null,
+     "heiler": null,
+     "dps": null,
+     "tank": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte_1",
+     "mitte_2",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 11500,
+    "ausschnitt": [
+     -6400,
+     2450,
+     -4400,
+     4250
+    ],
+    "zeitachse": {
+     "start": 6500,
+     "raffung": [
+      {
+       "von": 5500,
+       "bis": 7000,
+       "faktor": 2
+      },
+      {
+       "von": 10000,
+       "bis": 11500,
+       "faktor": 2
+      }
+     ]
+    },
+    "akteure": [
+     {
+      "id": "sabetha",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mitte"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "flak_gruppe"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L4"
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "flak_du_0"
+       },
+       {
+        "t": 500,
+        "ort": "flak_du_1"
+       },
+       {
+        "t": 1500,
+        "ort": "flak_du_2"
+       },
+       {
+        "t": 2000,
+        "ort": "flak_du_3"
+       },
+       {
+        "t": 3500,
+        "ort": "flak_du_4"
+       },
+       {
+        "t": 4500,
+        "ort": "flak_du_5"
+       },
+       {
+        "t": 6000,
+        "ort": "flak_du_6"
+       },
+       {
+        "t": 6500,
+        "ort": "flak_du_7"
+       },
+       {
+        "t": 7000,
+        "ort": "flak_du_8"
+       },
+       {
+        "t": 8000,
+        "ort": "flak_du_9"
+       },
+       {
+        "t": 9000,
+        "ort": "flak_du_10"
+       },
+       {
+        "t": 9500,
+        "ort": "flak_du_11"
+       },
+       {
+        "t": 10000,
+        "ort": "flak_du_12"
+       },
+       {
+        "t": 11500,
+        "ort": "flak_du_13"
+       }
+      ],
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "L4"
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "flak_1",
+      "art": "bodenfeld",
+      "mechanik": "Flak",
+      "ort": "flak_1",
+      "von": 1700
+     },
+     {
+      "id": "flak_2",
+      "art": "bodenfeld",
+      "mechanik": "Flak",
+      "ort": "flak_2",
+      "von": 1838
+     },
+     {
+      "id": "flak_3",
+      "art": "bodenfeld",
+      "mechanik": "Flak",
+      "ort": "flak_3",
+      "von": 1910
+     },
+     {
+      "id": "flak_4",
+      "art": "bodenfeld",
+      "mechanik": "Flak",
+      "ort": "flak_4",
+      "von": 2092
+     },
+     {
+      "id": "schuss_1",
+      "art": "faden",
+      "an": "sabetha",
+      "zu": "du",
+      "von": 1300,
+      "bis": 2100,
+      "farbe": "orange",
+      "legende": "Flak-Schuss",
+      "beispiel": true,
+      "beleg": {
+       "quelle": "Q11",
+       "satz": "Wiki: Sabetha schießt die Flak auf den Spieler, der am weitesten weg steht."
+      }
+     },
+     {
+      "id": "flak_5",
+      "art": "bodenfeld",
+      "mechanik": "Flak",
+      "ort": "flak_5",
+      "von": 7680
+     },
+     {
+      "id": "flak_6",
+      "art": "bodenfeld",
+      "mechanik": "Flak",
+      "ort": "flak_6",
+      "von": 7994
+     },
+     {
+      "id": "flak_7",
+      "art": "bodenfeld",
+      "mechanik": "Flak",
+      "ort": "flak_7",
+      "von": 8120
+     },
+     {
+      "id": "flak_8",
+      "art": "bodenfeld",
+      "mechanik": "Flak",
+      "ort": "flak_8",
+      "von": 8230
+     },
+     {
+      "id": "schuss_2",
+      "art": "faden",
+      "an": "sabetha",
+      "zu": "du",
+      "von": 7280,
+      "bis": 8300,
+      "farbe": "orange",
+      "legende": "Flak-Schuss",
+      "beispiel": true,
+      "beleg": {
+       "quelle": "Q11",
+       "satz": "Wiki: Sabetha schießt die Flak auf den Spieler, der am weitesten weg steht."
+      }
+     },
+     {
+      "id": "ziel_frei",
+      "art": "ziel",
+      "ort": "flak_du_9",
+      "von": 5000,
+      "bis": 8300,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "raus",
+      "t": 0,
+      "ansage": "Als Kiter nach außen",
+      "text": "Geh vor der Flak weiter weg als alle anderen.",
+      "befehl": "Lauf nach außen."
+     },
+     {
+      "id": "felder",
+      "t": 1700,
+      "ansage": "Feuer landet bei dir",
+      "text": "Geh gleich aus dem Feuer, die Flak landet nah bei dir.",
+      "befehl": "Geh aus dem Flak-Feuer."
+     },
+     {
+      "id": "zurueck",
+      "t": 3500,
+      "ansage": "Kurz zur Gruppe",
+      "text": "Komm zwischen zwei Salven kurz zur Gruppe zurück.",
+      "befehl": "Nutz die Pause zwischen den Salven."
+     },
+     {
+      "id": "neue_stelle",
+      "t": 5000,
+      "ansage": "Neue freie Stelle",
+      "text": "Zieh die nächste Flak an eine Stelle ohne Feuer.",
+      "befehl": "Leg die nächste Flak woandershin."
+     },
+     {
+      "id": "takt",
+      "t": 7600,
+      "ansage": "Alle 8 s eine Salve",
+      "text": "Merk dir: Die Felder brennen 25 s, leg sie an den Rand.",
+      "befehl": "Leg die Felder an den Rand."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sapper",
+   "name": "Sapper Bomb werfen",
+   "karten": [
+    "Sap Bomb"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "kiter": null,
+     "heiler": null,
+     "dps": null,
+     "tank": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte_1",
+     "mitte_2",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 11500,
+    "ausschnitt": [
+     -6750,
+     -50,
+     -3400,
+     4700
+    ],
+    "zeitachse": {
+     "start": 30000
+    },
+    "akteure": [
+     {
+      "id": "sabetha",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mitte"
+       }
+      ]
+     },
+     {
+      "id": "sapper",
+      "art": "add",
+      "text": "Sapper",
+      "legende": "Sapper",
+      "silhouette": "humanoid",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sapper_oben"
+       }
+      ],
+      "von": 510,
+      "quelle": "L4"
+     },
+     {
+      "id": "springer",
+      "art": "spieler",
+      "text": "Springer",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "beschuss_springer_0"
+       },
+       {
+        "t": 6000,
+        "ort": "beschuss_springer_1"
+       },
+       {
+        "t": 8000,
+        "ort": "beschuss_springer_2"
+       },
+       {
+        "t": 11500,
+        "ort": "beschuss_springer_3",
+        "art": "flug"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L4"
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sapper_gruppe"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L4"
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sapper_du_0"
+       },
+       {
+        "t": 4988,
+        "ort": "sapper_du_1"
+       },
+       {
+        "t": 5988,
+        "ort": "sapper_du_2"
+       },
+       {
+        "t": 7200,
+        "ort": "sapper_du_3"
+       },
+       {
+        "t": 9700,
+        "ort": "sapper_du_4"
+       }
+      ],
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "L4"
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "traeger",
+      "art": "kreis",
+      "an": "du",
+      "r": 180,
+      "farbe": "gruen",
+      "legende": "Sapper Bomb",
+      "von": 4988,
+      "bis": 7200,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights zeichnet um den Träger einen grünen Kreis."
+      }
+     },
+     {
+      "id": "bombe_kopf",
+      "art": "marke",
+      "symbol": "bombe",
+      "legende": "Bombe auf dir",
+      "an": "du",
+      "von": 4988,
+      "bis": 7200,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "Q11",
+       "satz": "Wiki: Der Sapper markiert einen Spieler mit einer Sapper Bomb."
+      }
+     },
+     {
+      "id": "wurf",
+      "art": "kreis",
+      "mechanik": "Sap Bomb",
+      "ort": "platte_unten",
+      "von": 7200,
+      "legende": "Sapper Bomb"
+     },
+     {
+      "id": "ziel_pad",
+      "art": "ziel",
+      "ort": "sapper_du_3",
+      "von": 4988,
+      "bis": 7200,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "sapper",
+      "t": 0,
+      "ansage": "Sapper erscheint oben",
+      "text": "Merk dir: Er kommt gegenüber der nächsten Kanone.",
+      "befehl": "Halt dich für die Bombe bereit."
+     },
+     {
+      "id": "bombe",
+      "t": 4988,
+      "ansage": "Sapper Bomb auf dir",
+      "text": "Lauf Richtung Launch Pad unten, bis es in Wurfweite ist.",
+      "befehl": "Lauf Richtung Launch Pad unten.",
+      "bild": 6000
+     },
+     {
+      "id": "werfen",
+      "t": 7200,
+      "ansage": "Bombe aufs Launch Pad",
+      "text": "Wirf sie mit der Sonderaktion genau auf den Springer.",
+      "befehl": "Wirf die Bombe auf den Springer.",
+      "bild": 7700
+     },
+     {
+      "id": "fliegt",
+      "t": 8700,
+      "ansage": "Der Springer fliegt",
+      "text": "Geh zurück zur Gruppe, der Springer zerstört die Kanone.",
+      "befehl": "Lauf zurück zur Gruppe."
+     }
+    ]
+   }
+  },
+  {
+   "id": "schwere_bomben",
+   "name": "Schwere Bomben wegtreten",
+   "karten": [
+    "Kick Bomb"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "tank": null,
+     "heiler": null,
+     "kiter": null,
+     "springer1": null,
+     "springer2": null
+    },
+    "schritte": [
+     "kernan",
+     "knuckles",
+     "karde"
+    ]
+   },
+   "szene": {
+    "dauer": 5500,
+    "ausschnitt": [
+     -5900,
+     2850,
+     -4400,
+     4600
+    ],
+    "zeitachse": {
+     "start": 54825
+    },
+    "akteure": [
+     {
+      "id": "kernan",
+      "art": "add",
+      "text": "Kernan",
+      "legende": "Kernan",
+      "silhouette": "humanoid",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "schwer_kernan"
+       }
+      ]
+     },
+     {
+      "id": "bombe",
+      "art": "objekt",
+      "symbol": "bombe",
+      "text": "Schwere Bombe",
+      "legende": "Schwere Bombe",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "schwer_bombe"
+       }
+      ],
+      "bis": 3678,
+      "quelle": "L4"
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "schwer_gruppe"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L4"
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "schwer_du_1"
+       },
+       {
+        "t": 1500,
+        "ort": "schwer_du_2"
+       },
+       {
+        "t": 3000,
+        "ort": "schwer_du_3"
+       },
+       {
+        "t": 3678,
+        "ort": "schwer_du_4"
+       },
+       {
+        "t": 5178,
+        "ort": "schwer_du_5"
+       }
+      ],
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "L4"
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "tritt",
+      "art": "pfeil",
+      "bewegung": "stoss",
+      "mechanik": "Kick Bomb",
+      "ort": "schwer_bombe",
+      "nach": "bombe_rand",
+      "von": 3600,
+      "bis": 4800,
+      "beleg": {
+       "quelle": "Q11",
+       "satz": "Wiki: Spieler treten die schweren Bomben weg. Richtung nach außen, Weite ungemessen."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "gelandet",
+      "t": 0,
+      "ansage": "Schwere Bombe gelandet",
+      "text": "Lauf sofort hin, ihre Explosion kostet Plattform-Leben.",
+      "befehl": "Renn hin, bevor sie platzt."
+     },
+     {
+      "id": "treten",
+      "t": 2000,
+      "ansage": "Bombe wegtreten",
+      "text": "Tritt sie mit der Interaktionstaste von der Plattform.",
+      "befehl": "Tritt die Bombe weg.",
+      "bild": 3650
+     },
+     {
+      "id": "zurueck",
+      "t": 3800,
+      "ansage": "Zurück zu Kernan",
+      "text": "Geh zurück und greif Kernan weiter an.",
+      "befehl": "Greif Kernan wieder an."
+     }
+    ]
+   }
+  },
+  {
+   "id": "kernan",
+   "name": "Kernans Kegeln ausweichen",
+   "karten": [
+    "kernan"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "tank": null,
+     "heiler": null,
+     "kiter": null,
+     "springer1": null,
+     "springer2": null
+    },
+    "schritte": [
+     "kernan"
+    ]
+   },
+   "szene": {
+    "dauer": 3600,
+    "ausschnitt": [
+     -5800,
+     2700,
+     -4400,
+     4000
+    ],
+    "zeitachse": {
+     "start": 45168
+    },
+    "akteure": [
+     {
+      "id": "kernan",
+      "art": "add",
+      "text": "Kernan",
+      "legende": "Kernan",
+      "silhouette": "humanoid",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kernan_ort"
+       }
+      ],
+      "blick": 346
+     },
+     {
+      "id": "ziel",
+      "art": "spieler",
+      "text": "Mitspieler",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kernan_ziel"
+       }
+      ],
+      "nur_in": [
+       "seitlich"
+      ],
+      "beispiel": true,
+      "quelle": "L4"
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kernan_gruppe"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L4"
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kernan_du"
+       }
+      ],
+      "nur_in": [
+       "seitlich"
+      ],
+      "beispiel": true,
+      "quelle": "L4"
+     },
+     {
+      "id": "du_vorn",
+      "art": "du",
+      "text": "Du",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kernan_ziel"
+       }
+      ],
+      "nur_in": [
+       "vorn"
+      ],
+      "beispiel": true,
+      "quelle": "L4",
+      "anzeige": [
+       {
+        "von": 200,
+        "bis": 3600,
+        "art": "stapel",
+        "start": 1,
+        "schritt": 1,
+        "takt": 800,
+        "maximum": 3,
+        "legende": "Treffer",
+        "nur_in": [
+         "vorn"
+        ]
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "kegel_1",
+      "art": "kegel",
+      "mechanik": "kernan",
+      "ort": "kernan_ort",
+      "richtung": 346,
+      "breite": 28,
+      "von": 0,
+      "bis": 400,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: erster Kegel 28 Grad, 0,4 s lang."
+      }
+     },
+     {
+      "id": "kegel_2",
+      "art": "kegel",
+      "mechanik": "kernan",
+      "ort": "kernan_ort",
+      "richtung": 346,
+      "breite": 54,
+      "von": 800,
+      "bis": 1200,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: zweiter Kegel 54 Grad, 0,8 s später."
+      }
+     },
+     {
+      "id": "kegel_3",
+      "art": "kegel",
+      "mechanik": "kernan",
+      "ort": "kernan_ort",
+      "richtung": 346,
+      "breite": 81,
+      "von": 1600,
+      "bis": 2000,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: dritter Kegel 81 Grad, 1,6 s später."
+      }
+     },
+     {
+      "id": "ziel_seite",
+      "art": "ziel",
+      "ort": "kernan_du",
+      "von": 0,
+      "bis": 1600,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "kegel_treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "kernan",
+      "an": "du_vorn",
+      "von": 200,
+      "beispiel": true,
+      "nur_in": ["vorn"]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "seite",
+      "t": 0,
+      "ansage": "Kernan schießt nach vorn",
+      "text": "Steh neben oder hinter Kernan, nie vor ihr.",
+      "befehl": "Stell dich neben Kernan.",
+      "bild": 200,
+      "nur_in": [
+       "seitlich"
+      ]
+     },
+     {
+      "id": "dritter",
+      "t": 1600,
+      "ansage": "Der dritte ist am breitesten",
+      "text": "Bleib seitlich, bis alle drei Kegel vorbei sind.",
+      "befehl": "Bleib seitlich stehen.",
+      "bild": 1800,
+      "nur_in": [
+       "seitlich"
+      ]
+     },
+     {
+      "id": "vorn",
+      "t": 0,
+      "ansage": "Du stehst vor Kernan",
+      "text": "Steh nie vor Kernan, dort treffen alle Kegel.",
+      "befehl": "Geh zur Seite von Kernan.",
+      "bild": 200,
+      "nur_in": [
+       "vorn"
+      ]
+     },
+     {
+      "id": "alle_drei",
+      "t": 1600,
+      "ansage": "Alle drei treffen dich",
+      "text": "Merk dir: Tritt zur Seite, der dritte Kegel trifft am stärksten.",
+      "befehl": "Stell dich neben Kernan.",
+      "bild": 1800,
+      "nur_in": [
+       "vorn"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "seitlich",
+      "art": "richtig",
+      "name": "Seitlich stehen"
+     },
+     {
+      "id": "vorn",
+      "art": "falsch",
+      "name": "Vor Kernan stehen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "knuckles",
+   "name": "Breakbar von Knuckles",
+   "karten": [
+    "knuckles",
+    "CC.K",
+    "CC.K Fail"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "tank": null,
+     "heiler": null,
+     "kiter": null,
+     "springer1": null,
+     "springer2": null
+    },
+    "schritte": [
+     "knuckles"
+    ]
+   },
+   "szene": {
+    "dauer": 7000,
+    "ausschnitt": [-5600, 2400, -4200, 3850],
+    "zeitachse": {
+     "start": 110670
+    },
+    "akteure": [
+     {
+      "id": "knuckles",
+      "art": "add",
+      "text": "Knuckles",
+      "legende": "Knuckles",
+      "silhouette": "humanoid",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "knuckles_ort"
+       }
+      ],
+      "nur_in": [
+       "gebrochen"
+      ],
+      "breakbar": {
+       "von": 1000,
+       "bis": 3312,
+       "beleg": {
+        "quelle": "L4",
+        "satz": "Replays: gebrochen nach 1,0 bis 3,5 s, Median 2,0 s."
+       }
+      }
+     },
+     {
+      "id": "knuckles_ab",
+      "art": "add",
+      "text": "Knuckles",
+      "legende": "Knuckles",
+      "silhouette": "humanoid",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "knuckles_ort"
+       }
+      ],
+      "nur_in": [
+       "abgelaufen"
+      ],
+      "quelle": "L4",
+      "breakbar": {
+       "von": 1000,
+       "bis": 5400,
+       "ende": 0.4,
+       "beleg": {
+        "quelle": "Q4",
+        "satz": "Elite Insights: ungebrochen dauert der Schlag 4,4 s."
+       }
+      }
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "knuckles_gruppe"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L4"
+     },
+     {
+      "nur_in": ["gebrochen"],
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "knuckles_gruppe"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L4",
+      "blick": "knuckles"
+     },
+     {
+      "id": "du_ab",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L4",
+      "nur_in": ["abgelaufen"],
+      "weg": [{"t": 0, "ort": "knuckles_gruppe"}, {"t": 5400, "ort": "knuckles_gruppe"}, {"t": 6200, "ort": "hammer_rand", "art": "flug"}],
+      "blick": "knuckles_ab"
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "balken_gebrochen",
+      "art": "marke",
+      "symbol": "gebrochen",
+      "legende": "Breakbar gebrochen",
+      "an": "knuckles",
+      "von": 3312,
+      "beispiel": true,
+      "nur_in": [
+       "gebrochen"
+      ],
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Replays: gebrochen nach 1,0 bis 3,5 s, Median 2,0 s."
+      }
+     },
+     {"id": "hammer_stoss", "art": "pfeil", "bewegung": "stoss", "mechanik": "CC.K Fail", "ort": "knuckles_gruppe", "nach": "hammer_rand", "von": 5400, "bis": 7000, "nur_in": ["abgelaufen"], "beleg": {"quelle": "Q11", "satz": "Wiki: Der Hammer wirft alle hoch und nach außen. Die Weite ist ungemessen."}},
+     {"id": "hammer_treffer", "art": "marke", "symbol": "getroffen", "legende": "Getroffen", "mechanik": "CC.K Fail", "an": "du_ab", "von": 5400, "beispiel": true, "nur_in": ["abgelaufen"]},
+     {
+      "id": "hammer_gruppe",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "CC.K Fail",
+      "an": "gruppe",
+      "von": 5400,
+      "beispiel": true,
+      "nur_in": [
+       "abgelaufen"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "balken",
+      "t": 0,
+      "ansage": "Blauer Balken: CC",
+      "text": "Setz dein CC ein, sobald der blaue Balken erscheint.",
+      "befehl": "Brich die Breakbar mit CC.",
+      "bild": 1500
+     },
+     {
+      "id": "gebrochen",
+      "t": 3312,
+      "ansage": "Gebrochen: weiter Schaden",
+      "text": "Mach wieder Schaden, der Hammerschlag fällt aus.",
+      "befehl": "Mach wieder Schaden.",
+      "nur_in": [
+       "gebrochen"
+      ]
+     },
+     {
+      "id": "laeuft_ab",
+      "t": 3500,
+      "ansage": "Balken läuft ab",
+      "text": "Brich ihn innerhalb von 4,4 s, sonst schlägt er zu.",
+      "befehl": "Brich die Breakbar schneller.",
+      "nur_in": [
+       "abgelaufen"
+      ]
+     },
+     {
+      "id": "hammer",
+      "t": 5400,
+      "ansage": "Hammer schleudert alle",
+      "text": "Merk dir: Der Schlag wirft alle hoch und nach außen.",
+      "befehl": "Setz dein CC früher ein.",
+      "nur_in": [
+       "abgelaufen"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "gebrochen",
+      "art": "richtig",
+      "name": "Breakbar gebrochen"
+     },
+     {
+      "id": "abgelaufen",
+      "art": "falsch",
+      "name": "Breakbar läuft ab"
+     }
+    ]
+   }
+  },
+  {
+   "id": "karde",
+   "name": "Kardes Flammen ausweichen",
+   "karten": [
+    "Karde Flame",
+    "karde"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "tank": null,
+     "heiler": null,
+     "kiter": null,
+     "springer1": null,
+     "springer2": null
+    },
+    "schritte": [
+     "karde"
+    ]
+   },
+   "szene": {
+    "dauer": 4500,
+    "ausschnitt": [
+     -5750,
+     2750,
+     -4400,
+     4000
+    ],
+    "zeitachse": {
+     "start": 138700
+    },
+    "akteure": [
+     {
+      "id": "karde",
+      "art": "add",
+      "text": "Karde",
+      "legende": "Karde",
+      "silhouette": "humanoid",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "karde_ort"
+       }
+      ],
+      "blick": 348
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "karde_gruppe"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L4"
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "karde_du_0"
+       },
+       {
+        "t": 1500,
+        "ort": "karde_du_1"
+       },
+       {
+        "t": 2500,
+        "ort": "karde_du_2"
+       },
+       {
+        "t": 3500,
+        "ort": "karde_du_3"
+       }
+      ],
+      "zeige_weg": true,
+      "nur_in": [
+       "seite"
+      ],
+      "beispiel": true,
+      "quelle": "L4"
+     },
+     {
+      "id": "du_bleibt",
+      "art": "du",
+      "text": "Du",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "karde_du_0"
+       }
+      ],
+      "nur_in": [
+       "bleiben"
+      ],
+      "beispiel": true,
+      "quelle": "L4"
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "flamme",
+      "art": "kegel",
+      "mechanik": "Karde Flame",
+      "ort": "karde_ort",
+      "richtung": 348,
+      "von": 0
+     },
+     {
+      "id": "ziel_seite",
+      "art": "ziel",
+      "ort": "karde_du_2",
+      "von": 0,
+      "bis": 2500,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "flamme_treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Brennt",
+      "mechanik": "Karde Flame",
+      "an": "du_bleibt",
+      "von": 2000,
+      "beispiel": true,
+      "nur_in": ["bleiben"]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "zielt",
+      "t": 0,
+      "ansage": "Karde zielt auf dich",
+      "text": "Geh sofort seitlich aus dem gelben Kegel.",
+      "befehl": "Tritt aus dem Flammenkegel.",
+      "nur_in": [
+       "seite"
+      ]
+     },
+     {
+      "id": "seitlich",
+      "t": 2500,
+      "ansage": "Von der Seite angreifen",
+      "text": "Greif Karde von der Seite an, nie von vorn.",
+      "befehl": "Greif Karde seitlich an.",
+      "nur_in": [
+       "seite"
+      ]
+     },
+     {
+      "id": "stehen",
+      "t": 0,
+      "ansage": "Gelber Kegel auf dir",
+      "text": "Bleib nie im gelben Kegel stehen.",
+      "befehl": "Geh aus dem Flammenkegel.",
+      "nur_in": [
+       "bleiben"
+      ]
+     },
+     {
+      "id": "brennt",
+      "t": 2000,
+      "ansage": "Du brennst",
+      "text": "Merk dir: Die Flammen treffen 4 s lang schwer.",
+      "befehl": "Weich nächstes Mal seitlich aus.",
+      "nur_in": [
+       "bleiben"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "seite",
+      "art": "richtig",
+      "name": "Zur Seite gehen"
+     },
+     {
+      "id": "bleiben",
+      "art": "falsch",
+      "name": "Stehen bleiben"
+     }
+    ]
+   }
+  },
+  {
+   "id": "banditen",
+   "name": "Banditen schnell töten",
+   "karten": [
+    "Kick.B"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "tank": null,
+     "heiler": null,
+     "kiter": null,
+     "springer1": null,
+     "springer2": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte_1",
+     "mitte_2",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 15167,
+    "ausschnitt": [
+     -6250,
+     2350,
+     -3950,
+     4350
+    ],
+    "zeitachse": {
+     "start": 61017,
+     "raffung": [
+      {
+       "von": 11500,
+       "bis": 13667,
+       "faktor": 3
+      }
+     ]
+    },
+    "akteure": [
+     {
+      "id": "sabetha",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mitte"
+       }
+      ]
+     },
+     {
+      "id": "thug",
+      "art": "add",
+      "text": "Thug",
+      "legende": "Thug",
+      "silhouette": "humanoid",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bandit_nw"
+       },
+       {
+        "t": 2100,
+        "ort": "bandit_nw"
+       },
+       {
+        "t": 4383,
+        "ort": "thug_1"
+       },
+       {
+        "t": 6483,
+        "ort": "thug_2"
+       },
+       {
+        "t": 10683,
+        "ort": "thug_3"
+       }
+      ],
+      "bis": 10731,
+      "beispiel": true,
+      "quelle": "L4"
+     },
+     {
+      "id": "brandstifter",
+      "art": "add",
+      "text": "Arsonist",
+      "legende": "Arsonist",
+      "silhouette": "humanoid",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bandit_so"
+       },
+       {
+        "t": 2100,
+        "ort": "bandit_so"
+       },
+       {
+        "t": 4383,
+        "ort": "brand_1"
+       },
+       {
+        "t": 6483,
+        "ort": "brand_2"
+       },
+       {
+        "t": 12628,
+        "ort": "brand_3"
+       }
+      ],
+      "bis": 14644,
+      "beispiel": true,
+      "quelle": "L4"
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bandit_gruppe"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L4"
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bandit_gruppe"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L4"
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "zieh_thug",
+      "art": "pfeil",
+      "bewegung": "gegner",
+      "ort": "bandit_nw",
+      "nach": "thug_2",
+      "von": 2100,
+      "bis": 6483,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "Q11",
+       "satz": "Wiki: Banditen zieht man in die Gruppe und tötet sie dort."
+      }
+     },
+     {
+      "id": "zieh_brandstifter",
+      "art": "pfeil",
+      "bewegung": "gegner",
+      "ort": "bandit_so",
+      "nach": "brand_2",
+      "von": 2100,
+      "bis": 6483,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "Q11",
+       "satz": "Wiki: Banditen zieht man in die Gruppe und tötet sie dort."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "ecken",
+      "t": 0,
+      "ansage": "Zwei Banditen erscheinen",
+      "text": "Merk dir: Alle 60 s kommen zwei aus den Ecken.",
+      "befehl": "Behalt die Ecken im Blick."
+     },
+     {
+      "id": "ziehen",
+      "t": 4000,
+      "ansage": "Sie kommen zur Gruppe",
+      "text": "Zieh sie zur Gruppe und töte sie dort schnell.",
+      "befehl": "Zieh die Banditen zur Gruppe."
+     },
+     {
+      "id": "thug_tot",
+      "t": 10731,
+      "ansage": "Dann der Arsonist",
+      "text": "Töte auch den Arsonist, sein Flammenwerfer setzt euch in Brand.",
+      "befehl": "Schalte den zweiten Banditen aus."
+     }
+    ]
+   }
+  }
+ ],
+ "ohne_szene": []
+}

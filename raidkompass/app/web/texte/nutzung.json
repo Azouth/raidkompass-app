@@ -1,0 +1,109 @@
+{
+ "hinweis": "Nutzungsbedingungen der App und der Server-Seite /nutzung. Inhaltliche Aenderungen brauchen eine neue Fassung und eine neue Zustimmung (betrieb.json gilden.bedingungen_mindestens).",
+ "version": 4,
+ "titel": "Nutzungsbedingungen",
+ "stand": "Stand: {stand}",
+ "abschnitte": [
+  {
+   "titel": "Worum es geht",
+   "absaetze": [
+    "Raidkompass ist ein inoffizielles, kostenloses Fan-Projekt für Guild Wars 2, nicht mit ArenaNet oder NCSOFT verbunden. Nutzen darfst du es ab 18 Jahren. Mit der Anmeldung über Discord schließt du einen kostenlosen Vertrag, für den diese Bedingungen gelten. Dein Vertragspartner ist der Betreiber von Raidkompass. Sein Name und seine Anschrift stehen im Impressum."
+   ]
+  },
+  {
+   "titel": "Allein oder mit Gilde",
+   "absaetze": [
+    "Ohne Gilde nutzt du alles, was nur dich betrifft. Gruppenfunktionen gibt es nur mit Gilde.",
+    "Neue Anmeldungen ohne Gilde kann der Betreiber jederzeit schließen. Bestehende Konten bleiben.",
+    "Eine Gilde anfragen kann jeder, der auf ihrem Discord-Server ist. Zustimmen muss der Besitzer oder ein Admin des Servers. Er nimmt dabei für die Gilde die Gilden-Vereinbarung an. Danach prüft der Betreiber die Gilde, er kann sie auch ablehnen.",
+    "Die Gilde entscheidet, wer zu ihr gehört. Sie bestimmt auch Raid-Leads und Verwalter (die Gildenleitung).",
+    "Verlässt du die Gilde oder endet sie, endet dein Zugang zu ihren Funktionen. Dein Konto bleibt."
+   ]
+  },
+  {
+   "titel": "Regeln für Verwalter und Raid-Leads",
+   "absaetze": [
+    "Verwalter und Raid-Leads nehmen in der App die Regeln ihrer Rolle an. Verwalter nehmen die Gilden-Vereinbarung an, ihre Pflichten stehen in Teil C. Es gilt:"
+   ],
+   "punkte": [
+    "Ändert sich die Vereinbarung, gibt es Verwalter-Funktionen erst wieder, wenn du sie angenommen hast. Nimmt die Gilde eine neue Fassung nicht innerhalb von 30 Tagen an, pausieren die Gildenfunktionen bis zur Annahme.",
+    "Verwalter halten sich an die Pflichten der Gilde aus der Vereinbarung. Sie achten darauf, dass Raid-Leads das auch tun.",
+    "Verwalter schalten nur Personen frei, die zur Gilde gehören.",
+    "Gibt ein Verwalter die Aufgabe ab, endet seine Rolle. Das gilt auch, wenn er die Gilde verlässt. Einen neuen bestimmt ein Discord-Admin oder der Betreiber.",
+    "Fragen an die Raid-Leads sind vertraulich. Nutze sie nur, um zu helfen. Gib nichts weiter, auch keine Screenshots.",
+    "Die Fragenden sehen, dass du ihre Frage gelesen hast.",
+    "Verwalter und Raid-Leads leben in der EU, in Norwegen, Island, Liechtenstein oder der Schweiz. Raid-Leads bestätigen das selbst in der App. Ziehst du weg, gib das Amt in der App ab.",
+    "Nutze Daten aus Raidkompass nur für die Gilde. Frag nichts, was nicht zum Spiel gehört.",
+    "Gemeldete Notizen, Zeichnungen und Fragen prüfen Verwalter sachlich. Sie versuchen nicht herauszufinden, wer gemeldet hat.",
+    "Pausierst du ein Recht oder entfernst eine Notiz oder Zeichnung, nenn einen sachlichen Grund. Die Person liest ihn in ihrer Glocke."
+   ]
+  },
+  {
+   "titel": "Was du teilst",
+   "absaetze": [
+    "Für alles, was du in Raidkompass schreibst oder zeichnest, bist du selbst verantwortlich. Das gilt für Notizen, Zeichnungen, Fragen, Antworten, Nachrichten und Raid-Termine.",
+    "Schreib und zeichne keine Namen anderer Spieler in Notizen und Zeichnungen an die Gruppe. Schreib und zeichne nichts Beleidigendes oder Rechtswidriges.",
+    "Auch wenn es nicht strafbar ist: keine Hetze gegen Menschen wegen Herkunft, Hautfarbe, Religion, Geschlecht, Behinderung oder sexueller Orientierung. Keine Verherrlichung des Nationalsozialismus oder von Gewalt. Keine Symbole verbotener Organisationen. Andere politische Meinungen verbietet diese Regel nicht.",
+    "Eine Notiz meldest du in der App mit „Notiz melden“, Zeichnungen mit „Melden“ unter der Szene. Per E-Mail an {email} geht es immer, auch ohne Konto. Nenn dabei, wo der Inhalt steht und warum er gegen eine Regel oder das Gesetz verstößt.",
+    "Gildenleitung und Betreiber prüfen die Meldung. Sie entfernen die Notiz oder Zeichnung oder lassen sie stehen. Wer gemeldet hat, sieht das Ergebnis und die Begründung.",
+    "Wer die Notiz, Zeichnung oder Nachricht schrieb, erfährt die Begründung: welche Regel, was entfernt wurde, wie lange das erneute Senden gesperrt ist und wie er widersprechen kann. Er erfährt auch, ob Gildenleitung oder Betreiber entschieden hat. Wer sie gemeldet hat, erfährt er nie.",
+    "Fragen an die Raid-Leads und Antworten darauf meldest du mit „Melden“ an der Nachricht. Es gilt dasselbe wie bei Notizen. Der Betreiber sieht nur die gemeldete Nachricht.",
+    "Wurde etwas von dir entfernt und hältst du das für falsch, schreib an {email}. Ein Mensch prüft es noch einmal und antwortet dir. War die Entscheidung falsch, nehmen wir sie zurück. Läuft der Raid-Abend noch, darfst du die Notiz oder Zeichnung dann wieder senden. Notizen und Zeichnungen hast du weiter auf deinem PC. Den Text einer Frage oder Antwort schicken wir dir auf Wunsch zurück, bis 30 Tage nach der Entscheidung. Das gilt auch, wenn du etwas gemeldet hast und es stehen blieb. Du kannst außerdem vor Gericht gehen."
+   ]
+  },
+  {
+   "titel": "Sperren und Pausen",
+   "absaetze": [
+    "Verstößt du schwer oder immer wieder gegen diese Regeln, kann der Betreiber dein Konto sperren. Das gilt auch, wenn du die Technik angreifst oder eine Sperre umgehst.",
+    "Vorher nennt er dir in der App Grund und geplante Dauer. Du hast dann 7 Tage für eine Antwort. Danach entscheidet er neu und begründet es.",
+    "Sofort sperrt er nur in drei Fällen: bei einem Angriff auf Technik oder Konten, bei strafbaren Inhalten oder wenn das Gesetz es verlangt. Dann kannst du danach antworten, und er entscheidet neu.",
+    "Die Gildenleitung kann jemanden für ihre Gilde sperren, höchstens ein Jahr lang.",
+    "Gildenleitung und Betreiber können einzelne Rechte pausieren, etwa „Notizen und Zeichnungen senden“. Das geht nur mit Grund. Die Pause gilt bis zu einem Datum oder bis zur Freigabe.",
+    "Pause und Grund siehst du in der Glocke oben rechts.",
+    "Das entscheidet immer ein Mensch, nie ein Programm. Glaubst du an einen Irrtum, schreib uns."
+   ]
+  },
+  {
+   "titel": "Fair bleiben",
+   "absaetze": [
+    "Zahlen mit Namen anderer Spieler sind nur für dich und deine Gruppe. Gib sie nicht öffentlich weiter, und stell niemanden damit bloß."
+   ]
+  },
+  {
+   "titel": "Aufhören",
+   "absaetze": [
+    "Du kannst jederzeit aufhören, ohne Grund. Lösch dein Konto unter „Mein Konto“, dann endet der Vertrag. Bist du gesperrt, reicht eine E-Mail an {email}.",
+    "Meldest du dich 12 Monate nicht, löscht der Server dein Konto. Auch damit endet der Vertrag. Du kannst dich jederzeit neu anmelden.",
+    "Der Betreiber kann den Vertrag mit 30 Tagen Frist beenden, wenn es einen sachlichen Grund gibt. Er nennt ihn dir. Bei Verstößen gelten die Regeln unter „Sperren und Pausen“.",
+    "Der Betreiber kann Raidkompass einstellen. Er sagt es mindestens 30 Tage vorher in der App. Bis dahin kannst du deine Daten herunterladen. Kürzer geht es nur, wenn ein Gesetz, eine Behörde, ArenaNet oder Discord es verlangt oder deine Daten in Gefahr sind."
+   ]
+  },
+  {
+   "titel": "Ohne Gewähr",
+   "absaetze": [
+    "Auswertungen und Tipps können falsch sein. Auch der Server kann mal ausfallen.",
+    "Der Betreiber darf Funktionen ändern oder entfernen, wenn es einen guten Grund gibt. Das sind Sicherheit, Gesetze, Fehler, zu viel Aufwand oder Änderungen bei Guild Wars 2, Discord oder arcdps. Was für dich wichtig ist, steht vorher in der App.",
+    "Manche Updates sind Pflicht. Ohne sie geht die App nicht weiter.",
+    "arcdps, Healing Stats und Boon Table kommen von anderen Entwicklern, nicht von ArenaNet und nicht vom Betreiber. Für sie gelten deren Regeln. Ob ArenaNet solche Programme weiter duldet, kann der Betreiber nicht versprechen.",
+    "Der Betreiber haftet für Vorsatz und grobe Fahrlässigkeit. Bei leichter Fahrlässigkeit haftet er nur, wenn er eine wesentliche Pflicht verletzt. Das ist eine Pflicht, auf die du dich für die Nutzung verlassen darfst. Dann haftet er nur für den typischen, vorhersehbaren Schaden. Unberührt bleibt die Haftung bei Schäden an Leben, Körper oder Gesundheit, bei Vorsatz und grober Fahrlässigkeit und nach dem Produkthaftungsgesetz. Unberührt bleiben auch Ansprüche aus dem Datenschutzrecht und für arglistig Verschwiegenes. All das gilt auch für das Raidkompass-Team, also die Menschen, die dem Betreiber helfen."
+   ]
+  },
+  {
+   "titel": "Änderungen und Kontakt",
+   "absaetze": [
+    "Ändert sich der Inhalt dieser Bedingungen, zeigt dir die App die Änderungen beim nächsten Start. Mit „Annehmen“ gelten sie für dich. Bis dahin gelten die alten weiter, und du nutzt nur, was dich allein betrifft, ohne Gildenfunktionen. Reine Schreibkorrekturen ohne neue Regel zeigt sie nicht eigens.",
+    "Willst du das nicht, kannst du dein Konto unter „Mein Konto“ löschen.",
+    "Es gilt deutsches Recht. Schützt dich das Recht deines Wohnlandes zwingend besser, bleibt dir dieser Schutz. Verbindlich ist die deutsche Fassung dieser Bedingungen. Ist die englische Fassung für dich günstiger, kannst du dich auf sie berufen.",
+    "Fragen bitte an {email}. Wer die App betreibt, steht im Impressum."
+   ]
+  },
+  {
+   "titel": "Marken und Rechte",
+   "absaetze": [
+    "Du darfst die App kostenlos auf deinen PCs installieren und nutzen. Veröffentlicht der Betreiber den Quellcode unter einer freien Lizenz, gilt dafür diese Lizenz. Programme und Daten anderer haben eigene Lizenzen; sie stehen in den Einstellungen unter „Lizenzen“.",
+    "Deine Texte und Zeichnungen bleiben deine. Du erlaubst Raidkompass nur, sie zu speichern und denen zu zeigen, für die du sie schickst. Übernimmt ein Mitglied deinen Plan, darf es ihn für seine Raids behalten.",
+    "{arenanet}"
+   ]
+  }
+ ]
+}

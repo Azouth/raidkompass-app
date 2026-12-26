@@ -1,0 +1,6085 @@
+{
+ "stand": 12,
+ "slug": "deimos",
+ "trigger_ids": [
+  17154
+ ],
+ "nr": 4,
+ "sicherheit": "entwurf",
+ "einleitung": "Du kämpfst gegen einen Dämon und schützt dabei Saul.",
+ "spielbuild": {
+  "build": 211479,
+  "datum": "2026-12-09",
+  "quelle": "L4",
+  "hinweis": "Positionen je Kampfabschnitt aus 10 eigenen Normal-Logs (Spielstände 201826 bis 209026) und Top-Logs; 211479 ist der neueste."
+ },
+ "quellen": {
+  "Q1": {
+   "titel": "Hardstuck: Deimos",
+   "url": "https://hardstuck.gg/gw2/guides/w4-bastion-of-the-penitent/deimos/",
+   "abruf": "2026-12-13"
+  },
+  "Q2": {
+   "titel": "GuildJen: Bastion of the Penitent (Wing 4) Raid Guide",
+   "url": "https://guildjen.com/bastion-of-the-penitent-wing-4-raid-guide/",
+   "datum": "2025-08-24",
+   "abruf": "2026-12-13"
+  },
+  "Q3": {
+   "titel": "Snow Crows: Deimos",
+   "url": "https://snowcrows.com/guides/raids/bastion-penitent/deimos",
+   "abruf": "2026-12-13"
+  },
+  "Q4": {
+   "titel": "Elite Insights: Deimos.cs (Arena, Radien, Fächer)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidWings/W4/Bosses/Deimos.cs",
+   "abruf": "2026-12-13"
+  },
+  "Q5": {
+   "titel": "Guild Wars 2 Wiki: Deimos",
+   "url": "https://wiki.guildwars2.com/wiki/Deimos",
+   "abruf": "2026-12-12"
+  },
+  "Q6": {
+   "titel": "Lalmatia: GW2 Deimos Hand Kiting Guide + Builds (Video)",
+   "url": "https://www.youtube.com/watch?v=2pwWJ3m1uv8",
+   "datum": "2025-08-29",
+   "abruf": "2026-12-13"
+  },
+  "Q7": {
+   "titel": "JustAFlower: Wipe bei 2:07 (Video, auf Reddit)",
+   "url": "https://www.youtube.com/watch?v=b4s7qVXgx6I",
+   "datum": "2023-11-15",
+   "abruf": "2026-12-13"
+  },
+  "Q8": {
+   "titel": "Kirasia: Snow Crows Deimos 1:58 (Video, Tank-Sicht)",
+   "url": "https://www.youtube.com/watch?v=S3AucJHQQOE",
+   "datum": "2024-02-15",
+   "abruf": "2026-12-13"
+  },
+  "Q9": {
+   "titel": "dps.report: Deimos-Log, Orte der Kopien von Saul",
+   "url": "https://dps.report (Log ohne Link)",
+   "datum": "2026-12-09",
+   "abruf": "2026-12-13"
+  },
+  "L1": {
+   "titel": "Messung Deimos Normal: 10 eigene Logs je Abschnitt",
+   "log": "guide-messung/deimos.json",
+   "modus": "normal",
+   "abruf": "2026-12-13"
+  },
+  "L4": {
+   "titel": "Top-Log Normal (3:44), nach Top-Gruppen gemessen",
+   "log": "dps.report (Log ohne Link)",
+   "modus": "normal",
+   "datum": "2026-12-09",
+   "abruf": "2026-12-13"
+  },
+  "L3": {
+   "titel": "Top-Log CM (5:40), nach Top-Gruppen gemessen",
+   "log": "dps.report (Log ohne Link)",
+   "modus": "cm",
+   "datum": "2026-12-11",
+   "abruf": "2026-12-13"
+  },
+  "L5": {
+   "titel": "Messung Deimos CM: 1 Top-Log je Abschnitt",
+   "log": "guide-messung/deimos.json",
+   "modus": "cm",
+   "abruf": "2026-12-13"
+  },
+  "Q10": {
+   "titel": "Guild Wars 2 Wiki: Bastion of the Penitent (Deimos)",
+   "url": "https://wiki.guildwars2.com/wiki/Bastion_of_the_Penitent",
+   "abruf": "2026-12-18"
+  },
+  "Q11": {
+   "titel": "Elite Insights: Kartenbild Deimos (nur Lage abgelesen)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/ParserHelpers/Images/LogImages.cs",
+   "abruf": "2026-12-17"
+  },
+  "L6": {
+   "titel": "Messung Szenen: 10 eigene Logs und 2 Replays",
+   "log": "guide-messung/deimos-szenen.json",
+   "modus": "normal",
+   "abruf": "2026-12-20"
+  },
+  "Q12": {
+   "titel": "Guild Wars 2 Wiki: Pride (NPC)",
+   "url": "https://wiki.guildwars2.com/wiki/Pride_(NPC)",
+   "abruf": "2026-12-21"
+  }
+ },
+ "begriffe": [
+  {
+   "wort": "Saul",
+   "erklaerung": "Euer Verbündeter. Er hält die Kuppel in der Mitte und schwächt Deimos mit seinem Signet."
+  },
+  {
+   "wort": "Kuppel",
+   "erklaerung": "Sauls Schutzkuppel genau in der Mitte. Wer bei Mind Crush darin steht, bleibt heil."
+  },
+  {
+   "wort": "Handkiter",
+   "erklaerung": "Ein Spieler, der weit weg am Rand steht. Dort entstehen die Hände, er sammelt sie auf einem Stack."
+  },
+  {
+   "wort": "Riss",
+   "erklaerung": "Ein weißer Kreis am Boden, alle 15 Sekunden ein neuer. Wer hineinläuft, schließt ihn und ist danach eine Minute gesperrt: darum wechseln sich mehrere ab."
+  },
+  {
+   "wort": "Zähigkeit",
+   "erklaerung": "Ein Wert der Ausrüstung (englisch Toughness). Deimos greift den Spieler mit der höchsten Zähigkeit an."
+  },
+  {
+   "wort": "Boon",
+   "erklaerung": "Eine Verstärkung, die Spieler sich gegenseitig geben, zum Beispiel Aegis, Stability oder Alacrity."
+  },
+  {
+   "wort": "Aegis",
+   "erklaerung": "Ein Boon, der den nächsten Treffer blockt."
+  },
+  {
+   "wort": "Stability",
+   "erklaerung": "Ein Boon (im deutschen Spiel: Stabilität), der vor Wegstoßen und Umwerfen schützt."
+  },
+  {
+   "wort": "Alacrity",
+   "erklaerung": "Ein Boon, der Fähigkeiten schneller wieder bereit macht."
+  },
+  {
+   "wort": "Pride und Greed",
+   "erklaerung": "Dämonen, die vom Rand zu Saul laufen. Pride ist groß und kostet ihn ein Viertel Leben, Greed ist klein. Stirbt Saul, ist der Versuch verloren: Bremst und tötet sie."
+  },
+  {
+   "wort": "Signet",
+   "erklaerung": "Sauls Siegel: Danach nimmt Deimos 10 Sekunden lang viel mehr Schaden. Im CM gibt es das nicht."
+  },
+  {
+   "wort": "Hoch-Gruppe",
+   "erklaerung": "Alle außer Tank, Handkiter und Öl-Kiter. Sie geht per Portalkreis in die Dämonische Ebene."
+  },
+  {
+   "wort": "Dämonische Ebene",
+   "erklaerung": "Eine zweite Plattform über der Arena. Der Portalkreis bringt euch hin. In der Skizze steht sie verkleinert oben links."
+  },
+  {
+   "wort": "Kette",
+   "erklaerung": "Eine der vier Fesseln Sauls in der Dämonischen Ebene. Ist eine zerstört, kommt ihr zurück."
+  },
+  {
+   "wort": "Öl-Kiter",
+   "erklaerung": "Ein Spieler, der ab 60 % als Nächster am Boss steht. So fällt das Öl unter ihn und er legt es außen ab."
+  },
+  {
+   "wort": "Banner",
+   "erklaerung": "Sauls Heilbanner. Es fliegt zum Spieler, der am weitesten von Deimos weg steht. Im CM gibt es keins."
+  },
+  {
+   "wort": "Gambler",
+   "erklaerung": "Die zweite Kopie von Saul. Sie ruft Klone; der echte Gambler trägt einen Stab."
+  },
+  {
+   "wort": "Hände",
+   "erklaerung": "Leuchtende Kreise mit hellem Kern, die beim Spieler ganz außen aus dem Boden kommen. Erreicht eine Hand Deimos, macht er mehr Schaden. Darum sammelt der Handkiter sie weit weg auf einem Stack."
+  },
+  {
+   "wort": "Öl",
+   "erklaerung": "Erst ein Warnkreis unter einem Spieler, nach drei Sekunden eine Pfütze. Sie wächst bei jedem Treffer und bleibt 30 Sekunden liegen."
+  },
+  {
+   "wort": "Mind Crush",
+   "erklaerung": "Ein Balken über Deimos läuft fünf Sekunden voll, dann trifft ein Schlag alle außerhalb der Kuppel. Draußen hilft nur ein Block genau beim Schlag. Danach verlierst du 70 % Leben in 10 Sekunden."
+  },
+  {
+   "wort": "Fächer",
+   "erklaerung": "Streifen wie Tortenstücke rund um Deimos, die von vorn nach hinten zuschlagen. Weich nach vorn aus, nie auf eine Kante."
+  },
+  {
+   "wort": "Hammer",
+   "erklaerung": "Im Vorlauf zeigt ein Dreieck in der Dämonischen Ebene, wo Deimos' Hammer trifft. Wer darin steht, fliegt von der Plattform."
+  },
+  {
+   "wort": "Portalkreis",
+   "erklaerung": "Ein Kreis unter einem gewählten Spieler (im Spiel grün). Wer darin steht, wenn er voll ist, kommt in die Dämonische Ebene."
+  },
+  {
+   "wort": "Gruppe bei Deimos",
+   "erklaerung": "Alle ohne Sonderaufgabe, dicht beisammen bei der Kuppel oder am Rand von Deimos."
+  },
+  {
+   "wort": "Thief",
+   "erklaerung": "Die erste Kopie von Saul, bei 75 %. Sie stiehlt die Boons und hat eine Breakbar."
+  },
+  {
+   "wort": "Drunkard",
+   "erklaerung": "Die dritte Kopie von Saul, bei 25 %. Sie teleportiert Spieler und hat eine Breakbar."
+  }
+ ],
+ "arena": {
+  "gelaende": {"art": "prozedural", "stil": "wolken", "umgebung": "wolken"},
+  "rechteck": [
+   -9542,
+   1932,
+   -7004,
+   5250
+  ],
+  "drehung": 0,
+  "r": 1100,
+  "r_quelle": "Q4",
+  "legende": "Norden ist oben, ihr kommt links oben über die Treppe. Sauls Kuppel liegt in der Mitte, der Handkiter oben rechts am Rand. Der Kreis oben links zeigt die Dämonische Ebene.",
+  "formen": [
+   {
+    "art": "kreis",
+    "mitte": "mitte",
+    "r": 1100,
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "abgrund",
+    "quelle": "Q4",
+    "material": "stein"
+   },
+   {
+    "art": "einschub",
+    "titel": "Dämonische Ebene",
+    "mitte": "ebene",
+    "r": 300,
+    "ecke": "oben_links",
+    "quelle": "geschaetzt"
+   },
+   {
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": -9010,
+      "y": 4260
+     },
+     {
+      "x": -9340,
+      "y": 4020
+     },
+     {
+      "x": -9210,
+      "y": 3870
+     },
+     {
+      "x": -8880,
+      "y": 4110
+     }
+    ],
+    "ebene": "zonen",
+    "muster": "gitter",
+    "rand": "kante",
+    "quelle": "Q11",
+    "legende": "Treppe",
+    "titel": "Treppe"
+   }
+  ],
+  "orte": {
+   "mitte": {
+    "x": -8411.7,
+    "y": 3089.1,
+    "quelle": "Q4"
+   },
+   "ebene": {
+    "x": -8092.6,
+    "y": 4177.0,
+    "quelle": "Q4"
+   },
+   "kuppel": {
+    "x": -8415,
+    "y": 3085,
+    "quelle": "L1",
+    "messung": "normal/alle/punkte/kuppel"
+   },
+   "boss_start": {
+    "x": -8453,
+    "y": 2983,
+    "quelle": "L1",
+    "messung": "normal/alle/boss_start/Deimos"
+   },
+   "gruppe_vorlauf": {
+    "x": -8270,
+    "y": 3302,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Vor dem Boss/gruppe"
+   },
+   "gruppe_100": {
+    "x": -8418,
+    "y": 3088,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 75 %/gruppe"
+   },
+   "tank_100": {
+    "x": -8494,
+    "y": 3022,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 75 %/rollen/tank"
+   },
+   "kiter_100": {
+    "x": -7654,
+    "y": 3412,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 75 %/rollen/kiter"
+   },
+   "gruppe_oben_75": {
+    "x": -8111,
+    "y": 4156,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Pause nach 75 %/gruppe",
+    "beispiel": true
+   },
+   "gruppe_oben_50": {
+    "x": -8114,
+    "y": 4144,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Pause nach 50 %/gruppe",
+    "beispiel": true
+   },
+   "gruppe_oben_25": {
+    "x": -8127,
+    "y": 4131,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Pause nach 25 %/gruppe",
+    "beispiel": true
+   },
+   "boss_50": {
+    "x": -8612,
+    "y": 2637,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 50 bis 25 %/boss/Deimos"
+   },
+   "gruppe_50": {
+    "x": -8397,
+    "y": 3062,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 50 bis 25 %/gruppe"
+   },
+   "tank_50": {
+    "x": -8544,
+    "y": 2636,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 50 bis 25 %/rollen/tank"
+   },
+   "kiter_50": {
+    "x": -7824,
+    "y": 3737,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 50 bis 25 %/rollen/kiter"
+   },
+   "boss_25": {
+    "x": -8658,
+    "y": 2760,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 25 bis 10 %/boss/Deimos"
+   },
+   "gruppe_25": {
+    "x": -8394,
+    "y": 3043,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 25 bis 10 %/gruppe"
+   },
+   "tank_25": {
+    "x": -8800,
+    "y": 2652,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 25 bis 10 %/rollen/tank"
+   },
+   "kiter_25": {
+    "x": -7775,
+    "y": 3646,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 25 bis 10 %/rollen/kiter"
+   },
+   "boss_start_cm": {
+    "x": -8453,
+    "y": 2983,
+    "quelle": "L5",
+    "messung": "cm/alle/boss_start/Deimos"
+   },
+   "gruppe_vorlauf_cm": {
+    "x": -8323,
+    "y": 3209,
+    "quelle": "L5",
+    "messung": "cm/top/phasen/Vor dem Boss/gruppe"
+   },
+   "gruppe_100_cm": {
+    "x": -8488,
+    "y": 3074,
+    "quelle": "L5",
+    "messung": "cm/top/phasen/Leben 100 bis 75 %/gruppe"
+   },
+   "kiter_100_cm": {
+    "x": -7493,
+    "y": 3124,
+    "quelle": "L5",
+    "messung": "cm/top/phasen/Leben 100 bis 75 %/rollen/kiter"
+   },
+   "boss_50_cm": {
+    "x": -8541,
+    "y": 3218,
+    "quelle": "L5",
+    "messung": "cm/top/phasen/Leben 50 bis 25 %/boss/Deimos"
+   },
+   "gruppe_50_cm": {
+    "x": -8231,
+    "y": 3186,
+    "quelle": "L5",
+    "messung": "cm/top/phasen/Leben 50 bis 25 %/gruppe"
+   },
+   "kiter_50_cm": {
+    "x": -7466,
+    "y": 3044,
+    "quelle": "L5",
+    "messung": "cm/top/phasen/Leben 50 bis 25 %/rollen/kiter"
+   },
+   "boss_25_cm": {
+    "x": -8551,
+    "y": 3312,
+    "quelle": "L5",
+    "messung": "cm/top/phasen/Leben 25 bis 10 %/boss/Deimos"
+   },
+   "gruppe_25_cm": {
+    "x": -8300,
+    "y": 3262,
+    "quelle": "L5",
+    "messung": "cm/top/phasen/Leben 25 bis 10 %/gruppe"
+   },
+   "boss_pause_75": {
+    "x": -8483,
+    "y": 2954,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Pause nach 75 %/boss/Deimos"
+   },
+   "boss_pause_50": {
+    "x": -9004,
+    "y": 3046,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Pause nach 50 %/boss/Deimos"
+   },
+   "gambler": {
+    "x": -8029,
+    "y": 3317,
+    "quelle": "Q9"
+   },
+   "boss_thief_cm": {
+    "x": -8576,
+    "y": 2662,
+    "quelle": "L5",
+    "messung": "cm/top/phasen/Thief/boss/Deimos"
+   },
+   "boss_gambler_cm": {
+    "x": -8297,
+    "y": 3327,
+    "quelle": "L5",
+    "messung": "cm/top/phasen/Gambler/boss/Deimos"
+   },
+   "thief": {
+    "x": -8074,
+    "y": 4168,
+    "quelle": "Q9"
+   },
+   "drunkard": {
+    "x": -8253,
+    "y": 4150,
+    "quelle": "Q9"
+   },
+   "dreieck_links": {
+    "winkel": 225,
+    "anteil": 0.65,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "dreieck_rechts": {
+    "winkel": 330,
+    "anteil": 0.65,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "dreieck_oben": {
+    "winkel": 110,
+    "anteil": 0.65,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "kette_links": {
+    "x": -8347,
+    "y": 4248,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "kette_oben": {
+    "x": -8025,
+    "y": 4432,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "kette_rechts": {
+    "x": -7836,
+    "y": 4110,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "kette_unten": {
+    "x": -8161,
+    "y": 3922,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "ende_boss": {
+    "x": -7959,
+    "y": 3922,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "faecher_boss": {
+    "x": -8453,
+    "y": 2983,
+    "quelle": "L6",
+    "messung": "faecher/orte/boss"
+   },
+   "faecher_tank": {
+    "x": -8491,
+    "y": 2896,
+    "quelle": "L6",
+    "messung": "faecher/orte/tank"
+   },
+   "faecher_gruppe": {
+    "x": -8413,
+    "y": 3084,
+    "quelle": "L6",
+    "messung": "faecher/orte/gruppe"
+   },
+   "kuppel_boss": {
+    "x": -8453,
+    "y": 2983,
+    "quelle": "L6",
+    "messung": "kuppel/orte/boss"
+   },
+   "kuppel_gruppe": {
+    "x": -8408,
+    "y": 3111,
+    "quelle": "L6",
+    "messung": "kuppel/orte/gruppe"
+   },
+   "kuppel_du": {
+    "x": -8383,
+    "y": 3117,
+    "quelle": "L6",
+    "messung": "kuppel/orte/du"
+   },
+   "haende_kiter_1": {
+    "x": -7488,
+    "y": 3406,
+    "quelle": "L6",
+    "messung": "haende/orte/kiter_1"
+   },
+   "haende_kiter_2": {
+    "x": -7565,
+    "y": 3568,
+    "quelle": "L6",
+    "messung": "haende/orte/kiter_2"
+   },
+   "haende_kiter_3": {
+    "x": -7663,
+    "y": 3736,
+    "quelle": "L6",
+    "messung": "haende/orte/kiter_3"
+   },
+   "haende_boss": {
+    "x": -8453,
+    "y": 2983,
+    "quelle": "L6",
+    "messung": "haende/orte/boss"
+   },
+   "haende_gruppe": {
+    "x": -8459,
+    "y": 3079,
+    "quelle": "L6",
+    "messung": "haende/orte/gruppe"
+   },
+   "oel_oel": {
+    "x": -8500,
+    "y": 2610,
+    "quelle": "L6",
+    "messung": "oel/orte/oel"
+   },
+   "oel_kiter_1": {
+    "x": -8507,
+    "y": 2600,
+    "quelle": "L6",
+    "messung": "oel/orte/kiter_1"
+   },
+   "oel_kiter_2": {
+    "x": -8166,
+    "y": 2482,
+    "quelle": "L6",
+    "messung": "oel/orte/kiter_2"
+   },
+   "oel_kiter_3": {
+    "x": -8168,
+    "y": 2416,
+    "quelle": "L6",
+    "messung": "oel/orte/kiter_3"
+   },
+   "oel_boss_1": {
+    "x": -8462,
+    "y": 2621,
+    "quelle": "L6",
+    "messung": "oel/orte/boss_1"
+   },
+   "oel_boss_2": {
+    "x": -8327,
+    "y": 2637,
+    "quelle": "L6",
+    "messung": "oel/orte/boss_2"
+   },
+   "oel_tank_1": {
+    "x": -8449,
+    "y": 2701,
+    "quelle": "L6",
+    "messung": "oel/orte/tank_1"
+   },
+   "oel_tank_2": {
+    "x": -8365,
+    "y": 2829,
+    "quelle": "L6",
+    "messung": "oel/orte/tank_2"
+   },
+   "oel_tank_3": {
+    "x": -8169,
+    "y": 2761,
+    "quelle": "L6",
+    "messung": "oel/orte/tank_3"
+   },
+   "oel_gruppe_1": {
+    "x": -8343,
+    "y": 2734,
+    "quelle": "L6",
+    "messung": "oel/orte/gruppe_1"
+   },
+   "oel_gruppe_2": {
+    "x": -8294,
+    "y": 2725,
+    "quelle": "L6",
+    "messung": "oel/orte/gruppe_2"
+   },
+   "oel_gruppe_3": {
+    "x": -8216,
+    "y": 2887,
+    "quelle": "L6",
+    "messung": "oel/orte/gruppe_3"
+   },
+   "oel_gruppe_4": {
+    "x": -8149,
+    "y": 2859,
+    "quelle": "L6",
+    "messung": "oel/orte/gruppe_4"
+   },
+   "riss_riss": {
+    "x": -8563,
+    "y": 3625,
+    "quelle": "L6",
+    "messung": "riss/orte/riss"
+   },
+   "riss_spieler_2": {
+    "x": -8445,
+    "y": 3985,
+    "quelle": "L6",
+    "messung": "riss/orte/spieler_2"
+   },
+   "riss_spieler_3": {
+    "x": -8591,
+    "y": 3683,
+    "quelle": "L6",
+    "messung": "riss/orte/spieler_3"
+   },
+   "riss_boss": {
+    "x": -8184,
+    "y": 2649,
+    "quelle": "L6",
+    "messung": "riss/orte/boss"
+   },
+   "riss_gruppe": {
+    "x": -8142,
+    "y": 2828,
+    "quelle": "L6",
+    "messung": "riss/orte/gruppe"
+   },
+   "hochgruppe_traeger_1": {
+    "x": -8417,
+    "y": 3063,
+    "quelle": "L6",
+    "messung": "hochgruppe/orte/traeger_1"
+   },
+   "hochgruppe_traeger_2": {
+    "x": -8400,
+    "y": 3110,
+    "quelle": "L6",
+    "messung": "hochgruppe/orte/traeger_2"
+   },
+   "hochgruppe_hoch": {
+    "x": -8402,
+    "y": 3084,
+    "quelle": "L6",
+    "messung": "hochgruppe/orte/hoch"
+   },
+   "hochgruppe_landung": {
+    "x": -8085,
+    "y": 4172,
+    "quelle": "L6",
+    "messung": "hochgruppe/orte/landung"
+   },
+   "hochgruppe_thief": {
+    "x": -8074,
+    "y": 4168,
+    "quelle": "L6",
+    "messung": "hochgruppe/orte/thief"
+   },
+   "hochgruppe_zurueck": {
+    "x": -8421,
+    "y": 3093,
+    "quelle": "L6",
+    "messung": "hochgruppe/orte/zurueck"
+   },
+   "hochgruppe_boss_1": {
+    "x": -8453,
+    "y": 2983,
+    "quelle": "L6",
+    "messung": "hochgruppe/orte/boss_1"
+   },
+   "hochgruppe_boss_2": {
+    "x": -8483,
+    "y": 2911,
+    "quelle": "L6",
+    "messung": "hochgruppe/orte/boss_2"
+   },
+   "hochgruppe_boss_3": {
+    "x": -7934,
+    "y": 2545,
+    "quelle": "L6",
+    "messung": "hochgruppe/orte/boss_3"
+   },
+   "hochgruppe_tank_2": {
+    "x": -8508,
+    "y": 2852,
+    "quelle": "L6",
+    "messung": "hochgruppe/orte/tank_2"
+   },
+   "hochgruppe_tank_3": {
+    "x": -8490,
+    "y": 2801,
+    "quelle": "L6",
+    "messung": "hochgruppe/orte/tank_3"
+   },
+   "hochgruppe_tank_4": {
+    "x": -8157,
+    "y": 2629,
+    "quelle": "L6",
+    "messung": "hochgruppe/orte/tank_4"
+   },
+   "hochgruppe_tank_5": {
+    "x": -7881,
+    "y": 2517,
+    "quelle": "L6",
+    "messung": "hochgruppe/orte/tank_5"
+   },
+   "faecher_vorn": {
+    "x": -8494,
+    "y": 2892,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "faecher_hinten": {
+    "x": -8339,
+    "y": 3239,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "kuppel_draussen": {
+    "x": -8180,
+    "y": 2950,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "faecher_gestossen": {
+    "x": -8112,
+    "y": 3748,
+    "quelle": "L6",
+    "messung": "faecher/orte/gestossen"
+   },
+   "pride_1": {
+    "x": -9353,
+    "y": 3209,
+    "quelle": "L6",
+    "messung": "pride/orte/pride_1"
+   },
+   "pride_2": {
+    "x": -9112,
+    "y": 3176,
+    "quelle": "L6",
+    "messung": "pride/orte/pride_2"
+   },
+   "pride_3": {
+    "x": -8961,
+    "y": 3155,
+    "quelle": "L6",
+    "messung": "pride/orte/pride_3"
+   },
+   "pride_4": {
+    "x": -8822,
+    "y": 3135,
+    "quelle": "L6",
+    "messung": "pride/orte/pride_4"
+   },
+   "pride_5": {
+    "x": -8703,
+    "y": 3119,
+    "quelle": "L6",
+    "messung": "pride/orte/pride_5"
+   },
+   "pride_du_1": {
+    "x": -7899,
+    "y": 3775,
+    "quelle": "L6",
+    "messung": "pride/orte/du_1"
+   },
+   "pride_du_2": {
+    "x": -8261,
+    "y": 3655,
+    "quelle": "L6",
+    "messung": "pride/orte/du_2"
+   },
+   "pride_du_3": {
+    "x": -8764,
+    "y": 3409,
+    "quelle": "L6",
+    "messung": "pride/orte/du_3"
+   },
+   "pride_du_4": {
+    "x": -8979,
+    "y": 3215,
+    "quelle": "L6",
+    "messung": "pride/orte/du_4"
+   },
+   "pride_du_5": {
+    "x": -8929,
+    "y": 3101,
+    "quelle": "L6",
+    "messung": "pride/orte/du_5"
+   },
+   "pride_du_6": {
+    "x": -8739,
+    "y": 3031,
+    "quelle": "L6",
+    "messung": "pride/orte/du_6"
+   },
+   "pride_gruppe": {
+    "x": -8257,
+    "y": 3257,
+    "quelle": "L6",
+    "messung": "pride/orte/gruppe"
+   },
+   "pride_greed_1": {
+    "x": -7469,
+    "y": 2985,
+    "quelle": "L6",
+    "messung": "pride/orte/greed_1"
+   },
+   "pride_greed_2": {
+    "x": -7634,
+    "y": 3004,
+    "quelle": "L6",
+    "messung": "pride/orte/greed_2"
+   },
+   "pride_greed_3": {
+    "x": -7942,
+    "y": 3040,
+    "quelle": "L6",
+    "messung": "pride/orte/greed_3"
+   },
+   "pride_greed_4": {
+    "x": -8254,
+    "y": 3077,
+    "quelle": "L6",
+    "messung": "pride/orte/greed_4"
+   },
+   "pride_greed_5": {
+    "x": -8416,
+    "y": 3092,
+    "quelle": "L6",
+    "messung": "pride/orte/greed_5"
+   },
+   "pride_f_1": {
+    "x": -8981,
+    "y": 2333,
+    "quelle": "L6",
+    "messung": "pride/orte/f_1"
+   },
+   "pride_f_2": {
+    "x": -8825,
+    "y": 2539,
+    "quelle": "L6",
+    "messung": "pride/orte/f_2"
+   },
+   "pride_f_3": {
+    "x": -8506,
+    "y": 2960,
+    "quelle": "L6",
+    "messung": "pride/orte/f_3"
+   },
+   "pride_f_4": {
+    "x": -8448,
+    "y": 3036,
+    "quelle": "L6",
+    "messung": "pride/orte/f_4"
+   },
+   "pride_f_5": {
+    "x": -8416,
+    "y": 3092,
+    "quelle": "L6",
+    "messung": "pride/orte/f_5"
+   }
+  }
+ },
+ "rollen": [
+  {
+   "id": "dps",
+   "name": "DPS",
+   "kurz": "Mach Schaden."
+  },
+  {
+   "id": "tank",
+   "name": "Tank",
+   "kurz": "Halt Deimos fest."
+  },
+  {
+   "id": "heiler",
+   "name": "Heiler",
+   "kurz": "Halt die Gruppe am Leben."
+  },
+  {
+   "id": "handkiter",
+   "name": "Handkiter",
+   "kurz": "Sammel die Hände am Rand.",
+   "aufgabe": "kiter",
+   "ueber": "dps"
+  },
+  {
+   "id": "oelkiter",
+   "name": "Öl-Kiter",
+   "kurz": "Leg ab 60 % das Öl außen ab.",
+   "ueber": "dps"
+  }
+ ],
+ "modi": {
+  "normal": {
+   "enrage_s": 720,
+   "quelle": "Q10"
+  },
+  "cm": {
+   "enrage_s": 720,
+   "quelle": "Q10",
+   "unterschiede": [
+    "Keine Kuppel: Alle blocken Mind Crush selbst, meist mit Aegis vom Heiler.",
+    "Kein Signet und kein Heilbanner: weniger Schaden, mehr Druck auf den Handkiter.",
+    "Saul bleibt gefesselt und lässt sich nicht heilen. Zwei bis drei DPS töten Pride und Greed, bevor sie Saul erreichen."
+   ],
+   "entfaellt": [
+    "Kuppel",
+    "Signet",
+    "Banner"
+   ],
+   "legende": "Norden ist oben. Der Handkiter steht oben rechts am Rand. Der Kreis oben links zeigt die Dämonische Ebene verkleinert."
+  }
+ },
+ "sonderaufgaben": "Sprich vor dem Pull ab: Tank, Handkiter und Öl-Kiter bleiben unten.",
+ "schritte": [
+  {
+   "id": "vorlauf",
+   "titel": "Vorlauf: vier Ketten",
+   "hp": "vor dem Kampf",
+   "ei_phasen": [
+    "Pre Event"
+   ],
+   "abschnitte": [
+    "Vor dem Boss"
+   ],
+   "mechaniken": [
+    "Green.D",
+    "TP",
+    "hammer"
+   ],
+   "was": "Vor dem Kampf geht es zuerst nach oben zu Sauls Ketten.",
+   "szenen": {
+    "dps": {
+     "satz": "Stell dich in den Portalkreis, er bringt dich in die Dämonische Ebene. Zerstör dort eine Kette, geh aus dem Hammer-Dreieck.",
+     "kurz": "Geh in den Portalkreis, zerstör eine Kette, tritt aus dem Dreieck.",
+     "objekte": [
+      {
+       "art": "kreis",
+       "mechanik": "Green.D",
+       "ort": "gruppe_vorlauf",
+       "text": "Portalkreis: Hoch-Gruppe",
+       "boden": "teilen"
+      },
+      {
+       "art": "pfeil",
+       "bewegung": "teleport",
+       "von": "gruppe_vorlauf",
+       "nach": {
+        "x": -7931,
+        "y": 4002
+       }
+      },
+      {
+       "art": "objekt",
+       "symbol": "saeule",
+       "ort": "kette_links",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "symbol": "saeule",
+       "ort": "kette_oben",
+       "text": "Kette"
+      },
+      {
+       "art": "objekt",
+       "symbol": "saeule",
+       "ort": "kette_rechts",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "symbol": "saeule",
+       "ort": "kette_unten",
+       "rang": "neben"
+      },
+      {
+       "art": "gruppe",
+       "ort": {
+        "x": -7931,
+        "y": 4002
+       },
+       "text": "Du: Hoch-Gruppe",
+       "beispiel": true,
+       "begriff": "Hoch-Gruppe"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Bleib unten und brems Pride und Greed, bevor sie Saul erreichen. Wirf keine Furcht auf Pride, sonst läuft sie schneller.",
+     "kurz": "Bleib unten, brems Pride und Greed, wirf keine Furcht auf Pride.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": {
+        "winkel": 215,
+        "anteil": 0.82
+       },
+       "text": "Pride",
+       "silhouette": "klein",
+       "farbe": "rot",
+       "begriff": "Pride und Greed",
+       "groesse": "gross",
+       "nach": {
+        "winkel": 215,
+        "anteil": 0.25
+       },
+       "verhalten": {
+        "art": "bewegt",
+        "beleg": "Pride und Greed laufen vom Rand zu Saul.",
+        "quelle": "Q1"
+       }
+      },
+      {
+       "art": "add",
+       "ort": {
+        "winkel": 201,
+        "anteil": 0.86
+       },
+       "text": "Greed",
+       "silhouette": "klein",
+       "farbe": "rot",
+       "begriff": "Pride und Greed",
+       "groesse": "klein",
+       "nach": {
+        "winkel": 201,
+        "anteil": 0.25
+       },
+       "verhalten": {
+        "art": "bewegt",
+        "beleg": "Pride und Greed laufen vom Rand zu Saul.",
+        "quelle": "Q1"
+       }
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_vorlauf",
+       "text": "Gruppe",
+       "begriff": "Gruppe bei Deimos"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 200,
+        "anteil": 0.6
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Geh mit in den Portalkreis und heil oben die Hoch-Gruppe. Meide das Dreieck, der Hammer stößt dich von der Plattform.",
+     "kurz": "Geh mit hoch, heil dort, meide das Dreieck."
+    },
+    "handkiter": {
+     "satz": "Bleib unten bei Saul und brems Pride und Greed mit Verlangsamen. Wirf keine Furcht auf Pride, sonst läuft sie schneller.",
+     "kurz": "Bleib unten, verlangsame Pride und Greed.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": {
+        "winkel": 215,
+        "anteil": 0.82
+       },
+       "text": "Pride",
+       "silhouette": "klein",
+       "farbe": "rot",
+       "begriff": "Pride und Greed",
+       "groesse": "gross",
+       "nach": {
+        "winkel": 215,
+        "anteil": 0.25
+       },
+       "verhalten": {
+        "art": "bewegt",
+        "beleg": "Pride und Greed laufen vom Rand zu Saul.",
+        "quelle": "Q1"
+       }
+      },
+      {
+       "art": "add",
+       "ort": {
+        "winkel": 201,
+        "anteil": 0.86
+       },
+       "text": "Greed",
+       "silhouette": "klein",
+       "farbe": "rot",
+       "begriff": "Pride und Greed",
+       "groesse": "klein",
+       "nach": {
+        "winkel": 201,
+        "anteil": 0.25
+       },
+       "verhalten": {
+        "art": "bewegt",
+        "beleg": "Pride und Greed laufen vom Rand zu Saul.",
+        "quelle": "Q1"
+       }
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_vorlauf",
+       "text": "Gruppe",
+       "begriff": "Gruppe bei Deimos"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 230,
+        "anteil": 0.55
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "oelkiter": {
+     "satz": "Bleib unten bei Tank und Handkiter und brems Pride und Greed. Deine eigene Aufgabe beginnt erst bei 60 %.",
+     "kurz": "Bleib unten, brems Pride und Greed.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": {
+        "winkel": 215,
+        "anteil": 0.82
+       },
+       "text": "Pride",
+       "silhouette": "klein",
+       "farbe": "rot",
+       "begriff": "Pride und Greed",
+       "groesse": "gross",
+       "nach": {
+        "winkel": 215,
+        "anteil": 0.25
+       },
+       "verhalten": {
+        "art": "bewegt",
+        "beleg": "Pride und Greed laufen vom Rand zu Saul.",
+        "quelle": "Q1"
+       }
+      },
+      {
+       "art": "add",
+       "ort": {
+        "winkel": 201,
+        "anteil": 0.86
+       },
+       "text": "Greed",
+       "silhouette": "klein",
+       "farbe": "rot",
+       "begriff": "Pride und Greed",
+       "groesse": "klein",
+       "nach": {
+        "winkel": 201,
+        "anteil": 0.25
+       },
+       "verhalten": {
+        "art": "bewegt",
+        "beleg": "Pride und Greed laufen vom Rand zu Saul.",
+        "quelle": "Q1"
+       }
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_vorlauf",
+       "text": "Gruppe",
+       "begriff": "Gruppe bei Deimos"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 190,
+        "anteil": 0.55
+       },
+       "beispiel": true
+      }
+     ]
+    }
+   },
+   "alles": {
+    "satz": "Die Hoch-Gruppe geht hoch und zerstört eine Kette. Unten bremsen drei Spieler Pride und Greed.",
+    "objekte": [
+     {
+      "art": "kreis",
+      "mechanik": "Green.D",
+      "ort": "gruppe_vorlauf",
+      "text": "Portalkreis: Hoch-Gruppe"
+     },
+     {
+      "art": "pfeil",
+      "bewegung": "teleport",
+      "von": "gruppe_vorlauf",
+      "nach": {
+       "x": -7931,
+       "y": 4002
+      }
+     },
+     {
+      "art": "objekt",
+      "symbol": "saeule",
+      "ort": "kette_links",
+      "rang": "neben"
+     },
+     {
+      "art": "objekt",
+      "symbol": "saeule",
+      "ort": "kette_oben",
+      "text": "Kette"
+     },
+     {
+      "art": "objekt",
+      "symbol": "saeule",
+      "ort": "kette_rechts",
+      "rang": "neben"
+     },
+     {
+      "art": "objekt",
+      "symbol": "saeule",
+      "ort": "kette_unten",
+      "rang": "neben"
+     },
+     {
+      "art": "add",
+      "ort": {
+       "winkel": 215,
+       "anteil": 0.82
+      },
+      "text": "Pride",
+      "silhouette": "klein",
+      "farbe": "rot",
+      "begriff": "Pride und Greed",
+      "groesse": "gross",
+      "nach": {
+       "winkel": 215,
+       "anteil": 0.25
+      },
+      "verhalten": {
+       "art": "bewegt",
+       "beleg": "Pride und Greed laufen vom Rand zu Saul.",
+       "quelle": "Q1"
+      }
+     },
+     {
+      "art": "add",
+      "ort": {
+       "winkel": 201,
+       "anteil": 0.86
+      },
+      "text": "Greed",
+      "silhouette": "klein",
+      "farbe": "rot",
+      "begriff": "Pride und Greed",
+      "groesse": "klein",
+      "nach": {
+       "winkel": 201,
+       "anteil": 0.25
+      },
+      "verhalten": {
+       "art": "bewegt",
+       "beleg": "Pride und Greed laufen vom Rand zu Saul.",
+       "quelle": "Q1"
+      }
+     },
+     {
+      "art": "gruppe",
+      "ort": {
+       "x": -7931,
+       "y": 4002
+      },
+      "text": "Hoch-Gruppe",
+      "beispiel": true
+     }
+    ]
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "szenen": {
+      "dps": {
+       "satz": "Stell dich in den Portalkreis, er bringt dich in die Dämonische Ebene. Zerstör dort eine Kette, geh aus dem Hammer-Dreieck.",
+       "kurz": "Geh in den Portalkreis, zerstör eine Kette, tritt aus dem Dreieck.",
+       "objekte": [
+        {
+         "art": "kreis",
+         "mechanik": "Green.D",
+         "ort": "gruppe_vorlauf_cm",
+         "text": "Portalkreis: Hoch-Gruppe",
+         "boden": "teilen"
+        },
+        {
+         "art": "pfeil",
+         "bewegung": "teleport",
+         "von": "gruppe_vorlauf_cm",
+         "nach": {
+          "x": -7931,
+          "y": 4002
+         }
+        },
+        {
+         "art": "objekt",
+         "symbol": "saeule",
+         "ort": "kette_links",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "symbol": "saeule",
+         "ort": "kette_oben",
+         "text": "Kette"
+        },
+        {
+         "art": "objekt",
+         "symbol": "saeule",
+         "ort": "kette_rechts",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "symbol": "saeule",
+         "ort": "kette_unten",
+         "rang": "neben"
+        },
+        {
+         "art": "gruppe",
+         "ort": {
+          "x": -7931,
+          "y": 4002
+         },
+         "text": "Du: Hoch-Gruppe",
+         "beispiel": true,
+         "begriff": "Hoch-Gruppe"
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Bleib unten und brems Pride und Greed, bevor sie Saul erreichen. Wirf keine Furcht auf Pride, sonst läuft sie schneller.",
+       "kurz": "Bleib unten, brems Pride und Greed, wirf keine Furcht auf Pride.",
+       "objekte": [
+        {
+         "art": "add",
+         "ort": {
+          "winkel": 215,
+          "anteil": 0.82
+         },
+         "text": "Pride",
+         "silhouette": "klein",
+         "farbe": "rot",
+         "begriff": "Pride und Greed",
+         "groesse": "gross",
+         "nach": {
+          "winkel": 215,
+          "anteil": 0.25
+         },
+         "verhalten": {
+          "art": "bewegt",
+          "beleg": "Pride und Greed laufen vom Rand zu Saul.",
+          "quelle": "Q1"
+         }
+        },
+        {
+         "art": "add",
+         "ort": {
+          "winkel": 201,
+          "anteil": 0.86
+         },
+         "text": "Greed",
+         "silhouette": "klein",
+         "farbe": "rot",
+         "begriff": "Pride und Greed",
+         "groesse": "klein",
+         "nach": {
+          "winkel": 201,
+          "anteil": 0.25
+         },
+         "verhalten": {
+          "art": "bewegt",
+          "beleg": "Pride und Greed laufen vom Rand zu Saul.",
+          "quelle": "Q1"
+         }
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_vorlauf_cm",
+         "text": "Gruppe",
+         "begriff": "Gruppe bei Deimos"
+        },
+        {
+         "art": "du",
+         "ort": {
+          "winkel": 200,
+          "anteil": 0.6
+         },
+         "beispiel": true
+        }
+       ]
+      },
+      "handkiter": {
+       "satz": "Bleib unten bei Saul und brems Pride und Greed mit Verlangsamen. Wirf keine Furcht auf Pride, sonst läuft sie schneller.",
+       "kurz": "Bleib unten, verlangsame Pride und Greed.",
+       "objekte": [
+        {
+         "art": "add",
+         "ort": {
+          "winkel": 215,
+          "anteil": 0.82
+         },
+         "text": "Pride",
+         "silhouette": "klein",
+         "farbe": "rot",
+         "begriff": "Pride und Greed",
+         "groesse": "gross",
+         "nach": {
+          "winkel": 215,
+          "anteil": 0.25
+         },
+         "verhalten": {
+          "art": "bewegt",
+          "beleg": "Pride und Greed laufen vom Rand zu Saul.",
+          "quelle": "Q1"
+         }
+        },
+        {
+         "art": "add",
+         "ort": {
+          "winkel": 201,
+          "anteil": 0.86
+         },
+         "text": "Greed",
+         "silhouette": "klein",
+         "farbe": "rot",
+         "begriff": "Pride und Greed",
+         "groesse": "klein",
+         "nach": {
+          "winkel": 201,
+          "anteil": 0.25
+         },
+         "verhalten": {
+          "art": "bewegt",
+          "beleg": "Pride und Greed laufen vom Rand zu Saul.",
+          "quelle": "Q1"
+         }
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_vorlauf_cm",
+         "text": "Gruppe",
+         "begriff": "Gruppe bei Deimos"
+        },
+        {
+         "art": "du",
+         "ort": {
+          "winkel": 230,
+          "anteil": 0.55
+         },
+         "beispiel": true
+        }
+       ]
+      },
+      "oelkiter": {
+       "satz": "Bleib unten bei Tank und Handkiter und brems Pride und Greed. Deine eigene Aufgabe beginnt erst bei 60 %.",
+       "kurz": "Bleib unten, brems Pride und Greed.",
+       "objekte": [
+        {
+         "art": "add",
+         "ort": {
+          "winkel": 215,
+          "anteil": 0.82
+         },
+         "text": "Pride",
+         "silhouette": "klein",
+         "farbe": "rot",
+         "begriff": "Pride und Greed",
+         "groesse": "gross",
+         "nach": {
+          "winkel": 215,
+          "anteil": 0.25
+         },
+         "verhalten": {
+          "art": "bewegt",
+          "beleg": "Pride und Greed laufen vom Rand zu Saul.",
+          "quelle": "Q1"
+         }
+        },
+        {
+         "art": "add",
+         "ort": {
+          "winkel": 201,
+          "anteil": 0.86
+         },
+         "text": "Greed",
+         "silhouette": "klein",
+         "farbe": "rot",
+         "begriff": "Pride und Greed",
+         "groesse": "klein",
+         "nach": {
+          "winkel": 201,
+          "anteil": 0.25
+         },
+         "verhalten": {
+          "art": "bewegt",
+          "beleg": "Pride und Greed laufen vom Rand zu Saul.",
+          "quelle": "Q1"
+         }
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_vorlauf_cm",
+         "text": "Gruppe",
+         "begriff": "Gruppe bei Deimos"
+        },
+        {
+         "art": "du",
+         "ort": {
+          "winkel": 190,
+          "anteil": 0.55
+         },
+         "beispiel": true
+        }
+       ]
+      }
+     },
+     "alles": {
+      "satz": "Die Hoch-Gruppe geht hoch und zerstört eine Kette. Unten bremsen drei Spieler Pride und Greed.",
+      "objekte": [
+       {
+        "art": "kreis",
+        "mechanik": "Green.D",
+        "ort": "gruppe_vorlauf_cm",
+        "text": "Portalkreis: Hoch-Gruppe"
+       },
+       {
+        "art": "pfeil",
+        "bewegung": "teleport",
+        "von": "gruppe_vorlauf_cm",
+        "nach": {
+         "x": -7931,
+         "y": 4002
+        }
+       },
+       {
+        "art": "objekt",
+        "symbol": "saeule",
+        "ort": "kette_links",
+        "rang": "neben"
+       },
+       {
+        "art": "objekt",
+        "symbol": "saeule",
+        "ort": "kette_oben",
+        "text": "Kette"
+       },
+       {
+        "art": "objekt",
+        "symbol": "saeule",
+        "ort": "kette_rechts",
+        "rang": "neben"
+       },
+       {
+        "art": "objekt",
+        "symbol": "saeule",
+        "ort": "kette_unten",
+        "rang": "neben"
+       },
+       {
+        "art": "add",
+        "ort": {
+         "winkel": 215,
+         "anteil": 0.82
+        },
+        "text": "Pride",
+        "silhouette": "klein",
+        "farbe": "rot",
+        "begriff": "Pride und Greed",
+        "groesse": "gross",
+        "nach": {
+         "winkel": 215,
+         "anteil": 0.25
+        },
+        "verhalten": {
+         "art": "bewegt",
+         "beleg": "Pride und Greed laufen vom Rand zu Saul.",
+         "quelle": "Q1"
+        }
+       },
+       {
+        "art": "add",
+        "ort": {
+         "winkel": 201,
+         "anteil": 0.86
+        },
+        "text": "Greed",
+        "silhouette": "klein",
+        "farbe": "rot",
+        "begriff": "Pride und Greed",
+        "groesse": "klein",
+        "nach": {
+         "winkel": 201,
+         "anteil": 0.25
+        },
+        "verhalten": {
+         "art": "bewegt",
+         "beleg": "Pride und Greed laufen vom Rand zu Saul.",
+         "quelle": "Q1"
+        }
+       },
+       {
+        "art": "gruppe",
+        "ort": {
+         "x": -7931,
+         "y": 4002
+        },
+        "text": "Hoch-Gruppe",
+        "beispiel": true
+       }
+      ]
+     },
+     "was": "Im CM bleibt Saul gefesselt, der Portalkreis bringt euch zu den Ketten."
+    }
+   }
+  },
+  {
+   "id": "anfang",
+   "titel": "Anfang: Fächer, Mind Crush und Hände",
+   "hp": "100 bis 75 %",
+   "hp_bereich": [
+    100,
+    75
+   ],
+   "ei_phasen": [
+    "Main Fight",
+    "100% - 10%",
+    "Burst 1"
+   ],
+   "mechaniken": [
+    "Pizza",
+    "Mind Crush",
+    "Weak Mind",
+    "DMG Debuff",
+    "haende"
+   ],
+   "was": "Deimos schlägt mit dem Fächer, Hände entstehen beim Spieler ganz außen.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh mit der Gruppe an Sauls Kuppel und mach Schaden auf Deimos. Geh bei Mind Crush in die Kuppel. Weich dem Fächer nach vorn aus, nicht nach hinten.",
+     "kurz": "DPS an der Kuppel, geh bei Mind Crush hinein, weich dem Fächer aus.",
+     "objekte": [
+      {
+       "art": "keile",
+       "mechanik": "Pizza",
+       "ort": "boss_start",
+       "zahl": 10,
+       "breite": 36,
+       "start": 168
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Mind Crush",
+       "fuellung": "umriss",
+       "ort": "kuppel",
+       "text": "Kuppel: bei Mind Crush"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_100",
+       "text": "Gruppe",
+       "begriff": "Gruppe bei Deimos"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_start"
+      },
+      {
+       "art": "spieler",
+       "ort": "kiter_100",
+       "text": "Handkiter"
+      },
+      {
+       "art": "ziel",
+       "ort": {
+        "winkel": 212,
+        "anteil": 0.42
+       },
+       "beispiel": true,
+       "text": "Fächer: nach vorn"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 150,
+        "anteil": 0.15
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Halt Deimos dicht an der Kuppel, dreh ihn von der Gruppe weg. Trag mehr Zähigkeit als der Handkiter, sonst greift Deimos ihn an.",
+     "kurz": "Halt Deimos nahe der Mitte, dreh ihn von der Gruppe weg.",
+     "objekte": [
+      {
+       "art": "kreis",
+       "mechanik": "Mind Crush",
+       "fuellung": "umriss",
+       "ort": "kuppel",
+       "text": "Kuppel: bei Mind Crush"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_100",
+       "text": "Gruppe",
+       "begriff": "Gruppe bei Deimos"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_start"
+      },
+      {
+       "art": "du",
+       "ort": "tank_100"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib an der Kuppel und heil nach Fächer und Mind Crush. Sauls Banner fliegt zum Entferntesten, meist zum Handkiter.",
+     "kurz": "Heil an der Kuppel nach Fächer und Mind Crush."
+    },
+    "handkiter": {
+     "satz": "Steh oben rechts am Rand, leg alle fünf Hände auf einen Stack. Blocke Mind Crush selbst, wenn der Balken voll ist. Danach verlierst du 10 Sekunden lang Leben.",
+     "kurz": "Steh oben rechts am Rand, stack Hände, blocke Mind Crush.",
+     "objekte": [
+      {
+       "art": "gruppe",
+       "ort": "gruppe_100",
+       "text": "Gruppe",
+       "begriff": "Gruppe bei Deimos"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_start"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "haende",
+       "ort": {
+        "winkel": 40,
+        "anteil": 0.9
+       },
+       "text": "5 Hände: ein Stack"
+      },
+      {
+       "art": "du",
+       "ort": "kiter_100"
+      }
+     ]
+    },
+    "oelkiter": {
+     "satz": "Mach Schaden wie alle DPS. Ab 60 % steh als Nächster am Boss, das Öl fällt unter dich. Blocke Mind Crush dann dort.",
+     "kurz": "Mach Schaden, leg ab 60 % das Öl außen ab."
+    }
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "szenen": {
+      "dps": {
+       "satz": "Greif Deimos an, blocke Mind Crush, wenn der Balken fast voll ist. Aegis muss dann noch aktiv sein. Weich dem Fächer nach vorn aus.",
+       "kurz": "Blocke Mind Crush, weich dem Fächer nach vorn aus.",
+       "objekte": [
+        {
+         "art": "keile",
+         "mechanik": "Pizza",
+         "ort": "boss_start_cm",
+         "zahl": 10,
+         "breite": 36,
+         "start": 168
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_100_cm",
+         "text": "Gruppe",
+         "begriff": "Gruppe bei Deimos"
+        },
+        {
+         "art": "boss",
+         "ort": "boss_start_cm"
+        },
+        {
+         "art": "spieler",
+         "ort": "kiter_100_cm",
+         "text": "Handkiter"
+        },
+        {
+         "art": "ziel",
+         "ort": {
+          "winkel": 212,
+          "anteil": 0.42
+         },
+         "beispiel": true,
+         "text": "Fächer: nach vorn"
+        },
+        {
+         "art": "warnung",
+         "ort": {
+          "winkel": 100,
+          "anteil": 0.5
+         },
+         "text": "Mind Crush: blocken"
+        },
+        {
+         "art": "du",
+         "ort": {
+          "winkel": 150,
+          "anteil": 0.15
+         },
+         "beispiel": true
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Halt Deimos nahe der Mitte und dreh ihn von der Gruppe weg. Trag mehr Zähigkeit als der Handkiter, blocke Mind Crush selbst.",
+       "kurz": "Halt Deimos nahe der Mitte, dreh ihn von der Gruppe weg.",
+       "objekte": [
+        {
+         "art": "gruppe",
+         "ort": "gruppe_100_cm",
+         "text": "Gruppe",
+         "begriff": "Gruppe bei Deimos"
+        },
+        {
+         "art": "boss",
+         "ort": "boss_start_cm"
+        },
+        {
+         "art": "du",
+         "ort": {
+          "x": -8572,
+          "y": 2955
+         },
+         "beispiel": true
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Gib allen Aegis, kurz bevor der Balken voll ist. Heil danach sofort, alle verlieren 10 Sekunden lang Leben. Heil Saul nie.",
+       "kurz": "Gib vor Mind Crush Aegis, heil danach, heil Saul nie."
+      },
+      "handkiter": {
+       "satz": "Steh oben rechts am Rand, leg alle fünf Hände auf einen Stack. Blocke Mind Crush selbst, ein Heilbanner gibt es nicht.",
+       "kurz": "Steh oben rechts am Rand, stack Hände, blocke Mind Crush.",
+       "objekte": [
+        {
+         "art": "gruppe",
+         "ort": "gruppe_100_cm",
+         "text": "Gruppe",
+         "begriff": "Gruppe bei Deimos"
+        },
+        {
+         "art": "boss",
+         "ort": "boss_start_cm"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "haende",
+         "ort": {
+          "winkel": 40,
+          "anteil": 0.9
+         },
+         "text": "5 Hände: ein Stack"
+        },
+        {
+         "art": "du",
+         "ort": "kiter_100_cm"
+        }
+       ]
+      }
+     },
+     "was": "Im CM blockt jeder Mind Crush selbst, meist mit Aegis vom Heiler."
+    }
+   }
+  },
+  {
+   "id": "thief",
+   "titel": "Thief: Hoch-Gruppe nach oben",
+   "hp": "75 bis 60 %",
+   "hp_bereich": [
+    75,
+    60
+   ],
+   "ei_phasen": [
+    "Thief",
+    "Burst 2"
+   ],
+   "mechaniken": [
+    "Thief CC",
+    "Thief CC Fail",
+    "Green.D",
+    "TP",
+    "Tear",
+    "Pizza",
+    "Mind Crush",
+    "haende"
+   ],
+   "was": "Bei 75 % erscheint Thief oben und will allen die Boons stehlen.",
+   "szenen": {
+    "dps": {
+     "satz": "Geh mit der Hoch-Gruppe in den Portalkreis. Brich oben Thiefs Breakbar, setz aber nicht alles beim ersten Mal ein. Bei halbem Leben kommt ihr zurück.",
+     "kurz": "Geh hoch und brich Thiefs Breakbar mehrmals.",
+     "objekte": [
+      {
+       "art": "kreis",
+       "mechanik": "Green.D",
+       "ort": {
+        "winkel": 160,
+        "anteil": 0.25
+       },
+       "text": "Portalkreis: Hoch-Gruppe",
+       "boden": "teilen"
+      },
+      {
+       "art": "pfeil",
+       "bewegung": "teleport",
+       "von": {
+        "winkel": 160,
+        "anteil": 0.25
+       },
+       "nach": "gruppe_oben_75"
+      },
+      {
+       "art": "add",
+       "ort": "thief",
+       "text": "Thief: alle hier",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_pause_75"
+      },
+      {
+       "art": "objekt",
+       "symbol": "portal",
+       "farbe": "weiss",
+       "ort": {
+        "winkel": 300,
+        "anteil": 0.5
+       },
+       "text": "Riss: hineinlaufen"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Bleib unten und geh nicht in den Portalkreis. Halt Deimos weg von der Mitte. Geh bei Mind Crush in die Kuppel oder blocke.",
+     "kurz": "Bleib unten, geh nicht in den Portalkreis, halt Deimos.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_pause_75"
+      },
+      {
+       "art": "objekt",
+       "symbol": "portal",
+       "farbe": "weiss",
+       "ort": {
+        "winkel": 300,
+        "anteil": 0.5
+       },
+       "text": "Riss: hineinlaufen"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 222,
+        "anteil": 0.4
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Geh mit der Hoch-Gruppe nach oben und heil dort. Stiehlt Thief die Boons, gib sie sofort neu.",
+     "kurz": "Geh hoch, heil dort, gib Boons neu."
+    },
+    "handkiter": {
+     "satz": "Bleib oben rechts am Rand, stack die Hände weiter. Geh nicht in den Portalkreis. Geh bei Mind Crush in die Kuppel oder blocke.",
+     "kurz": "Bleib am Rand, stack Hände, geh nicht in den Portalkreis.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_pause_75"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "haende",
+       "ort": {
+        "winkel": 40,
+        "anteil": 0.9
+       },
+       "text": "5 Hände: ein Stack"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 45,
+        "anteil": 0.8
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "oelkiter": {
+     "satz": "Bleib unten bei Deimos und schließ Risse, solange du keine Sperre hast. Geh nicht in den Portalkreis.",
+     "kurz": "Bleib unten, schließ Risse.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_pause_75"
+      },
+      {
+       "art": "objekt",
+       "symbol": "portal",
+       "farbe": "weiss",
+       "ort": {
+        "winkel": 300,
+        "anteil": 0.5
+       },
+       "text": "Riss: hineinlaufen"
+      },
+      {
+       "art": "pfeil",
+       "von": {
+        "winkel": 250,
+        "anteil": 0.3
+       },
+       "nach": {
+        "winkel": 295,
+        "anteil": 0.45
+       }
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 245,
+        "anteil": 0.28
+       },
+       "beispiel": true
+      }
+     ]
+    }
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "szenen": {
+      "dps": {
+       "satz": "Geh mit der Hoch-Gruppe in den Portalkreis. Brich oben Thiefs Breakbar, setz aber nicht alles beim ersten Mal ein. Bei halbem Leben kommt ihr zurück.",
+       "kurz": "Geh hoch und brich Thiefs Breakbar mehrmals.",
+       "objekte": [
+        {
+         "art": "kreis",
+         "mechanik": "Green.D",
+         "ort": {
+          "winkel": 160,
+          "anteil": 0.25
+         },
+         "text": "Portalkreis: Hoch-Gruppe",
+         "boden": "teilen"
+        },
+        {
+         "art": "pfeil",
+         "bewegung": "teleport",
+         "von": {
+          "winkel": 160,
+          "anteil": 0.25
+         },
+         "nach": "gruppe_oben_75"
+        },
+        {
+         "art": "add",
+         "ort": "thief",
+         "text": "Thief: alle hier",
+         "silhouette": "humanoid"
+        },
+        {
+         "art": "boss",
+         "ort": "boss_thief_cm"
+        },
+        {
+         "art": "objekt",
+         "symbol": "portal",
+         "farbe": "weiss",
+         "ort": {
+          "winkel": 300,
+          "anteil": 0.5
+         },
+         "text": "Riss: hineinlaufen"
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Bleib unten und geh nicht in den Portalkreis. Halt Deimos weg von der Mitte. Blocke Mind Crush selbst.",
+       "kurz": "Bleib unten, geh nicht in den Portalkreis, halt Deimos.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_thief_cm"
+        },
+        {
+         "art": "objekt",
+         "symbol": "portal",
+         "farbe": "weiss",
+         "ort": {
+          "winkel": 300,
+          "anteil": 0.5
+         },
+         "text": "Riss: hineinlaufen"
+        },
+        {
+         "art": "du",
+         "ort": {
+          "winkel": 222,
+          "anteil": 0.4
+         },
+         "beispiel": true
+        }
+       ]
+      },
+      "handkiter": {
+       "satz": "Bleib oben rechts am Rand, stack die Hände weiter. Geh nicht in den Portalkreis. Blocke Mind Crush selbst.",
+       "kurz": "Bleib am Rand, stack Hände, geh nicht in den Portalkreis.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_thief_cm"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "haende",
+         "ort": {
+          "winkel": 40,
+          "anteil": 0.9
+         },
+         "text": "5 Hände: ein Stack"
+        },
+        {
+         "art": "du",
+         "ort": {
+          "winkel": 45,
+          "anteil": 0.8
+         },
+         "beispiel": true
+        }
+       ]
+      },
+      "oelkiter": {
+       "satz": "Bleib unten bei Deimos und schließ Risse, solange du keine Sperre hast. Geh nicht in den Portalkreis.",
+       "kurz": "Bleib unten, schließ Risse.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_thief_cm"
+        },
+        {
+         "art": "objekt",
+         "symbol": "portal",
+         "farbe": "weiss",
+         "ort": {
+          "winkel": 300,
+          "anteil": 0.5
+         },
+         "text": "Riss: hineinlaufen"
+        },
+        {
+         "art": "pfeil",
+         "von": {
+          "winkel": 250,
+          "anteil": 0.3
+         },
+         "nach": {
+          "winkel": 295,
+          "anteil": 0.45
+         }
+        },
+        {
+         "art": "du",
+         "ort": {
+          "winkel": 245,
+          "anteil": 0.28
+         },
+         "beispiel": true
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "oel",
+   "titel": "Ab 60 %: Öl",
+   "hp": "60 bis 50 %",
+   "hp_bereich": [
+    60,
+    50
+   ],
+   "ei_phasen": [],
+   "mechaniken": [
+    "Oil T.",
+    "Oil",
+    "Tear",
+    "Pizza",
+    "Mind Crush",
+    "haende"
+   ],
+   "was": "Ab 60 % fällt alle 15 Sekunden Öl unter den Nächsten am Boss.",
+   "szenen": {
+    "dps": {
+     "satz": "Geh sofort aus jedem Warnkreis und tritt nie ins Öl. Folg dem Tank und schließ Risse, wenn du keine Sperre hast. Liegt Öl auf der Kuppel, blocke Mind Crush selbst.",
+     "kurz": "Verlass Warnkreise, tritt nie ins Öl, folg dem Tank.",
+     "objekte": [
+      {
+       "art": "kreis",
+       "mechanik": "Mind Crush",
+       "fuellung": "umriss",
+       "ort": "kuppel",
+       "text": "Kuppel: bei Mind Crush"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "Oil",
+       "r": 200,
+       "farbe": "grau",
+       "ort": {
+        "winkel": 180,
+        "anteil": 0.55
+       },
+       "text": "Öl: nie hinein",
+       "boden": "pfuetze"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Oil T.",
+       "ort": {
+        "winkel": 250,
+        "anteil": 0.5
+       },
+       "text": "Warnkreis: sofort raus",
+       "boden": "warnung"
+      },
+      {
+       "art": "boss",
+       "ort": "dreieck_links"
+      },
+      {
+       "art": "gruppe",
+       "ort": {
+        "winkel": 240,
+        "anteil": 0.25
+       },
+       "text": "Gruppe",
+       "beispiel": true,
+       "begriff": "Gruppe bei Deimos"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 265,
+        "anteil": 0.3
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Zieh Deimos bei neuem Öl von der Mitte weg zur nächsten Ecke. Das Öl fällt nie unter dich. Liegt Öl auf der Kuppel, blocke Mind Crush selbst.",
+     "kurz": "Zieh Deimos bei neuem Öl zur nächsten Ecke.",
+     "objekte": [
+      {
+       "art": "kreis",
+       "mechanik": "Mind Crush",
+       "fuellung": "umriss",
+       "ort": "kuppel",
+       "text": "Kuppel: bei Mind Crush"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "Oil",
+       "r": 200,
+       "farbe": "grau",
+       "ort": {
+        "winkel": 180,
+        "anteil": 0.55
+       },
+       "text": "Öl: nie hinein",
+       "boden": "pfuetze"
+      },
+      {
+       "art": "boss",
+       "ort": "dreieck_links"
+      },
+      {
+       "art": "pfeil",
+       "von": "dreieck_links",
+       "nach": "dreieck_rechts"
+      },
+      {
+       "art": "pfeil",
+       "von": "dreieck_rechts",
+       "nach": "dreieck_oben"
+      },
+      {
+       "art": "ziel",
+       "ort": "dreieck_rechts",
+       "text": "neues Öl: hierher"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 220,
+        "anteil": 0.48
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Heil nach Öl und Fächer und bleib selbst aus dem Öl. Liegt Öl auf der Kuppel, blocke Mind Crush selbst.",
+     "kurz": "Heil nach Öl und Fächer, bleib aus dem Öl."
+    },
+    "handkiter": {
+     "satz": "Bleib oben rechts am Rand, halt die Hände von Deimos fern. Das gilt auch, wenn der Tank ihn weiterzieht.",
+     "kurz": "Bleib am Rand, halt die Hände von Deimos fern.",
+     "objekte": [
+      {
+       "art": "bodenfeld",
+       "mechanik": "Oil",
+       "r": 200,
+       "farbe": "grau",
+       "ort": {
+        "winkel": 180,
+        "anteil": 0.55
+       },
+       "text": "Öl: nie hinein",
+       "boden": "pfuetze"
+      },
+      {
+       "art": "boss",
+       "ort": "dreieck_links"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "haende",
+       "ort": {
+        "winkel": 40,
+        "anteil": 0.9
+       },
+       "text": "5 Hände: ein Stack"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 45,
+        "anteil": 0.8
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "oelkiter": {
+     "satz": "Steh als Nächster an Deimos, weg von der Mitte. Das Öl fällt unter dich, geh aus dem Warnkreis. Bleib auch bei Mind Crush am Boss und blocke dort.",
+     "kurz": "Steh als Nächster am Boss, leg das Öl außen ab.",
+     "objekte": [
+      {
+       "art": "kreis",
+       "mechanik": "Mind Crush",
+       "fuellung": "umriss",
+       "ort": "kuppel",
+       "text": "Kuppel: bei Mind Crush"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "Oil",
+       "r": 200,
+       "farbe": "grau",
+       "ort": {
+        "winkel": 180,
+        "anteil": 0.55
+       },
+       "text": "Öl: nie hinein",
+       "boden": "pfuetze"
+      },
+      {
+       "art": "boss",
+       "ort": "dreieck_links"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Oil T.",
+       "ort": {
+        "winkel": 232,
+        "anteil": 0.55
+       },
+       "text": "Dein Öl: außen",
+       "boden": "warnung"
+      },
+      {
+       "art": "pfeil",
+       "von": {
+        "winkel": 232,
+        "anteil": 0.55
+       },
+       "nach": {
+        "winkel": 275,
+        "anteil": 0.3
+       },
+       "text": "raus"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 232,
+        "anteil": 0.55
+       },
+       "beispiel": true
+      }
+     ]
+    }
+   },
+   "alles": {
+    "satz": "Der Tank zieht Deimos von Ecke zu Ecke. Der Öl-Kiter legt das Öl außen ab. Der Handkiter bleibt oben rechts am Rand.",
+    "objekte": [
+     {
+      "art": "kreis",
+      "mechanik": "Mind Crush",
+      "fuellung": "umriss",
+      "ort": "kuppel",
+      "text": "Kuppel: bei Mind Crush"
+     },
+     {
+      "art": "bodenfeld",
+      "mechanik": "Oil",
+      "r": 200,
+      "farbe": "grau",
+      "ort": {
+       "winkel": 180,
+       "anteil": 0.55
+      },
+      "text": "Öl: nie hinein"
+     },
+     {
+      "art": "boss",
+      "ort": "dreieck_links"
+     },
+     {
+      "art": "pfeil",
+      "von": "dreieck_links",
+      "nach": "dreieck_rechts"
+     },
+     {
+      "art": "pfeil",
+      "von": "dreieck_rechts",
+      "nach": "dreieck_oben"
+     },
+     {
+      "art": "ziel",
+      "ort": "dreieck_rechts",
+      "text": "neues Öl: hierher"
+     },
+     {
+      "art": "spieler",
+      "ort": {
+       "winkel": 240,
+       "anteil": 0.85
+      },
+      "text": "Öl-Kiter",
+      "beispiel": true
+     },
+     {
+      "art": "kreis",
+      "mechanik": "haende",
+      "ort": {
+       "winkel": 40,
+       "anteil": 0.9
+      },
+      "text": "5 Hände: ein Stack"
+     },
+     {
+      "art": "gruppe",
+      "ort": {
+       "winkel": 275,
+       "anteil": 0.3
+      },
+      "text": "Gruppe",
+      "beispiel": true,
+      "begriff": "Gruppe bei Deimos"
+     }
+    ]
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "szenen": {
+      "dps": {
+       "satz": "Geh sofort aus jedem Warnkreis und tritt nie ins Öl. Folg dem Tank, wenn er Deimos weiterzieht. Blocke Mind Crush selbst.",
+       "kurz": "Verlass Warnkreise, tritt nie ins Öl, folg dem Tank.",
+       "objekte": [
+        {
+         "art": "bodenfeld",
+         "mechanik": "Oil",
+         "r": 200,
+         "farbe": "grau",
+         "ort": {
+          "winkel": 180,
+          "anteil": 0.55
+         },
+         "text": "Öl: nie hinein",
+         "boden": "pfuetze"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "Oil T.",
+         "ort": {
+          "winkel": 250,
+          "anteil": 0.5
+         },
+         "text": "Warnkreis: sofort raus",
+         "boden": "warnung"
+        },
+        {
+         "art": "boss",
+         "ort": "dreieck_links"
+        },
+        {
+         "art": "gruppe",
+         "ort": {
+          "winkel": 240,
+          "anteil": 0.25
+         },
+         "text": "Gruppe",
+         "beispiel": true,
+         "begriff": "Gruppe bei Deimos"
+        },
+        {
+         "art": "du",
+         "ort": {
+          "winkel": 265,
+          "anteil": 0.3
+         },
+         "beispiel": true
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Zieh Deimos bei neuem Öl von der Mitte weg zur nächsten Ecke. Das Öl fällt nie unter dich. Blocke Mind Crush selbst.",
+       "kurz": "Zieh Deimos bei neuem Öl zur nächsten Ecke.",
+       "objekte": [
+        {
+         "art": "bodenfeld",
+         "mechanik": "Oil",
+         "r": 200,
+         "farbe": "grau",
+         "ort": {
+          "winkel": 180,
+          "anteil": 0.55
+         },
+         "text": "Öl: nie hinein",
+         "boden": "pfuetze"
+        },
+        {
+         "art": "boss",
+         "ort": "dreieck_links"
+        },
+        {
+         "art": "pfeil",
+         "von": "dreieck_links",
+         "nach": "dreieck_rechts"
+        },
+        {
+         "art": "pfeil",
+         "von": "dreieck_rechts",
+         "nach": "dreieck_oben"
+        },
+        {
+         "art": "ziel",
+         "ort": "dreieck_rechts",
+         "text": "neues Öl: hierher"
+        },
+        {
+         "art": "du",
+         "ort": {
+          "winkel": 220,
+          "anteil": 0.48
+         },
+         "beispiel": true
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Heil nach Öl und Fächer und bleib selbst aus dem Öl. Blocke Mind Crush selbst.",
+       "kurz": "Heil nach Öl und Fächer, bleib aus dem Öl."
+      },
+      "oelkiter": {
+       "satz": "Steh als Nächster an Deimos, weg von der Mitte. Das Öl fällt unter dich, geh aus dem Warnkreis. Bleib auch bei Mind Crush am Boss und blocke dort.",
+       "kurz": "Steh als Nächster am Boss, leg das Öl außen ab.",
+       "objekte": [
+        {
+         "art": "bodenfeld",
+         "mechanik": "Oil",
+         "r": 200,
+         "farbe": "grau",
+         "ort": {
+          "winkel": 180,
+          "anteil": 0.55
+         },
+         "text": "Öl: nie hinein",
+         "boden": "pfuetze"
+        },
+        {
+         "art": "boss",
+         "ort": "dreieck_links"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "Oil T.",
+         "ort": {
+          "winkel": 232,
+          "anteil": 0.55
+         },
+         "text": "Dein Öl: außen",
+         "boden": "warnung"
+        },
+        {
+         "art": "pfeil",
+         "von": {
+          "winkel": 232,
+          "anteil": 0.55
+         },
+         "nach": {
+          "winkel": 275,
+          "anteil": 0.3
+         },
+         "text": "raus"
+        },
+        {
+         "art": "du",
+         "ort": {
+          "winkel": 232,
+          "anteil": 0.55
+         },
+         "beispiel": true
+        }
+       ]
+      }
+     },
+     "alles": {
+      "satz": "Der Tank zieht Deimos von Ecke zu Ecke. Der Öl-Kiter legt das Öl außen ab. Der Handkiter bleibt oben rechts am Rand.",
+      "objekte": [
+       {
+        "art": "bodenfeld",
+        "mechanik": "Oil",
+        "r": 200,
+        "farbe": "grau",
+        "ort": {
+         "winkel": 180,
+         "anteil": 0.55
+        },
+        "text": "Öl: nie hinein"
+       },
+       {
+        "art": "boss",
+        "ort": "dreieck_links"
+       },
+       {
+        "art": "pfeil",
+        "von": "dreieck_links",
+        "nach": "dreieck_rechts"
+       },
+       {
+        "art": "pfeil",
+        "von": "dreieck_rechts",
+        "nach": "dreieck_oben"
+       },
+       {
+        "art": "ziel",
+        "ort": "dreieck_rechts",
+        "text": "neues Öl: hierher"
+       },
+       {
+        "art": "spieler",
+        "ort": {
+         "winkel": 240,
+         "anteil": 0.85
+        },
+        "text": "Öl-Kiter",
+        "beispiel": true
+       },
+       {
+        "art": "kreis",
+        "mechanik": "haende",
+        "ort": {
+         "winkel": 40,
+         "anteil": 0.9
+        },
+        "text": "5 Hände: ein Stack"
+       },
+       {
+        "art": "gruppe",
+        "ort": {
+         "winkel": 275,
+         "anteil": 0.3
+        },
+        "text": "Gruppe",
+        "beispiel": true,
+        "begriff": "Gruppe bei Deimos"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "gambler_oben",
+   "titel": "Gambler oben: den echten finden",
+   "hp": "bei 50 %",
+   "hp_bereich": [
+    50,
+    50
+   ],
+   "ei_phasen": [
+    "Gambler"
+   ],
+   "mechaniken": [
+    "Green.D",
+    "TP",
+    "Tear",
+    "haende"
+   ],
+   "was": "Gambler ruft drei Klone, der echte trägt einen Stab.",
+   "szenen": {
+    "dps": {
+     "satz": "Geh mit der Hoch-Gruppe nach oben. Such den Gambler mit dem Stab und greif nur ihn an. Steh nicht zwischen den Klonen.",
+     "kurz": "Geh hoch, nur DPS auf den Gambler mit dem Stab.",
+     "objekte": [
+      {
+       "art": "kreis",
+       "mechanik": "Green.D",
+       "ort": {
+        "winkel": 150,
+        "anteil": 0.6
+       },
+       "text": "Portalkreis: Hoch-Gruppe",
+       "boden": "teilen"
+      },
+      {
+       "art": "pfeil",
+       "bewegung": "teleport",
+       "von": {
+        "winkel": 150,
+        "anteil": 0.6
+       },
+       "nach": "gruppe_oben_50"
+      },
+      {
+       "art": "add",
+       "ort": {
+        "x": -7917,
+        "y": 4352
+       },
+       "text": "Stab: echter Gambler",
+       "silhouette": "humanoid",
+       "begriff": "Gambler"
+      },
+      {
+       "art": "add",
+       "ort": {
+        "x": -8255,
+        "y": 3988
+       },
+       "text": "3 Klone: mit Zweig",
+       "silhouette": "humanoid",
+       "begriff": "Gambler"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Bleib unten und zieh Deimos bei neuem Öl weiter.",
+     "kurz": "Bleib unten, zieh Deimos vom Öl weg.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_pause_50"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 170,
+        "anteil": 0.6
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Geh mit nach oben und heil die Hoch-Gruppe, solange sie den echten Gambler sucht.",
+     "kurz": "Geh hoch, heil dort."
+    },
+    "handkiter": {
+     "satz": "Bleib oben rechts am Rand, stack die Hände weiter.",
+     "kurz": "Bleib am Rand, stack die Hände.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_pause_50"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "haende",
+       "ort": {
+        "winkel": 40,
+        "anteil": 0.9
+       },
+       "text": "5 Hände: ein Stack"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 45,
+        "anteil": 0.8
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "oelkiter": {
+     "satz": "Bleib unten und leg das Öl weiter außen ab. Lass Risse den anderen.",
+     "kurz": "Bleib unten, leg das Öl außen ab, lass Risse den anderen.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_pause_50"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 190,
+        "anteil": 0.62
+       },
+       "beispiel": true
+      }
+     ]
+    }
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "szenen": {
+      "tank": {
+       "satz": "Bleib unten und zieh Deimos bei neuem Öl weiter.",
+       "kurz": "Bleib unten, zieh Deimos vom Öl weg.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_gambler_cm"
+        },
+        {
+         "art": "du",
+         "ort": {
+          "winkel": 170,
+          "anteil": 0.6
+         },
+         "beispiel": true
+        }
+       ]
+      },
+      "handkiter": {
+       "satz": "Bleib oben rechts am Rand, stack die Hände weiter.",
+       "kurz": "Bleib am Rand, stack die Hände.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_gambler_cm"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "haende",
+         "ort": {
+          "winkel": 40,
+          "anteil": 0.9
+         },
+         "text": "5 Hände: ein Stack"
+        },
+        {
+         "art": "du",
+         "ort": {
+          "winkel": 45,
+          "anteil": 0.8
+         },
+         "beispiel": true
+        }
+       ]
+      },
+      "oelkiter": {
+       "satz": "Bleib unten und leg das Öl weiter außen ab. Lass Risse den anderen.",
+       "kurz": "Bleib unten, leg das Öl außen ab, lass Risse den anderen.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_gambler_cm"
+        },
+        {
+         "art": "du",
+         "ort": {
+          "winkel": 190,
+          "anteil": 0.62
+         },
+         "beispiel": true
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "gambler_unten",
+   "titel": "Gambler unten, Pride und Greed",
+   "hp": "50 bis 25 %",
+   "hp_bereich": [
+    50,
+    25
+   ],
+   "ei_phasen": [
+    "Burst 3"
+   ],
+   "mechaniken": [
+    "Oil T.",
+    "Oil",
+    "Tear",
+    "Pizza",
+    "Mind Crush",
+    "haende",
+    "DMG Debuff"
+   ],
+   "was": "Ab 40 % laufen Pride und Greed wieder zu Saul.",
+   "szenen": {
+    "dps": {
+     "satz": "Töte den zurückgekehrten Gambler sofort, dann wieder Deimos. Ab 40 % laufen Pride und Greed wieder zu Saul, töte zuerst Pride. Stirbt Saul, ist der Versuch verloren.",
+     "kurz": "Töte Gambler, dann Deimos, halt Pride und Greed auf.",
+     "objekte": [
+      {
+       "art": "bodenfeld",
+       "mechanik": "Oil",
+       "r": 200,
+       "farbe": "grau",
+       "ort": {
+        "winkel": 300,
+        "anteil": 0.55
+       },
+       "text": "Öl: nie hinein",
+       "boden": "pfuetze"
+      },
+      {
+       "art": "add",
+       "ort": "gambler",
+       "text": "Gambler (zurück)",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "add",
+       "ort": {
+        "winkel": 175,
+        "anteil": 0.88
+       },
+       "text": "Pride",
+       "silhouette": "klein",
+       "farbe": "rot",
+       "begriff": "Pride und Greed",
+       "groesse": "gross",
+       "nach": {
+        "winkel": 175,
+        "anteil": 0.22
+       },
+       "verhalten": {
+        "art": "bewegt",
+        "beleg": "Pride und Greed laufen vom Rand zu Saul.",
+        "quelle": "Q1"
+       }
+      },
+      {
+       "art": "add",
+       "ort": {
+        "winkel": 161,
+        "anteil": 0.92
+       },
+       "text": "Greed",
+       "silhouette": "klein",
+       "farbe": "rot",
+       "begriff": "Pride und Greed",
+       "groesse": "klein",
+       "nach": {
+        "winkel": 161,
+        "anteil": 0.22
+       },
+       "verhalten": {
+        "art": "bewegt",
+        "beleg": "Pride und Greed laufen vom Rand zu Saul.",
+        "quelle": "Q1"
+       }
+      },
+      {
+       "art": "boss",
+       "ort": "boss_50"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_50",
+       "text": "Gruppe",
+       "begriff": "Gruppe bei Deimos"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 80,
+        "anteil": 0.25
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Halt Deimos weg von der Mitte, zieh ihn bei neuem Öl zur nächsten Ecke. Liegt Öl auf der Kuppel, blocke Mind Crush.",
+     "kurz": "Halt Deimos weg von der Mitte, zieh ihn bei neuem Öl weiter.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_50"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_50",
+       "text": "Gruppe",
+       "begriff": "Gruppe bei Deimos"
+      },
+      {
+       "art": "du",
+       "ort": "tank_50"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Heil die Gruppe, während sie Gambler und Pride erledigt. Bleib aus dem Öl.",
+     "kurz": "Heil die Gruppe, bleib aus dem Öl."
+    },
+    "handkiter": {
+     "satz": "Bleib oben rechts am Rand, stack die Hände weiter.",
+     "kurz": "Bleib am Rand, stack die Hände.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_50"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "haende",
+       "ort": {
+        "winkel": 40,
+        "anteil": 0.9
+       },
+       "text": "5 Hände: ein Stack"
+      },
+      {
+       "art": "du",
+       "ort": "kiter_50"
+      }
+     ]
+    },
+    "oelkiter": {
+     "satz": "Steh weiter als Nächster an Deimos, leg das Öl außen ab.",
+     "kurz": "Leg das Öl weiter außen ab."
+    }
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "szenen": {
+      "dps": {
+       "satz": "Töte den zurückgekehrten Gambler sofort, dann wieder Deimos. Töte Pride vor allem anderen. Stirbt Saul, ist der Versuch verloren.",
+       "kurz": "Töte Gambler, dann Deimos, halt Pride und Greed auf.",
+       "objekte": [
+        {
+         "art": "bodenfeld",
+         "mechanik": "Oil",
+         "r": 200,
+         "farbe": "grau",
+         "ort": {
+          "winkel": 300,
+          "anteil": 0.55
+         },
+         "text": "Öl: nie hinein",
+         "boden": "pfuetze"
+        },
+        {
+         "art": "add",
+         "ort": "gambler",
+         "text": "Gambler (zurück)",
+         "silhouette": "humanoid"
+        },
+        {
+         "art": "add",
+         "ort": {
+          "winkel": 175,
+          "anteil": 0.88
+         },
+         "text": "Pride",
+         "silhouette": "klein",
+         "farbe": "rot",
+         "begriff": "Pride und Greed",
+         "groesse": "gross",
+         "nach": {
+          "winkel": 175,
+          "anteil": 0.22
+         },
+         "verhalten": {
+          "art": "bewegt",
+          "beleg": "Pride und Greed laufen vom Rand zu Saul.",
+          "quelle": "Q1"
+         }
+        },
+        {
+         "art": "add",
+         "ort": {
+          "winkel": 161,
+          "anteil": 0.92
+         },
+         "text": "Greed",
+         "silhouette": "klein",
+         "farbe": "rot",
+         "begriff": "Pride und Greed",
+         "groesse": "klein",
+         "nach": {
+          "winkel": 161,
+          "anteil": 0.22
+         },
+         "verhalten": {
+          "art": "bewegt",
+          "beleg": "Pride und Greed laufen vom Rand zu Saul.",
+          "quelle": "Q1"
+         }
+        },
+        {
+         "art": "boss",
+         "ort": "boss_50_cm"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_50_cm",
+         "text": "Gruppe",
+         "begriff": "Gruppe bei Deimos"
+        },
+        {
+         "art": "du",
+         "ort": {
+          "winkel": 80,
+          "anteil": 0.25
+         },
+         "beispiel": true
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Halt Deimos weg von der Mitte, zieh ihn bei neuem Öl zur nächsten Ecke. Blocke Mind Crush selbst.",
+       "kurz": "Halt Deimos weg von der Mitte, zieh ihn bei neuem Öl weiter.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_50_cm"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_50_cm",
+         "text": "Gruppe",
+         "begriff": "Gruppe bei Deimos"
+        },
+        {
+         "art": "du",
+         "ort": {
+          "x": -8640,
+          "y": 2560
+         },
+         "beispiel": true
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Heil die Gruppe, während sie Gambler und Pride erledigt. Heil Saul nie.",
+       "kurz": "Heil die Gruppe, heil Saul nie."
+      },
+      "handkiter": {
+       "satz": "Bleib oben rechts am Rand, stack die Hände weiter.",
+       "kurz": "Bleib am Rand, stack die Hände.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_50_cm"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "haende",
+         "ort": {
+          "winkel": 40,
+          "anteil": 0.9
+         },
+         "text": "5 Hände: ein Stack"
+        },
+        {
+         "art": "du",
+         "ort": "kiter_50_cm"
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "drunkard",
+   "titel": "Drunkard: schnell die Breakbar brechen",
+   "hp": "25 bis 10 %",
+   "hp_bereich": [
+    25,
+    10
+   ],
+   "ei_phasen": [
+    "Drunkard"
+   ],
+   "mechaniken": [
+    "TP CC",
+    "TP CC Fail",
+    "Green.D",
+    "TP",
+    "Oil",
+    "Oil T.",
+    "Tear",
+    "haende"
+   ],
+   "was": "Bei 25 % geht die Hoch-Gruppe ein letztes Mal nach oben.",
+   "szenen": {
+    "dps": {
+     "satz": "Geh mit der Hoch-Gruppe in den Portalkreis. Brich oben sofort Drunkards Breakbar. Heb Betäuben und Wegstoßen dafür auf.",
+     "kurz": "Geh hoch, brich Drunkards Breakbar sofort.",
+     "objekte": [
+      {
+       "art": "kreis",
+       "mechanik": "Green.D",
+       "ort": {
+        "winkel": 175,
+        "anteil": 0.72
+       },
+       "text": "Portalkreis: hoch",
+       "boden": "teilen"
+      },
+      {
+       "art": "pfeil",
+       "bewegung": "teleport",
+       "von": {
+        "winkel": 175,
+        "anteil": 0.72
+       },
+       "nach": "gruppe_oben_25"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "Oil",
+       "r": 200,
+       "farbe": "grau",
+       "ort": {
+        "winkel": 105,
+        "anteil": 0.45
+       },
+       "text": "Öl: nie hinein",
+       "boden": "pfuetze"
+      },
+      {
+       "art": "add",
+       "ort": "drunkard",
+       "text": "Drunkard",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_25"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Bleib unten, halt Deimos fest und zieh ihn aus dem Öl. Liegt Öl auf der Kuppel, blocke Mind Crush.",
+     "kurz": "Bleib unten, zieh Deimos aus dem Öl.",
+     "objekte": [
+      {
+       "art": "bodenfeld",
+       "mechanik": "Oil",
+       "r": 200,
+       "farbe": "grau",
+       "ort": {
+        "winkel": 105,
+        "anteil": 0.45
+       },
+       "text": "Öl: nie hinein",
+       "boden": "pfuetze"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_25"
+      },
+      {
+       "art": "du",
+       "ort": "tank_25"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Geh mit nach oben und heil die Hoch-Gruppe. Heil Teleportierte sofort, auch nach der Rückkehr.",
+     "kurz": "Geh hoch, heil Teleportierte."
+    },
+    "handkiter": {
+     "satz": "Bleib oben rechts am Rand, stack die Hände weiter.",
+     "kurz": "Bleib am Rand, stack die Hände.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_25"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "haende",
+       "ort": {
+        "winkel": 40,
+        "anteil": 0.9
+       },
+       "text": "5 Hände: ein Stack"
+      },
+      {
+       "art": "du",
+       "ort": "kiter_25"
+      }
+     ]
+    },
+    "oelkiter": {
+     "satz": "Bleib unten als Nächster an Deimos, leg das Öl außen ab. Ist Öl fällig, lass Risse den anderen.",
+     "kurz": "Bleib unten, leg das Öl außen ab, lass Risse den anderen.",
+     "objekte": [
+      {
+       "art": "bodenfeld",
+       "mechanik": "Oil",
+       "r": 200,
+       "farbe": "grau",
+       "ort": {
+        "winkel": 105,
+        "anteil": 0.45
+       },
+       "text": "Öl: nie hinein",
+       "boden": "pfuetze"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_25"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 250,
+        "anteil": 0.5
+       },
+       "beispiel": true
+      }
+     ]
+    }
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "szenen": {
+      "dps": {
+       "satz": "Geh mit der Hoch-Gruppe in den Portalkreis. Brich oben sofort Drunkards Breakbar. Heb Betäuben und Wegstoßen dafür auf.",
+       "kurz": "Geh hoch, brich Drunkards Breakbar sofort.",
+       "objekte": [
+        {
+         "art": "kreis",
+         "mechanik": "Green.D",
+         "ort": {
+          "winkel": 175,
+          "anteil": 0.72
+         },
+         "text": "Portalkreis: hoch",
+         "boden": "teilen"
+        },
+        {
+         "art": "pfeil",
+         "bewegung": "teleport",
+         "von": {
+          "winkel": 175,
+          "anteil": 0.72
+         },
+         "nach": "gruppe_oben_25"
+        },
+        {
+         "art": "bodenfeld",
+         "mechanik": "Oil",
+         "r": 200,
+         "farbe": "grau",
+         "ort": {
+          "winkel": 105,
+          "anteil": 0.45
+         },
+         "text": "Öl: nie hinein",
+         "boden": "pfuetze"
+        },
+        {
+         "art": "add",
+         "ort": "drunkard",
+         "text": "Drunkard",
+         "silhouette": "humanoid"
+        },
+        {
+         "art": "boss",
+         "ort": "boss_25_cm"
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Bleib unten, halt Deimos fest und zieh ihn aus dem Öl. Blocke Mind Crush selbst.",
+       "kurz": "Bleib unten, zieh Deimos aus dem Öl.",
+       "objekte": [
+        {
+         "art": "bodenfeld",
+         "mechanik": "Oil",
+         "r": 200,
+         "farbe": "grau",
+         "ort": {
+          "winkel": 105,
+          "anteil": 0.45
+         },
+         "text": "Öl: nie hinein",
+         "boden": "pfuetze"
+        },
+        {
+         "art": "boss",
+         "ort": "boss_25_cm"
+        },
+        {
+         "art": "du",
+         "ort": {
+          "x": -8800,
+          "y": 2652
+         },
+         "beispiel": true
+        }
+       ]
+      },
+      "handkiter": {
+       "satz": "Bleib oben rechts am Rand, stack die Hände weiter.",
+       "kurz": "Bleib am Rand, stack die Hände.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_25_cm"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "haende",
+         "ort": {
+          "winkel": 40,
+          "anteil": 0.9
+         },
+         "text": "5 Hände: ein Stack"
+        },
+        {
+         "art": "du",
+         "ort": {
+          "winkel": 45,
+          "anteil": 0.8
+         },
+         "beispiel": true
+        }
+       ]
+      },
+      "oelkiter": {
+       "satz": "Bleib unten als Nächster an Deimos, leg das Öl außen ab. Ist Öl fällig, lass Risse den anderen.",
+       "kurz": "Bleib unten, leg das Öl außen ab, lass Risse den anderen.",
+       "objekte": [
+        {
+         "art": "bodenfeld",
+         "mechanik": "Oil",
+         "r": 200,
+         "farbe": "grau",
+         "ort": {
+          "winkel": 105,
+          "anteil": 0.45
+         },
+         "text": "Öl: nie hinein",
+         "boden": "pfuetze"
+        },
+        {
+         "art": "boss",
+         "ort": "boss_25_cm"
+        },
+        {
+         "art": "du",
+         "ort": {
+          "winkel": 250,
+          "anteil": 0.5
+         },
+         "beispiel": true
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "ende",
+   "titel": "Ende: Deimos in der Dämonischen Ebene",
+   "hp": "10 bis 0 %",
+   "hp_bereich": [
+    10,
+    0
+   ],
+   "ei_phasen": [
+    "10% - 0%"
+   ],
+   "mechaniken": [
+    "10% Smash",
+    "Oil",
+    "Oil T.",
+    "haende"
+   ],
+   "was": "Bei 10 % kommen alle in die Dämonische Ebene zu Deimos am Rand.",
+   "szenen": {
+    "dps": {
+     "satz": "Mach am Rand Schaden auf Deimos und meide das Öl. Steh auf der Seite des Arms, den er nicht hebt. Wechsle nach dem ersten Schlag hinüber, blocke den Doppelschlag.",
+     "kurz": "DPS auf Deimos, weich Handschlägen aus, meide Öl.",
+     "objekte": [
+      {
+       "art": "pfeil",
+       "bewegung": "teleport",
+       "von": {
+        "winkel": 200,
+        "anteil": 0.2
+       },
+       "nach": {
+        "x": -8228,
+        "y": 3974
+       },
+       "text": "alle nach oben"
+      },
+      {
+       "art": "boss",
+       "ort": "ende_boss"
+      },
+      {
+       "art": "gruppe",
+       "ort": {
+        "x": -8228,
+        "y": 3974
+       },
+       "text": "Du: Gruppe",
+       "beispiel": true,
+       "begriff": "Gruppe bei Deimos"
+      },
+      {
+       "art": "warnung",
+       "ort": {
+        "x": -8000,
+        "y": 4420
+       },
+       "text": "Handschlag: blocken"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Steh mit der Gruppe vor Deimos und überleb die Handschläge. Nutz Block oder Stability. Festhalten musst du ihn nicht mehr.",
+     "kurz": "Steh bei der Gruppe, überleb die Handschläge.",
+     "objekte": [
+      {
+       "art": "pfeil",
+       "bewegung": "teleport",
+       "von": {
+        "winkel": 200,
+        "anteil": 0.2
+       },
+       "nach": {
+        "x": -8228,
+        "y": 3974
+       },
+       "text": "alle nach oben"
+      },
+      {
+       "art": "boss",
+       "ort": "ende_boss"
+      },
+      {
+       "art": "gruppe",
+       "ort": {
+        "x": -8228,
+        "y": 3974
+       },
+       "text": "Du: Gruppe",
+       "beispiel": true,
+       "begriff": "Gruppe bei Deimos"
+      },
+      {
+       "art": "warnung",
+       "ort": {
+        "x": -8000,
+        "y": 4420
+       },
+       "text": "Handschlag: blocken"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Heil die Gruppe nach jedem Handschlag und gib Stability, wenn du kannst.",
+     "kurz": "Heil nach Handschlägen, gib Stability."
+    },
+    "handkiter": {
+     "satz": "Steh gegenüber von Deimos, weit weg von der Gruppe. Stack dort die Hände. Blocke auch den Doppelschlag am Ende.",
+     "kurz": "Steh gegenüber von Deimos, stack dort die Hände.",
+     "objekte": [
+      {
+       "art": "pfeil",
+       "bewegung": "teleport",
+       "von": {
+        "winkel": 200,
+        "anteil": 0.2
+       },
+       "nach": {
+        "x": -8228,
+        "y": 3974
+       },
+       "text": "alle nach oben"
+      },
+      {
+       "art": "boss",
+       "ort": "ende_boss"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "haende",
+       "ort": {
+        "x": -7904,
+        "y": 4366
+       },
+       "text": "Du: Hände hier"
+      }
+     ]
+    },
+    "oelkiter": {
+     "satz": "Steh als Nächster an Deimos, aber nicht in der Gruppe. So liegt das Öl neben ihr. Geh aus dem Warnkreis.",
+     "kurz": "Leg das Öl neben der Gruppe ab."
+    }
+   },
+   "alles": {
+    "satz": "Alle sind oben, die Gruppe steht vor Deimos am Rand. Der Handkiter stackt die Hände gegenüber.",
+    "objekte": [
+     {
+      "art": "pfeil",
+      "bewegung": "teleport",
+      "von": {
+       "winkel": 200,
+       "anteil": 0.2
+      },
+      "nach": {
+       "x": -8228,
+       "y": 3974
+      },
+      "text": "alle nach oben"
+     },
+     {
+      "art": "boss",
+      "ort": "ende_boss"
+     },
+     {
+      "art": "gruppe",
+      "ort": {
+       "x": -8228,
+       "y": 3974
+      },
+      "text": "Gruppe",
+      "beispiel": true,
+      "begriff": "Gruppe bei Deimos"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "haende",
+      "ort": {
+       "x": -7904,
+       "y": 4366
+      },
+      "text": "Hände: Handkiter"
+     }
+    ]
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal"
+    }
+   }
+  }
+ ],
+ "mechaniken": [
+  {
+   "id": "deimos",
+   "form": "boss",
+   "text": {
+    "name": "Deimos",
+    "was": "Deimos ist ein großer Dämon. Bis 75 % steht er nahe der Kuppel. Ab 10 % steht er riesig am Rand der Dämonischen Ebene."
+   },
+   "art": "wissen",
+   "info": "Deimos steht bis 75 % nahe der Kuppel, der Tank zieht ihn dann weiter.",
+   "tun": "Greif Deimos an, weich dem Fächer nach vorn aus."
+  },
+  {
+   "id": "saul",
+   "form": "add",
+   "text": {
+    "name": "Saul und seine Kopien",
+    "was": "Saul ist euer Verbündeter. Bei 75, 50 und 25 % erscheinen seine Kopien Thief, Gambler und Drunkard."
+   },
+   "art": "wissen",
+   "info": "Saul ist dein Verbündeter, seine Kopien erscheinen bei 75, 50 und 25 %.",
+   "tun": "Lass Saul nie sterben."
+  },
+  {
+   "id": "hammer",
+   "form": "kegel",
+   "farbe": "orange",
+   "text": {
+    "name": "Hammerschlag",
+    "was": "Im Vorlauf zeigt ein Dreieck, wo Deimos' Hammer trifft. Wer darin steht, fliegt von der Plattform.",
+    "ausweichen": "Geh sofort aus dem Dreieck."
+   },
+   "art": "ausweichen",
+   "info": "Der Hammer trifft das Dreieck und wirft dich von der Plattform.",
+   "tun": "Geh sofort aus dem Dreieck.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Das große Dreieck liegt fest am Boden der Dämonischen Ebene; wer darin steht, fliegt von der Plattform.",
+    "quelle": "Q3"
+   }
+  },
+  {
+   "ei_name": "Pizza",
+   "form": "keile",
+   "r": 900,
+   "farbe": "gelb",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Deimos schlägt mit dem Fächer von vorn über die Seiten nach hinten.",
+   "tun": "Weich nach vorn aus oder blocke.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Zehn Streifen decken den ganzen Kreis um Deimos und schlagen nacheinander von vorn nach hinten zu.",
+    "quelle": "Q4"
+   },
+   "breite": 36,
+   "zeit": {
+    "takt": 20000,
+    "laedt": 1000,
+    "lebt": 1400,
+    "quelle": "L6",
+    "beleg": "Replay: jeder Keil leuchtet 1,4 s, der vordere 1,0 s nach Cast-Beginn, der hinterste 0,6 s später. 108 Treffer in 10 eigenen Logs 2,4 bis 3,0 s nach Cast-Beginn."
+   },
+   "legende": "Fächer"
+  },
+  {
+   "ei_name": "Mind Crush",
+   "form": "kreis",
+   "r": 180,
+   "farbe": "blau",
+   "quelle": "Q4",
+   "art": "sicher",
+   "info": "Ab 90 % lädt Deimos Mind Crush mit 5 Sekunden Vorwarnung.",
+   "tun": "Geh in Sauls Kuppel oder blocke den Angriff.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Sauls Kuppel steht fest in der Mitte der Plattform, darin bist du vor Mind Crush sicher.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "laedt": 5000,
+    "lebt": 5000,
+    "quelle": "L6",
+    "beleg": "162 Treffer (Weak Mind) in 10 eigenen Logs 4,7 bis 5,0 s nach Cast-Beginn, alle mindestens 169 von der Kuppelmitte."
+   }
+  },
+  {
+   "id": "haende",
+   "form": "kreis",
+   "r": 90,
+   "farbe": "rot",
+   "quelle": "Q4",
+   "text": {
+    "name": "Hände",
+    "was": "Hände sind Kreise, die beim Spieler ganz außen entstehen. Erreicht eine Hand Deimos, macht er mehr Schaden.",
+    "ausweichen": "Steh als Handkiter weit weg am Rand, leg alle fünf Hände auf einen Stack."
+   },
+   "art": "aufgabe",
+   "info": "Erreicht eine Hand Deimos, macht er mehr Schaden.",
+   "tun": "Halt Hände von Deimos fern, der Handkiter stackt sie.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die fünf Hände entstehen nacheinander unter dem entferntesten Spieler und bleiben dort liegen.",
+    "quelle": "Q3"
+   },
+   "zeit": {
+    "takt": 10000,
+    "quelle": "L6",
+    "beleg": "Replay: alle 10 s fünf Hände im Abstand von 1 s, jede unter dem Spieler, der am weitesten von Deimos steht (40 von 40)."
+   },
+   "legende": "Hand"
+  },
+  {
+   "ei_name": "Green.D",
+   "form": "kreis",
+   "r": 180,
+   "farbe": "gruen",
+   "quelle": "Q4",
+   "zuweisung": "gruppe",
+   "art": "teilen",
+   "info": "Wer im Portalkreis steht, wenn er abläuft, kommt in die Dämonische Ebene.",
+   "tun": "Geh nur hinein, wenn du zur Hoch-Gruppe gehörst.",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Elite Insights zeichnet den grünen Portalkreis fünf Sekunden lang füllend, dann kommen alle darin nach oben. Im Spiel leert er sich (Wiki); die Skizze folgt Elite Insights.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "laedt": 5000,
+    "lebt": 5000,
+    "quelle": "L6",
+    "beleg": "55 Portalkreise in 10 eigenen Logs: Teleport 4,98 bis 5,02 s danach, Landung in der Mitte der Ebene 2,1 bis 2,7 s später."
+   },
+   "material": "magie"
+  },
+  {
+   "ei_name": "Tear",
+   "form": "symbol",
+   "farbe": "weiss",
+   "anzahl": {
+    "min": 1,
+    "max": 1
+   },
+   "zuweisung": "frei",
+   "art": "aufgabe",
+   "info": "Offene Risse werfen immer wieder Geschosse, die du nicht blocken kannst.",
+   "tun": "Schließ einen Riss, wenn du keine Sperre hast.",
+   "zeit": {
+    "takt": 15000,
+    "quelle": "L6",
+    "beleg": "Replay: Risse ab 96,2 s alle 15,0 s; nach dem Schließen 60 s Tear Instability."
+   }
+  },
+  {
+   "ei_name": "Oil T.",
+   "form": "kreis",
+   "r": 200,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Ein Warnkreis zeigt, wo in 3 Sekunden Öl fällt.",
+   "tun": "Geh sofort aus dem Warnkreis.",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Der orange Warnkreis füllt sich drei Sekunden lang, dann fällt das Öl.",
+    "quelle": "Q3"
+   },
+   "zeit": {
+    "takt": 15000,
+    "laedt": 3000,
+    "lebt": 3000,
+    "quelle": "L6",
+    "beleg": "Replay: Warnkreise ab 89,5 s alle 15,0 s, je 3,0 s, dann liegt dort Öl; 5 von 6 unter dem Spieler, der Deimos am nächsten stand."
+   },
+   "legende": "Öl-Warnung"
+  },
+  {
+   "ei_name": "Oil",
+   "form": "bodenfeld",
+   "r": 200,
+   "farbe": "schwarz",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Das Öl wächst bei jedem Treffer und bleibt 30 Sekunden.",
+   "tun": "Tritt nie ins Öl.",
+   "verhalten": {
+    "art": "waechst",
+    "beleg": "Die schwarze Pfütze mit rotem Rand wächst bei jedem Treffer in Stufen und bleibt 30 Sekunden liegen.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "lebt": 28000,
+    "quelle": "L6",
+    "beleg": "Replay: jedes Ölfeld liegt 28,0 s (sechs Felder), ab 3,0 s nach dem Warnkreis."
+   },
+   "legende": "Öl",
+   "material": "oel"
+  },
+  {
+   "ei_name": "DMG Debuff",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Sauls Signet lässt Deimos 10 Sekunden mehr Schaden nehmen.",
+   "tun": "Spar starke Fähigkeiten für dieses Fenster auf."
+  },
+  {
+   "ei_name": "Thief CC",
+   "form": "add",
+   "art": "cc",
+   "info": "Thief will allen die Boons stehlen und hat eine Breakbar.",
+   "tun": "Setz Betäuben und Wegstoßen ein, aber nicht alles auf einmal."
+  },
+  {
+   "ei_name": "TP CC",
+   "form": "add",
+   "art": "cc",
+   "info": "Drunkard will Spieler herumteleportieren und hat eine Breakbar.",
+   "tun": "Brich seine Breakbar sofort."
+  },
+  {
+   "ei_name": "10% Smash",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Ab 10 % schlägt Deimos links, rechts, dann beidseitig.",
+   "tun": "Weich den Schlägen aus oder blocke sie."
+  },
+  {
+   "id": "pride",
+   "form": "add",
+   "text": {
+    "name": "Pride und Greed",
+    "was": "Dämonen laufen vom Rand langsam zu Saul. Erreichen sie ihn, nimmt er Schaden."
+   },
+   "art": "aufgabe",
+   "info": "Pride und Greed laufen vom Rand langsam zu Saul.",
+   "tun": "Verlangsame Pride und töte ihn, bevor er Saul erreicht."
+  }
+ ],
+ "geplant_gespielt": {
+  "geplant": "Die Gruppe schützt Saul und nutzt sein Signet für Schaden. Ein Handkiter hält die Hände am Rand fern. Ab 60 % legt ein Spieler das Öl außen ab.",
+  "quelle": "Q1",
+  "punkte": [
+   {
+    "thema": "Tempo",
+    "heute": "Das Signet bestimmt das Tempo: Schnelle Gruppen planen zwei Signets bis 10 % und töten Deimos im dritten Fenster.",
+    "quelle": "Q7",
+    "sicherheit": "wahrscheinlich"
+   },
+   {
+    "thema": "Handkiter",
+    "heute": "Der Handkiter trägt weniger Zähigkeit als der Tank. Er bringt eigene Heilung mit.",
+    "quelle": "Q2",
+    "sicherheit": "wahrscheinlich"
+   },
+   {
+    "thema": "Öl",
+    "heute": "Der Tank zieht Deimos ab 60 % von der Mitte weg. Ein Öl-Kiter legt das Öl außen ab.",
+    "quelle": "Q10",
+    "sicherheit": "wahrscheinlich"
+   },
+   {
+    "thema": "Aufstellung",
+    "heute": "Rekordgruppen lassen den Heiler weg und halten Alacrity auf Saul.",
+    "quelle": "Q8",
+    "sicherheit": "wahrscheinlich"
+   }
+  ]
+ },
+ "cheese": [
+  {
+   "titel": "Nur zwei Signets bis 10 %",
+   "text": "Die Gruppe spart ihren stärksten Schaden für die Signet-Fenster. Deimos stirbt spätestens im dritten Fenster.",
+   "wer": "Eingespielte Gruppen mit viel Schaden",
+   "risiko": "Reicht der Schaden nicht, wartet ihr eine volle Minute auf das nächste Signet.",
+   "voraussetzungen": [
+    "Alle kennen den Takt des Signets",
+    "Die Gruppe macht genug Schaden"
+   ],
+   "rueckfall": "Spielt normal weiter und nutzt das dritte Signet etwa eine Minute später.",
+   "quelle": "Q7",
+   "modus": "normal",
+   "ausloeser": "Sauls Signet leuchtet über Deimos: Jetzt zündet ihr euren stärksten Schaden.",
+   "abbruch": "Hat Deimos nach dem zweiten Signet noch über 10 %, reicht es nicht."
+  },
+  {
+   "titel": "Alacrity dauerhaft auf Saul",
+   "text": "Zwei Spieler halten Alacrity auf Saul. Dann kommt sein Signet etwa alle 48 statt alle 60 Sekunden.",
+   "wer": "Rekordgruppen mit zwei Alacrity-Gebern",
+   "risiko": "Fangen Geister oder Tiere die Alacrity ab, bleibt es bei 60 Sekunden.",
+   "voraussetzungen": [
+    "Zwei Spieler, die Alacrity auf Saul geben",
+    "Keine Begleiter, die Boons abfangen"
+   ],
+   "rueckfall": "Plant wieder mit 60 Sekunden und gebt Alacrity wie gewohnt der Gruppe.",
+   "quelle": "Q7",
+   "modus": "normal",
+   "ausloeser": "Vor dem Pull melden sich die Alacrity-Geber.",
+   "abbruch": "Kommt das zweite Signet erst nach etwa 60 statt 48 s, wirkt der Trick nicht."
+  },
+  {
+   "titel": "Einen Spieler bei 25 % opfern",
+   "text": "Ein Spieler geht bei 25 % allein zur Seite und opfert sich. Der Rest zieht Deimos über Pride und Greed.",
+   "wer": "Stammgruppen mit viel Schaden",
+   "risiko": "Ein Spieler fehlt mit Absicht, jeder weitere Fehler wiegt schwerer.",
+   "voraussetzungen": [
+    "Hoher Schaden der Gruppe",
+    "Klare Ansage, wer geht"
+   ],
+   "rueckfall": "Ist der Spieler tot, spielt ihr zu neunt normal weiter. Ab dem nächsten Versuch spielt ihr 25 % wieder normal.",
+   "quelle": "Q2",
+   "ausloeser": "Deimos erreicht 25 %, und der vorher genannte Spieler läuft allein zur Seite.",
+   "abbruch": "Pride oder Greed erreichen trotzdem Saul, oder ein zweiter Spieler stirbt."
+  }
+ ],
+ "videos": [
+  {
+   "titel": "GW2 Deimos Hand Kiting Guide + Builds",
+   "kanal": "Lalmatia",
+   "datum": "2025-08-29",
+   "url": "https://www.youtube.com/watch?v=2pwWJ3m1uv8",
+   "art": "erklaerung",
+   "modus": "normal",
+   "zeitmarke_s": 4
+  },
+  {
+   "titel": "[SC] Deimos 1:58 Killtime | Tank Herald PoV",
+   "kanal": "Kirasia",
+   "datum": "2024-02-15",
+   "url": "https://www.youtube.com/watch?v=S3AucJHQQOE",
+   "art": "rekord",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  }
+ ],
+ "unklar": [
+  {
+   "id": "g_a574_10-prozent-schlag",
+   "thema": "Wie du die Schläge ab 10 % überstehst",
+   "text": "Hardstuck: den ersten beiden Schlägen ausweichen. Snow Crows: Ausweichen reicht nicht, nur Aegis oder ein Block hilft.",
+   "quellen": [
+    "Q1",
+    "Q3"
+   ],
+   "bezug": [
+    "mechanik:10% Smash"
+   ]
+  },
+  {
+   "id": "g_hammer-dreieck",
+   "thema": "Ort und Größe des Hammer-Dreiecks",
+   "text": "Keine Quelle nennt Ort oder Größe, darum ist das Dreieck nicht gezeichnet.",
+   "quellen": [
+    "Q3"
+   ],
+   "bezug": [
+    "mechanik:hammer"
+   ]
+  },
+  {
+   "id": "g_pride-furcht",
+   "thema": "Furcht auf Pride",
+   "text": "Dass Pride mit Furcht schneller läuft, steht in keiner gelesenen Quelle.",
+   "quellen": [
+    "Q1",
+    "Q3"
+   ],
+   "bezug": [
+    "schritt:vorlauf"
+   ]
+  },
+  {
+   "id": "enrage-cm",
+   "thema": "Enrage im CM",
+   "text": "Das Wiki nennt 12 Minuten, ohne Normal und CM zu trennen.",
+   "quellen": [
+    "Q10"
+   ],
+   "bezug": [
+    "kopf",
+    "modus:cm"
+   ]
+  },
+  {
+   "id": "handkiter-platz",
+   "thema": "Platz des Handkiters",
+   "text": "Snow Crows nennt den Rand oben, unsere Logs zeigen ihn in jedem Abschnitt oben rechts.",
+   "quellen": [
+    "Q3",
+    "L1"
+   ],
+   "bezug": [
+    "ort:kiter_100"
+   ]
+  },
+  {
+   "id": "saul-ort",
+   "thema": "Wo Saul steht",
+   "text": "Die Kuppel liegt in der Mitte. Wo Saul steht und Pride und Greed loslaufen, ist nicht belegt.",
+   "quellen": [
+    "Q4"
+   ],
+   "bezug": [
+    "ort:kuppel",
+    "schritt:vorlauf"
+   ]
+  },
+  {
+   "id": "oel-dreieck",
+   "thema": "Ecken für das Öl",
+   "text": "Keine Quelle nennt, wie weit der Tank Deimos hinauszieht. Unsere Logs zeigen Deimos zwischen 0,3 und 0,45 Radien von der Mitte.",
+   "quellen": [
+    "Q2",
+    "L1"
+   ],
+   "bezug": [
+    "schritt:oel"
+   ]
+  },
+  {
+   "id": "green-anzahl",
+   "thema": "Wie viele gehen in den Portalkreis",
+   "text": "Die Guides nennen keine Zahl, nur wer unten bleibt. Das sind Tank und Handkiter, ab 60 % auch der Öl-Kiter. In unseren Logs waren 8 s nach dem Portalkreis 3 bis 9 Spieler unten, meist 7 oder 8.",
+   "quellen": [
+    "Q3",
+    "L1"
+   ],
+   "bezug": [
+    "mechanik:Green.D"
+   ]
+  }
+ ],
+ "geklaert": [
+  {
+   "id": "signet-staerke",
+   "text": "Deimos nimmt im Signet 200 % mehr Schaden (Hardstuck, Snow Crows, Wiki-Effekt); Elite Insights zeigt nur +100 % an.",
+   "quellen": [
+    "Q1",
+    "Q3"
+   ]
+  },
+  {
+   "id": "kuppel-cm",
+   "text": "Im CM gibt es keine Kuppel, kein Signet und kein Heilbanner; Saul bleibt gefesselt. Das CM-Log zeigt kein Signet.",
+   "quellen": [
+    "Q10",
+    "L3"
+   ]
+  },
+  {
+   "id": "vorlauf",
+   "text": "Im Vorlauf zerstört die Gruppe oben vier Ketten, während Pride und Greed zu Saul laufen.",
+   "quellen": [
+    "Q10"
+   ]
+  },
+  {
+   "id": "endplattform",
+   "text": "Bei 10 % kommen alle in die Dämonische Ebene; Deimos steht dort am Rand. Im Log liegt dieser Ort in der Ebene, nicht auf der Hauptplattform.",
+   "quellen": [
+    "Q10",
+    "L4"
+   ]
+  }
+ ],
+ "pruefung": {
+  "fakten": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "mess": {
+   "datum": "2026-12-20",
+   "beleg": "eigene Auswertung"
+  },
+  "sicht": {
+   "datum": "2026-12-20",
+   "beleg": "eigene Auswertung"
+  }
+ },
+ "mechanik_liste": [
+  {
+   "id": "faecher",
+   "name": "Fächer: nach vorn",
+   "karten": [
+    "Pizza"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "tank": null
+    },
+    "schritte": [
+     "anfang",
+     "thief",
+     "oel",
+     "gambler_unten"
+    ]
+   },
+   "szene": {
+    "dauer": 5000,
+    "ausschnitt": [
+     -9075,
+     2550,
+     -7825,
+     3800
+    ],
+    "zeitachse": {
+     "start": 45600
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "deimos",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "faecher_boss"
+       }
+      ],
+      "blick": -114
+     },
+     {
+      "id": "saul",
+      "art": "verbuendet",
+      "text": "Saul",
+      "legende": "Saul: schützen",
+      "quelle": "L6",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kuppel"
+       }
+      ],
+      "silhouette": "saul"
+     },
+     {
+      "id": "tank",
+      "art": "spieler",
+      "text": "Tank",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "faecher_tank"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L6"
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L6",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "faecher_gruppe"
+       },
+       {
+        "t": 2150,
+        "ort": "faecher_gruppe"
+       },
+       {
+        "t": 2950,
+        "ort": "faecher_vorn"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "faecher_gruppe"
+       },
+       {
+        "t": 2150,
+        "ort": "faecher_gruppe"
+       },
+       {
+        "t": 2950,
+        "ort": "faecher_vorn"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L6",
+      "zeige_weg": true,
+      "nur_in": [
+       "vorn"
+      ],
+      "anzeige": [
+       {
+        "art": "ausweichen",
+        "von": 2150,
+        "bis": 2950,
+        "legende": "Ausweichrolle"
+       }
+      ]
+     },
+     {
+      "id": "du_hinten",
+      "art": "du",
+      "text": "Du",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "faecher_gruppe"
+       },
+       {
+        "t": 2150,
+        "ort": "faecher_gruppe"
+       },
+       {
+        "t": 2950,
+        "ort": "faecher_hinten"
+       },
+       {
+        "t": 3000,
+        "ort": "faecher_hinten"
+       },
+       {
+        "t": 3700,
+        "ort": "faecher_gestossen",
+        "art": "stoss"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "Q1",
+      "zeige_weg": true,
+      "nur_in": [
+       "hinten"
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "keil_0",
+      "art": "kegel",
+      "mechanik": "Pizza",
+      "ort": "faecher_boss",
+      "richtung": -114,
+      "von": 1000,
+      "bis": 2400,
+      "beleg": {
+       "quelle": "L6",
+       "satz": "Keil leuchtet ab 1,0 s plus 0,12 s je Stufe nach hinten 1,4 s lang (Replay)."
+      }
+     },
+     {
+      "id": "keil_1",
+      "art": "kegel",
+      "mechanik": "Pizza",
+      "ort": "faecher_boss",
+      "richtung": -78,
+      "von": 1120,
+      "bis": 2520,
+      "beleg": {
+       "quelle": "L6",
+       "satz": "Keil leuchtet ab 1,0 s plus 0,12 s je Stufe nach hinten 1,4 s lang (Replay)."
+      }
+     },
+     {
+      "id": "keil_2",
+      "art": "kegel",
+      "mechanik": "Pizza",
+      "ort": "faecher_boss",
+      "richtung": -150,
+      "von": 1120,
+      "bis": 2520,
+      "beleg": {
+       "quelle": "L6",
+       "satz": "Keil leuchtet ab 1,0 s plus 0,12 s je Stufe nach hinten 1,4 s lang (Replay)."
+      }
+     },
+     {
+      "id": "keil_3",
+      "art": "kegel",
+      "mechanik": "Pizza",
+      "ort": "faecher_boss",
+      "richtung": -42,
+      "von": 1240,
+      "bis": 2640,
+      "beleg": {
+       "quelle": "L6",
+       "satz": "Keil leuchtet ab 1,0 s plus 0,12 s je Stufe nach hinten 1,4 s lang (Replay)."
+      }
+     },
+     {
+      "id": "keil_4",
+      "art": "kegel",
+      "mechanik": "Pizza",
+      "ort": "faecher_boss",
+      "richtung": -186,
+      "von": 1240,
+      "bis": 2640,
+      "beleg": {
+       "quelle": "L6",
+       "satz": "Keil leuchtet ab 1,0 s plus 0,12 s je Stufe nach hinten 1,4 s lang (Replay)."
+      }
+     },
+     {
+      "id": "keil_5",
+      "art": "kegel",
+      "mechanik": "Pizza",
+      "ort": "faecher_boss",
+      "richtung": -6,
+      "von": 1360,
+      "bis": 2760,
+      "beleg": {
+       "quelle": "L6",
+       "satz": "Keil leuchtet ab 1,0 s plus 0,12 s je Stufe nach hinten 1,4 s lang (Replay)."
+      }
+     },
+     {
+      "id": "keil_6",
+      "art": "kegel",
+      "mechanik": "Pizza",
+      "ort": "faecher_boss",
+      "richtung": -222,
+      "von": 1360,
+      "bis": 2760,
+      "beleg": {
+       "quelle": "L6",
+       "satz": "Keil leuchtet ab 1,0 s plus 0,12 s je Stufe nach hinten 1,4 s lang (Replay)."
+      }
+     },
+     {
+      "id": "keil_7",
+      "art": "kegel",
+      "mechanik": "Pizza",
+      "ort": "faecher_boss",
+      "richtung": 30,
+      "von": 1480,
+      "bis": 2880,
+      "beleg": {
+       "quelle": "L6",
+       "satz": "Keil leuchtet ab 1,0 s plus 0,12 s je Stufe nach hinten 1,4 s lang (Replay)."
+      }
+     },
+     {
+      "id": "keil_8",
+      "art": "kegel",
+      "mechanik": "Pizza",
+      "ort": "faecher_boss",
+      "richtung": -258,
+      "von": 1480,
+      "bis": 2880,
+      "beleg": {
+       "quelle": "L6",
+       "satz": "Keil leuchtet ab 1,0 s plus 0,12 s je Stufe nach hinten 1,4 s lang (Replay)."
+      }
+     },
+     {
+      "id": "keil_9",
+      "art": "kegel",
+      "mechanik": "Pizza",
+      "ort": "faecher_boss",
+      "richtung": 66,
+      "von": 1600,
+      "bis": 3000,
+      "beleg": {
+       "quelle": "L6",
+       "satz": "Keil leuchtet ab 1,0 s plus 0,12 s je Stufe nach hinten 1,4 s lang (Replay)."
+      }
+     },
+     {
+      "id": "ziel_vorn",
+      "art": "ziel",
+      "ort": "faecher_vorn",
+      "von": 1500,
+      "bis": 2950,
+      "beispiel": true,
+      "nur_in": [
+       "vorn"
+      ]
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "farbe": "rot",
+      "legende": "Getroffen",
+      "mechanik": "Pizza",
+      "an": "du_hinten",
+      "von": 3000,
+      "beispiel": true,
+      "nur_in": [
+       "hinten"
+      ]
+     },
+     {
+      "id": "stoss",
+      "art": "pfeil",
+      "bewegung": "stoss",
+      "mechanik": "Pizza",
+      "ort": "faecher_hinten",
+      "nach": "faecher_gestossen",
+      "von": 3000,
+      "nur_in": [
+       "hinten"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "laedt",
+      "t": 0,
+      "ansage": "Fächer lädt",
+      "text": "Merk dir: Vorn schlägt der Fächer zuerst zu, hinten zuletzt.",
+      "befehl": "Bleib hinter Deimos, bis vorn getroffen ist."
+     },
+     {
+      "id": "vorn",
+      "t": 1500,
+      "ansage": "Nach vorn ausweichen",
+      "text": "Weich durch Deimos nach vorn aus, sobald vorn getroffen ist.",
+      "nur_in": [
+       "vorn"
+      ],
+      "befehl": "Weich durch Deimos nach vorn aus.",
+      "bild": 2600
+     },
+     {
+      "id": "hinten",
+      "t": 1500,
+      "ansage": "Nach hinten ausweichen",
+      "text": "Merk dir: Hinten trifft dich der Fächer zuletzt.",
+      "nur_in": [
+       "hinten"
+      ],
+      "befehl": "Weich nach vorn aus, sobald vorn getroffen ist.",
+      "bild": 2950
+     },
+     {
+      "id": "vorbei",
+      "t": 3200,
+      "ansage": "Fächer vorbei",
+      "text": "Geh zurück an deinen Platz und mach weiter Schaden.",
+      "befehl": "Greif Deimos wieder an.",
+      "nur_in": [
+       "vorn"
+      ]
+     },
+     {
+      "id": "weggestossen",
+      "t": 3000,
+      "ansage": "Weggestoßen",
+      "text": "Merk dir: Der Keil wirft dich weit weg, manchmal über den Rand.",
+      "bild": 4000,
+      "nur_in": [
+       "hinten"
+      ],
+      "befehl": "Weich nach vorn aus."
+     }
+    ],
+    "varianten": [
+     {
+      "id": "vorn",
+      "art": "richtig",
+      "name": "Nach vorn"
+     },
+     {
+      "id": "hinten",
+      "art": "falsch",
+      "name": "Nach hinten"
+     }
+    ]
+   }
+  },
+  {
+   "id": "kuppel",
+   "name": "Mind Crush: in die Kuppel",
+   "karten": [
+    "Mind Crush"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": {
+      "variante": "drin"
+     },
+     "heiler": {
+      "variante": "drin"
+     },
+     "tank": {
+      "variante": "drin"
+     }
+    },
+    "schritte": [
+     "anfang",
+     "thief",
+     "oel",
+     "gambler_unten"
+    ]
+   },
+   "szene": {
+    "dauer": 7000,
+    "ausschnitt": [
+     -8715,
+     2735,
+     -8115,
+     3335
+    ],
+    "zeitachse": {
+     "start": 54215
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "deimos",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kuppel_boss"
+       }
+      ],
+      "anzeige": [{"art": "laden", "von": 0, "bis": 5000, "legende": "Mind Crush"}]
+     },
+     {
+      "id": "saul",
+      "art": "verbuendet",
+      "text": "Saul",
+      "legende": "Saul: schützen",
+      "quelle": "L6",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kuppel"
+       }
+      ],
+      "silhouette": "saul"
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L6",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kuppel_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kuppel_du"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L6",
+      "zeige_weg": true,
+      "nur_in": [
+       "drin"
+      ]
+     },
+     {
+      "id": "du_draussen",
+      "art": "du",
+      "text": "Du",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kuppel_draussen"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L6",
+      "zeige_weg": true,
+      "nur_in": [
+       "draussen"
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "kuppel",
+      "art": "kreis",
+      "mechanik": "Mind Crush",
+      "ort": "kuppel",
+      "von": 0,
+      "bis": 5000,
+      "beleg": {
+       "quelle": "L6",
+       "satz": "Treffer 4,7 bis 5,0 s nach Cast-Beginn (10 eigene Logs)."
+      },
+      "legende": "Kuppel"
+     },
+     {
+      "id": "schlag",
+      "art": "ring",
+      "boden": "warnung",
+      "farbe": "rot",
+      "mechanik": "Mind Crush",
+      "ort": "kuppel",
+      "r_innen": 180,
+      "r": 1100,
+      "von": 4700,
+      "bis": 5000,
+      "legende": "Trifft alle außerhalb der Kuppel",
+      "beleg": {
+       "quelle": "L6",
+       "satz": "Alle 162 Getroffenen standen mindestens 169 von der Kuppelmitte."
+      }
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "farbe": "rot",
+      "legende": "Getroffen",
+      "mechanik": "Mind Crush",
+      "an": "du_draussen",
+      "von": 5000,
+      "beispiel": true,
+      "nur_in": [
+       "draussen"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "laedt",
+      "t": 0,
+      "ansage": "Mind Crush lädt",
+      "text": "Geh in Sauls Kuppel, solange der Balken lädt.",
+      "nur_in": [
+       "drin"
+      ],
+      "befehl": "Geh in Sauls Kuppel."
+     },
+     {
+      "id": "bleiben",
+      "t": 2500,
+      "ansage": "Drin bleiben",
+      "text": "Bleib in der Kuppel, bis er zuschlägt.",
+      "nur_in": [
+       "drin"
+      ],
+      "befehl": "Bleib in der Kuppel.",
+      "bild": 4800
+     },
+     {
+      "id": "vorbei",
+      "t": 5200,
+      "ansage": "Mind Crush vorbei",
+      "text": "Mach weiter Schaden auf Deimos.",
+      "nur_in": [
+       "drin"
+      ],
+      "befehl": "Greif Deimos wieder an."
+     },
+     {
+      "id": "draussen",
+      "t": 0,
+      "ansage": "Draußen stehen",
+      "text": "Merk dir: Außerhalb der Kuppel trifft dich Mind Crush.",
+      "nur_in": [
+       "draussen"
+      ],
+      "befehl": "Lauf sofort in die Kuppel.",
+      "bild": 4800
+     },
+     {
+      "id": "getroffen",
+      "t": 5000,
+      "ansage": "Getroffen",
+      "text": "Merk dir: Danach verlierst du zehn Sekunden lang Leben.",
+      "nur_in": [
+       "draussen"
+      ],
+      "befehl": "Geh beim nächsten Mal in die Kuppel."
+     }
+    ],
+    "varianten": [
+     {
+      "id": "drin",
+      "art": "richtig",
+      "name": "In der Kuppel"
+     },
+     {
+      "id": "draussen",
+      "art": "falsch",
+      "name": "Draußen ohne Block"
+     }
+    ]
+   }
+  },
+  {
+   "id": "pride",
+   "name": "Pride aufhalten",
+   "karten": [
+    "pride"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "handkiter": null
+    },
+    "schritte": [
+     "vorlauf",
+     "gambler_unten"
+    ]
+   },
+   "szene": {
+    "dauer": 21800,
+    "zeitachse": {
+     "start": 4100
+    },
+    "akteure": [
+     {
+      "id": "saul",
+      "art": "verbuendet",
+      "text": "Saul",
+      "legende": "Saul: schützen",
+      "quelle": "L6",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kuppel"
+       }
+      ],
+      "silhouette": "saul"
+     },
+     {
+      "id": "pride",
+      "art": "add",
+      "text": "Pride",
+      "legende": "Pride",
+      "silhouette": "pride",
+      "beispiel": true,
+      "quelle": "L6",
+      "bis": 18000,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "pride_1"
+       },
+       {
+        "t": 4100,
+        "ort": "pride_2"
+       },
+       {
+        "t": 8100,
+        "ort": "pride_3"
+       },
+       {
+        "t": 12100,
+        "ort": "pride_4"
+       },
+       {
+        "t": 16100,
+        "ort": "pride_5"
+       }
+      ],
+      "nur_in": [
+       "richtig"
+      ]
+     },
+     {
+      "id": "greed",
+      "art": "add",
+      "text": "Greed",
+      "legende": "Greed",
+      "silhouette": "pride",
+      "beispiel": true,
+      "quelle": "L6",
+      "bis": 18900,
+      "weg": [
+       {
+        "t": 4900,
+        "ort": "pride_greed_1"
+       },
+       {
+        "t": 7900,
+        "ort": "pride_greed_2"
+       },
+       {
+        "t": 11900,
+        "ort": "pride_greed_3"
+       },
+       {
+        "t": 15900,
+        "ort": "pride_greed_4"
+       },
+       {
+        "t": 18800,
+        "ort": "pride_greed_5"
+       }
+      ]
+     },
+     {
+      "id": "pride_f",
+      "art": "add",
+      "text": "Pride",
+      "legende": "Pride",
+      "silhouette": "pride",
+      "beispiel": true,
+      "quelle": "L6",
+      "nur_in": [
+       "falsch"
+      ],
+      "bis": 21000,
+      "weg": [
+       {
+        "t": 2200,
+        "ort": "pride_f_1"
+       },
+       {
+        "t": 6200,
+        "ort": "pride_f_2"
+       },
+       {
+        "t": 16900,
+        "ort": "pride_f_3"
+       },
+       {
+        "t": 18200,
+        "ort": "pride_f_4"
+       },
+       {
+        "t": 20200,
+        "ort": "pride_f_5"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "text": "Gruppe",
+      "beispiel": true,
+      "quelle": "L6",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "pride_gruppe"
+       }
+      ],
+      "nur_in": [
+       "richtig"
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L6",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "pride_du_1"
+       },
+       {
+        "t": 2000,
+        "ort": "pride_du_2"
+       },
+       {
+        "t": 4000,
+        "ort": "pride_du_3"
+       },
+       {
+        "t": 6000,
+        "ort": "pride_du_4"
+       },
+       {
+        "t": 12000,
+        "ort": "pride_du_5"
+       },
+       {
+        "t": 14000,
+        "ort": "pride_du_6"
+       }
+      ],
+      "nur_in": [
+       "richtig"
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "ziel_pride",
+      "art": "ziel",
+      "an": "pride",
+      "von": 0,
+      "bis": 6000,
+      "nur_in": [
+       "richtig"
+      ]
+     },
+     {
+      "id": "pride_tot",
+      "art": "marke",
+      "symbol": "erledigt",
+      "legende": "Erledigt",
+      "an": "pride",
+      "von": 16200,
+      "beispiel": true,
+      "nur_in": [
+       "richtig"
+      ],
+      "beleg": {
+       "quelle": "L6",
+       "satz": "Replay LP: Pride fällt bei 20,3 s, 286 vor Saul."
+      }
+     },
+     {
+      "id": "greed_explosion",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Greed explodiert",
+      "an": "saul",
+      "von": 18800,
+      "bis": 20200,
+      "nur_in": [
+       "falsch"
+      ],
+      "beleg": {
+       "quelle": "Q10",
+       "satz": "Wiki: Greed macht an Saul wenig Schaden, Pride viel."
+      }
+     },
+     {
+      "id": "explosion",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Pride explodiert",
+      "an": "saul",
+      "von": 20200,
+      "nur_in": [
+       "falsch"
+      ],
+      "beleg": {
+       "quelle": "Q12",
+       "satz": "Wiki: Pride explodiert an Saul, 25 % Leben für alle nahe."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "kommt",
+      "t": 0,
+      "ansage": "Pride kommt vom Rand",
+      "text": "Merk dir: Pride läuft langsam vom Rand zu Saul.",
+      "bild": 5000,
+      "befehl": "Lauf Pride entgegen."
+     },
+     {
+      "id": "bremsen",
+      "t": 6000,
+      "ansage": "Pride bremsen",
+      "text": "Verlangsame Pride ohne Furcht und mach Schaden, bis er fällt.",
+      "bild": 9000,
+      "befehl": "Verlangsame Pride und greif ihn an.",
+      "nur_in": [
+       "richtig"
+      ]
+     },
+     {
+      "id": "ungebremst",
+      "t": 6000,
+      "bild": 18850,
+      "ansage": "Niemand bremst sie",
+      "nur_in": [
+       "falsch"
+      ],
+      "text": "Merk dir: Ohne Gegenwehr laufen Pride und Greed bis zu Saul.",
+      "befehl": "Lauf Pride entgegen."
+     },
+     {
+      "id": "tot",
+      "t": 16200,
+      "ansage": "Pride fällt",
+      "text": "Merk dir: Er hat Saul nicht erreicht.",
+      "bild": 17000,
+      "befehl": "Halt Ausschau nach dem nächsten Pride.",
+      "nur_in": [
+       "richtig"
+      ]
+     },
+     {
+      "id": "erreicht",
+      "t": 20200,
+      "bild": 20500,
+      "ansage": "Pride erreicht Saul",
+      "nur_in": [
+       "falsch"
+      ],
+      "text": "Lass Pride nie zu Saul, sonst verliert Saul ein Viertel Leben.",
+      "befehl": "Halt jeden Pride vor Saul auf."
+     }
+    ],
+    "varianten": [
+     {
+      "id": "richtig",
+      "art": "richtig",
+      "name": "Pride aufhalten"
+     },
+     {
+      "id": "falsch",
+      "art": "falsch",
+      "name": "Pride erreicht Saul"
+     }
+    ]
+   }
+  },
+  {
+   "id": "haende",
+   "name": "Hände stapeln",
+   "karten": [
+    "haende"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "handkiter": null
+    },
+    "schritte": [
+     "anfang",
+     "thief",
+     "oel",
+     "gambler_oben",
+     "gambler_unten",
+     "drunkard"
+    ]
+   },
+   "szene": {
+    "dauer": 9500,
+    "ausschnitt": [
+     -8900,
+     2600,
+     -7200,
+     4300
+    ],
+    "zeitachse": {
+     "start": 58275
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "deimos",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "haende_boss"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L6",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "haende_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "haende_kiter_1"
+       },
+       {
+        "t": 6300,
+        "ort": "haende_kiter_1"
+       },
+       {
+        "t": 7300,
+        "ort": "haende_kiter_2"
+       },
+       {
+        "t": 9000,
+        "ort": "haende_kiter_3"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "Q6",
+      "zeige_weg": true,
+      "anzeige": [
+       {
+        "art": "stapel",
+        "von": 2000,
+        "bis": 7000,
+        "start": 1,
+        "schritt": 1,
+        "takt": 1000,
+        "maximum": 5,
+        "legende": "Hände unter dir",
+        "beleg": {
+         "quelle": "L6",
+         "satz": "Replay: alle 10 s fünf Hände, eine je Sekunde (40 von 40)."
+        }
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "hand_1",
+      "art": "kreis",
+      "mechanik": "haende",
+      "ort": "haende_kiter_1",
+      "von": 2000,
+      "effekt": "kern"
+     },
+     {
+      "id": "hand_2",
+      "art": "kreis",
+      "mechanik": "haende",
+      "ort": "haende_kiter_1",
+      "von": 3000,
+      "effekt": "kern"
+     },
+     {
+      "id": "hand_3",
+      "art": "kreis",
+      "mechanik": "haende",
+      "ort": "haende_kiter_1",
+      "von": 4000,
+      "effekt": "kern"
+     },
+     {
+      "id": "hand_4",
+      "art": "kreis",
+      "mechanik": "haende",
+      "ort": "haende_kiter_1",
+      "von": 5000,
+      "effekt": "kern"
+     },
+     {
+      "id": "hand_5",
+      "art": "kreis",
+      "mechanik": "haende",
+      "ort": "haende_kiter_1",
+      "von": 6000,
+      "effekt": "kern"
+     },
+     {
+      "id": "ziel_weiter",
+      "art": "ziel",
+      "ort": "haende_kiter_3",
+      "von": 7500
+     }
+    ],
+    "schritte": [
+     {
+      "id": "aussen",
+      "t": 0,
+      "ansage": "Ganz außen stehen",
+      "text": "Stell dich als Handkiter ganz außen an den Rand.",
+      "befehl": "Stell dich ganz außen an den Rand."
+     },
+     {
+      "id": "stapeln",
+      "t": 2000,
+      "ansage": "Hände stapeln",
+      "text": "Bleib stehen, bis fünf Hände unter dir liegen.",
+      "befehl": "Bleib stehen, bis fünf Hände liegen."
+     },
+     {
+      "id": "weiter",
+      "t": 7500,
+      "ansage": "Weiter am Rand",
+      "text": "Geh ein Stück am Rand weiter, in zehn Sekunden kommen neue.",
+      "befehl": "Geh ein Stück am Rand weiter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "oel",
+   "name": "Öl-Warnkreis verlassen",
+   "karten": [
+    "Oil T.",
+    "Oil"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "oelkiter": {
+      "variante": "raus"
+     }
+    },
+    "schritte": [
+     "oel",
+     "gambler_unten",
+     "drunkard"
+    ]
+   },
+   "szene": {
+    "dauer": 6000,
+    "ausschnitt": [
+     -8800,
+     2250,
+     -7800,
+     3250
+    ],
+    "zeitachse": {
+     "start": 104513
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "deimos",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "oel_boss_1"
+       },
+       {
+        "t": 5000,
+        "ort": "oel_boss_1"
+       },
+       {
+        "t": 6000,
+        "ort": "oel_boss_2"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L6"
+     },
+     {
+      "id": "tank",
+      "art": "spieler",
+      "text": "Tank",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "oel_tank_1"
+       },
+       {
+        "t": 4000,
+        "ort": "oel_tank_2"
+       },
+       {
+        "t": 5000,
+        "ort": "oel_tank_3"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L6"
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L6",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "oel_gruppe_1"
+       },
+       {
+        "t": 2000,
+        "ort": "oel_gruppe_2"
+       },
+       {
+        "t": 4000,
+        "ort": "oel_gruppe_3"
+       },
+       {
+        "t": 6000,
+        "ort": "oel_gruppe_4"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "oel_kiter_1"
+       },
+       {
+        "t": 1500,
+        "ort": "oel_kiter_1"
+       },
+       {
+        "t": 2900,
+        "ort": "oel_kiter_2"
+       },
+       {
+        "t": 4500,
+        "ort": "oel_kiter_3"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L6",
+      "zeige_weg": true,
+      "nur_in": [
+       "raus"
+      ]
+     },
+     {
+      "id": "du_drin",
+      "art": "du",
+      "text": "Du",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "oel_kiter_1"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L6",
+      "zeige_weg": true,
+      "nur_in": [
+       "drin"
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "warnung",
+      "art": "kreis",
+      "mechanik": "Oil T.",
+      "ort": "oel_oel",
+      "von": 0,
+      "bis": 3000,
+      "beleg": {
+       "quelle": "L6",
+       "satz": "Warnkreis 3,0 s, dann liegt dort Öl (Replay)."
+      }
+     },
+     {
+      "id": "oel",
+      "art": "bodenfeld",
+      "mechanik": "Oil",
+      "ort": "oel_oel",
+      "von": 3000
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "farbe": "rot",
+      "legende": "Getroffen",
+      "mechanik": "Oil",
+      "an": "du_drin",
+      "von": 3000,
+      "beispiel": true,
+      "nur_in": [
+       "drin"
+      ]
+     },
+     {
+      "id": "ziel_raus",
+      "art": "ziel",
+      "ort": "oel_kiter_2",
+      "von": 0,
+      "bis": 3000,
+      "beispiel": true,
+      "nur_in": [
+       "raus"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "warnung",
+      "t": 0,
+      "ansage": "Öl-Warnung unter dir",
+      "text": "Geh sofort aus dem Warnkreis, weg von der Gruppe.",
+      "nur_in": [
+       "raus"
+      ],
+      "befehl": "Lauf aus dem Warnkreis."
+     },
+     {
+      "id": "liegt",
+      "t": 3000,
+      "ansage": "Öl liegt",
+      "text": "Geh danach zurück an Deimos, in fünfzehn Sekunden kommt neues Öl.",
+      "nur_in": [
+       "raus"
+      ],
+      "befehl": "Geh danach zurück an Deimos."
+     },
+     {
+      "id": "bleiben",
+      "t": 0,
+      "ansage": "Im Warnkreis bleiben",
+      "text": "Merk dir: Wer im Warnkreis bleibt, steht gleich im Öl.",
+      "nur_in": [
+       "drin"
+      ],
+      "befehl": "Lauf sofort aus dem Warnkreis."
+     },
+     {
+      "id": "im_oel",
+      "t": 3000,
+      "ansage": "Im Öl",
+      "text": "Merk dir: Das Öl trifft dich, solange du darin stehst.",
+      "nur_in": [
+       "drin"
+      ],
+      "befehl": "Lauf sofort aus dem Öl."
+     }
+    ],
+    "varianten": [
+     {
+      "id": "raus",
+      "art": "richtig",
+      "name": "Sofort raus"
+     },
+     {
+      "id": "drin",
+      "art": "falsch",
+      "name": "Stehen bleiben"
+     }
+    ]
+   }
+  },
+  {
+   "id": "riss",
+   "name": "Riss schließen",
+   "karten": [
+    "Tear"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null
+    },
+    "schritte": [
+     "thief",
+     "oel",
+     "gambler_unten"
+    ]
+   },
+   "szene": {
+    "dauer": 4000,
+    "zeitachse": {
+     "start": 113632
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "deimos",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "riss_boss"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L6",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "riss_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "riss_spieler_2"
+       },
+       {
+        "t": 1500,
+        "ort": "riss_spieler_3"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L6",
+      "zeige_weg": true
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "riss",
+      "art": "marke",
+      "symbol": "portal",
+      "mechanik": "Tear",
+      "legende": "Riss",
+      "ort": "riss_riss",
+      "von": 0,
+      "bis": 1450,
+      "beispiel": true
+     },
+     {
+      "id": "ziel_riss",
+      "art": "ziel",
+      "ort": "riss_riss",
+      "von": 0,
+      "bis": 1500,
+      "beispiel": true
+     },
+     {
+      "id": "riss_zu",
+      "art": "marke",
+      "symbol": "erledigt",
+      "legende": "Erledigt",
+      "mechanik": "Tear",
+      "ort": "riss_riss",
+      "von": 1500,
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "offen",
+      "t": 0,
+      "ansage": "Riss offen",
+      "text": "Lauf ohne Sperre zum Riss, er wirft immer wieder Geschosse.",
+      "befehl": "Lauf zum Riss."
+     },
+     {
+      "id": "zu",
+      "t": 1500,
+      "ansage": "Riss geschlossen",
+      "text": "Merk dir: Danach kannst du eine Minute lang keinen Riss schließen.",
+      "befehl": "Lass den nächsten Riss andere schließen."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hochgruppe",
+   "name": "Hoch-Gruppe und Thief",
+   "karten": [
+    "Green.D",
+    "Thief CC"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": {
+      "variante": "hoch"
+     },
+     "heiler": {
+      "variante": "hoch"
+     },
+     "tank": {
+      "variante": "unten"
+     },
+     "handkiter": {
+      "variante": "unten"
+     }
+    },
+    "schritte": [
+     "vorlauf",
+     "thief",
+     "gambler_oben",
+     "drunkard"
+    ]
+   },
+   "szene": {
+    "dauer": 15500,
+    "ausschnitt": [
+     -9000,
+     2100,
+     -7600,
+     3500
+    ],
+    "zeitachse": {
+     "start": 72679,
+     "spruenge": [
+      {
+       "bei": 11000,
+       "ms": 7000
+      }
+     ]
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "deimos",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "hochgruppe_boss_1"
+       },
+       {
+        "t": 3000,
+        "ort": "hochgruppe_boss_2"
+       },
+       {
+        "t": 11500,
+        "ort": "hochgruppe_boss_2"
+       },
+       {
+        "t": 14000,
+        "ort": "hochgruppe_boss_3",
+        "art": "sprung"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L6"
+     },
+     {
+      "id": "saul",
+      "art": "verbuendet",
+      "text": "Saul",
+      "legende": "Saul: schützen",
+      "quelle": "L6",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kuppel"
+       }
+      ],
+      "silhouette": "saul"
+     },
+     {
+      "id": "thief",
+      "art": "add",
+      "text": "Thief",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "hochgruppe_thief"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L6",
+      "von": 6600,
+      "breakbar": {
+       "von": 8500,
+       "bis": 9700,
+       "beleg": {
+        "quelle": "L6",
+        "satz": "Beispiel-Log: Breakbar ab 81,2 s, gebrochen bei 82,4 s (Median 1,2 s)."
+       }
+      },
+      "legende": "Thief",
+      "silhouette": "humanoid"
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L6",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "hochgruppe_traeger_1"
+       },
+       {
+        "t": 4000,
+        "ort": "hochgruppe_traeger_2"
+       },
+       {
+        "t": 5000,
+        "ort": "hochgruppe_traeger_2"
+       },
+       {
+        "t": 7400,
+        "ort": "hochgruppe_landung",
+        "art": "sprung"
+       },
+       {
+        "t": 11700,
+        "ort": "hochgruppe_landung"
+       },
+       {
+        "t": 14000,
+        "ort": "hochgruppe_zurueck",
+        "art": "sprung"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "hochgruppe_hoch"
+       },
+       {
+        "t": 5000,
+        "ort": "hochgruppe_hoch"
+       },
+       {
+        "t": 7400,
+        "ort": "hochgruppe_landung",
+        "art": "sprung"
+       },
+       {
+        "t": 11700,
+        "ort": "hochgruppe_landung"
+       },
+       {
+        "t": 14000,
+        "ort": "hochgruppe_zurueck",
+        "art": "sprung"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L6",
+      "zeige_weg": true,
+      "nur_in": [
+       "hoch"
+      ]
+     },
+     {
+      "id": "du_unten",
+      "art": "du",
+      "text": "Du",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "hochgruppe_tank_2"
+       },
+       {
+        "t": 3000,
+        "ort": "hochgruppe_tank_2"
+       },
+       {
+        "t": 6000,
+        "ort": "hochgruppe_tank_3"
+       },
+       {
+        "t": 9000,
+        "ort": "hochgruppe_tank_4"
+       },
+       {
+        "t": 11001,
+        "ort": "hochgruppe_tank_5"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L6",
+      "zeige_weg": true,
+      "nur_in": [
+       "unten"
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "portal",
+      "art": "kreis",
+      "mechanik": "Green.D",
+      "an": "gruppe",
+      "von": 0,
+      "bis": 5000,
+      "beleg": {
+       "quelle": "L6",
+       "satz": "Teleport 4,98 bis 5,02 s nach dem Portalkreis (55 Fälle)."
+      },
+      "legende": "Portalkreis"
+     },
+     {
+      "id": "thief_gebrochen",
+      "art": "marke",
+      "symbol": "gebrochen",
+      "legende": "Breakbar gebrochen",
+      "mechanik": "Thief CC",
+      "an": "thief",
+      "von": 9700,
+      "beispiel": true,
+      "nur_in": [
+       "hoch"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "kreis",
+      "t": 0,
+      "ansage": "Ab in den Portalkreis",
+      "text": "Stell dich zur Hoch-Gruppe in den Portalkreis.",
+      "nur_in": [
+       "hoch"
+      ],
+      "befehl": "Stell dich in den Portalkreis."
+     },
+     {
+      "id": "hoch",
+      "t": 5000,
+      "ansage": "Sprung nach oben",
+      "text": "Merk dir: Nach fünf Sekunden landet ihr in der Dämonischen Ebene.",
+      "nur_in": [
+       "hoch"
+      ],
+      "befehl": "Bleib im Portalkreis stehen.",
+      "bild": 7600
+     },
+     {
+      "id": "thief",
+      "t": 8200,
+      "ansage": "Thiefs Breakbar",
+      "text": "Brich Thiefs Breakbar, aber setz nicht alles auf einmal ein.",
+      "nur_in": [
+       "hoch"
+      ],
+      "befehl": "Brich Thiefs Breakbar.",
+      "bild": 9000
+     },
+     {
+      "id": "zurueck",
+      "t": 9700,
+      "ansage": "Zurück zur Kuppel",
+      "text": "Merk dir: Danach bringt euch das Spiel zurück zur Kuppel.",
+      "nur_in": [
+       "hoch"
+      ],
+      "befehl": "Mach an der Kuppel weiter.",
+      "bild": 14500
+     },
+     {
+      "id": "draussen",
+      "t": 0,
+      "ansage": "Bleib draußen",
+      "text": "Bleib aus dem Portalkreis und halt Deimos fest.",
+      "nur_in": [
+       "unten"
+      ],
+      "befehl": "Bleib außerhalb des Portalkreises.",
+      "bild": 4500
+     },
+     {
+      "id": "oben",
+      "t": 5000,
+      "ansage": "Hoch-Gruppe ist oben",
+      "text": "Zieh als Tank Deimos weiter, bis die Hoch-Gruppe zurück ist.",
+      "nur_in": [
+       "unten"
+      ],
+      "befehl": "Zieh Deimos als Tank weiter."
+     },
+     {
+      "id": "wieder_da",
+      "t": 11700,
+      "ansage": "Hoch-Gruppe zurück",
+      "text": "Merk dir: Die Hoch-Gruppe landet wieder an der Kuppel.",
+      "nur_in": [
+       "unten"
+      ],
+      "befehl": "Mach mit der ganzen Gruppe weiter.",
+      "bild": 14500
+     }
+    ],
+    "varianten": [
+     {
+      "id": "hoch",
+      "art": "wahl",
+      "name": "Hoch-Gruppe"
+     },
+     {
+      "id": "unten",
+      "art": "wahl",
+      "name": "Unten bleiben"
+     }
+    ]
+   }
+  }
+ ],
+ "ohne_szene": [
+  {
+   "karte": "hammer",
+   "grund": "Das Hammer-Dreieck liegt in der Dämonischen Ebene; seine Ecken sind nicht gemessen."
+  },
+  {
+   "karte": "10% Smash",
+   "grund": "Form und Richtung der Handschläge bei 10 % sind nicht gemessen, die Ebene hat keine belegte Form."
+  },
+  {
+   "karte": "TP CC",
+   "grund": "Drunkard steht in der Dämonischen Ebene; ihre Form ist nicht gemessen, eine Teilkarte wäre geraten."
+  }
+ ]
+}

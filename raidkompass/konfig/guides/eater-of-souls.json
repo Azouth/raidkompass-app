@@ -1,0 +1,3274 @@
+{
+ "stand": 8,
+ "slug": "eater-of-souls",
+ "trigger_ids": [
+  19536
+ ],
+ "nr": 3,
+ "sicherheit": "entwurf",
+ "pruefung": {
+  "mess": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "sicht": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "fakten": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  }
+ },
+ "einleitung": "Du kämpfst gegen den Eater, der sich ständig heilt.",
+ "spielbuild": {
+  "build": 210914,
+  "datum": "2026-12-07",
+  "quelle": "Q7",
+  "hinweis": "Orte aus 2 eigenen Logs (Spielstand 197490); das Top-Log lag zu 60 % außerhalb der Karte und fiel aus der Messung."
+ },
+ "quellen": {
+  "Q1": {
+   "titel": "Snow Crows: Statues of Grenth",
+   "url": "https://snowcrows.com/guides/raids/hall-of-chains/statues-of-grenth",
+   "datum": "2023-08-24",
+   "abruf": "2026-12-13"
+  },
+  "Q2": {
+   "titel": "Hardstuck: Statues of Grenth",
+   "url": "https://hardstuck.gg/gw2/guides/w5-hall-of-chains/statues-of-grenth/",
+   "abruf": "2026-12-13"
+  },
+  "Q3": {
+   "titel": "GuildJen: Hall of Chains (Wing 5) Raid Guide",
+   "url": "https://guildjen.com/hall-of-chains-wing-5-raid-guide/",
+   "datum": "2025-08-24",
+   "abruf": "2026-12-13"
+  },
+  "Q4": {
+   "titel": "Elite Insights: StatueOfDeath.cs (Radien, Kotze)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidWings/W5/Bosses/StatueOfDeath.cs",
+   "abruf": "2026-12-12"
+  },
+  "Q5": {
+   "titel": "Elite Insights: Kartenbild Statue of Death (Dominos)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/ParserHelpers/Images/LogImages.cs",
+   "abruf": "2026-12-13"
+  },
+  "Q6": {
+   "titel": "Guild Wars 2 Wiki: Hall of Chains, Statue of Death",
+   "url": "https://wiki.guildwars2.com/wiki/Hall_of_Chains",
+   "abruf": "2026-12-18"
+  },
+  "Q7": {
+   "titel": "dps.report: Top-Log 2:07, 10 Lichtkugeln in zwei Schüben",
+   "url": "https://dps.report (Log ohne Link)",
+   "datum": "2026-12-07",
+   "abruf": "2026-12-12"
+  },
+  "Q8": {
+   "titel": "Wingman: Kampfzeiten (Median und Bestzeit)",
+   "url": "https://gw2wingman.nevermindcreations.de/",
+   "abruf": "2026-12-12"
+  },
+  "Q9": {
+   "titel": "Tenth Tenet: Statues of Limitation Achievement (Video)",
+   "url": "https://www.youtube.com/watch?v=k_oBb08eYqs",
+   "datum": "2026-07-15",
+   "abruf": "2026-12-13"
+  },
+  "Q10": {
+   "titel": "Silhouette Gaming: Wing 5 erklärt, Eater ab 9:17 (Video)",
+   "url": "https://www.youtube.com/watch?v=ktYU6ljhnyc",
+   "datum": "2025-10-24",
+   "abruf": "2026-12-13"
+  },
+  "L1": {
+   "titel": "Messung Eater of Souls: 2 eigene Logs, Median je Zeitdrittel",
+   "log": "guide-messung/eater-of-souls.json",
+   "modus": "normal",
+   "abruf": "2026-12-13"
+  },
+  "L2": {
+   "titel": "Eigene Logs: 2 Kämpfe (1 Kill), Greens gezählt",
+   "log": "logs/arena-messung/eigene/eater-of-souls (2 EI-Auswertungen, Kopie)",
+   "modus": "normal",
+   "abruf": "2026-12-13"
+  },
+  "L3": {
+   "titel": "Messung Szenen: 2 Replays und 2 eigene Logs",
+   "log": "guide-messung/eater-of-souls-szenen.json",
+   "modus": "normal",
+   "abruf": "2026-12-20"
+  }
+ },
+ "begriffe": [
+  {
+   "wort": "Domino",
+   "erklaerung": "Einer von vier Steinen am Boden mit je fünf Mulden. Einer davon leuchtet; dorthin werft ihr die Lichtkugeln."
+  },
+  {
+   "wort": "Spinne",
+   "erklaerung": "Twisted Spirit: ein leuchtender Gegner. Beim Tod lässt er fünf Lichtkugeln fallen."
+  },
+  {
+   "wort": "Lichtkugel",
+   "erklaerung": "Eine kleine Kugel am Boden, die die Spinne beim Tod fallen lässt. Wer sie aufhebt, hat 10 Sekunden, sie mit der Sonderaktion auf den Domino zu werfen."
+  },
+  {
+   "wort": "Green",
+   "erklaerung": "Ein grüner Kreis am Boden, der sich von innen füllt. Wer hineingeht, schwebt als Geist nach oben und sammelt Seelenkugeln. Nimmt ihn keiner, läuft eine Welle los."
+  },
+  {
+   "wort": "Seelenkugel",
+   "erklaerung": "Eine leuchtende Kugel, die über der Plattform in der Luft schwebt. Nur Geister kommen an sie heran. 20 davon zünden die sechs Fackeln."
+  },
+  {
+   "wort": "Opfer",
+   "erklaerung": "Ein Spieler, der als Geist absichtlich in den Eater fliegt, um seinen Sog sofort zu beenden."
+  },
+  {
+   "wort": "Sonderaktion",
+   "erklaerung": "Eine eigene Taste für Aktionen des Kampfs, hier das Werfen der Lichtkugel. Sie darf nicht doppelt belegt sein."
+  },
+  {
+   "wort": "Zähigkeit",
+   "erklaerung": "Ein Wert der Ausrüstung. Der Eater greift immer den Spieler mit der höchsten Zähigkeit an, das ist der Tank."
+  },
+  {
+   "wort": "Kotze",
+   "erklaerung": "Ein Fächer vor dem Eater bis fast zum Rand, auf einen Spieler außer dem Tank. Danach bleibt eine grüne Pfütze. Stellt den Eater zwischen Domino und Gruppe."
+  },
+  {
+   "wort": "Welle",
+   "erklaerung": "Ein Ring, der vom Green aus über den Boden nach außen läuft. Spring darüber, wenn er dich erreicht."
+  },
+  {
+   "wort": "Sog",
+   "erklaerung": "Nach einem Green zieht der Eater alle Geister langsam zu sich. Wer ihn erreicht, liegt am Boden: flieg dagegen an."
+  },
+  {
+   "wort": "Gruppe beim Eater",
+   "erklaerung": "Alle außer Sammlern und Opfer, dicht beisammen beim leuchtenden Domino."
+  },
+  {
+   "wort": "Fackeln",
+   "erklaerung": "Sechs Fackeln über dem Sandportal. Sind alle entzündet, heilt sich der Eater nicht mehr."
+  }
+ ],
+ "arena": {
+  "gelaende": {
+   "art": "prozedural",
+   "stil": "dunkelstein",
+               "umgebung": "abgrund"
+  },
+  "rechteck": [
+   1306,
+   -9381,
+   4720,
+   -5968
+  ],
+  "drehung": 0,
+  "r": 1540,
+  "r_quelle": "Q5",
+  "legende": "Norden ist oben. Vier Dominos stehen um die Mitte, unten links das Sandportal mit Fackeln. Wer zu weit nach außen geht, fällt.",
+  "formen": [
+   {
+    "art": "kreis",
+    "mitte": "mitte",
+    "r": 1540,
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "abgrund",
+    "quelle": "Q5",
+    "material": "stein"
+   },
+   {
+    "art": "rechteck",
+    "mitte": "domino_nordost",
+    "breite": 330,
+    "hoehe": 450,
+    "winkel": -25,
+    "ebene": "zonen",
+    "farbe": "weiss",
+    "quelle": "Q5",
+    "legende": "Domino",
+    "material": "stein",
+    "muster": "domino"
+   },
+   {
+    "art": "rechteck",
+    "mitte": "domino_west",
+    "breite": 450,
+    "hoehe": 330,
+    "winkel": -20,
+    "ebene": "zonen",
+    "farbe": "weiss",
+    "quelle": "Q5",
+    "legende": "Domino",
+    "material": "stein",
+    "muster": "domino",
+    "zustaende": [{"t": 26940, "art": "aktiv"}, {"t": 29630, "art": "aktiv", "mulden": 1}, {"t": 30830, "art": "aktiv", "mulden": 2}, {"t": 34200, "art": "aktiv", "mulden": 3}, {"t": 34540, "art": "aktiv", "mulden": 4}, {"t": 35230, "art": "aktiv", "mulden": 5}, {"t": 49430, "art": "normal"}, {"t": 136230, "art": "aktiv"}, {"t": 139500, "art": "aktiv", "mulden": 1}, {"t": 141660, "art": "aktiv", "mulden": 2}, {"t": 143030, "art": "aktiv", "mulden": 3}, {"t": 146630, "art": "aktiv", "mulden": 4}, {"t": 146910, "art": "aktiv", "mulden": 5}, {"t": 155060, "art": "normal"}]
+   },
+   {
+    "art": "rechteck",
+    "mitte": "domino_ost",
+    "breite": 450,
+    "hoehe": 330,
+    "winkel": -20,
+    "ebene": "zonen",
+    "farbe": "weiss",
+    "quelle": "Q5",
+    "legende": "Domino",
+    "material": "stein",
+    "muster": "domino",
+    "zustaende": [{"t": 58680, "art": "aktiv"}, {"t": 61630, "art": "aktiv", "mulden": 1}, {"t": 62750, "art": "aktiv", "mulden": 2}, {"t": 66310, "art": "aktiv", "mulden": 3}, {"t": 67020, "art": "aktiv", "mulden": 4}, {"t": 97860, "art": "aktiv", "mulden": 5}, {"t": 116260, "art": "normal"}, {"t": 176100, "art": "aktiv"}, {"t": 178700, "art": "aktiv", "mulden": 1}, {"t": 180470, "art": "aktiv", "mulden": 2}, {"t": 182150, "art": "aktiv", "mulden": 3}, {"t": 182550, "art": "aktiv", "mulden": 4}, {"t": 184780, "art": "aktiv", "mulden": 5}, {"t": 194390, "art": "normal"}]
+   },
+   {
+    "art": "rechteck",
+    "mitte": "domino_suedwest",
+    "breite": 330,
+    "hoehe": 450,
+    "winkel": -25,
+    "ebene": "zonen",
+    "farbe": "weiss",
+    "quelle": "Q5",
+    "legende": "Domino",
+    "material": "stein",
+    "muster": "domino"
+   }
+  ],
+  "orte": {
+   "mitte": {
+    "x": 3013,
+    "y": -7675,
+    "quelle": "Q5"
+   },
+   "domino_nordost": {
+    "x": 3503,
+    "y": -6838,
+    "quelle": "Q5"
+   },
+   "domino_west": {
+    "x": 2113,
+    "y": -7295,
+    "quelle": "Q5"
+   },
+   "domino_ost": {
+    "x": 3908,
+    "y": -8041,
+    "quelle": "Q5"
+   },
+   "domino_suedwest": {
+    "x": 2527,
+    "y": -8521,
+    "quelle": "Q5"
+   },
+   "sandportal": {
+    "x": 2195,
+    "y": -8955,
+    "quelle": "Q5"
+   },
+   "eater_start": {
+    "x": 2993,
+    "y": -7478,
+    "quelle": "L1",
+    "messung": "normal/eigen/boss_start/Eater of Souls"
+   },
+   "eater_eins": {
+    "x": 2728,
+    "y": -7108,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Zeit 1 von 3/boss/Eater of Souls"
+   },
+   "gruppe_eins": {
+    "x": 3174,
+    "y": -7668,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Zeit 1 von 3/gruppe"
+   },
+   "eater_zwei": {
+    "x": 3052,
+    "y": -7683,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Zeit 2 von 3/boss/Eater of Souls"
+   },
+   "gruppe_zwei": {
+    "x": 3118,
+    "y": -7569,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Zeit 2 von 3/gruppe"
+   },
+   "eater_drei": {
+    "x": 2298,
+    "y": -7776,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Zeit 3 von 3/boss/Eater of Souls"
+   },
+   "gruppe_drei": {
+    "x": 2900,
+    "y": -7858,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Zeit 3 von 3/gruppe"
+   },
+   "spinne": {
+    "winkel": 260,
+    "anteil": 0.65,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "green": {
+    "winkel": 300,
+    "anteil": 0.6,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "k_boss": {
+    "x": 3900,
+    "y": -8051,
+    "quelle": "L3",
+    "messung": "kotze/orte/k_boss"
+   },
+   "k_du_1": {
+    "x": 3804,
+    "y": -8197,
+    "quelle": "L3",
+    "messung": "kotze/orte/k_du_1"
+   },
+   "k_du_2": {
+    "x": 3823,
+    "y": -8198,
+    "quelle": "L3",
+    "messung": "kotze/orte/k_du_2"
+   },
+   "k_du_3": {
+    "x": 3932,
+    "y": -8154,
+    "quelle": "L3",
+    "messung": "kotze/orte/k_du_3"
+   },
+   "k_du_4": {
+    "x": 3947,
+    "y": -8047,
+    "quelle": "L3",
+    "messung": "kotze/orte/k_du_4"
+   },
+   "k_du_5": {
+    "x": 3857,
+    "y": -7943,
+    "quelle": "L3",
+    "messung": "kotze/orte/k_du_5"
+   },
+   "k_du_6": {
+    "x": 3758,
+    "y": -7878,
+    "quelle": "L3",
+    "messung": "kotze/orte/k_du_6"
+   },
+   "k_gruppe_1": {
+    "x": 3900,
+    "y": -8167,
+    "quelle": "L3",
+    "messung": "kotze/orte/k_gruppe_1"
+   },
+   "k_gruppe_2": {
+    "x": 3926,
+    "y": -8023,
+    "quelle": "L3",
+    "messung": "kotze/orte/k_gruppe_2"
+   },
+   "k_gruppe_3": {
+    "x": 3947,
+    "y": -7951,
+    "quelle": "L3",
+    "messung": "kotze/orte/k_gruppe_3"
+   },
+   "k_gruppe_4": {
+    "x": 3834,
+    "y": -7847,
+    "quelle": "L3",
+    "messung": "kotze/orte/k_gruppe_4"
+   },
+   "k_gruppe_5": {
+    "x": 3775,
+    "y": -7798,
+    "quelle": "L3",
+    "messung": "kotze/orte/k_gruppe_5"
+   },
+   "kg_boss": {
+    "x": 2002,
+    "y": -7308,
+    "quelle": "L3",
+    "messung": "lichtkugeln/orte/kg_boss"
+   },
+   "kg_kugel_1": {
+    "x": 2520,
+    "y": -7840,
+    "quelle": "L3",
+    "messung": "lichtkugeln/orte/kg_kugel_1"
+   },
+   "kg_kugel_2": {
+    "x": 2960,
+    "y": -8190,
+    "quelle": "L3",
+    "messung": "lichtkugeln/orte/kg_kugel_2"
+   },
+   "kg_kugel_3": {
+    "x": 2720,
+    "y": -7330,
+    "quelle": "L3",
+    "messung": "lichtkugeln/orte/kg_kugel_3"
+   },
+   "kg_kugel_4": {
+    "x": 3250,
+    "y": -7340,
+    "quelle": "L3",
+    "messung": "lichtkugeln/orte/kg_kugel_4"
+   },
+   "kg_kugel_5": {
+    "x": 3450,
+    "y": -7860,
+    "quelle": "L3",
+    "messung": "lichtkugeln/orte/kg_kugel_5"
+   },
+   "kg_ziel": {
+    "x": 2142,
+    "y": -7431,
+    "quelle": "L3",
+    "messung": "lichtkugeln/orte/kg_ziel"
+   },
+   "kg_du_1": {
+    "x": 2234,
+    "y": -7766,
+    "quelle": "L3",
+    "messung": "lichtkugeln/orte/kg_du_1"
+   },
+   "kg_du_2": {
+    "x": 2355,
+    "y": -7827,
+    "quelle": "L3",
+    "messung": "lichtkugeln/orte/kg_du_2"
+   },
+   "kg_du_3": {
+    "x": 2481,
+    "y": -7868,
+    "quelle": "L3",
+    "messung": "lichtkugeln/orte/kg_du_3"
+   },
+   "kg_du_4": {
+    "x": 2507,
+    "y": -7810,
+    "quelle": "L3",
+    "messung": "lichtkugeln/orte/kg_du_4"
+   },
+   "kg_du_5": {
+    "x": 2442,
+    "y": -7725,
+    "quelle": "L3",
+    "messung": "lichtkugeln/orte/kg_du_5"
+   },
+   "kg_du_6": {
+    "x": 2450,
+    "y": -7710,
+    "quelle": "L3",
+    "messung": "lichtkugeln/orte/kg_du_6"
+   },
+   "kg_du_7": {
+    "x": 2512,
+    "y": -7646,
+    "quelle": "L3",
+    "messung": "lichtkugeln/orte/kg_du_7"
+   },
+   "kg_du_8": {
+    "x": 2586,
+    "y": -7549,
+    "quelle": "L3",
+    "messung": "lichtkugeln/orte/kg_du_8"
+   },
+   "kg_du_9": {
+    "x": 2629,
+    "y": -7377,
+    "quelle": "L3",
+    "messung": "lichtkugeln/orte/kg_du_9"
+   },
+   "kg_du_10": {
+    "x": 2567,
+    "y": -7207,
+    "quelle": "L3",
+    "messung": "lichtkugeln/orte/kg_du_10"
+   },
+   "kg_gruppe_1": {
+    "x": 2109,
+    "y": -7895,
+    "quelle": "L3",
+    "messung": "lichtkugeln/orte/kg_gruppe_1"
+   },
+   "kg_gruppe_2": {
+    "x": 2339,
+    "y": -7911,
+    "quelle": "L3",
+    "messung": "lichtkugeln/orte/kg_gruppe_2"
+   },
+   "kg_gruppe_3": {
+    "x": 2493,
+    "y": -7806,
+    "quelle": "L3",
+    "messung": "lichtkugeln/orte/kg_gruppe_3"
+   },
+   "kg_gruppe_4": {
+    "x": 2710,
+    "y": -7697,
+    "quelle": "L3",
+    "messung": "lichtkugeln/orte/kg_gruppe_4"
+   },
+   "kg_gruppe_5": {
+    "x": 2818,
+    "y": -7575,
+    "quelle": "L3",
+    "messung": "lichtkugeln/orte/kg_gruppe_5"
+   },
+   "kg_gruppe_6": {
+    "x": 2715,
+    "y": -7529,
+    "quelle": "L3",
+    "messung": "lichtkugeln/orte/kg_gruppe_6"
+   },
+   "kg_gruppe_7": {
+    "x": 2735,
+    "y": -7458,
+    "quelle": "L3",
+    "messung": "lichtkugeln/orte/kg_gruppe_7"
+   },
+   "g_geist": {
+    "x": 3179,
+    "y": -8712,
+    "quelle": "L3",
+    "messung": "greens/orte/g_geist"
+   },
+   "g_boss": {
+    "x": 3884,
+    "y": -8069,
+    "quelle": "L3",
+    "messung": "greens/orte/g_boss"
+   },
+   "g_du_1": {
+    "x": 3215,
+    "y": -8466,
+    "quelle": "L3",
+    "messung": "greens/orte/g_du_1"
+   },
+   "g_du_2": {
+    "x": 3232,
+    "y": -8469,
+    "quelle": "L3",
+    "messung": "greens/orte/g_du_2"
+   },
+   "g_du_3": {
+    "x": 3397,
+    "y": -8500,
+    "quelle": "L3",
+    "messung": "greens/orte/g_du_3"
+   },
+   "g_du_4": {
+    "x": 3433,
+    "y": -8515,
+    "quelle": "L3",
+    "messung": "greens/orte/g_du_4"
+   },
+   "g_du_5": {
+    "x": 3373,
+    "y": -8594,
+    "quelle": "L3",
+    "messung": "greens/orte/g_du_5"
+   },
+   "g_du_6": {
+    "x": 3253,
+    "y": -8669,
+    "quelle": "L3",
+    "messung": "greens/orte/g_du_6"
+   },
+   "g_du_7": {
+    "x": 3012,
+    "y": -8537,
+    "quelle": "L3",
+    "messung": "greens/orte/g_du_7"
+   },
+   "g_du_8": {
+    "x": 2824,
+    "y": -8312,
+    "quelle": "L3",
+    "messung": "greens/orte/g_du_8"
+   },
+   "g_gruppe_1": {
+    "x": 2994,
+    "y": -7499,
+    "quelle": "L3",
+    "messung": "greens/orte/g_gruppe_1"
+   },
+   "g_gruppe_2": {
+    "x": 2966,
+    "y": -7272,
+    "quelle": "L3",
+    "messung": "greens/orte/g_gruppe_2"
+   },
+   "g_gruppe_3": {
+    "x": 2906,
+    "y": -7081,
+    "quelle": "L3",
+    "messung": "greens/orte/g_gruppe_3"
+   },
+   "g_gruppe_4": {
+    "x": 2769,
+    "y": -7198,
+    "quelle": "L3",
+    "messung": "greens/orte/g_gruppe_4"
+   },
+   "g_gruppe_5": {
+    "x": 2762,
+    "y": -7203,
+    "quelle": "L3",
+    "messung": "greens/orte/g_gruppe_5"
+   },
+   "g_gruppe_6": {
+    "x": 2748,
+    "y": -7311,
+    "quelle": "L3",
+    "messung": "greens/orte/g_gruppe_6"
+   },
+   "nz_1": {
+    "x": 2080,
+    "y": -7330,
+    "quelle": "L3",
+    "messung": "netz/orte/nz_1"
+   },
+   "nz_2": {
+    "x": 2440,
+    "y": -7740,
+    "quelle": "L3",
+    "messung": "netz/orte/nz_2"
+   },
+   "nz_3": {
+    "x": 2070,
+    "y": -7610,
+    "quelle": "L3",
+    "messung": "netz/orte/nz_3"
+   },
+   "nz_du_0": {
+    "x": 2141,
+    "y": -7283,
+    "quelle": "L3",
+    "messung": "netz/orte/nz_du_0"
+   },
+   "nz_df_0": {
+    "x": 2265,
+    "y": -7421,
+    "quelle": "L3",
+    "messung": "netz/orte/nz_df_0"
+   },
+   "nz_boss_0": {
+    "x": 1959,
+    "y": -7176,
+    "quelle": "L3",
+    "messung": "netz/orte/nz_boss_0"
+   },
+   "nz_du_1": {
+    "x": 2032,
+    "y": -7223,
+    "quelle": "L3",
+    "messung": "netz/orte/nz_du_1"
+   },
+   "nz_df_1": {
+    "x": 2265,
+    "y": -7421,
+    "quelle": "L3",
+    "messung": "netz/orte/nz_df_1"
+   },
+   "nz_boss_1": {
+    "x": 1959,
+    "y": -7176,
+    "quelle": "L3",
+    "messung": "netz/orte/nz_boss_1"
+   },
+   "nz_du_2": {
+    "x": 2087,
+    "y": -7011,
+    "quelle": "L3",
+    "messung": "netz/orte/nz_du_2"
+   },
+   "nz_df_2": {
+    "x": 2265,
+    "y": -7421,
+    "quelle": "L3",
+    "messung": "netz/orte/nz_df_2"
+   },
+   "nz_boss_2": {
+    "x": 1993,
+    "y": -7226,
+    "quelle": "L3",
+    "messung": "netz/orte/nz_boss_2"
+   },
+   "nz_du_3": {
+    "x": 2135,
+    "y": -6832,
+    "quelle": "L3",
+    "messung": "netz/orte/nz_du_3"
+   },
+   "nz_df_3": {
+    "x": 2265,
+    "y": -7421,
+    "quelle": "L3",
+    "messung": "netz/orte/nz_df_3"
+   },
+   "nz_boss_3": {
+    "x": 2075,
+    "y": -7349,
+    "quelle": "L3",
+    "messung": "netz/orte/nz_boss_3"
+   },
+   "nz_du_4": {
+    "x": 2194,
+    "y": -6675,
+    "quelle": "L3",
+    "messung": "netz/orte/nz_du_4"
+   },
+   "nz_df_4": {
+    "x": 2265,
+    "y": -7421,
+    "quelle": "L3",
+    "messung": "netz/orte/nz_df_4"
+   },
+   "nz_boss_4": {
+    "x": 2158,
+    "y": -7474,
+    "quelle": "L3",
+    "messung": "netz/orte/nz_boss_4"
+   },
+   "nz_du_5": {
+    "x": 2282,
+    "y": -6587,
+    "quelle": "L3",
+    "messung": "netz/orte/nz_du_5"
+   },
+   "nz_boss_5": {
+    "x": 2394,
+    "y": -7628,
+    "quelle": "L3",
+    "messung": "netz/orte/nz_boss_5"
+   },
+   "nz_du_6": {
+    "x": 2469,
+    "y": -6553,
+    "quelle": "L3",
+    "messung": "netz/orte/nz_du_6"
+   },
+   "nz_boss_6": {
+    "x": 2646,
+    "y": -7752,
+    "quelle": "L3",
+    "messung": "netz/orte/nz_boss_6"
+   },
+   "sk_1": {
+    "x": 2660,
+    "y": -7230,
+    "quelle": "L3",
+    "messung": "greens/seelenkugeln/orte/sk_1"
+   },
+   "sk_2": {
+    "x": 3090,
+    "y": -8350,
+    "quelle": "L3",
+    "messung": "greens/seelenkugeln/orte/sk_2"
+   },
+   "sk_3": {
+    "x": 2500,
+    "y": -7790,
+    "quelle": "L3",
+    "messung": "greens/seelenkugeln/orte/sk_3"
+   },
+   "sk_4": {
+    "x": 3560,
+    "y": -7910,
+    "quelle": "L3",
+    "messung": "greens/seelenkugeln/orte/sk_4"
+   },
+   "sk_5": {
+    "x": 2380,
+    "y": -8290,
+    "quelle": "L3",
+    "messung": "greens/seelenkugeln/orte/sk_5"
+   },
+   "sk_6": {
+    "x": 2030,
+    "y": -8100,
+    "quelle": "L3",
+    "messung": "greens/seelenkugeln/orte/sk_6"
+   },
+   "sk_7": {
+    "x": 1900,
+    "y": -7240,
+    "quelle": "L3",
+    "messung": "greens/seelenkugeln/orte/sk_7"
+   },
+   "sk_8": {
+    "x": 2370,
+    "y": -6760,
+    "quelle": "L3",
+    "messung": "greens/seelenkugeln/orte/sk_8"
+   },
+   "sk_9": {
+    "x": 2990,
+    "y": -6760,
+    "quelle": "L3",
+    "messung": "greens/seelenkugeln/orte/sk_9"
+   },
+   "sk_10": {
+    "x": 3780,
+    "y": -6940,
+    "quelle": "L3",
+    "messung": "greens/seelenkugeln/orte/sk_10"
+   },
+   "nz_spinne": {
+    "x": 2303,
+    "y": -6440,
+    "quelle": "L3",
+    "messung": "netz/orte/nz_spinne"
+   }
+  }
+ },
+ "rollen": [
+  {
+   "id": "dps",
+   "name": "DPS",
+   "kurz": "Töte Spinnen, wirf Lichtkugeln."
+  },
+  {
+   "id": "tank",
+   "name": "Tank",
+   "kurz": "Halt den Eater von der Gruppe weg."
+  },
+  {
+   "id": "heiler",
+   "name": "Heiler",
+   "kurz": "Heil die Gruppe, brich die Breakbar mit."
+  },
+  {
+   "id": "sammler",
+   "name": "Kugel-Sammler",
+   "kurz": "Hol im zweiten Green fünf Seelenkugeln.",
+   "ueber": "dps"
+  },
+  {
+   "id": "opfer",
+   "name": "Opfer",
+   "kurz": "Flieg als Geist in den Eater.",
+   "ueber": "dps"
+  }
+ ],
+ "modi": {
+  "normal": {
+   "enrage_s": "unbekannt",
+   "quelle": "Q6"
+  }
+ },
+ "sonderaufgaben": "Legt vorher vier Sammler und ein Opfer fest.",
+ "schritte": [
+  {
+   "id": "domino_eins",
+   "titel": "Erste Spinne, erster Domino",
+   "hp": "erstes Drittel der Zeit",
+   "ei_phasen": [],
+   "abschnitte": [
+    "Zeit 1 von 3"
+   ],
+   "mechaniken": [
+    "spinne",
+    "lichtkugel",
+    "domino",
+    "Vomit",
+    "green",
+    "eater",
+    "netz",
+    "welle"
+   ],
+   "was": "Die erste Spinne kommt nach 15 Sekunden und lässt fünf Lichtkugeln fallen.",
+   "szenen": {
+    "dps": {
+     "satz": "Mach Schaden am Eater, bis die Spinne kommt. Töte sie, heb eine Lichtkugel auf und wirf sie mit der Sonderaktion auf den leuchtenden Domino.",
+     "kurz": "Töte die Spinne, wirf eine Lichtkugel auf den leuchtenden Domino.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "eater_eins"
+      },
+      {
+       "art": "kegel",
+       "mechanik": "Vomit",
+       "ort": "eater_eins",
+       "richtung": 40,
+       "breite": 60,
+       "text": "Kotze: nicht davor"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "Vomit",
+       "ort": {
+        "x": 3188,
+        "y": -6722
+       },
+       "r": 150,
+       "boden": "pfuetze",
+       "farbe": "gruen",
+       "beispiel": true,
+       "rang": "neben",
+       "verhalten": {
+        "art": "fest",
+        "beleg": "Die grüne Pfütze bleibt nach dem Fächer etwa 16 Sekunden liegen.",
+        "quelle": "Q4"
+       }
+      },
+      {
+       "art": "add",
+       "ort": "spinne",
+       "text": "Spinne",
+       "silhouette": "bestie",
+       "farbe": "rosa",
+       "mechanik": "spinne"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "netz",
+       "ort": {
+        "winkel": 316,
+        "anteil": 0.8200000000000001
+       },
+       "r": 320,
+       "boden": "warnung",
+       "rang": "neben",
+       "text": "Netz: fernster Spieler"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "netz",
+       "ort": {
+        "winkel": 344,
+        "anteil": 0.8200000000000001
+       },
+       "r": 320,
+       "boden": "warnung",
+       "rang": "neben"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "netz",
+       "ort": {
+        "winkel": 330,
+        "anteil": 0.6000000000000001
+       },
+       "r": 320,
+       "boden": "warnung",
+       "rang": "neben"
+      },
+      {
+       "art": "spieler",
+       "ort": {
+        "winkel": 330,
+        "anteil": 0.8
+       },
+       "beispiel": true,
+       "rang": "neben"
+      },
+      {
+       "art": "kugel",
+       "mechanik": "lichtkugel",
+       "ort": {
+        "winkel": 252,
+        "anteil": 0.43
+       },
+       "text": "Lichtkugel: aufheben"
+      },
+      {
+       "art": "kugel",
+       "mechanik": "lichtkugel",
+       "ort": {
+        "winkel": 172,
+        "anteil": 0.47
+       },
+       "nach": "domino_west",
+       "text": "Wurf: Sonderaktion",
+       "verhalten": {
+        "art": "bewegt",
+        "beleg": "Beim Wurf fliegt die Lichtkugel auf den leuchtenden Domino.",
+        "quelle": "Q1"
+       }
+      },
+      {
+       "art": "ziel",
+       "ort": "domino_west",
+       "beispiel": true,
+       "text": "Domino"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 235,
+        "anteil": 0.5
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Der Eater greift dich an, weil du die höchste Zähigkeit hast. Stell ihn zwischen den leuchtenden Domino und die Gruppe, dann trifft seine Kotze den Domino nicht.",
+     "kurz": "Stell den Eater zwischen den leuchtenden Domino und die Gruppe.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "eater_eins"
+      },
+      {
+       "art": "kegel",
+       "mechanik": "Vomit",
+       "ort": "eater_eins",
+       "richtung": 315,
+       "breite": 60,
+       "text": "Kotze: zur Gruppe"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "Vomit",
+       "ort": {
+        "x": 3152,
+        "y": -7532
+       },
+       "r": 150,
+       "boden": "pfuetze",
+       "farbe": "gruen",
+       "beispiel": true,
+       "rang": "neben",
+       "verhalten": {
+        "art": "fest",
+        "beleg": "Die grüne Pfütze bleibt nach dem Fächer etwa 16 Sekunden liegen.",
+        "quelle": "Q4"
+       }
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_eins",
+       "text": "Gruppe",
+       "begriff": "Gruppe beim Eater"
+      },
+      {
+       "art": "ziel",
+       "ort": "domino_west",
+       "beispiel": true,
+       "text": "Domino"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 150,
+        "anteil": 0.42
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Geh mit zur Spinne und heil dort. Bleib aus dem Netz und nie vor dem Eater. Seine Kotze trifft einen zufälligen Spieler außer dem Tank.",
+     "kurz": "Geh mit zur Spinne, heil dort, meide Netz und Kotze.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "eater_eins"
+      },
+      {
+       "art": "kegel",
+       "mechanik": "Vomit",
+       "ort": "eater_eins",
+       "richtung": 40,
+       "breite": 60,
+       "text": "Kotze: nicht davor"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "Vomit",
+       "ort": {
+        "x": 3188,
+        "y": -6722
+       },
+       "r": 150,
+       "boden": "pfuetze",
+       "farbe": "gruen",
+       "beispiel": true,
+       "rang": "neben",
+       "verhalten": {
+        "art": "fest",
+        "beleg": "Die grüne Pfütze bleibt nach dem Fächer etwa 16 Sekunden liegen.",
+        "quelle": "Q4"
+       }
+      },
+      {
+       "art": "add",
+       "ort": "spinne",
+       "text": "Spinne",
+       "silhouette": "bestie",
+       "farbe": "rosa",
+       "mechanik": "spinne"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "netz",
+       "ort": {
+        "winkel": 316,
+        "anteil": 0.8200000000000001
+       },
+       "r": 320,
+       "boden": "warnung",
+       "rang": "neben",
+       "text": "Netz: fernster Spieler"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "netz",
+       "ort": {
+        "winkel": 344,
+        "anteil": 0.8200000000000001
+       },
+       "r": 320,
+       "boden": "warnung",
+       "rang": "neben"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "netz",
+       "ort": {
+        "winkel": 330,
+        "anteil": 0.6000000000000001
+       },
+       "r": 320,
+       "boden": "warnung",
+       "rang": "neben"
+      },
+      {
+       "art": "spieler",
+       "ort": {
+        "winkel": 330,
+        "anteil": 0.8
+       },
+       "beispiel": true,
+       "rang": "neben"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 285,
+        "anteil": 0.5
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "sammler": {
+     "satz": "Den ersten Green lasst ihr aus: Geh nicht hinein und spring über die Welle, die er dann aussendet. Dein Einsatz ist der zweite Green.",
+     "kurz": "Lass den ersten Green aus, spring über die Welle.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "eater_eins"
+      },
+      {
+       "art": "kreis",
+       "ort": "green",
+       "text": "Erster Green: auslassen",
+       "r": 240,
+       "farbe": "gruen",
+       "mechanik": "green"
+      },
+      {
+       "art": "ring",
+       "mechanik": "welle",
+       "ort": {
+        "winkel": 300,
+        "anteil": 0.6
+       },
+       "r": 600,
+       "r_innen": 540,
+       "text": "Welle: drüberspringen"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 330,
+        "anteil": 0.3
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "opfer": {
+     "satz": "Mach wie die DPS Schaden, töte die Spinne und wirf Lichtkugeln. Lass auch du den ersten Green aus und spring über die Welle.",
+     "kurz": "Spiel wie die DPS, lass den ersten Green aus."
+    }
+   }
+  },
+  {
+   "id": "domino_zwei",
+   "titel": "Zweiter Domino, fünf in den Green",
+   "hp": "zweites Drittel der Zeit",
+   "ei_phasen": [],
+   "abschnitte": [
+    "Zeit 2 von 3"
+   ],
+   "mechaniken": [
+    "green",
+    "sog",
+    "fackeln",
+    "domino",
+    "Vomit",
+    "netz",
+    "lichtkugel"
+   ],
+   "was": "Fünf Spieler nehmen den zweiten Green, das Opfer beendet den Sog.",
+   "szenen": {
+    "dps": {
+     "satz": "Töte die zweite Spinne und füll den nächsten Domino. Töte den Eater dann darauf, das schickt 10 Seelenkugeln in die Luft.",
+     "kurz": "Füll den zweiten Domino, töte den Eater darauf.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "eater_zwei"
+      },
+      {
+       "art": "add",
+       "ort": {
+        "winkel": 200,
+        "anteil": 0.75
+       },
+       "beispiel": true,
+       "text": "Spinne",
+       "silhouette": "bestie",
+       "farbe": "rosa",
+       "mechanik": "spinne"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "netz",
+       "ort": {
+        "winkel": 6,
+        "anteil": 0.8200000000000001
+       },
+       "r": 320,
+       "boden": "warnung",
+       "rang": "neben",
+       "text": "Netz: fernster Spieler"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "netz",
+       "ort": {
+        "winkel": 34,
+        "anteil": 0.8200000000000001
+       },
+       "r": 320,
+       "boden": "warnung",
+       "rang": "neben"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "netz",
+       "ort": {
+        "winkel": 20,
+        "anteil": 0.6000000000000001
+       },
+       "r": 320,
+       "boden": "warnung",
+       "rang": "neben"
+      },
+      {
+       "art": "spieler",
+       "ort": {
+        "winkel": 20,
+        "anteil": 0.8
+       },
+       "beispiel": true,
+       "rang": "neben"
+      },
+      {
+       "art": "kugel",
+       "mechanik": "lichtkugel",
+       "ort": {
+        "winkel": 225,
+        "anteil": 0.38
+       },
+       "nach": "domino_suedwest",
+       "text": "Lichtkugel: werfen",
+       "verhalten": {
+        "art": "bewegt",
+        "beleg": "Beim Wurf fliegt die Lichtkugel auf den leuchtenden Domino.",
+        "quelle": "Q1"
+       }
+      },
+      {
+       "art": "ziel",
+       "ort": "domino_suedwest",
+       "beispiel": true,
+       "text": "Nächster Domino"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 215,
+        "anteil": 0.5
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Bring den Eater auf den vollen Domino, dort tötet ihn die Gruppe. Danach heilt er sich wieder, bis die Fackeln brennen.",
+     "kurz": "Bring den Eater auf den vollen Domino.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "eater_zwei"
+      },
+      {
+       "art": "ziel",
+       "ort": "domino_suedwest",
+       "beispiel": true,
+       "text": "Voller Domino"
+      },
+      {
+       "art": "pfeil",
+       "von": "eater_zwei",
+       "nach": "domino_suedwest",
+       "text": "Hinziehen"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 260,
+        "anteil": 0.22
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Nach dem Green saugt der Eater ein, am Boden gibt es Schaden. Heil die Gruppe und brich die Breakbar mit.",
+     "kurz": "Heil beim Sog, brich die Breakbar mit.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "eater_zwei"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_zwei",
+       "text": "Gruppe",
+       "begriff": "Gruppe beim Eater"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 90,
+        "anteil": 0.3
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "sammler": {
+     "satz": "Geh mit vier anderen in den zweiten Green. Oben hast du 30 Sekunden: Sammle genau fünf Seelenkugeln und lande dann mit Taste 3.",
+     "kurz": "Geh in den Green, sammle fünf Seelenkugeln in 30 s, lande mit Taste 3.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "eater_zwei"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "green",
+       "ort": "green",
+       "text": "Green: zu fünft hinein",
+       "boden": "teilen"
+      },
+      {
+       "art": "kugel",
+       "ort": {
+        "winkel": 330,
+        "anteil": 0.85
+       },
+       "farbe": "rot",
+       "text": "Seelenkugeln: in der Luft",
+       "begriff": "Seelenkugel"
+      },
+      {
+       "art": "faden",
+       "von": "du",
+       "nach": "eater_zwei",
+       "farbe": "rot",
+       "text": "Sog: weg vom Eater"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 290,
+        "anteil": 0.6
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "opfer": {
+     "satz": "Geh mit in den Green, nimm keine Kugel. Flieg sofort in den Eater, sobald seine Breakbar erscheint. So endet sein Sog.",
+     "kurz": "Geh in den Green, nimm keine Kugel, flieg sofort in den Eater.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "eater_zwei"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "green",
+       "ort": "green",
+       "text": "Green",
+       "boden": "teilen"
+      },
+      {
+       "art": "pfeil",
+       "von": "green",
+       "nach": "eater_zwei",
+       "text": "In den Eater"
+      },
+      {
+       "art": "du",
+       "ort": "green"
+      }
+     ]
+    }
+   },
+   "alles": {
+    "satz": "Die Gruppe füllt den zweiten Domino. Fünf Spieler gehen in den Green, das Opfer fliegt in den Eater.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "eater_zwei"
+     },
+     {
+      "art": "bodenfeld",
+      "mechanik": "netz",
+      "ort": {
+       "winkel": 6,
+       "anteil": 0.8200000000000001
+      },
+      "r": 320,
+      "boden": "warnung",
+      "rang": "neben",
+      "text": "Netz: fernster Spieler"
+     },
+     {
+      "art": "bodenfeld",
+      "mechanik": "netz",
+      "ort": {
+       "winkel": 34,
+       "anteil": 0.8200000000000001
+      },
+      "r": 320,
+      "boden": "warnung",
+      "rang": "neben"
+     },
+     {
+      "art": "bodenfeld",
+      "mechanik": "netz",
+      "ort": {
+       "winkel": 20,
+       "anteil": 0.6000000000000001
+      },
+      "r": 320,
+      "boden": "warnung",
+      "rang": "neben"
+     },
+     {
+      "art": "spieler",
+      "ort": {
+       "winkel": 20,
+       "anteil": 0.8
+      },
+      "beispiel": true,
+      "rang": "neben"
+     },
+     {
+      "art": "kugel",
+      "mechanik": "lichtkugel",
+      "ort": {
+       "winkel": 225,
+       "anteil": 0.38
+      },
+      "nach": "domino_suedwest",
+      "text": "Lichtkugel: werfen",
+      "verhalten": {
+       "art": "bewegt",
+       "beleg": "Beim Wurf fliegt die Lichtkugel auf den leuchtenden Domino.",
+       "quelle": "Q1"
+      }
+     },
+     {
+      "art": "add",
+      "ort": {
+       "winkel": 200,
+       "anteil": 0.75
+      },
+      "beispiel": true,
+      "text": "Spinne",
+      "silhouette": "bestie",
+      "farbe": "rosa",
+      "mechanik": "spinne"
+     },
+     {
+      "art": "ziel",
+      "ort": "domino_suedwest",
+      "beispiel": true,
+      "text": "Nächster Domino"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "green",
+      "ort": "green",
+      "text": "Green: 4 Sammler, 1 Opfer",
+      "boden": "teilen"
+     },
+     {
+      "art": "pfeil",
+      "von": "green",
+      "nach": "eater_zwei",
+      "text": "Opfer"
+     },
+     {
+      "art": "kugel",
+      "ort": {
+       "winkel": 330,
+       "anteil": 0.85
+      },
+      "farbe": "rot",
+      "text": "Seelenkugeln",
+      "begriff": "Seelenkugel"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ende",
+   "titel": "Fackeln brennen: Eater töten",
+   "hp": "letztes Drittel der Zeit",
+   "ei_phasen": [],
+   "abschnitte": [
+    "Zeit 3 von 3"
+   ],
+   "mechaniken": [
+    "fackeln",
+    "Vomit",
+    "eater"
+   ],
+   "was": "Mit 20 Seelenkugeln brennen alle Fackeln: Der Eater stirbt jetzt auch abseits der Dominos.",
+   "szenen": {
+    "dps": {
+     "satz": "Alle Fackeln brennen: Mach vollen Schaden, jetzt stirbt der Eater auch abseits der Dominos. Bleib aus seiner Kotze.",
+     "kurz": "Mach vollen Schaden, meide die Kotze.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "eater_drei"
+      },
+      {
+       "art": "kegel",
+       "mechanik": "Vomit",
+       "ort": "eater_drei",
+       "richtung": 140,
+       "breite": 60,
+       "text": "Kotze: nicht davor"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "Vomit",
+       "ort": {
+        "x": 1838,
+        "y": -7390
+       },
+       "r": 150,
+       "boden": "pfuetze",
+       "farbe": "gruen",
+       "beispiel": true,
+       "rang": "neben",
+       "verhalten": {
+        "art": "fest",
+        "beleg": "Die grüne Pfütze bleibt nach dem Fächer etwa 16 Sekunden liegen.",
+        "quelle": "Q4"
+       }
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_drei",
+       "text": "Gruppe",
+       "begriff": "Gruppe beim Eater"
+      },
+      {
+       "art": "objekt",
+       "symbol": "portal",
+       "ort": "sandportal",
+       "text": "Fackeln brennen"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 45,
+        "anteil": 0.2
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Halt den Eater weiter von der Gruppe weg, bis er fällt.",
+     "kurz": "Halt den Eater, bis er fällt."
+    },
+    "heiler": {
+     "satz": "Heil die Gruppe und gib Boons für den letzten Schaden.",
+     "kurz": "Heil die Gruppe, gib Boons."
+    },
+    "sammler": {
+     "satz": "Du bist gelandet: Mach jetzt wie alle vollen Schaden. Nimm keinen weiteren Green, sonst stirbst du.",
+     "kurz": "Mach vollen Schaden, nimm keinen Green mehr."
+    },
+    "opfer": {
+     "satz": "Nach dem Flug in den Eater liegst du am Boden. Lass dich wiederbeleben und mach dann vollen Schaden, bis er fällt.",
+     "kurz": "Lass dich wiederbeleben, mach dann vollen Schaden."
+    }
+   }
+  }
+ ],
+ "mechaniken": [
+  {
+   "id": "eater",
+   "form": "boss",
+   "text": {
+    "name": "Eater of Souls",
+    "was": "Ein großes Maul, das den Spieler mit der höchsten Zähigkeit angreift. Fällt er auf 5 %, heilt er sich wieder, solange nicht alle sechs Fackeln brennen."
+   },
+   "art": "wissen",
+   "info": "Der Eater greift die höchste Zähigkeit an und heilt sich.",
+   "tun": "Halt ihn weg von der Gruppe."
+  },
+  {
+   "ei_name": "Vomit",
+   "form": "kegel",
+   "r": 900,
+   "farbe": "gelb",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Der Eater speit einen weiten Fächer auf einen Spieler außer dem Tank.",
+   "tun": "Geh seitlich aus der Kotze.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Der Fächer liegt vor dem Eater auf dem gewählten Spieler und hinterlässt eine grüne Pfütze.",
+    "quelle": "Q1"
+   },
+   "breite": 60,
+   "zeit": {
+    "takt": 20000,
+    "waechst": 1500,
+    "lebt": 16500,
+    "quelle": "L3",
+    "beleg": "Ein Fächer etwa alle 20 s; er wächst 1,5 s und bleibt 16,5 s als Pfütze liegen (2 Replays)."
+   },
+   "legende": "Kotze",
+   "material": "gift"
+  },
+  {
+   "id": "spinne",
+   "form": "add",
+   "text": {
+    "name": "Spinne (Twisted Spirit)",
+    "was": "Kommt nach 15 Sekunden, die nächste kurz nach ihrem Tod. Sie lässt fünf Lichtkugeln fallen. Netzkreise am Boden machen Schaden.",
+    "ausweichen": "Steh nicht im Netz."
+   },
+   "art": "aufgabe",
+   "info": "Die Spinne kommt nach 15 Sekunden und lässt fünf Lichtkugeln fallen.",
+   "tun": "Töte sie, heb eine Lichtkugel auf.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Skizze zeigt die Spinne an einem Beispielort, an dem sie nach dem Erscheinen steht.",
+    "quelle": "Q1"
+   }
+  },
+  {
+   "id": "lichtkugel",
+   "form": "kugel",
+   "farbe": "gelb",
+   "text": {
+    "name": "Lichtkugeln",
+    "was": "Aufheben gibt 10 Sekunden, sie mit der Sonderaktion auf den Domino zu werfen. Jeder Treffer lässt eine seiner fünf Mulden leuchten.",
+    "ausweichen": "Heb immer nur eine Kugel auf; eine zweite geht verloren."
+   },
+   "r": 80,
+   "quelle": "Q4",
+   "art": "aufgabe",
+   "info": "Eine aufgehobene Lichtkugel gilt 10 Sekunden, jeder Treffer lässt eine Domino-Mulde leuchten.",
+   "tun": "Wirf sie mit der Sonderaktion auf den leuchtenden Domino.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Nach dem Tod der Spinne liegen die Lichtkugeln am Boden, bis jemand sie aufhebt.",
+    "quelle": "Q1"
+   }
+  },
+  {
+   "id": "domino",
+   "form": "zone",
+   "text": {
+    "name": "Dominos",
+    "was": "Vier Steine am Boden mit je fünf Mulden. Fünf Lichtkugeln füllen den leuchtenden Stein. Dann tötet ihr den Eater darauf, das setzt 10 Seelenkugeln frei."
+   },
+   "art": "aufgabe",
+   "info": "Fünf Lichtkugeln füllen den leuchtenden Domino, dann stirbt der Eater darauf.",
+   "tun": "Füll den Domino, töte den Eater dort."
+  },
+  {
+   "id": "green",
+   "form": "kreis",
+   "r": 240,
+   "farbe": "gruen",
+   "quelle": "Q4",
+   "text": {
+    "name": "Greens (Lost Spirit)",
+    "was": "Sie erscheinen ab 40 Sekunden, dann etwa alle 50 Sekunden. Wer hineingeht, schwebt als Geist und hat 30 Sekunden für fünf Seelenkugeln. Nimmt keiner den Green, kommt eine Welle.",
+    "ausweichen": "Spring über die Welle. Nimm nie zwei Greens hintereinander."
+   },
+   "anzahl": {
+    "min": 1,
+    "max": 3
+   },
+   "zuweisung": "gruppe",
+   "art": "teilen",
+   "info": "Wer in den Green geht, schwebt als Geist und holt Seelenkugeln.",
+   "tun": "Geh nur hinein, wenn du dafür eingeteilt bist.",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Der Green füllt sich fünf Sekunden lang von innen, danach geht niemand mehr hinein.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "erstes": 38600,
+    "takt": 47200,
+    "laedt": 5000,
+    "lebt": 5000,
+    "quelle": "L3",
+    "beleg": "Greens bei 38,6 / 84,5 / 134,7 / 181,9 s, sie füllen sich in 5 s (2 Replays)."
+   },
+   "legende": "Green"
+  },
+  {
+   "id": "sog",
+   "form": "symbol",
+   "text": {
+    "name": "Sog (Breakbar)",
+    "was": "Nach einem Green saugt der Eater die Geister an. Wer ihn erreicht, liegt am Boden.",
+    "ausweichen": "Brecht die Breakbar, oder ein Opfer fliegt hinein."
+   },
+   "art": "cc",
+   "info": "Nach einem Green saugt der Eater alle Geister an.",
+   "tun": "Brich die Breakbar oder flieg als Opfer hinein."
+  },
+  {
+   "id": "fackeln",
+   "form": "objekt",
+   "text": {
+    "name": "Sechs Fackeln",
+    "was": "Über dem Sandportal. 20 Seelenkugeln zünden alle sechs, erst dann bleibt der Eater tot."
+   },
+   "art": "wissen",
+   "info": "20 Seelenkugeln zünden die sechs Fackeln, erst dann bleibt der Eater tot.",
+   "tun": "Sammle als Geist genau fünf Seelenkugeln."
+  },
+  {
+   "id": "netz",
+   "form": "bodenfeld",
+   "r": 320,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "text": {
+    "name": "Spinnennetz",
+    "was": "Große Kreise am Boden um den fernsten Spieler außer dem Tank. Wer darin steht, nimmt Schaden.",
+    "ausweichen": "Geh aus dem Netz."
+   },
+   "art": "ausweichen",
+   "info": "Netzkreise am Boden machen Schaden.",
+   "tun": "Steh nicht im Netz.",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Die drei großen orangen Kreise füllen sich und bleiben danach fest liegen.",
+    "quelle": "Q4"
+   },
+   "legende": "Netz"
+  },
+  {
+   "id": "welle",
+   "form": "ring",
+   "farbe": "rot",
+   "text": {
+    "name": "Welle (Schockwelle)",
+    "was": "Nimmt keiner den Green, läuft von ihm ein Ring über den Boden nach außen.",
+    "ausweichen": "Spring darüber."
+   },
+   "art": "ausweichen",
+   "info": "Ohne Spieler im Green läuft ein Ring nach außen.",
+   "tun": "Spring über die Welle.",
+   "verhalten": {
+    "art": "waechst",
+    "beleg": "Die Welle läuft als Ring vom Green über den Boden nach außen.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "waechst": 3600,
+    "quelle": "L3",
+    "beleg": "Die Welle startet 0,3 s nach einem leeren Green und läuft in 3,6 s 1400 weit (2 Replays)."
+   },
+   "legende": "Welle"
+  }
+ ],
+ "geplant_gespielt": {
+  "geplant": "Ihr tötet Spinnen und füllt mit ihren Lichtkugeln die Dominos. Auf einem vollen Domino tötet ihr den Eater. Geister holen die Seelenkugeln.",
+  "quelle": "Q6",
+  "punkte": [
+   {
+    "thema": "Greens 0-5",
+    "heute": "Üblich ist 0-5: ersten Green auslassen, im zweiten sammeln vier je fünf Kugeln. Rückfall 2-2: je zwei Sammler pro Green.",
+    "quelle": "Q6",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Dominos",
+    "heute": "Im Top-Log flogen genau 10 Lichtkugeln in zwei Schüben: Zwei volle Dominos reichen.",
+    "quelle": "Q7",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Tempo",
+    "heute": "Gruppen brauchen im Median 1:59, die schnellsten 1:36.",
+    "quelle": "Q8",
+    "sicherheit": "sicher"
+   }
+  ]
+ },
+ "cheese": [
+  {
+   "titel": "Ersten Green auslassen (0-5)",
+   "text": "Niemand nimmt den ersten Green, alle springen über die Welle. Im zweiten holen vier Sammler alle 20 Seelenkugeln.",
+   "wer": "Gruppen mit festen Sammlern",
+   "risiko": "Mittel: Ein Fehlwurf oder ein verpasster Sammler kostet eine ganze Green-Runde.",
+   "voraussetzungen": [
+    "Vier Sammler und ein Opfer festgelegt",
+    "Zwei Dominos gefüllt, bevor der zweite Green kommt"
+   ],
+   "ausloeser": "Der erste Green erscheint nach 40 Sekunden.",
+   "abbruch": "Fehlt beim zweiten Green ein Sammler, oder fehlen Seelenkugeln in der Luft.",
+   "rueckfall": "2-2: Je Green gehen zwei Sammler, die Gruppe bricht jedes Mal die Breakbar.",
+   "quelle": "Q6",
+   "modus": "normal"
+  },
+  {
+   "titel": "Achievement Statues of Limitation",
+   "text": "Alle drei Statuen fallen in 5 Minuten. Einer hält den Eater kurz vor dem Tod. Die anderen töten den Broken King.",
+   "wer": "Stammgruppen, die das Achievement wollen",
+   "risiko": "Mittel bis hoch: Fehler beim Rückweg kosten den Versuch.",
+   "voraussetzungen": [
+    "Alle haben einen Skyscale",
+    "Ein Spieler hält den Eater allein"
+   ],
+   "ausloeser": "Der Eater steht kurz vor dem Tod.",
+   "abbruch": "Stirbt der Eater zu früh, brecht ihr ab.",
+   "rueckfall": "Die Statuen normal nacheinander spielen.",
+   "quelle": "Q9",
+   "modus": "normal"
+  }
+ ],
+ "videos": [
+  {
+   "titel": "Wing 5 Statues Eater of Souls - Condi Mechanist",
+   "kanal": "PupTetris",
+   "datum": "2025-11-08",
+   "url": "https://www.youtube.com/watch?v=YeKi2pTmv4w",
+   "art": "pov",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  },
+  {
+   "titel": "CONQUOUR The Hall of Chains! All Wing 5 Roles and Mechanics",
+   "kanal": "Silhouette Gaming",
+   "datum": "2025-10-24",
+   "url": "https://www.youtube.com/watch?v=ktYU6ljhnyc",
+   "art": "erklaerung",
+   "modus": "normal",
+   "zeitmarke_s": 557
+  }
+ ],
+ "unklar": [
+  {
+   "id": "orb-zahl",
+   "thema": "18 oder 20 Seelenkugeln",
+   "text": "Snow Crows nennt 18 Seelenkugeln, Hardstuck, GuildJen und das Wiki 20. Die Seite folgt 20, das passt zu vier Sammlern mit je fünf.",
+   "quellen": [
+    "Q1",
+    "Q2",
+    "Q6"
+   ],
+   "bezug": [
+    "mechanik:fackeln"
+   ]
+  },
+  {
+   "id": "g_a576_spinne-takt",
+   "thema": "Wann die nächste Spinne kommt",
+   "text": "Das Wiki nennt 10 Sekunden nach dem Tod, Snow Crows 15. Hardstuck nennt keine Zahl.",
+   "quellen": [
+    "Q6",
+    "Q1"
+   ],
+   "bezug": [
+    "mechanik:spinne"
+   ]
+  },
+  {
+   "id": "green-takt",
+   "thema": "Wie oft Greens kommen",
+   "text": "Snow Crows nennt etwa 35 Sekunden, GuildJen und das Wiki etwa 50. Euer Kill passt zu 50: Kreise bei 0:44, 1:34, 2:24 und 3:11.",
+   "quellen": [
+    "Q1",
+    "Q3",
+    "Q6",
+    "L2"
+   ],
+   "bezug": [
+    "mechanik:green"
+   ]
+  },
+  {
+   "id": "domino-lage",
+   "thema": "Lage der Dominos",
+   "text": "Die vier Steine sind aus dem Kartenbild abgemessen, nicht im Spiel geprüft. Welcher leuchtet, ist nicht belegt.",
+   "quellen": [
+    "Q5"
+   ],
+   "bezug": [
+    "mechanik:domino"
+   ]
+  },
+  {
+   "id": "green-ort",
+   "thema": "Wo die Greens erscheinen",
+   "text": "Keine Quelle nennt den Ort der Greens. Die Skizze zeigt ein Beispiel am Rand.",
+   "quellen": [
+    "Q6"
+   ],
+   "bezug": [
+    "mechanik:green"
+   ]
+  },
+  {
+   "id": "zeitlimit",
+   "thema": "Zeitlimit",
+   "text": "Keine Quelle nennt ein Zeitlimit für den Eater. Die Seite zeigt darum 'Zeitlimit nicht bekannt'.",
+   "quellen": [
+    "Q6"
+   ],
+   "bezug": [
+    "kopf"
+   ]
+  },
+  {
+   "id": "cheese-prozent",
+   "thema": "Wann der Eater beim Achievement wartet",
+   "text": "Tenth Tenet hält ihn bei etwa 20 %, GuildJen bringt ihn bis etwa 5 %.",
+   "quellen": [
+    "Q9",
+    "Q3"
+   ],
+   "bezug": [
+    "cheese:1"
+   ]
+  },
+  {
+   "id": "green-anzahl",
+   "thema": "Wie viele in einen Green gehen",
+   "text": "Plan 0-5 schickt fünf in den zweiten Kreis, Plan 2-2 je zwei in jeden. Euer Kill lief anders: drei Kreise mit einem Spieler, der vierte mit zwei.",
+   "quellen": [
+    "Q1",
+    "Q3",
+    "Q10",
+    "L2"
+   ],
+   "bezug": [
+    "mechanik:green",
+    "schritt:domino_zwei"
+   ]
+  },
+  {
+   "id": "netz-ort",
+   "thema": "Wo die Netzkreise liegen",
+   "text": "Die Netzkreise treffen den fernsten Spieler. Ihre Lage in der Skizze ist nur ein Beispiel.",
+   "quellen": [
+    "Q1",
+    "Q4"
+   ],
+   "bezug": [
+    "mechanik:netz"
+   ]
+  },
+  {
+   "id": "kotze-pfuetze-ort",
+   "thema": "Wo die Kotze-Pfütze liegt",
+   "text": "Ort und Größe der Pfütze sind nicht belegt. Die Skizze zeigt ein Beispiel.",
+   "quellen": [
+    "Q1",
+    "Q4"
+   ],
+   "bezug": [
+    "mechanik:Vomit"
+   ]
+  }
+ ],
+ "mechanik_liste": [
+  {
+   "id": "kotze",
+   "name": "Aus der Kotze gehen",
+   "karten": [
+    "Vomit"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "domino_eins",
+     "domino_zwei",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 5000,
+    "zeitachse": {
+     "start": 114500,
+     "zustand": 114500
+    },
+    "ausschnitt": [
+     3000,
+     -8900,
+     4500,
+     -7400
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "k_boss"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "k_gruppe_1"
+       },
+       {
+        "t": 1500,
+        "ort": "k_gruppe_2"
+       },
+       {
+        "t": 2500,
+        "ort": "k_gruppe_3"
+       },
+       {
+        "t": 3500,
+        "ort": "k_gruppe_4"
+       },
+       {
+        "t": 4000,
+        "ort": "k_gruppe_5"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "nur_in": [
+       "richtig"
+      ],
+      "beispiel": true,
+      "quelle": "Q1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "k_du_1"
+       },
+       {
+        "t": 400,
+        "ort": "k_du_1"
+       },
+       {
+        "t": 1300,
+        "ort": "k_du_3"
+       },
+       {
+        "t": 2000,
+        "ort": "k_du_4"
+       },
+       {
+        "t": 2500,
+        "ort": "k_du_5"
+       },
+       {
+        "t": 3000,
+        "ort": "k_du_6"
+       }
+      ]
+     },
+     {
+      "id": "du_f",
+      "art": "du",
+      "text": "Du",
+      "nur_in": [
+       "falsch"
+      ],
+      "beispiel": true,
+      "quelle": "Q1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "k_du_1"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "kotze_1",
+      "art": "kegel",
+      "mechanik": "Vomit",
+      "ort": "k_boss",
+      "richtung": 221.2,
+      "von": 200
+     },
+     {
+      "id": "ziel_quer",
+      "art": "ziel",
+      "ort": "k_du_4",
+      "von": 0,
+      "bis": 1500,
+      "beispiel": true,
+      "nur_in": [
+       "richtig"
+      ]
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "Vomit",
+      "an": "du_f",
+      "von": 1700,
+      "beispiel": true,
+      "nur_in": [
+       "falsch"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "faecher",
+      "t": 0,
+      "ansage": "Kotze auf dich",
+      "text": "Geh sofort quer aus dem Fächer.",
+      "befehl": "Geh quer aus dem Fächer."
+     },
+     {
+      "id": "raus",
+      "t": 1500,
+      "ansage": "Draußen bleiben",
+      "text": "Bleib draußen, der Fächer liegt noch 15 s als Pfütze.",
+      "nur_in": [
+       "richtig"
+      ],
+      "befehl": "Bleib aus der Pfütze."
+     },
+     {
+      "id": "bleiben",
+      "t": 1500,
+      "ansage": "In der Pfütze stehen",
+      "text": "Merk dir: Die Pfütze trifft dich immer wieder.",
+      "nur_in": [
+       "falsch"
+      ],
+      "befehl": "Lauf sofort aus der Pfütze."
+     }
+    ],
+    "varianten": [
+     {
+      "id": "richtig",
+      "art": "richtig",
+      "name": "Seitlich raus"
+     },
+     {
+      "id": "falsch",
+      "art": "falsch",
+      "name": "Stehen bleiben"
+     }
+    ]
+   }
+  },
+  {
+   "id": "lichtkugel",
+   "name": "Lichtkugel auf den Domino",
+   "karten": [
+    "spinne",
+    "lichtkugel",
+    "domino"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null
+    },
+    "schritte": [
+     "domino_eins",
+     "domino_zwei",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 5500,
+    "zeitachse": {
+     "start": 26500
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kg_boss"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kg_gruppe_1"
+       },
+       {
+        "t": 1000,
+        "ort": "kg_gruppe_2"
+       },
+       {
+        "t": 2000,
+        "ort": "kg_gruppe_3"
+       },
+       {
+        "t": 3000,
+        "ort": "kg_gruppe_4"
+       },
+       {
+        "t": 4000,
+        "ort": "kg_gruppe_5"
+       },
+       {
+        "t": 5000,
+        "ort": "kg_gruppe_6"
+       },
+       {
+        "t": 5500,
+        "ort": "kg_gruppe_7"
+       }
+      ]
+     },
+     {
+      "id": "kugel",
+      "art": "objekt",
+      "symbol": "kugel",
+      "text": "Lichtkugel",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 400,
+        "ort": "kg_kugel_1"
+       },
+       {
+        "t": 1000,
+        "an": "du"
+       },
+       {
+        "t": 2300,
+        "an": "du"
+       }
+      ],
+      "legende": "Lichtkugel",
+      "bis": 2300,
+      "farbe": "gelb"
+     },
+     {
+      "id": "kugel_wurf",
+      "art": "objekt",
+      "symbol": "kugel",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L3",
+      "von": 2300,
+      "weg": [
+       {
+        "t": 2300,
+        "an": "du"
+       },
+       {
+        "t": 3130,
+        "ort": "kg_ziel",
+        "art": "flug"
+       }
+      ],
+      "bis": 3200,
+      "legende": "Lichtkugel",
+      "farbe": "gelb",
+      "flugbahn": true
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kg_du_1"
+       },
+       {
+        "t": 500,
+        "ort": "kg_du_2"
+       },
+       {
+        "t": 1000,
+        "ort": "kg_du_3"
+       },
+       {
+        "t": 1500,
+        "ort": "kg_du_4"
+       },
+       {
+        "t": 2000,
+        "ort": "kg_du_5"
+       },
+       {
+        "t": 2300,
+        "ort": "kg_du_6"
+       },
+       {
+        "t": 3000,
+        "ort": "kg_du_7"
+       },
+       {
+        "t": 3500,
+        "ort": "kg_du_8"
+       },
+       {
+        "t": 4500,
+        "ort": "kg_du_9"
+       },
+       {
+        "t": 5500,
+        "ort": "kg_du_10"
+       }
+      ]
+     },
+     {
+      "id": "kugel_2",
+      "art": "objekt",
+      "symbol": "kugel",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L3",
+      "bis": 1900,
+      "weg": [
+       {
+        "t": 400,
+        "ort": "kg_kugel_2"
+       }
+      ],
+      "legende": "Lichtkugel",
+      "farbe": "gelb"
+     },
+     {
+      "id": "kugel_3",
+      "art": "objekt",
+      "symbol": "kugel",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L3",
+      "bis": 3300,
+      "weg": [
+       {
+        "t": 400,
+        "ort": "kg_kugel_3"
+       }
+      ],
+      "legende": "Lichtkugel",
+      "farbe": "gelb"
+     },
+     {
+      "id": "kugel_4",
+      "art": "objekt",
+      "symbol": "kugel",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L3",
+      "bis": 4700,
+      "weg": [
+       {
+        "t": 400,
+        "ort": "kg_kugel_4"
+       }
+      ],
+      "legende": "Lichtkugel",
+      "farbe": "gelb"
+     },
+     {
+      "id": "kugel_5",
+      "art": "objekt",
+      "symbol": "kugel",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L3",
+      "bis": 2100,
+      "weg": [
+       {
+        "t": 400,
+        "ort": "kg_kugel_5"
+       }
+      ],
+      "legende": "Lichtkugel",
+      "farbe": "gelb"
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "ziel_kugel",
+      "art": "ziel",
+      "ort": "kg_kugel_1",
+      "von": 0,
+      "bis": 1000,
+      "beispiel": true
+     },
+     {
+      "id": "ziel_domino",
+      "art": "ziel",
+      "ort": "kg_ziel",
+      "von": 1000,
+      "bis": 3800,
+      "beispiel": true,
+      "text": "Wurfziel"
+     }
+    ],
+    "schritte": [
+     {
+      "id": "kugeln",
+      "t": 0,
+      "bild": 400,
+      "ansage": "Lichtkugeln erscheinen",
+      "text": "Nimm eine Lichtkugel und geh in Wurfweite zum Domino.",
+      "befehl": "Nimm eine Lichtkugel."
+     },
+     {
+      "id": "werfen",
+      "t": 2300,
+      "bild": 2700,
+      "ansage": "Sonderaktion: werfen",
+      "text": "Wirf sie auf den Domino unter dem Eater.",
+      "befehl": "Wirf sie auf den Domino."
+     },
+     {
+      "id": "zurueck",
+      "t": 3800,
+      "ansage": "Zurück zur Gruppe",
+      "text": "Lauf zurück und mach weiter Schaden.",
+      "befehl": "Greif den Eater wieder an."
+     }
+    ]
+   }
+  },
+  {
+   "id": "green",
+   "name": "Green als Sammler nehmen",
+   "karten": [
+    "green",
+    "welle",
+    "fackeln"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "sammler": {
+      "variante": "richtig"
+     },
+     "dps": null,
+     "heiler": null,
+     "tank": null
+    },
+    "schritte": [
+     "domino_eins",
+     "domino_zwei",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 9500,
+    "zeitachse": {
+     "start": 84000
+    },
+    "ausschnitt": [
+     1800,
+     -8950,
+     4200,
+     -6550
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "g_boss"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "g_gruppe_1"
+       },
+       {
+        "t": 1000,
+        "ort": "g_gruppe_2"
+       },
+       {
+        "t": 3000,
+        "ort": "g_gruppe_3"
+       },
+       {
+        "t": 5000,
+        "ort": "g_gruppe_4"
+       },
+       {
+        "t": 7000,
+        "ort": "g_gruppe_5"
+       },
+       {
+        "t": 9000,
+        "ort": "g_gruppe_6"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "nur_in": [
+       "richtig"
+      ],
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "g_du_1"
+       },
+       {
+        "t": 1000,
+        "ort": "g_du_2"
+       },
+       {
+        "t": 2000,
+        "ort": "g_du_3"
+       },
+       {
+        "t": 3000,
+        "ort": "g_du_4"
+       },
+       {
+        "t": 4000,
+        "ort": "g_du_5"
+       },
+       {
+        "t": 5000,
+        "ort": "g_du_6"
+       },
+       {
+        "t": 6000,
+        "ort": "g_du_7"
+       },
+       {
+        "t": 7000,
+        "ort": "g_du_8"
+       }
+      ],
+      "anzeige": [
+       {
+        "art": "seele",
+        "von": 5500,
+        "bis": 9500,
+        "legende": "Geist"
+       }
+      ]
+     },
+     {
+      "id": "du_f",
+      "art": "du",
+      "text": "Du",
+      "nur_in": [
+       "falsch"
+      ],
+      "beispiel": true,
+      "quelle": "Q1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "g_gruppe_1"
+       },
+       {
+        "t": 1000,
+        "ort": "g_gruppe_2"
+       },
+       {
+        "t": 3000,
+        "ort": "g_gruppe_3"
+       },
+       {
+        "t": 5000,
+        "ort": "g_gruppe_4"
+       },
+       {
+        "t": 7000,
+        "ort": "g_gruppe_5"
+       },
+       {
+        "t": 9000,
+        "ort": "g_gruppe_6"
+       }
+      ],
+      "anzeige": [
+       {
+        "art": "springen",
+        "von": 8700,
+        "bis": 9400,
+        "legende": "Springen"
+       }
+      ]
+     },
+     {
+      "id": "seele_1",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "rot",
+      "groesse": "klein",
+      "legende": "Seelenkugel",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sk_1"
+       }
+      ],
+      "nur_in": [
+       "richtig"
+      ]
+     },
+     {
+      "id": "seele_2",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "rot",
+      "groesse": "klein",
+      "legende": "Seelenkugel",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sk_2"
+       }
+      ],
+      "nur_in": [
+       "richtig"
+      ]
+     },
+     {
+      "id": "seele_3",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "rot",
+      "groesse": "klein",
+      "legende": "Seelenkugel",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sk_3"
+       }
+      ],
+      "bis": 8224,
+      "nur_in": [
+       "richtig"
+      ]
+     },
+     {
+      "id": "seele_4",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "rot",
+      "groesse": "klein",
+      "legende": "Seelenkugel",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sk_4"
+       }
+      ],
+      "nur_in": [
+       "richtig"
+      ]
+     },
+     {
+      "id": "seele_5",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "rot",
+      "groesse": "klein",
+      "legende": "Seelenkugel",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sk_5"
+       }
+      ],
+      "nur_in": [
+       "richtig"
+      ]
+     },
+     {
+      "id": "seele_6",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "rot",
+      "groesse": "klein",
+      "legende": "Seelenkugel",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sk_6"
+       }
+      ],
+      "nur_in": [
+       "richtig"
+      ]
+     },
+     {
+      "id": "seele_7",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "rot",
+      "groesse": "klein",
+      "legende": "Seelenkugel",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sk_7"
+       }
+      ],
+      "nur_in": [
+       "richtig"
+      ]
+     },
+     {
+      "id": "seele_8",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "rot",
+      "groesse": "klein",
+      "legende": "Seelenkugel",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sk_8"
+       }
+      ],
+      "nur_in": [
+       "richtig"
+      ]
+     },
+     {
+      "id": "seele_9",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "rot",
+      "groesse": "klein",
+      "legende": "Seelenkugel",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sk_9"
+       }
+      ],
+      "nur_in": [
+       "richtig"
+      ]
+     },
+     {
+      "id": "seele_10",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "rot",
+      "groesse": "klein",
+      "legende": "Seelenkugel",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sk_10"
+       }
+      ],
+      "nur_in": [
+       "richtig"
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "green_1",
+      "art": "kreis",
+      "boden": "teilen",
+      "mechanik": "green",
+      "ort": "g_geist",
+      "von": 500,
+      "effekt": "saeule"
+     },
+     {
+      "id": "welle_1",
+      "art": "welle",
+      "mechanik": "welle",
+      "ort": "g_geist",
+      "von": 5800,
+      "bis": 9400,
+      "r": 1400,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Die Welle läuft vom leeren Green in 3,6 s 1400 weit (2 Replays)."
+      },
+      "nur_in": [
+       "falsch"
+      ]
+     },
+     {
+      "id": "ziel_green",
+      "art": "ziel",
+      "ort": "g_geist",
+      "von": 0,
+      "bis": 4000,
+      "beispiel": true,
+      "nur_in": [
+       "richtig"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "green",
+      "t": 0,
+      "ansage": "Green erscheint",
+      "text": "Geh hin, wenn du als Sammler eingeteilt bist.",
+      "befehl": "Geh als Sammler in den Green."
+     },
+     {
+      "id": "drin",
+      "t": 4000,
+      "ansage": "Drin, wenn er voll ist",
+      "text": "Steh im Green, bis er sich ganz gefüllt hat.",
+      "nur_in": [
+       "richtig"
+      ],
+      "befehl": "Bleib im Green.",
+      "bild": 5000
+     },
+     {
+      "id": "geist",
+      "t": 5500,
+      "ansage": "Du bist ein Geist",
+      "text": "Sammle genau fünf Seelenkugeln.",
+      "nur_in": [
+       "richtig"
+      ],
+      "befehl": "Sammle fünf Seelenkugeln."
+     },
+     {
+      "id": "leer",
+      "t": 4000,
+      "ansage": "Green auslassen",
+      "text": "Merk dir: Lasst ihr den Green aus, kommt eine Welle.",
+      "nur_in": [
+       "falsch"
+      ],
+      "befehl": "Lass den Green aus, wenn keine Seelenkugeln in der Luft sind."
+     },
+     {
+      "id": "welle",
+      "t": 5800,
+      "ansage": "Welle",
+      "text": "Spring über die Welle, wenn sie dich erreicht.",
+      "nur_in": [
+       "falsch"
+      ],
+      "befehl": "Spring über die Welle."
+     }
+    ],
+    "varianten": [
+     {
+      "id": "richtig",
+      "art": "wahl",
+      "name": "Sammler im Green"
+     },
+     {
+      "id": "falsch",
+      "art": "wahl",
+      "name": "Green auslassen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sog",
+   "name": "Sog nach dem Green",
+   "karten": [
+    "sog"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "opfer": null,
+     "heiler": null,
+     "dps": null
+    },
+    "schritte": [
+     "domino_eins",
+     "domino_zwei",
+     "ende"
+    ]
+   }
+  },
+  {
+   "id": "netz",
+   "name": "Raus aus dem Netz",
+   "karten": [
+    "netz"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "tank": null
+    },
+    "schritte": [
+     "domino_eins",
+     "domino_zwei",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 5400,
+    "zeitachse": {
+     "start": 49000
+    },
+    "varianten": [
+     {
+      "id": "richtig",
+      "art": "richtig",
+      "name": "Sofort raus"
+     },
+     {
+      "id": "falsch",
+      "art": "falsch",
+      "name": "Stehen bleiben"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "nz_boss_0"
+       },
+       {
+        "t": 1200,
+        "ort": "nz_boss_1"
+       },
+       {
+        "t": 1800,
+        "ort": "nz_boss_2"
+       },
+       {
+        "t": 2400,
+        "ort": "nz_boss_3"
+       },
+       {
+        "t": 3000,
+        "ort": "nz_boss_4"
+       },
+       {
+        "t": 4200,
+        "ort": "nz_boss_5"
+       },
+       {
+        "t": 5400,
+        "ort": "nz_boss_6"
+       }
+      ]
+     },
+     {
+      "id": "spinne",
+      "art": "add",
+      "text": "Spinne",
+      "silhouette": "spinne",
+      "legende": "Spinne",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "nz_spinne"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "richtig"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "nz_du_0"
+       },
+       {
+        "t": 1200,
+        "ort": "nz_du_1"
+       },
+       {
+        "t": 1800,
+        "ort": "nz_du_2"
+       },
+       {
+        "t": 2400,
+        "ort": "nz_du_3"
+       },
+       {
+        "t": 3000,
+        "ort": "nz_du_4"
+       },
+       {
+        "t": 4200,
+        "ort": "nz_du_5"
+       },
+       {
+        "t": 5400,
+        "ort": "nz_du_6"
+       }
+      ]
+     },
+     {
+      "id": "du_f",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "falsch"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "nz_df_0"
+       },
+       {
+        "t": 1200,
+        "ort": "nz_df_1"
+       },
+       {
+        "t": 1800,
+        "ort": "nz_df_2"
+       },
+       {
+        "t": 2400,
+        "ort": "nz_df_3"
+       },
+       {
+        "t": 3000,
+        "ort": "nz_df_4"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "netz_1",
+      "art": "kreis",
+      "mechanik": "netz",
+      "ort": "nz_1",
+      "von": 300,
+      "bis": 3637,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replay: Netz füllt sich 2,6 s, dann 0,75 s Schlag."
+      },
+      "text": "Netz"
+     },
+     {
+      "id": "netz_2",
+      "art": "kreis",
+      "mechanik": "netz",
+      "ort": "nz_2",
+      "von": 484,
+      "bis": 4805,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replay: Netz füllt sich 3,6 s, dann 0,75 s Schlag."
+      }
+     },
+     {
+      "id": "netz_3",
+      "art": "kreis",
+      "mechanik": "netz",
+      "ort": "nz_3",
+      "von": 634,
+      "bis": 4671,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replay: Netz füllt sich 3,3 s, dann 0,75 s Schlag."
+      }
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "netz",
+      "an": "du_f",
+      "von": 2900,
+      "beispiel": true,
+      "nur_in": [
+       "falsch"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "raus",
+      "t": 0,
+      "ansage": "Netz unter dir",
+      "text": "Geh sofort aus dem Netz, dem orangen Kreis.",
+      "bild": 1300,
+      "nur_in": [
+       "richtig"
+      ],
+      "befehl": "Geh aus dem Netz."
+     },
+     {
+      "id": "draussen",
+      "t": 2000,
+      "ansage": "Netz schlägt zu",
+      "text": "Bleib draußen, bis alle drei Netze zugeschlagen haben.",
+      "bild": 3000,
+      "nur_in": [
+       "richtig"
+      ],
+      "befehl": "Bleib aus den Netzen."
+     },
+     {
+      "id": "steht",
+      "t": 0,
+      "ansage": "Stehen bleiben",
+      "text": "Merk dir: Wer im Netz bleibt, nimmt den Schlag.",
+      "bild": 2800,
+      "nur_in": [
+       "falsch"
+      ],
+      "befehl": "Lauf sofort aus dem Netz."
+     },
+     {
+      "id": "getroffen",
+      "t": 2900,
+      "ansage": "Getroffen",
+      "text": "Merk dir: Das Netz trifft jeden darin.",
+      "nur_in": [
+       "falsch"
+      ],
+      "befehl": "Geh beim nächsten Netz sofort raus."
+     }
+    ]
+   }
+  }
+ ],
+ "ohne_szene": []
+}

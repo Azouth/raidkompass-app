@@ -1,0 +1,827 @@
+/* Gemeinsames Design fuer alle Apps. Farben und Masse nur ueber die Variablen in :root aendern, nie direkt in
+   Komponenten. */
+
+:root, .thema-dunkel {
+  /* Dunkle Bedienelemente des Browsers (Rollbalken, Auswahllisten) */
+  color-scheme: dark;
+
+  /* Farben des dunklen Themas. Dieselbe Liste gilt fuer .thema-dunkel: ein Bereich, der in beiden Themen dunkel
+     bleibt (z. B. eine Akzentkarte), nimmt so die dunklen Farben, auch wenn die App hell ist. */
+  --hintergrund: radial-gradient(ellipse at 88% 4%, rgba(214, 146, 177, 0.18), transparent 42%),
+    radial-gradient(ellipse at 12% 12%, rgba(150, 80, 170, 0.34), transparent 50%),
+    radial-gradient(ellipse at 92% 88%, rgba(120, 50, 90, 0.42), transparent 55%),
+    radial-gradient(ellipse at 6% 92%, rgba(90, 50, 140, 0.40), transparent 52%),
+    linear-gradient(130deg, #1d1224, #241426 60%, #1a1020);
+
+  /* Flaechen. --bg ist der Grundton hinter allem; deckende Flaechen (Dialoge, Auswahllisten) nutzen --panel. */
+  --bg: #1a1020;
+  --bg-sidebar: #2c1832;
+  --panel: #2a1d31;
+  --panel-hover: #35263c;
+  /* Schwebende Hinweise (Erklaerung, Name in der eingeklappten Leiste) */
+  --panel-schwebend: rgba(47, 32, 54, 0.86);
+  --input: #23172a;
+  --border: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.20);
+  --spur: rgba(255, 255, 255, 0.12);
+
+  /* Glas: Karten (eine Ebene je Stapel), Kacheln in Karten als hellere Stufe. Tabellen liegen dichter. */
+  --karte: rgba(255, 255, 255, 0.075);
+  --karte-dicht: rgba(40, 24, 44, 0.88);
+  --karte-stufe: rgba(255, 255, 255, 0.06);
+  --karte-rand: rgba(255, 255, 255, 0.14);
+  /* Vertiefte Flaeche in einer Karte (Zeitleiste, Tipp, Codeblock): dunkler statt heller als die Karte */
+  --flaeche-tief: rgba(0, 0, 0, 0.20);
+  --lichtkante: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  --schatten: 0 14px 36px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.20);
+  --schatten-hover: 0 18px 42px rgba(0, 0, 0, 0.42), 0 3px 8px rgba(0, 0, 0, 0.22);
+  --schatten-schwebend: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --unschaerfe: 20px;
+  /* Knoepfe und Chips ohne Akzent: leichtes Glas statt deckender Flaeche */
+  --flaeche-leicht: rgba(255, 255, 255, 0.08);
+  --flaeche-leicht-hover: rgba(255, 255, 255, 0.14);
+  /* Hover nur bei klickbaren Kacheln: heller, Rand leicht im Akzent, tieferer Schatten, kein Anheben. */
+  /* Hover mischt --hover-anteil von --hover-farbe in die Flaeche: im Dunkeln heller, im Hellen ein Hauch Akzent
+     (Weiss auf fast weissen Karten war nicht zu sehen). */
+  --hover-farbe: #ffffff;
+  --hover-anteil: 5%;
+  --hover-rand: rgba(219, 150, 247, 0.40);
+  --uebergang: 160ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Akzent und Datenfarben */
+  --marke: #d692b1;
+  --akzent: #b678e0;
+  --akzent-hell: #e4b9f9;
+  --akzent-glow: rgba(219, 150, 247, 0.22);
+  --akzent-flaeche: rgba(182, 120, 224, 0.17);
+  --akzent-rand: rgba(182, 120, 224, 0.55);
+  /* Schrift und Linien auf hellen Akzent- und Datenflaechen (Balken, Nummernkreis, Marke) */
+  --auf-akzent: #1a1020;
+  --verlauf: linear-gradient(90deg, #5793bd, #514ba6 55%, #8a5bc0);
+  /* Rechtes Ende dunkler (frueher #a868d8): weisse Schrift haelt so 5,4:1 statt 3,7:1. */
+  --verlauf-knopf: linear-gradient(90deg, #5a4fb4, #8a4cc0);
+  --cyan: #5ba3d0;
+  --gruen: #7bdd85;
+  --gruen-bg: #1a2e22;
+  --rot: #f5a3ad; /* heller als #f0909c: Gefahr-Knopf auf Glas kam auf 4,2:1 */
+  --rot-bg: #351a22;
+  --gelb: #e8c46a;
+  --gelb-bg: #352c19;
+
+  /* Text: auf Glas heller als auf deckenden Flaechen, damit auch ueber hellen Flecken 4,5:1 halten. */
+  --text: #eae5ed;
+  --text-gedaempft: #e2dae4;
+  --label: #cdc1d0;
+  --text-schwach: #b9aebc;
+}
+.thema-dunkel { color: var(--text); }
+
+:root {
+  /* Design "Glas": weiche Farbflecken, milchige Karten mit Unschaerfe, schwebende Seitenleiste, grosse Radien,
+     Raster 8/16/24. Das helle Thema setzt dieselben Variablen neu; Komponenten nutzen nur Variablen. */
+  /* Seitenleiste: eigene Glas-Saeule, aktive Seite als helle Pille */
+  --leiste: linear-gradient(160deg, rgba(110, 56, 104, 0.55), rgba(52, 26, 58, 0.66));
+  --leiste-rand: rgba(255, 255, 255, 0.18);
+  --leiste-text: #ffffff;
+  --leiste-gedaempft: #f1e6f3;
+  --leiste-label: #e0cfe6;
+  --leiste-hover: rgba(255, 255, 255, 0.10);
+  --leiste-akzent: #e4b9f9;
+  --leiste-marke: #d692b1;
+  --pille: #ffffff;
+  --pille-text: #3b1a4a;
+  --pille-symbol: #7a2f8c;
+  /* Hauptkarte einer Seite (z. B. "Letzter Kampf"): Akzentflaeche mit weisser Schrift */
+  --hero: radial-gradient(ellipse at 8% 0%, rgba(214, 146, 177, 0.18), transparent 62%),
+    linear-gradient(140deg, #76306f, #431a60);
+  --hero-rand: rgba(255, 220, 240, 0.35);
+  --hero-schatten: 0 16px 36px rgba(60, 20, 70, 0.35);
+
+  /* Schrift */
+  --schrift-titel: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --schrift: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --schrift-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+  --sperrung: 0.02em;
+
+  /* Masse. Abstaende im 8er-Raster: innerhalb einer Gruppe weniger als zwischen Gruppen (heydamir/unslop). */
+  --radius: 24px;
+  --radius-kachel: 16px;
+  --radius-klein: 12px;
+  --radius-leiste: 28px;
+  --radius-pille: 999px;
+  --abstand-zeilen: 8px;
+  --abstand-kacheln: 16px;
+  --abstand-gruppen: 24px;
+  --abstand: var(--abstand-gruppen);
+  --innen-karte: 24px;
+  --innen-kachel: 16px;
+  --rand-aussen: 16px;
+  /* Innenrand oben im Inhaltsbereich der Huelle; Apps ziehen ihn fuer klebende Leisten ab (top: calc(-1 * ...)). */
+  --inhalt-oben: 16px;
+  --sidebar-breite: 280px;
+  /* Eingeklappte Seitenleiste (nur Symbole). Sie klappt unter --nav-zu-unter von selbst ein, weil die offene
+     Leiste (240 px) dem Inhalt sonst weniger als 960 px liesse. */
+  --nav-zu-breite: 72px;
+  --nav-zu-unter: 1200px;
+
+  /* Bewegung: JavaScript liest dieselben Zeiten (shell.js, cssZeit) */
+  --anim-versatz: 50ms;
+  --anim-dauer: 250ms;
+}
+
+/* Helles Thema: Creme, Honig und Rose, dunkler Text, Seitenleiste dunkles Violett. Akzent bleibt Violett, als Text
+   dunkler. Alle Textfarben halten 4,5:1 auf Glas ueber den Flecken (gemessen). */
+:root[data-thema="hell"] {
+  color-scheme: light;
+  /* Flecken unten heller, weil dort Text direkt auf dem Grund liegt (Wing-Titel, Fussnoten) und auf dem Rosa nur
+     4,2:1 erreichte. */
+  --hintergrund: radial-gradient(ellipse at 92% 6%, #f7e9d8, transparent 41%),
+    radial-gradient(ellipse at 13% 13%, #ecc4ad, transparent 51%),
+    radial-gradient(ellipse at 93% 85%, #e7b6c4, transparent 57%),
+    radial-gradient(ellipse at 5% 90%, #cfaed3, transparent 53%),
+    linear-gradient(130deg, #eddbd2, #f7e9d8 68%, #ecc4ad);
+  --bg: #f3e6e2;
+  --bg-sidebar: #3a2150;
+  --panel: #fbf1ef;
+  --panel-hover: #f3e4e6;
+  --panel-schwebend: rgba(255, 249, 248, 0.92);
+  --input: #fff7f4;
+  --border: #e3cdd3;
+  --border-strong: #cfb2bd;
+  --spur: #e8d3da;
+  --karte: rgba(255, 247, 246, 0.74);
+  --karte-dicht: rgba(255, 247, 246, 0.92);
+  --karte-stufe: rgba(255, 255, 255, 0.55);
+  --karte-rand: rgba(255, 255, 255, 0.86);
+  --flaeche-tief: rgba(89, 46, 72, 0.07);
+  --lichtkante: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --schatten: 0 13px 36px rgba(89, 46, 72, 0.12), 0 2px 6px rgba(89, 46, 72, 0.06);
+  --schatten-hover: 0 17px 40px rgba(89, 46, 72, 0.18), 0 3px 8px rgba(89, 46, 72, 0.07);
+  --schatten-schwebend: 0 10px 30px rgba(89, 46, 72, 0.22);
+  --flaeche-leicht: rgba(255, 255, 255, 0.55);
+  --flaeche-leicht-hover: rgba(140, 82, 196, 0.12);
+  --hover-farbe: #8c52c4;
+  --hover-anteil: 8%;
+  --hover-rand: rgba(107, 47, 153, 0.45);
+  --leiste: linear-gradient(155deg, rgba(92, 52, 116, 0.95), rgba(48, 27, 64, 0.96));
+  --marke: #883163;
+  --akzent: #8c52c4;
+  --akzent-hell: #6b2f99;
+  --akzent-glow: rgba(107, 47, 153, 0.18);
+  --akzent-flaeche: rgba(140, 82, 196, 0.14);
+  --akzent-rand: rgba(107, 47, 153, 0.45);
+  --auf-akzent: #ffffff;
+  --verlauf-knopf: linear-gradient(90deg, #5d3a9e, #8b45a8);
+  --cyan: #2b6f99;
+  --gruen: #1f6b45;
+  --gruen-bg: #dcefe3;
+  --rot: #a3283f;
+  --rot-bg: #f6dde2;
+  --gelb: #7a5212;
+  --gelb-bg: #f6ead2;
+  --text: #2e1a23;
+  --text-gedaempft: #4d3240;
+  --label: #553c4a;
+  --text-schwach: #573e4c;
+}
+
+/* Schrift Inter (SIL Open Font License 1.1, Lizenz in schrift/LICENSE.txt) als eine variable Datei fuer alle
+   Staerken 100 bis 900. Vorher stand Inter nur im Namen, Windows zeigte Segoe UI; jetzt sieht jede App auf jedem
+   Rechner gleich aus, auch wie Bilder, die ein Server mit derselben Schrift zeichnet (Raidkompass, Entscheidung F10). */
+@font-face {
+  font-family: "Inter";
+  src: url("schrift/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--schrift);
+  font-size: 16px;
+  letter-spacing: var(--sperrung);
+  -webkit-font-smoothing: antialiased;
+}
+/* Die Flecken liegen fest hinter allem und rollen nicht mit; Kopfzeile und Inhalt sind durchsichtig. */
+body { background: var(--hintergrund); background-attachment: fixed; }
+
+/* ---------- Grundlayout ---------- */
+
+.app {
+  display: grid;
+  grid-template-columns: var(--sidebar-breite) 1fr;
+  height: 100vh;
+}
+
+/* Seitenleiste als eigene Glas-Saeule mit Abstand zum Rand. Innen gelten helle Textfarben, auch im hellen Thema. */
+.sidebar {
+  --text: var(--leiste-text);
+  --text-gedaempft: var(--leiste-gedaempft);
+  --label: var(--leiste-label);
+  --text-schwach: var(--leiste-label);
+  --border: rgba(255, 255, 255, 0.18);
+  --border-strong: rgba(255, 255, 255, 0.30);
+  --panel: var(--leiste-hover);
+  --akzent-hell: var(--leiste-akzent);
+  --marke: var(--leiste-marke);
+  margin: var(--rand-aussen);
+  padding: 24px 16px;
+  border: 1px solid var(--leiste-rand);
+  border-radius: var(--radius-leiste);
+  background: var(--leiste);
+  box-shadow: var(--schatten);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.marke {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 4px 10px 30px;
+}
+.marke svg { width: 38px; height: 38px; color: var(--marke); }
+.marke-name {
+  font-family: var(--schrift-titel);
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: 0.02em;
+  color: var(--marke);
+  line-height: 1;
+}
+.marke-sub {
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: var(--label);
+  margin-top: 6px;
+}
+
+.nav-punkt {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 16px;
+  border-radius: var(--radius-pille);
+  border: 1px solid transparent;
+  color: var(--text-gedaempft);
+  font-size: 19px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s, color 0.15s;
+}
+.nav-punkt:hover { background: var(--panel); color: var(--text); }
+.nav-punkt svg { width: 24px; height: 24px; flex: none; }
+.nav-punkt .name { flex: 1; }
+.nav-punkt.aktiv, .nav-punkt.aktiv:hover {
+  color: var(--pille-text);
+  background: var(--pille);
+  border-color: transparent;
+  box-shadow: 0 3px 10px rgba(30, 10, 40, 0.25);
+}
+.nav-punkt.aktiv svg { color: var(--pille-symbol); }
+.nav-punkt.aktiv .taste { color: var(--pille-text); border-color: rgba(59, 26, 74, 0.35); }
+
+.taste {
+  font-family: var(--schrift-mono);
+  font-size: 14px;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  color: var(--label);
+}
+
+/* Umschalter der Seitenleiste (shell.js legt ihn vor #navigation an) */
+.nav-umschalter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 0 0 6px;
+  padding: 8px 13px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pille);
+  background: transparent;
+  color: var(--label);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.nav-umschalter:hover { background: var(--panel); color: var(--text); }
+.nav-umschalter svg { width: 19px; height: 19px; flex: none; }
+
+/* Eingeklappt: nur Symbole, mittig; Namen, Tasten, Unterzeile der Marke und Fuss weg */
+body.nav-zu .app, body.nav-zu .rumpf { grid-template-columns: var(--nav-zu-breite) minmax(0, 1fr); }
+body.nav-zu .app { grid-template-columns: calc(var(--nav-zu-breite) + 2 * var(--rand-aussen)) minmax(0, 1fr); }
+body.nav-zu .rumpf { grid-template-columns: calc(var(--nav-zu-breite) + var(--rand-aussen)) minmax(0, 1fr); }
+body.nav-zu .sidebar { padding-inline: 8px; }
+body.nav-zu .nav-punkt, body.nav-zu .nav-umschalter, body.nav-zu .marke { justify-content: center; padding-inline: 0; }
+body.nav-zu .rumpf :is(.nav-punkt, .nav-umschalter) { min-height: 40px; }
+/* Im niedrigsten Fenster (640 px) reichten zehn Symbole sonst bis unter den Rand der Leiste, das letzte nur halb
+   sichtbar (28 px zu hoch); dort steht alles enger. */
+@media (max-height: 760px) {
+  body.nav-zu .rumpf :is(.nav-punkt, .nav-umschalter) { min-height: 36px; padding-block: 8px; }
+}
+body.nav-zu .nav-punkt .name, body.nav-zu .nav-punkt .taste, body.nav-zu .nav-umschalter .name,
+body.nav-zu .marke > div, body.nav-zu .sidebar-fuss { display: none; }
+
+/* Name eines Symbols der eingeklappten Leiste, rechts daneben (shell.js, tippZeigen) */
+.nav-tipp {
+  position: fixed;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: var(--radius-klein);
+  border: 1px solid var(--border-strong);
+  background: var(--panel-schwebend);
+  box-shadow: var(--schatten-schwebend);
+  color: var(--text);
+  font-size: 15px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.nav-tipp[hidden] { display: none; }
+
+.sidebar-fuss {
+  margin-top: auto;
+  padding: 10px;
+  font-family: var(--schrift-mono);
+  font-size: 14px;
+  color: var(--text-schwach);
+}
+
+.inhalt {
+  overflow-y: auto;
+  padding: 24px 32px 40px;
+}
+
+/* ---------- Seitenkopf und Reiter ---------- */
+
+.seiten-titel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--schrift-titel);
+  font-weight: 600;
+  font-size: 24px;
+  margin: 0 0 24px;
+}
+.seiten-titel svg { width: 22px; height: 22px; color: var(--marke); }
+
+.reiter { display: flex; gap: 8px; margin-bottom: var(--abstand); flex-wrap: wrap; }
+
+/* ---------- Buttons ---------- */
+
+.knopf {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--schrift);
+  font-size: 17px;
+  font-weight: 500;
+  padding: 12px 24px;
+  border-radius: var(--radius-pille);
+  border: 1px solid var(--border-strong);
+  background: var(--flaeche-leicht);
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.05s;
+}
+.knopf:hover { background: var(--flaeche-leicht-hover); }
+.knopf:active { transform: translateY(1px); }
+/* Gesperrt ohne Deckkraft, damit der Text mit mindestens 4,5:1 lesbar bleibt. Der Rand ist durchgezogen, weil
+   gestrichelt kaputt wirkte; warum der Knopf gesperrt ist, sagt ein Satz daneben. */
+.knopf:disabled, .knopf.akzent:disabled, .knopf.aktiv:disabled {
+  background: var(--panel); border: 1px solid var(--border-strong); color: var(--text-gedaempft);
+  box-shadow: none; cursor: not-allowed; transform: none;
+}
+.knopf svg { width: 18px; height: 18px; }
+
+.knopf.akzent, .knopf.aktiv {
+  background: var(--verlauf-knopf);
+  border-color: var(--akzent-rand);
+  color: #ffffff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2), 0 6px 18px var(--akzent-glow);
+}
+.knopf.akzent .taste, .knopf.aktiv .taste { border-color: rgba(255, 255, 255, 0.45); color: #ffffff; }
+
+/* ---------- Karten ---------- */
+
+/* Glaskarte: milchig, duenner heller Rand, weicher Schatten. Die Unschaerfe steht unten bei @supports. */
+.karte {
+  --kachel-flaeche: var(--karte);
+  background: var(--kachel-flaeche);
+  border: 1px solid var(--karte-rand);
+  border-radius: var(--radius);
+  box-shadow: var(--lichtkante), var(--schatten);
+  padding: var(--innen-karte);
+  margin-bottom: var(--abstand);
+}
+.karte:has(table) { --kachel-flaeche: var(--karte-dicht); }
+.karte-titel {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--schrift-titel);
+  font-weight: 600;
+  font-size: 18px;
+  margin: 0 0 16px;
+}
+
+.label {
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--label);
+  margin-bottom: 8px;
+}
+
+/* Das hidden-Attribut muss auch bei Knoepfen und Kacheln gewinnen (sonst gewinnt display: flex). */
+[hidden] { display: none !important; }
+
+/* Steuerleiste mit Eingaben */
+.steuerleiste { display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap; }
+.steuerleiste .knopf { height: 50px; }
+.feld { display: flex; flex-direction: column; }
+.feld input, .feld select {
+  font-family: var(--schrift);
+  font-size: 17px;
+  color: var(--text);
+  background: var(--input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-klein);
+  padding: 12px 14px;
+  width: 200px;
+  outline: none;
+}
+.feld select { width: auto; min-width: 200px; }
+.feld.breit input { width: 340px; }
+.feld input:focus, .feld select:focus { border-color: var(--akzent); }
+
+/* Grosse Kennzahl */
+.held {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: center;
+}
+.held-zahl {
+  font-size: 84px;
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--akzent-hell);
+  text-shadow: 0 0 30px var(--akzent-glow);
+  font-variant-numeric: tabular-nums;
+}
+.held-text { color: var(--text-gedaempft); margin-top: 6px; }
+.neben-werte { display: flex; flex-direction: column; gap: 16px; min-width: 220px; }
+.neben-wert .wert {
+  font-family: var(--schrift-mono);
+  font-size: 40px;
+  font-weight: 700;
+}
+.neben-wert .wert.text-wert { font-family: var(--schrift); font-size: 24px; }
+.neben-wert .einheit { font-size: 18px; color: var(--label); margin-left: 6px; }
+
+/* Kachelreihe */
+.kacheln {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--abstand-kacheln);
+  margin-bottom: var(--abstand);
+}
+.karte + .kacheln { margin-top: var(--abstand-kacheln); }
+/* Freistehend ist eine Kachel eine Glaskarte, in einer Karte nur eine hellere Stufe (je Stapel eine Glasebene). */
+.kachel {
+  --kachel-flaeche: var(--karte);
+  background: var(--kachel-flaeche);
+  border: 1px solid var(--karte-rand);
+  border-radius: var(--radius);
+  box-shadow: var(--lichtkante), var(--schatten);
+  padding: var(--innen-kachel);
+}
+.karte .kachel { --kachel-flaeche: var(--karte-stufe); border-radius: var(--radius-kachel); box-shadow: var(--lichtkante); }
+/* Hover nur bei klickbaren Kacheln und nur mit Maus: heller, Rand leicht im Akzent, Schatten tiefer, kein Anheben
+   (in langen Listen sprang eine gehobene Zeile unter der Maus). */
+.kachel.klick {
+  cursor: pointer;
+  transition: background-color var(--uebergang), border-color var(--uebergang), box-shadow var(--uebergang);
+}
+@media (hover: hover) {
+  .kachel.klick:hover {
+    background-color: color-mix(in srgb, var(--hover-farbe) var(--hover-anteil), var(--kachel-flaeche));
+    border-color: var(--hover-rand);
+    box-shadow: var(--lichtkante), var(--schatten-hover);
+  }
+}
+.kachel.klick:focus-visible {
+  background-color: color-mix(in srgb, var(--hover-farbe) var(--hover-anteil), var(--kachel-flaeche));
+  border-color: var(--hover-rand);
+  outline: 2px solid var(--akzent-hell);
+  outline-offset: 2px;
+}
+.kachel .wert {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.kachel .wert.akzent { color: var(--akzent-hell); }
+.kachel .text { color: var(--text-gedaempft); font-size: 14px; }
+
+/* Status-Pills */
+.pill {
+  display: inline-block;
+  font-family: var(--schrift);
+  font-variant: normal;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--panel-hover);
+  color: var(--text-gedaempft);
+}
+.pill.gruen { background: var(--gruen-bg); color: var(--gruen); }
+.pill.gelb { background: var(--gelb-bg); color: var(--gelb); }
+.pill.rot { background: var(--rot-bg); color: var(--rot); }
+.pill.grau { background: var(--panel-hover); color: var(--label); }
+
+.punkt { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 10px; }
+
+/* Balkendiagramm */
+.balken-liste { display: flex; flex-direction: column; gap: 16px; }
+.balken-zeile {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 16px;
+  align-items: center;
+}
+.balken-name { font-weight: 600; display: flex; align-items: center; }
+.balken-spur {
+  height: 40px;
+  border-radius: 8px;
+  background: var(--spur);
+  overflow: hidden;
+}
+.balken-fuellung {
+  height: 100%;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  padding-left: 12px;
+  font-family: var(--schrift-mono);
+  font-size: 14px;
+  color: var(--auf-akzent);
+  white-space: nowrap;
+  min-width: 4px;
+  transition: width 0.5s ease;
+}
+
+/* Tabellen */
+.tabelle { width: 100%; border-collapse: collapse; }
+.tabelle th {
+  text-align: left;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--label);
+  padding: 0 12px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.tabelle td { padding: 14px 12px; border-bottom: 1px solid var(--border); }
+.tabelle tr:last-child td { border-bottom: none; }
+.tabelle .mono { font-family: var(--schrift-mono); }
+
+.fortschritt-spur { height: 6px; border-radius: 3px; background: var(--spur); min-width: 140px; }
+.fortschritt-fuellung { height: 100%; border-radius: 3px; background: var(--verlauf); }
+
+.leer { color: var(--label); padding-block: 18px; }
+.fehler { color: var(--rot); }
+
+
+/* Huelle mit Kopfzeile (Apps wie der Raidkompass). Alles steht unter .huelle, damit die Vorlage-App (.app ohne
+   Kopfzeile) unveraendert bleibt. */
+
+html:has(.huelle), body:has(.huelle) { overflow: hidden; }
+
+.huelle { display: grid; grid-template-rows: 60px 1fr; height: 100vh; width: 100vw; }
+
+.kopf {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 24px;
+}
+.kopf svg.logo, .kopf #marke-icon svg { width: 28px; height: 28px; color: var(--marke); display: block; }
+.kopf .kopf-name { font-size: 20px; font-weight: 600; color: var(--marke); }
+.kopf .sub { color: var(--label); font-size: 14px; }
+/* Nur direkte Kinder: Fachbegriffe tragen auch die Klasse "rechts" (Erklaerung rechtsbuendig). */
+.kopf > .rechts { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+
+/* minmax(0, 1fr): eine reine 1fr-Spalte wird nie schmaler als ihr breitester Inhalt (z. B. eine
+   breite Tabelle) und schob die Seite auf kleinen Bildschirmen rechts aus dem Fenster. */
+.rumpf { display: grid; grid-template-columns: 256px minmax(0, 1fr); min-height: 0; }
+/* Senkrecht rollen statt abschneiden: offen passen bei 600 px Fensterhoehe nicht alle Punkte samt Fuss.
+   Die Saeule steht unter der Kopfzeile: oben kein eigener Abstand. */
+.rumpf .sidebar { margin: 0 0 var(--rand-aussen) var(--rand-aussen); padding: 16px 12px; gap: 4px; overflow-y: auto; }
+.rumpf .nav-punkt { padding: 11px 13px; font-size: 16px; gap: 12px; }
+.rumpf .nav-punkt svg { width: 19px; height: 19px; }
+/* Was trotzdem breiter ist als das Fenster (breite Tabelle), wird quer gescrollt statt abgeschnitten. */
+.rumpf .inhalt { padding: var(--inhalt-oben) 24px 24px; overflow: auto; }
+.rumpf .sidebar-fuss { border-top: 1px solid var(--border); }
+
+/* In der Huelle steuern Gitter und Spalten die Abstaende zwischen Karten, nicht die Karte selbst. */
+.rumpf .inhalt .karte { margin-bottom: 0; }
+.rumpf .inhalt .karte-titel { margin: 0 0 16px; justify-content: space-between; }
+.rumpf .inhalt .kachel .wert { font-family: var(--schrift-mono); }
+.rumpf .knopf { font-size: 15px; padding: 10px 20px; text-decoration: none; }
+
+.titelzeile { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: var(--abstand-gruppen); gap: 24px; }
+.titelzeile h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 4px; }
+.titelzeile > .rechts { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.unter { color: var(--label); font-size: 14px; }
+
+.huelle .gitter { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--abstand-kacheln); }
+.huelle .mono { font-family: var(--schrift-mono); }
+.huelle .grau { color: var(--label); }
+.huelle .klein { font-size: 14px; color: var(--text-gedaempft); line-height: 1.45; }
+.huelle .pill { white-space: nowrap; }
+
+/* Auswahl-Chips (Filter, Reiter innerhalb einer Seite) */
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip {
+  padding: 7px 14px;
+  border-radius: var(--radius-pille);
+  font-size: 14px;
+  border: 1px solid var(--border-strong);
+  background: var(--flaeche-leicht);
+  color: var(--text-gedaempft);
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.15s, color 0.15s;
+}
+.chip.an { background: var(--akzent-flaeche); border-color: var(--akzent-rand); color: var(--text); }
+.chip:not(.an):hover { border-color: var(--hover-rand); background: var(--flaeche-leicht-hover); color: var(--text); }
+
+/* Spur: duenner Balken mit Verlauf; <s> ist eine Markierung (z. B. Median) */
+.spur { height: 6px; border-radius: 3px; background: var(--spur); position: relative; }
+.spur u {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 3px;
+  background: var(--verlauf);
+  width: 0;
+  transition: width 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.spur s { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--cyan); border-radius: 1px; }
+.spur.gruen u { background: var(--gruen); }
+.spur.rot u { background: var(--rot); }
+.spur.grau u { background: var(--text-schwach); }
+
+.tabelle.dicht td { padding: 9px 10px; font-size: 14px; }
+.tabelle.dicht th { padding: 0 10px 9px; }
+.tabelle td.r, .tabelle th.r { text-align: right; }
+.tabelle tr.klick { cursor: pointer; }
+.tabelle tr.klick:hover td { background: var(--panel-hover); }
+.tabelle tr.ich td { background: var(--akzent-flaeche); }
+.tabelle tr.ich td:first-child { box-shadow: inset 3px 0 0 var(--akzent-hell); }
+
+.legende { display: flex; gap: 16px; font-size: 14px; color: var(--label); flex-wrap: wrap; }
+.legende span { display: inline-flex; align-items: center; gap: 6px; }
+.legende i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+.huelle svg text { font-family: var(--schrift); }
+
+/* Fachbegriff mit Erklaerung bei Hover oder Fokus. Sichtbar ist nur das "?"; eine gepunktete Linie hielten
+   Neulinge fuer etwas anderes. Umbruch nur zwischen Woertern, letztes Wort und "?" bleiben zusammen (.nb), sonst
+   ragt er aus der Karte. */
+.begriff {
+  position: relative;
+  cursor: help;
+}
+/* Jedes andere Element mit Erklaerung (App.erklaeren), z. B. ein Objekt einer Skizze */
+[data-erklaert] { cursor: help; }
+/* Nach einem Mausklick kein Rahmen (wie beim Fachwort); Tastaturfokus zeigt ihn weiter unten. */
+[data-erklaert]:focus:not(:focus-visible) { outline: none; }
+/* Der Text der Erklaerung steht versteckt im Begriff; gezeigt wird er in einer Ebene an <body> (shell.js),
+   damit kein Kasten mit overflow ihn abschneidet und kein Dialog ihn verdeckt. */
+.begriff .erklaerung { display: none; }
+.erklaerung-ebene {
+  position: fixed;
+  /* ueber allen Dialogen und Overlays der Apps (dort hoechstens 55) */
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  width: min(270px, calc(100% - 16px));
+  max-height: calc(100% - 16px);
+  overflow-y: auto;
+  padding: 10px 12px;
+  border-radius: var(--radius-klein);
+  border: 1px solid var(--border-strong);
+  background: var(--panel-schwebend);
+  box-shadow: var(--schatten-schwebend);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  text-align: left;
+}
+.erklaerung-ebene[hidden] { display: none; }
+.erklaerung-ebene .titel { display: block; font-weight: 600; margin-bottom: 2px; }
+
+/* Sichtbares "?" beim ersten Vorkommen eines Begriffs (Hilfe nie nur ueber Hover) */
+.begriff .hilfe {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  margin-left: 6px;
+  border-radius: 50%;
+  border: 1px solid var(--akzent-hell);
+  color: var(--akzent-hell);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: 1px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.begriff .nb { white-space: nowrap; }
+.begriff.mit-hilfe:hover .hilfe, .begriff.offen .hilfe { background: var(--akzent-hell); color: var(--auf-akzent); }
+
+/* Pfeil als Form neben der Farbe (hoeher, niedriger, gleich) */
+.pfeil { font-size: max(14px, 0.8em); margin-right: 2px; }
+.pill .pfeil { margin-right: 4px; }
+
+/* Sortierbare Tabellenspalten: Pfeil im Kopf zeigt die Richtung, ein blasser Doppelpfeil die Moeglichkeit */
+.tabelle th.sortierbar { cursor: pointer; user-select: none; white-space: nowrap; }
+.tabelle th.sortierbar:hover { color: var(--text); }
+.tabelle th.sortierbar::after { content: " ↕"; opacity: 0.45; }
+.tabelle th.sortierbar[aria-sort="ascending"]::after { content: " ▲"; opacity: 1; color: var(--akzent-hell); }
+.tabelle th.sortierbar[aria-sort="descending"]::after { content: " ▼"; opacity: 1; color: var(--akzent-hell); }
+
+/* Einblenden beim Seitenwechsel: gestaffelt (Reihenfolge ueber --i, gesetzt von shell.js) */
+@keyframes rein { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.anim { opacity: 0; animation: rein var(--anim-dauer) ease-out forwards; animation-delay: calc(var(--i, 0) * var(--anim-versatz)); }
+.inhalt.still .anim { opacity: 1; animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .anim { opacity: 1; animation: none; }
+  .spur u, .balken-fuellung { transition: none; }
+}
+body.ruhig .anim { opacity: 1; animation: none; }
+body.ruhig .spur u, body.ruhig .balken-fuellung { transition: none; }
+
+/* Tastaturfokus sichtbar machen */
+.nav-punkt:focus-visible, .nav-umschalter:focus-visible, .chip:focus-visible, .knopf:focus-visible, .begriff:focus-visible, [data-erklaert]:focus-visible,
+.tabelle tr.klick:focus-visible, .tabelle th.sortierbar:focus-visible, select:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--akzent-hell);
+  outline-offset: 2px;
+}
+
+/* Echte Unschaerfe auf Glas (Karten, freistehende Kacheln, Seitenleiste, schwebende Hinweise). */
+@supports (backdrop-filter: blur(1px)) {
+  .karte, .kachel:not(.karte .kachel), .sidebar, .erklaerung-ebene, .nav-tipp {
+    backdrop-filter: blur(var(--unschaerfe)) saturate(1.15);
+  }
+}
+
+/* Transparenz aus oder hoher Kontrast in Windows, oder die App schaltet das Glas ab (Klasse ohne-glas an <html>,
+   z. B. ohne Grafikbeschleunigung): feste Flaechen, keine Unschaerfe. Gilt fuer beide Themen, darum auch
+   [data-thema]. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root, :root[data-thema], .thema-dunkel {
+    --karte: var(--panel); --karte-dicht: var(--panel); --karte-stufe: var(--panel-hover); --panel-schwebend: var(--panel);
+  }
+  .karte, .kachel, .sidebar, .erklaerung-ebene, .nav-tipp { backdrop-filter: none; }
+  .sidebar { background: var(--bg-sidebar); }
+}
+:root.ohne-glas, :root.ohne-glas[data-thema], .ohne-glas .thema-dunkel {
+  --karte: var(--panel); --karte-dicht: var(--panel); --karte-stufe: var(--panel-hover); --panel-schwebend: var(--panel);
+}
+.ohne-glas :is(.karte, .kachel, .sidebar, .erklaerung-ebene, .nav-tipp) { backdrop-filter: none; }
+.ohne-glas .sidebar { background: var(--bg-sidebar); }
+@media (prefers-reduced-motion: reduce) {
+  .kachel.klick { transition: none; }
+}
+body.ruhig .kachel.klick { transition: none; }

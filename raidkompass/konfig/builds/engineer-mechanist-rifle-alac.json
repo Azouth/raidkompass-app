@@ -1,0 +1,282 @@
+{
+ "id": "engineer-mechanist-rifle-alac",
+ "klasse": "Engineer",
+ "spezialisierung": "Mechanist",
+ "anzeige_name": "Alacrity Rifle Mechanist",
+ "rolle": "alac_dps",
+ "nur_bosse": [],
+ "einsteiger": false,
+ "empfohlen": false,
+ "schwierigkeit": 1,
+ "leicht": "einfache_rotation",
+ "chatcode": "[&DQMGNyYfRisNGwAABwEAABobAAAQGwAACRsAAAAAAAAAAAAAAAAAAAAAAAABVQAA]",
+ "build": {
+  "spez": [
+   {
+    "id": 6,
+    "wahl": [
+     3,
+     1,
+     3
+    ],
+    "traits": [
+     1882,
+     482,
+     1947
+    ]
+   },
+   {
+    "id": 38,
+    "wahl": [
+     3,
+     3,
+     1
+    ],
+    "traits": [
+     1914,
+     1923,
+     510
+    ]
+   },
+   {
+    "id": 70,
+    "wahl": [
+     3,
+     2,
+     2
+    ],
+    "traits": [
+     2279,
+     2276,
+     2281
+    ]
+   }
+  ],
+  "heal": 63049,
+  "utilities": [
+   5812,
+   63253,
+   63111
+  ],
+  "elite": 63095,
+  "legenden": [],
+  "tiere": [],
+  "waffen": [
+   {
+    "satz": 1,
+    "haupt": "Rifle",
+    "neben": null
+   }
+  ]
+ },
+ "pflicht": {
+  "traits": [],
+  "skills": [],
+  "waffen": []
+ },
+ "alternativen": {},
+ "ausruestung": {
+  "werte": [
+   {
+    "plaetze": [
+     "Helm",
+     "Shoulders",
+     "Coat",
+     "Gloves",
+     "Leggings",
+     "Boots",
+     "WeaponA1",
+     "WeaponA2",
+     "WeaponB1",
+     "WeaponB2"
+    ],
+    "erlaubt": [
+     1077
+    ]
+   },
+   {
+    "plaetze": [
+     "Backpack",
+     "Amulet",
+     "Accessory1",
+     "Accessory2",
+     "Ring1",
+     "Ring2"
+    ],
+    "erlaubt": [
+     1566
+    ]
+   }
+  ],
+  "rune": [
+   74978
+  ],
+  "sigille": [
+   {
+    "satz": 1,
+    "erlaubt": [
+     24615,
+     24554
+    ]
+   }
+  ],
+  "relikt": [
+   103574
+  ],
+  "infusionen": [
+   39620
+  ],
+  "essen": [
+   41569
+  ],
+  "verbrauch": [
+   43451
+  ]
+ },
+ "anzeige": {
+  "item:103574": {
+   "name": "Relikt der Klaue",
+   "icon": "https://render.guildwars2.com/file/19B5DB56E495C70754A8BE3621CADC0FD7402845/3375220.png"
+  },
+  "item:24554": {
+   "name": "Überlegenes Sigill der Luft",
+   "icon": "https://render.guildwars2.com/file/C337CC61DF2F5EE44B7D053EFF33059111024444/220676.png"
+  },
+  "item:24615": {
+   "name": "Überlegenes Sigill der Heftigkeit",
+   "icon": "https://render.guildwars2.com/file/D7420E430D002E07382035EF0D0F77370C4EE6B8/220662.png"
+  },
+  "item:39620": {
+   "name": "Mächtige +5 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/1B18A669E1900107755B12ABAA7DD2071E974C53/511835.png"
+  },
+  "item:41569": {
+   "name": "Schüssel mit süßer scharfer Butternusskürbissuppe",
+   "icon": "https://render.guildwars2.com/file/FD0A2497B8C711A73AE9A6020118A895091E68E5/561719.png"
+  },
+  "item:43451": {
+   "name": "Wirkungsvoller überlegener Wetzstein",
+   "icon": "https://render.guildwars2.com/file/91AC9F70D30C5E3E22635DF4F30CAFA1F6F803A0/219361.png"
+  },
+  "item:74978": {
+   "name": "Überlegene Rune des Drachenjägers",
+   "icon": "https://render.guildwars2.com/file/E698E699D9A75AC90CA47A3FBA0259216C29041D/1201528.png"
+  },
+  "skill:5812": {
+   "name": "Bombenkit",
+   "icon": "https://render.guildwars2.com/file/B06C59BBB1EC416859E04E7C9859BE020C4B3E17/103399.png"
+  },
+  "skill:63049": {
+   "name": "Gleichrichter-Siegel",
+   "icon": "https://render.guildwars2.com/file/C1060E52F505962C04A32B0267CA0C75475D1105/2503669.png"
+  },
+  "skill:63095": {
+   "name": "Übertaktungs-Siegel",
+   "icon": "https://render.guildwars2.com/file/A82F0980D5ED24F305FA57F3A929C1E90D26327F/2503668.png"
+  },
+  "skill:63111": {
+   "name": "Verschiebungs-Siegel",
+   "icon": "https://render.guildwars2.com/file/EB1BBD04D00E70E40117034CE91F5DC2A9E3C334/2503689.png"
+  },
+  "skill:63253": {
+   "name": "Wucht-Siegel",
+   "icon": "https://render.guildwars2.com/file/C540CA603AE4BDE57698082CE62396075699DD63/2503690.png"
+  },
+  "spez:38": {
+   "name": "Schusswaffen",
+   "icon": "https://render.guildwars2.com/file/67A2C92B59BC94EDD3D857C2DD18E1A02A631F98/1011990.png"
+  },
+  "spez:6": {
+   "name": "Sprengstoff",
+   "icon": "https://render.guildwars2.com/file/7DCC0CC4CE0E550C36F37F65469FF3103E2F2DA5/1011989.png"
+  },
+  "spez:70": {
+   "name": "Mech-Lenker",
+   "icon": "https://render.guildwars2.com/file/F86CDF34404C0B5A01CD0CBB9D7D0DC1D8CC48CF/2503608.png"
+  },
+  "trait:1882": {
+   "name": "Glaskanone",
+   "icon": "https://render.guildwars2.com/file/63B2BD4FCDA047EA740E5DEA0EBF593308320713/1012344.png"
+  },
+  "trait:1914": {
+   "name": "Starkes Kaliber",
+   "icon": "https://render.guildwars2.com/file/BA01D09FE6ADFCF4BCC0B7BF061FC8A506BE4C4E/1012356.png"
+  },
+  "trait:1923": {
+   "name": "Ohne Zielfernrohr",
+   "icon": "https://render.guildwars2.com/file/BDE5F642B025FACD7B44D9599822CBF80DA6F257/1012359.png"
+  },
+  "trait:1947": {
+   "name": "Großer Knaller",
+   "icon": "https://render.guildwars2.com/file/0122FE72473C12BA0661EABA18F5B83022066EDB/2261506.png"
+  },
+  "trait:2276": {
+   "name": "Mech-Rahmen: Kanalisierende Leitungen",
+   "icon": "https://render.guildwars2.com/file/EA4C0233E57A24A4C4417C0CC955B2D8C12D5B34/2503625.png"
+  },
+  "trait:2279": {
+   "name": "Mech-Arme: Jade-Kanonen",
+   "icon": "https://render.guildwars2.com/file/73600241FA662501C5D617719A7B4792F30B2846/2503622.png"
+  },
+  "trait:2281": {
+   "name": "Mech-Kern: Barriere-Antrieb",
+   "icon": "https://render.guildwars2.com/file/EEE0C0D90EB9E244B3F11BA0AF7C77E3D83AF576/2503627.png"
+  },
+  "trait:482": {
+   "name": "Zielsuchende Rakete",
+   "icon": "https://render.guildwars2.com/file/284CE83D6CC7169E1B0D045054566E0D0A7D052B/1012345.png"
+  },
+  "trait:510": {
+   "name": "Heavy Metal",
+   "icon": "https://render.guildwars2.com/file/68380515301D93ABD5E7A4C89748F80CD819EB3F/1012357.png"
+  },
+  "werte:1077": {
+   "name": "Berserkerhafter",
+   "attribute": [
+    "Power",
+    "Precision",
+    "CritDamage"
+   ]
+  },
+  "werte:1566": {
+   "name": "Wahrsagerischer",
+   "attribute": [
+    "Power",
+    "Precision",
+    "CritDamage",
+    "BoonDuration"
+   ]
+  }
+ },
+ "texte": {
+  "kurz": "Du machst Schaden aus der Ferne, dein Mech gibt Alacrity.",
+  "so_spielst_du": [
+   "Halt deinen Mech bei der Gruppe, seine Barriere gibt die Alacrity.",
+   "Nutz F1 bis F3, sobald sie bereit sind, damit die Alacrity nicht abreißt.",
+   "Setz am Gewehr Fertigkeit 2, 3 und 4 ein, sobald sie bereit sind.",
+   "Wirf mit Bombenkit kurz deine Bomben und leg das Kit wieder weg."
+  ],
+  "ueben": "Spiel die Abfolge aus dem Video am Golem erst langsam nach. Vergleich danach deinen DPS mit dem letzten Mal."
+ },
+ "links": {
+  "rotation": "https://www.youtube.com/watch?v=k-l9OjluaHU",
+  "weitere": [
+   "https://en.gw2skills.net/editor/?PewAQlrlxy4YvMXWMOuLfxVA-DSRYBRBDO4zoNJQFKAZ+hIIhxG4tExZEA-e"
+  ]
+ },
+ "quelle": {
+  "art": "video",
+  "ersteller": "MrMystic",
+  "url": "https://www.youtube.com/watch?v=k-l9OjluaHU",
+  "abgerufen": "2026-12-23",
+  "stand_quelle": "Video vom 2026-02-03, Build-Link der Videobeschreibung",
+  "lizenz": null
+ },
+ "balance_stand": "2026-01-13",
+ "pruefung": {
+  "datum": "2026-12-23",
+  "status": "quelle_alt",
+  "faktencheck": "faktencheck-builds-li.md#engineer-mechanist-rifle-alac"
+ },
+ "richtwert": null
+}

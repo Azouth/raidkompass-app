@@ -1,0 +1,64 @@
+# Betrieb auf dem Server. Liegt dort als /opt/raidkompass/compose.yaml (nur root schreibbar);
+# raidkompass-betrieb nimmt eine hochgeladene Fassung nur an, wenn sie gleich ist.
+# Docker umgeht ufw: deshalb veroeffentlicht nur Caddy Ports (80 und 443), der Server bleibt intern.
+name: raidkompass
+
+services:
+  app:
+    image: raidkompass-app:aktuell
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # Nur Caddy darf die Absenderadresse weiterreichen (Mengengrenzen je Adresse).
+      FORWARDED_ALLOW_IPS: 172.30.57.2
+    volumes:
+      - /var/lib/raidkompass/daten:/daten
+    networks:
+      intern:
+        ipv4_address: 172.30.57.3
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    # Obergrenze, damit ein Fehler nicht den ganzen Server lahmlegt.
+    # Gemessen am Entwickler-PC: json.loads braucht etwa das Siebenfache der Groesse; ein
+    # Top-Log von hoechstens 40 MB also knapp 300 MB, zwei zugleich (wingman.gleichzeitig) dazu
+    # der Grundbedarf des Servers (etwa 150 MB): 1 GB laesst Reserve.
+    mem_limit: 1g
+    logging:
+      driver: journald
+      options: {tag: "raidkompass-app"}
+
+  caddy:
+    image: raidkompass-caddy:aktuell
+    restart: unless-stopped
+    depends_on: [app]
+    environment:
+      DOMAIN: ${DOMAIN:?DOMAIN fehlt in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - caddy_daten:/data
+      - caddy_konfig:/config
+      - /var/lib/raidkompass/updates:/srv/updates:ro
+    networks:
+      intern:
+        ipv4_address: 172.30.57.2
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: ["no-new-privileges:true"]
+    logging:
+      driver: journald
+      options: {tag: "raidkompass-caddy"}
+
+networks:
+  intern:
+    ipam:
+      config:
+        - subnet: 172.30.57.0/24
+
+volumes:
+  caddy_daten:
+  caddy_konfig:

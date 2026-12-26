@@ -1,0 +1,4448 @@
+{
+ "stand": 1,
+ "slug": "super-kodan-brothers",
+ "trigger_ids": [
+  22343
+ ],
+ "nr": 1,
+ "sicherheit": "entwurf",
+ "einleitung": "Zwei Kodan-Krieger in einer runden Arena. Du triffst beide zusammen, denn der letzte wird allein viel stärker.",
+ "pruefung": {
+  "mess": {
+   "datum": "2026-12-22",
+   "beleg": "eigene Auswertung"
+  },
+  "sicht": {
+   "datum": "2026-12-22",
+   "beleg": "eigene Auswertung"
+  },
+  "fakten": {
+   "datum": "2026-12-20",
+   "beleg": "eigene Auswertung"
+  }
+ },
+ "spielbuild": {
+  "build": 211823,
+  "datum": "2026-12-17",
+  "quelle": "L1",
+  "hinweis": "Positionen aus 4 öffentlichen Logs der Spielstände 210914 und 211823; das ist der neueste."
+ },
+ "quellen": {
+  "Q1": {
+   "titel": "Hardstuck: Voice of the Fallen and Claw of the Fallen",
+   "url": "https://hardstuck.gg/gw2/guides/icebrood-saga/voice-of-the-fallen-and-claw-of-the-fallen/",
+   "abruf": "2026-12-22"
+  },
+  "Q2": {
+   "titel": "GuildJen: Voice and Claw of the Fallen Raid Guide",
+   "url": "https://guildjen.com/voice-of-the-fallen-and-claw-of-the-fallen-raid-guide/",
+   "datum": "2026-04-07",
+   "abruf": "2026-12-22"
+  },
+  "Q3": {
+   "titel": "MetaBattle: The Voice and the Claw Strategy Guide",
+   "url": "https://metabattle.com/wiki/Guide:The_Voice_and_the_Claw_Raid_Encounter_Strategy_Guide",
+   "abruf": "2026-12-22"
+  },
+  "Q4": {
+   "titel": "Elite Insights: SuperKodanBrothers.cs",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidEncounters/IcebroodSaga/Bjora/Bosses/SuperKodanBrothers.cs",
+   "abruf": "2026-12-22"
+  },
+  "Q5": {
+   "titel": "Guild Wars 2 Wiki: Voice and Claw of the Fallen",
+   "url": "https://wiki.guildwars2.com/wiki/Voice_of_the_Fallen_and_Claw_of_the_Fallen",
+   "abruf": "2026-12-22"
+  },
+  "L1": {
+   "titel": "Messung Voice und Claw Normal: 3 öffentliche Logs (Median)",
+   "log": "guide-messung/super-kodan-brothers.json",
+   "modus": "normal",
+   "abruf": "2026-12-22"
+  },
+  "L2": {
+   "titel": "Messung Szenen: 4 öffentliche Logs mit Replay",
+   "log": "guide-messung/super-kodan-brothers-szenen.json",
+   "modus": "normal",
+   "abruf": "2026-12-22"
+  }
+ },
+ "begriffe": [
+  {
+   "wort": "Voice",
+   "erklaerung": "Voice of the Fallen: der Boss mit dem Bogen. Sie steht fest und schießt aus der Ferne."
+  },
+  {
+   "wort": "Claw",
+   "erklaerung": "Claw of the Fallen: der Boss mit dem Hammer. Er kämpft im Nahkampf und springt zu entfernten Spielern."
+  },
+  {
+   "wort": "Ghostly Grasp",
+   "erklaerung": "Ein Kreis unter jedem Spieler (im deutschen Spiel: Geisterhafter Griff). Danach schlägt dort ein Pfeil ein, der dich festsetzt."
+  },
+  {
+   "wort": "Falle",
+   "erklaerung": "Eine Fläche am Boden, die der Pfeil liegen lässt. Wer sie berührt, kann nicht mehr laufen."
+  },
+  {
+   "wort": "Projektilabwehr",
+   "erklaerung": "Fähigkeiten, die Geschosse blocken, zerstören oder zurückwerfen, zum Beispiel Feedback vom Mesmer."
+  },
+  {
+   "wort": "Hammer Spin",
+   "erklaerung": "Die Claw dreht sich mit dem Hammer in der Mitte (im deutschen Spiel: Hammer-Drehschlag)."
+  },
+  {
+   "wort": "Feuerwand",
+   "erklaerung": "Groundshaker: eine brennende Linie von der Claw bis zur Mitte. Danach brennt die ganze rechte Hälfte."
+  },
+  {
+   "wort": "Stunbreak",
+   "erklaerung": "Eine Fähigkeit, die eine Betäubung oder ein Umwerfen sofort beendet."
+  },
+  {
+   "wort": "Breakbar",
+   "erklaerung": "Leiste unter dem Lebensbalken. Leert ihr sie mit CC, trennen sich Voice und Claw wieder."
+  },
+  {
+   "wort": "CC",
+   "erklaerung": "Crowd Control: Fähigkeiten wie Betäuben, Wegstoßen oder Umwerfen. Sie leeren die Breakbar."
+  },
+  {
+   "wort": "Flächenschaden",
+   "erklaerung": "Schaden, der mehrere Gegner nebeneinander zugleich trifft."
+  },
+  {
+   "wort": "Verschmelzung",
+   "erklaerung": "Deadly Synergy: Nach etwa zwei Minuten werden beide in der Mitte zu einem Boss mit einer Breakbar."
+  }
+ ],
+ "arena": {
+  "gelaende": {
+   "art": "prozedural",
+   "stil": "eis",
+   "umgebung": "fels"
+  },
+  "rechteck": [
+   -540,
+   -1329,
+   1900,
+   1111
+  ],
+  "drehung": 0,
+  "r": 1080,
+  "r_quelle": "L2",
+  "legende": "Norden ist oben. Die Voice startet unten links, die Claw springt zu euch.",
+  "formen": [
+   {
+    "art": "kreis",
+    "mitte": "mitte",
+    "r": 1080,
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "wand",
+    "material": "stein",
+    "quelle": "L2"
+   }
+  ],
+  "objekte": [],
+  "orte": {
+   "mitte": {
+    "x": 680,
+    "y": -109,
+    "quelle": "L2",
+    "messung": "arena/orte/mitte"
+   },
+   "platz_voice_start": {
+    "x": 316,
+    "y": -403,
+    "quelle": "L2",
+    "messung": "plaetze/orte/voice_start"
+   },
+   "platz_links": {
+    "x": -342,
+    "y": -208,
+    "quelle": "L2",
+    "messung": "plaetze/orte/links"
+   },
+   "platz_rechts": {
+    "x": 1700,
+    "y": -53,
+    "quelle": "L2",
+    "messung": "plaetze/orte/rechts"
+   },
+   "platz_oben": {
+    "x": 601,
+    "y": 871,
+    "quelle": "L2",
+    "messung": "plaetze/orte/oben"
+   },
+   "gruppe_1": {
+    "x": 310,
+    "y": -450,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Position 1/gruppe",
+    "beispiel": true
+   },
+   "voice_1": {
+    "x": 316,
+    "y": -403,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Position 1/boss/Voice of the Fallen"
+   },
+   "voice_2": {
+    "x": -342,
+    "y": -208,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Position 2/boss/Voice of the Fallen"
+   },
+   "voice_3": {
+    "x": -342,
+    "y": -208,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Position 3/boss/Voice of the Fallen"
+   },
+   "start_claw_1": {
+    "x": 842,
+    "y": 329,
+    "quelle": "L2",
+    "messung": "start/orte/claw_1",
+    "beispiel": true
+   },
+   "start_claw_2": {
+    "x": 774,
+    "y": 234,
+    "quelle": "L2",
+    "messung": "start/orte/claw_2",
+    "beispiel": true
+   },
+   "start_claw_3": {
+    "x": 648,
+    "y": 62,
+    "quelle": "L2",
+    "messung": "start/orte/claw_3",
+    "beispiel": true
+   },
+   "start_claw_4": {
+    "x": 540,
+    "y": -113,
+    "quelle": "L2",
+    "messung": "start/orte/claw_4",
+    "beispiel": true
+   },
+   "start_claw_5": {
+    "x": 472,
+    "y": -237,
+    "quelle": "L2",
+    "messung": "start/orte/claw_5",
+    "beispiel": true
+   },
+   "start_claw_6": {
+    "x": 444,
+    "y": -286,
+    "quelle": "L2",
+    "messung": "start/orte/claw_6",
+    "beispiel": true
+   },
+   "start_claw_7": {
+    "x": 348,
+    "y": -385,
+    "quelle": "L2",
+    "messung": "start/orte/claw_7",
+    "beispiel": true
+   },
+   "start_gruppe_1": {
+    "x": 191,
+    "y": -557,
+    "quelle": "L2",
+    "messung": "start/orte/gruppe_1",
+    "beispiel": true
+   },
+   "start_gruppe_2": {
+    "x": 294,
+    "y": -461,
+    "quelle": "L2",
+    "messung": "start/orte/gruppe_2",
+    "beispiel": true
+   },
+   "start_gruppe_3": {
+    "x": 297,
+    "y": -434,
+    "quelle": "L2",
+    "messung": "start/orte/gruppe_3",
+    "beispiel": true
+   },
+   "start_gruppe_4": {
+    "x": 329,
+    "y": -448,
+    "quelle": "L2",
+    "messung": "start/orte/gruppe_4",
+    "beispiel": true
+   },
+   "start_gruppe_5": {
+    "x": 350,
+    "y": -456,
+    "quelle": "L2",
+    "messung": "start/orte/gruppe_5",
+    "beispiel": true
+   },
+   "start_du_1": {
+    "x": 293,
+    "y": -581,
+    "quelle": "L2",
+    "messung": "start/orte/du_1",
+    "beispiel": true
+   },
+   "start_du_2": {
+    "x": 284,
+    "y": -435,
+    "quelle": "L2",
+    "messung": "start/orte/du_2",
+    "beispiel": true
+   },
+   "start_du_3": {
+    "x": 283,
+    "y": -427,
+    "quelle": "L2",
+    "messung": "start/orte/du_3",
+    "beispiel": true
+   },
+   "start_du_4": {
+    "x": 318,
+    "y": -439,
+    "quelle": "L2",
+    "messung": "start/orte/du_4",
+    "beispiel": true
+   },
+   "start_du_5": {
+    "x": 302,
+    "y": -469,
+    "quelle": "L2",
+    "messung": "start/orte/du_5",
+    "beispiel": true
+   },
+   "grasp_falle_1": {
+    "x": 245,
+    "y": -519,
+    "quelle": "L2",
+    "messung": "grasp/orte/falle_1"
+   },
+   "grasp_falle_5": {
+    "x": 239,
+    "y": -550,
+    "quelle": "L2",
+    "messung": "grasp/orte/falle_5"
+   },
+   "grasp_falle_6": {
+    "x": 325,
+    "y": -439,
+    "quelle": "L2",
+    "messung": "grasp/orte/falle_6"
+   },
+   "grasp_falle_7": {
+    "x": 245,
+    "y": -441,
+    "quelle": "L2",
+    "messung": "grasp/orte/falle_7"
+   },
+   "grasp_du_3": {
+    "x": 280,
+    "y": -463,
+    "quelle": "L2",
+    "messung": "grasp/orte/du_3",
+    "beispiel": true
+   },
+   "grasp_claw_1": {
+    "x": 329,
+    "y": -443,
+    "quelle": "L2",
+    "messung": "grasp/orte/claw_1"
+   },
+   "ortswechsel_claw_a": {
+    "x": 358,
+    "y": -450,
+    "quelle": "L2",
+    "messung": "ortswechsel/orte/claw_a"
+   },
+   "ortswechsel_claw_b": {
+    "x": -158,
+    "y": -44,
+    "quelle": "L2",
+    "messung": "ortswechsel/orte/claw_b"
+   },
+   "ortswechsel_claw_c": {
+    "x": -182,
+    "y": -25,
+    "quelle": "L2",
+    "messung": "ortswechsel/orte/claw_c"
+   },
+   "ortswechsel_gruppe_1": {
+    "x": 291,
+    "y": -418,
+    "quelle": "L2",
+    "messung": "ortswechsel/orte/gruppe_1",
+    "beispiel": true
+   },
+   "ortswechsel_gruppe_2": {
+    "x": 269,
+    "y": -414,
+    "quelle": "L2",
+    "messung": "ortswechsel/orte/gruppe_2",
+    "beispiel": true
+   },
+   "ortswechsel_gruppe_3": {
+    "x": -73,
+    "y": -289,
+    "quelle": "L2",
+    "messung": "ortswechsel/orte/gruppe_3",
+    "beispiel": true
+   },
+   "ortswechsel_gruppe_4": {
+    "x": -241,
+    "y": -249,
+    "quelle": "L2",
+    "messung": "ortswechsel/orte/gruppe_4",
+    "beispiel": true
+   },
+   "ortswechsel_gruppe_5": {
+    "x": -262,
+    "y": -246,
+    "quelle": "L2",
+    "messung": "ortswechsel/orte/gruppe_5",
+    "beispiel": true
+   },
+   "ortswechsel_gruppe_6": {
+    "x": -184,
+    "y": -47,
+    "quelle": "L2",
+    "messung": "ortswechsel/orte/gruppe_6",
+    "beispiel": true
+   },
+   "ortswechsel_gruppe_7": {
+    "x": -189,
+    "y": -46,
+    "quelle": "L2",
+    "messung": "ortswechsel/orte/gruppe_7",
+    "beispiel": true
+   },
+   "ortswechsel_gruppe_8": {
+    "x": -239,
+    "y": -108,
+    "quelle": "L2",
+    "messung": "ortswechsel/orte/gruppe_8",
+    "beispiel": true
+   },
+   "ortswechsel_gruppe_9": {
+    "x": -253,
+    "y": -193,
+    "quelle": "L2",
+    "messung": "ortswechsel/orte/gruppe_9",
+    "beispiel": true
+   },
+   "ortswechsel_gruppe_10": {
+    "x": -268,
+    "y": -246,
+    "quelle": "L2",
+    "messung": "ortswechsel/orte/gruppe_10",
+    "beispiel": true
+   },
+   "ortswechsel_gruppe_11": {
+    "x": -219,
+    "y": -247,
+    "quelle": "L2",
+    "messung": "ortswechsel/orte/gruppe_11",
+    "beispiel": true
+   },
+   "ortswechsel_gruppe_12": {
+    "x": -255,
+    "y": -161,
+    "quelle": "L2",
+    "messung": "ortswechsel/orte/gruppe_12",
+    "beispiel": true
+   },
+   "ortswechsel_gruppe_13": {
+    "x": -254,
+    "y": -196,
+    "quelle": "L2",
+    "messung": "ortswechsel/orte/gruppe_13",
+    "beispiel": true
+   },
+   "ortswechsel_gruppe_14": {
+    "x": 340,
+    "y": -91,
+    "quelle": "L2",
+    "messung": "ortswechsel/orte/gruppe_14",
+    "beispiel": true
+   },
+   "ortswechsel_du_1": {
+    "x": 263,
+    "y": -361,
+    "quelle": "L2",
+    "messung": "ortswechsel/orte/du_1",
+    "beispiel": true
+   },
+   "ortswechsel_du_2": {
+    "x": 263,
+    "y": -361,
+    "quelle": "L2",
+    "messung": "ortswechsel/orte/du_2",
+    "beispiel": true
+   },
+   "ortswechsel_du_3": {
+    "x": 151,
+    "y": -359,
+    "quelle": "L2",
+    "messung": "ortswechsel/orte/du_3",
+    "beispiel": true
+   },
+   "ortswechsel_du_4": {
+    "x": -227,
+    "y": -240,
+    "quelle": "L2",
+    "messung": "ortswechsel/orte/du_4",
+    "beispiel": true
+   },
+   "ortswechsel_du_5": {
+    "x": -233,
+    "y": -238,
+    "quelle": "L2",
+    "messung": "ortswechsel/orte/du_5",
+    "beispiel": true
+   },
+   "ortswechsel_du_6": {
+    "x": -135,
+    "y": 11,
+    "quelle": "L2",
+    "messung": "ortswechsel/orte/du_6",
+    "beispiel": true
+   },
+   "ortswechsel_du_7": {
+    "x": -135,
+    "y": 11,
+    "quelle": "L2",
+    "messung": "ortswechsel/orte/du_7",
+    "beispiel": true
+   },
+   "ortswechsel_du_8": {
+    "x": -189,
+    "y": -50,
+    "quelle": "L2",
+    "messung": "ortswechsel/orte/du_8",
+    "beispiel": true
+   },
+   "ortswechsel_du_9": {
+    "x": -210,
+    "y": -305,
+    "quelle": "L2",
+    "messung": "ortswechsel/orte/du_9",
+    "beispiel": true
+   },
+   "ortswechsel_du_10": {
+    "x": -249,
+    "y": -350,
+    "quelle": "L2",
+    "messung": "ortswechsel/orte/du_10",
+    "beispiel": true
+   },
+   "ortswechsel_du_11": {
+    "x": -193,
+    "y": -314,
+    "quelle": "L2",
+    "messung": "ortswechsel/orte/du_11",
+    "beispiel": true
+   },
+   "ortswechsel_du_12": {
+    "x": -236,
+    "y": -121,
+    "quelle": "L2",
+    "messung": "ortswechsel/orte/du_12",
+    "beispiel": true
+   },
+   "ortswechsel_du_13": {
+    "x": -236,
+    "y": -121,
+    "quelle": "L2",
+    "messung": "ortswechsel/orte/du_13",
+    "beispiel": true
+   },
+   "ortswechsel_du_14": {
+    "x": 247,
+    "y": -93,
+    "quelle": "L2",
+    "messung": "ortswechsel/orte/du_14",
+    "beispiel": true
+   },
+   "hammer_spin_getroffen": {
+    "x": 626,
+    "y": -177,
+    "quelle": "L2",
+    "messung": "hammer_spin/orte/getroffen",
+    "beispiel": true
+   },
+   "hammer_spin_gruppe_1": {
+    "x": 263,
+    "y": -410,
+    "quelle": "L2",
+    "messung": "hammer_spin/orte/gruppe_1",
+    "beispiel": true
+   },
+   "hammer_spin_gruppe_2": {
+    "x": 204,
+    "y": -371,
+    "quelle": "L2",
+    "messung": "hammer_spin/orte/gruppe_2",
+    "beispiel": true
+   },
+   "hammer_spin_gruppe_3": {
+    "x": -73,
+    "y": -289,
+    "quelle": "L2",
+    "messung": "hammer_spin/orte/gruppe_3",
+    "beispiel": true
+   },
+   "hammer_spin_gruppe_4": {
+    "x": -241,
+    "y": -249,
+    "quelle": "L2",
+    "messung": "hammer_spin/orte/gruppe_4",
+    "beispiel": true
+   },
+   "hammer_spin_gruppe_5": {
+    "x": -275,
+    "y": -229,
+    "quelle": "L2",
+    "messung": "hammer_spin/orte/gruppe_5",
+    "beispiel": true
+   },
+   "hammer_spin_gruppe_6": {
+    "x": -287,
+    "y": -229,
+    "quelle": "L2",
+    "messung": "hammer_spin/orte/gruppe_6",
+    "beispiel": true
+   },
+   "hammer_spin_gruppe_7": {
+    "x": -289,
+    "y": -185,
+    "quelle": "L2",
+    "messung": "hammer_spin/orte/gruppe_7",
+    "beispiel": true
+   },
+   "hammer_spin_du_1": {
+    "x": 263,
+    "y": -361,
+    "quelle": "L2",
+    "messung": "hammer_spin/orte/du_1",
+    "beispiel": true
+   },
+   "hammer_spin_du_2": {
+    "x": 263,
+    "y": -361,
+    "quelle": "L2",
+    "messung": "hammer_spin/orte/du_2",
+    "beispiel": true
+   },
+   "hammer_spin_du_3": {
+    "x": 151,
+    "y": -359,
+    "quelle": "L2",
+    "messung": "hammer_spin/orte/du_3",
+    "beispiel": true
+   },
+   "hammer_spin_du_4": {
+    "x": -80,
+    "y": -282,
+    "quelle": "L2",
+    "messung": "hammer_spin/orte/du_4",
+    "beispiel": true
+   },
+   "hammer_spin_du_5": {
+    "x": -227,
+    "y": -240,
+    "quelle": "L2",
+    "messung": "hammer_spin/orte/du_5",
+    "beispiel": true
+   },
+   "hammer_spin_du_6": {
+    "x": -258,
+    "y": -229,
+    "quelle": "L2",
+    "messung": "hammer_spin/orte/du_6",
+    "beispiel": true
+   },
+   "hammer_spin_du_7": {
+    "x": -265,
+    "y": -226,
+    "quelle": "L2",
+    "messung": "hammer_spin/orte/du_7",
+    "beispiel": true
+   },
+   "groundshaker_rechts_du_1": {
+    "x": 424,
+    "y": -39,
+    "quelle": "L2",
+    "messung": "groundshaker/orte/rechts_du_1",
+    "beispiel": true
+   },
+   "groundshaker_rechts_du_2": {
+    "x": 619,
+    "y": -19,
+    "quelle": "L2",
+    "messung": "groundshaker/orte/rechts_du_2",
+    "beispiel": true
+   },
+   "groundshaker_rechts_du_3": {
+    "x": 685,
+    "y": -23,
+    "quelle": "L2",
+    "messung": "groundshaker/orte/rechts_du_3",
+    "beispiel": true
+   },
+   "gs_feuer": {
+    "x": 890,
+    "y": 60,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "groundshaker_claw_1": {
+    "x": 601,
+    "y": 871,
+    "quelle": "L2",
+    "messung": "groundshaker/orte/claw_1",
+    "beispiel": true
+   },
+   "groundshaker_claw_2": {
+    "x": 601,
+    "y": 871,
+    "quelle": "L2",
+    "messung": "groundshaker/orte/claw_2",
+    "beispiel": true
+   },
+   "groundshaker_claw_3": {
+    "x": 279,
+    "y": 518,
+    "quelle": "L2",
+    "messung": "groundshaker/orte/claw_3",
+    "beispiel": true
+   },
+   "groundshaker_claw_4": {
+    "x": -12,
+    "y": 198,
+    "quelle": "L2",
+    "messung": "groundshaker/orte/claw_4",
+    "beispiel": true
+   },
+   "groundshaker_claw_5": {
+    "x": -142,
+    "y": 55,
+    "quelle": "L2",
+    "messung": "groundshaker/orte/claw_5",
+    "beispiel": true
+   },
+   "groundshaker_gruppe_1": {
+    "x": -77,
+    "y": -2,
+    "quelle": "L2",
+    "messung": "groundshaker/orte/gruppe_1",
+    "beispiel": true
+   },
+   "groundshaker_gruppe_2": {
+    "x": -222,
+    "y": -95,
+    "quelle": "L2",
+    "messung": "groundshaker/orte/gruppe_2",
+    "beispiel": true
+   },
+   "groundshaker_gruppe_3": {
+    "x": -239,
+    "y": -144,
+    "quelle": "L2",
+    "messung": "groundshaker/orte/gruppe_3",
+    "beispiel": true
+   },
+   "groundshaker_gruppe_4": {
+    "x": -244,
+    "y": -162,
+    "quelle": "L2",
+    "messung": "groundshaker/orte/gruppe_4",
+    "beispiel": true
+   },
+   "groundshaker_gruppe_5": {
+    "x": -301,
+    "y": -174,
+    "quelle": "L2",
+    "messung": "groundshaker/orte/gruppe_5",
+    "beispiel": true
+   },
+   "groundshaker_du_1": {
+    "x": -135,
+    "y": 11,
+    "quelle": "L2",
+    "messung": "groundshaker/orte/du_1",
+    "beispiel": true
+   },
+   "groundshaker_du_2": {
+    "x": -174,
+    "y": -34,
+    "quelle": "L2",
+    "messung": "groundshaker/orte/du_2",
+    "beispiel": true
+   },
+   "groundshaker_du_3": {
+    "x": -190,
+    "y": -52,
+    "quelle": "L2",
+    "messung": "groundshaker/orte/du_3",
+    "beispiel": true
+   },
+   "groundshaker_du_4": {
+    "x": -190,
+    "y": -52,
+    "quelle": "L2",
+    "messung": "groundshaker/orte/du_4",
+    "beispiel": true
+   },
+   "groundshaker_du_5": {
+    "x": -304,
+    "y": -77,
+    "quelle": "L2",
+    "messung": "groundshaker/orte/du_5",
+    "beispiel": true
+   },
+   "deluge_du_1": {
+    "x": -193,
+    "y": -314,
+    "quelle": "L2",
+    "messung": "deluge/orte/du_1",
+    "beispiel": true
+   },
+   "deluge_du_2": {
+    "x": -193,
+    "y": -314,
+    "quelle": "L2",
+    "messung": "deluge/orte/du_2",
+    "beispiel": true
+   },
+   "deluge_du_3": {
+    "x": -206,
+    "y": -303,
+    "quelle": "L2",
+    "messung": "deluge/orte/du_3",
+    "beispiel": true
+   },
+   "deluge_gruppe_1": {
+    "x": -219,
+    "y": -247,
+    "quelle": "L2",
+    "messung": "deluge/orte/gruppe_1",
+    "beispiel": true
+   },
+   "deluge_gruppe_2": {
+    "x": -244,
+    "y": -259,
+    "quelle": "L2",
+    "messung": "deluge/orte/gruppe_2",
+    "beispiel": true
+   },
+   "deluge_gruppe_3": {
+    "x": -265,
+    "y": -244,
+    "quelle": "L2",
+    "messung": "deluge/orte/gruppe_3",
+    "beispiel": true
+   },
+   "syn_0": {
+    "x": 368,
+    "y": 71,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "syn_1": {
+    "x": 602,
+    "y": 181,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "syn_1h": {
+    "x": 711,
+    "y": 189,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "syn_2": {
+    "x": 816,
+    "y": 158,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "syn_2h": {
+    "x": 903,
+    "y": 92,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "syn_3": {
+    "x": 960,
+    "y": -1,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "syn_3h": {
+    "x": 980,
+    "y": -106,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "syn_4": {
+    "x": 962,
+    "y": -212,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "syn_4h": {
+    "x": 906,
+    "y": -306,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "syn_5": {
+    "x": 821,
+    "y": -374,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "syn_steht": {
+    "x": 654,
+    "y": 190,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "bar_start": {
+    "x": 445,
+    "y": -195,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "bar_links": {
+    "x": 463,
+    "y": 16,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "bar_oben": {
+    "x": 574,
+    "y": 118,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "bar_oben_r": {
+    "x": 766,
+    "y": 126,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "bar_rechts": {
+    "x": 907,
+    "y": -3,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "hammer_gruppe_1": {
+    "x": 432,
+    "y": -114,
+    "quelle": "L2",
+    "messung": "hammer/orte/gruppe_1",
+    "beispiel": true
+   },
+   "hammer_gruppe_2": {
+    "x": 475,
+    "y": -125,
+    "quelle": "L2",
+    "messung": "hammer/orte/gruppe_2",
+    "beispiel": true
+   },
+   "hammer_gruppe_3": {
+    "x": 455,
+    "y": -57,
+    "quelle": "L2",
+    "messung": "hammer/orte/gruppe_3",
+    "beispiel": true
+   },
+   "hammer_gruppe_4": {
+    "x": 466,
+    "y": -44,
+    "quelle": "L2",
+    "messung": "hammer/orte/gruppe_4",
+    "beispiel": true
+   },
+   "hammer_claw_1": {
+    "x": 566,
+    "y": -114,
+    "quelle": "L2",
+    "messung": "hammer/orte/claw_1",
+    "beispiel": true
+   },
+   "hammer_claw_2": {
+    "x": 539,
+    "y": -113,
+    "quelle": "L2",
+    "messung": "hammer/orte/claw_2",
+    "beispiel": true
+   },
+   "hammer_du_1": {
+    "x": 444,
+    "y": -85,
+    "quelle": "L2",
+    "messung": "hammer/orte/du_1",
+    "beispiel": true
+   },
+   "hammer_du_2": {
+    "x": 444,
+    "y": -85,
+    "quelle": "L2",
+    "messung": "hammer/orte/du_2",
+    "beispiel": true
+   },
+   "hammer_du_3": {
+    "x": 444,
+    "y": -85,
+    "quelle": "L2",
+    "messung": "hammer/orte/du_3",
+    "beispiel": true
+   },
+   "hammer_du_4": {
+    "x": 444,
+    "y": -85,
+    "quelle": "L2",
+    "messung": "hammer/orte/du_4",
+    "beispiel": true
+   }
+  }
+ },
+ "rollen": [
+  {
+   "id": "dps",
+   "name": "DPS",
+   "kurz": "Mach Schaden."
+  },
+  {
+   "id": "heiler",
+   "name": "Heiler",
+   "kurz": "Halt die Gruppe am Leben."
+  }
+ ],
+ "modi": {
+  "normal": {
+   "enrage_s": 600,
+   "quelle": "Q1"
+  }
+ },
+ "sonderaufgaben": "Projektilabwehr: Teilt ein, wer bei jedem Ghostly Grasp die Pfeile abwehrt.",
+ "schritte": [
+  {
+   "id": "start",
+   "titel": "Start: alle an die Voice",
+   "hp": "Start bis 0:28",
+   "ei_phasen": [
+    "Phase 1",
+    "Position 1"
+   ],
+   "mechaniken": [
+    "beide",
+    "Trapped",
+    "grasp_kreis",
+    "hammerkette",
+    "UnrelPain.A"
+   ],
+   "was": "Voice und Claw stehen getrennt, die Claw springt zu euch.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh mit der Gruppe an der Voice. Die Claw kommt von selbst dazu, triff dann beide. Bring die Voice auf etwa 20 %, dann wechsel zur Claw.",
+     "kurz": "Steh an der Voice, triff beide, wechsel bei 20 % zur Claw.",
+     "objekte": [
+      {
+       "art": "boss",
+       "mechanik": "voice",
+       "ort": "voice_1",
+       "text": "Voice",
+       "marke": "voice"
+      },
+      {
+       "art": "boss",
+       "mechanik": "claw",
+       "ort": {
+        "x": 470,
+        "y": -300
+       },
+       "text": "Claw",
+       "beispiel": true,
+       "marke": "claw"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_1",
+       "text": "Gruppe"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "grasp_kreis",
+       "ort": "du",
+       "text": "Ghostly Grasp"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": 180,
+        "y": -560
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Steh mit der Gruppe an der Voice. Heil die Gruppe und entferne Zustände, wenn jemand festsitzt. Gib Stability gegen den Hammer der Claw.",
+     "kurz": "Heil die Gruppe, gib Stability gegen den Hammer."
+    }
+   }
+  },
+  {
+   "id": "spin",
+   "titel": "Erster Ortswechsel: Hammer Spin",
+   "hp": "0:28 bis 0:59",
+   "ei_phasen": [
+    "Position 2",
+    "Position 6",
+    "Position 10"
+   ],
+   "mechaniken": [
+    "Teleport",
+    "hammer_spin",
+    "Trapped",
+    "grasp_kreis",
+    "hammerkette",
+    "UnrelPain.A"
+   ],
+   "was": "Die Voice springt nach links, die Claw dreht sich in der Mitte.",
+   "szenen": {
+    "dps": {
+     "satz": "Lauf sofort nach links zur Voice. Bleib dort, bis die Claw von selbst zu euch kommt.",
+     "kurz": "Lauf nach links zur Voice, meide die Mitte.",
+     "objekte": [
+      {
+       "art": "boss",
+       "mechanik": "voice",
+       "ort": "voice_2",
+       "text": "Voice",
+       "marke": "voice"
+      },
+      {
+       "art": "boss",
+       "mechanik": "claw",
+       "ort": {
+        "x": 680,
+        "y": -109
+       },
+       "text": "Claw",
+       "beispiel": true,
+       "marke": "claw"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "hammer_spin",
+       "ort": {
+        "x": 680,
+        "y": -109
+       },
+       "text": "Hammer Spin"
+      },
+      {
+       "art": "gruppe",
+       "ort": {
+        "x": -250,
+        "y": -90
+       },
+       "text": "Gruppe",
+       "beispiel": true
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": -210,
+        "y": -330
+       },
+       "beispiel": true
+      },
+      {
+       "art": "pfeil",
+       "von": {
+        "x": 300,
+        "y": -450
+       },
+       "nach": {
+        "x": -140,
+        "y": -350
+       }
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Lauf mit der Gruppe nach links zur Voice. Heil die Gruppe und entferne Zustände, wenn jemand festsitzt.",
+     "kurz": "Lauf mit nach links, heil die Gruppe."
+    }
+   }
+  },
+  {
+   "id": "feuer",
+   "titel": "Zweiter Ortswechsel: rechts brennt es",
+   "hp": "0:59 bis 1:30",
+   "ei_phasen": [
+    "Position 3",
+    "Position 7"
+   ],
+   "mechaniken": [
+    "Teleport",
+    "Groundshaker.H",
+    "Groundpiercer.H",
+    "Trapped",
+    "grasp_kreis",
+    "hammerkette",
+    "UnrelPain.A"
+   ],
+   "was": "Die Claw springt nach oben und schlägt eine Feuerwand zur Mitte.",
+   "szenen": {
+    "dps": {
+     "satz": "Bleib links bei der Voice. Lauf der Claw nicht nach, die rechte Hälfte brennt zehn Sekunden.",
+     "kurz": "Bleib links bei der Voice.",
+     "objekte": [
+      {
+       "art": "kegel",
+       "mechanik": "Groundpiercer.H",
+       "ort": {
+        "x": 680,
+        "y": -109
+       },
+       "richtung": 4.6,
+       "breite": 180,
+       "text": "Brennt 10 s"
+      },
+      {
+       "art": "strahl",
+       "mechanik": "Groundshaker.H",
+       "von": "platz_oben",
+       "nach": "mitte",
+       "text": "Feuerwand"
+      },
+      {
+       "art": "boss",
+       "mechanik": "voice",
+       "ort": "voice_3",
+       "text": "Voice",
+       "marke": "voice"
+      },
+      {
+       "art": "boss",
+       "mechanik": "claw",
+       "ort": {
+        "x": 601,
+        "y": 871
+       },
+       "text": "Claw",
+       "beispiel": true,
+       "marke": "claw"
+      },
+      {
+       "art": "gruppe",
+       "ort": {
+        "x": -250,
+        "y": -80
+       },
+       "text": "Gruppe",
+       "beispiel": true
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": -180,
+        "y": -330
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib mit der Gruppe links. Heil die Gruppe und entferne Zustände, wenn jemand festsitzt.",
+     "kurz": "Bleib links, heil die Gruppe."
+    }
+   }
+  },
+  {
+   "id": "welle",
+   "titel": "Dritter Ortswechsel: Welle",
+   "hp": "1:30 bis 2:01",
+   "ei_phasen": [
+    "Position 4",
+    "Position 8"
+   ],
+   "mechaniken": [
+    "Teleport",
+    "deluge",
+    "Trapped",
+    "grasp_kreis",
+    "hammerkette",
+    "UnrelPain.A"
+   ],
+   "was": "Die Voice springt nach rechts, die Claw zu euch nach links.",
+   "szenen": {
+    "dps": {
+     "satz": "Bleib links, dort steht jetzt die Claw. Weich der Welle aus der Mitte aus, dann greif die Claw an.",
+     "kurz": "Bleib links, weich der Welle aus, triff die Claw.",
+     "objekte": [
+      {
+       "art": "ring",
+       "mechanik": "deluge",
+       "ort": {
+        "x": 680,
+        "y": -109
+       },
+       "r": 700,
+       "r_innen": 600,
+       "text": "Welle",
+       "verhalten": {
+        "art": "waechst",
+        "beleg": "Die Welle läuft von der Mitte durch die ganze Arena.",
+        "quelle": "Q3"
+       }
+      },
+      {
+       "art": "boss",
+       "mechanik": "voice",
+       "ort": {
+        "x": 1700,
+        "y": -53
+       },
+       "text": "Voice",
+       "beispiel": true,
+       "marke": "voice"
+      },
+      {
+       "art": "boss",
+       "mechanik": "claw",
+       "ort": {
+        "x": -342,
+        "y": -208
+       },
+       "text": "Claw",
+       "beispiel": true,
+       "marke": "claw"
+      },
+      {
+       "art": "gruppe",
+       "ort": {
+        "x": -250,
+        "y": -80
+       },
+       "text": "Gruppe",
+       "beispiel": true
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": -170,
+        "y": -340
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib mit der Gruppe links an der Claw. Weich der Welle auch selbst aus, dann heil die Getroffenen.",
+     "kurz": "Weich der Welle aus, dann heil die Getroffenen."
+    }
+   }
+  },
+  {
+   "id": "verschmolzen",
+   "titel": "Verschmelzung in der Mitte",
+   "hp": "2:01 bis 2:33",
+   "ei_phasen": [
+    "Voice and Claw 1",
+    "Voice and Claw 2",
+    "Phase 2",
+    "Phase 3",
+    "Position 5",
+    "Position 9"
+   ],
+   "mechaniken": [
+    "Deadly Synergy",
+    "UnrelPain.A"
+   ],
+   "was": "Beide verschmelzen zu einem Boss mit Breakbar, danach beginnt alles von vorn.",
+   "szenen": {
+    "dps": {
+     "satz": "Lauf in die Mitte und brich die Breakbar mit CC. Lauf dabei im Uhrzeigersinn mit den freien Lücken mit.",
+     "kurz": "Brich die Breakbar, lauf im Uhrzeigersinn mit.",
+     "objekte": [
+      {
+       "art": "kegel",
+       "mechanik": "Deadly Synergy",
+       "ort": {
+        "x": 680,
+        "y": -109
+       },
+       "richtung": 174,
+       "breite": 45,
+       "text": "Kegel"
+      },
+      {
+       "art": "kegel",
+       "mechanik": "Deadly Synergy",
+       "ort": {
+        "x": 680,
+        "y": -109
+       },
+       "richtung": 354,
+       "breite": 45
+      },
+      {
+       "art": "boss",
+       "ort": {
+        "x": 680,
+        "y": -109
+       },
+       "text": "Voice und Claw",
+       "beispiel": true
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": 600,
+        "y": 180
+       },
+       "beispiel": true
+      },
+      {
+       "art": "bogen",
+       "um": "mitte",
+       "anteil": 0.36,
+       "von": 95,
+       "nach": 25
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Lauf mit der Gruppe im Uhrzeigersinn. Heil besonders, wenn jemand in einen Kegel gerät, und hilf mit CC.",
+     "kurz": "Lauf mit, heil, setz CC ein."
+    }
+   }
+  },
+  {
+   "id": "letzter",
+   "titel": "Ein Boss tot: der letzte in der Mitte",
+   "hp": "nach dem ersten Tod",
+   "ei_phasen": [
+    "Enrage"
+   ],
+   "mechaniken": [
+    "barrage",
+    "nova",
+    "Enrage",
+    "UnrelPain.A"
+   ],
+   "was": "Der letzte Boss trifft aus der Mitte nacheinander alle vier Viertel.",
+   "szenen": {
+    "dps": {
+     "satz": "Stell dich links nah an den Boss. Lauf kurz vor dem vierten Schlag nach oben, dann weich der Welle aus. Mach dabei vollen Schaden.",
+     "kurz": "Warte links, lauf vor dem vierten Schlag nach oben.",
+     "objekte": [
+      {
+       "art": "kegel",
+       "mechanik": "barrage",
+       "ort": {
+        "x": 680,
+        "y": -109
+       },
+       "richtung": 0,
+       "breite": 90,
+       "text": "Brennt"
+      },
+      {
+       "art": "kegel",
+       "mechanik": "barrage",
+       "ort": {
+        "x": 680,
+        "y": -109
+       },
+       "richtung": 270,
+       "breite": 90,
+       "text": "Dritter Schlag"
+      },
+      {
+       "art": "boss",
+       "ort": {
+        "x": 680,
+        "y": -109
+       },
+       "text": "Letzter Boss",
+       "beispiel": true
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": 430,
+        "y": 30
+       },
+       "beispiel": true
+      },
+      {
+       "art": "bogen",
+       "um": "mitte",
+       "anteil": 0.32,
+       "von": 145,
+       "nach": 110
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Lauf mit der Gruppe im Uhrzeigersinn. Der Schaden steigt mit jeder Runde, spar dafür eine starke Heilung.",
+     "kurz": "Lauf mit, spar eine starke Heilung."
+    }
+   }
+  }
+ ],
+ "mechaniken": [
+  {
+   "id": "voice",
+   "form": "boss",
+   "text": {
+    "name": "Voice",
+    "was": "Der Boss mit dem Bogen. Sie bleibt auf ihrem Platz und schießt aus der Ferne."
+   },
+   "art": "wissen",
+   "info": "Die Voice hat den Bogen und bleibt auf ihrem Platz.",
+   "tun": "Greif sie zuerst an.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "In vier Logs steht sie zwischen den Ortswechseln fest auf ihrem Platz.",
+    "quelle": "L2"
+   }
+  },
+  {
+   "id": "claw",
+   "form": "boss",
+   "text": {
+    "name": "Claw",
+    "was": "Der Boss mit dem Hammer. Er kämpft im Nahkampf und springt zu entfernten Spielern."
+   },
+   "art": "wissen",
+   "info": "Die Claw hat den Hammer und springt zu entfernten Spielern.",
+   "tun": "Lass sie zur Voice kommen.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Nach jedem Ortswechsel beginnt sie auf einem festen Platz, dann läuft sie zu Spielern.",
+    "quelle": "L2"
+   }
+  },
+  {
+   "id": "beide",
+   "form": "symbol",
+   "text": {
+    "name": "Voice und Claw",
+    "was": "Beide sollen etwa gleichzeitig sterben. Stirbt einer zu früh, wird der andere stärker."
+   },
+   "art": "aufgabe",
+   "info": "Stirbt einer zu früh, wird der andere stärker.",
+   "tun": "Bring beide zusammen und töte sie kurz nacheinander."
+  },
+  {
+   "ei_name": "Trapped",
+   "form": "kreis",
+   "r": 120,
+   "farbe": "rot",
+   "quelle": "L2",
+   "art": "ausweichen",
+   "info": "Eine Falle am Boden setzt jeden fest, der sie berührt.",
+   "tun": "Geh raus und lass den Zustand entfernen.",
+   "legende": "Falle",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Der Pfeil lässt eine Falle liegen, die zehn Sekunden bleibt.",
+    "quelle": "Q3"
+   },
+   "zeit": {
+    "erstes": 3200,
+    "lebt": 10000,
+    "quelle": "Q3",
+    "beleg": "MetaBattle: Die Falle bleibt 10 Sekunden. In Logs setzt sie ab 2,2 s nach Cast-Beginn fest."
+   }
+  },
+  {
+   "id": "grasp_kreis",
+   "form": "kreis",
+   "r": 120,
+   "farbe": "orange",
+   "quelle": "L2",
+   "text": {
+    "name": "Ghostly Grasp",
+    "was": "Unter jedem Spieler erscheint ein Kreis, der mitläuft und sich füllt. Dann schlägt dort ein Pfeil ein und legt eine Falle.",
+    "ausweichen": "Wehr die Pfeile ab oder weich aus, wenn der Kreis voll ist."
+   },
+   "anzahl": "jeder",
+   "art": "ausweichen",
+   "info": "Ein Kreis läuft mit dir mit, dann schlägt dort ein Pfeil ein.",
+   "tun": "Wehr den Pfeil ab oder weich ihm aus.",
+   "legende": "Kreis: gleich Pfeil",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Der Kreis folgt dem Spieler und füllt sich in zwei Sekunden.",
+    "quelle": "Q3"
+   },
+   "zeit": {
+    "erstes": 1000,
+    "laedt": 2200,
+    "lebt": 2200,
+    "quelle": "L2",
+    "beleg": "Logs: festgesetzt ab 2,17 s nach Cast-Beginn, ein Cast je Abschnitt."
+   }
+  },
+  {
+   "ei_name": "Teleport",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Etwa alle 31 Sekunden wechseln beide den Platz.",
+   "tun": "Merk dir die Reihenfolge und bleib links.",
+   "zeit": {
+    "erstes": 25000,
+    "takt": 31000,
+    "quelle": "L2",
+    "beleg": "Zwei lange Logs: Ortswechsel bei 25, 56, 87 und 118 s."
+   }
+  },
+  {
+   "id": "hammer_spin",
+   "form": "kreis",
+   "r": 170,
+   "farbe": "rot",
+   "quelle": "L2",
+   "text": {
+    "name": "Hammer Spin",
+    "was": "Die Claw dreht sich in der Mitte und schleudert Spieler weg. Die Voice schießt dazu Pfeile, danach brennt der Boden um die Mitte.",
+    "ausweichen": "Lauf nach dem ersten Ortswechsel sofort nach links zur Voice."
+   },
+   "art": "ausweichen",
+   "info": "Die Claw dreht sich in der Mitte, dort brennt der Boden.",
+   "tun": "Bleib links bei der Voice.",
+   "legende": "Hammer Spin",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Claw steht beim Drehen genau in der Mitte.",
+    "quelle": "L2"
+   },
+   "zeit": {
+    "erstes": 34300,
+    "lebt": 4700,
+    "quelle": "L2",
+    "beleg": "Logs: Cast 34,3 bis 39,0 s. Sieben Getroffene standen 33 bis 167 von der Mitte."
+   }
+  },
+  {
+   "ei_name": "Groundshaker.H",
+   "form": "strahl",
+   "breite": 140,
+   "farbe": "rot",
+   "quelle": "L2",
+   "art": "ausweichen",
+   "info": "Die Claw schlägt oben eine Feuerwand bis zur Mitte.",
+   "tun": "Bleib links von der Wand.",
+   "legende": "Feuerwand",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Alle elf Treffer lagen höchstens 70 neben der Linie von der Claw zur Mitte.",
+    "quelle": "L2"
+   },
+   "zeit": {
+    "erstes": 63800,
+    "laedt": 1200,
+    "lebt": 2900,
+    "quelle": "L2",
+    "beleg": "Logs: Cast bei 63,8 s, Treffer 1,2 bis 2,9 s danach."
+   }
+  },
+  {
+   "ei_name": "Groundpiercer.H",
+   "form": "kegel",
+   "r": 1080,
+   "breite": 180,
+   "farbe": "orange",
+   "quelle": "Q3",
+   "art": "ausweichen",
+   "info": "Die Voice schießt in die Feuerwand, dann brennt die rechte Hälfte.",
+   "tun": "Bleib zehn Sekunden links.",
+   "legende": "Rechte Hälfte brennt",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die ganze rechte Hälfte brennt zehn Sekunden lang.",
+    "quelle": "Q3"
+   },
+   "zeit": {
+    "erstes": 66200,
+    "lebt": 10000,
+    "quelle": "Q3",
+    "beleg": "MetaBattle: 10 Sekunden. Beginn nach dem Cast der Voice, in Logs bei 66,2 s."
+   }
+  },
+  {
+   "id": "deluge",
+   "form": "kreis",
+   "r": 60,
+   "r_ende": 1080,
+   "farbe": "rot",
+   "quelle": "L2",
+   "text": {
+    "name": "Doubled Deluge",
+    "was": "Pfeil und Hammer treffen sich in der Mitte. Von dort läuft eine Welle durch die ganze Arena.",
+    "ausweichen": "Weich aus oder spring, wenn die Welle bei dir ankommt."
+   },
+   "art": "ausweichen",
+   "info": "Pfeil und Hammer treffen die Mitte, dann läuft eine Welle nach außen.",
+   "tun": "Weich der Welle aus, sie macht sehr viel Schaden.",
+   "legende": "Welle",
+   "verhalten": {
+    "art": "waechst",
+    "beleg": "Die Welle startet in der Mitte und läuft durch die Arena.",
+    "quelle": "Q3"
+   },
+   "zeit": {
+    "erstes": 98200,
+    "waechst": 2400,
+    "lebt": 2400,
+    "quelle": "L2",
+    "beleg": "Schaden in Logs: in der Mitte 2,4 bis 3,4 s nach Cast-Beginn, bei 850 bis 1021 nach 4,4 bis 5,4 s."
+   }
+  },
+  {
+   "ei_name": "Deadly Synergy",
+   "form": "kegel",
+   "r": 450,
+   "breite": 45,
+   "farbe": "rot",
+   "quelle": "L2",
+   "art": "cc",
+   "info": "Beide verschmelzen in der Mitte und schlagen Kegel im Kreis.",
+   "tun": "Brich die Breakbar und lauf im Uhrzeigersinn mit.",
+   "legende": "Kegel",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Jeder Kegel bleibt liegen, das nächste Paar kommt weiter im Uhrzeigersinn.",
+    "quelle": "Q3"
+   },
+   "zeit": {
+    "erstes": 127500,
+    "lebt": 5000,
+    "quelle": "Q3",
+    "beleg": "MetaBattle: Jedes Feld brennt 5 s. Schaden in Logs: alle 2,0 s ein neues Paar."
+   }
+  },
+  {
+   "id": "barrage",
+   "form": "kegel",
+   "r": 1080,
+   "breite": 90,
+   "farbe": "rot",
+   "quelle": "Q5",
+   "text": {
+    "name": "Ghostly Barrage",
+    "was": "Der letzte Boss trifft nacheinander ein Viertel der Arena, immer im Uhrzeigersinn. Jedes Viertel brennt danach weiter.",
+    "ausweichen": "Warte im Viertel, das zuletzt drankommt. Wechsel kurz davor ins erste, dort ist das Feuer aus."
+   },
+   "art": "ausweichen",
+   "info": "Er trifft ein Viertel nach dem anderen: oben, rechts, unten, links.",
+   "tun": "Warte links und wechsel vor dem vierten Schlag nach oben.",
+   "legende": "Viertel brennt",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Schaden in zwei Logs: Das Viertel trifft am Ende des Casts und brennt dann nach.",
+    "quelle": "L2"
+   },
+   "zeit": {
+    "lebt": 4700,
+    "quelle": "L2",
+    "beleg": "Zwei Logs: Cast 1,6 s, alle 1,8 bis 2,1 s der nächste, danach 4,5 bis 5 s Schaden."
+   }
+  },
+  {
+   "id": "nova",
+   "form": "kreis",
+   "r": 60,
+   "r_ende": 1080,
+   "farbe": "orange",
+   "quelle": "Q3",
+   "text": {
+    "name": "Welle",
+    "was": "Nach vier Vierteln kommt eine Welle aus der Mitte. Danach ist er noch stärker.",
+    "ausweichen": "Weich ihr aus oder spring darüber."
+   },
+   "art": "ausweichen",
+   "info": "Nach vier Vierteln läuft eine Welle durch die Arena.",
+   "tun": "Spring darüber oder weich aus.",
+   "legende": "Welle",
+   "verhalten": {
+    "art": "waechst",
+    "beleg": "Der fünfte Angriff ist eine Welle wie bei Doubled Deluge.",
+    "quelle": "Q3"
+   },
+   "zeit": {
+    "waechst": 2400,
+    "lebt": 2400,
+    "quelle": "L2",
+    "beleg": "Log T2: Cast 153,9 bis 154,9 s. Tempo wie bei Doubled Deluge angenommen."
+   }
+  },
+  {
+   "ei_name": "Enrage",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Ist ein Boss tot, wird der andere mit jeder Runde stärker.",
+   "tun": "Töte ihn schnell."
+  },
+  {
+   "id": "hammerkette",
+   "form": "symbol",
+   "text": {
+    "name": "Hammer Lunge",
+    "was": "Die Claw schlägt dreimal zu. Der dritte Schlag wirft alle vor ihr um.",
+    "ausweichen": "Halt Stability für den dritten Schlag bereit."
+   },
+   "art": "ausweichen",
+   "info": "Der dritte Hammerschlag wirft dich um.",
+   "tun": "Nutz Stability oder weich dem dritten Schlag aus.",
+   "zeit": {
+    "laedt": 2700,
+    "quelle": "L2",
+    "beleg": "27 Fälle in vier Logs: umgeworfen 2,7 s nach Cast-Beginn, meist bis 250 von der Claw."
+   }
+  },
+  {
+   "ei_name": "UnrelPain.A",
+   "form": "zone",
+   "art": "ausweichen",
+   "info": "Der rote Rand nimmt dir jede Sekunde ein Fünftel deines Lebens.",
+   "tun": "Bleib in der Arena."
+  }
+ ],
+ "geplant_gespielt": {
+  "geplant": "Beide Bosse verlieren gleichmäßig Leben und sterben kurz nacheinander. Alle 31 Sekunden wechseln sie den Platz.",
+  "quelle": "Q3",
+  "punkte": [
+   {
+    "thema": "Reihenfolge",
+    "heute": "Gruppen gehen zuerst an die Voice, weil die Claw von selbst nachkommt. Bei etwa 20 % wechseln sie zur Claw.",
+    "quelle": "Q1",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Tempo",
+    "heute": "Schnelle Gruppen sind nach 30 bis 60 Sekunden fertig. Die Verschmelzung sehen sie nie.",
+    "quelle": "L2",
+    "sicherheit": "sicher"
+   }
+  ]
+ },
+ "cheese": [],
+ "videos": [
+  {
+   "titel": "Voice & Claw Of The Fallen | Guild Wars 2 TL;DR",
+   "kanal": "ProjektDyad",
+   "datum": "2026-05-24",
+   "url": "https://www.youtube.com/watch?v=yzAL02ByOKU",
+   "art": "erklaerung",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  }
+ ],
+ "unklar": [
+  {
+   "id": "g_falle-groesse",
+   "thema": "Größe der Falle",
+   "text": "Keine Quelle nennt einen Radius. In Logs saßen drei Viertel höchstens 92 vom Einschlag fest. Gezeichnet ist 120, geschätzt.",
+   "quellen": [
+    "L2"
+   ],
+   "bezug": [
+    "mechanik:Trapped",
+    "mechanik:grasp_kreis"
+   ]
+  },
+  {
+   "id": "g_spin-felder",
+   "thema": "Felder um die Mitte",
+   "text": "Laut MetaBattle brennen nach Hammer Spin Streifen rund um die Mitte. Ihre Lage steht in keinem Log, darum fehlen sie in der Szene.",
+   "quellen": [
+    "Q3"
+   ],
+   "bezug": [
+    "mechanik:hammer_spin"
+   ]
+  },
+  {
+   "id": "g_kegel-groesse",
+   "thema": "Größe der Kegel",
+   "text": "Aus Treffern in zwei Logs: 36 bis 80 Grad breit und mindestens 434 lang. Gezeichnet sind 45 Grad und 450. MetaBattle nennt 2,5 s je Paar, Logs passen zu 2,0 s.",
+   "quellen": [
+    "L2",
+    "Q3"
+   ],
+   "bezug": [
+    "mechanik:Deadly Synergy"
+   ]
+  },
+  {
+   "id": "g_barrage-beginn",
+   "thema": "Erstes Viertel",
+   "text": "Das Wiki lässt die Reihe links beginnen und die Gruppe unten warten. In zwei Logs schaut der Boss zuerst nach links. Schaden macht aber zuerst das obere Viertel.",
+   "quellen": [
+    "Q5",
+    "L2"
+   ],
+   "bezug": [
+    "mechanik:barrage"
+   ]
+  },
+  {
+   "id": "g_verschmelzung-wann",
+   "thema": "Wann sie verschmelzen",
+   "text": "Hardstuck nennt unter 20 % Leben. In zwei Logs kam sie nach 121 s. Im einen hatten beide noch rund 50 %.",
+   "quellen": [
+    "Q1",
+    "L2"
+   ],
+   "bezug": [
+    "mechanik:Deadly Synergy"
+   ]
+  }
+ ],
+ "geklaert": [
+  {
+   "id": "g_claw-oben",
+   "text": "Nach dem zweiten Ortswechsel steht die Claw oben (601, 871), in beiden langen Logs auf demselben Punkt. Danach läuft sie zu den Spielern.",
+   "quellen": [
+    "L2",
+    "Q3"
+   ]
+  },
+  {
+   "id": "g_deluge-plaetze",
+   "text": "Bei Doubled Deluge steht die Voice rechts und die Claw links, in beiden langen Logs gleich.",
+   "quellen": [
+    "L2",
+    "Q3"
+   ]
+  }
+ ],
+ "mechanik_liste": [
+  {
+   "id": "start",
+   "name": "Beide zusammen treffen",
+   "karten": [
+    "beide"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "start"
+    ]
+   },
+   "szene": {
+    "dauer": 9000,
+    "zeitachse": {
+     "start": 0
+    },
+    "ausschnitt": [
+     -160,
+     -760,
+     1010,
+     410
+    ],
+    "akteure": [
+     {
+      "id": "voice",
+      "art": "boss",
+      "text": "Voice",
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "platz_voice_start"
+       }
+      ],
+      "marke": "voice"
+     },
+     {
+      "id": "claw",
+      "art": "boss",
+      "text": "Claw",
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "start_claw_1"
+       },
+       {
+        "t": 1800,
+        "ort": "start_claw_2"
+       },
+       {
+        "t": 2700,
+        "ort": "start_claw_3"
+       },
+       {
+        "t": 3600,
+        "ort": "start_claw_4"
+       },
+       {
+        "t": 4200,
+        "ort": "start_claw_5"
+       },
+       {
+        "t": 5700,
+        "ort": "start_claw_6"
+       },
+       {
+        "t": 6600,
+        "ort": "start_claw_7"
+       }
+      ],
+      "beispiel": true,
+      "marke": "claw"
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "start_gruppe_1"
+       },
+       {
+        "t": 1200,
+        "ort": "start_gruppe_2"
+       },
+       {
+        "t": 3600,
+        "ort": "start_gruppe_3"
+       },
+       {
+        "t": 6600,
+        "ort": "start_gruppe_4"
+       },
+       {
+        "t": 9000,
+        "ort": "start_gruppe_5"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "start_du_1"
+       },
+       {
+        "t": 1200,
+        "ort": "start_du_2"
+       },
+       {
+        "t": 3600,
+        "ort": "start_du_3"
+       },
+       {
+        "t": 6600,
+        "ort": "start_du_4"
+       },
+       {
+        "t": 9000,
+        "ort": "start_du_5"
+       }
+      ],
+      "zeige_weg": true
+     }
+    ],
+    "flaechen": [],
+    "schritte": [
+     {
+      "id": "voice",
+      "t": 0,
+      "bild": 1500,
+      "ansage": "Zuerst zur Voice",
+      "text": "Lauf mit der Gruppe zum Boss mit dem Bogen.",
+      "befehl": "Stell dich an die Voice."
+     },
+     {
+      "id": "claw",
+      "t": 2700,
+      "bild": 4500,
+      "ansage": "Claw springt dazu",
+      "text": "Bleib bei der Voice, die Claw kommt von selbst.",
+      "befehl": "Lauf der Claw nicht entgegen."
+     },
+     {
+      "id": "beide",
+      "t": 6600,
+      "bild": 8000,
+      "ansage": "Beide zugleich treffen",
+      "text": "Bring die Voice auf etwa 20 %, dann wechsel zur Claw.",
+      "befehl": "Triff beide mit Flächenschaden."
+     }
+    ]
+   }
+  },
+  {
+   "id": "grasp",
+   "name": "Ghostly Grasp: abwehren",
+   "karten": [
+    "Trapped",
+    "grasp_kreis"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "start",
+     "spin",
+     "feuer",
+     "welle"
+    ]
+   },
+   "szene": {
+    "dauer": 8000,
+    "zeitachse": {
+     "start": 300
+    },
+    "ausschnitt": [
+     -70,
+     -830,
+     670,
+     -140
+    ],
+    "varianten": [
+     {
+      "id": "abwehr",
+      "art": "richtig",
+      "name": "Mit Projektilabwehr"
+     },
+     {
+      "id": "ohne",
+      "art": "falsch",
+      "name": "Ohne Abwehr"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "voice",
+      "art": "boss",
+      "text": "Voice",
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "platz_voice_start"
+       }
+      ],
+      "marke": "voice"
+     },
+     {
+      "id": "claw",
+      "art": "boss",
+      "text": "Claw",
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "grasp_claw_1"
+       }
+      ],
+      "marke": "claw"
+     },
+     {
+      "id": "spieler_1",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "grasp_falle_1"
+       }
+      ]
+     },
+     {
+      "id": "spieler_5",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "grasp_falle_5"
+       }
+      ]
+     },
+     {
+      "id": "spieler_6",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "grasp_falle_6"
+       }
+      ]
+     },
+     {
+      "id": "spieler_7",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "grasp_falle_7"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "grasp_du_3"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "kreis_1",
+      "art": "kreis",
+      "mechanik": "grasp_kreis",
+      "an": "spieler_1",
+      "von": 698,
+      "anzahl": "keine"
+     },
+     {
+      "id": "kreis_5",
+      "art": "kreis",
+      "mechanik": "grasp_kreis",
+      "an": "spieler_5",
+      "von": 698,
+      "anzahl": "keine"
+     },
+     {
+      "id": "kreis_6",
+      "art": "kreis",
+      "mechanik": "grasp_kreis",
+      "an": "spieler_6",
+      "von": 698,
+      "anzahl": "keine"
+     },
+     {
+      "id": "kreis_7",
+      "art": "kreis",
+      "mechanik": "grasp_kreis",
+      "an": "spieler_7",
+      "von": 698,
+      "anzahl": "keine"
+     },
+     {
+      "id": "kreis_du",
+      "art": "kreis",
+      "mechanik": "grasp_kreis",
+      "an": "du",
+      "von": 698,
+      "anzahl": "keine"
+     },
+     {
+      "id": "falle_1",
+      "art": "kreis",
+      "mechanik": "Trapped",
+      "ort": "grasp_falle_1",
+      "von": 2898,
+      "nur_in": [
+       "ohne"
+      ]
+     },
+     {
+      "id": "falle_5",
+      "art": "kreis",
+      "mechanik": "Trapped",
+      "ort": "grasp_falle_5",
+      "von": 2898,
+      "nur_in": [
+       "ohne"
+      ]
+     },
+     {
+      "id": "falle_6",
+      "art": "kreis",
+      "mechanik": "Trapped",
+      "ort": "grasp_falle_6",
+      "von": 2898,
+      "nur_in": [
+       "ohne"
+      ]
+     },
+     {
+      "id": "falle_7",
+      "art": "kreis",
+      "mechanik": "Trapped",
+      "ort": "grasp_falle_7",
+      "von": 2898,
+      "nur_in": [
+       "ohne"
+      ]
+     },
+     {
+      "id": "falle_du",
+      "art": "kreis",
+      "mechanik": "Trapped",
+      "ort": "grasp_du_3",
+      "von": 2898,
+      "nur_in": [
+       "ohne"
+      ]
+     },
+     {
+      "id": "abwehr",
+      "art": "kreis",
+      "ort": "grasp_du_3",
+      "r": 200,
+      "von": 1700,
+      "bis": 7600,
+      "farbe": "blau",
+      "effekt": "blase",
+      "fuellung": "umriss",
+      "hinein": true,
+      "legende": "Projektilabwehr",
+      "beispiel": true,
+      "nur_in": [
+       "abwehr"
+      ],
+      "beleg": {
+       "quelle": "Q3",
+       "satz": "MetaBattle: Projektilabwehr hält den Pfeil auf, dann entsteht keine Falle."
+      }
+     },
+     {
+      "id": "geschuetzt",
+      "art": "marke",
+      "symbol": "geschuetzt",
+      "legende": "Kein Pfeil trifft",
+      "an": "du",
+      "von": 2918,
+      "bis": 7600,
+      "beispiel": true,
+      "nur_in": [
+       "abwehr"
+      ],
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Log T4: Bei diesem Angriff saß niemand fest."
+      }
+     },
+     {
+      "id": "fest",
+      "art": "marke",
+      "symbol": "festgehalten",
+      "legende": "Festgesetzt",
+      "mechanik": "Trapped",
+      "an": "du",
+      "von": 2898,
+      "beispiel": true,
+      "nur_in": [
+       "ohne"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "kreis",
+      "t": 0,
+      "bild": 2300,
+      "ansage": "Kreis unter jedem Spieler",
+      "text": "Setz jetzt eine Projektilabwehr, wenn deine Klasse eine hat.",
+      "befehl": "Stell dich in die Projektilabwehr.",
+      "nur_in": [
+       "abwehr"
+      ]
+     },
+     {
+      "id": "abgewehrt",
+      "t": 2918,
+      "bild": 4500,
+      "ansage": "Pfeile kommen nicht durch",
+      "text": "Bleib stehen, es entsteht keine Falle.",
+      "befehl": "Mach weiter Schaden.",
+      "nur_in": [
+       "abwehr"
+      ]
+     },
+     {
+      "id": "kreis_ohne",
+      "t": 0,
+      "bild": 1600,
+      "ansage": "Niemand wehrt ab",
+      "text": "Mach dich bereit, der Kreis läuft mit dir mit.",
+      "befehl": "Weich aus, wenn der Kreis voll ist.",
+      "nur_in": [
+       "ohne"
+      ]
+     },
+     {
+      "id": "gefangen",
+      "t": 2898,
+      "bild": 4500,
+      "ansage": "Der Pfeil setzt dich fest",
+      "text": "Reinige den Zustand, sonst kommst du nicht weg.",
+      "befehl": "Geh aus der Falle.",
+      "nur_in": [
+       "ohne"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "ortswechsel",
+   "name": "Ortswechsel: bleibt links",
+   "karten": [
+    "Teleport"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "spin",
+     "feuer",
+     "welle",
+     "verschmolzen"
+    ]
+   },
+   "szene": {
+    "dauer": 16800,
+    "zeitachse": {
+     "start": 25000,
+     "raffung": [
+      {
+       "von": 0,
+       "bis": 16800,
+       "faktor": 2
+      }
+     ],
+     "spruenge": [
+      {
+       "bei": 4200,
+       "ms": 21800
+      },
+      {
+       "bei": 8400,
+       "ms": 22500
+      },
+      {
+       "bei": 12600,
+       "ms": 22500
+      }
+     ]
+    },
+    "akteure": [
+     {
+      "id": "voice_1",
+      "art": "boss",
+      "text": "Voice",
+      "quelle": "L2",
+      "bis": 1950,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "platz_voice_start"
+       }
+      ],
+      "marke": "voice"
+     },
+     {
+      "id": "claw_1",
+      "art": "boss",
+      "text": "Claw",
+      "quelle": "L2",
+      "bis": 1950,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ortswechsel_claw_a"
+       }
+      ],
+      "marke": "claw"
+     },
+     {
+      "id": "voice_2",
+      "art": "boss",
+      "text": "Voice",
+      "quelle": "L2",
+      "von": 2350,
+      "bis": 10800,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "platz_links"
+       }
+      ],
+      "marke": "voice"
+     },
+     {
+      "id": "claw_2",
+      "art": "boss",
+      "text": "Claw",
+      "quelle": "L2",
+      "von": 2350,
+      "bis": 4200,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mitte"
+       }
+      ],
+      "marke": "claw"
+     },
+     {
+      "id": "claw_3",
+      "art": "boss",
+      "text": "Claw",
+      "quelle": "L2",
+      "von": 4200,
+      "bis": 6550,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ortswechsel_claw_b"
+       }
+      ],
+      "marke": "claw"
+     },
+     {
+      "id": "claw_4",
+      "art": "boss",
+      "text": "Claw",
+      "quelle": "L2",
+      "von": 6950,
+      "bis": 8400,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "platz_oben"
+       }
+      ],
+      "marke": "claw"
+     },
+     {
+      "id": "claw_5",
+      "art": "boss",
+      "text": "Claw",
+      "quelle": "L2",
+      "von": 8400,
+      "bis": 10800,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ortswechsel_claw_c"
+       }
+      ],
+      "marke": "claw"
+     },
+     {
+      "id": "voice_3",
+      "art": "boss",
+      "text": "Voice",
+      "quelle": "L2",
+      "von": 11200,
+      "bis": 14850,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "platz_rechts"
+       }
+      ],
+      "marke": "voice"
+     },
+     {
+      "id": "claw_6",
+      "art": "boss",
+      "text": "Claw",
+      "quelle": "L2",
+      "von": 11200,
+      "bis": 14850,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "platz_links"
+       }
+      ],
+      "marke": "claw"
+     },
+     {
+      "id": "beide",
+      "art": "boss",
+      "text": "Voice und Claw",
+      "quelle": "L2",
+      "von": 15350,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mitte"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ortswechsel_gruppe_1"
+       },
+       {
+        "t": 1600,
+        "ort": "ortswechsel_gruppe_2"
+       },
+       {
+        "t": 2500,
+        "ort": "ortswechsel_gruppe_3"
+       },
+       {
+        "t": 3400,
+        "ort": "ortswechsel_gruppe_4"
+       },
+       {
+        "t": 4150,
+        "ort": "ortswechsel_gruppe_5"
+       },
+       {
+        "t": 4200,
+        "ort": "ortswechsel_gruppe_6"
+       },
+       {
+        "t": 6600,
+        "ort": "ortswechsel_gruppe_7"
+       },
+       {
+        "t": 8400,
+        "ort": "ortswechsel_gruppe_9"
+       },
+       {
+        "t": 11100,
+        "ort": "ortswechsel_gruppe_10"
+       },
+       {
+        "t": 12600,
+        "ort": "ortswechsel_gruppe_12"
+       },
+       {
+        "t": 15300,
+        "ort": "ortswechsel_gruppe_13"
+       },
+       {
+        "t": 16800,
+        "ort": "ortswechsel_gruppe_14"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ortswechsel_du_1"
+       },
+       {
+        "t": 1600,
+        "ort": "ortswechsel_du_2"
+       },
+       {
+        "t": 2350,
+        "ort": "ortswechsel_du_3"
+       },
+       {
+        "t": 3400,
+        "ort": "ortswechsel_du_4"
+       },
+       {
+        "t": 4150,
+        "ort": "ortswechsel_du_5"
+       },
+       {
+        "t": 4200,
+        "ort": "ortswechsel_du_6"
+       },
+       {
+        "t": 6600,
+        "ort": "ortswechsel_du_7"
+       },
+       {
+        "t": 8400,
+        "ort": "ortswechsel_du_9"
+       },
+       {
+        "t": 11100,
+        "ort": "ortswechsel_du_10"
+       },
+       {
+        "t": 12600,
+        "ort": "ortswechsel_du_12"
+       },
+       {
+        "t": 15300,
+        "ort": "ortswechsel_du_13"
+       },
+       {
+        "t": 16800,
+        "ort": "ortswechsel_du_14"
+       }
+      ],
+      "zeige_weg": true
+     }
+    ],
+    "flaechen": [],
+    "schritte": [
+     {
+      "id": "p2",
+      "t": 0,
+      "bild": 3300,
+      "ansage": "Voice links, Claw Mitte",
+      "text": "Meide die Mitte, dort dreht sich gleich die Claw.",
+      "befehl": "Lauf zur Voice nach links."
+     },
+     {
+      "id": "p3",
+      "t": 4200,
+      "bild": 7800,
+      "ansage": "Voice links, Claw oben",
+      "text": "Bleib links, gleich brennt die rechte Hälfte.",
+      "befehl": "Bleib bei der Voice."
+     },
+     {
+      "id": "p4",
+      "t": 8400,
+      "bild": 12000,
+      "ansage": "Voice rechts, Claw links",
+      "text": "Bleib links, jetzt steht die Claw bei euch.",
+      "befehl": "Greif die Claw an."
+     },
+     {
+      "id": "p5",
+      "t": 12600,
+      "bild": 16600,
+      "ansage": "Beide in der Mitte",
+      "text": "Heb dein CC auf, dort bekommen sie eine Breakbar.",
+      "befehl": "Lauf zur Mitte."
+     }
+    ]
+   }
+  },
+  {
+   "id": "hammer_spin",
+   "name": "Hammer Spin: nicht zur Mitte",
+   "karten": [
+    "hammer_spin"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "spin"
+    ]
+   },
+   "szene": {
+    "dauer": 12500,
+    "zeitachse": {
+     "start": 27300
+    },
+    "ausschnitt": [
+     -480,
+     -780,
+     1000,
+     480
+    ],
+    "varianten": [
+     {
+      "id": "links",
+      "art": "richtig",
+      "name": "Links zur Voice"
+     },
+     {
+      "id": "mitte",
+      "art": "falsch",
+      "name": "Zur Claw in die Mitte"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "voice_1",
+      "art": "boss",
+      "text": "Voice",
+      "quelle": "L2",
+      "bis": 1600,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "platz_voice_start"
+       }
+      ],
+      "marke": "voice"
+     },
+     {
+      "id": "claw_1",
+      "art": "boss",
+      "text": "Claw",
+      "quelle": "L2",
+      "bis": 1600,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ortswechsel_claw_a"
+       }
+      ],
+      "marke": "claw"
+     },
+     {
+      "id": "voice_2",
+      "art": "boss",
+      "text": "Voice",
+      "quelle": "L2",
+      "von": 2400,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "platz_links"
+       }
+      ],
+      "marke": "voice"
+     },
+     {
+      "id": "claw_2",
+      "art": "boss",
+      "text": "Claw",
+      "quelle": "L2",
+      "von": 2400,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mitte"
+       }
+      ],
+      "marke": "claw"
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "hammer_spin_gruppe_1"
+       },
+       {
+        "t": 1200,
+        "ort": "hammer_spin_gruppe_2"
+       },
+       {
+        "t": 2700,
+        "ort": "hammer_spin_gruppe_3"
+       },
+       {
+        "t": 4500,
+        "ort": "hammer_spin_gruppe_4"
+       },
+       {
+        "t": 6300,
+        "ort": "hammer_spin_gruppe_5"
+       },
+       {
+        "t": 9000,
+        "ort": "hammer_spin_gruppe_6"
+       },
+       {
+        "t": 11700,
+        "ort": "hammer_spin_gruppe_7"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "hammer_spin_du_1"
+       },
+       {
+        "t": 1200,
+        "ort": "hammer_spin_du_2"
+       },
+       {
+        "t": 2400,
+        "ort": "hammer_spin_du_3"
+       },
+       {
+        "t": 3600,
+        "ort": "hammer_spin_du_4"
+       },
+       {
+        "t": 4500,
+        "ort": "hammer_spin_du_5"
+       },
+       {
+        "t": 6300,
+        "ort": "hammer_spin_du_6"
+       },
+       {
+        "t": 11700,
+        "ort": "hammer_spin_du_7"
+       }
+      ],
+      "zeige_weg": true,
+      "nur_in": [
+       "links"
+      ]
+     },
+     {
+      "id": "du_mitte",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "hammer_spin_du_1"
+       },
+       {
+        "t": 2400,
+        "ort": "hammer_spin_du_1"
+       },
+       {
+        "t": 4500,
+        "ort": "hammer_spin_getroffen"
+       }
+      ],
+      "zeige_weg": true,
+      "nur_in": [
+       "mitte"
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "spin",
+      "art": "kreis",
+      "mechanik": "hammer_spin",
+      "ort": "mitte",
+      "von": 7000
+     },
+     {
+      "id": "hoch",
+      "art": "marke",
+      "symbol": "niedergeschlagen",
+      "legende": "Weggeschleudert",
+      "mechanik": "hammer_spin",
+      "an": "du_mitte",
+      "von": 7670,
+      "beispiel": true,
+      "nur_in": [
+       "mitte"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "los",
+      "t": 0,
+      "bild": 3500,
+      "ansage": "Voice springt nach links",
+      "text": "Lauf ihr nach, du hast etwa vier Sekunden.",
+      "befehl": "Lauf nach links zur Voice.",
+      "nur_in": [
+       "links"
+      ]
+     },
+     {
+      "id": "dreht",
+      "t": 5800,
+      "bild": 9000,
+      "ansage": "Claw dreht sich in der Mitte",
+      "text": "Bleib links, um die Mitte brennt jetzt der Boden.",
+      "befehl": "Triff die Voice.",
+      "nur_in": [
+       "links"
+      ]
+     },
+     {
+      "id": "falsch",
+      "t": 0,
+      "bild": 4200,
+      "ansage": "Du läufst zur Claw",
+      "text": "Lauf nach links, in der Mitte dreht sie sich gleich.",
+      "befehl": "Dreh um, lauf zur Voice.",
+      "nur_in": [
+       "mitte"
+      ]
+     },
+     {
+      "id": "getroffen",
+      "t": 7000,
+      "bild": 9000,
+      "ansage": "Der Hammer schleudert dich",
+      "text": "Merk dir: Der Hammer trifft alle 0,4 s jeden daneben.",
+      "befehl": "Lauf raus nach links.",
+      "nur_in": [
+       "mitte"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "groundshaker",
+   "name": "Rechte Hälfte brennt",
+   "karten": [
+    "Groundshaker.H",
+    "Groundpiercer.H"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "feuer"
+    ]
+   },
+   "szene": {
+    "dauer": 12800,
+    "zeitachse": {
+     "start": 61200
+    },
+    "varianten": [
+     {
+      "id": "links",
+      "art": "richtig",
+      "name": "Links bleiben"
+     },
+     {
+      "id": "rechts",
+      "art": "falsch",
+      "name": "Zur Claw laufen"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "voice",
+      "art": "boss",
+      "text": "Voice",
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "platz_links"
+       }
+      ],
+      "blick": "mitte",
+      "marke": "voice"
+     },
+     {
+      "id": "claw",
+      "art": "boss",
+      "text": "Claw",
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "groundshaker_claw_1"
+       },
+       {
+        "t": 6300,
+        "ort": "groundshaker_claw_2"
+       },
+       {
+        "t": 8100,
+        "ort": "groundshaker_claw_3"
+       },
+       {
+        "t": 9900,
+        "ort": "groundshaker_claw_4"
+       },
+       {
+        "t": 11700,
+        "ort": "groundshaker_claw_5"
+       }
+      ],
+      "beispiel": true,
+      "marke": "claw"
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "groundshaker_gruppe_1"
+       },
+       {
+        "t": 2100,
+        "ort": "groundshaker_gruppe_2"
+       },
+       {
+        "t": 3600,
+        "ort": "groundshaker_gruppe_3"
+       },
+       {
+        "t": 6000,
+        "ort": "groundshaker_gruppe_4"
+       },
+       {
+        "t": 9000,
+        "ort": "groundshaker_gruppe_5"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "groundshaker_du_1"
+       },
+       {
+        "t": 2100,
+        "ort": "groundshaker_du_2"
+       },
+       {
+        "t": 3600,
+        "ort": "groundshaker_du_3"
+       },
+       {
+        "t": 6000,
+        "ort": "groundshaker_du_4"
+       },
+       {
+        "t": 9000,
+        "ort": "groundshaker_du_5"
+       }
+      ],
+      "nur_in": [
+       "links"
+      ]
+     },
+     {
+      "id": "du_rechts",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "groundshaker_rechts_du_1"
+       },
+       {
+        "t": 3000,
+        "ort": "groundshaker_rechts_du_2"
+       },
+       {
+        "t": 3600,
+        "ort": "groundshaker_rechts_du_3"
+       },
+       {
+        "t": 4300,
+        "ort": "groundshaker_rechts_du_3"
+       },
+       {
+        "t": 5500,
+        "ort": "gs_feuer"
+       }
+      ],
+      "zeige_weg": true,
+      "nur_in": [
+       "rechts"
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "wand",
+      "art": "strahl",
+      "mechanik": "Groundshaker.H",
+      "ort": "platz_oben",
+      "nach": "mitte",
+      "von": 2600
+     },
+     {
+      "id": "haelfte",
+      "art": "kegel",
+      "mechanik": "Groundpiercer.H",
+      "ort": "mitte",
+      "richtung": 4.6,
+      "von": 5000,
+      "bis_wand": true
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "Groundpiercer.H",
+      "an": "du_rechts",
+      "von": 3990,
+      "beispiel": true,
+      "nur_in": [
+       "rechts"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "bleiben",
+      "t": 0,
+      "bild": 1800,
+      "ansage": "Claw steht jetzt oben",
+      "text": "Lauf ihr nicht nach, bleib bei der Voice.",
+      "befehl": "Bleib links.",
+      "nur_in": [
+       "links"
+      ]
+     },
+     {
+      "id": "wand",
+      "t": 2600,
+      "bild": 4300,
+      "ansage": "Feuerwand von oben zur Mitte",
+      "text": "Bleib auf der linken Seite der Feuerwand.",
+      "befehl": "Geh nicht über die Wand.",
+      "nur_in": [
+       "links"
+      ]
+     },
+     {
+      "id": "brennt",
+      "t": 5000,
+      "bild": 5300,
+      "ansage": "Rechts brennt alles 10 s",
+      "text": "Warte links, die Claw kommt danach zu euch.",
+      "befehl": "Mach links weiter Schaden.",
+      "nur_in": [
+       "links"
+      ]
+     },
+     {
+      "id": "nach",
+      "t": 0,
+      "bild": 1800,
+      "ansage": "Du läufst der Claw nach",
+      "text": "Dreh um, sie schlägt gleich eine Feuerwand.",
+      "befehl": "Lauf zurück nach links.",
+      "nur_in": [
+       "rechts"
+      ]
+     },
+     {
+      "id": "in_wand",
+      "t": 2600,
+      "bild": 4150,
+      "ansage": "Du stehst in der Feuerwand",
+      "text": "Beeil dich, rechts brennt es gleich auch.",
+      "befehl": "Lauf nach links raus.",
+      "nur_in": [
+       "rechts"
+      ]
+     },
+     {
+      "id": "im_feuer",
+      "t": 5000,
+      "bild": 5450,
+      "ansage": "Du stehst im Feuer",
+      "text": "Merk dir: Nach dem Wechsel nach oben bleibt ihr links.",
+      "befehl": "Lauf sofort nach links.",
+      "nur_in": [
+       "rechts"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "deluge",
+   "name": "Welle aus der Mitte",
+   "karten": [
+    "deluge"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "welle"
+    ]
+   },
+   "szene": {
+    "dauer": 9000,
+    "zeitachse": {
+     "start": 94000
+    },
+    "varianten": [
+     {
+      "id": "aus",
+      "art": "richtig",
+      "name": "Ausweichen"
+     },
+     {
+      "id": "stehen",
+      "art": "falsch",
+      "name": "Stehen bleiben"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "voice",
+      "art": "boss",
+      "text": "Voice",
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "platz_rechts"
+       }
+      ],
+      "blick": "mitte",
+      "marke": "voice"
+     },
+     {
+      "id": "claw",
+      "art": "boss",
+      "text": "Claw",
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "platz_links"
+       }
+      ],
+      "blick": "mitte",
+      "marke": "claw"
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "deluge_gruppe_1"
+       },
+       {
+        "t": 3800,
+        "ort": "deluge_gruppe_2"
+       },
+       {
+        "t": 6200,
+        "ort": "deluge_gruppe_3"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "deluge_du_1"
+       },
+       {
+        "t": 3800,
+        "ort": "deluge_du_2"
+       },
+       {
+        "t": 6200,
+        "ort": "deluge_du_3"
+       }
+      ],
+      "nur_in": [
+       "aus"
+      ],
+      "anzeige": [
+       {
+        "art": "ausweichen",
+        "von": 5970,
+        "bis": 6720,
+        "legende": "Ausweichen"
+       }
+      ]
+     },
+     {
+      "id": "du_steht",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "deluge_du_1"
+       },
+       {
+        "t": 3800,
+        "ort": "deluge_du_2"
+       },
+       {
+        "t": 6200,
+        "ort": "deluge_du_3"
+       }
+      ],
+      "nur_in": [
+       "stehen"
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "pfeil",
+      "art": "pfeil",
+      "bewegung": "gegner",
+      "ort": "platz_rechts",
+      "nach": "mitte",
+      "von": 1600,
+      "bis": 4200,
+      "legende": "Pfeil und Hammer",
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Beide casten bei 95,6 s, die Claw bis 98,2 s."
+      }
+     },
+     {
+      "id": "hammer",
+      "art": "pfeil",
+      "bewegung": "gegner",
+      "ort": "platz_links",
+      "nach": "mitte",
+      "von": 1600,
+      "bis": 4200,
+      "legende": "Pfeil und Hammer",
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Beide casten bei 95,6 s, die Claw bis 98,2 s."
+      }
+     },
+     {
+      "id": "welle",
+      "art": "welle",
+      "mechanik": "deluge",
+      "ort": "mitte",
+      "von": 4200,
+      "bis_wand": true
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "deluge",
+      "an": "du_steht",
+      "von": 6270,
+      "beispiel": true,
+      "nur_in": [
+       "stehen"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "zielen",
+      "t": 0,
+      "bild": 3000,
+      "ansage": "Beide zielen auf die Mitte",
+      "text": "Halt Abstand zur Mitte und schau dorthin.",
+      "befehl": "Bleib links bei der Claw."
+     },
+     {
+      "id": "welle",
+      "t": 4200,
+      "bild": 6370,
+      "ansage": "Welle läuft nach außen",
+      "text": "Spring oder weich aus, wenn sie bei dir ist.",
+      "befehl": "Weich der Welle aus.",
+      "nur_in": [
+       "aus"
+      ]
+     },
+     {
+      "id": "vorbei",
+      "t": 6970,
+      "bild": 7770,
+      "ansage": "Welle ist vorbei",
+      "text": "Triff die Claw, die Voice steht zu weit weg.",
+      "befehl": "Mach Schaden an der Claw.",
+      "nur_in": [
+       "aus"
+      ]
+     },
+     {
+      "id": "steht",
+      "t": 4200,
+      "bild": 5970,
+      "ansage": "Du weichst nicht aus",
+      "text": "Mach dich bereit, sie kommt nach zwei Sekunden an.",
+      "befehl": "Weich aus.",
+      "nur_in": [
+       "stehen"
+      ]
+     },
+     {
+      "id": "getroffen",
+      "t": 6270,
+      "bild": 6520,
+      "ansage": "Die Welle trifft dich hart",
+      "text": "Merk dir: Sie erreicht jeden in der Arena.",
+      "befehl": "Weich beim nächsten Mal aus.",
+      "nur_in": [
+       "stehen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "synergy",
+   "name": "Verschmelzung: mitlaufen",
+   "karten": [
+    "Deadly Synergy"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "verschmolzen"
+    ]
+   },
+   "szene": {
+    "dauer": 14100,
+    "zeitachse": {
+     "start": 124900
+    },
+    "ausschnitt": [
+     80,
+     -709,
+     1280,
+     491
+    ],
+    "varianten": [
+     {
+      "id": "laufen",
+      "art": "richtig",
+      "name": "Im Uhrzeigersinn"
+     },
+     {
+      "id": "stehen",
+      "art": "falsch",
+      "name": "Stehen bleiben"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "beide",
+      "art": "boss",
+      "text": "Voice und Claw",
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mitte"
+       }
+      ],
+      "breakbar": {
+       "von": 0,
+       "bis": 11700,
+       "beleg": {
+        "quelle": "L2",
+        "satz": "Log T2: gebrochen nach 15 s bei 136,6 s."
+       }
+      }
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "syn_0"
+       },
+       {
+        "t": 2100,
+        "ort": "syn_1"
+       },
+       {
+        "t": 4780,
+        "ort": "syn_1"
+       },
+       {
+        "t": 5430,
+        "ort": "syn_1h"
+       },
+       {
+        "t": 6080,
+        "ort": "syn_2"
+       },
+       {
+        "t": 6820,
+        "ort": "syn_2"
+       },
+       {
+        "t": 7470,
+        "ort": "syn_2h"
+       },
+       {
+        "t": 8120,
+        "ort": "syn_3"
+       },
+       {
+        "t": 8850,
+        "ort": "syn_3"
+       },
+       {
+        "t": 9500,
+        "ort": "syn_3h"
+       },
+       {
+        "t": 10150,
+        "ort": "syn_4"
+       },
+       {
+        "t": 10880,
+        "ort": "syn_4"
+       },
+       {
+        "t": 11530,
+        "ort": "syn_4h"
+       }
+      ],
+      "zeige_weg": true,
+      "nur_in": [
+       "laufen"
+      ]
+     },
+     {
+      "id": "du_steht",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "syn_0"
+       },
+       {
+        "t": 2100,
+        "ort": "syn_steht"
+       }
+      ],
+      "nur_in": [
+       "stehen"
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "kegel_1a",
+      "art": "kegel",
+      "mechanik": "Deadly Synergy",
+      "ort": "mitte",
+      "richtung": 174,
+      "von": 2600
+     },
+     {
+      "id": "kegel_1b",
+      "art": "kegel",
+      "mechanik": "Deadly Synergy",
+      "ort": "mitte",
+      "richtung": 354,
+      "von": 2600
+     },
+     {
+      "id": "kegel_2a",
+      "art": "kegel",
+      "mechanik": "Deadly Synergy",
+      "ort": "mitte",
+      "richtung": 132,
+      "von": 4630
+     },
+     {
+      "id": "kegel_2b",
+      "art": "kegel",
+      "mechanik": "Deadly Synergy",
+      "ort": "mitte",
+      "richtung": 312,
+      "von": 4630
+     },
+     {
+      "id": "kegel_3a",
+      "art": "kegel",
+      "mechanik": "Deadly Synergy",
+      "ort": "mitte",
+      "richtung": 90,
+      "von": 6670
+     },
+     {
+      "id": "kegel_3b",
+      "art": "kegel",
+      "mechanik": "Deadly Synergy",
+      "ort": "mitte",
+      "richtung": 270,
+      "von": 6670
+     },
+     {
+      "id": "kegel_4a",
+      "art": "kegel",
+      "mechanik": "Deadly Synergy",
+      "ort": "mitte",
+      "richtung": 49,
+      "von": 8700
+     },
+     {
+      "id": "kegel_4b",
+      "art": "kegel",
+      "mechanik": "Deadly Synergy",
+      "ort": "mitte",
+      "richtung": 229,
+      "von": 8700
+     },
+     {
+      "id": "kegel_5a",
+      "art": "kegel",
+      "mechanik": "Deadly Synergy",
+      "ort": "mitte",
+      "richtung": 7,
+      "von": 10730
+     },
+     {
+      "id": "kegel_5b",
+      "art": "kegel",
+      "mechanik": "Deadly Synergy",
+      "ort": "mitte",
+      "richtung": 187,
+      "von": 10730
+     },
+     {
+      "id": "gebrochen",
+      "art": "marke",
+      "symbol": "gebrochen",
+      "legende": "Breakbar gebrochen",
+      "an": "beide",
+      "von": 11700,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Log T2: Die Breakbar ist bei 136,6 s leer."
+      }
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "Deadly Synergy",
+      "an": "du_steht",
+      "von": 6670,
+      "beispiel": true,
+      "nur_in": [
+       "stehen"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "leiste",
+      "t": 0,
+      "bild": 2000,
+      "ansage": "Beide verschmelzen: CC",
+      "text": "Brich die Breakbar, dann hören die Kegel auf.",
+      "befehl": "Setz CC auf die Breakbar ein."
+     },
+     {
+      "id": "erste",
+      "t": 2600,
+      "bild": 3700,
+      "ansage": "Kegel links und rechts",
+      "text": "Stell dich dazwischen, dicht an den Boss.",
+      "befehl": "Geh zwischen die Kegel."
+     },
+     {
+      "id": "mit",
+      "t": 4630,
+      "bild": 7500,
+      "ansage": "Kegel wandern: mitlaufen",
+      "text": "Lauf im Uhrzeigersinn, alle zwei Sekunden ein Stück.",
+      "befehl": "Lauf im Uhrzeigersinn mit.",
+      "nur_in": [
+       "laufen"
+      ]
+     },
+     {
+      "id": "weiter",
+      "t": 8700,
+      "bild": 11200,
+      "ansage": "Weiter bis zum Brechen",
+      "text": "Setz jedes CC ein, sobald es wieder bereit ist.",
+      "befehl": "Lauf mit und brich weiter.",
+      "nur_in": [
+       "laufen"
+      ]
+     },
+     {
+      "id": "bleibt",
+      "t": 4630,
+      "bild": 5900,
+      "ansage": "Du bleibst stehen",
+      "text": "Lauf weiter, das nächste Paar kommt zu dir.",
+      "befehl": "Lauf im Uhrzeigersinn weiter.",
+      "nur_in": [
+       "stehen"
+      ]
+     },
+     {
+      "id": "getroffen",
+      "t": 6670,
+      "bild": 7700,
+      "ansage": "Der dritte Kegel trifft",
+      "text": "Merk dir: Jeder Kegel brennt fünf Sekunden nach.",
+      "befehl": "Lauf sofort aus dem Feuer.",
+      "nur_in": [
+       "stehen"
+      ]
+     },
+     {
+      "id": "weiter_steht",
+      "t": 8700,
+      "bild": 11200,
+      "ansage": "Die Kegel drehen weiter",
+      "text": "Lauf ab jetzt mit, bis die Breakbar bricht.",
+      "befehl": "Such die freie Lücke.",
+      "nur_in": [
+       "stehen"
+      ]
+     },
+     {
+      "id": "zu",
+      "t": 11700,
+      "bild": 12900,
+      "ansage": "Gebrochen: sie trennen sich",
+      "text": "Warte, bis der Boden frei ist.",
+      "befehl": "Bleib aus dem Feuer."
+     }
+    ]
+   }
+  },
+  {
+   "id": "barrage",
+   "name": "Boss tot: im Kreis laufen",
+   "karten": [
+    "barrage",
+    "nova",
+    "Enrage"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "letzter"
+    ]
+   },
+   "szene": {
+    "dauer": 12600,
+    "zeitachse": {
+     "start": 145400
+    },
+    "varianten": [
+     {
+      "id": "kreis",
+      "art": "richtig",
+      "name": "Rechtzeitig wechseln"
+     },
+     {
+      "id": "bleiben",
+      "art": "falsch",
+      "name": "Im Viertel bleiben"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "claw",
+      "art": "boss",
+      "text": "Claw",
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mitte"
+       }
+      ],
+      "marke": "claw"
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bar_start"
+       },
+       {
+        "t": 1500,
+        "ort": "bar_links"
+       },
+       {
+        "t": 7520,
+        "ort": "bar_links"
+       },
+       {
+        "t": 8080,
+        "ort": "bar_oben"
+       },
+       {
+        "t": 8800,
+        "ort": "bar_oben"
+       },
+       {
+        "t": 9900,
+        "ort": "bar_oben_r"
+       },
+       {
+        "t": 11100,
+        "ort": "bar_rechts"
+       }
+      ],
+      "zeige_weg": true,
+      "nur_in": [
+       "kreis"
+      ],
+      "anzeige": [
+       {
+        "art": "ausweichen",
+        "von": 9860,
+        "bis": 10560,
+        "legende": "Ausweichen"
+       }
+      ]
+     },
+     {
+      "id": "du_bleibt",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bar_start"
+       },
+       {
+        "t": 1500,
+        "ort": "bar_links"
+       }
+      ],
+      "nur_in": [
+       "bleiben"
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "warnung_oben_1",
+      "art": "kegel",
+      "ort": "mitte",
+      "richtung": 90,
+      "von": 1200,
+      "bis": 2800,
+      "r": 1080,
+      "breite": 90,
+      "farbe": "orange",
+      "boden": "warnung",
+      "legende": "Hier schlägt er gleich ein",
+      "bis_wand": true,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Zwei Logs: Schaden 1,6 s nach Cast-Beginn, je Cast ein Viertel weiter."
+      }
+     },
+     {
+      "id": "viertel_oben_1",
+      "art": "kegel",
+      "mechanik": "barrage",
+      "ort": "mitte",
+      "richtung": 90,
+      "von": 2800,
+      "bis_wand": true
+     },
+     {
+      "id": "warnung_rechts",
+      "art": "kegel",
+      "ort": "mitte",
+      "richtung": 0,
+      "von": 3000,
+      "bis": 4600,
+      "r": 1080,
+      "breite": 90,
+      "farbe": "orange",
+      "boden": "warnung",
+      "legende": "Hier schlägt er gleich ein",
+      "bis_wand": true,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Zwei Logs: Schaden 1,6 s nach Cast-Beginn, je Cast ein Viertel weiter."
+      }
+     },
+     {
+      "id": "viertel_rechts",
+      "art": "kegel",
+      "mechanik": "barrage",
+      "ort": "mitte",
+      "richtung": 0,
+      "von": 4600,
+      "bis_wand": true
+     },
+     {
+      "id": "warnung_unten",
+      "art": "kegel",
+      "ort": "mitte",
+      "richtung": 270,
+      "von": 4800,
+      "bis": 6400,
+      "r": 1080,
+      "breite": 90,
+      "farbe": "orange",
+      "boden": "warnung",
+      "legende": "Hier schlägt er gleich ein",
+      "bis_wand": true,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Zwei Logs: Schaden 1,6 s nach Cast-Beginn, je Cast ein Viertel weiter."
+      }
+     },
+     {
+      "id": "viertel_unten",
+      "art": "kegel",
+      "mechanik": "barrage",
+      "ort": "mitte",
+      "richtung": 270,
+      "von": 6400,
+      "bis_wand": true
+     },
+     {
+      "id": "warnung_links",
+      "art": "kegel",
+      "ort": "mitte",
+      "richtung": 180,
+      "von": 6500,
+      "bis": 8100,
+      "r": 1080,
+      "breite": 90,
+      "farbe": "orange",
+      "boden": "warnung",
+      "legende": "Hier schlägt er gleich ein",
+      "bis_wand": true,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Zwei Logs: Schaden 1,6 s nach Cast-Beginn, je Cast ein Viertel weiter."
+      }
+     },
+     {
+      "id": "viertel_links",
+      "art": "kegel",
+      "mechanik": "barrage",
+      "ort": "mitte",
+      "richtung": 180,
+      "von": 8100,
+      "bis_wand": true
+     },
+     {
+      "id": "warnung_oben_2",
+      "art": "kegel",
+      "ort": "mitte",
+      "richtung": 90,
+      "von": 9700,
+      "bis": 11300,
+      "r": 1080,
+      "breite": 90,
+      "farbe": "orange",
+      "boden": "warnung",
+      "legende": "Hier schlägt er gleich ein",
+      "bis_wand": true,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Zwei Logs: Schaden 1,6 s nach Cast-Beginn, je Cast ein Viertel weiter."
+      }
+     },
+     {
+      "id": "viertel_oben_2",
+      "art": "kegel",
+      "mechanik": "barrage",
+      "ort": "mitte",
+      "richtung": 90,
+      "von": 11300,
+      "bis_wand": true
+     },
+     {
+      "id": "welle",
+      "art": "welle",
+      "mechanik": "nova",
+      "ort": "mitte",
+      "von": 9500,
+      "bis_wand": true
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "barrage",
+      "an": "du_bleibt",
+      "von": 8100,
+      "beispiel": true,
+      "nur_in": [
+       "bleiben"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "links",
+      "t": 0,
+      "bild": 2500,
+      "ansage": "Warte im linken Viertel",
+      "text": "Stell dich links hin, dort schlägt er zuletzt ein.",
+      "befehl": "Geh nach links neben den Boss."
+     },
+     {
+      "id": "reihe",
+      "t": 3000,
+      "bild": 5900,
+      "ansage": "Oben, rechts, unten, links",
+      "text": "Bleib nah an der Grenze zum oberen Viertel.",
+      "befehl": "Zähl die Schläge mit."
+     },
+     {
+      "id": "wechsel",
+      "t": 6500,
+      "bild": 7980,
+      "ansage": "Kurz vor links: nach oben",
+      "text": "Wechsel nach oben, dort ist das Feuer gerade aus.",
+      "befehl": "Lauf jetzt nach oben.",
+      "nur_in": [
+       "kreis"
+      ]
+     },
+     {
+      "id": "welle",
+      "t": 9500,
+      "bild": 10210,
+      "ansage": "Nach vier Schlägen: Welle",
+      "text": "Lauf danach weiter im Uhrzeigersinn.",
+      "befehl": "Weich der Welle aus.",
+      "nur_in": [
+       "kreis"
+      ]
+     },
+     {
+      "id": "getroffen",
+      "t": 6500,
+      "bild": 8600,
+      "ansage": "Das linke Viertel trifft",
+      "text": "Merk dir: Geh vor dem vierten Schlag nach oben.",
+      "befehl": "Lauf ins obere Viertel.",
+      "nur_in": [
+       "bleiben"
+      ]
+     },
+     {
+      "id": "brennt",
+      "t": 9500,
+      "bild": 10500,
+      "ansage": "Hier brennt es weiter",
+      "text": "Merk dir: Jedes Viertel brennt etwa fünf Sekunden.",
+      "befehl": "Lauf aus dem Feuer.",
+      "nur_in": [
+       "bleiben"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "hammer",
+   "name": "Hammer der Claw: Stability",
+   "karten": [
+    "hammerkette"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "start",
+     "spin",
+     "feuer",
+     "welle"
+    ]
+   },
+   "szene": {
+    "dauer": 6000,
+    "zeitachse": {
+     "start": 110100
+    },
+    "varianten": [
+     {
+      "id": "mit",
+      "art": "richtig",
+      "name": "Mit Stability"
+     },
+     {
+      "id": "ohne",
+      "art": "falsch",
+      "name": "Ohne Stability"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "claw",
+      "art": "boss",
+      "text": "Claw",
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "hammer_claw_1"
+       },
+       {
+        "t": 3300,
+        "ort": "hammer_claw_2"
+       }
+      ],
+      "beispiel": true,
+      "blick": "du",
+      "marke": "claw"
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "hammer_gruppe_1"
+       },
+       {
+        "t": 1500,
+        "ort": "hammer_gruppe_2"
+       },
+       {
+        "t": 3300,
+        "ort": "hammer_gruppe_3"
+       },
+       {
+        "t": 5100,
+        "ort": "hammer_gruppe_4"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "hammer_du_1"
+       },
+       {
+        "t": 1500,
+        "ort": "hammer_du_2"
+       },
+       {
+        "t": 3300,
+        "ort": "hammer_du_3"
+       },
+       {
+        "t": 5100,
+        "ort": "hammer_du_4"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "stabil",
+      "art": "kreis",
+      "an": "gruppe",
+      "r": 150,
+      "farbe": "gelb",
+      "effekt": "stabilitaet",
+      "hinein": true,
+      "legende": "Stability",
+      "von": 1800,
+      "beispiel": true,
+      "nur_in": [
+       "mit"
+      ],
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Hardstuck: Geteilte Stability schützt vor dem Hammerschlag."
+      }
+     },
+     {
+      "id": "geschuetzt",
+      "art": "marke",
+      "symbol": "geschuetzt",
+      "legende": "Du bleibst stehen",
+      "an": "du",
+      "von": 3260,
+      "beispiel": true,
+      "nur_in": [
+       "mit"
+      ],
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Hardstuck: Geteilte Stability schützt vor dem Hammerschlag."
+      }
+     },
+     {
+      "id": "um",
+      "art": "marke",
+      "symbol": "niedergeschlagen",
+      "legende": "Umgeworfen",
+      "mechanik": "hammerkette",
+      "an": "du",
+      "von": 3260,
+      "beispiel": true,
+      "nur_in": [
+       "ohne"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "kette",
+      "t": 0,
+      "bild": 2500,
+      "ansage": "Drei Schläge hintereinander",
+      "text": "Achte auf den dritten Schlag, der wirft um.",
+      "befehl": "Gib Stability, wenn du sie hast."
+     },
+     {
+      "id": "haelt",
+      "t": 3260,
+      "bild": 4460,
+      "ansage": "Stability hält dich",
+      "text": "Bleib am Boss, auch beim dritten Schlag.",
+      "befehl": "Mach weiter Schaden.",
+      "nur_in": [
+       "mit"
+      ]
+     },
+     {
+      "id": "liegt",
+      "t": 3260,
+      "bild": 4460,
+      "ansage": "Der dritte wirft dich um",
+      "text": "Nutz einen Stunbreak, dann stehst du sofort wieder.",
+      "befehl": "Steh mit einem Stunbreak auf.",
+      "nur_in": [
+       "ohne"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rand",
+   "name": "Nicht aus der Arena laufen",
+   "karten": [
+    "UnrelPain.A"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "start",
+     "spin",
+     "feuer",
+     "welle",
+     "verschmolzen",
+     "letzter"
+    ]
+   }
+  }
+ ],
+ "ohne_szene": []
+}

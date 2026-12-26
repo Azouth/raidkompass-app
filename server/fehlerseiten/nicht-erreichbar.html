@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- Ersatzseite, die Caddy ausliefert, wenn die App nicht antwortet (502/503/504). Alles inline, keine Skripte, nichts von aussen (CSP im Caddyfile). -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="20">
+<title>Gerade nicht erreichbar - Raidkompass</title>
+<style>
+:root{--grund:#0b0910;--fleck:#2a1640;--karte:#15121b;--rand:#2e2340;--text:#ece6f2;--leise:#c9bfd6;--hinweis:#a99bbb;--marke:#e9c27a;--link:#ff8fd8;--schatten:rgba(0,0,0,.5)}
+@media (prefers-color-scheme:light){:root{--grund:#f3e6e2;--fleck:#ecc4ad;--karte:#fbf1ef;--rand:#e3cdd3;--text:#2e1a23;--leise:#4d3240;--hinweis:#573e4c;--marke:#883163;--link:#6b2f99;--schatten:rgba(89,46,72,.15)}}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--grund);background-image:radial-gradient(circle at 50% 0,var(--fleck) 0,var(--grund) 70%);color:var(--text);font:16px/1.5 'Segoe UI',system-ui,sans-serif}
+main{box-sizing:border-box;width:min(30rem,90vw);margin:2rem 0;padding:2rem;border:1px solid var(--rand);border-radius:16px;background:var(--karte);box-shadow:0 20px 60px var(--schatten);text-align:center}
+.marke{color:var(--marke);font-weight:600;letter-spacing:.04em}
+h1{font-size:1.5rem;margin:1.2rem 0 .4rem}
+p{color:var(--leise);margin:.6rem 0}
+.knopf{display:inline-block;margin-top:.6rem;padding:.8rem 1.6rem;border-radius:10px;font:600 1rem 'Segoe UI',sans-serif;color:#1a0f12;text-decoration:none;background:linear-gradient(#f3d28f,#d9a95a)}
+.knopf:hover{filter:brightness(1.08)}
+a:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+a{color:var(--link)}
+.hinweis{font-size:.9rem;color:var(--hinweis)}
+</style>
+</head>
+<body>
+<main>
+<div class="marke">Raidkompass</div>
+<h1>Raidkompass ist gerade nicht erreichbar</h1>
+<p>Wahrscheinlich startet der Server gerade neu. Wir versuchen es in 20 Sekunden automatisch noch einmal.</p>
+<a class="knopf" href="">Jetzt nochmal versuchen</a>
+<p class="hinweis" lang="en">Raidkompass is briefly unavailable, probably restarting. This page retries on its own in 20 seconds.</p>
+<p class="hinweis"><a href="https://raidkompass.de">raidkompass.de</a></p>
+</main>
+</body>
+</html>

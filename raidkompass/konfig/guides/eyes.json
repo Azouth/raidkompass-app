@@ -1,0 +1,5192 @@
+{
+ "stand": 12,
+ "slug": "eyes",
+ "trigger_ids": [
+  19844
+ ],
+ "nr": 3,
+ "sicherheit": "entwurf",
+ "pruefung": {
+  "mess": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "sicht": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "fakten": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  }
+ },
+ "einleitung": "Zwei Augen in zwei Labyrinthen, getrennt durch einen Felsgrat. Nur Licht macht sie verwundbar, und beide müssen kurz nacheinander sterben.",
+ "spielbuild": {
+  "build": 210914,
+  "datum": "2026-12-07",
+  "quelle": "Q7",
+  "hinweis": "Orte der Augen aus 5 eigenen Logs (Spielstand 197490) und dem Top-Log; die Gruppe ist geteilt, ihr Median liegt darum auf dem Grat."
+ },
+ "quellen": {
+  "Q1": {
+   "titel": "Snow Crows: Statues of Grenth",
+   "url": "https://snowcrows.com/guides/raids/hall-of-chains/statues-of-grenth",
+   "datum": "2023-08-24",
+   "abruf": "2026-12-13"
+  },
+  "Q2": {
+   "titel": "Hardstuck: Statues of Grenth",
+   "url": "https://hardstuck.gg/gw2/guides/w5-hall-of-chains/statues-of-grenth/",
+   "abruf": "2026-12-13"
+  },
+  "Q3": {
+   "titel": "GuildJen: Hall of Chains (Wing 5) Raid Guide",
+   "url": "https://guildjen.com/hall-of-chains-wing-5-raid-guide/",
+   "datum": "2025-08-24",
+   "abruf": "2026-12-13"
+  },
+  "Q4": {
+   "titel": "Elite Insights: StatueOfDarkness.cs (Marker)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidWings/W5/Bosses/StatueOfDarkness.cs",
+   "abruf": "2026-12-12"
+  },
+  "Q5": {
+   "titel": "Elite Insights: Kartenbild Statue of Darkness (Umriss, Grat)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/ParserHelpers/Images/LogImages.cs",
+   "abruf": "2026-12-13"
+  },
+  "Q6": {
+   "titel": "Guild Wars 2 Wiki: Hall of Chains, Statue of Darkness",
+   "url": "https://wiki.guildwars2.com/wiki/Hall_of_Chains",
+   "abruf": "2026-12-13"
+  },
+  "Q7": {
+   "titel": "dps.report: Top-Log 2:06, Leben je Auge, 12 s Abstand",
+   "url": "https://dps.report (Log ohne Link)",
+   "datum": "2026-12-07",
+   "abruf": "2026-12-13"
+  },
+  "Q8": {
+   "titel": "Wingman: Kampfzeiten (Median und Bestzeit)",
+   "url": "https://gw2wingman.nevermindcreations.de/",
+   "abruf": "2026-12-12"
+  },
+  "Q9": {
+   "titel": "Silhouette Gaming: Wing 5 erklärt, Augen ab 10:54 (Video)",
+   "url": "https://www.youtube.com/watch?v=ktYU6ljhnyc",
+   "datum": "2025-10-24",
+   "abruf": "2026-12-13"
+  },
+  "L1": {
+   "titel": "Messung Eyes: 5 eigene Logs, 1 Top-Log (Median)",
+   "log": "guide-messung/eyes.json",
+   "modus": "normal",
+   "abruf": "2026-12-13"
+  },
+  "L2": {
+   "titel": "Messung Szenen: Top-Log VqIl, Replays und eigene Logs",
+   "log": "guide-messung/eyes-szenen.json",
+   "modus": "normal",
+   "abruf": "2026-12-20"
+  }
+ },
+ "begriffe": [
+  {
+   "wort": "Grat",
+   "erklaerung": "Der erhöhte Felsstreifen zwischen den beiden Labyrinthen. Dort liegen die Lichtkugeln."
+  },
+  {
+   "wort": "Lichtkugel",
+   "erklaerung": "Eine leuchtende Kugel, die auf dem Grat liegt. Taste 1 wirft sie, Taste 2 zündet sie. Dann leuchtet das Auge 7 Sekunden, ist betäubt und nimmt Schaden."
+  },
+  {
+   "wort": "Werfer",
+   "erklaerung": "Spieler auf dem Grat, der Lichtkugeln aufhebt und zu seiner Gruppe ins Labyrinth wirft."
+  },
+  {
+   "wort": "Betäuber",
+   "erklaerung": "Spieler unten im Labyrinth, der die Kugeln am Auge zündet, meist ein Heiler."
+  },
+  {
+   "wort": "CC",
+   "erklaerung": "Crowd Control: Fähigkeiten, die Gegner kurz außer Gefecht setzen. Hier überschreiben Benommenheit, Furcht und Niederschlag die lange Betäubung der Kugel."
+  },
+  {
+   "wort": "Sichtlinie",
+   "erklaerung": "Freie Sicht zwischen dir und dem Auge. Eine Wand dazwischen schützt vor Strahl und Furcht."
+  },
+  {
+   "wort": "Light Thief",
+   "erklaerung": "Ein kleiner Gegner, der neben Spielern auftaucht und Lichtkugeln stiehlt. Tötet ihn, dann fällt die Kugel wieder auf den Boden."
+  },
+  {
+   "wort": "Strahl",
+   "erklaerung": "Ein Strahl vom Auge zu einem Spieler, etwa 5 Sekunden lang. Geh hinter eine Wand des Labyrinths, dann bricht er ab. Der letzte Puls trifft am härtesten."
+  },
+  {
+   "wort": "Minotaurus",
+   "erklaerung": "Ein großer gehörnter Gegner, der bei 70 % erscheint, wenn das Auge nicht betäubt ist. Seine Flächen machen Schaden, blenden und verhindern Heilung."
+  },
+  {
+   "wort": "Furcht",
+   "erklaerung": "Fear: Du läufst ein paar Sekunden ohne Kontrolle vom Auge weg und kannst nichts tun."
+  }
+ ],
+ "arena": {
+  "gelaende": {
+   "art": "prozedural",
+   "stil": "dunkelstein",
+   "umgebung": "halle"
+  },
+  "rechteck": [
+   11664,
+   -2108,
+   16724,
+   4152
+  ],
+  "drehung": 0,
+  "r": 3000,
+  "r_quelle": "L1",
+  "legende": "Norden ist oben. Oben liegt das Eye of Judgment, unten das Eye of Fate. Dazwischen liegt der dunkle Grat.",
+  "formen": [
+   {
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": 12884,
+      "y": 4039
+     },
+     {
+      "x": 13697,
+      "y": 4139
+     },
+     {
+      "x": 16699,
+      "y": 3276
+     },
+     {
+      "x": 16261,
+      "y": 1272
+     },
+     {
+      "x": 16074,
+      "y": 33
+     },
+     {
+      "x": 15542,
+      "y": -2077
+     },
+     {
+      "x": 11683,
+      "y": -1764
+     },
+     {
+      "x": 11714,
+      "y": -1094
+     },
+     {
+      "x": 12258,
+      "y": 772
+     },
+     {
+      "x": 12477,
+      "y": 2055
+     },
+     {
+      "x": 12665,
+      "y": 3526
+     }
+    ],
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "wand",
+    "quelle": "Q5"
+   },
+   {
+    "art": "vieleck",
+    "titel": "Labyrinth oben",
+    "punkte": [
+     {
+      "x": 12477,
+      "y": 2055
+     },
+     {
+      "x": 12665,
+      "y": 3526
+     },
+     {
+      "x": 12884,
+      "y": 4039
+     },
+     {
+      "x": 13697,
+      "y": 4139
+     },
+     {
+      "x": 16699,
+      "y": 3276
+     },
+     {
+      "x": 16261,
+      "y": 1272
+     }
+    ],
+    "ebene": "zonen",
+    "muster": "platten",
+    "quelle": "Q5",
+    "legende": "Labyrinth",
+    "farbe": "grau"
+   },
+   {
+    "art": "vieleck",
+    "titel": "Labyrinth unten",
+    "punkte": [
+     {
+      "x": 16074,
+      "y": 33
+     },
+     {
+      "x": 15542,
+      "y": -2077
+     },
+     {
+      "x": 11683,
+      "y": -1764
+     },
+     {
+      "x": 11714,
+      "y": -1094
+     },
+     {
+      "x": 12258,
+      "y": 772
+     }
+    ],
+    "ebene": "zonen",
+    "muster": "platten",
+    "quelle": "Q5",
+    "legende": "Labyrinth",
+    "farbe": "grau"
+   },
+   {
+    "art": "vieleck",
+    "titel": "Grat",
+    "punkte": [
+     {
+      "x": 12477,
+      "y": 2055
+     },
+     {
+      "x": 16261,
+      "y": 1272
+     },
+     {
+      "x": 16074,
+      "y": 33
+     },
+     {
+      "x": 12258,
+      "y": 772
+     }
+    ],
+    "ebene": "zonen",
+    "farbe": "grau",
+    "quelle": "Q5",
+    "legende": "Grat",
+    "material": "stein"
+   }
+  ],
+  "orte": {
+   "mitte": {
+    "x": 14194,
+    "y": 1022,
+    "quelle": "Q5"
+   },
+   "urteil_start": {
+    "x": 16285,
+    "y": 2979,
+    "quelle": "L1",
+    "messung": "normal/alle/boss_start/Eye of Judgment"
+   },
+   "schicksal_start": {
+    "x": 15522,
+    "y": -1332,
+    "quelle": "L1",
+    "messung": "normal/alle/boss_start/Eye of Fate"
+   },
+   "urteil_mitte": {
+    "x": 13632,
+    "y": 2680,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 50 bis 25 %/boss/Eye of Judgment"
+   },
+   "schicksal_mitte": {
+    "x": 14464,
+    "y": -1332,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 50 bis 25 %/boss/Eye of Fate"
+   },
+   "urteil_ende": {
+    "x": 15372,
+    "y": 2680,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 25 bis 0 %/boss/Eye of Judgment"
+   },
+   "schicksal_ende": {
+    "x": 13696,
+    "y": -1332,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 25 bis 0 %/boss/Eye of Fate"
+   },
+   "werfer": {
+    "x": 14267,
+    "y": 1033,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "kugel_west": {
+    "x": 13000,
+    "y": 1350,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "kugel_ost": {
+    "x": 15500,
+    "y": 750,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "nord_start": {
+    "x": 15700,
+    "y": 2700,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "sued_start": {
+    "x": 15000,
+    "y": -1000,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "af_oben_00": {
+    "x": 16083,
+    "y": 2767,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_oben_00",
+    "beispiel": true
+   },
+   "af_oben_01": {
+    "x": 16134,
+    "y": 2783,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_oben_01",
+    "beispiel": true
+   },
+   "af_oben_02": {
+    "x": 16154,
+    "y": 2778,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_oben_02",
+    "beispiel": true
+   },
+   "af_oben_03": {
+    "x": 16162,
+    "y": 2778,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_oben_03",
+    "beispiel": true
+   },
+   "af_oben_04": {
+    "x": 16161,
+    "y": 2778,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_oben_04",
+    "beispiel": true
+   },
+   "af_oben_05": {
+    "x": 16161,
+    "y": 2778,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_oben_05",
+    "beispiel": true
+   },
+   "af_unten_00": {
+    "x": 15693,
+    "y": -916,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_unten_00",
+    "beispiel": true
+   },
+   "af_unten_01": {
+    "x": 15693,
+    "y": -911,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_unten_01",
+    "beispiel": true
+   },
+   "af_unten_02": {
+    "x": 15677,
+    "y": -911,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_unten_02",
+    "beispiel": true
+   },
+   "af_unten_03": {
+    "x": 15677,
+    "y": -911,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_unten_03",
+    "beispiel": true
+   },
+   "af_unten_04": {
+    "x": 15677,
+    "y": -911,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_unten_04",
+    "beispiel": true
+   },
+   "af_unten_05": {
+    "x": 15677,
+    "y": -911,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_unten_05",
+    "beispiel": true
+   },
+   "af_bet_n_00": {
+    "x": 16142,
+    "y": 2776,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_bet_n_00",
+    "beispiel": true
+   },
+   "af_bet_n_01": {
+    "x": 16194,
+    "y": 2780,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_bet_n_01",
+    "beispiel": true
+   },
+   "af_bet_n_02": {
+    "x": 16157,
+    "y": 2782,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_bet_n_02",
+    "beispiel": true
+   },
+   "af_bet_n_03": {
+    "x": 16182,
+    "y": 2774,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_bet_n_03",
+    "beispiel": true
+   },
+   "af_bet_s_00": {
+    "x": 15699,
+    "y": -924,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_bet_s_00",
+    "beispiel": true
+   },
+   "af_bet_s_01": {
+    "x": 15699,
+    "y": -924,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_bet_s_01",
+    "beispiel": true
+   },
+   "af_bet_s_02": {
+    "x": 15668,
+    "y": -922,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_bet_s_02",
+    "beispiel": true
+   },
+   "af_bet_s_03": {
+    "x": 15656,
+    "y": -905,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_bet_s_03",
+    "beispiel": true
+   },
+   "af_werfer_w_00": {
+    "x": 13612,
+    "y": 1165,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_werfer_w_00",
+    "beispiel": true
+   },
+   "af_werfer_w_01": {
+    "x": 13612,
+    "y": 1165,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_werfer_w_01",
+    "beispiel": true
+   },
+   "af_werfer_w_02": {
+    "x": 13680,
+    "y": 1204,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_werfer_w_02",
+    "beispiel": true
+   },
+   "af_werfer_w_03": {
+    "x": 13983,
+    "y": 1384,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_werfer_w_03",
+    "beispiel": true
+   },
+   "af_werfer_w_04": {
+    "x": 14149,
+    "y": 1483,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_werfer_w_04",
+    "beispiel": true
+   },
+   "af_werfer_w_05": {
+    "x": 14179,
+    "y": 1413,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_werfer_w_05",
+    "beispiel": true
+   },
+   "af_werfer_w_06": {
+    "x": 14259,
+    "y": 1161,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_werfer_w_06",
+    "beispiel": true
+   },
+   "af_werfer_w_07": {
+    "x": 14316,
+    "y": 1019,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_werfer_w_07",
+    "beispiel": true
+   },
+   "af_werfer_w_08": {
+    "x": 14327,
+    "y": 1004,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_werfer_w_08",
+    "beispiel": true
+   },
+   "af_werfer_o_00": {
+    "x": 15163,
+    "y": 502,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_werfer_o_00",
+    "beispiel": true
+   },
+   "af_werfer_o_01": {
+    "x": 15259,
+    "y": 250,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_werfer_o_01",
+    "beispiel": true
+   },
+   "af_werfer_o_02": {
+    "x": 15314,
+    "y": 139,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_werfer_o_02",
+    "beispiel": true
+   },
+   "af_werfer_o_03": {
+    "x": 15314,
+    "y": 139,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_werfer_o_03",
+    "beispiel": true
+   },
+   "af_werfer_o_04": {
+    "x": 15190,
+    "y": 253,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_werfer_o_04",
+    "beispiel": true
+   },
+   "af_werfer_o_05": {
+    "x": 15212,
+    "y": 420,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_werfer_o_05",
+    "beispiel": true
+   },
+   "af_werfer_o_06": {
+    "x": 15005,
+    "y": 573,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_werfer_o_06",
+    "beispiel": true
+   },
+   "af_werfer_o_07": {
+    "x": 14970,
+    "y": 603,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_werfer_o_07",
+    "beispiel": true
+   },
+   "af_werfer_o_08": {
+    "x": 15089,
+    "y": 595,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_werfer_o_08",
+    "beispiel": true
+   },
+   "af_kugel_w_00": {
+    "x": 13612,
+    "y": 1165,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_kugel_w_00",
+    "beispiel": true
+   },
+   "af_kugel_w_01": {
+    "x": 13612,
+    "y": 1165,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_kugel_w_01",
+    "beispiel": true
+   },
+   "af_kugel_w_02": {
+    "x": 13798,
+    "y": 1274,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_kugel_w_02",
+    "beispiel": true
+   },
+   "af_kugel_w_03": {
+    "x": 14076,
+    "y": 1440,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_kugel_w_03",
+    "beispiel": true
+   },
+   "af_kugel_w_04": {
+    "x": 14131,
+    "y": 1473,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_kugel_w_04",
+    "beispiel": true
+   },
+   "af_kugel_w_05": {
+    "x": 16230,
+    "y": 2766,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_kugel_w_05",
+    "beispiel": true
+   },
+   "af_kugel_m_00": {
+    "x": 14327,
+    "y": 1004,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_kugel_m_00",
+    "beispiel": true
+   },
+   "af_kugel_m_01": {
+    "x": 14327,
+    "y": 1004,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_kugel_m_01",
+    "beispiel": true
+   },
+   "af_kugel_m_02": {
+    "x": 14327,
+    "y": 1004,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_kugel_m_02",
+    "beispiel": true
+   },
+   "af_kugel_o_00": {
+    "x": 15163,
+    "y": 502,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_kugel_o_00",
+    "beispiel": true
+   },
+   "af_kugel_o_01": {
+    "x": 15259,
+    "y": 250,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_kugel_o_01",
+    "beispiel": true
+   },
+   "af_kugel_o_02": {
+    "x": 15314,
+    "y": 139,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_kugel_o_02",
+    "beispiel": true
+   },
+   "af_kugel_o_03": {
+    "x": 15314,
+    "y": 139,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_kugel_o_03",
+    "beispiel": true
+   },
+   "af_kugel_o_04": {
+    "x": 15622,
+    "y": -912,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_kugel_o_04",
+    "beispiel": true
+   },
+   "af_kugel_o_05": {
+    "x": 15622,
+    "y": -912,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_kugel_o_05",
+    "beispiel": true
+   },
+   "af_kugel_o_06": {
+    "x": 15585,
+    "y": -930,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_kugel_o_06",
+    "beispiel": true
+   },
+   "af_kugel_o_07": {
+    "x": 15580,
+    "y": -930,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_kugel_o_07",
+    "beispiel": true
+   },
+   "af_kugel_o_08": {
+    "x": 15580,
+    "y": -930,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_kugel_o_08",
+    "beispiel": true
+   },
+   "af_kugel_o_09": {
+    "x": 15580,
+    "y": -930,
+    "quelle": "L2",
+    "messung": "aufteilen/punkte/af_kugel_o_09",
+    "beispiel": true
+   },
+   "kg_werfer_00": {
+    "x": 14209,
+    "y": 1462,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_werfer_00",
+    "beispiel": true
+   },
+   "kg_werfer_01": {
+    "x": 14121,
+    "y": 1458,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_werfer_01",
+    "beispiel": true
+   },
+   "kg_werfer_02": {
+    "x": 13472,
+    "y": 1178,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_werfer_02",
+    "beispiel": true
+   },
+   "kg_werfer_03": {
+    "x": 13433,
+    "y": 1161,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_werfer_03",
+    "beispiel": true
+   },
+   "kg_werfer_04": {
+    "x": 13532,
+    "y": 1232,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_werfer_04",
+    "beispiel": true
+   },
+   "kg_werfer_05": {
+    "x": 13798,
+    "y": 1423,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_werfer_05",
+    "beispiel": true
+   },
+   "kg_werfer_06": {
+    "x": 13893,
+    "y": 1488,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_werfer_06",
+    "beispiel": true
+   },
+   "kg_werfer_07": {
+    "x": 13893,
+    "y": 1488,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_werfer_07",
+    "beispiel": true
+   },
+   "kg_werfer_08": {
+    "x": 13839,
+    "y": 1442,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_werfer_08",
+    "beispiel": true
+   },
+   "kg_werfer_09": {
+    "x": 13671,
+    "y": 1330,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_werfer_09",
+    "beispiel": true
+   },
+   "kg_werfer_10": {
+    "x": 13455,
+    "y": 1236,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_werfer_10",
+    "beispiel": true
+   },
+   "kg_werfer_11": {
+    "x": 13452,
+    "y": 1235,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_werfer_11",
+    "beispiel": true
+   },
+   "kg_werfer_12": {
+    "x": 13385,
+    "y": 1272,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_werfer_12",
+    "beispiel": true
+   },
+   "kg_werfer_13": {
+    "x": 13396,
+    "y": 1265,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_werfer_13",
+    "beispiel": true
+   },
+   "kg_werfer_14": {
+    "x": 13254,
+    "y": 1180,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_werfer_14",
+    "beispiel": true
+   },
+   "kg_werfer_15": {
+    "x": 13358,
+    "y": 1122,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_werfer_15",
+    "beispiel": true
+   },
+   "kg_werfer_16": {
+    "x": 13496,
+    "y": 1086,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_werfer_16",
+    "beispiel": true
+   },
+   "kg_werfer_17": {
+    "x": 13669,
+    "y": 1191,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_werfer_17",
+    "beispiel": true
+   },
+   "kg_werfer_18": {
+    "x": 13892,
+    "y": 1349,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_werfer_18",
+    "beispiel": true
+   },
+   "kg_werfer_19": {
+    "x": 13932,
+    "y": 1355,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_werfer_19",
+    "beispiel": true
+   },
+   "kg_werfer_20": {
+    "x": 14149,
+    "y": 1219,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_werfer_20",
+    "beispiel": true
+   },
+   "kg_werfer_21": {
+    "x": 14243,
+    "y": 1081,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_werfer_21",
+    "beispiel": true
+   },
+   "kg_werfer_22": {
+    "x": 14243,
+    "y": 1081,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_werfer_22",
+    "beispiel": true
+   },
+   "kg_bet_00": {
+    "x": 16191,
+    "y": 2764,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_bet_00",
+    "beispiel": true
+   },
+   "kg_bet_01": {
+    "x": 16188,
+    "y": 2768,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_bet_01",
+    "beispiel": true
+   },
+   "kg_bet_02": {
+    "x": 16229,
+    "y": 2766,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_bet_02",
+    "beispiel": true
+   },
+   "kg_bet_03": {
+    "x": 16230,
+    "y": 2766,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_bet_03",
+    "beispiel": true
+   },
+   "kg_bet_04": {
+    "x": 16343,
+    "y": 2826,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_bet_04",
+    "beispiel": true
+   },
+   "kg_bet_05": {
+    "x": 16344,
+    "y": 2827,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_bet_05",
+    "beispiel": true
+   },
+   "kg_bet_06": {
+    "x": 16340,
+    "y": 2894,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_bet_06",
+    "beispiel": true
+   },
+   "kg_bet_07": {
+    "x": 16347,
+    "y": 2885,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_bet_07",
+    "beispiel": true
+   },
+   "kg_kugel1_00": {
+    "x": 16230,
+    "y": 2766,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_kugel1_00",
+    "beispiel": true
+   },
+   "kg_kugel1_01": {
+    "x": 16230,
+    "y": 2766,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_kugel1_01",
+    "beispiel": true
+   },
+   "kg_kugel1_02": {
+    "x": 16230,
+    "y": 2766,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_kugel1_02",
+    "beispiel": true
+   },
+   "kg_kugel1_03": {
+    "x": 16285,
+    "y": 2979,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_kugel1_03",
+    "beispiel": true
+   },
+   "kg_kugel2_00": {
+    "x": 16344,
+    "y": 2827,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_kugel2_00",
+    "beispiel": true
+   },
+   "kg_kugel2_01": {
+    "x": 16344,
+    "y": 2827,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_kugel2_01",
+    "beispiel": true
+   },
+   "kg_kugel2_02": {
+    "x": 16337,
+    "y": 2856,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_kugel2_02",
+    "beispiel": true
+   },
+   "kg_kugel2_03": {
+    "x": 16338,
+    "y": 2871,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_kugel2_03",
+    "beispiel": true
+   },
+   "kg_kugel2_04": {
+    "x": 16285,
+    "y": 2979,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_kugel2_04",
+    "beispiel": true
+   },
+   "kg_kugel3_00": {
+    "x": 13433,
+    "y": 1161,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_kugel3_00",
+    "beispiel": true
+   },
+   "kg_kugel3_01": {
+    "x": 13433,
+    "y": 1161,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_kugel3_01",
+    "beispiel": true
+   },
+   "kg_kugel3_02": {
+    "x": 13545,
+    "y": 1241,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_kugel3_02",
+    "beispiel": true
+   },
+   "kg_kugel3_03": {
+    "x": 13809,
+    "y": 1430,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_kugel3_03",
+    "beispiel": true
+   },
+   "kg_kugel3_04": {
+    "x": 13893,
+    "y": 1488,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_kugel3_04",
+    "beispiel": true
+   },
+   "kg_kugel3_05": {
+    "x": 13893,
+    "y": 1488,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_kugel3_05",
+    "beispiel": true
+   },
+   "kg_kugel3_06": {
+    "x": 16368,
+    "y": 2858,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_kugel3_06",
+    "beispiel": true
+   },
+   "kg_kugel4_00": {
+    "x": 13496,
+    "y": 1086,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_kugel4_00",
+    "beispiel": true
+   },
+   "kg_kugel4_01": {
+    "x": 13496,
+    "y": 1086,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_kugel4_01",
+    "beispiel": true
+   },
+   "kg_kugel4_02": {
+    "x": 13695,
+    "y": 1210,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_kugel4_02",
+    "beispiel": true
+   },
+   "kg_kugel4_03": {
+    "x": 13857,
+    "y": 1324,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_kugel4_03",
+    "beispiel": true
+   },
+   "kg_kugel4_04": {
+    "x": 16355,
+    "y": 2828,
+    "quelle": "L2",
+    "messung": "kugeln/punkte/kg_kugel4_04",
+    "beispiel": true
+   },
+   "zd_bet_00": {
+    "x": 16188,
+    "y": 2775,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_bet_00",
+    "beispiel": true
+   },
+   "zd_bet_01": {
+    "x": 16198,
+    "y": 2767,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_bet_01",
+    "beispiel": true
+   },
+   "zd_bet_02": {
+    "x": 16229,
+    "y": 2766,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_bet_02",
+    "beispiel": true
+   },
+   "zd_bet_03": {
+    "x": 16230,
+    "y": 2766,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_bet_03",
+    "beispiel": true
+   },
+   "zd_bet_04": {
+    "x": 16294,
+    "y": 2799,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_bet_04",
+    "beispiel": true
+   },
+   "zd_bet_05": {
+    "x": 16343,
+    "y": 2826,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_bet_05",
+    "beispiel": true
+   },
+   "zd_bet_06": {
+    "x": 16342,
+    "y": 2832,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_bet_06",
+    "beispiel": true
+   },
+   "zd_bet_07": {
+    "x": 16340,
+    "y": 2894,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_bet_07",
+    "beispiel": true
+   },
+   "zd_bet_08": {
+    "x": 16347,
+    "y": 2885,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_bet_08",
+    "beispiel": true
+   },
+   "zd_bet_09": {
+    "x": 16367,
+    "y": 2859,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_bet_09",
+    "beispiel": true
+   },
+   "zd_bet_10": {
+    "x": 16371,
+    "y": 2855,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_bet_10",
+    "beispiel": true
+   },
+   "zd_bet_11": {
+    "x": 16407,
+    "y": 2904,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_bet_11",
+    "beispiel": true
+   },
+   "zd_bet_12": {
+    "x": 16365,
+    "y": 2850,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_bet_12",
+    "beispiel": true
+   },
+   "zd_bet_13": {
+    "x": 16358,
+    "y": 2835,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_bet_13",
+    "beispiel": true
+   },
+   "zd_bet_14": {
+    "x": 16361,
+    "y": 2886,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_bet_14",
+    "beispiel": true
+   },
+   "zd_bet_15": {
+    "x": 16368,
+    "y": 2916,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_bet_15",
+    "beispiel": true
+   },
+   "zd_bet_16": {
+    "x": 16366,
+    "y": 2861,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_bet_16",
+    "beispiel": true
+   },
+   "zd_dps_00": {
+    "x": 16131,
+    "y": 2762,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_dps_00",
+    "beispiel": true
+   },
+   "zd_dps_01": {
+    "x": 16131,
+    "y": 2762,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_dps_01",
+    "beispiel": true
+   },
+   "zd_dps_02": {
+    "x": 16309,
+    "y": 2750,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_dps_02",
+    "beispiel": true
+   },
+   "zd_dps_03": {
+    "x": 16392,
+    "y": 2771,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_dps_03",
+    "beispiel": true
+   },
+   "zd_dps_04": {
+    "x": 16392,
+    "y": 2771,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_dps_04",
+    "beispiel": true
+   },
+   "zd_gruppe_00": {
+    "x": 16176,
+    "y": 2778,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_gruppe_00",
+    "beispiel": true
+   },
+   "zd_gruppe_01": {
+    "x": 16176,
+    "y": 2778,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_gruppe_01",
+    "beispiel": true
+   },
+   "zd_gruppe_02": {
+    "x": 16176,
+    "y": 2778,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_gruppe_02",
+    "beispiel": true
+   },
+   "zd_gruppe_03": {
+    "x": 16309,
+    "y": 2768,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_gruppe_03",
+    "beispiel": true
+   },
+   "zd_gruppe_04": {
+    "x": 16367,
+    "y": 2785,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_gruppe_04",
+    "beispiel": true
+   },
+   "zd_gruppe_05": {
+    "x": 16339,
+    "y": 2852,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_gruppe_05",
+    "beispiel": true
+   },
+   "zd_gruppe_06": {
+    "x": 16379,
+    "y": 2898,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_gruppe_06",
+    "beispiel": true
+   },
+   "zd_gruppe_07": {
+    "x": 16392,
+    "y": 2898,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_gruppe_07",
+    "beispiel": true
+   },
+   "zd_gruppe_08": {
+    "x": 16392,
+    "y": 2915,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_gruppe_08",
+    "beispiel": true
+   },
+   "zd_gruppe_09": {
+    "x": 16392,
+    "y": 2903,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_gruppe_09",
+    "beispiel": true
+   },
+   "zd_gruppe_10": {
+    "x": 16392,
+    "y": 2902,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_gruppe_10",
+    "beispiel": true
+   },
+   "zd_gruppe_11": {
+    "x": 16392,
+    "y": 2886,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_gruppe_11",
+    "beispiel": true
+   },
+   "zd_sp0_00": {
+    "x": 16182,
+    "y": 2787,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_sp0_00",
+    "beispiel": true
+   },
+   "zd_sp0_01": {
+    "x": 16182,
+    "y": 2787,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_sp0_01",
+    "beispiel": true
+   },
+   "zd_sp0_02": {
+    "x": 16336,
+    "y": 2768,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_sp0_02",
+    "beispiel": true
+   },
+   "zd_sp0_03": {
+    "x": 16270,
+    "y": 2887,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_sp0_03",
+    "beispiel": true
+   },
+   "zd_sp0_04": {
+    "x": 16283,
+    "y": 2915,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_sp0_04",
+    "beispiel": true
+   },
+   "zd_sp0_05": {
+    "x": 16293,
+    "y": 2883,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_sp0_05",
+    "beispiel": true
+   },
+   "zd_sp0_06": {
+    "x": 16303,
+    "y": 2886,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_sp0_06",
+    "beispiel": true
+   },
+   "zd_sp4_00": {
+    "x": 16176,
+    "y": 2778,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_sp4_00",
+    "beispiel": true
+   },
+   "zd_sp4_01": {
+    "x": 16176,
+    "y": 2778,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_sp4_01",
+    "beispiel": true
+   },
+   "zd_sp4_02": {
+    "x": 16367,
+    "y": 2785,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_sp4_02",
+    "beispiel": true
+   },
+   "zd_sp4_03": {
+    "x": 16339,
+    "y": 2852,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_sp4_03",
+    "beispiel": true
+   },
+   "zd_sp4_04": {
+    "x": 16339,
+    "y": 2852,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_sp4_04",
+    "beispiel": true
+   },
+   "zd_sp4_05": {
+    "x": 16309,
+    "y": 2966,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_sp4_05",
+    "beispiel": true
+   },
+   "zd_sp4_06": {
+    "x": 16379,
+    "y": 2962,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_sp4_06",
+    "beispiel": true
+   },
+   "zd_sp4_07": {
+    "x": 16433,
+    "y": 2921,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_sp4_07",
+    "beispiel": true
+   },
+   "zd_sp4_08": {
+    "x": 16437,
+    "y": 2911,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_sp4_08",
+    "beispiel": true
+   },
+   "zd_sp4_09": {
+    "x": 16405,
+    "y": 2905,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_sp4_09",
+    "beispiel": true
+   },
+   "zd_sp4_10": {
+    "x": 16446,
+    "y": 2945,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_sp4_10",
+    "beispiel": true
+   },
+   "zd_sp4_11": {
+    "x": 16445,
+    "y": 2935,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_sp4_11",
+    "beispiel": true
+   },
+   "zd_sp4_12": {
+    "x": 16475,
+    "y": 2931,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_sp4_12",
+    "beispiel": true
+   },
+   "zd_sp4_13": {
+    "x": 16469,
+    "y": 2934,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_sp4_13",
+    "beispiel": true
+   },
+   "zd_sp4_14": {
+    "x": 16439,
+    "y": 2930,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_sp4_14",
+    "beispiel": true
+   },
+   "zd_sp4_15": {
+    "x": 16416,
+    "y": 2943,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_sp4_15",
+    "beispiel": true
+   },
+   "zd_kugel1_00": {
+    "x": 16230,
+    "y": 2766,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_kugel1_00",
+    "beispiel": true
+   },
+   "zd_kugel1_01": {
+    "x": 16230,
+    "y": 2766,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_kugel1_01",
+    "beispiel": true
+   },
+   "zd_kugel1_02": {
+    "x": 16230,
+    "y": 2766,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_kugel1_02",
+    "beispiel": true
+   },
+   "zd_kugel1_03": {
+    "x": 16285,
+    "y": 2979,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_kugel1_03",
+    "beispiel": true
+   },
+   "zd_kugel2_00": {
+    "x": 16344,
+    "y": 2827,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_kugel2_00",
+    "beispiel": true
+   },
+   "zd_kugel2_01": {
+    "x": 16344,
+    "y": 2827,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_kugel2_01",
+    "beispiel": true
+   },
+   "zd_kugel2_02": {
+    "x": 16337,
+    "y": 2856,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_kugel2_02",
+    "beispiel": true
+   },
+   "zd_kugel2_03": {
+    "x": 16338,
+    "y": 2871,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_kugel2_03",
+    "beispiel": true
+   },
+   "zd_kugel2_04": {
+    "x": 16285,
+    "y": 2979,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_kugel2_04",
+    "beispiel": true
+   },
+   "zd_kugel3_00": {
+    "x": 16368,
+    "y": 2858,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_kugel3_00",
+    "beispiel": true
+   },
+   "zd_kugel3_01": {
+    "x": 16368,
+    "y": 2858,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_kugel3_01",
+    "beispiel": true
+   },
+   "zd_kugel3_02": {
+    "x": 16371,
+    "y": 2855,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_kugel3_02",
+    "beispiel": true
+   },
+   "zd_kugel3_03": {
+    "x": 16353,
+    "y": 2834,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_kugel3_03",
+    "beispiel": true
+   },
+   "zd_kugel3_04": {
+    "x": 16361,
+    "y": 2886,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_kugel3_04",
+    "beispiel": true
+   },
+   "zd_kugel3_05": {
+    "x": 16368,
+    "y": 2908,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_kugel3_05",
+    "beispiel": true
+   },
+   "zd_kugel3_06": {
+    "x": 16368,
+    "y": 2916,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_kugel3_06",
+    "beispiel": true
+   },
+   "zd_kugel3_07": {
+    "x": 16368,
+    "y": 2916,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_kugel3_07",
+    "beispiel": true
+   },
+   "zd_kugel3_08": {
+    "x": 16285,
+    "y": 2979,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_kugel3_08",
+    "beispiel": true
+   },
+   "zd_kugel4_00": {
+    "x": 16355,
+    "y": 2828,
+    "quelle": "L2",
+    "messung": "zuenden/punkte/zd_kugel4_00",
+    "beispiel": true
+   },
+   "ld_du_00": {
+    "x": 15329,
+    "y": 304,
+    "quelle": "L2",
+    "messung": "lichtdieb/punkte/ld_du_00",
+    "beispiel": true
+   },
+   "ld_du_01": {
+    "x": 15329,
+    "y": 304,
+    "quelle": "L2",
+    "messung": "lichtdieb/punkte/ld_du_01",
+    "beispiel": true
+   },
+   "ld_du_02": {
+    "x": 15241,
+    "y": 520,
+    "quelle": "L2",
+    "messung": "lichtdieb/punkte/ld_du_02",
+    "beispiel": true
+   },
+   "ld_du_03": {
+    "x": 15188,
+    "y": 715,
+    "quelle": "L2",
+    "messung": "lichtdieb/punkte/ld_du_03",
+    "beispiel": true
+   },
+   "ld_du_04": {
+    "x": 15210,
+    "y": 700,
+    "quelle": "L2",
+    "messung": "lichtdieb/punkte/ld_du_04",
+    "beispiel": true
+   },
+   "ld_du_05": {
+    "x": 15260,
+    "y": 457,
+    "quelle": "L2",
+    "messung": "lichtdieb/punkte/ld_du_05",
+    "beispiel": true
+   },
+   "ld_du_06": {
+    "x": 15299,
+    "y": 227,
+    "quelle": "L2",
+    "messung": "lichtdieb/punkte/ld_du_06",
+    "beispiel": true
+   },
+   "ld_dieb_00": {
+    "x": 16083,
+    "y": 316,
+    "quelle": "L2",
+    "messung": "lichtdieb/punkte/ld_dieb_00",
+    "beispiel": true
+   },
+   "ld_dieb_01": {
+    "x": 15953,
+    "y": 395,
+    "quelle": "L2",
+    "messung": "lichtdieb/punkte/ld_dieb_01",
+    "beispiel": true
+   },
+   "ld_dieb_02": {
+    "x": 15741,
+    "y": 507,
+    "quelle": "L2",
+    "messung": "lichtdieb/punkte/ld_dieb_02",
+    "beispiel": true
+   },
+   "ld_dieb_03": {
+    "x": 15528,
+    "y": 618,
+    "quelle": "L2",
+    "messung": "lichtdieb/punkte/ld_dieb_03",
+    "beispiel": true
+   },
+   "ld_dieb_04": {
+    "x": 15315,
+    "y": 730,
+    "quelle": "L2",
+    "messung": "lichtdieb/punkte/ld_dieb_04",
+    "beispiel": true
+   },
+   "ld_dieb_05": {
+    "x": 15208,
+    "y": 786,
+    "quelle": "L2",
+    "messung": "lichtdieb/punkte/ld_dieb_05",
+    "beispiel": true
+   },
+   "ld_dieb_06": {
+    "x": 15208,
+    "y": 786,
+    "quelle": "L2",
+    "messung": "lichtdieb/punkte/ld_dieb_06",
+    "beispiel": true
+   },
+   "ld_kugel_00": {
+    "x": 15187,
+    "y": 717,
+    "quelle": "L2",
+    "messung": "lichtdieb/punkte/ld_kugel_00",
+    "beispiel": true
+   },
+   "ld_kugel_01": {
+    "x": 15187,
+    "y": 717,
+    "quelle": "L2",
+    "messung": "lichtdieb/punkte/ld_kugel_01",
+    "beispiel": true
+   },
+   "ld_kugel_02": {
+    "x": 15258,
+    "y": 579,
+    "quelle": "L2",
+    "messung": "lichtdieb/punkte/ld_kugel_02",
+    "beispiel": true
+   },
+   "ld_kugel_03": {
+    "x": 15285,
+    "y": 311,
+    "quelle": "L2",
+    "messung": "lichtdieb/punkte/ld_kugel_03",
+    "beispiel": true
+   },
+   "ld_kugel_04": {
+    "x": 15299,
+    "y": 227,
+    "quelle": "L2",
+    "messung": "lichtdieb/punkte/ld_kugel_04",
+    "beispiel": true
+   },
+   "sp_auge_neu": {
+    "x": 15216,
+    "y": -250,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_auge_neu",
+    "beispiel": true
+   },
+   "sp_gruppe_00": {
+    "x": 15515,
+    "y": -1114,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_gruppe_00",
+    "beispiel": true
+   },
+   "sp_gruppe_01": {
+    "x": 15516,
+    "y": -1114,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_gruppe_01",
+    "beispiel": true
+   },
+   "sp_gruppe_02": {
+    "x": 15504,
+    "y": -1015,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_gruppe_02",
+    "beispiel": true
+   },
+   "sp_gruppe_03": {
+    "x": 15488,
+    "y": -781,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_gruppe_03",
+    "beispiel": true
+   },
+   "sp_gruppe_04": {
+    "x": 15490,
+    "y": -704,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_gruppe_04",
+    "beispiel": true
+   },
+   "sp_gruppe_05": {
+    "x": 15491,
+    "y": -929,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_gruppe_05",
+    "beispiel": true
+   },
+   "sp_gruppe_06": {
+    "x": 15529,
+    "y": -944,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_gruppe_06",
+    "beispiel": true
+   },
+   "sp_gruppe_07": {
+    "x": 15598,
+    "y": -939,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_gruppe_07",
+    "beispiel": true
+   },
+   "sp_gruppe_08": {
+    "x": 15560,
+    "y": -925,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_gruppe_08",
+    "beispiel": true
+   },
+   "sp_gruppe_09": {
+    "x": 15452,
+    "y": -807,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_gruppe_09",
+    "beispiel": true
+   },
+   "sp_gruppe_10": {
+    "x": 15519,
+    "y": -610,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_gruppe_10",
+    "beispiel": true
+   },
+   "sp_gruppe_11": {
+    "x": 15533,
+    "y": -445,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_gruppe_11",
+    "beispiel": true
+   },
+   "sp_gruppe_12": {
+    "x": 15510,
+    "y": -426,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_gruppe_12",
+    "beispiel": true
+   },
+   "sp_gruppe_13": {
+    "x": 15339,
+    "y": -328,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_gruppe_13",
+    "beispiel": true
+   },
+   "sp_gruppe_14": {
+    "x": 15320,
+    "y": -328,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_gruppe_14",
+    "beispiel": true
+   },
+   "sp_gruppe_15": {
+    "x": 15337,
+    "y": -333,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_gruppe_15",
+    "beispiel": true
+   },
+   "sp_du_00": {
+    "x": 15504,
+    "y": -1056,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_du_00",
+    "beispiel": true
+   },
+   "sp_du_01": {
+    "x": 15504,
+    "y": -1056,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_du_01",
+    "beispiel": true
+   },
+   "sp_du_02": {
+    "x": 15499,
+    "y": -1011,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_du_02",
+    "beispiel": true
+   },
+   "sp_du_03": {
+    "x": 15488,
+    "y": -890,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_du_03",
+    "beispiel": true
+   },
+   "sp_du_04": {
+    "x": 15479,
+    "y": -774,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_du_04",
+    "beispiel": true
+   },
+   "sp_du_05": {
+    "x": 15471,
+    "y": -691,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_du_05",
+    "beispiel": true
+   },
+   "sp_du_06": {
+    "x": 15491,
+    "y": -753,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_du_06",
+    "beispiel": true
+   },
+   "sp_du_07": {
+    "x": 15523,
+    "y": -876,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_du_07",
+    "beispiel": true
+   },
+   "sp_du_08": {
+    "x": 15529,
+    "y": -906,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_du_08",
+    "beispiel": true
+   },
+   "sp_du_09": {
+    "x": 15529,
+    "y": -906,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_du_09",
+    "beispiel": true
+   },
+   "sp_du_10": {
+    "x": 15508,
+    "y": -1029,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_du_10",
+    "beispiel": true
+   },
+   "sp_du_11": {
+    "x": 15505,
+    "y": -1032,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_du_11",
+    "beispiel": true
+   },
+   "sp_du_12": {
+    "x": 15504,
+    "y": -996,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_du_12",
+    "beispiel": true
+   },
+   "sp_du_13": {
+    "x": 15568,
+    "y": -895,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_du_13",
+    "beispiel": true
+   },
+   "sp_du_14": {
+    "x": 15636,
+    "y": -834,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_du_14",
+    "beispiel": true
+   },
+   "sp_du_15": {
+    "x": 15699,
+    "y": -790,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_du_15",
+    "beispiel": true
+   },
+   "sp_du_16": {
+    "x": 15711,
+    "y": -775,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_du_16",
+    "beispiel": true
+   },
+   "sp_du_17": {
+    "x": 15749,
+    "y": -655,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_du_17",
+    "beispiel": true
+   },
+   "sp_du_18": {
+    "x": 15711,
+    "y": -572,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_du_18",
+    "beispiel": true
+   },
+   "sp_du_19": {
+    "x": 15624,
+    "y": -514,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_du_19",
+    "beispiel": true
+   },
+   "sp_du_20": {
+    "x": 15567,
+    "y": -478,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_du_20",
+    "beispiel": true
+   },
+   "sp_du_21": {
+    "x": 15532,
+    "y": -456,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_du_21",
+    "beispiel": true
+   },
+   "sp_du_22": {
+    "x": 15532,
+    "y": -456,
+    "quelle": "L2",
+    "messung": "sprung/punkte/sp_du_22",
+    "beispiel": true
+   }
+  }
+ },
+ "rollen": [
+  {
+   "id": "dps",
+   "name": "DPS",
+   "kurz": "Greif das beleuchtete Auge an."
+  },
+  {
+   "id": "heiler",
+   "name": "Heiler",
+   "kurz": "Heil die Gruppe, zünde Kugeln."
+  },
+  {
+   "id": "werfer",
+   "name": "Werfer",
+   "kurz": "Wirf vom Grat Kugeln zur Gruppe.",
+   "ueber": "dps",
+   "aufgabe": "picked_up_orb"
+  },
+  {
+   "id": "betaeuber",
+   "name": "Betäuber",
+   "kurz": "Zünde Kugeln, lass keine Lücke.",
+   "ueber": "heiler",
+   "aufgabe": "detonate_orb"
+  }
+ ],
+ "modi": {
+  "normal": {
+   "enrage_s": "unbekannt",
+   "quelle": "Q7"
+  }
+ },
+ "sonderaufgaben": "Teilt euch auf: vier oben, vier unten, zwei Werfer auf den Grat.",
+ "schritte": [
+  {
+   "id": "start",
+   "titel": "Start: Kugeln sammeln, dann zünden",
+   "hp": "100 bis 85 %",
+   "hp_bereich": [
+    100,
+    85
+   ],
+   "ei_phasen": [
+    "Eye of Fate 1",
+    "Eye of Judgement 1"
+   ],
+   "mechaniken": [
+    "lichtkugel",
+    "augen",
+    "Beam",
+    "falsche_kontrolle",
+    "labyrinth_gruppe"
+   ],
+   "was": "Der Kampf beginnt, sobald jemand eine Kugel aufhebt.",
+   "szenen": {
+    "dps": {
+     "satz": "Warte bei deinem Auge, bis drei Kugeln am Boden liegen. Mach nur bei Licht Schaden. Nutz keine Benommenheit, Furcht oder Niederschlag, sie überschreiben die Betäubung.",
+     "kurz": "Warte bei deinem Auge, mach nur bei Licht Schaden, kein CC.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "urteil_start",
+       "text": "Eye of Judgment",
+       "marke": "eye-of-judgment",
+       "mechanik": "augen"
+      },
+      {
+       "art": "boss",
+       "ort": "schicksal_start",
+       "text": "Eye of Fate",
+       "marke": "eye-of-fate",
+       "seite": "oben",
+       "mechanik": "augen"
+      },
+      {
+       "art": "gruppe",
+       "ort": "sued_start",
+       "text": "Gruppe unten",
+       "mechanik": "labyrinth_gruppe"
+      },
+      {
+       "art": "strahl",
+       "mechanik": "Beam",
+       "von": "urteil_start",
+       "nach": {
+        "x": 15050,
+        "y": 2350
+       },
+       "breite": 120,
+       "farbe": "rot"
+      },
+      {
+       "art": "spieler",
+       "ort": {
+        "x": 15050,
+        "y": 2350
+       },
+       "beispiel": true
+      },
+      {
+       "art": "beschriftung",
+       "ort": {
+        "x": 14500,
+        "y": 2150
+       },
+       "text": "Strahl: hinter eine Wand"
+      },
+      {
+       "art": "kugel",
+       "ort": {
+        "x": 15900,
+        "y": 3350
+       },
+       "farbe": "gelb",
+       "text": "3 Kugeln: liegen bereit",
+       "mechanik": "lichtkugel"
+      },
+      {
+       "art": "du",
+       "ort": "nord_start"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Zünde die erste Kugel mit Taste 2 direkt am Auge, sobald drei bereitliegen. Halt die Gruppe am Leben, wenn der Strahl jemanden trifft.",
+     "kurz": "Zünde die erste Kugel am Auge, heil die Gruppe.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "urteil_start",
+       "text": "Eye of Judgment",
+       "marke": "eye-of-judgment",
+       "mechanik": "augen"
+      },
+      {
+       "art": "boss",
+       "ort": "schicksal_start",
+       "text": "Eye of Fate",
+       "marke": "eye-of-fate",
+       "seite": "oben",
+       "mechanik": "augen"
+      },
+      {
+       "art": "gruppe",
+       "ort": "nord_start",
+       "text": "Gruppe oben",
+       "mechanik": "labyrinth_gruppe"
+      },
+      {
+       "art": "strahl",
+       "mechanik": "Beam",
+       "von": "schicksal_start",
+       "nach": {
+        "x": 14200,
+        "y": -1200
+       },
+       "breite": 120,
+       "farbe": "rot"
+      },
+      {
+       "art": "spieler",
+       "ort": {
+        "x": 14200,
+        "y": -1200
+       },
+       "beispiel": true
+      },
+      {
+       "art": "beschriftung",
+       "ort": {
+        "x": 13600,
+        "y": -800
+       },
+       "text": "Strahl: heilen"
+      },
+      {
+       "art": "du",
+       "ort": "sued_start"
+      }
+     ]
+    },
+    "werfer": {
+     "satz": "Heb auf dem Grat eine Kugel auf. Wirf sie mit Taste 1 neben das Auge deiner Seite. Nach 11 Sekunden liegt eine neue.",
+     "kurz": "Wirf Kugeln vom Grat neben das Auge deiner Seite.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "urteil_start",
+       "text": "Eye of Judgment",
+       "marke": "eye-of-judgment",
+       "mechanik": "augen"
+      },
+      {
+       "art": "boss",
+       "ort": "schicksal_start",
+       "text": "Eye of Fate",
+       "marke": "eye-of-fate",
+       "seite": "oben",
+       "mechanik": "augen"
+      },
+      {
+       "art": "kugel",
+       "ort": "kugel_west",
+       "farbe": "gelb",
+       "text": "Kugel: aufheben",
+       "mechanik": "lichtkugel"
+      },
+      {
+       "art": "kugel",
+       "ort": {
+        "x": 14600,
+        "y": 600
+       },
+       "nach": "sued_start",
+       "farbe": "gelb",
+       "text": "anderer Werfer: nach unten",
+       "mechanik": "lichtkugel",
+       "verhalten": {
+        "art": "bewegt",
+        "beleg": "Eine geworfene Kugel fliegt vom Grat zum Auge.",
+        "quelle": "Q1"
+       }
+      },
+      {
+       "art": "kugel",
+       "ort": {
+        "x": 14900,
+        "y": 1800
+       },
+       "nach": "nord_start",
+       "farbe": "gelb",
+       "text": "Wurf mit Taste 1",
+       "mechanik": "lichtkugel",
+       "verhalten": {
+        "art": "bewegt",
+        "beleg": "Eine geworfene Kugel fliegt vom Grat zum Auge.",
+        "quelle": "Q1"
+       }
+      },
+      {
+       "art": "du",
+       "ort": "werfer"
+      }
+     ]
+    },
+    "betaeuber": {
+     "satz": "Steh direkt am Auge und zünde die erste Kugel, sobald drei bereitliegen. Halt es ab da betäubt: 7 Sekunden je Kugel. Ab 85 % springt es weg, sobald die Betäubung endet.",
+     "kurz": "Halt das Auge ab Beginn betäubt, 7 s je Kugel; ab 85 % springt es sonst.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "urteil_start",
+       "text": "Eye of Judgment",
+       "marke": "eye-of-judgment",
+       "mechanik": "augen"
+      },
+      {
+       "art": "boss",
+       "ort": "schicksal_start",
+       "text": "Eye of Fate",
+       "marke": "eye-of-fate",
+       "seite": "oben",
+       "mechanik": "augen"
+      },
+      {
+       "art": "kreis",
+       "ort": "urteil_start",
+       "r": 500,
+       "farbe": "gelb",
+       "fuellung": "umriss",
+       "text": "Hier zünden",
+       "mechanik": "lichtkugel"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": 16050,
+        "y": 2450
+       },
+       "beispiel": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "mitte",
+   "titel": "Mitte: Betäubung halten",
+   "hp": "85 bis 25 %",
+   "hp_bereich": [
+    85,
+    25
+   ],
+   "ei_phasen": [
+    "Eye of Judgement 2"
+   ],
+   "mechaniken": [
+    "Feared",
+    "minotaurus",
+    "lichtdieb",
+    "puls",
+    "Spin.SoD",
+    "Beam",
+    "minotaurus_flaeche"
+   ],
+   "was": "Bei 70, 55 und 40 % springt ein unbetäubtes Auge weg und macht Furcht.",
+   "szenen": {
+    "dps": {
+     "satz": "Bleib beim Auge und mach Schaden, solange es leuchtet. Springt es weg, lauf hinterher; der Gruppenmarker zeigt, wo es ist. Töte Light Thieves sofort.",
+     "kurz": "Mach am Auge Schaden, folg nach einem Sprung dem Marker, töte Light Thieves.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "urteil_mitte",
+       "text": "Eye of Judgment",
+       "marke": "eye-of-judgment",
+       "mechanik": "augen"
+      },
+      {
+       "art": "boss",
+       "ort": "schicksal_mitte",
+       "text": "Eye of Fate",
+       "marke": "eye-of-fate",
+       "seite": "oben",
+       "mechanik": "augen"
+      },
+      {
+       "art": "pfeil",
+       "von": "urteil_start",
+       "nach": "urteil_mitte",
+       "text": "Sprung (Furcht)",
+       "bewegung": "teleport"
+      },
+      {
+       "art": "add",
+       "ort": {
+        "x": 14900,
+        "y": 3300
+       },
+       "text": "Minotaurus",
+       "silhouette": "bestie",
+       "farbe": "rot",
+       "mechanik": "minotaurus"
+      },
+      {
+       "art": "add",
+       "ort": {
+        "x": 13300,
+        "y": 1900
+       },
+       "text": "Light Thief: töten",
+       "silhouette": "klein",
+       "farbe": "lila",
+       "mechanik": "lichtdieb"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": 14150,
+        "y": 2300
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Der Minotaurus legt Flächen ohne Heilung. Zieh die Gruppe dort heraus und heil sie, bevor das Auge wieder strahlt.",
+     "kurz": "Hol die Gruppe aus Minotaurus-Flächen, heil sie dann.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "urteil_mitte",
+       "text": "Eye of Judgment",
+       "marke": "eye-of-judgment",
+       "mechanik": "augen"
+      },
+      {
+       "art": "boss",
+       "ort": "schicksal_mitte",
+       "text": "Eye of Fate",
+       "marke": "eye-of-fate",
+       "seite": "oben",
+       "mechanik": "augen"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "minotaurus_flaeche",
+       "ort": {
+        "x": 13500,
+        "y": -1050
+       },
+       "r": 350,
+       "text": "Fläche: keine Heilung"
+      },
+      {
+       "art": "add",
+       "ort": {
+        "x": 13200,
+        "y": -700
+       },
+       "text": "Minotaurus",
+       "silhouette": "bestie",
+       "farbe": "rot",
+       "mechanik": "minotaurus"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": 14600,
+        "y": -950
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "werfer": {
+     "satz": "Wirf deine Kugeln dorthin, wo das Auge jetzt ist. Weich Light Thieves aus oder töte sie, bevor sie eine Kugel stehlen.",
+     "kurz": "Wirf Kugeln an den neuen Platz des Auges, meide Light Thieves.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "urteil_mitte",
+       "text": "Eye of Judgment",
+       "marke": "eye-of-judgment",
+       "mechanik": "augen"
+      },
+      {
+       "art": "boss",
+       "ort": "schicksal_mitte",
+       "text": "Eye of Fate",
+       "marke": "eye-of-fate",
+       "seite": "oben",
+       "mechanik": "augen"
+      },
+      {
+       "art": "kugel",
+       "ort": {
+        "x": 13900,
+        "y": 1900
+       },
+       "nach": "urteil_mitte",
+       "farbe": "gelb",
+       "text": "Wurf: zum neuen Platz",
+       "mechanik": "lichtkugel",
+       "verhalten": {
+        "art": "bewegt",
+        "beleg": "Eine geworfene Kugel fliegt vom Grat zum Auge.",
+        "quelle": "Q1"
+       }
+      },
+      {
+       "art": "kugel",
+       "ort": {
+        "x": 14300,
+        "y": 700
+       },
+       "nach": "schicksal_mitte",
+       "farbe": "gelb",
+       "text": "anderer Werfer: nach unten",
+       "mechanik": "lichtkugel",
+       "verhalten": {
+        "art": "bewegt",
+        "beleg": "Eine geworfene Kugel fliegt vom Grat zum Auge.",
+        "quelle": "Q1"
+       }
+      },
+      {
+       "art": "add",
+       "ort": {
+        "x": 15300,
+        "y": 1100
+       },
+       "text": "Light Thief",
+       "silhouette": "klein",
+       "farbe": "lila",
+       "mechanik": "lichtdieb"
+      },
+      {
+       "art": "du",
+       "ort": "werfer"
+      }
+     ]
+    },
+    "betaeuber": {
+     "satz": "Halt das Auge pausenlos betäubt, auch über 70, 55, 40 und 25 %. Endet die Betäubung nach einer dieser Marken, springt es sofort weg.",
+     "kurz": "Halt das Auge pausenlos betäubt, besonders über die Sprung-Prozente.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "urteil_mitte",
+       "text": "Eye of Judgment",
+       "marke": "eye-of-judgment",
+       "mechanik": "augen"
+      },
+      {
+       "art": "boss",
+       "ort": "schicksal_mitte",
+       "text": "Eye of Fate",
+       "marke": "eye-of-fate",
+       "seite": "oben",
+       "mechanik": "augen"
+      },
+      {
+       "art": "kreis",
+       "ort": "urteil_mitte",
+       "r": 500,
+       "farbe": "gelb",
+       "fuellung": "umriss",
+       "text": "Zünden",
+       "mechanik": "lichtkugel"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": 13300,
+        "y": 2400
+       },
+       "beispiel": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ende",
+   "titel": "Ende: beide Augen gleichzeitig töten",
+   "hp": "25 bis 0 %",
+   "hp_bereich": [
+    25,
+    0
+   ],
+   "ei_phasen": [
+    "Eye of Judgement 3"
+   ],
+   "mechaniken": [
+    "augen",
+    "Feared",
+    "Spin.SoD"
+   ],
+   "was": "Stirbt ein Auge, muss das andere in 15 Sekunden folgen.",
+   "szenen": {
+    "dps": {
+     "satz": "Ist dein Auge fast tot, frag im Chat nach der anderen Seite. Tötet beide Augen innerhalb von 15 Sekunden.",
+     "kurz": "Sprecht euch ab, tötet beide Augen in 15 Sekunden.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "urteil_ende",
+       "text": "Eye of Judgment",
+       "marke": "eye-of-judgment",
+       "mechanik": "augen"
+      },
+      {
+       "art": "boss",
+       "ort": "schicksal_ende",
+       "text": "Eye of Fate",
+       "marke": "eye-of-fate",
+       "seite": "oben",
+       "mechanik": "augen"
+      },
+      {
+       "art": "faden",
+       "von": "urteil_ende",
+       "nach": "schicksal_ende",
+       "text": "Höchstens 15 s Abstand",
+       "mechanik": "augen"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": 15000,
+        "y": 3000
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Halt die Betäubung bis zum Schluss. Stirbt das Auge, lauf nicht zur anderen Seite; das klappt nur mit Portal.",
+     "kurz": "Halt die Betäubung bis zum Schluss, bleib auf deiner Seite."
+    },
+    "werfer": {
+     "satz": "Wirf weiter Kugeln zu beiden Seiten, bis beide Augen tot sind. Die Seite, die länger braucht, bekommt die mittlere Kugel.",
+     "kurz": "Wirf bis zum Schluss, die langsamere Seite zuerst."
+    },
+    "betaeuber": {
+     "satz": "Zünde die letzte Kugel so, dass die Betäubung bis zum Tod hält.",
+     "kurz": "Halt die letzte Betäubung bis zum Tod."
+    }
+   }
+  }
+ ],
+ "mechaniken": [
+  {
+   "id": "augen",
+   "form": "boss",
+   "text": {
+    "name": "Eye of Judgment und Eye of Fate",
+    "was": "Zwei Augen, oben und unten. Sie sind nur verwundbar, solange eine gezündete Lichtkugel sie beleuchtet. Stirbt eines, muss das andere binnen 15 Sekunden folgen."
+   },
+   "art": "wissen",
+   "info": "Die Augen sind nur verwundbar, solange eine Lichtkugel sie beleuchtet.",
+   "tun": "Töte beide Augen mit höchstens 15 Sekunden Abstand.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Jedes Auge hängt über seinem Labyrinth und springt nur bei den Furcht-Stufen an einen neuen Platz.",
+    "quelle": "Q1"
+   }
+  },
+  {
+   "id": "labyrinth_gruppe",
+   "form": "zone",
+   "text": {
+    "name": "Vierergruppe je Auge",
+    "was": "Je Auge kämpft eine Vierergruppe in ihrem eigenen Labyrinth: ein Betäuber und drei Schadenmacher. Die zwei Werfer bleiben auf dem Grat.",
+    "ausweichen": "Bleib bei deiner Gruppe; lauf nicht zur anderen Seite."
+   },
+   "anzahl": {
+    "min": 4,
+    "max": 4
+   },
+   "zuweisung": "gruppe",
+   "art": "aufgabe",
+   "info": "Je Auge kämpft eine Vierergruppe in ihrem Labyrinth.",
+   "tun": "Bleib bei deiner Gruppe.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Je Auge kämpft eine feste Vierergruppe in ihrem Labyrinth.",
+    "quelle": "Q1"
+   }
+  },
+  {
+   "id": "lichtkugel",
+   "form": "kugel",
+   "farbe": "gelb",
+   "text": {
+    "name": "Lichtkugeln",
+    "was": "Drei liegen auf dem Grat und kommen 11 Sekunden nach dem Aufheben wieder. Eine Kugel hält 45 Sekunden; gezündet betäubt sie das Auge und leuchtet 7 Sekunden."
+   },
+   "art": "aufgabe",
+   "info": "Eine gezündete Lichtkugel betäubt das Auge und leuchtet 7 Sekunden.",
+   "tun": "Wirf und zünde Kugeln ohne Lücke.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Kugeln liegen auf dem Grat, bis jemand sie aufhebt; erst der Wurf bewegt sie.",
+    "quelle": "Q1"
+   },
+   "zeit": {
+    "lebt": 7000,
+    "quelle": "L2",
+    "beleg": "Top-Log VqIl: Nach jeder Zündung leuchtet das Auge 7,0 Sekunden (Exposed 25,5 bis 32,5 s)."
+   }
+  },
+  {
+   "id": "falsche_kontrolle",
+   "form": "symbol",
+   "text": {
+    "name": "Falsches CC",
+    "was": "Benommenheit, Furcht und Niederschlag überschreiben die Betäubung der Kugel. Das Auge springt dann weg.",
+    "ausweichen": "Nutz diese drei hier nicht. Betäuben und Hochwerfen sind erlaubt."
+   },
+   "art": "cc",
+   "info": "Benommenheit, Furcht und Niederschlag überschreiben die Betäubung.",
+   "tun": "Nutz diese Fähigkeiten hier nicht."
+  },
+  {
+   "id": "puls",
+   "form": "symbol",
+   "text": {
+    "name": "Puls ohne Licht",
+    "was": "Ab 85 % pulsiert ein Auge nach 35 Sekunden ohne Licht. Der Puls trifft die ganze Arena.",
+    "ausweichen": "Lass keine Lücke: Halt immer eine Kugel bereit."
+   },
+   "art": "wissen",
+   "info": "Ab 85 % pulsiert ein Auge nach 35 Sekunden ohne Licht.",
+   "tun": "Halte immer eine Kugel bereit."
+  },
+  {
+   "id": "minotaurus",
+   "form": "add",
+   "text": {
+    "name": "Minotaurus",
+    "was": "Erscheint bei 70 %, wenn das Auge nicht betäubt ist. Seine Flächen verhindern Heilung, und er stiehlt Kugeln.",
+    "ausweichen": "Halt das Auge bei 70 % betäubt. Sonst zieh den Minotaurus weg oder töte ihn."
+   },
+   "art": "aufgabe",
+   "info": "Der Minotaurus erscheint bei 70 %, wenn das Auge nicht betäubt ist.",
+   "tun": "Halt das Auge betäubt, sonst zieh ihn weg.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Der Minotaurus erscheint bei 70 %, die Skizze zeigt einen Beispielort.",
+    "quelle": "Q1"
+   }
+  },
+  {
+   "id": "lichtdieb",
+   "form": "add",
+   "text": {
+    "name": "Light Thieves",
+    "was": "Sie erscheinen nahe bei Spielern und versuchen, Kugeln aufzuheben. Tötet ihr sie, lassen sie die Kugel fallen."
+   },
+   "art": "aufgabe",
+   "info": "Light Thieves tauchen neben Spielern auf und stehlen Kugeln.",
+   "tun": "Töte sie sofort.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Light Thieves erscheinen neben Spielern, die Skizze zeigt einen Beispielort.",
+    "quelle": "Q1"
+   }
+  },
+  {
+   "ei_name": "Feared",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Ein Auge macht Furcht bei allen in Sichtlinie.",
+   "tun": "Nutz Stability oder geh aus der Sichtlinie."
+  },
+  {
+   "ei_name": "Spin.SoD",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Die Dreh-Attacke eines Auges trifft alle in Sichtlinie.",
+   "tun": "Stell dich hinter eine Wand des Labyrinths."
+  },
+  {
+   "ei_name": "Beam",
+   "form": "strahl",
+   "farbe": "rot",
+   "art": "ausweichen",
+   "info": "Ein Strahl vom Auge trifft einen Spieler etwa 5 Sekunden lang.",
+   "tun": "Geh hinter eine Wand des Labyrinths.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Der Strahl zielt auf einen Spieler und pulsiert siebenmal, der letzte Puls trifft am härtesten.",
+    "quelle": "Q1"
+   }
+  },
+  {
+   "id": "minotaurus_flaeche",
+   "form": "bodenfeld",
+   "text": {
+    "name": "Fläche des Minotaurus",
+    "was": "Der Minotaurus legt Flächen auf den Boden. Wer darin steht, nimmt Schaden, ist blind und bekommt keine Heilung.",
+    "ausweichen": "Geh aus der Fläche, dann lass dich heilen."
+   },
+   "art": "raus",
+   "info": "Der Minotaurus legt Flächen mit Schaden und ohne Heilung.",
+   "tun": "Geh aus der Fläche, dann lass dich heilen.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Fläche bleibt nach dem Legen am Boden liegen, ohne Heilung.",
+    "quelle": "Q1"
+   }
+  }
+ ],
+ "geplant_gespielt": {
+  "geplant": "Zwei Gruppen in zwei Labyrinthen, zwei Werfer auf dem Grat. Die Augen bleiben mit Lichtkugeln dauerhaft betäubt und sterben kurz nacheinander.",
+  "quelle": "Q6",
+  "punkte": [
+   {
+    "thema": "Aufteilung",
+    "heute": "Standard ist die Aufteilung auf zwei Labyrinthe. Der Heiler jeder Seite betäubt.",
+    "quelle": "Q6",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Tempo",
+    "heute": "Gruppen brauchen im Median 1:04, die schnellsten 0:24.",
+    "quelle": "Q8",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Abstand",
+    "heute": "Im Top-Log starben die Augen im Abstand von 12 Sekunden, keines heilte sich: Das passt zu 15 Sekunden.",
+    "quelle": "Q7",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "CC",
+    "heute": "Silhouette Gaming warnt: Euer CC überschreibt die Betäubung der Kugel, dann springt das Auge.",
+    "quelle": "Q9",
+    "sicherheit": "wahrscheinlich"
+   }
+  ]
+ },
+ "cheese": [
+  {
+   "titel": "Portal-Strategie",
+   "text": "Fast alle töten zuerst das obere Auge. Ein Mesmer-Portal bringt sie zum unteren, ein Werfer bleibt oben.",
+   "wer": "Eingespielte Gruppen mit hohem Schaden",
+   "risiko": "Hoch: Überschreibt jemand die Betäubung, springt das Auge und die Zeit reicht nicht.",
+   "voraussetzungen": [
+    "Ein Mesmer mit Portal und Mimic",
+    "Hoher Schaden der ganzen Gruppe"
+   ],
+   "ausloeser": "Der erste Werfer nimmt eine Lichtkugel vom Grat.",
+   "abbruch": "Springt ein Auge weg oder kommt das Portal nicht rechtzeitig.",
+   "rueckfall": "Split: vier oben, vier unten, zwei Werfer.",
+   "quelle": "Q6",
+   "modus": "normal"
+  }
+ ],
+ "videos": [
+  {
+   "titel": "CONQUOUR The Hall of Chains! All Wing 5 Roles and Mechanics",
+   "kanal": "Silhouette Gaming",
+   "datum": "2025-10-24",
+   "url": "https://www.youtube.com/watch?v=ktYU6ljhnyc",
+   "art": "erklaerung",
+   "modus": "normal",
+   "zeitmarke_s": 654
+  }
+ ],
+ "unklar": [
+  {
+   "id": "labyrinth",
+   "thema": "Wände der Labyrinthe",
+   "text": "Das Kartenbild zeigt nur Umriss und Grat, keine Wände. Die Skizze zeigt darum keine Labyrinthe.",
+   "quellen": [
+    "Q5"
+   ],
+   "bezug": [
+    "kopf"
+   ]
+  },
+  {
+   "id": "g_eyes-tasten",
+   "thema": "Tasten für Lichtkugeln",
+   "text": "Die Tasten 1 und 2 sind in keiner gelesenen Quelle belegt.",
+   "quellen": [
+    "Q1"
+   ],
+   "bezug": [
+    "mechanik:lichtkugel"
+   ]
+  },
+  {
+   "id": "heilung-prozent",
+   "thema": "Auf wie viel Prozent ein Auge heilt",
+   "text": "Das Wiki nennt 10 %, Snow Crows 9 %.",
+   "quellen": [
+    "Q6",
+    "Q1"
+   ],
+   "bezug": [
+    "schritt:ende"
+   ]
+  },
+  {
+   "id": "zeitlimit",
+   "thema": "Zeitlimit",
+   "text": "Keine Quelle nennt ein Zeitlimit für die Augen. Die Seite zeigt darum 'Zeitlimit nicht bekannt'.",
+   "quellen": [
+    "Q6"
+   ],
+   "bezug": [
+    "kopf"
+   ]
+  }
+ ],
+ "geklaert": [
+  {
+   "id": "zeitfenster",
+   "text": "15 Sekunden: Wiki, Snow Crows und GuildJen nennen sie, das Top-Log zeigt 12 Sekunden Abstand ohne Heilung. Hardstuck (8 s) ist überholt.",
+   "quellen": [
+    "Q6",
+    "Q1",
+    "Q7"
+   ]
+  },
+  {
+   "id": "furcht-radius",
+   "text": "Die Furcht trifft alle in Sichtlinie, einen festen Radius gibt es nicht.",
+   "quellen": [
+    "Q6"
+   ]
+  }
+ ],
+ "mechanik_liste": [
+  {
+   "id": "aufteilen",
+   "name": "Aufteilen",
+   "karten": [
+    "labyrinth_gruppe"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "werfer": {
+      "variante": "grat"
+     }
+    },
+    "schritte": [
+     "start"
+    ]
+   },
+   "szene": {
+    "dauer": 10000,
+    "zeitachse": {
+     "start": 0
+    },
+    "varianten": [
+     {
+      "id": "oben",
+      "art": "wahl",
+      "name": "Gruppe oben"
+     },
+     {
+      "id": "unten",
+      "art": "wahl",
+      "name": "Gruppe unten"
+     },
+     {
+      "id": "grat",
+      "art": "wahl",
+      "name": "Werfer"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "urteil",
+      "art": "boss",
+      "text": "Eye of Judgment",
+      "marke": "eye-of-judgment",
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "urteil_start"
+       }
+      ]
+     },
+     {
+      "id": "schicksal",
+      "art": "boss",
+      "text": "Eye of Fate",
+      "marke": "eye-of-fate",
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "schicksal_start"
+       }
+      ]
+     },
+     {
+      "id": "oben",
+      "art": "gruppe",
+      "text": "Gruppe oben",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "af_oben_00"
+       },
+       {
+        "t": 2000,
+        "ort": "af_oben_01"
+       },
+       {
+        "t": 4000,
+        "ort": "af_oben_02"
+       },
+       {
+        "t": 6000,
+        "ort": "af_oben_03"
+       },
+       {
+        "t": 8000,
+        "ort": "af_oben_04"
+       },
+       {
+        "t": 10000,
+        "ort": "af_oben_05"
+       }
+      ]
+     },
+     {
+      "id": "unten",
+      "art": "gruppe",
+      "text": "Gruppe unten",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "af_unten_00"
+       },
+       {
+        "t": 2000,
+        "ort": "af_unten_01"
+       },
+       {
+        "t": 4000,
+        "ort": "af_unten_02"
+       },
+       {
+        "t": 6000,
+        "ort": "af_unten_03"
+       },
+       {
+        "t": 8000,
+        "ort": "af_unten_04"
+       },
+       {
+        "t": 10000,
+        "ort": "af_unten_05"
+       }
+      ]
+     },
+     {
+      "id": "du_oben",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "af_bet_n_00"
+       },
+       {
+        "t": 4000,
+        "ort": "af_bet_n_01"
+       },
+       {
+        "t": 5000,
+        "ort": "af_bet_n_02"
+       },
+       {
+        "t": 10000,
+        "ort": "af_bet_n_03"
+       }
+      ],
+      "nur_in": [
+       "oben"
+      ]
+     },
+     {
+      "id": "sp_oben",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "af_bet_n_00"
+       },
+       {
+        "t": 4000,
+        "ort": "af_bet_n_01"
+       },
+       {
+        "t": 5000,
+        "ort": "af_bet_n_02"
+       },
+       {
+        "t": 10000,
+        "ort": "af_bet_n_03"
+       }
+      ],
+      "nur_in": [
+       "unten",
+       "grat"
+      ]
+     },
+     {
+      "id": "du_unten",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "af_bet_s_00"
+       },
+       {
+        "t": 5000,
+        "ort": "af_bet_s_01"
+       },
+       {
+        "t": 6000,
+        "ort": "af_bet_s_02"
+       },
+       {
+        "t": 10000,
+        "ort": "af_bet_s_03"
+       }
+      ],
+      "nur_in": [
+       "unten"
+      ]
+     },
+     {
+      "id": "sp_unten",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "af_bet_s_00"
+       },
+       {
+        "t": 5000,
+        "ort": "af_bet_s_01"
+       },
+       {
+        "t": 6000,
+        "ort": "af_bet_s_02"
+       },
+       {
+        "t": 10000,
+        "ort": "af_bet_s_03"
+       }
+      ],
+      "nur_in": [
+       "oben",
+       "grat"
+      ]
+     },
+     {
+      "id": "du_werfer",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "af_werfer_w_00"
+       },
+       {
+        "t": 2000,
+        "ort": "af_werfer_w_01"
+       },
+       {
+        "t": 3000,
+        "ort": "af_werfer_w_02"
+       },
+       {
+        "t": 4000,
+        "ort": "af_werfer_w_03"
+       },
+       {
+        "t": 5000,
+        "ort": "af_werfer_w_04"
+       },
+       {
+        "t": 6000,
+        "ort": "af_werfer_w_05"
+       },
+       {
+        "t": 7000,
+        "ort": "af_werfer_w_06"
+       },
+       {
+        "t": 8000,
+        "ort": "af_werfer_w_07"
+       },
+       {
+        "t": 10000,
+        "ort": "af_werfer_w_08"
+       }
+      ],
+      "zeige_weg": true,
+      "nur_in": [
+       "grat"
+      ]
+     },
+     {
+      "id": "werfer_w",
+      "art": "spieler",
+      "text": "Werfer",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "af_werfer_w_00"
+       },
+       {
+        "t": 2000,
+        "ort": "af_werfer_w_01"
+       },
+       {
+        "t": 3000,
+        "ort": "af_werfer_w_02"
+       },
+       {
+        "t": 4000,
+        "ort": "af_werfer_w_03"
+       },
+       {
+        "t": 5000,
+        "ort": "af_werfer_w_04"
+       },
+       {
+        "t": 6000,
+        "ort": "af_werfer_w_05"
+       },
+       {
+        "t": 7000,
+        "ort": "af_werfer_w_06"
+       },
+       {
+        "t": 8000,
+        "ort": "af_werfer_w_07"
+       },
+       {
+        "t": 10000,
+        "ort": "af_werfer_w_08"
+       }
+      ],
+      "nur_in": [
+       "oben",
+       "unten"
+      ]
+     },
+     {
+      "id": "werfer_o",
+      "art": "spieler",
+      "text": "Werfer",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "af_werfer_o_00"
+       },
+       {
+        "t": 1000,
+        "ort": "af_werfer_o_01"
+       },
+       {
+        "t": 2000,
+        "ort": "af_werfer_o_02"
+       },
+       {
+        "t": 5000,
+        "ort": "af_werfer_o_03"
+       },
+       {
+        "t": 6000,
+        "ort": "af_werfer_o_04"
+       },
+       {
+        "t": 7000,
+        "ort": "af_werfer_o_05"
+       },
+       {
+        "t": 8000,
+        "ort": "af_werfer_o_06"
+       },
+       {
+        "t": 9000,
+        "ort": "af_werfer_o_07"
+       },
+       {
+        "t": 10000,
+        "ort": "af_werfer_o_08"
+       }
+      ]
+     },
+     {
+      "id": "kugel_w",
+      "art": "objekt",
+      "symbol": "kugel",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "af_kugel_w_00"
+       },
+       {
+        "t": 2392,
+        "ort": "af_kugel_w_01"
+       },
+       {
+        "t": 3392,
+        "ort": "af_kugel_w_02"
+       },
+       {
+        "t": 4392,
+        "ort": "af_kugel_w_03"
+       },
+       {
+        "t": 4710,
+        "ort": "af_kugel_w_04"
+       },
+       {
+        "t": 5710,
+        "ort": "af_kugel_w_05",
+        "art": "flug"
+       }
+      ],
+      "legende": "Lichtkugel",
+      "farbe": "gelb"
+     },
+     {
+      "id": "kugel_m",
+      "art": "objekt",
+      "symbol": "kugel",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "af_kugel_m_00"
+       },
+       {
+        "t": 9548,
+        "ort": "af_kugel_m_01"
+       },
+       {
+        "t": 10000,
+        "ort": "af_kugel_m_02"
+       }
+      ],
+      "legende": "Lichtkugel",
+      "farbe": "gelb"
+     },
+     {
+      "id": "kugel_o",
+      "art": "objekt",
+      "symbol": "kugel",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "af_kugel_o_00"
+       },
+       {
+        "t": 1000,
+        "ort": "af_kugel_o_01"
+       },
+       {
+        "t": 2000,
+        "ort": "af_kugel_o_02"
+       },
+       {
+        "t": 2784,
+        "ort": "af_kugel_o_03"
+       },
+       {
+        "t": 3784,
+        "ort": "af_kugel_o_04",
+        "art": "flug"
+       },
+       {
+        "t": 6028,
+        "ort": "af_kugel_o_05"
+       },
+       {
+        "t": 7028,
+        "ort": "af_kugel_o_06"
+       },
+       {
+        "t": 8028,
+        "ort": "af_kugel_o_07"
+       },
+       {
+        "t": 9028,
+        "ort": "af_kugel_o_08"
+       },
+       {
+        "t": 10000,
+        "ort": "af_kugel_o_09"
+       }
+      ],
+      "legende": "Lichtkugel",
+      "farbe": "gelb"
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "ziel_kugel",
+      "art": "ziel",
+      "ort": "af_kugel_w_00",
+      "von": 0,
+      "bis": 2392,
+      "beispiel": true,
+      "nur_in": [
+       "grat"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "oben",
+      "t": 0,
+      "ansage": "Oben am Auge",
+      "text": "Bleib mit drei anderen beim oberen Auge.",
+      "nur_in": [
+       "oben"
+      ],
+      "befehl": "Bleib beim oberen Auge."
+     },
+     {
+      "id": "oben_kugeln",
+      "t": 4500,
+      "ansage": "Kugeln kommen",
+      "text": "Warte, bis die Werfer Kugeln zu euch werfen.",
+      "nur_in": [
+       "oben"
+      ],
+      "befehl": "Warte auf die Kugeln der Werfer.",
+      "bild": 5400
+     },
+     {
+      "id": "unten",
+      "t": 0,
+      "ansage": "Unten am Auge",
+      "text": "Bleib mit drei anderen beim unteren Auge.",
+      "nur_in": [
+       "unten"
+      ],
+      "befehl": "Bleib beim unteren Auge."
+     },
+     {
+      "id": "unten_kugeln",
+      "t": 2600,
+      "ansage": "Kugeln kommen",
+      "text": "Warte, bis die Werfer Kugeln zu euch werfen.",
+      "nur_in": [
+       "unten"
+      ],
+      "befehl": "Warte auf die Kugeln der Werfer.",
+      "bild": 3400
+     },
+     {
+      "id": "grat",
+      "t": 0,
+      "ansage": "Auf dem Grat",
+      "text": "Bleib auf dem Grat zwischen den Labyrinthen.",
+      "nur_in": [
+       "grat"
+      ],
+      "befehl": "Bleib auf dem Grat."
+     },
+     {
+      "id": "aufheben",
+      "t": 2392,
+      "ansage": "Kugel aufheben",
+      "text": "Heb eine Kugel auf dem Grat auf.",
+      "nur_in": [
+       "grat"
+      ],
+      "befehl": "Heb die Kugel auf."
+     },
+     {
+      "id": "werfen",
+      "t": 4710,
+      "bild": 5210,
+      "ansage": "Kugel werfen",
+      "text": "Wirf sie zur Gruppe oben ans Auge.",
+      "nur_in": [
+       "grat"
+      ],
+      "befehl": "Wirf sie nach oben ans Auge."
+     },
+     {
+      "id": "naechste",
+      "t": 8000,
+      "ansage": "Nächste Kugel",
+      "text": "Hol die nächste Kugel in der Mitte.",
+      "nur_in": [
+       "grat"
+      ],
+      "befehl": "Hol die nächste Kugel."
+     }
+    ]
+   }
+  },
+  {
+   "id": "kugeln",
+   "name": "Kugeln werfen",
+   "karten": [
+    "lichtkugel"
+   ],
+   "symbol": "kugel",
+   "zuordnung": {
+    "rollen": {
+     "werfer": null
+    },
+    "schritte": [
+     "start",
+     "mitte"
+    ]
+   },
+   "szene": {
+    "dauer": 20000,
+    "ausschnitt": [
+     11900,
+     400,
+     16724,
+     3800
+    ],
+    "zeitachse": {
+     "start": 14000
+    },
+    "akteure": [
+     {
+      "id": "urteil",
+      "art": "boss",
+      "text": "Eye of Judgment",
+      "marke": "eye-of-judgment",
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "urteil_start"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kg_werfer_00"
+       },
+       {
+        "t": 700,
+        "ort": "kg_werfer_01"
+       },
+       {
+        "t": 1300,
+        "ort": "kg_werfer_02",
+        "art": "flug"
+       },
+       {
+        "t": 1900,
+        "ort": "kg_werfer_03"
+       },
+       {
+        "t": 2900,
+        "ort": "kg_werfer_04"
+       },
+       {
+        "t": 3900,
+        "ort": "kg_werfer_05"
+       },
+       {
+        "t": 4900,
+        "ort": "kg_werfer_06"
+       },
+       {
+        "t": 5900,
+        "ort": "kg_werfer_07"
+       },
+       {
+        "t": 6900,
+        "ort": "kg_werfer_08"
+       },
+       {
+        "t": 7900,
+        "ort": "kg_werfer_09"
+       },
+       {
+        "t": 8900,
+        "ort": "kg_werfer_10"
+       },
+       {
+        "t": 9900,
+        "ort": "kg_werfer_11"
+       },
+       {
+        "t": 10900,
+        "ort": "kg_werfer_12"
+       },
+       {
+        "t": 11900,
+        "ort": "kg_werfer_13"
+       },
+       {
+        "t": 12900,
+        "ort": "kg_werfer_14"
+       },
+       {
+        "t": 13900,
+        "ort": "kg_werfer_15"
+       },
+       {
+        "t": 14900,
+        "ort": "kg_werfer_16"
+       },
+       {
+        "t": 15900,
+        "ort": "kg_werfer_17"
+       },
+       {
+        "t": 16900,
+        "ort": "kg_werfer_18"
+       },
+       {
+        "t": 17900,
+        "ort": "kg_werfer_19"
+       },
+       {
+        "t": 18900,
+        "ort": "kg_werfer_20"
+       },
+       {
+        "t": 19900,
+        "ort": "kg_werfer_21"
+       },
+       {
+        "t": 20000,
+        "ort": "kg_werfer_22"
+       }
+      ],
+      "zeige_weg": true
+     },
+     {
+      "id": "bet",
+      "art": "spieler",
+      "text": "Betäuber",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kg_bet_00"
+       },
+       {
+        "t": 9000,
+        "ort": "kg_bet_01"
+       },
+       {
+        "t": 10000,
+        "ort": "kg_bet_02"
+       },
+       {
+        "t": 12000,
+        "ort": "kg_bet_03"
+       },
+       {
+        "t": 13000,
+        "ort": "kg_bet_04"
+       },
+       {
+        "t": 18000,
+        "ort": "kg_bet_05"
+       },
+       {
+        "t": 19000,
+        "ort": "kg_bet_06"
+       },
+       {
+        "t": 20000,
+        "ort": "kg_bet_07"
+       }
+      ]
+     },
+     {
+      "id": "kugel1",
+      "art": "objekt",
+      "symbol": "kugel",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kg_kugel1_00"
+       },
+       {
+        "t": 10546,
+        "ort": "kg_kugel1_01"
+       },
+       {
+        "t": 10948,
+        "ort": "kg_kugel1_02"
+       },
+       {
+        "t": 11548,
+        "ort": "kg_kugel1_03",
+        "art": "flug"
+       }
+      ],
+      "legende": "Lichtkugel",
+      "farbe": "gelb"
+     },
+     {
+      "id": "kugel2",
+      "art": "objekt",
+      "symbol": "kugel",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kg_kugel2_00"
+       },
+       {
+        "t": 17786,
+        "ort": "kg_kugel2_01"
+       },
+       {
+        "t": 18786,
+        "ort": "kg_kugel2_02"
+       },
+       {
+        "t": 18868,
+        "ort": "kg_kugel2_03"
+       },
+       {
+        "t": 19368,
+        "ort": "kg_kugel2_04",
+        "art": "flug"
+       }
+      ],
+      "legende": "Lichtkugel",
+      "farbe": "gelb"
+     },
+     {
+      "id": "kugel3",
+      "art": "objekt",
+      "symbol": "kugel",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kg_kugel3_00"
+       },
+       {
+        "t": 1948,
+        "ort": "kg_kugel3_01"
+       },
+       {
+        "t": 2948,
+        "ort": "kg_kugel3_02"
+       },
+       {
+        "t": 3948,
+        "ort": "kg_kugel3_03"
+       },
+       {
+        "t": 4948,
+        "ort": "kg_kugel3_04"
+       },
+       {
+        "t": 5384,
+        "ort": "kg_kugel3_05"
+       },
+       {
+        "t": 6384,
+        "ort": "kg_kugel3_06",
+        "art": "flug"
+       }
+      ],
+      "legende": "Lichtkugel",
+      "farbe": "gelb"
+     },
+     {
+      "id": "kugel4",
+      "art": "objekt",
+      "symbol": "kugel",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 12948,
+        "ort": "kg_kugel4_00"
+       },
+       {
+        "t": 14994,
+        "ort": "kg_kugel4_01"
+       },
+       {
+        "t": 15994,
+        "ort": "kg_kugel4_02"
+       },
+       {
+        "t": 16784,
+        "ort": "kg_kugel4_03"
+       },
+       {
+        "t": 17784,
+        "ort": "kg_kugel4_04",
+        "art": "flug"
+       }
+      ],
+      "legende": "Lichtkugel",
+      "farbe": "gelb"
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "ziel_kugel",
+      "art": "ziel",
+      "ort": "kg_kugel3_00",
+      "von": 0,
+      "bis": 1948,
+      "beispiel": true
+     },
+     {
+      "id": "ziel_betaeuber",
+      "art": "ziel",
+      "ort": "kg_kugel3_06",
+      "von": 1948,
+      "bis": 7000,
+      "beispiel": true
+     },
+     {
+      "id": "ziel_platz",
+      "art": "ziel",
+      "ort": "kg_werfer_10",
+      "von": 7000,
+      "bis": 10900,
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "zur_kugel",
+      "t": 0,
+      "ansage": "Zur Kugel",
+      "text": "Geh auf dem Grat zur nächsten Kugel.",
+      "befehl": "Geh zur nächsten Kugel."
+     },
+     {
+      "id": "aufheben",
+      "t": 1948,
+      "bild": 2248,
+      "ansage": "Kugel aufheben",
+      "text": "Heb die Kugel auf.",
+      "befehl": "Nimm die Kugel."
+     },
+     {
+      "id": "werfen",
+      "t": 5384,
+      "bild": 5884,
+      "ansage": "Kugel werfen",
+      "text": "Wirf sie neben das Auge, dort holt sie der Betäuber.",
+      "befehl": "Wirf sie neben das Auge."
+     },
+     {
+      "id": "zurueck",
+      "t": 7000,
+      "ansage": "Zurück zum Platz",
+      "text": "Geh zurück, dort liegt bald eine neue Kugel.",
+      "befehl": "Geh zurück auf deinen Platz."
+     },
+     {
+      "id": "neue",
+      "t": 14994,
+      "ansage": "Neue Kugel",
+      "text": "Heb die neue Kugel auf und wirf sie.",
+      "befehl": "Heb die neue Kugel auf.",
+      "bild": 15300
+     }
+    ]
+   }
+  },
+  {
+   "id": "zuenden",
+   "name": "Kugeln zünden",
+   "karten": [
+    "augen"
+   ],
+   "symbol": "kugel",
+   "zuordnung": {
+    "rollen": {
+     "betaeuber": {
+      "variante": "betaeuber"
+     },
+     "heiler": {
+      "variante": "betaeuber"
+     },
+     "dps": {
+      "variante": "schaden"
+     }
+    },
+    "schritte": [
+     "start",
+     "mitte"
+    ]
+   },
+   "szene": {
+    "dauer": 23000,
+    "ausschnitt": [
+     15900,
+     2350,
+     16724,
+     3200
+    ],
+    "zeitachse": {
+     "start": 19000
+    },
+    "varianten": [
+     {
+      "id": "betaeuber",
+      "art": "wahl",
+      "name": "Betäuber"
+     },
+     {
+      "id": "schaden",
+      "art": "wahl",
+      "name": "Schaden"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "urteil",
+      "art": "boss",
+      "text": "Eye of Judgment",
+      "marke": "eye-of-judgment",
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "urteil_start"
+       }
+      ],
+      "anzeige": [
+       {
+        "art": "zeit",
+        "von": 6548,
+        "bis": 13548,
+        "legende": "Licht: Sekunden übrig",
+        "farbe": "gelb"
+       },
+       {
+        "art": "zeit",
+        "von": 14368,
+        "bis": 21368,
+        "legende": "Licht: Sekunden übrig",
+        "farbe": "gelb"
+       },
+       {
+        "art": "zeit",
+        "von": 22006,
+        "bis": 29006,
+        "legende": "Licht: Sekunden übrig",
+        "farbe": "gelb"
+       }
+      ]
+     },
+     {
+      "id": "du_bet",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "zd_bet_00"
+       },
+       {
+        "t": 4500,
+        "ort": "zd_bet_01"
+       },
+       {
+        "t": 5000,
+        "ort": "zd_bet_02"
+       },
+       {
+        "t": 7000,
+        "ort": "zd_bet_03"
+       },
+       {
+        "t": 7500,
+        "ort": "zd_bet_04"
+       },
+       {
+        "t": 8000,
+        "ort": "zd_bet_05"
+       },
+       {
+        "t": 13500,
+        "ort": "zd_bet_06"
+       },
+       {
+        "t": 14000,
+        "ort": "zd_bet_07"
+       },
+       {
+        "t": 15000,
+        "ort": "zd_bet_08"
+       },
+       {
+        "t": 15500,
+        "ort": "zd_bet_09"
+       },
+       {
+        "t": 16500,
+        "ort": "zd_bet_10"
+       },
+       {
+        "t": 17000,
+        "ort": "zd_bet_11"
+       },
+       {
+        "t": 17500,
+        "ort": "zd_bet_12"
+       },
+       {
+        "t": 18000,
+        "ort": "zd_bet_13"
+       },
+       {
+        "t": 18500,
+        "ort": "zd_bet_14"
+       },
+       {
+        "t": 22500,
+        "ort": "zd_bet_15"
+       },
+       {
+        "t": 23000,
+        "ort": "zd_bet_16"
+       }
+      ],
+      "zeige_weg": true,
+      "nur_in": [
+       "betaeuber"
+      ]
+     },
+     {
+      "id": "bet",
+      "art": "spieler",
+      "text": "Betäuber",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "zd_bet_00"
+       },
+       {
+        "t": 4500,
+        "ort": "zd_bet_01"
+       },
+       {
+        "t": 5000,
+        "ort": "zd_bet_02"
+       },
+       {
+        "t": 7000,
+        "ort": "zd_bet_03"
+       },
+       {
+        "t": 7500,
+        "ort": "zd_bet_04"
+       },
+       {
+        "t": 8000,
+        "ort": "zd_bet_05"
+       },
+       {
+        "t": 13500,
+        "ort": "zd_bet_06"
+       },
+       {
+        "t": 14000,
+        "ort": "zd_bet_07"
+       },
+       {
+        "t": 15000,
+        "ort": "zd_bet_08"
+       },
+       {
+        "t": 15500,
+        "ort": "zd_bet_09"
+       },
+       {
+        "t": 16500,
+        "ort": "zd_bet_10"
+       },
+       {
+        "t": 17000,
+        "ort": "zd_bet_11"
+       },
+       {
+        "t": 17500,
+        "ort": "zd_bet_12"
+       },
+       {
+        "t": 18000,
+        "ort": "zd_bet_13"
+       },
+       {
+        "t": 18500,
+        "ort": "zd_bet_14"
+       },
+       {
+        "t": 22500,
+        "ort": "zd_bet_15"
+       },
+       {
+        "t": 23000,
+        "ort": "zd_bet_16"
+       }
+      ],
+      "nur_in": [
+       "schaden"
+      ]
+     },
+     {
+      "id": "du_dps",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "zd_dps_00"
+       },
+       {
+        "t": 5000,
+        "ort": "zd_dps_01"
+       },
+       {
+        "t": 6000,
+        "ort": "zd_dps_02"
+       },
+       {
+        "t": 7000,
+        "ort": "zd_dps_03"
+       },
+       {
+        "t": 23000,
+        "ort": "zd_dps_04"
+       }
+      ],
+      "nur_in": [
+       "schaden"
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "text": "Gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "zd_gruppe_00"
+       },
+       {
+        "t": 2000,
+        "ort": "zd_gruppe_01"
+       },
+       {
+        "t": 4000,
+        "ort": "zd_gruppe_02"
+       },
+       {
+        "t": 6000,
+        "ort": "zd_gruppe_03"
+       },
+       {
+        "t": 8000,
+        "ort": "zd_gruppe_04"
+       },
+       {
+        "t": 10000,
+        "ort": "zd_gruppe_05"
+       },
+       {
+        "t": 12000,
+        "ort": "zd_gruppe_06"
+       },
+       {
+        "t": 14000,
+        "ort": "zd_gruppe_07"
+       },
+       {
+        "t": 16000,
+        "ort": "zd_gruppe_08"
+       },
+       {
+        "t": 18000,
+        "ort": "zd_gruppe_09"
+       },
+       {
+        "t": 20000,
+        "ort": "zd_gruppe_10"
+       },
+       {
+        "t": 22000,
+        "ort": "zd_gruppe_11"
+       }
+      ],
+      "nur_in": [
+       "betaeuber"
+      ]
+     },
+     {
+      "id": "sp0",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "zd_sp0_00"
+       },
+       {
+        "t": 5000,
+        "ort": "zd_sp0_01"
+       },
+       {
+        "t": 6000,
+        "ort": "zd_sp0_02"
+       },
+       {
+        "t": 7000,
+        "ort": "zd_sp0_03"
+       },
+       {
+        "t": 16000,
+        "ort": "zd_sp0_04"
+       },
+       {
+        "t": 17000,
+        "ort": "zd_sp0_05"
+       },
+       {
+        "t": 23000,
+        "ort": "zd_sp0_06"
+       }
+      ],
+      "nur_in": [
+       "schaden"
+      ]
+     },
+     {
+      "id": "sp4",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "zd_sp4_00"
+       },
+       {
+        "t": 7000,
+        "ort": "zd_sp4_01"
+       },
+       {
+        "t": 8000,
+        "ort": "zd_sp4_02"
+       },
+       {
+        "t": 9000,
+        "ort": "zd_sp4_03"
+       },
+       {
+        "t": 10000,
+        "ort": "zd_sp4_04"
+       },
+       {
+        "t": 11000,
+        "ort": "zd_sp4_05"
+       },
+       {
+        "t": 12000,
+        "ort": "zd_sp4_06"
+       },
+       {
+        "t": 13000,
+        "ort": "zd_sp4_07"
+       },
+       {
+        "t": 14000,
+        "ort": "zd_sp4_08"
+       },
+       {
+        "t": 15000,
+        "ort": "zd_sp4_09"
+       },
+       {
+        "t": 16000,
+        "ort": "zd_sp4_10"
+       },
+       {
+        "t": 17000,
+        "ort": "zd_sp4_11"
+       },
+       {
+        "t": 18000,
+        "ort": "zd_sp4_12"
+       },
+       {
+        "t": 19000,
+        "ort": "zd_sp4_13"
+       },
+       {
+        "t": 20000,
+        "ort": "zd_sp4_14"
+       },
+       {
+        "t": 23000,
+        "ort": "zd_sp4_15"
+       }
+      ],
+      "nur_in": [
+       "schaden"
+      ]
+     },
+     {
+      "id": "kugel1",
+      "art": "objekt",
+      "symbol": "kugel",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "zd_kugel1_00"
+       },
+       {
+        "t": 5546,
+        "ort": "zd_kugel1_01"
+       },
+       {
+        "t": 5948,
+        "ort": "zd_kugel1_02"
+       },
+       {
+        "t": 6548,
+        "ort": "zd_kugel1_03",
+        "art": "flug"
+       }
+      ],
+      "legende": "Lichtkugel",
+      "farbe": "gelb"
+     },
+     {
+      "id": "kugel2",
+      "art": "objekt",
+      "symbol": "kugel",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "zd_kugel2_00"
+       },
+       {
+        "t": 12786,
+        "ort": "zd_kugel2_01"
+       },
+       {
+        "t": 13786,
+        "ort": "zd_kugel2_02"
+       },
+       {
+        "t": 13868,
+        "ort": "zd_kugel2_03"
+       },
+       {
+        "t": 14368,
+        "ort": "zd_kugel2_04",
+        "art": "flug"
+       }
+      ],
+      "legende": "Lichtkugel",
+      "farbe": "gelb"
+     },
+     {
+      "id": "kugel3",
+      "art": "objekt",
+      "symbol": "kugel",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 1384,
+        "ort": "zd_kugel3_00"
+       },
+       {
+        "t": 15670,
+        "ort": "zd_kugel3_01"
+       },
+       {
+        "t": 16670,
+        "ort": "zd_kugel3_02"
+       },
+       {
+        "t": 17670,
+        "ort": "zd_kugel3_03"
+       },
+       {
+        "t": 18670,
+        "ort": "zd_kugel3_04"
+       },
+       {
+        "t": 19670,
+        "ort": "zd_kugel3_05"
+       },
+       {
+        "t": 20670,
+        "ort": "zd_kugel3_06"
+       },
+       {
+        "t": 21506,
+        "ort": "zd_kugel3_07"
+       },
+       {
+        "t": 22006,
+        "ort": "zd_kugel3_08",
+        "art": "flug"
+       }
+      ],
+      "legende": "Lichtkugel",
+      "farbe": "gelb"
+     },
+     {
+      "id": "kugel4",
+      "art": "objekt",
+      "symbol": "kugel",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 12784,
+        "ort": "zd_kugel4_00"
+       }
+      ],
+      "legende": "Lichtkugel",
+      "farbe": "gelb"
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "licht_1",
+      "art": "marke",
+      "symbol": "betaeubt",
+      "legende": "Betäubt: jetzt Schaden",
+      "mechanik": "lichtkugel",
+      "an": "urteil",
+      "von": 6548,
+      "bis": 13548,
+      "beispiel": true,
+      "effekt": "licht"
+     },
+     {
+      "id": "licht_2",
+      "art": "marke",
+      "symbol": "betaeubt",
+      "legende": "Betäubt: jetzt Schaden",
+      "mechanik": "lichtkugel",
+      "an": "urteil",
+      "von": 14368,
+      "bis": 21368,
+      "beispiel": true,
+      "effekt": "licht"
+     },
+     {
+      "id": "licht_3",
+      "art": "marke",
+      "symbol": "betaeubt",
+      "legende": "Betäubt: jetzt Schaden",
+      "mechanik": "lichtkugel",
+      "an": "urteil",
+      "von": 22006,
+      "bis": 23000,
+      "beispiel": true,
+      "effekt": "licht"
+     }
+    ],
+    "schritte": [
+     {
+      "id": "warten",
+      "t": 0,
+      "ansage": "Drei Kugeln",
+      "text": "Warte, bis drei Kugeln neben dem Auge liegen.",
+      "nur_in": [
+       "betaeuber"
+      ],
+      "befehl": "Warte auf drei Kugeln."
+     },
+     {
+      "id": "zuenden",
+      "t": 5000,
+      "bild": 5746,
+      "ansage": "Kugel zünden",
+      "text": "Heb eine Kugel auf und zünde sie am Auge.",
+      "nur_in": [
+       "betaeuber"
+      ],
+      "befehl": "Zünde eine Kugel am Auge."
+     },
+     {
+      "id": "licht",
+      "t": 6548,
+      "ansage": "Auge leuchtet",
+      "text": "Halt die nächste Kugel bereit, das Licht hält sieben Sekunden.",
+      "nur_in": [
+       "betaeuber"
+      ],
+      "befehl": "Halt die nächste Kugel bereit."
+     },
+     {
+      "id": "nachlegen",
+      "t": 12786,
+      "ansage": "Nächste zünden",
+      "text": "Zünde die nächste Kugel kurz vor Ende des Lichts.",
+      "nur_in": [
+       "betaeuber"
+      ],
+      "befehl": "Zünde die nächste Kugel."
+     },
+     {
+      "id": "wieder",
+      "t": 14368,
+      "nur_in": [
+       "betaeuber"
+      ],
+      "ansage": "Auge leuchtet wieder",
+      "text": "Halt die dritte Kugel bereit und zünde sie kurz vor Ende.",
+      "befehl": "Halt die dritte Kugel bereit."
+     },
+     {
+      "id": "dritte",
+      "t": 21500,
+      "nur_in": [
+       "betaeuber"
+      ],
+      "ansage": "Dritte Kugel",
+      "text": "Zünde so jede Kugel, das Auge darf nicht ausgehen.",
+      "befehl": "Zünde immer weiter."
+     },
+     {
+      "id": "warten_dps",
+      "t": 0,
+      "ansage": "Auf Licht warten",
+      "text": "Greif erst an, wenn das Auge leuchtet.",
+      "nur_in": [
+       "schaden"
+      ],
+      "befehl": "Warte auf das Licht."
+     },
+     {
+      "id": "licht_dps",
+      "t": 6468,
+      "ansage": "Auge leuchtet",
+      "text": "Greif jetzt mit allem an, sieben Sekunden lang.",
+      "nur_in": [
+       "schaden"
+      ],
+      "befehl": "Greif das Auge mit allem an.",
+      "bild": 7000
+     },
+     {
+      "id": "weiter_dps",
+      "t": 14368,
+      "ansage": "Nächstes Licht",
+      "text": "Bleib dran, der Betäuber zündet ohne Lücke.",
+      "nur_in": [
+       "schaden"
+      ],
+      "befehl": "Bleib am Auge dran."
+     },
+     {
+      "id": "dritte_dps",
+      "t": 21500,
+      "nur_in": [
+       "schaden"
+      ],
+      "ansage": "Wieder Licht",
+      "text": "Greif wieder mit allem an, sobald das Auge leuchtet.",
+      "befehl": "Greif das Auge an."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lichtdieb",
+   "name": "Light Thief",
+   "karten": [
+    "lichtdieb"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "werfer": null
+    },
+    "schritte": [
+     "mitte"
+    ]
+   },
+   "szene": {
+    "dauer": 9000,
+    "zeitachse": {
+     "start": 39000
+    },
+    "akteure": [
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ld_du_00"
+       },
+       {
+        "t": 4000,
+        "ort": "ld_du_01"
+       },
+       {
+        "t": 5000,
+        "ort": "ld_du_02"
+       },
+       {
+        "t": 6000,
+        "ort": "ld_du_03"
+       },
+       {
+        "t": 7000,
+        "ort": "ld_du_04"
+       },
+       {
+        "t": 8000,
+        "ort": "ld_du_05"
+       },
+       {
+        "t": 9000,
+        "ort": "ld_du_06"
+       }
+      ],
+      "zeige_weg": true
+     },
+     {
+      "id": "dieb",
+      "art": "add",
+      "text": "Light Thief",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 988,
+        "ort": "ld_dieb_00"
+       },
+       {
+        "t": 1988,
+        "ort": "ld_dieb_01"
+       },
+       {
+        "t": 2988,
+        "ort": "ld_dieb_02"
+       },
+       {
+        "t": 3988,
+        "ort": "ld_dieb_03"
+       },
+       {
+        "t": 4988,
+        "ort": "ld_dieb_04"
+       },
+       {
+        "t": 5988,
+        "ort": "ld_dieb_05"
+       },
+       {
+        "t": 9000,
+        "ort": "ld_dieb_06"
+       }
+      ],
+      "legende": "Light Thief",
+      "silhouette": "humanoid"
+     },
+     {
+      "id": "kugel",
+      "art": "objekt",
+      "symbol": "kugel",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 200,
+        "ort": "ld_kugel_00"
+       },
+       {
+        "t": 6548,
+        "ort": "ld_kugel_01"
+       },
+       {
+        "t": 7548,
+        "ort": "ld_kugel_02"
+       },
+       {
+        "t": 8548,
+        "ort": "ld_kugel_03"
+       },
+       {
+        "t": 9000,
+        "ort": "ld_kugel_04"
+       }
+      ],
+      "legende": "Lichtkugel",
+      "farbe": "gelb"
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "ziel_kugel",
+      "art": "ziel",
+      "ort": "ld_kugel_00",
+      "von": 0,
+      "bis": 6548,
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "dieb",
+      "t": 0,
+      "ansage": "Light Thief auf dem Grat",
+      "text": "Töte Light Thieves sofort oder sei vor ihnen an der Kugel.",
+      "befehl": "Behalt die Light Thieves im Blick.",
+      "bild": 1500
+     },
+     {
+      "id": "zuerst",
+      "t": 4000,
+      "ansage": "Kugel zuerst",
+      "text": "Lauf zur Kugel und heb sie auf, bevor der Light Thief es tut.",
+      "befehl": "Lauf vor ihm zur Kugel."
+     },
+     {
+      "id": "aufheben",
+      "t": 6548,
+      "bild": 8000,
+      "ansage": "Kugel aufheben",
+      "text": "Heb sie auf, dann geht der Light Thief leer aus.",
+      "befehl": "Heb die Kugel auf."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sprung",
+   "name": "Furcht und Sprung",
+   "karten": [
+    "Feared"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "betaeuber": null
+    },
+    "schritte": [
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 15000,
+    "zeitachse": {
+     "start": 29000
+    },
+    "akteure": [
+     {
+      "id": "schicksal",
+      "art": "boss",
+      "text": "Eye of Fate",
+      "marke": "eye-of-fate",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "schicksal_start"
+       },
+       {
+        "t": 4300,
+        "ort": "sp_auge_neu",
+        "art": "sprung"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "text": "Gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sp_gruppe_00"
+       },
+       {
+        "t": 1000,
+        "ort": "sp_gruppe_01"
+       },
+       {
+        "t": 2000,
+        "ort": "sp_gruppe_02"
+       },
+       {
+        "t": 3000,
+        "ort": "sp_gruppe_03"
+       },
+       {
+        "t": 4000,
+        "ort": "sp_gruppe_04"
+       },
+       {
+        "t": 5000,
+        "ort": "sp_gruppe_05"
+       },
+       {
+        "t": 6000,
+        "ort": "sp_gruppe_06"
+       },
+       {
+        "t": 7000,
+        "ort": "sp_gruppe_07"
+       },
+       {
+        "t": 8000,
+        "ort": "sp_gruppe_08"
+       },
+       {
+        "t": 9000,
+        "ort": "sp_gruppe_09"
+       },
+       {
+        "t": 10000,
+        "ort": "sp_gruppe_10"
+       },
+       {
+        "t": 11000,
+        "ort": "sp_gruppe_11"
+       },
+       {
+        "t": 12000,
+        "ort": "sp_gruppe_12"
+       },
+       {
+        "t": 13000,
+        "ort": "sp_gruppe_13"
+       },
+       {
+        "t": 14000,
+        "ort": "sp_gruppe_14"
+       },
+       {
+        "t": 15000,
+        "ort": "sp_gruppe_15"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sp_du_00"
+       },
+       {
+        "t": 1200,
+        "ort": "sp_du_01"
+       },
+       {
+        "t": 1800,
+        "ort": "sp_du_02"
+       },
+       {
+        "t": 2400,
+        "ort": "sp_du_03"
+       },
+       {
+        "t": 3000,
+        "ort": "sp_du_04"
+       },
+       {
+        "t": 3600,
+        "ort": "sp_du_05"
+       },
+       {
+        "t": 4200,
+        "ort": "sp_du_06"
+       },
+       {
+        "t": 4800,
+        "ort": "sp_du_07"
+       },
+       {
+        "t": 5400,
+        "ort": "sp_du_08"
+       },
+       {
+        "t": 6600,
+        "ort": "sp_du_09"
+       },
+       {
+        "t": 7200,
+        "ort": "sp_du_10"
+       },
+       {
+        "t": 7800,
+        "ort": "sp_du_11"
+       },
+       {
+        "t": 8400,
+        "ort": "sp_du_12"
+       },
+       {
+        "t": 9000,
+        "ort": "sp_du_13"
+       },
+       {
+        "t": 9600,
+        "ort": "sp_du_14"
+       },
+       {
+        "t": 10200,
+        "ort": "sp_du_15"
+       },
+       {
+        "t": 10800,
+        "ort": "sp_du_16"
+       },
+       {
+        "t": 11400,
+        "ort": "sp_du_17"
+       },
+       {
+        "t": 12000,
+        "ort": "sp_du_18"
+       },
+       {
+        "t": 12600,
+        "ort": "sp_du_19"
+       },
+       {
+        "t": 13200,
+        "ort": "sp_du_20"
+       },
+       {
+        "t": 13800,
+        "ort": "sp_du_21"
+       },
+       {
+        "t": 15000,
+        "ort": "sp_du_22"
+       }
+      ],
+      "zeige_weg": true
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "furcht",
+      "art": "marke",
+      "symbol": "furcht",
+      "legende": "Furcht",
+      "mechanik": "Feared",
+      "an": "du",
+      "von": 1605,
+      "bis": 3802,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Eigenes Log: Furcht auf dir von 30,6 bis 32,8 s."
+      }
+     },
+     {
+      "id": "furcht_gruppe",
+      "art": "marke",
+      "symbol": "furcht",
+      "legende": "Furcht",
+      "mechanik": "Feared",
+      "an": "gruppe",
+      "von": 1605,
+      "bis": 3802,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Eigenes Log: Furcht bei allen vier unten ab 30,6 s."
+      }
+     },
+     {
+      "id": "ziel_auge",
+      "art": "ziel",
+      "ort": "sp_auge_neu",
+      "von": 4300
+     },
+     {
+      "id": "sprung_pfeil",
+      "art": "pfeil",
+      "bewegung": "gegner",
+      "mechanik": "augen",
+      "legende": "Auge springt",
+      "ort": "schicksal_start",
+      "nach": "sp_auge_neu",
+      "von": 4300,
+      "bis": 6500,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Eigenes Log: Das Eye of Fate springt bei 33,3 s an den neuen Platz."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "bereit",
+      "t": 0,
+      "ansage": "Furcht kommt",
+      "text": "Nutz Stability oder geh hinter eine Wand.",
+      "befehl": "Nutz Stability."
+     },
+     {
+      "id": "furcht",
+      "t": 1605,
+      "ansage": "Furcht",
+      "text": "Warte die Furcht ab, sie treibt dich kurz weg.",
+      "befehl": "Warte die Furcht ab."
+     },
+     {
+      "id": "sprung",
+      "t": 4300,
+      "ansage": "Auge springt",
+      "text": "Merk dir den neuen Platz des Auges.",
+      "befehl": "Schau, wo das Auge landet."
+     },
+     {
+      "id": "hinterher",
+      "t": 6000,
+      "ansage": "Hinterher",
+      "text": "Lauf durchs Labyrinth zum neuen Platz.",
+      "befehl": "Lauf zum neuen Platz des Auges."
+     }
+    ]
+   }
+  },
+  {
+   "id": "strahl",
+   "name": "Strahl: hinter die Wand",
+   "karten": [
+    "Beam"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "start",
+     "mitte",
+     "ende"
+    ]
+   }
+  },
+  {
+   "id": "minotaurus",
+   "name": "Minotaurus bei 70 %",
+   "karten": [
+    "minotaurus",
+    "minotaurus_flaeche"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "mitte"
+    ]
+   }
+  }
+ ],
+ "ohne_szene": [
+  {
+   "karte": "falsche_kontrolle",
+   "grund": "Eine Regel ohne Ort: Benommenheit, Furcht und Niederschlag nicht benutzen."
+  },
+  {
+   "karte": "Spin.SoD",
+   "grund": "Schutz gibt nur eine Wand des Labyrinths; die Karte hat noch keine Wände (Wunsch H8)."
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+/* Wahl des Raid-Abends im Kopf des Boss-Guides (teile/abend_wahl.js, Spur Z). Ohne laufenden Abend bleibt das
+   Element leer und nimmt keinen Platz. */
+.gd-abend { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.gd-abend:empty { display: none; }
+.gd-abend .feld { align-items: flex-start; }
+.gd-abend .feld select { max-width: 100%; }
+.gd-abend-vorschlag { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0; }
+.gd-abend-vorschlag > span { font-size: 15px; color: var(--text); }

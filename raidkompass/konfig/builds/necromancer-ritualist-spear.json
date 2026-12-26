@@ -1,0 +1,287 @@
+{
+ "id": "necromancer-ritualist-spear",
+ "klasse": "Necromancer",
+ "spezialisierung": "Ritualist",
+ "anzeige_name": "Spear Ritualist",
+ "rolle": "power_dps",
+ "nur_bosse": [],
+ "einsteiger": false,
+ "empfohlen": false,
+ "schwierigkeit": 1,
+ "leicht": "einfache_rotation",
+ "chatcode": "[&DQg1KTIlTC+bAAAAjh0AAFUdAAB1AQAAlQAAAAAAAAAAAAAAAAAAAAAAAAABCQEA]",
+ "build": {
+  "spez": [
+   {
+    "id": 53,
+    "wahl": [
+     1,
+     2,
+     2
+    ],
+    "traits": [
+     914,
+     829,
+     853
+    ]
+   },
+   {
+    "id": 50,
+    "wahl": [
+     1,
+     1,
+     2
+    ],
+    "traits": [
+     875,
+     894,
+     893
+    ]
+   },
+   {
+    "id": 76,
+    "wahl": [
+     3,
+     3,
+     2
+    ],
+    "traits": [
+     2339,
+     2421,
+     2333
+    ]
+   }
+  ],
+  "heal": 10547,
+  "utilities": [
+   76739,
+   76975,
+   10622
+  ],
+  "elite": 10646,
+  "legenden": [],
+  "tiere": [],
+  "waffen": [
+   {
+    "satz": 1,
+    "haupt": "Spear",
+    "neben": null
+   }
+  ]
+ },
+ "pflicht": {
+  "traits": [],
+  "skills": [],
+  "waffen": []
+ },
+ "alternativen": {},
+ "ausruestung": {
+  "werte": [
+   {
+    "plaetze": [
+     "Helm"
+    ],
+    "erlaubt": [
+     753
+    ]
+   },
+   {
+    "plaetze": [
+     "Shoulders",
+     "Coat",
+     "Gloves",
+     "Leggings",
+     "Boots",
+     "Backpack",
+     "Amulet",
+     "Accessory1",
+     "Accessory2",
+     "Ring1",
+     "Ring2",
+     "WeaponA1",
+     "WeaponA2",
+     "WeaponB1",
+     "WeaponB2"
+    ],
+    "erlaubt": [
+     1077
+    ]
+   }
+  ],
+  "rune": [
+   74978
+  ],
+  "sigille": [
+   {
+    "satz": 1,
+    "erlaubt": [
+     24615,
+     24618
+    ]
+   }
+  ],
+  "relikt": [
+   103574
+  ],
+  "infusionen": [
+   39620,
+   39621
+  ],
+  "essen": [
+   41569
+  ],
+  "verbrauch": [
+   43451
+  ]
+ },
+ "anzeige": {
+  "item:103574": {
+   "name": "Relikt der Klaue",
+   "icon": "https://render.guildwars2.com/file/19B5DB56E495C70754A8BE3621CADC0FD7402845/3375220.png"
+  },
+  "item:24615": {
+   "name": "Überlegenes Sigill der Heftigkeit",
+   "icon": "https://render.guildwars2.com/file/D7420E430D002E07382035EF0D0F77370C4EE6B8/220662.png"
+  },
+  "item:24618": {
+   "name": "Überlegenes Sigill der Treffsicherheit",
+   "icon": "https://render.guildwars2.com/file/4B0EFF29FD064E5E93E4F8616BE309A451450AED/220661.png"
+  },
+  "item:39620": {
+   "name": "Mächtige +5 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/1B18A669E1900107755B12ABAA7DD2071E974C53/511835.png"
+  },
+  "item:39621": {
+   "name": "Präzise +5 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/57F96C19D8380892B754F776322F30A6EB4EF2B4/511848.png"
+  },
+  "item:41569": {
+   "name": "Schüssel mit süßer scharfer Butternusskürbissuppe",
+   "icon": "https://render.guildwars2.com/file/FD0A2497B8C711A73AE9A6020118A895091E68E5/561719.png"
+  },
+  "item:43451": {
+   "name": "Wirkungsvoller überlegener Wetzstein",
+   "icon": "https://render.guildwars2.com/file/91AC9F70D30C5E3E22635DF4F30CAFA1F6F803A0/219361.png"
+  },
+  "item:74978": {
+   "name": "Überlegene Rune des Drachenjägers",
+   "icon": "https://render.guildwars2.com/file/E698E699D9A75AC90CA47A3FBA0259216C29041D/1201528.png"
+  },
+  "skill:10547": {
+   "name": "Blutunhold herbeirufen",
+   "icon": "https://render.guildwars2.com/file/9BB42A45780BC6D0F5F8157BC26A64A3C31DAF02/103088.png"
+  },
+  "skill:10622": {
+   "name": "Siegel der Tücke",
+   "icon": "https://render.guildwars2.com/file/596707B904509879083B6F6697012448A7420A63/58459.png"
+  },
+  "skill:10646": {
+   "name": "Fleisch-Golem herbeirufen",
+   "icon": "https://render.guildwars2.com/file/0C9376D8AC320CB10F43D6F9D37B5458316AC9DF/103840.png"
+  },
+  "skill:76739": {
+   "name": "Alptraumwaffe",
+   "icon": "https://render.guildwars2.com/file/B3CF370B0E35DA07C023A4BFAA791809C6A67437/3680180.png"
+  },
+  "skill:76975": {
+   "name": "Splitterwaffe",
+   "icon": "https://render.guildwars2.com/file/04294CE6BE3BBB314032BD430A631BC614D1E279/3680182.png"
+  },
+  "spez:50": {
+   "name": "Seelenernte",
+   "icon": "https://render.guildwars2.com/file/A5A95CB5FADD99F59E07400907F0782B659574A9/1012010.png"
+  },
+  "spez:53": {
+   "name": "Bosheit",
+   "icon": "https://render.guildwars2.com/file/2D34377B04051FFDCDB553C7DCDABCD5DFBB68D7/1012011.png"
+  },
+  "spez:76": {
+   "name": "Ritualist",
+   "icon": "https://render.guildwars2.com/file/9064C22D08E4A7686FFB0256DDF42B97055EB144/3679900.png"
+  },
+  "trait:2333": {
+   "name": "Bleibende Geister",
+   "icon": "https://render.guildwars2.com/file/A14721D00D6A034E9EB60BB00F7B1414C118CA06/3679986.png"
+  },
+  "trait:2339": {
+   "name": "Explosives Wachstum",
+   "icon": "https://render.guildwars2.com/file/EBEED007E2F92B18B921210ACE261F279329E31F/3679981.png"
+  },
+  "trait:2421": {
+   "name": "Geistesstärke",
+   "icon": "https://render.guildwars2.com/file/2A16D0E19CD2A37945C53B53C04EC7D5D93576AD/3679984.png"
+  },
+  "trait:829": {
+   "name": "Boshafte Tapferkeit",
+   "icon": "https://render.guildwars2.com/file/6272F31C9A6D02196C0891040C4A9C0108901BDA/1012598.png"
+  },
+  "trait:853": {
+   "name": "Dem Tode nah",
+   "icon": "https://render.guildwars2.com/file/ADD8DB0EA734C99FE123FF0A513E0D124FD4AC2E/1012601.png"
+  },
+  "trait:875": {
+   "name": "Unnachgiebige Entladung",
+   "icon": "https://render.guildwars2.com/file/C161543798EAA41863E26E3250FD534E4C1E357C/1012582.png"
+  },
+  "trait:893": {
+   "name": "Todeswahrnehmung",
+   "icon": "https://render.guildwars2.com/file/D2360AB8930CAA809136287E6DA03DA37360E1A7/1012589.png"
+  },
+  "trait:894": {
+   "name": "Seelenstacheln",
+   "icon": "https://render.guildwars2.com/file/59A0DA7819F43F1B5E689B14CE0D0ABCC0EF3173/1012585.png"
+  },
+  "trait:914": {
+   "name": "Boshafter Talisman",
+   "icon": "https://render.guildwars2.com/file/4FDFAB1B3BFF06F6044A491B04967C5D03526B0B/1012594.png"
+  },
+  "werte:1077": {
+   "name": "Berserkerhafter",
+   "attribute": [
+    "Power",
+    "Precision",
+    "CritDamage"
+   ]
+  },
+  "werte:753": {
+   "name": "Meuchelnder",
+   "attribute": [
+    "Power",
+    "Precision",
+    "CritDamage"
+   ]
+  }
+ },
+ "texte": {
+  "kurz": "Du machst Power-Schaden mit dem Speer und deinen Geistern.",
+  "so_spielst_du": [
+   "Geh mit F1 in den Schleier und ruf mit Fertigkeit 2, 3 und 4 deine Geister.",
+   "Setz im Schleier Fertigkeit 5 ein, dann greifen alle Geister auf einmal an.",
+   "Nutz außerhalb am Speer Fertigkeit 2, 3, 4 und 5.",
+   "Setz Splitterwaffe und Alptraumwaffe ein, sobald sie bereit sind.",
+   "Die genaue Reihenfolge siehst du im Video."
+  ],
+  "ueben": "Spiel die Abfolge aus dem Video am Golem erst langsam nach. Vergleich danach deinen DPS mit dem letzten Mal."
+ },
+ "links": {
+  "rotation": "https://www.youtube.com/watch?v=KCXzb0drTPQ",
+  "weitere": [
+   "https://en.gw2skills.net/editor/?PSgEEiWWA7lFzuYj4IdVOfB-DyQYhI68fHKwZEhQtCRlM/QEExY8bSzSEnRAA-e"
+  ]
+ },
+ "quelle": {
+  "art": "video",
+  "ersteller": "MrMystic",
+  "url": "https://www.youtube.com/watch?v=KCXzb0drTPQ",
+  "abgerufen": "2026-12-23",
+  "stand_quelle": "Video vom 2025-12-15, Build-Link der Videobeschreibung",
+  "lizenz": null
+ },
+ "balance_stand": "2025-12-09",
+ "pruefung": {
+  "datum": "2026-12-23",
+  "status": "quelle_alt",
+  "faktencheck": "faktencheck-builds-li.md#necromancer-ritualist-spear"
+ },
+ "richtwert": null
+}

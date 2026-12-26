@@ -1,0 +1,4539 @@
+{
+ "stand": 10,
+ "slug": "twin-largos",
+ "trigger_ids": [
+  21105,
+  21089
+ ],
+ "nr": 2,
+ "sicherheit": "entwurf",
+ "pruefung": {
+  "mess": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "sicht": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "fakten": {
+   "datum": "2026-12-14",
+   "beleg": "eigene Auswertung"
+  }
+ },
+ "einleitung": "Ihr kämpft gegen die Largos-Zwillinge auf Plattformen über dem Wasser. Erst nehmt ihr sie nacheinander, dann teilt ihr euch auf. Beide sollen fast gleichzeitig sterben.",
+ "spielbuild": {
+  "build": 207318,
+  "datum": "2026-09-25",
+  "quelle": "L1",
+  "hinweis": "Positionen aus 6 eigenen Normal-Logs der Spielstände 199694 bis 207318; das ist der neueste."
+ },
+ "quellen": {
+  "Q1": {
+   "titel": "Elite Insights: TwinLargos.cs",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidWings/W6/Bosses/TwinLargos.cs",
+   "abruf": "2026-12-12"
+  },
+  "Q2": {
+   "titel": "Snow Crows: Twin Largos",
+   "url": "https://snowcrows.com/guides/raids/mythwright-gambit/twin-largos",
+   "datum": "2023-07-08",
+   "abruf": "2026-12-12"
+  },
+  "Q3": {
+   "titel": "GuildJen: Mythwright Gambit (Wing 6) Raid Guide",
+   "url": "https://guildjen.com/mythwright-gambit-wing-6-raid-guide/",
+   "datum": "2025-08-24",
+   "abruf": "2026-12-13"
+  },
+  "Q4": {
+   "titel": "Hardstuck: Twin Largos",
+   "url": "https://hardstuck.gg/gw2/guides/w6-mythwright-gambit/twin-largos/",
+   "abruf": "2026-12-12"
+  },
+  "Q5": {
+   "titel": "Guild Wars 2 Wiki: Twin Largos",
+   "url": "https://wiki.guildwars2.com/wiki/Twin_Largos",
+   "abruf": "2026-12-12"
+  },
+  "Q6": {
+   "titel": "MetaBattle: Raid Wing 6",
+   "url": "https://metabattle.com/wiki/Guide:Raid_Wing_6_-_Mythwright_Gambit",
+   "datum": "2024-01-09",
+   "abruf": "2026-12-13"
+  },
+  "Q7": {
+   "titel": "Elite Insights: Kartenbild Twin Largos (Plattformen)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/ParserHelpers/Images/LogImages.cs",
+   "abruf": "2026-12-12"
+  },
+  "Q8": {
+   "titel": "Video Snow Crows: Twin Largos CM 2:46 (Beschreibung)",
+   "url": "https://www.youtube.com/watch?v=WZwaA1CLYFU",
+   "datum": "2026-09-07",
+   "abruf": "2026-12-13"
+  },
+  "L1": {
+   "titel": "NORMAL: 6 eigene Logs, je Abschnitt",
+   "log": "guide-messung/twin-largos.json",
+   "modus": "normal",
+   "abruf": "2026-12-17"
+  },
+  "L3": {
+   "titel": "CM: 3 eigene Logs, je Abschnitt",
+   "log": "guide-messung/twin-largos.json",
+   "modus": "cm",
+   "abruf": "2026-12-13"
+  },
+  "L2": {
+   "titel": "Top-Log CM (2:46), nach Top-Gruppen gemessen",
+   "log": "dps.report (Log ohne Link)",
+   "modus": "cm",
+   "datum": "2026-08-13",
+   "abruf": "2026-12-13"
+  },
+  "Q9": {
+   "titel": "Guild Wars 2 Wiki: Kenut",
+   "url": "https://wiki.guildwars2.com/wiki/Kenut",
+   "abruf": "2026-12-18"
+  },
+  "Q10": {
+   "titel": "Guild Wars 2 Wiki (deutsch): Trotzleiste",
+   "url": "https://wiki-de.guildwars2.com/wiki/Trotzleiste",
+   "abruf": "2026-12-18"
+  },
+  "L4": {
+   "titel": "Messung Szenen: 2 Replays und 10 eigene Logs",
+   "log": "guide-messung/twin-largos-szenen.json",
+   "modus": "normal",
+   "abruf": "2026-12-20"
+  }
+ },
+ "begriffe": [
+  {
+   "wort": "Plattform",
+   "erklaerung": "Eine der sechs sechseckigen Inseln im Wasser. Jede versinkt zwei Minuten, nachdem der Kampf auf ihr beginnt."
+  },
+  {
+   "wort": "Fontäne",
+   "erklaerung": "Wasserstrahl im Wasser zwischen den Plattformen. Spring hinein, er wirft dich hoch, dann gleitest du zurück."
+  },
+  {
+   "wort": "Zähigkeit",
+   "erklaerung": "Ein Rüstungswert. Die Largos greifen den Spieler mit der höchsten Zähigkeit an; darum trägt der Tank mehr davon."
+  },
+  {
+   "wort": "Wasserfläche",
+   "erklaerung": "Weiße, wachsende Pfütze, die unter einem markierten Spieler entsteht und lange liegen bleibt."
+  },
+  {
+   "wort": "Ansturm",
+   "erklaerung": "Nikare rennt in gerader Linie los; eine Markierung am Boden zeigt vorher seinen Weg. Im Spiel: Vapor Rush (deutsch Dunstansturm)."
+  },
+  {
+   "wort": "Welle",
+   "erklaerung": "Blauer Ring, der von Kenut nach außen läuft. Spring darüber, sonst wirst du weggestoßen."
+  },
+  {
+   "wort": "Dreiecke",
+   "erklaerung": "Kenuts Angriff in zwei Wellen: erst Kreise in drei Richtungen, dann in den Lücken dazwischen. Ganz nah an Kenut trifft es dich nicht. Sonst geh nach der ersten Welle dorthin, wo sie einschlug."
+  },
+  {
+   "wort": "Langsamkeit",
+   "erklaerung": "Ein Zustand, der dich langsamer angreifen lässt. Heiler entfernen ihn."
+  },
+  {
+   "wort": "Stability",
+   "erklaerung": "Ein Boon (im deutschen Spiel: Stabilität), der vor Wegstoßen und Umwerfen schützt, zum Beispiel vor Kenuts Welle."
+  },
+  {
+   "wort": "Boon",
+   "erklaerung": "Eine Verstärkung. Kenut stiehlt sie dem entferntesten Spieler und hat dann selbst welche."
+  },
+  {
+   "wort": "Barriere",
+   "erklaerung": "Nur im CM: ein Schild auf dem Largos. Solange er steht, wächst der gelbe Kreis über die Plattform."
+  },
+  {
+   "wort": "Waterlogged",
+   "erklaerung": "Stacks durch Wasser: im Wasser, in den Wasserflächen und durch Wasserangriffe. Bei zehn Stacks stirbst du. Spring darum schnell über eine Fontäne zurück."
+  },
+  {
+   "wort": "CC",
+   "erklaerung": "Kontrollfähigkeiten wie Betäuben, Umwerfen oder Wegstoßen. Sie leeren die Breakbar, bis sie bricht."
+  },
+  {
+   "wort": "Blasen-Kreis",
+   "erklaerung": "Kleiner oranger Kreis, den Nikare unter jeden Spieler legt. Wer beim Platzen darin steht, schwebt gefangen in einer Blase. Geh heraus oder weich aus."
+  },
+  {
+   "wort": "Nikare",
+   "erklaerung": "Einer der beiden Largos-Zwillinge. Er startet auf der unteren Plattform."
+  },
+  {
+   "wort": "Kenut",
+   "erklaerung": "Eine der beiden Largos-Zwillinge, Nikares Schwester. Sie startet auf der mittleren Plattform."
+  },
+  {
+   "wort": "Nikare-Gruppe",
+   "erklaerung": "Die Spieler, die Nikare bekämpfen."
+  },
+  {
+   "wort": "Kenut-Gruppe",
+   "erklaerung": "Die Spieler, die Kenut bekämpfen."
+  }
+ ],
+ "arena": {
+  "gelaende": {
+   "art": "prozedural",
+   "stil": "wasser",
+   "umgebung": "wasser",
+   "umgebung_legende": "Wasser"
+  },
+  "rechteck": [
+   10650,
+   -4150,
+   18300,
+   6200
+  ],
+  "drehung": 0,
+  "r": 5100,
+  "r_quelle": "Q7",
+  "legende": "Norden ist oben, ihr landet unten auf der ersten Plattform. Sechs Plattformen über dem Wasser in Y-Form. Wasser gibt Stapel, bei zehn stirbst du; Fontänen werfen dich zurück.",
+  "formen": [
+   {
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": 15202,
+      "y": -3236
+     },
+     {
+      "x": 14822,
+      "y": -2578
+     },
+     {
+      "x": 14062,
+      "y": -2578
+     },
+     {
+      "x": 13682,
+      "y": -3236
+     },
+     {
+      "x": 14062,
+      "y": -3894
+     },
+     {
+      "x": 14822,
+      "y": -3894
+     }
+    ],
+    "ebene": "boden",
+    "rand": "kante",
+    "quelle": "Q7",
+    "material": "stein",
+    "rand_material": "gold",
+    "muster": "blatt",
+    "farbe": "braun",
+    "legende": "Plattform",
+    "zustaende": [
+     {
+      "t": 0,
+      "art": "sinkt",
+      "beleg": {
+       "quelle": "Q5",
+       "satz": "Die Plattform sinkt innerhalb von zwei Minuten."
+      },
+      "dauer": 120000
+     }
+    ]
+   },
+   {
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": 15202,
+      "y": 27
+     },
+     {
+      "x": 14822,
+      "y": 685
+     },
+     {
+      "x": 14062,
+      "y": 685
+     },
+     {
+      "x": 13682,
+      "y": 27
+     },
+     {
+      "x": 14062,
+      "y": -631
+     },
+     {
+      "x": 14822,
+      "y": -631
+     }
+    ],
+    "ebene": "boden",
+    "rand": "kante",
+    "quelle": "Q7",
+    "material": "stein",
+    "rand_material": "gold",
+    "muster": "blatt",
+    "farbe": "braun",
+    "legende": "Plattform",
+    "zustaende": [
+     {
+      "t": 47773,
+      "art": "sinkt",
+      "dauer": 120000
+     }
+    ]
+   },
+   {
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": 12371,
+      "y": 1576
+     },
+     {
+      "x": 11991,
+      "y": 2234
+     },
+     {
+      "x": 11231,
+      "y": 2234
+     },
+     {
+      "x": 10851,
+      "y": 1576
+     },
+     {
+      "x": 11231,
+      "y": 918
+     },
+     {
+      "x": 11991,
+      "y": 918
+     }
+    ],
+    "ebene": "boden",
+    "rand": "kante",
+    "quelle": "Q7",
+    "material": "stein",
+    "rand_material": "gold",
+    "muster": "blatt",
+    "farbe": "braun",
+    "legende": "Plattform",
+    "zustaende": [
+     {
+      "t": 94963,
+      "art": "sinkt",
+      "dauer": 120000
+     }
+    ]
+   },
+   {
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": 18082,
+      "y": 1587
+     },
+     {
+      "x": 17702,
+      "y": 2245
+     },
+     {
+      "x": 16942,
+      "y": 2245
+     },
+     {
+      "x": 16562,
+      "y": 1587
+     },
+     {
+      "x": 16942,
+      "y": 929
+     },
+     {
+      "x": 17702,
+      "y": 929
+     }
+    ],
+    "ebene": "boden",
+    "rand": "kante",
+    "quelle": "Q7",
+    "material": "stein",
+    "rand_material": "gold",
+    "muster": "blatt",
+    "farbe": "braun",
+    "legende": "Plattform",
+    "zustaende": [
+     {
+      "t": 94963,
+      "art": "sinkt",
+      "dauer": 120000
+     }
+    ]
+   },
+   {
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": 12371,
+      "y": 4936
+     },
+     {
+      "x": 11991,
+      "y": 5594
+     },
+     {
+      "x": 11231,
+      "y": 5594
+     },
+     {
+      "x": 10851,
+      "y": 4936
+     },
+     {
+      "x": 11231,
+      "y": 4278
+     },
+     {
+      "x": 11991,
+      "y": 4278
+     }
+    ],
+    "ebene": "boden",
+    "rand": "kante",
+    "quelle": "Q7",
+    "material": "stein",
+    "rand_material": "gold",
+    "muster": "blatt",
+    "farbe": "braun",
+    "legende": "Plattform",
+    "zustaende": [
+     {
+      "t": 149765,
+      "art": "sinkt",
+      "dauer": 120000
+     }
+    ]
+   },
+   {
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": 18082,
+      "y": 4947
+     },
+     {
+      "x": 17702,
+      "y": 5605
+     },
+     {
+      "x": 16942,
+      "y": 5605
+     },
+     {
+      "x": 16562,
+      "y": 4947
+     },
+     {
+      "x": 16942,
+      "y": 4289
+     },
+     {
+      "x": 17702,
+      "y": 4289
+     }
+    ],
+    "ebene": "boden",
+    "rand": "kante",
+    "quelle": "Q7",
+    "material": "stein",
+    "rand_material": "gold",
+    "muster": "blatt",
+    "farbe": "braun",
+    "legende": "Plattform",
+    "zustaende": [
+     {
+      "t": 148047,
+      "art": "sinkt",
+      "dauer": 120000
+     }
+    ]
+   },
+   {
+    "art": "kreis",
+    "mitte": "fontaene_ab",
+    "r": 100,
+    "ebene": "boden",
+    "material": "wasser",
+    "legende": "Fontäne",
+    "quelle": "L4"
+   },
+   {
+    "art": "kreis",
+    "mitte": "fontaene_w",
+    "r": 100,
+    "ebene": "boden",
+    "material": "wasser",
+    "legende": "Fontäne",
+    "quelle": "L4"
+   },
+   {
+    "art": "kreis",
+    "mitte": "fontaene_o",
+    "r": 100,
+    "ebene": "boden",
+    "material": "wasser",
+    "legende": "Fontäne",
+    "quelle": "geschaetzt"
+   }
+  ],
+  "orte": {
+   "mitte": {
+    "x": 14442,
+    "y": 27,
+    "quelle": "Q7"
+   },
+   "wechsel": {
+    "x": 14442,
+    "y": 500,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "nikare_a": {
+    "x": 14432,
+    "y": -2880,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 75 %/boss/Nikare"
+   },
+   "gruppe_a": {
+    "x": 14436,
+    "y": -3400,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 75 %/gruppe"
+   },
+   "tank_a": {
+    "x": 14442,
+    "y": -2420,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 75 %/rollen/tank"
+   },
+   "pfuetze_a": {
+    "x": 14950,
+    "y": -3580,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "fontaene": {
+    "x": 14353,
+    "y": -1603,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "kenut_b": {
+    "x": 14442,
+    "y": 52,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Pause nach 50 %/boss/Kenut"
+   },
+   "gruppe_b": {
+    "x": 14432,
+    "y": -400,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Pause nach 50 %/gruppe"
+   },
+   "tank_b": {
+    "x": 14442,
+    "y": 500,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Pause nach 50 %/rollen/tank"
+   },
+   "nikare_c": {
+    "x": 11570,
+    "y": 1576,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 50 bis 25 %/boss/Nikare"
+   },
+   "kenut_c": {
+    "x": 17322,
+    "y": 1596,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 50 bis 25 %/boss/Kenut"
+   },
+   "tank_c": {
+    "x": 17328,
+    "y": 1900,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 50 bis 25 %/rollen/tank"
+   },
+   "tank_nc": {
+    "x": 11570,
+    "y": 1900,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "gruppe_nc": {
+    "x": 11350,
+    "y": 1900,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "gruppe_kc": {
+    "x": 17322,
+    "y": 1250,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "pfuetze_c": {
+    "x": 12000,
+    "y": 2050,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "nikare_d": {
+    "x": 11603,
+    "y": 4936,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 25 bis 0 %/boss/Nikare"
+   },
+   "kenut_d": {
+    "x": 17322,
+    "y": 4947,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 25 bis 0 %/boss/Kenut"
+   },
+   "tank_d": {
+    "x": 17300,
+    "y": 5250,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 25 bis 0 %/rollen/tank"
+   },
+   "gruppe_d": {
+    "x": 11913,
+    "y": 4650,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 25 bis 0 %/gruppe",
+    "beispiel": true
+   },
+   "tank_nd": {
+    "x": 11611,
+    "y": 5250,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "pfuetze_d": {
+    "x": 12050,
+    "y": 5400,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "gruppe_kd": {
+    "x": 17322,
+    "y": 4620,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "nikare_a_cm": {
+    "x": 14442,
+    "y": -2880,
+    "quelle": "L3",
+    "messung": "cm/eigen/phasen/Leben 100 bis 75 %/boss/Nikare"
+   },
+   "gruppe_a_cm": {
+    "x": 14448,
+    "y": -3450,
+    "quelle": "L3",
+    "messung": "cm/eigen/phasen/Leben 100 bis 75 %/gruppe"
+   },
+   "tank_a_cm": {
+    "x": 14442,
+    "y": -2420,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "kenut_b_cm": {
+    "x": 14444,
+    "y": 52,
+    "quelle": "L3",
+    "messung": "cm/eigen/phasen/Pause nach 50 %/boss/Kenut"
+   },
+   "gruppe_b_cm": {
+    "x": 14437,
+    "y": -400,
+    "quelle": "L3",
+    "messung": "cm/eigen/phasen/Pause nach 50 %/gruppe"
+   },
+   "tank_b_cm": {
+    "x": 14442,
+    "y": 500,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "nikare_c_cm": {
+    "x": 11594,
+    "y": 1486,
+    "quelle": "L3",
+    "messung": "cm/eigen/phasen/Leben 50 bis 25 %/boss/Nikare"
+   },
+   "kenut_c_cm": {
+    "x": 17322,
+    "y": 1646,
+    "quelle": "L3",
+    "messung": "cm/eigen/phasen/Leben 50 bis 25 %/boss/Kenut"
+   },
+   "tank_c_cm": {
+    "x": 17328,
+    "y": 1950,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "nikare_d_cm": {
+    "x": 11611,
+    "y": 4936,
+    "quelle": "L3",
+    "messung": "cm/eigen/phasen/Leben 25 bis 0 %/boss/Nikare"
+   },
+   "kenut_d_cm": {
+    "x": 17325,
+    "y": 4947,
+    "quelle": "L3",
+    "messung": "cm/eigen/phasen/Leben 25 bis 0 %/boss/Kenut"
+   },
+   "tank_d_cm": {
+    "x": 17300,
+    "y": 5250,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "gruppe_d_cm": {
+    "x": 11913,
+    "y": 4650,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "landung": {
+    "x": 14444,
+    "y": -3832,
+    "quelle": "L1",
+    "messung": "normal/alle/start"
+   },
+   "pf_du_1": {
+    "x": 14414,
+    "y": -3202,
+    "quelle": "L4",
+    "messung": "pfuetzen/orte/pf_du_1"
+   },
+   "pf_du_2": {
+    "x": 14390,
+    "y": -3210,
+    "quelle": "L4",
+    "messung": "pfuetzen/orte/pf_du_2"
+   },
+   "pf_du_3": {
+    "x": 14387,
+    "y": -3211,
+    "quelle": "L4",
+    "messung": "pfuetzen/orte/pf_du_3"
+   },
+   "pf_du_4": {
+    "x": 14379,
+    "y": -2908,
+    "quelle": "L4",
+    "messung": "pfuetzen/orte/pf_du_4"
+   },
+   "pf_du_5": {
+    "x": 14169,
+    "y": -2783,
+    "quelle": "L4",
+    "messung": "pfuetzen/orte/pf_du_5"
+   },
+   "pf_du_6": {
+    "x": 13961,
+    "y": -2790,
+    "quelle": "L4",
+    "messung": "pfuetzen/orte/pf_du_6"
+   },
+   "pf_du_7": {
+    "x": 13955,
+    "y": -2794,
+    "quelle": "L4",
+    "messung": "pfuetzen/orte/pf_du_7"
+   },
+   "pf_du_8": {
+    "x": 14019,
+    "y": -2884,
+    "quelle": "L4",
+    "messung": "pfuetzen/orte/pf_du_8"
+   },
+   "pf_du_9": {
+    "x": 14143,
+    "y": -3150,
+    "quelle": "L4",
+    "messung": "pfuetzen/orte/pf_du_9"
+   },
+   "pf_alt": {
+    "x": 13925,
+    "y": -3276,
+    "quelle": "L4",
+    "messung": "pfuetzen/orte/pf_alt"
+   },
+   "pf_neu": {
+    "x": 13955,
+    "y": -2794,
+    "quelle": "L4",
+    "messung": "pfuetzen/orte/pf_neu"
+   },
+   "pf_nikare_1": {
+    "x": 14344,
+    "y": -3283,
+    "quelle": "L4",
+    "messung": "pfuetzen/orte/pf_nikare_1"
+   },
+   "pf_nikare_m": {
+    "x": 14134,
+    "y": -3272,
+    "quelle": "L4",
+    "messung": "pfuetzen/orte/pf_nikare_m"
+   },
+   "pf_nikare_2": {
+    "x": 13813,
+    "y": -3253,
+    "quelle": "L4",
+    "messung": "pfuetzen/orte/pf_nikare_2"
+   },
+   "pf_gruppe_1": {
+    "x": 14399,
+    "y": -3281,
+    "quelle": "L4",
+    "messung": "pfuetzen/orte/pf_gruppe_1"
+   },
+   "pf_gruppe_2": {
+    "x": 14182,
+    "y": -3248,
+    "quelle": "L4",
+    "messung": "pfuetzen/orte/pf_gruppe_2"
+   },
+   "pf_tank": {
+    "x": 14335,
+    "y": -3169,
+    "quelle": "L4",
+    "messung": "pfuetzen/orte/pf_tank"
+   },
+   "pf_tank_2": {
+    "x": 14132,
+    "y": -3070,
+    "quelle": "L4",
+    "messung": "pfuetzen/orte/pf_tank_2"
+   },
+   "bl_du_1": {
+    "x": 14454,
+    "y": -3284,
+    "quelle": "L4",
+    "messung": "blasen_ansturm/orte/bl_du_1"
+   },
+   "bl_du_2": {
+    "x": 14454,
+    "y": -3283,
+    "quelle": "L4",
+    "messung": "blasen_ansturm/orte/bl_du_2"
+   },
+   "bl_du_3": {
+    "x": 14460,
+    "y": -3278,
+    "quelle": "L4",
+    "messung": "blasen_ansturm/orte/bl_du_3"
+   },
+   "bl_du_4": {
+    "x": 14696,
+    "y": -3401,
+    "quelle": "L4",
+    "messung": "blasen_ansturm/orte/bl_du_4"
+   },
+   "bl_du_5": {
+    "x": 14718,
+    "y": -3352,
+    "quelle": "L4",
+    "messung": "blasen_ansturm/orte/bl_du_5"
+   },
+   "bl_du_6": {
+    "x": 14684,
+    "y": -3224,
+    "quelle": "L4",
+    "messung": "blasen_ansturm/orte/bl_du_6"
+   },
+   "bl_du_7": {
+    "x": 14677,
+    "y": -3221,
+    "quelle": "L4",
+    "messung": "blasen_ansturm/orte/bl_du_7"
+   },
+   "bl_du_8": {
+    "x": 14524,
+    "y": -3226,
+    "quelle": "L4",
+    "messung": "blasen_ansturm/orte/bl_du_8"
+   },
+   "bl_spieler_a": {
+    "x": 14477,
+    "y": -3289,
+    "quelle": "L4",
+    "messung": "blasen_ansturm/orte/bl_spieler_a"
+   },
+   "bl_spieler_b": {
+    "x": 14390,
+    "y": -3353,
+    "quelle": "L4",
+    "messung": "blasen_ansturm/orte/bl_spieler_b"
+   },
+   "bl_s2_1": {
+    "x": 14550,
+    "y": -3254,
+    "quelle": "L4",
+    "messung": "blasen_ansturm/orte/bl_s2_1"
+   },
+   "bl_s2_2": {
+    "x": 14660,
+    "y": -3137,
+    "quelle": "L4",
+    "messung": "blasen_ansturm/orte/bl_s2_2"
+   },
+   "bl_s3_1": {
+    "x": 14471,
+    "y": -3365,
+    "quelle": "L4",
+    "messung": "blasen_ansturm/orte/bl_s3_1"
+   },
+   "bl_s3_2": {
+    "x": 14595,
+    "y": -3435,
+    "quelle": "L4",
+    "messung": "blasen_ansturm/orte/bl_s3_2"
+   },
+   "bl_s5_1": {
+    "x": 14408,
+    "y": -3371,
+    "quelle": "L4",
+    "messung": "blasen_ansturm/orte/bl_s5_1"
+   },
+   "bl_s5_2": {
+    "x": 14293,
+    "y": -3360,
+    "quelle": "L4",
+    "messung": "blasen_ansturm/orte/bl_s5_2"
+   },
+   "bl_s8_1": {
+    "x": 14518,
+    "y": -3181,
+    "quelle": "L4",
+    "messung": "blasen_ansturm/orte/bl_s8_1"
+   },
+   "bl_s8_2": {
+    "x": 14380,
+    "y": -3095,
+    "quelle": "L4",
+    "messung": "blasen_ansturm/orte/bl_s8_2"
+   },
+   "ansturm_0": {
+    "x": 14442,
+    "y": -3236,
+    "quelle": "L4",
+    "messung": "blasen_ansturm/orte/ansturm_0"
+   },
+   "ansturm_1": {
+    "x": 14979,
+    "y": -3595,
+    "quelle": "L4",
+    "messung": "blasen_ansturm/orte/ansturm_1"
+   },
+   "ansturm_2": {
+    "x": 14285,
+    "y": -3271,
+    "quelle": "L4",
+    "messung": "blasen_ansturm/orte/ansturm_2"
+   },
+   "ansturm_3": {
+    "x": 15008,
+    "y": -3525,
+    "quelle": "L4",
+    "messung": "blasen_ansturm/orte/ansturm_3"
+   },
+   "we_kenut": {
+    "x": 14261,
+    "y": 161,
+    "quelle": "L4",
+    "messung": "welle/orte/we_kenut"
+   },
+   "we_du_1": {
+    "x": 14368,
+    "y": 79,
+    "quelle": "L4",
+    "messung": "welle/orte/we_du_1"
+   },
+   "we_du_2": {
+    "x": 14330,
+    "y": 120,
+    "quelle": "L4",
+    "messung": "welle/orte/we_du_2"
+   },
+   "we_gruppe": {
+    "x": 14316,
+    "y": 196,
+    "quelle": "L4",
+    "messung": "welle/orte/we_gruppe"
+   },
+   "we_tank": {
+    "x": 14387,
+    "y": 234,
+    "quelle": "L4",
+    "messung": "welle/orte/we_tank"
+   },
+   "wn_du_1": {
+    "x": 14198,
+    "y": -53,
+    "quelle": "L4",
+    "messung": "wechsel/orte/wn_du_1"
+   },
+   "wn_du_2": {
+    "x": 14124,
+    "y": 66,
+    "quelle": "L4",
+    "messung": "wechsel/orte/wn_du_2"
+   },
+   "wn_du_absprung": {
+    "x": 13973,
+    "y": 274,
+    "quelle": "L4",
+    "messung": "wechsel/orte/wn_du_absprung"
+   },
+   "wn_du_landung": {
+    "x": 11981,
+    "y": 1409,
+    "quelle": "L4",
+    "messung": "wechsel/orte/wn_du_landung"
+   },
+   "wn_du_ende": {
+    "x": 11633,
+    "y": 1532,
+    "quelle": "L4",
+    "messung": "wechsel/orte/wn_du_ende"
+   },
+   "wk_du_1": {
+    "x": 14139,
+    "y": -109,
+    "quelle": "L4",
+    "messung": "wechsel/orte/wk_du_1"
+   },
+   "wk_du_2": {
+    "x": 14138,
+    "y": -80,
+    "quelle": "L4",
+    "messung": "wechsel/orte/wk_du_2"
+   },
+   "wk_du_absprung": {
+    "x": 14938,
+    "y": 423,
+    "quelle": "L4",
+    "messung": "wechsel/orte/wk_du_absprung"
+   },
+   "wk_du_landung": {
+    "x": 17015,
+    "y": 1439,
+    "quelle": "L4",
+    "messung": "wechsel/orte/wk_du_landung"
+   },
+   "wk_du_ende": {
+    "x": 17383,
+    "y": 1618,
+    "quelle": "L4",
+    "messung": "wechsel/orte/wk_du_ende"
+   },
+   "wn_gruppe_1": {
+    "x": 14355,
+    "y": -130,
+    "quelle": "L4",
+    "messung": "wechsel/orte/wn_gruppe_1"
+   },
+   "wn_gruppe_2": {
+    "x": 14279,
+    "y": -46,
+    "quelle": "L4",
+    "messung": "wechsel/orte/wn_gruppe_2"
+   },
+   "wn_gruppe_absprung": {
+    "x": 14006,
+    "y": 379,
+    "quelle": "L4",
+    "messung": "wechsel/orte/wn_gruppe_absprung"
+   },
+   "wn_gruppe_landung": {
+    "x": 11946,
+    "y": 1507,
+    "quelle": "L4",
+    "messung": "wechsel/orte/wn_gruppe_landung"
+   },
+   "wn_gruppe_ende": {
+    "x": 11566,
+    "y": 1507,
+    "quelle": "L4",
+    "messung": "wechsel/orte/wn_gruppe_ende"
+   },
+   "wk_gruppe_1": {
+    "x": 14349,
+    "y": -116,
+    "quelle": "L4",
+    "messung": "wechsel/orte/wk_gruppe_1"
+   },
+   "wk_gruppe_2": {
+    "x": 14349,
+    "y": -118,
+    "quelle": "L4",
+    "messung": "wechsel/orte/wk_gruppe_2"
+   },
+   "wk_gruppe_absprung": {
+    "x": 14982,
+    "y": 329,
+    "quelle": "L4",
+    "messung": "wechsel/orte/wk_gruppe_absprung"
+   },
+   "wk_gruppe_landung": {
+    "x": 16928,
+    "y": 1391,
+    "quelle": "L4",
+    "messung": "wechsel/orte/wk_gruppe_landung"
+   },
+   "wk_gruppe_ende": {
+    "x": 17349,
+    "y": 1601,
+    "quelle": "L4",
+    "messung": "wechsel/orte/wk_gruppe_ende"
+   },
+   "w_kenut_b": {
+    "x": 14213,
+    "y": -161,
+    "quelle": "L4",
+    "messung": "wechsel/orte/w_kenut_b"
+   },
+   "w_kenut_o": {
+    "x": 17322,
+    "y": 1587,
+    "quelle": "L4",
+    "messung": "wechsel/orte/w_kenut_o"
+   },
+   "w_nikare_w": {
+    "x": 11611,
+    "y": 1576,
+    "quelle": "L4",
+    "messung": "wechsel/orte/w_nikare_w"
+   },
+   "lz_nikare_1": {
+    "x": 11632,
+    "y": 1263,
+    "quelle": "L4",
+    "messung": "leiste/orte/lz_nikare_1"
+   },
+   "lz_nikare_2": {
+    "x": 11636,
+    "y": 1458,
+    "quelle": "L4",
+    "messung": "leiste/orte/lz_nikare_2"
+   },
+   "lz_nikare_3": {
+    "x": 11611,
+    "y": 1576,
+    "quelle": "L4",
+    "messung": "leiste/orte/lz_nikare_3"
+   },
+   "lz_du_1": {
+    "x": 11766,
+    "y": 1201,
+    "quelle": "L4",
+    "messung": "leiste/orte/lz_du_1"
+   },
+   "lz_du_2": {
+    "x": 11959,
+    "y": 1361,
+    "quelle": "L4",
+    "messung": "leiste/orte/lz_du_2"
+   },
+   "lz_du_3": {
+    "x": 11705,
+    "y": 1563,
+    "quelle": "L4",
+    "messung": "leiste/orte/lz_du_3"
+   },
+   "lz_du_4": {
+    "x": 11752,
+    "y": 1643,
+    "quelle": "L4",
+    "messung": "leiste/orte/lz_du_4"
+   },
+   "lz_gruppe_1": {
+    "x": 11485,
+    "y": 1206,
+    "quelle": "L4",
+    "messung": "leiste/orte/lz_gruppe_1"
+   },
+   "lz_gruppe_2": {
+    "x": 11575,
+    "y": 1478,
+    "quelle": "L4",
+    "messung": "leiste/orte/lz_gruppe_2"
+   },
+   "fontaene_ab": {
+    "x": 14353,
+    "y": -1603,
+    "quelle": "L4",
+    "messung": "fontaenen/orte/fontaene_a_b"
+   },
+   "fontaene_w": {
+    "x": 13106,
+    "y": 902,
+    "quelle": "L4",
+    "messung": "fontaenen/orte/fontaene_west_b"
+   },
+   "fontaene_o": {
+    "x": 15782,
+    "y": 902,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   }
+  },
+  "orientierung": {
+   "merkpunkte": [
+    {
+     "ort": "landung",
+     "text": "Hier landet ihr",
+     "quelle": "L1"
+    },
+    {
+     "ort": "nikare_d",
+     "text": "Nikare ab 25 %",
+     "quelle": "L1"
+    },
+    {
+     "ort": "kenut_d",
+     "text": "Kenut ab 25 %",
+     "quelle": "L1"
+    }
+   ]
+  }
+ },
+ "rollen": [
+  {
+   "id": "dps",
+   "name": "DPS",
+   "kurz": "Mach Schaden."
+  },
+  {
+   "id": "tank",
+   "name": "Tank",
+   "kurz": "Halt einen Zwilling."
+  },
+  {
+   "id": "heiler",
+   "name": "Heiler",
+   "kurz": "Halt die Gruppe am Leben."
+  },
+  {
+   "id": "nikare",
+   "name": "Nikare-Gruppe",
+   "kurz": "Nimm Fernkampf, geh beim Aufteilen links zu Nikare.",
+   "ueber": "dps"
+  },
+  {
+   "id": "kenut",
+   "name": "Kenut-Gruppe",
+   "kurz": "Nimm Nahkampf, geh beim Aufteilen rechts zu Kenut.",
+   "ueber": "dps"
+  }
+ ],
+ "modi": {
+  "normal": {
+   "enrage_s": "unbekannt",
+   "quelle": "Q5"
+  },
+  "cm": {
+   "enrage_s": "unbekannt",
+   "quelle": "Q5",
+   "unterschiede": [
+    "Bei 80, 60, 40 und 20 % füllt ein gelber Kreis die Plattform. Spring in eine Fontäne."
+   ]
+  }
+ },
+ "sonderaufgaben": "Teil die Gruppe in zwei Hälften, je mit Tank und Heiler.",
+ "mechaniken": [
+  {
+   "id": "nikare",
+   "form": "boss",
+   "text": {
+    "name": "Nikare",
+    "was": "Der erste Zwilling. Er stürmt, markiert Spieler und legt Blasen-Kreise."
+   },
+   "art": "wissen",
+   "info": "Nikare stürmt dreimal, markiert Spieler und legt Blasen-Kreise unter alle.",
+   "tun": "Steh hinter Nikare, weich seinem Ansturm aus."
+  },
+  {
+   "id": "kenut",
+   "form": "boss",
+   "text": {
+    "name": "Kenut",
+    "was": "Nikares Schwester. Sie tarnt sich, stiehlt Boons und schickt Wellen."
+   },
+   "art": "wissen",
+   "info": "Kenut tarnt sich, stiehlt Boons und schickt Wellen.",
+   "tun": "Steh hinter Kenut, spring über ihre Wellen."
+  },
+  {
+   "id": "domain",
+   "form": "kreis",
+   "r": 800,
+   "farbe": "gelb",
+   "quelle": "Q1",
+   "text": {
+    "name": "Aquatic Domain",
+    "was": "Ein wachsender gelber Kreis füllt die Plattform. Wer darin bleibt, stirbt.",
+    "ausweichen": "Spring in eine Fontäne, gleite zurück, wenn der gelbe Kreis weg ist."
+   },
+   "art": "sicher",
+   "info": "Ein gelber Kreis wächst über die ganze Plattform.",
+   "tun": "Spring in eine Fontäne, gleite danach zurück.",
+   "verhalten": {
+    "art": "waechst",
+    "beleg": "Der gelbe Kreis wächst um den Largos, bis er 800 erreicht und die Plattform füllt.",
+    "quelle": "Q1"
+   },
+   "nur_cm": true
+  },
+  {
+   "ei_name": "Poison",
+   "form": "kreis",
+   "r": 100,
+   "farbe": "orange",
+   "quelle": "Q1",
+   "art": "raus",
+   "info": "Markierte lassen nach 5 Sekunden eine Wasserfläche fallen.",
+   "tun": "Lauf zum Rand, weg von der Gruppe, und leg sie dort ab.",
+   "zeit": {
+    "erstes": 6700,
+    "takt": 13000,
+    "laedt": 5000,
+    "lebt": 5000,
+    "quelle": "L4",
+    "beleg": "Markierung bei 6,7, 19,7 und 32,7 s, danach alle 13 s. EI füllt den Kreis in 5 s (Replay qJRz)."
+   }
+  },
+  {
+   "ei_name": "Pool",
+   "form": "kreis",
+   "r": 500,
+   "farbe": "weiss",
+   "quelle": "Q1",
+   "art": "ausweichen",
+   "info": "Die Wasserfläche wächst und bleibt lange liegen.",
+   "tun": "Bleib aus den Wasserflächen heraus.",
+   "verhalten": {
+    "art": "waechst",
+    "beleg": "Die Wasserfläche liegt am Abwurfort und wächst langsam von 100 auf 500, bis sie verschwindet.",
+    "quelle": "Q1"
+   },
+   "zeit": {
+    "waechst": 78000,
+    "lebt": 83000,
+    "quelle": "L4",
+    "beleg": "EI zeichnet die Wasserfläche 83 s lang. Ihre Füllung wächst in 78 s von 100 auf 500."
+   },
+   "material": "wasser"
+  },
+  {
+   "ei_name": "Charge",
+   "form": "strahl",
+   "farbe": "rot",
+   "art": "ausweichen",
+   "info": "Nikare stürmt dreimal in gerader Linie los.",
+   "tun": "Geh aus der Bahn des Ansturms.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Ein Pfeil an Nikares Füßen zeigt die Bahn des Ansturms. Er bleibt liegen, bis Nikare losrennt.",
+    "quelle": "Q4"
+   },
+   "breite": 300,
+   "quelle": "L4"
+  },
+  {
+   "ei_name": "Float",
+   "form": "kreis",
+   "r": 100,
+   "farbe": "orange",
+   "quelle": "Q1",
+   "art": "ausweichen",
+   "info": "Der Blasen-Kreis unter dir hält dich gleich in einer Blase fest.",
+   "tun": "Geh aus dem Blasen-Kreis, bevor er auslöst.",
+   "zeit": {
+    "erstes": 4200,
+    "lebt": 2800,
+    "quelle": "L4",
+    "beleg": "Nikare beginnt den Cast bei 4,2 s (10 Logs). Die ersten Treffer kommen 2,8 s danach."
+   }
+  },
+  {
+   "ei_name": "KB/Launch",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Große Kreise schleudern dich von der Plattform.",
+   "tun": "Geh aus den Kreisen, leg deinen nicht auf einen fremden."
+  },
+  {
+   "ei_name": "Wave",
+   "form": "ring",
+   "r": 1200,
+   "farbe": "blau",
+   "quelle": "Q1",
+   "art": "ausweichen",
+   "info": "Kenuts Welle läuft als Ring nach außen.",
+   "tun": "Spring über die Welle.",
+   "verhalten": {
+    "art": "waechst",
+    "beleg": "Die Welle läuft als Ring von Kenut nach außen bis 1200. Der Startring ist schematisch.",
+    "quelle": "Q1"
+   },
+   "zeit": {
+    "waechst": 3000,
+    "lebt": 3000,
+    "quelle": "L4",
+    "beleg": "Der Ring läuft in 3 s von Kenut bis 1200 hinaus (Replay qJRz, 5 Wellen)."
+   },
+   "material": "wasser"
+  },
+  {
+   "ei_name": "Y Field",
+   "form": "keile",
+   "farbe": "tuerkis",
+   "art": "sicher",
+   "info": "Kenut schickt Kreise in drei Richtungen, dann in die Lücken.",
+   "tun": "Geh ganz nah an Kenut heran.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Dreiecke sitzen an Kenut und drehen sich dort. Die Drehung zeigt die Skizze nicht.",
+    "quelle": "Q1"
+   }
+  },
+  {
+   "ei_name": "Tornado",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Wasserhosen wandern über die Plattform und prallen am Rand ab.",
+   "tun": "Weich den Wasserhosen aus."
+  },
+  {
+   "ei_name": "Steal",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Kenut tarnt sich und stiehlt dem entferntesten Spieler Boons.",
+   "tun": "Bleib bei der Gruppe, außer du bist dafür eingeteilt."
+  },
+  {
+   "ei_name": "Debuff",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Wasser gibt dir Stacks, bei zehn Stacks stirbst du.",
+   "tun": "Meide Wasser, spring nach einem Sturz über die Fontäne zurück."
+  },
+  {
+   "ei_name": "Nik Aura",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Auf der letzten Plattform steigt dein erlittener Schaden.",
+   "tun": "Töte Nikare schnell."
+  },
+  {
+   "ei_name": "Ken Aura",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Auf der letzten Plattform steigt dein erlittener Schaden.",
+   "tun": "Töte Kenut schnell."
+  },
+  {
+   "ei_name": "Enrage",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Stirbt ein Zwilling, macht der andere doppelten Schaden.",
+   "tun": "Töte beide fast gleichzeitig."
+  },
+  {
+   "ei_name": "Wtr.Flt.Snk",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Du schwimmst im Wasser zwischen den Plattformen.",
+   "tun": "Spring über eine Fontäne zurück."
+  },
+  {
+   "ei_name": "CC.L",
+   "form": "symbol",
+   "art": "cc",
+   "info": "Ein Zwilling ist durch Barriere geschützt, bis die Breakbar bricht.",
+   "tun": "Brich die Breakbar sofort mit CC."
+  },
+  {
+   "ei_name": "CCed.L",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Die Breakbar ist gebrochen, der Zwilling nimmt wieder Schaden.",
+   "tun": "Mach weiter Schaden."
+  },
+  {
+   "id": "wechsel",
+   "form": "symbol",
+   "symbol": "brunnen",
+   "quelle": "L4",
+   "text": {
+    "name": "Plattformwechsel",
+    "was": "Bei 50 und 25 % springen alle zur nächsten Plattform."
+   },
+   "art": "aufgabe",
+   "info": "Bei 50 % springt ihr über Fontänen auf zwei neue Plattformen.",
+   "tun": "Spring mit deiner Hälfte über die Fontäne zu deinem Zwilling."
+  }
+ ],
+ "geplant_gespielt": {
+  "geplant": "Zwei Gruppen mit je einem Tank halten das Leben der Zwillinge gleich.",
+  "quelle": "Q2",
+  "punkte": [
+   {
+    "thema": "Portal statt Teilung",
+    "heute": "Im Normalmodus bleiben viele Gruppen zusammen und nutzen ein Portal.",
+    "quelle": "Q3",
+    "sicherheit": "wahrscheinlich"
+   },
+   {
+    "thema": "Teilung im CM",
+    "heute": "Im CM teilen sich Gruppen in zwei Hälften, das geht schneller.",
+    "quelle": "Q3",
+    "sicherheit": "wahrscheinlich"
+   },
+   {
+    "thema": "Ablauf im Top-Log",
+    "heute": "Nikare 0 bis 32 s, Kenut 39 bis 74 s, ab 83 s beide geteilt, Ende beider nach 165 und 166 s.",
+    "quelle": "L2",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Eure Logs",
+    "heute": "In euren Kämpfen steht die Gruppe am Ende meist bei Nikare. Der Tank bleibt bei Kenut.",
+    "quelle": "L1",
+    "sicherheit": "sicher"
+   }
+  ]
+ },
+ "cheese": [
+  {
+   "titel": "Mesmer-Portal statt Teilung",
+   "text": "Die Gruppe bleibt zusammen. Ein Mesmer stellt ein Portal beim zweiten Zwilling auf. Alle gehen zur rechten Zeit hindurch.",
+   "wer": "Gruppen mit einem sicheren Mesmer",
+   "risiko": "Steht das Portal falsch, ist die Gruppe getrennt. Am Ende macht Nikare doppelten Schaden, weil Kenut schon tot ist.",
+   "voraussetzungen": [
+    "Ein Mesmer mit Portal",
+    "Absprache über das Leben, bei dem ihr wechselt"
+   ],
+   "ausloeser": "Kenut fällt auf 25 %; der Lead sagt den Wechsel an.",
+   "abbruch": "Das Portal fehlt, sobald der Lead den Wechsel ansagt.",
+   "rueckfall": "Teilt euch wie im Standard in zwei Hälften auf die beiden Plattformen.",
+   "quelle": "Q5"
+  }
+ ],
+ "videos": [
+  {
+   "titel": "CARL guides twin largos normal mode",
+   "kanal": "CARL",
+   "datum": "2026-09-29",
+   "url": "https://www.youtube.com/watch?v=SSiukGHCsgY",
+   "art": "erklaerung",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  },
+  {
+   "titel": "CARL GUIDES Twin Largos challenge mode",
+   "kanal": "CARL",
+   "datum": "2026-09-21",
+   "url": "https://www.youtube.com/watch?v=Io-PMGeb3Gs",
+   "art": "erklaerung",
+   "modus": "cm",
+   "zeitmarke_s": 0
+  },
+  {
+   "titel": "[GW2] PUG Twin Largos CM | Ritualist POV | Feb 2026 Patch",
+   "kanal": "Luthi",
+   "datum": "2026-04-06",
+   "url": "https://www.youtube.com/watch?v=xmJ9qy-06mo",
+   "art": "pov",
+   "modus": "cm",
+   "zeitmarke_s": 0
+  }
+ ],
+ "unklar": [
+  {
+   "id": "g_zeitlimit",
+   "thema": "Zeitlimit",
+   "text": "Für den ganzen Kampf gibt es keins. Jede Plattform versinkt aber zwei Minuten nach ihrem Start, dann stirbt die Gruppe darauf.",
+   "quellen": [
+    "Q5",
+    "Q2"
+   ],
+   "bezug": [
+    "kopf"
+   ]
+  },
+  {
+   "id": "reihenfolge-ende",
+   "thema": "Wer zuerst stirbt",
+   "text": "Eine Quelle sagt Nikare zuerst, eine andere im Endabschnitt Kenut zuerst. Der Guide sagt darum: Leben gleich halten.",
+   "quellen": [
+    "Q6",
+    "Q2"
+   ],
+   "bezug": [
+    "schritt:ende"
+   ]
+  },
+  {
+   "id": "fontaenen-ort",
+   "thema": "Wo die Fontänen sind",
+   "text": "Die Fontäne zwischen A und B stammt aus zwei Replays (L4). Sie bleibt als Schätzung markiert, weil beide Modi sie teilen. Die übrigen Fontänen sind nicht gemessen.",
+   "quellen": [
+    "Q7",
+    "L4"
+   ],
+   "bezug": [
+    "ort:fontaene"
+   ]
+  },
+  {
+   "id": "barriere-trick",
+   "thema": "Barriere-Trick im CM",
+   "text": "Die Bestzeit im CM nutzt laut Videobeschreibung einen Trick mit der Barriere. Was genau, ist nicht geklärt.",
+   "quellen": [
+    "Q8"
+   ],
+   "bezug": [
+    "modus:cm"
+   ]
+  },
+  {
+   "id": "g_a583-schwebedauer",
+   "thema": "Dauer der Schwebeblase",
+   "text": "Hardstuck nennt 4 Sekunden, GuildJen 5. Welche stimmt, ist nicht geklärt.",
+   "quellen": [
+    "Q4",
+    "Q3"
+   ],
+   "bezug": [
+    "mechanik:Float"
+   ]
+  },
+  {
+   "id": "g_a584-kenut-kreise",
+   "thema": "Kenuts Kreise",
+   "text": "Hardstuck beschreibt ortsfeste Wasserkreise auf der Plattform. Die Wiki beschreibt zwei Wellen: erst drei Richtungen, dann die Lücken. Snow Crows nennt die sichere Stelle: direkt an Kenut, in ihrem Körper.",
+   "quellen": [
+    "Q4",
+    "Q3"
+   ],
+   "bezug": [
+    "mechanik:Y Field"
+   ]
+  },
+  {
+   "id": "g_charge-form",
+   "thema": "Form des Ansturms",
+   "text": "Hardstuck beschreibt einen Pfeil an Nikares Füßen. Seine Farbe in der Skizze ist ein Platzhalter.",
+   "quellen": [
+    "Q4"
+   ],
+   "bezug": [
+    "mechanik:Charge"
+   ]
+  }
+ ],
+ "schritte": [
+  {
+   "id": "nikare",
+   "titel": "Nikare auf der unteren Plattform",
+   "hp": "Nikare 100 bis 50 %",
+   "hp_bereich": [
+    100,
+    50
+   ],
+   "ei_phasen": [
+    "Nikare P1"
+   ],
+   "ausschnitt": [
+    12000,
+    -4150,
+    16900,
+    -1300
+   ],
+   "mechaniken": [
+    "Charge",
+    "Float",
+    "Poison",
+    "Pool",
+    "Debuff",
+    "Wtr.Flt.Snk",
+    "CC.L",
+    "CCed.L"
+   ],
+   "was": "Alle zehn kämpfen zuerst gegen Nikare auf der unteren Plattform.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh mit der Gruppe hinter Nikare. Bist du markiert, lauf an den unteren Rand und lass die Wasserfläche dort fallen. Geh sofort aus dem Blasen-Kreis unter dir heraus.",
+     "kurz": "Steh hinter Nikare, leg Wasserflächen unten am Rand ab.",
+     "objekte": [
+      {
+       "art": "strahl",
+       "von": "nikare_a",
+       "nach": {
+        "x": 14442,
+        "y": -1900
+       },
+       "breite": 200,
+       "mechanik": "Charge"
+      },
+      {
+       "art": "beschriftung",
+       "ort": {
+        "x": 15050,
+        "y": -2150
+       },
+       "text": "Ansturm: zur Seite"
+      },
+      {
+       "art": "kreis",
+       "ort": "pfuetze_a",
+       "mechanik": "Pool",
+       "r": 100,
+       "text": "Wasserfläche: an den Rand",
+       "boden": "pfuetze",
+       "r_ende": 500
+      },
+      {
+       "art": "boss",
+       "ort": "nikare_a",
+       "text": "Nikare",
+       "marke": "nikare"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_a"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Halt Nikare mit der höchsten Zähigkeit. Dreh ihn von der Gruppe weg. Sein dritter Ansturm geht auf dich.",
+     "kurz": "Halt Nikare, dreh ihn von der Gruppe weg.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "nikare_a",
+       "text": "Nikare",
+       "marke": "nikare"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_a",
+       "text": "Gruppe"
+      },
+      {
+       "art": "du",
+       "ort": "tank_a"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Steh bei der Gruppe und entferne Langsamkeit sofort. Wer ins Wasser gefallen ist, braucht nach der Rückkehr Heilung.",
+     "kurz": "Entfern Langsamkeit, heil Rückkehrer."
+    },
+    "nikare": {
+     "satz": "Bleib bis 50 % bei allen an Nikare. Beim Aufteilen gehst du mit ihm auf die linke Plattform.",
+     "kurz": "Bleib bei Nikare, geh beim Aufteilen nach links."
+    },
+    "kenut": {
+     "satz": "Bleib bis 50 % bei allen an Nikare. Beim Aufteilen gehst du zu Kenut auf die rechte Plattform.",
+     "kurz": "Bleib bei Nikare, geh beim Aufteilen nach rechts."
+    }
+   },
+   "alles": {
+    "satz": "Gesamtansicht: alle zehn an Nikare, der Tank vor ihm.",
+    "objekte": [
+     {
+      "art": "strahl",
+      "von": "nikare_a",
+      "nach": {
+       "x": 14442,
+       "y": -1900
+      },
+      "breite": 200,
+      "mechanik": "Charge"
+     },
+     {
+      "art": "beschriftung",
+      "ort": {
+       "x": 15050,
+       "y": -2150
+      },
+      "text": "Ansturm: zur Seite"
+     },
+     {
+      "art": "kreis",
+      "ort": "pfuetze_a",
+      "mechanik": "Pool",
+      "r": 100,
+      "text": "Wasserfläche: an den Rand",
+      "boden": "pfuetze",
+      "r_ende": 500
+     },
+     {
+      "art": "boss",
+      "ort": "nikare_a",
+      "text": "Nikare",
+      "marke": "nikare"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_a",
+      "text": "DPS, Heiler, beide Gruppen"
+     },
+     {
+      "art": "spieler",
+      "ort": "tank_a",
+      "text": "Tank"
+     }
+    ]
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "was": "Bei 80 und 60 % wächst ein gelber Kreis über die Plattform.",
+     "szenen": {
+      "dps": {
+       "satz": "Wächst der gelbe Kreis, lauf an den Rand und spring in die Fontäne. Gleite zurück, wenn er weg ist.",
+       "kurz": "Spring bei wachsendem gelbem Kreis in die Fontäne.",
+       "objekte": [
+        {
+         "art": "kreis",
+         "ort": "nikare_a_cm",
+         "mechanik": "domain",
+         "text": "Gelber Kreis",
+         "r": 200,
+         "r_ende": 800
+        },
+        {
+         "art": "boss",
+         "ort": "nikare_a_cm",
+         "text": "Nikare",
+         "marke": "nikare"
+        },
+        {
+         "art": "objekt",
+         "ort": "fontaene",
+         "symbol": "brunnen",
+         "text": "Fontäne"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_a_cm"
+        },
+        {
+         "art": "pfeil",
+         "von": "gruppe_a_cm",
+         "nach": "fontaene",
+         "text": "In die Fontäne"
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Halt Nikare mit der höchsten Zähigkeit. Dreh ihn von der Gruppe weg. Sein dritter Ansturm geht auf dich.",
+       "kurz": "Halt Nikare, dreh ihn von der Gruppe weg.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "nikare_a_cm",
+         "text": "Nikare",
+         "marke": "nikare"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_a_cm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "du",
+         "ort": "tank_a_cm"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Steh bei der Gruppe und entferne Langsamkeit sofort. Wer ins Wasser gefallen ist, braucht nach der Rückkehr Heilung.",
+       "kurz": "Entfern Langsamkeit, heil Rückkehrer."
+      },
+      "nikare": {
+       "satz": "Bleib bis 50 % bei allen an Nikare. Beim Aufteilen gehst du mit ihm auf die linke Plattform.",
+       "kurz": "Bleib bei Nikare, geh beim Aufteilen nach links."
+      },
+      "kenut": {
+       "satz": "Bleib bis 50 % bei allen an Nikare. Beim Aufteilen gehst du zu Kenut auf die rechte Plattform.",
+       "kurz": "Bleib bei Nikare, geh beim Aufteilen nach rechts."
+      }
+     },
+     "alles": {
+      "satz": "Gesamtansicht: alle zehn an Nikare, der Tank vor ihm.",
+      "objekte": [
+       {
+        "art": "strahl",
+        "von": "nikare_a_cm",
+        "nach": {
+         "x": 14442,
+         "y": -1900
+        },
+        "breite": 200,
+        "mechanik": "Charge"
+       },
+       {
+        "art": "beschriftung",
+        "ort": {
+         "x": 15050,
+         "y": -2150
+        },
+        "text": "Ansturm: zur Seite"
+       },
+       {
+        "art": "kreis",
+        "ort": "pfuetze_a",
+        "mechanik": "Pool",
+        "r": 100,
+        "text": "Wasserfläche: an den Rand",
+        "boden": "pfuetze",
+        "r_ende": 500
+       },
+       {
+        "art": "boss",
+        "ort": "nikare_a_cm",
+        "text": "Nikare",
+        "marke": "nikare"
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_a_cm",
+        "text": "DPS, Heiler, beide Gruppen"
+       },
+       {
+        "art": "spieler",
+        "ort": "tank_a_cm",
+        "text": "Tank"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "kenut",
+   "titel": "Kenut auf der mittleren Plattform",
+   "hp": "Kenut 100 bis 50 %",
+   "abschnitte": [
+    "Pause nach 50 %"
+   ],
+   "ei_phasen": [
+    "Kenut P1"
+   ],
+   "ausschnitt": [
+    11900,
+    -2400,
+    17000,
+    1400
+   ],
+   "mechaniken": [
+    "Wave",
+    "Y Field",
+    "Tornado",
+    "Steal",
+    "KB/Launch",
+    "Debuff",
+    "Wtr.Flt.Snk",
+    "CC.L",
+    "CCed.L"
+   ],
+   "was": "Bei 50 % wechseln alle über eine Fontäne zu Kenut.",
+   "szenen": {
+    "dps": {
+     "satz": "Spring über die Fontäne zu Kenut, steh hinter ihr. Spring über ihre Welle.",
+     "kurz": "Spring zu Kenut, dann über ihre Wellen.",
+     "objekte": [
+      {
+       "art": "ring",
+       "ort": "kenut_b",
+       "r": 300,
+       "r_innen": 270,
+       "mechanik": "Wave",
+       "text": "Welle: drüberspringen",
+       "r_ende": 1200
+      },
+      {
+       "art": "keile",
+       "ort": "kenut_b",
+       "zahl": 3,
+       "breite": 30,
+       "r": 700,
+       "mechanik": "Y Field",
+       "text": "Dreiecke: ausweichen"
+      },
+      {
+       "art": "objekt",
+       "ort": "fontaene",
+       "symbol": "brunnen",
+       "text": "Fontäne"
+      },
+      {
+       "art": "boss",
+       "ort": "kenut_b",
+       "text": "Kenut",
+       "marke": "kenut"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_b"
+      },
+      {
+       "art": "pfeil",
+       "von": "fontaene",
+       "nach": "gruppe_b"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Halt Kenut und dreh sie von der Gruppe weg. Sie greift den mit der höchsten Zähigkeit an.",
+     "kurz": "Halt Kenut, dreh sie von der Gruppe weg.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "kenut_b",
+       "text": "Kenut",
+       "marke": "kenut"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_b",
+       "text": "Gruppe"
+      },
+      {
+       "art": "du",
+       "ort": "tank_b"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Gib Stability vor jeder Welle und heil nach den Dreiecken.",
+     "kurz": "Gib Stability vor jeder Welle."
+    },
+    "nikare": {
+     "satz": "Bleib bei allen an Kenut. Bei 50 % gehst du mit deiner Hälfte nach links zu Nikare.",
+     "kurz": "Bleib bei Kenut, geh bei 50 % nach links."
+    },
+    "kenut": {
+     "satz": "Bleib an Kenut, entferne ihre Boons. Kämpf ab 50 % mit deiner Hälfte rechts weiter.",
+     "kurz": "Entfern Kenuts Boons, bleib rechts bei ihr."
+    }
+   },
+   "alles": {
+    "satz": "Gesamtansicht: alle zehn an Kenut, der Tank vor ihr.",
+    "objekte": [
+     {
+      "art": "ring",
+      "ort": "kenut_b",
+      "r": 300,
+      "r_innen": 270,
+      "mechanik": "Wave",
+      "text": "Welle: drüberspringen",
+      "r_ende": 1200
+     },
+     {
+      "art": "keile",
+      "ort": "kenut_b",
+      "zahl": 3,
+      "breite": 30,
+      "r": 700,
+      "mechanik": "Y Field"
+     },
+     {
+      "art": "boss",
+      "ort": "kenut_b",
+      "text": "Kenut",
+      "marke": "kenut"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_b",
+      "text": "DPS, Heiler, beide Gruppen"
+     },
+     {
+      "art": "spieler",
+      "ort": "tank_b",
+      "text": "Tank"
+     }
+    ]
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "was": "Bei 80 und 60 % wächst ein gelber Kreis über die Plattform.",
+     "szenen": {
+      "dps": {
+       "satz": "Spring über die Fontäne zu Kenut, steh hinter ihr. Spring über ihre Welle.",
+       "kurz": "Spring zu Kenut, dann über ihre Wellen.",
+       "objekte": [
+        {
+         "art": "ring",
+         "ort": "kenut_b_cm",
+         "r": 300,
+         "r_innen": 270,
+         "mechanik": "Wave",
+         "text": "Welle: drüberspringen",
+         "r_ende": 1200
+        },
+        {
+         "art": "keile",
+         "ort": "kenut_b_cm",
+         "zahl": 3,
+         "breite": 30,
+         "r": 700,
+         "mechanik": "Y Field",
+         "text": "Dreiecke: ausweichen"
+        },
+        {
+         "art": "objekt",
+         "ort": "fontaene",
+         "symbol": "brunnen",
+         "text": "Fontäne"
+        },
+        {
+         "art": "boss",
+         "ort": "kenut_b_cm",
+         "text": "Kenut",
+         "marke": "kenut"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_b_cm"
+        },
+        {
+         "art": "pfeil",
+         "von": "fontaene",
+         "nach": "gruppe_b_cm"
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Halt Kenut und dreh sie von der Gruppe weg. Sie greift den mit der höchsten Zähigkeit an.",
+       "kurz": "Halt Kenut, dreh sie von der Gruppe weg.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "kenut_b_cm",
+         "text": "Kenut",
+         "marke": "kenut"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_b_cm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "du",
+         "ort": "tank_b_cm"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Gib Stability vor jeder Welle und heil nach den Dreiecken.",
+       "kurz": "Gib Stability vor jeder Welle."
+      },
+      "nikare": {
+       "satz": "Bleib bei allen an Kenut. Bei 50 % gehst du mit deiner Hälfte nach links zu Nikare.",
+       "kurz": "Bleib bei Kenut, geh bei 50 % nach links."
+      },
+      "kenut": {
+       "satz": "Bleib an Kenut, entferne ihre Boons. Kämpf ab 50 % mit deiner Hälfte rechts weiter.",
+       "kurz": "Entfern Kenuts Boons, bleib rechts bei ihr."
+      }
+     },
+     "alles": {
+      "satz": "Gesamtansicht: alle zehn an Kenut, der Tank vor ihr.",
+      "objekte": [
+       {
+        "art": "ring",
+        "ort": "kenut_b_cm",
+        "r": 300,
+        "r_innen": 270,
+        "mechanik": "Wave",
+        "text": "Welle: drüberspringen",
+        "r_ende": 1200
+       },
+       {
+        "art": "keile",
+        "ort": "kenut_b_cm",
+        "zahl": 3,
+        "breite": 30,
+        "r": 700,
+        "mechanik": "Y Field",
+        "text": "Dreiecke: ausweichen"
+       },
+       {
+        "art": "boss",
+        "ort": "kenut_b_cm",
+        "text": "Kenut",
+        "marke": "kenut"
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_b_cm",
+        "text": "DPS, Heiler, beide Gruppen"
+       },
+       {
+        "art": "spieler",
+        "ort": "tank_b_cm",
+        "text": "Tank"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "split",
+   "titel": "Ab 50 %: Nikare links, Kenut rechts",
+   "hp": "Beide 50 bis 25 %",
+   "hp_bereich": [
+    50,
+    25
+   ],
+   "ei_phasen": [
+    "Nikare P2 (Fallback)",
+    "Kenut P2 (Fallback)"
+   ],
+   "ausschnitt": [
+    10650,
+    -1300,
+    18300,
+    3600
+   ],
+   "mechaniken": [
+    "Charge",
+    "Float",
+    "Poison",
+    "Pool",
+    "Wave",
+    "Y Field",
+    "Tornado",
+    "Steal",
+    "KB/Launch",
+    "Debuff",
+    "Wtr.Flt.Snk",
+    "CC.L",
+    "CCed.L"
+   ],
+   "was": "Die Zwillinge kämpfen links und rechts, die Gruppe teilt sich.",
+   "szenen": {
+    "dps": {
+     "satz": "Geh mit deiner Hälfte auf die Plattform, die euer Lead dir sagt: links zu Nikare, rechts zu Kenut. Zeigt dein Zwilling eine Breakbar, gib sofort CC.",
+     "kurz": "Geh auf deine Plattform, links oder rechts.",
+     "objekte": [
+      {
+       "art": "kreis",
+       "ort": "pfuetze_c",
+       "mechanik": "Pool",
+       "text": "Wasserfläche: nach außen",
+       "boden": "pfuetze",
+       "r": 200,
+       "r_ende": 500,
+       "seite": "rechts"
+      },
+      {
+       "art": "keile",
+       "ort": "kenut_c",
+       "zahl": 3,
+       "breite": 30,
+       "r": 600,
+       "mechanik": "Y Field"
+      },
+      {
+       "art": "beschriftung",
+       "ort": {
+        "x": 17322,
+        "y": 2296
+       },
+       "text": "Dreiecke: ausweichen"
+      },
+      {
+       "art": "boss",
+       "ort": "nikare_c",
+       "text": "Nikare",
+       "marke": "nikare"
+      },
+      {
+       "art": "boss",
+       "ort": "kenut_c",
+       "text": "Kenut",
+       "marke": "kenut"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_nc",
+       "text": "Nikare-Gruppe",
+       "seite": "unten"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_kc",
+       "text": "Kenut-Gruppe"
+      },
+      {
+       "art": "du",
+       "ort": "wechsel"
+      },
+      {
+       "art": "pfeil",
+       "von": "wechsel",
+       "nach": {
+        "x": 12300,
+        "y": 1350
+       }
+      },
+      {
+       "art": "pfeil",
+       "von": "wechsel",
+       "nach": {
+        "x": 16600,
+        "y": 1350
+       }
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Geh nach links zu Nikare oder nach rechts zu Kenut, je ein Tank pro Zwilling. Halt ihn in der Mitte seiner Plattform.",
+     "kurz": "Halt deinen Zwilling, ein Tank je Seite.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "nikare_c",
+       "text": "Nikare",
+       "marke": "nikare"
+      },
+      {
+       "art": "boss",
+       "ort": "kenut_c",
+       "text": "Kenut",
+       "marke": "kenut"
+      },
+      {
+       "art": "spieler",
+       "ort": "tank_nc",
+       "text": "Zweiter Tank"
+      },
+      {
+       "art": "du",
+       "ort": "tank_c"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Geh mit deiner Hälfte mit, jede Seite braucht einen Heiler. Entferne Langsamkeit und gib Stability vor den Wellen.",
+     "kurz": "Geh mit deiner Hälfte, heil dort."
+    },
+    "nikare": {
+     "satz": "Geh nach links zu Nikare. Leg Wasserflächen am äußeren Rand ab und weich seinem Ansturm aus.",
+     "kurz": "Geh links zu Nikare, leg Wasserflächen außen ab.",
+     "objekte": [
+      {
+       "art": "kreis",
+       "ort": "pfuetze_c",
+       "mechanik": "Pool",
+       "text": "Wasserfläche",
+       "boden": "pfuetze",
+       "r": 200,
+       "r_ende": 500,
+       "seite": "rechts"
+      },
+      {
+       "art": "boss",
+       "ort": "nikare_c",
+       "text": "Nikare",
+       "marke": "nikare"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_nc"
+      }
+     ]
+    },
+    "kenut": {
+     "satz": "Geh nach rechts zu Kenut. Entferne ihre Boons und spring über ihre Wellen.",
+     "kurz": "Geh rechts zu Kenut, entfern ihre Boons.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "kenut_c",
+       "text": "Kenut",
+       "marke": "kenut"
+      },
+      {
+       "art": "spieler",
+       "ort": "tank_c",
+       "text": "Tank"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_kc"
+      }
+     ]
+    }
+   },
+   "alles": {
+    "satz": "Gesamtansicht: zwei Hälften mit je einem Tank und einem Heiler.",
+    "objekte": [
+     {
+      "art": "kreis",
+      "ort": "pfuetze_c",
+      "mechanik": "Pool",
+      "text": "Wasserfläche: nach außen",
+      "boden": "pfuetze",
+      "r": 200,
+      "r_ende": 500,
+      "seite": "rechts"
+     },
+     {
+      "art": "keile",
+      "ort": "kenut_c",
+      "zahl": 3,
+      "breite": 30,
+      "r": 600,
+      "mechanik": "Y Field"
+     },
+     {
+      "art": "beschriftung",
+      "ort": {
+       "x": 17322,
+       "y": 2296
+      },
+      "text": "Dreiecke: ausweichen"
+     },
+     {
+      "art": "boss",
+      "ort": "nikare_c",
+      "text": "Nikare",
+      "marke": "nikare"
+     },
+     {
+      "art": "boss",
+      "ort": "kenut_c",
+      "text": "Kenut",
+      "marke": "kenut"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_nc",
+      "text": "Nikare-Gruppe mit Heiler",
+      "seite": "unten"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_kc",
+      "text": "Kenut-Gruppe mit Heiler"
+     },
+     {
+      "art": "spieler",
+      "ort": "tank_nc",
+      "text": "Tank"
+     },
+     {
+      "art": "spieler",
+      "ort": "tank_c",
+      "text": "Tank"
+     }
+    ]
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "was": "Bei 40 % wächst auf jeder Plattform ein gelber Kreis.",
+     "szenen": {
+      "dps": {
+       "satz": "Geh mit deiner Hälfte auf die Plattform, die euer Lead dir sagt: links zu Nikare, rechts zu Kenut. Zeigt dein Zwilling eine Breakbar, gib sofort CC.",
+       "kurz": "Geh auf deine Plattform, links oder rechts.",
+       "objekte": [
+        {
+         "art": "kreis",
+         "ort": "pfuetze_c",
+         "mechanik": "Pool",
+         "text": "Wasserfläche: nach außen",
+         "boden": "pfuetze",
+         "r": 200,
+         "r_ende": 500,
+         "seite": "rechts"
+        },
+        {
+         "art": "keile",
+         "ort": "kenut_c_cm",
+         "zahl": 3,
+         "breite": 30,
+         "r": 600,
+         "mechanik": "Y Field"
+        },
+        {
+         "art": "beschriftung",
+         "ort": {
+          "x": 17322,
+          "y": 2296
+         },
+         "text": "Dreiecke: ausweichen"
+        },
+        {
+         "art": "boss",
+         "ort": "nikare_c_cm",
+         "text": "Nikare",
+         "marke": "nikare"
+        },
+        {
+         "art": "boss",
+         "ort": "kenut_c_cm",
+         "text": "Kenut",
+         "marke": "kenut"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_nc",
+         "text": "Nikare-Gruppe",
+         "seite": "unten"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_kc",
+         "text": "Kenut-Gruppe"
+        },
+        {
+         "art": "du",
+         "ort": "wechsel"
+        },
+        {
+         "art": "pfeil",
+         "von": "wechsel",
+         "nach": {
+          "x": 12300,
+          "y": 1350
+         }
+        },
+        {
+         "art": "pfeil",
+         "von": "wechsel",
+         "nach": {
+          "x": 16600,
+          "y": 1350
+         }
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Geh nach links zu Nikare oder nach rechts zu Kenut, je ein Tank pro Zwilling. Halt ihn in der Mitte seiner Plattform.",
+       "kurz": "Halt deinen Zwilling, ein Tank je Seite.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "nikare_c_cm",
+         "text": "Nikare",
+         "marke": "nikare"
+        },
+        {
+         "art": "boss",
+         "ort": "kenut_c_cm",
+         "text": "Kenut",
+         "marke": "kenut"
+        },
+        {
+         "art": "spieler",
+         "ort": "tank_nc",
+         "text": "Zweiter Tank"
+        },
+        {
+         "art": "du",
+         "ort": "tank_c_cm"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Geh mit deiner Hälfte mit, jede Seite braucht einen Heiler. Entferne Langsamkeit und gib Stability vor den Wellen.",
+       "kurz": "Geh mit deiner Hälfte, heil dort."
+      },
+      "nikare": {
+       "satz": "Geh nach links zu Nikare. Leg Wasserflächen am äußeren Rand ab und weich seinem Ansturm aus.",
+       "kurz": "Geh links zu Nikare, leg Wasserflächen außen ab.",
+       "objekte": [
+        {
+         "art": "kreis",
+         "ort": "pfuetze_c",
+         "mechanik": "Pool",
+         "text": "Wasserfläche",
+         "boden": "pfuetze",
+         "r": 200,
+         "r_ende": 500,
+         "seite": "rechts"
+        },
+        {
+         "art": "boss",
+         "ort": "nikare_c_cm",
+         "text": "Nikare",
+         "marke": "nikare"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_nc"
+        }
+       ]
+      },
+      "kenut": {
+       "satz": "Geh nach rechts zu Kenut. Entferne ihre Boons und spring über ihre Wellen.",
+       "kurz": "Geh rechts zu Kenut, entfern ihre Boons.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "kenut_c_cm",
+         "text": "Kenut",
+         "marke": "kenut"
+        },
+        {
+         "art": "spieler",
+         "ort": "tank_c_cm",
+         "text": "Tank"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_kc"
+        }
+       ]
+      }
+     },
+     "alles": {
+      "satz": "Gesamtansicht: zwei Hälften mit je einem Tank und einem Heiler.",
+      "objekte": [
+       {
+        "art": "kreis",
+        "ort": "pfuetze_c",
+        "mechanik": "Pool",
+        "text": "Wasserfläche: nach außen",
+        "boden": "pfuetze",
+        "r": 200,
+        "r_ende": 500,
+        "seite": "rechts"
+       },
+       {
+        "art": "keile",
+        "ort": "kenut_c_cm",
+        "zahl": 3,
+        "breite": 30,
+        "r": 600,
+        "mechanik": "Y Field"
+       },
+       {
+        "art": "beschriftung",
+        "ort": {
+         "x": 17322,
+         "y": 2296
+        },
+        "text": "Dreiecke: ausweichen"
+       },
+       {
+        "art": "boss",
+        "ort": "nikare_c_cm",
+        "text": "Nikare",
+        "marke": "nikare"
+       },
+       {
+        "art": "boss",
+        "ort": "kenut_c_cm",
+        "text": "Kenut",
+        "marke": "kenut"
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_nc",
+        "text": "Nikare-Gruppe mit Heiler",
+        "seite": "unten"
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_kc",
+        "text": "Kenut-Gruppe mit Heiler"
+       },
+       {
+        "art": "spieler",
+        "ort": "tank_nc",
+        "text": "Tank"
+       },
+       {
+        "art": "spieler",
+        "ort": "tank_c_cm",
+        "text": "Tank"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "ende",
+   "titel": "Ab 25 %: die oberen Plattformen",
+   "hp": "Beide 25 bis 0 %",
+   "hp_bereich": [
+    25,
+    0
+   ],
+   "abschnitte": [
+    "Pause nach 25 %"
+   ],
+   "ei_phasen": [
+    "Nikare P3",
+    "Kenut P3 (Fallback)"
+   ],
+   "ausschnitt": [
+    10650,
+    2900,
+    18300,
+    6200
+   ],
+   "mechaniken": [
+    "Charge",
+    "Float",
+    "Poison",
+    "Pool",
+    "Wave",
+    "Y Field",
+    "Tornado",
+    "Steal",
+    "KB/Launch",
+    "Debuff",
+    "Nik Aura",
+    "Ken Aura",
+    "Enrage",
+    "Wtr.Flt.Snk",
+    "CC.L",
+    "CCed.L"
+   ],
+   "was": "Bei 25 % wechseln beide Zwillinge auf die oberen Plattformen.",
+   "szenen": {
+    "dps": {
+     "satz": "Geh mit deiner Hälfte auf die obere Plattform deines Zwillings. Hör auf, wenn er viel weniger Leben hat als der andere.",
+     "kurz": "Geh nach oben, halt das Leben beider gleich.",
+     "objekte": [
+      {
+       "art": "kreis",
+       "ort": "pfuetze_d",
+       "mechanik": "Pool",
+       "text": "Wasserfläche: nach außen",
+       "boden": "pfuetze",
+       "r": 200,
+       "r_ende": 500,
+       "seite": "rechts"
+      },
+      {
+       "art": "keile",
+       "ort": "kenut_d",
+       "zahl": 3,
+       "breite": 30,
+       "r": 600,
+       "mechanik": "Y Field"
+      },
+      {
+       "art": "beschriftung",
+       "ort": {
+        "x": 17322,
+        "y": 5647
+       },
+       "text": "Dreiecke: ausweichen"
+      },
+      {
+       "art": "boss",
+       "ort": "nikare_d",
+       "text": "Nikare",
+       "marke": "nikare"
+      },
+      {
+       "art": "boss",
+       "ort": "kenut_d",
+       "text": "Kenut",
+       "marke": "kenut"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_kd",
+       "text": "Kenut-Gruppe"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_d"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Folge deinem Zwilling auf die obere Plattform. Halt ihn dort wie vorher.",
+     "kurz": "Halt deinen Zwilling oben weiter.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "nikare_d",
+       "text": "Nikare",
+       "marke": "nikare"
+      },
+      {
+       "art": "boss",
+       "ort": "kenut_d",
+       "text": "Kenut",
+       "marke": "kenut"
+      },
+      {
+       "art": "spieler",
+       "ort": "tank_nd",
+       "text": "Zweiter Tank"
+      },
+      {
+       "art": "du",
+       "ort": "tank_d"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib bei deiner Hälfte. Stirbt ein Zwilling, macht der andere doppelten Schaden. Heil dann voll.",
+     "kurz": "Bleib bei deiner Hälfte, heil am Ende voll."
+    },
+    "nikare": {
+     "satz": "Spring mit deiner Hälfte zur oberen linken Plattform. Greif dort Nikare weiter an.",
+     "kurz": "Spring nach oben links, greif Nikare an.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "nikare_d",
+       "text": "Nikare",
+       "marke": "nikare"
+      },
+      {
+       "art": "spieler",
+       "ort": "tank_nd",
+       "text": "Tank"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_d"
+      }
+     ]
+    },
+    "kenut": {
+     "satz": "Spring mit deiner Hälfte zur oberen rechten Plattform. Mach dort weiter Schaden an Kenut.",
+     "kurz": "Spring nach oben rechts, DPS auf Kenut.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "kenut_d",
+       "text": "Kenut",
+       "marke": "kenut"
+      },
+      {
+       "art": "spieler",
+       "ort": "tank_d",
+       "text": "Tank"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_kd"
+      }
+     ]
+    }
+   },
+   "alles": {
+    "satz": "Gesamtansicht: beide Hälften oben, je mit Tank und Heiler.",
+    "objekte": [
+     {
+      "art": "kreis",
+      "ort": "pfuetze_d",
+      "mechanik": "Pool",
+      "text": "Wasserfläche: nach außen",
+      "boden": "pfuetze",
+      "r": 200,
+      "r_ende": 500,
+      "seite": "rechts"
+     },
+     {
+      "art": "keile",
+      "ort": "kenut_d",
+      "zahl": 3,
+      "breite": 30,
+      "r": 600,
+      "mechanik": "Y Field"
+     },
+     {
+      "art": "beschriftung",
+      "ort": {
+       "x": 17322,
+       "y": 5647
+      },
+      "text": "Dreiecke: ausweichen"
+     },
+     {
+      "art": "boss",
+      "ort": "nikare_d",
+      "text": "Nikare",
+      "marke": "nikare"
+     },
+     {
+      "art": "boss",
+      "ort": "kenut_d",
+      "text": "Kenut",
+      "marke": "kenut"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_d",
+      "text": "Nikare-Gruppe mit Heiler",
+      "seite": "unten"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_kd",
+      "text": "Kenut-Gruppe mit Heiler"
+     },
+     {
+      "art": "spieler",
+      "ort": "tank_nd",
+      "text": "Tank"
+     },
+     {
+      "art": "spieler",
+      "ort": "tank_d",
+      "text": "Tank"
+     }
+    ]
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "was": "Bei 20 % wächst ein letztes Mal ein gelber Kreis über die Plattform.",
+     "szenen": {
+      "dps": {
+       "satz": "Geh mit deiner Hälfte auf die obere Plattform deines Zwillings. Hör auf, wenn er viel weniger Leben hat als der andere.",
+       "kurz": "Geh nach oben, halt das Leben beider gleich.",
+       "objekte": [
+        {
+         "art": "kreis",
+         "ort": "pfuetze_d",
+         "mechanik": "Pool",
+         "text": "Wasserfläche: nach außen",
+         "boden": "pfuetze",
+         "r": 200,
+         "r_ende": 500,
+         "seite": "rechts"
+        },
+        {
+         "art": "keile",
+         "ort": "kenut_d_cm",
+         "zahl": 3,
+         "breite": 30,
+         "r": 600,
+         "mechanik": "Y Field"
+        },
+        {
+         "art": "beschriftung",
+         "ort": {
+          "x": 17322,
+          "y": 5647
+         },
+         "text": "Dreiecke: ausweichen"
+        },
+        {
+         "art": "boss",
+         "ort": "nikare_d_cm",
+         "text": "Nikare",
+         "marke": "nikare"
+        },
+        {
+         "art": "boss",
+         "ort": "kenut_d_cm",
+         "text": "Kenut",
+         "marke": "kenut"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_kd",
+         "text": "Kenut-Gruppe"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_d_cm"
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Folge deinem Zwilling auf die obere Plattform. Halt ihn dort wie vorher.",
+       "kurz": "Halt deinen Zwilling oben weiter.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "nikare_d_cm",
+         "text": "Nikare",
+         "marke": "nikare"
+        },
+        {
+         "art": "boss",
+         "ort": "kenut_d_cm",
+         "text": "Kenut",
+         "marke": "kenut"
+        },
+        {
+         "art": "spieler",
+         "ort": "tank_nd",
+         "text": "Zweiter Tank"
+        },
+        {
+         "art": "du",
+         "ort": "tank_d_cm"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Bleib bei deiner Hälfte. Stirbt ein Zwilling, macht der andere doppelten Schaden. Heil dann voll.",
+       "kurz": "Bleib bei deiner Hälfte, heil am Ende voll."
+      },
+      "nikare": {
+       "satz": "Spring mit deiner Hälfte zur oberen linken Plattform. Greif dort Nikare weiter an.",
+       "kurz": "Spring nach oben links, greif Nikare an.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "nikare_d_cm",
+         "text": "Nikare",
+         "marke": "nikare"
+        },
+        {
+         "art": "spieler",
+         "ort": "tank_nd",
+         "text": "Tank"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_d_cm"
+        }
+       ]
+      },
+      "kenut": {
+       "satz": "Spring mit deiner Hälfte zur oberen rechten Plattform. Mach dort weiter Schaden an Kenut.",
+       "kurz": "Spring nach oben rechts, DPS auf Kenut.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "kenut_d_cm",
+         "text": "Kenut",
+         "marke": "kenut"
+        },
+        {
+         "art": "spieler",
+         "ort": "tank_d_cm",
+         "text": "Tank"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_kd"
+        }
+       ]
+      }
+     },
+     "alles": {
+      "satz": "Gesamtansicht: beide Hälften oben, je mit Tank und Heiler.",
+      "objekte": [
+       {
+        "art": "kreis",
+        "ort": "pfuetze_d",
+        "mechanik": "Pool",
+        "text": "Wasserfläche: nach außen",
+        "boden": "pfuetze",
+        "r": 200,
+        "r_ende": 500,
+        "seite": "rechts"
+       },
+       {
+        "art": "keile",
+        "ort": "kenut_d_cm",
+        "zahl": 3,
+        "breite": 30,
+        "r": 600,
+        "mechanik": "Y Field"
+       },
+       {
+        "art": "beschriftung",
+        "ort": {
+         "x": 17322,
+         "y": 5647
+        },
+        "text": "Dreiecke: ausweichen"
+       },
+       {
+        "art": "boss",
+        "ort": "nikare_d_cm",
+        "text": "Nikare",
+        "marke": "nikare"
+       },
+       {
+        "art": "boss",
+        "ort": "kenut_d_cm",
+        "text": "Kenut",
+        "marke": "kenut"
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_d_cm",
+        "text": "Nikare-Gruppe mit Heiler",
+        "seite": "unten"
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_kd",
+        "text": "Kenut-Gruppe mit Heiler"
+       },
+       {
+        "art": "spieler",
+        "ort": "tank_nd",
+        "text": "Tank"
+       },
+       {
+        "art": "spieler",
+        "ort": "tank_d_cm",
+        "text": "Tank"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "mechanik_liste": [
+  {
+   "id": "pfuetze",
+   "name": "Wasserfläche am Rand ablegen",
+   "karten": [
+    "Poison",
+    "Pool"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "nikare": null
+    },
+    "schritte": [
+     "nikare",
+     "split",
+     "ende"
+    ]
+   },
+   "szene": {
+    "zeitachse": {
+     "start": 19200
+    },
+    "ausschnitt": [
+     13550,
+     -3950,
+     15350,
+     -2450
+    ],
+    "dauer": 7800,
+    "akteure": [
+     {
+      "id": "nikare",
+      "art": "boss",
+      "text": "Nikare",
+      "marke": "nikare",
+      "beispiel": true,
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "pf_nikare_1"
+       },
+       {
+        "t": 4500,
+        "ort": "pf_nikare_1"
+       },
+       {
+        "t": 5500,
+        "ort": "pf_nikare_m"
+       },
+       {
+        "t": 6500,
+        "ort": "pf_nikare_2"
+       }
+      ]
+     },
+     {
+      "id": "tank",
+      "art": "spieler",
+      "text": "Tank",
+      "beispiel": true,
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "pf_tank"
+       },
+       {
+        "t": 6500,
+        "ort": "pf_tank"
+       },
+       {
+        "t": 7500,
+        "ort": "pf_tank_2"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "pf_gruppe_1"
+       },
+       {
+        "t": 5500,
+        "ort": "pf_gruppe_1"
+       },
+       {
+        "t": 7500,
+        "ort": "pf_gruppe_2"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L4",
+      "zeige_weg": true,
+      "nur_in": [
+       "rand"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "pf_du_1"
+       },
+       {
+        "t": 500,
+        "ort": "pf_du_2"
+       },
+       {
+        "t": 1500,
+        "ort": "pf_du_3"
+       },
+       {
+        "t": 2500,
+        "ort": "pf_du_4"
+       },
+       {
+        "t": 3500,
+        "ort": "pf_du_5"
+       },
+       {
+        "t": 4500,
+        "ort": "pf_du_6"
+       },
+       {
+        "t": 5500,
+        "ort": "pf_du_7"
+       },
+       {
+        "t": 6500,
+        "ort": "pf_du_8"
+       },
+       {
+        "t": 7500,
+        "ort": "pf_du_9"
+       }
+      ]
+     },
+     {
+      "id": "du_gruppe",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L4",
+      "nur_in": [
+       "gruppe"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "pf_du_2"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "alt",
+      "art": "kreis",
+      "mechanik": "Pool",
+      "ort": "pf_alt",
+      "von": 0,
+      "r": 140,
+      "r_ende": 500,
+      "legende": "Wasserfläche",
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Die Pfütze von 11,7 s liegt seit 7,5 s am Westrand. Zu Szenenbeginn ist ihre Füllung etwa 140 groß. Sie wächst in 78 s von 100 auf 500."
+      },
+      "text": "Wasserfläche"
+     },
+     {
+      "id": "markiert",
+      "art": "kreis",
+      "mechanik": "Poison",
+      "an": "du",
+      "von": 500,
+      "boden": "warnung",
+      "legende": "Markierung",
+      "nur_in": [
+       "rand"
+      ]
+     },
+     {
+      "id": "markiert_g",
+      "art": "kreis",
+      "mechanik": "Poison",
+      "an": "du_gruppe",
+      "von": 500,
+      "boden": "warnung",
+      "legende": "Markierung",
+      "nur_in": [
+       "gruppe"
+      ]
+     },
+     {
+      "id": "neu",
+      "art": "kreis",
+      "mechanik": "Pool",
+      "ort": "pf_neu",
+      "von": 5500,
+      "r": 100,
+      "r_ende": 500,
+      "legende": "Wasserfläche",
+      "nur_in": [
+       "rand"
+      ],
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Die Pfütze fällt 5 s nach der Markierung unter den Spieler. Sie wächst von 100 auf 500 (Replay qJRz)."
+      },
+      "text": "Wasserfläche"
+     },
+     {
+      "id": "neu_g",
+      "art": "kreis",
+      "mechanik": "Pool",
+      "ort": "pf_du_2",
+      "von": 5500,
+      "r": 100,
+      "r_ende": 500,
+      "legende": "Wasserfläche",
+      "nur_in": [
+       "gruppe"
+      ],
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Die Pfütze fällt 5 s nach der Markierung unter den Spieler. Sie wächst von 100 auf 500 (Replay qJRz)."
+      },
+      "text": "Wasserfläche"
+     },
+     {
+      "art": "ziel",
+      "id": "ziel_rand",
+      "ort": "pf_neu",
+      "von": 500,
+      "bis": 5500,
+      "beispiel": true
+     },
+     {
+      "id": "treffer_g",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "Pool",
+      "an": "du_gruppe",
+      "von": 5500,
+      "beispiel": true,
+      "nur_in": [
+       "gruppe"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "markiert",
+      "t": 0,
+      "ansage": "Du bist markiert",
+      "text": "Lauf zum Rand, sobald die Markierung auf dir liegt.",
+      "bild": 1000,
+      "befehl": "Lauf zum Rand."
+     },
+     {
+      "id": "am_rand",
+      "t": 4000,
+      "ansage": "Am Rand ablegen",
+      "text": "Bleib am Rand stehen, bis die Wasserfläche fällt.",
+      "nur_in": [
+       "rand"
+      ],
+      "befehl": "Bleib am Rand stehen."
+     },
+     {
+      "id": "zurueck",
+      "t": 5500,
+      "ansage": "Zurück zur Gruppe",
+      "text": "Lauf zurück zur Gruppe, weg von deiner neuen Wasserfläche.",
+      "nur_in": [
+       "rand"
+      ],
+      "befehl": "Lauf zurück zur Gruppe.",
+      "bild": 7000
+     },
+     {
+      "id": "in_gruppe",
+      "t": 5500,
+      "ansage": "Wasserfläche in der Gruppe",
+      "text": "Leg sie nie bei der Gruppe ab, sie bleibt 83 s liegen.",
+      "nur_in": [
+       "gruppe"
+      ],
+      "befehl": "Leg die Wasserfläche am Rand ab.",
+      "bild": 7500
+     }
+    ],
+    "varianten": [
+     {
+      "id": "rand",
+      "art": "richtig",
+      "name": "Am Rand"
+     },
+     {
+      "id": "gruppe",
+      "art": "falsch",
+      "name": "In der Gruppe"
+     }
+    ]
+   }
+  },
+  {
+   "id": "blasen_ansturm",
+   "name": "Blasen und Ansturm",
+   "karten": [
+    "Float",
+    "Charge"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "tank": null,
+     "nikare": null
+    },
+    "schritte": [
+     "nikare",
+     "split",
+     "ende"
+    ]
+   },
+   "szene": {
+    "zeitachse": {
+     "start": 3500
+    },
+    "ausschnitt": [
+     13750,
+     -3800,
+     15200,
+     -2700
+    ],
+    "dauer": 8000,
+    "akteure": [
+     {
+      "id": "nikare",
+      "art": "boss",
+      "text": "Nikare",
+      "marke": "nikare",
+      "beispiel": true,
+      "quelle": "L4",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ansturm_0"
+       },
+       {
+        "t": 3400,
+        "ort": "ansturm_0"
+       },
+       {
+        "t": 4600,
+        "ort": "ansturm_1"
+       },
+       {
+        "t": 4900,
+        "ort": "ansturm_1"
+       },
+       {
+        "t": 6100,
+        "ort": "ansturm_2"
+       },
+       {
+        "t": 6400,
+        "ort": "ansturm_2"
+       },
+       {
+        "t": 7300,
+        "ort": "ansturm_3"
+       }
+      ]
+     },
+     {
+      "id": "spieler_2",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bl_s2_1"
+       },
+       {
+        "t": 2000,
+        "ort": "bl_s2_1"
+       },
+       {
+        "t": 3400,
+        "ort": "bl_s2_2"
+       }
+      ]
+     },
+     {
+      "id": "spieler_3",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bl_s3_1"
+       },
+       {
+        "t": 2000,
+        "ort": "bl_s3_1"
+       },
+       {
+        "t": 3400,
+        "ort": "bl_s3_2"
+       }
+      ]
+     },
+     {
+      "id": "spieler_5",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bl_s5_1"
+       },
+       {
+        "t": 2000,
+        "ort": "bl_s5_1"
+       },
+       {
+        "t": 3400,
+        "ort": "bl_s5_2"
+       }
+      ]
+     },
+     {
+      "id": "spieler_8",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bl_s8_1"
+       },
+       {
+        "t": 2000,
+        "ort": "bl_s8_1"
+       },
+       {
+        "t": 3400,
+        "ort": "bl_s8_2"
+       }
+      ]
+     },
+     {
+      "id": "steher_a",
+      "art": "spieler",
+      "text": "Festgehalten",
+      "beispiel": true,
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bl_spieler_a"
+       }
+      ]
+     },
+     {
+      "id": "steher_b",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bl_spieler_b"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L4",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bl_du_1"
+       },
+       {
+        "t": 700,
+        "ort": "bl_du_2"
+       },
+       {
+        "t": 2000,
+        "ort": "bl_du_3"
+       },
+       {
+        "t": 3000,
+        "ort": "bl_du_4"
+       },
+       {
+        "t": 3500,
+        "ort": "bl_du_5"
+       },
+       {
+        "t": 4600,
+        "ort": "bl_du_6"
+       },
+       {
+        "t": 6100,
+        "ort": "bl_du_7"
+       },
+       {
+        "t": 7300,
+        "ort": "bl_du_8"
+       }
+      ],
+      "anzeige": [
+       {
+        "von": 3800,
+        "bis": 4500,
+        "art": "ausweichen",
+        "legende": "Ausweichen"
+       },
+       {
+        "von": 6600,
+        "bis": 7000,
+        "art": "ausweichen",
+        "legende": "Ausweichen"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "kreis_du",
+      "art": "kreis",
+      "mechanik": "Float",
+      "an": "du",
+      "von": 700,
+      "boden": "warnung",
+      "legende": "Blasen-Kreis"
+     },
+     {
+      "id": "kreis_steher_a",
+      "art": "kreis",
+      "mechanik": "Float",
+      "an": "steher_a",
+      "von": 700,
+      "boden": "warnung",
+      "legende": "Blasen-Kreis"
+     },
+     {
+      "id": "kreis_steher_b",
+      "art": "kreis",
+      "mechanik": "Float",
+      "an": "steher_b",
+      "von": 700,
+      "boden": "warnung",
+      "legende": "Blasen-Kreis"
+     },
+     {
+      "id": "kreis_spieler_2",
+      "art": "kreis",
+      "mechanik": "Float",
+      "an": "spieler_2",
+      "von": 700,
+      "boden": "warnung",
+      "legende": "Blasen-Kreis"
+     },
+     {
+      "id": "kreis_spieler_3",
+      "art": "kreis",
+      "mechanik": "Float",
+      "an": "spieler_3",
+      "von": 700,
+      "boden": "warnung",
+      "legende": "Blasen-Kreis"
+     },
+     {
+      "id": "kreis_spieler_5",
+      "art": "kreis",
+      "mechanik": "Float",
+      "an": "spieler_5",
+      "von": 700,
+      "boden": "warnung",
+      "legende": "Blasen-Kreis"
+     },
+     {
+      "id": "kreis_spieler_8",
+      "art": "kreis",
+      "mechanik": "Float",
+      "an": "spieler_8",
+      "von": 700,
+      "boden": "warnung",
+      "legende": "Blasen-Kreis"
+     },
+     {
+      "id": "blase_steher_a",
+      "art": "kreis",
+      "an": "steher_a",
+      "von": 3470,
+      "bis": 7970,
+      "r": 100,
+      "farbe": "blau",
+      "legende": "Blase",
+      "beleg": {
+       "quelle": "L4",
+       "satz": "EI zeichnet um gefangene Spieler 4,5 s eine blaue Blase r 100. In qJRz traf es die zwei Spieler, die stehen blieben (7,0 s)."
+      },
+      "material": "wasser",
+      "effekt": "blase"
+     },
+     {
+      "id": "blase_steher_b",
+      "art": "kreis",
+      "an": "steher_b",
+      "von": 3470,
+      "bis": 7970,
+      "r": 100,
+      "farbe": "blau",
+      "legende": "Blase",
+      "beleg": {
+       "quelle": "L4",
+       "satz": "EI zeichnet um gefangene Spieler 4,5 s eine blaue Blase r 100. In qJRz traf es die zwei Spieler, die stehen blieben (7,0 s)."
+      },
+      "material": "wasser",
+      "effekt": "blase"
+     },
+     {
+      "id": "bahn_1",
+      "art": "strahl",
+      "mechanik": "Charge",
+      "ort": "ansturm_0",
+      "nach": "ansturm_1",
+      "von": 2800,
+      "bis": 4600,
+      "legende": "Ansturm",
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Cast bei 6,3 s, Nikare rennt bis 8,1 s (Replay qJRz). Die Breite ist geschätzt."
+      }
+     },
+     {
+      "id": "bahn_2",
+      "art": "strahl",
+      "mechanik": "Charge",
+      "ort": "ansturm_1",
+      "nach": "ansturm_2",
+      "von": 4300,
+      "bis": 6100,
+      "legende": "Ansturm",
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Cast bei 7,8 s, Nikare rennt bis 9,6 s (Replay qJRz). Die Breite ist geschätzt."
+      }
+     },
+     {
+      "id": "bahn_3",
+      "art": "strahl",
+      "mechanik": "Charge",
+      "ort": "ansturm_2",
+      "nach": "ansturm_3",
+      "von": 5800,
+      "bis": 7300,
+      "legende": "Ansturm",
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Cast bei 9,3 s, Nikare rennt bis 10,8 s (Replay qJRz). Die Breite ist geschätzt."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "kreise",
+      "t": 0,
+      "ansage": "Kreise unter allen",
+      "text": "Lauf aus dem Blasen-Kreis unter dir heraus.",
+      "bild": 2100,
+      "befehl": "Geh aus dem Blasen-Kreis."
+     },
+     {
+      "id": "ansturm",
+      "t": 2800,
+      "ansage": "Nikare stürmt",
+      "text": "Weich aus, wenn Nikare in deine Richtung rennt.",
+      "bild": 4400,
+      "befehl": "Geh aus der Bahn."
+     },
+     {
+      "id": "noch_zwei",
+      "t": 4900,
+      "ansage": "Noch zwei Anstürme",
+      "text": "Pass auf, er stürmt noch zweimal hin und her.",
+      "befehl": "Weich weiter seitlich aus."
+     }
+    ]
+   }
+  },
+  {
+   "id": "welle",
+   "name": "Über die Welle springen",
+   "karten": [
+    "Wave"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "tank": null,
+     "kenut": null
+    },
+    "schritte": [
+     "kenut",
+     "split",
+     "ende"
+    ]
+   },
+   "szene": {
+    "zeitachse": {
+     "start": 68000
+    },
+    "dauer": 7500,
+    "akteure": [
+     {
+      "id": "kenut",
+      "art": "boss",
+      "text": "Kenut",
+      "marke": "kenut",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "we_kenut"
+       }
+      ],
+      "groesse": "klein"
+     },
+     {
+      "id": "tank",
+      "art": "spieler",
+      "text": "Tank",
+      "beispiel": true,
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "we_tank"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "we_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "we_du_1"
+       },
+       {
+        "t": 1800,
+        "ort": "we_du_1"
+       },
+       {
+        "t": 2800,
+        "ort": "we_du_2"
+       }
+      ],
+      "anzeige": [
+       {
+        "art": "springen",
+        "von": 2463,
+        "bis": 3323,
+        "legende": "Springen"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "warnung",
+      "art": "kreis",
+      "an": "kenut",
+      "von": 1840,
+      "bis": 2840,
+      "r": 300,
+      "farbe": "orange",
+      "boden": "warnung",
+      "legende": "Warnkreis: hier startet die Welle",
+      "beispiel": true,
+      "hinein": true,
+      "beleg": {
+       "quelle": "Q5",
+       "satz": "Wiki: Vor der Welle steht 1 s ein oranger Kreis."
+      }
+     },
+     {
+      "id": "welle",
+      "art": "welle",
+      "mechanik": "Wave",
+      "an": "kenut",
+      "von": 2840,
+      "r": 60,
+      "r_ende": 1200,
+      "legende": "Welle",
+      "beleg": {
+       "quelle": "L4",
+       "satz": "EI zeichnet die Welle als Kreis an Kenut. Er wächst in 3 s auf 1200 (Replay qJRz, 70,8 s)."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "holt_aus",
+      "t": 0,
+      "ansage": "Kenut holt aus",
+      "text": "Bleib nah bei Kenut, gleich kommt die Welle.",
+      "befehl": "Bleib nah bei Kenut.",
+      "bild": 2300
+     },
+     {
+      "id": "welle",
+      "t": 2840,
+      "ansage": "Welle",
+      "text": "Spring über die Welle, wenn sie dich erreicht.",
+      "bild": 2950,
+      "befehl": "Spring über die Welle."
+     }
+    ],
+    "ausschnitt": [
+     13810,
+     -240,
+     14710,
+     460
+    ]
+   }
+  },
+  {
+   "id": "aufteilen",
+   "name": "Bei 50 % aufteilen",
+   "karten": [
+    "wechsel"
+   ],
+   "symbol": "brunnen",
+   "zuordnung": {
+    "rollen": {
+     "nikare": {
+      "variante": "nikare"
+     },
+     "kenut": {
+      "variante": "kenut"
+     },
+     "dps": null,
+     "tank": null,
+     "heiler": null
+    },
+    "schritte": [
+     "split",
+     "ende"
+    ]
+   },
+   "szene": {
+    "zeitachse": {
+     "start": 90000
+    },
+    "dauer": 12000,
+    "akteure": [
+     {
+      "id": "fontaene_w",
+      "art": "objekt",
+      "symbol": "geysir",
+      "legende": "Fontäne",
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fontaene_w"
+       }
+      ],
+      "text": "Fontäne"
+     },
+     {
+      "id": "fontaene_o",
+      "art": "objekt",
+      "symbol": "geysir",
+      "legende": "Fontäne",
+      "beispiel": true,
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fontaene_o"
+       }
+      ],
+      "text": "Fontäne"
+     },
+     {
+      "id": "kenut",
+      "art": "boss",
+      "text": "Kenut",
+      "marke": "kenut",
+      "beispiel": true,
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "w_kenut_b"
+       }
+      ],
+      "bis": 3845
+     },
+     {
+      "id": "kenut_o",
+      "art": "boss",
+      "text": "Kenut",
+      "marke": "kenut",
+      "quelle": "L4",
+      "von": 5000,
+      "weg": [
+       {
+        "t": 5000,
+        "ort": "w_kenut_o"
+       }
+      ]
+     },
+     {
+      "id": "nikare",
+      "art": "boss",
+      "text": "Nikare",
+      "marke": "nikare",
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 5000,
+        "ort": "w_nikare_w"
+       }
+      ],
+      "von": 5000
+     },
+     {
+      "id": "gruppe_n",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wn_gruppe_1"
+       },
+       {
+        "t": 2100,
+        "ort": "wn_gruppe_2"
+       },
+       {
+        "t": 3600,
+        "ort": "wn_gruppe_absprung"
+       },
+       {
+        "t": 8700,
+        "ort": "wn_gruppe_landung",
+        "art": "flug"
+       },
+       {
+        "t": 12000,
+        "ort": "wn_gruppe_ende"
+       }
+      ]
+     },
+     {
+      "id": "gruppe_k",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wk_gruppe_1"
+       },
+       {
+        "t": 2100,
+        "ort": "wk_gruppe_2"
+       },
+       {
+        "t": 5700,
+        "ort": "wk_gruppe_absprung"
+       },
+       {
+        "t": 10800,
+        "ort": "wk_gruppe_landung",
+        "art": "flug"
+       },
+       {
+        "t": 12000,
+        "ort": "wk_gruppe_ende"
+       }
+      ]
+     },
+     {
+      "id": "du_n",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L4",
+      "zeige_weg": true,
+      "nur_in": [
+       "nikare"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wn_du_1"
+       },
+       {
+        "t": 2100,
+        "ort": "wn_du_2"
+       },
+       {
+        "t": 3000,
+        "ort": "wn_du_absprung"
+       },
+       {
+        "t": 8100,
+        "ort": "wn_du_landung",
+        "art": "flug"
+       },
+       {
+        "t": 12000,
+        "ort": "wn_du_ende"
+       }
+      ],
+      "anzeige": [
+       {
+        "art": "flug",
+        "von": 3000,
+        "bis": 8100,
+        "legende": "Gleiten"
+       }
+      ]
+     },
+     {
+      "id": "du_k",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L4",
+      "zeige_weg": true,
+      "nur_in": [
+       "kenut"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wk_du_1"
+       },
+       {
+        "t": 2100,
+        "ort": "wk_du_2"
+       },
+       {
+        "t": 5100,
+        "ort": "wk_du_absprung"
+       },
+       {
+        "t": 10200,
+        "ort": "wk_du_landung",
+        "art": "flug"
+       },
+       {
+        "t": 12000,
+        "ort": "wk_du_ende"
+       }
+      ],
+      "anzeige": [
+       {
+        "art": "flug",
+        "von": 5100,
+        "bis": 10200,
+        "legende": "Gleiten"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "art": "ziel",
+      "id": "ziel_nikare",
+      "ort": "wn_du_landung",
+      "von": 3000,
+      "bis": 8100,
+      "nur_in": [
+       "nikare"
+      ],
+      "beispiel": true
+     },
+     {
+      "art": "ziel",
+      "id": "ziel_kenut",
+      "ort": "wk_du_landung",
+      "von": 3000,
+      "bis": 10200,
+      "nur_in": [
+       "kenut"
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "kenut_sprung",
+      "art": "pfeil",
+      "bewegung": "gegner",
+      "mechanik": "wechsel",
+      "legende": "Kenut springt",
+      "ort": "w_kenut_b",
+      "nach": "w_kenut_o",
+      "von": 3845,
+      "bis": 7000,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Replay qJRz: Kenut ist 93,85 bis 94,96 s ausgeblendet und steht danach auf der Ostplattform."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "fuenfzig",
+      "t": 0,
+      "ansage": "Kenut bei 50 %",
+      "text": "Lauf mit deiner Hälfte an den Rand zur neuen Plattform.",
+      "befehl": "Lauf mit deiner Hälfte an den Rand."
+     },
+     {
+      "id": "links",
+      "t": 3000,
+      "ansage": "Nach links zu Nikare",
+      "text": "Spring über die Fontäne nach links hinüber.",
+      "nur_in": [
+       "nikare"
+      ],
+      "bild": 5500,
+      "befehl": "Spring nach links hinüber."
+     },
+     {
+      "id": "rechts",
+      "t": 3000,
+      "ansage": "Nach rechts zu Kenut",
+      "text": "Spring über die Fontäne nach rechts hinüber.",
+      "nur_in": [
+       "kenut"
+      ],
+      "bild": 6500,
+      "befehl": "Spring nach rechts hinüber."
+     },
+     {
+      "id": "dran_n",
+      "t": 8500,
+      "ansage": "Bei Nikare",
+      "text": "Mach Schaden auf Nikare; ab 25 % zieht Nikare nach Norden.",
+      "nur_in": [
+       "nikare"
+      ],
+      "befehl": "Mach Schaden auf Nikare."
+     },
+     {
+      "id": "dran_k",
+      "t": 10200,
+      "ansage": "Bei Kenut",
+      "text": "Mach Schaden auf Kenut; ab 25 % zieht Kenut nach Norden.",
+      "nur_in": [
+       "kenut"
+      ],
+      "befehl": "Mach Schaden auf Kenut."
+     }
+    ],
+    "varianten": [
+     {
+      "id": "nikare",
+      "art": "wahl",
+      "name": "Nikare-Gruppe"
+     },
+     {
+      "id": "kenut",
+      "art": "wahl",
+      "name": "Kenut-Gruppe"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fontaene",
+   "name": "In die Fontäne springen",
+   "karten": [
+    "domain"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "tank": null,
+     "nikare": null,
+     "kenut": null
+    },
+    "schritte": [
+     "nikare",
+     "kenut",
+     "split",
+     "ende"
+    ]
+   }
+  },
+  {
+   "id": "leiste",
+   "name": "Breakbar brechen",
+   "karten": [
+    "CC.L"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "tank": null
+    },
+    "schritte": [
+     "nikare",
+     "kenut",
+     "split",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 8000,
+    "zeitachse": {
+     "start": 117000
+    },
+    "ausschnitt": [
+     11000,
+     800,
+     12300,
+     2000
+    ],
+    "akteure": [
+     {
+      "id": "nikare",
+      "art": "boss",
+      "text": "Nikare",
+      "marke": "nikare",
+      "beispiel": true,
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "lz_nikare_1"
+       },
+       {
+        "t": 1900,
+        "ort": "lz_nikare_2"
+       },
+       {
+        "t": 3500,
+        "ort": "lz_nikare_3"
+       }
+      ],
+      "breakbar": {
+       "von": 1891,
+       "bis": 5491,
+       "beleg": {
+        "quelle": "L4",
+        "satz": "Leiste von Nikare im Replay qJRz von 118,9 bis 122,5 s. Eigene Logs: gebrochen im Median nach 6,5 s."
+       }
+      }
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "lz_gruppe_1"
+       },
+       {
+        "t": 3500,
+        "ort": "lz_gruppe_2"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "lz_du_1"
+       },
+       {
+        "t": 1900,
+        "ort": "lz_du_2"
+       },
+       {
+        "t": 3500,
+        "ort": "lz_du_3"
+       },
+       {
+        "t": 5500,
+        "ort": "lz_du_4"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "gebrochen",
+      "art": "marke",
+      "symbol": "gebrochen",
+      "legende": "Breakbar gebrochen",
+      "mechanik": "CC.L",
+      "an": "nikare",
+      "von": 5491,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Leiste von Nikare im Replay qJRz von 118,9 bis 122,5 s."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "kommt",
+      "t": 0,
+      "ansage": "Nikare oben links",
+      "text": "Bleib mit deiner Hälfte nah bei Nikare.",
+      "befehl": "Bleib bei Nikare."
+     },
+     {
+      "id": "cc",
+      "t": 1891,
+      "ansage": "Breakbar an Nikare",
+      "text": "Setz sofort dein CC ein, bis die Breakbar leer ist.",
+      "bild": 3000,
+      "befehl": "Setz dein CC ein."
+     },
+     {
+      "id": "gebrochen",
+      "t": 5491,
+      "ansage": "Breakbar gebrochen",
+      "text": "Mach wieder vollen Schaden, die Barriere ist weg.",
+      "befehl": "Mach vollen Schaden."
+     }
+    ]
+   }
+  }
+ ],
+ "ohne_szene": [
+  {
+   "karte": "Y Field",
+   "grund": "Treffer liegen in 8 Logs nahe Kenut; Sektoren und Richtung sind nicht messbar."
+  },
+  {
+   "karte": "Tornado",
+   "grund": "Treffer in 8 Logs zeigen keine Wege der drei Wasserhosen."
+  },
+  {
+   "karte": "Steal",
+   "grund": "Das Rechteck 500 x 250 vor Kenut steht im Replay nur 0,5 s. Wen es trifft, zeigt kein Log."
+  },
+  {
+   "karte": "KB/Launch",
+   "grund": "Die großen Kreise zeichnet kein Log; Ort und Größe sind unbekannt."
+  },
+  {
+   "karte": "Debuff",
+   "grund": "Waterlogged hat keinen eigenen Ort, es stapelt sich durch Wasser und Pfützen."
+  }
+ ]
+}

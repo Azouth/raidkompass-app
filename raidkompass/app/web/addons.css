@@ -1,0 +1,89 @@
+/* Reiter Addons (seiten/addons.js), Ordnerzeilen der arcdps-Komponente und Boon-Liste. Nur Variablen aus
+   theme.css; Farben aus Daten nur in der Vorschau des Mini-Fensters. */
+
+/* ---------- Ordnerzeilen ---------- */
+.arcdps-ordner { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+.arcdps-ordnerliste { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.arcdps-ordnerzeile { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 6px 16px;
+  padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius-klein); background: var(--input); }
+.arcdps-ordnerzeile.aus .arcdps-ordner-text { opacity: 0.6; }
+.arcdps-ordnerliste.kurz .arcdps-ordnerzeile { grid-template-columns: minmax(0, 1fr) auto; padding: 8px 12px; }
+.arcdps-ordner-haken { display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--text-gedaempft); font-size: 14px; }
+.arcdps-haken-label { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
+.arcdps-haken-label input { width: 20px; height: 20px; margin: 0; accent-color: var(--akzent); cursor: pointer; }
+.arcdps-haken-label:focus-within { outline: 2px solid var(--akzent-hell); outline-offset: 2px; border-radius: var(--radius-klein); }
+.arcdps-ordner-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.arcdps-ordnername { color: var(--text); font-weight: 600; font-size: 16px; }
+.arcdps-pfad { font-family: var(--schrift-mono); font-size: 14px; color: var(--text); overflow-wrap: anywhere; }
+.arcdps-ordner-daten { color: var(--text-gedaempft); }
+.arcdps-ordner-text .zugang-text { margin: 4px 0 0; }
+.arcdps-ordner-stand { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.arcdps-aus { color: var(--text-schwach); }
+.arcdps-ordner-fuss { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+.arcdps-ordner-fuss .zugang-text { margin: 0; }
+details.arcdps-zurueck > summary { cursor: pointer; color: var(--text); font-weight: 600; }
+details.arcdps-zurueck[open] > summary { margin-bottom: 10px; }
+.arcdps-zurueck-ordner + .arcdps-zurueck-ordner { margin-top: 14px; }
+.arcdps-zurueck-titel { margin: 0 0 6px; color: var(--text-gedaempft); font-size: 14px; }
+
+/* ---------- Log-Ordner ---------- */
+.addons-label { display: block; margin-top: 6px; }
+.addons-eingabe { display: flex; max-width: 640px; border: 1px solid var(--border); border-radius: var(--radius-klein); background: var(--input); }
+.addons-eingabe:focus-within { border-color: var(--akzent); }
+.addons-pfad { flex: 1 1 auto; min-width: 0; padding: 11px 14px; border: 0; background: transparent; color: var(--text);
+  font-family: var(--schrift-mono); font-size: 15px; outline: none; }
+.addons-endung { display: flex; align-items: center; padding: 0 12px; border-left: 1px solid var(--border); color: var(--text-gedaempft);
+  font-family: var(--schrift-mono); font-size: 14px; white-space: nowrap; }
+.addons-log .knoepfe { margin: 12px 0 4px; }
+.addons-abweichend .knoepfe { margin-top: 8px; }
+.addons-abweichend p { margin: 0; }
+.addons-meldung.gut { color: var(--gruen); }
+.addons-meldung.fehler { color: var(--rot); }
+
+/* ---------- Aussehen und Golem nebeneinander, aufgeklappt ueber die ganze Breite ---------- */
+.addons-unten { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: var(--abstand); align-items: start; }
+.addons-unten > .karte { margin: 0; }
+.addons-aussehen.offen { grid-column: 1 / -1; }
+.addons-vorlagen { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 8px 0 18px; }
+.addons-vorlage { display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-klein);
+  background: var(--input); cursor: pointer; }
+.addons-vorlage.gewaehlt { border-color: var(--akzent-hell); background: var(--panel-hover); }
+.addons-vorlage:focus-within { outline: 2px solid var(--akzent-hell); outline-offset: 2px; }
+.addons-vorlage-kopf { display: flex; align-items: center; gap: 10px; color: var(--text); font-size: 16px; }
+.addons-vorlage-kopf input { width: 18px; height: 18px; margin: 0; accent-color: var(--akzent); }
+.addons-vorlage-marken { display: flex; gap: 6px; min-height: 26px; }
+.addons-vorlage .zugang-text { margin: 0; }
+.addons-mini-leer { display: flex; align-items: center; justify-content: center; min-height: 170px; padding: 14px; text-align: center;
+  border: 1px dashed var(--border); border-radius: var(--radius-klein); color: var(--text-gedaempft); font-size: 14px; }
+
+/* Mini-Fenster: Hintergrund wie ein Spielbild, darauf das arcdps-Fenster mit den Farben der Vorlage. */
+.addons-mini-grund { padding: 12px; border-radius: var(--radius-klein); background: var(--panel); }
+.addons-mini { --mini-fenster: var(--bg); --mini-titel: var(--akzent); --mini-text: var(--text); --mini-rahmen: var(--border); --mini-grau: var(--text-gedaempft);
+  border: 1px solid var(--mini-rahmen); background: var(--mini-fenster); color: var(--mini-text); font-size: 14px; line-height: 1; }
+.addons-mini-titel { padding: 4px 6px; background: var(--mini-titel); font-weight: 700; }
+.addons-mini-zeile { position: relative; display: flex; justify-content: space-between; padding: 4px 6px; }
+.addons-mini-balken { position: absolute; inset: 0 auto 0 0; }
+.addons-mini-name, .addons-mini-zahl { position: relative; }
+.addons-mini-boons { display: flex; justify-content: space-between; gap: 6px; padding: 5px 6px; border-top: 1px solid var(--mini-rahmen); color: var(--mini-grau); }
+
+/* ---------- Boon-Liste (Uebung Test-Golem und Reiter Addons) ---------- */
+.boon-symbol { width: 32px; height: 32px; flex: none; border-radius: 6px; }
+.boon-symbol.bd-leer { display: inline-flex; align-items: center; justify-content: center; background: var(--panel-hover); color: var(--text);
+  font-size: 14px; font-weight: 700; }
+.boon-symbol.klein { width: 24px; height: 24px; border-radius: 5px; }
+/* Chip ohne Symbol (noch nicht geladen, kein Netz): nur der Name; das Bild setzt SymbolNachladen ein. */
+.boon-symbol.klein.bd-leer { display: none; }
+.boon-chip:has(.bd-leer) { padding-left: 12px; }
+.boon-liste { margin: 6px 0 0; padding: 0; list-style: none; }
+.boon-zeile { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.boon-zeile:last-child { border-bottom: 0; }
+.boon-name { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; color: var(--text); font-size: 16px; }
+.boon-de { color: var(--text-gedaempft); font-size: 14px; }
+.boon-stapel { flex: none; }
+.boon-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; padding: 0; list-style: none; }
+.boon-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 5px; border: 1px solid var(--border); border-radius: 999px;
+  background: var(--input); color: var(--text); font-size: 15px; }
+.addons-golem-spalten { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 8px 32px; }
+.addons-golem-spalten .zugang-unter { margin: 8px 0 0; }
+.addons-golem.offen { grid-column: 1 / -1; }
+.gd-uebung .boon-liste { max-width: 560px; }

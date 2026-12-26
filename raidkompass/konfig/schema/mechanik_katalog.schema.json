@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raidkompass.schema/mechanik_katalog.schema.json",
+  "title": "Mechanik-Katalog",
+  "description": "Format von konfig/mechanik_katalog.json; nur katalog.py liest ihn. Zusatzfelder: betrifft (spieler/gegner), log_quote (Anteil Spieler-Kaempfe mit Ereignis in den lokalen Logs; 0 = nur Gegner-Ereignisse; null = dort nie vorgekommen), nur_cm. Doppelte Namen je Boss prueft ein Test, nicht das Schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "bosse"],
+  "properties": {
+    "version": {"const": 1},
+    "stand": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "ei_version_logs": {"type": "string"},
+    "hinweis": {"type": "string"},
+    "allgemein": {
+      "type": "array",
+      "description": "Allgemeine EI-Eintraege (Dead, Downed, Got up, Res, DC ...), fuer alle Bosse gleich.",
+      "items": {"$ref": "#/$defs/eintrag"}
+    },
+    "bosse": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/boss"}}
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1},
+    "boss": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["boss", "trigger_ids", "wing", "mechaniken"],
+      "properties": {
+        "boss": {"$ref": "#/$defs/text"},
+        "trigger_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "integer", "minimum": 1}},
+        "wing": {"type": ["integer", "null"], "minimum": 1},
+        "logs_lokal": {"type": "integer", "minimum": 0, "description": "Zahl der lokalen Logs, an denen der Eintrag geprueft wurde."},
+        "mechaniken": {"type": "array", "items": {"$ref": "#/$defs/eintrag"}}
+      }
+    },
+    "eintrag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ei_name", "ei_voll", "art", "folge", "sicherheit", "was", "ausweichen", "fuer_lead", "quelle",
+                   "betrifft"],
+      "properties": {
+        "ei_name": {"$ref": "#/$defs/text"},
+        "ei_voll": {"$ref": "#/$defs/text"},
+        "name_de": {"$ref": "#/$defs/text", "description": "Kurzer deutscher Zusatz zum englischen EI-Namen, z. B. Failed Green -> gruener Kreis verfehlt."},
+        "art": {"enum": ["fehler", "aufgabe", "info"]},
+        "folge": {"enum": ["down", "schaden", "zeit", "gruppe", "keine"]},
+        "sicherheit": {"enum": ["geprueft", "entwurf"]},
+        "was": {"$ref": "#/$defs/text"},
+        "ausweichen": {"type": "string"},
+        "fuer_lead": {"$ref": "#/$defs/text"},
+        "quelle": {"type": "string", "pattern": "^https://"},
+        "betrifft": {"enum": ["spieler", "gegner"]},
+        "log_quote": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "nur_cm": {"type": "boolean"},
+        "gruppen_fail": {"type": "boolean", "description": "Folge eines Gruppenfehlers (Breakbar nicht gebrochen), nicht des Getroffenen: zaehlt weder in der Mechanik- noch in der Ueberleben-Note."}
+      },
+      "if": {"properties": {"art": {"const": "fehler"}}},
+      "then": {"properties": {"ausweichen": {"minLength": 1}}}
+    }
+  }
+}

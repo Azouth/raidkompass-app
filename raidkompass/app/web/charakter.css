@@ -1,0 +1,103 @@
+/* Reiter "Mein Charakter" (seiten/charakter.js) und Stubs der Teile; Spuren ergaenzen ihre Regeln mit eigenem
+   Praefix (ch-aus-, ch-fr-, ch-wo-, anl-). Farben und Groessen nur aus theme.css. */
+
+.ch-kann { margin: 0 0 18px; padding-left: 22px; line-height: 1.6; }
+.ch-schritt { margin-top: 22px; }
+.ch-schritt:first-of-type { margin-top: 4px; }
+.ch-schritt-titel { font-weight: 600; font-size: 18px; margin-bottom: 10px; }
+.ch-schritt p { margin: 10px 0; }
+.ch-haken, .ch-rechte { list-style: none; margin: 6px 0 10px; padding: 0; display: grid; gap: 8px; }
+.ch-recht { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ch-recht-name { min-width: 250px; }
+.ch-recht-name code { font-size: 15px; }
+.ch-haken li .klein, .ch-rechte li .klein { margin: 2px 0 0; }
+.ch-felder { display: grid; gap: 14px; }
+.ch-rechte-titel { margin-top: 18px; }
+.ch-datenschutz { margin-top: 12px; }
+.ch-ok { font-weight: 600; color: var(--gruen); }
+.ch-status { font-weight: 600; }
+.ch-laedt { color: var(--text-gedaempft); }
+.ch-abbrechen { margin-top: 18px; }
+.ch-frage { flex-basis: 100%; margin: 0 0 8px; }
+.ch-steuer .klein { margin: 10px 0 0; }
+/* Lange Charakternamen: das Feld waechst mit dem Namen, bricht aber nie aus der Karte. */
+.ch-steuer .feld { min-width: 0; max-width: 100%; }
+.ch-steuer select { max-width: 100%; }
+.ch-stand { margin: 0 0 12px; }
+.ch-knopfzeile { margin: 0 0 18px; }
+.ch-arenanet { font-size: 14px; color: var(--text-gedaempft); line-height: 1.45; margin-top: 32px; }
+
+/* Weg-Karte (teile/anleitung.js, Spur B) */
+.anl-karte { margin-top: 12px; }
+.anl-warnung { margin: 8px 0; }
+.anl-achtung > ul { margin: 4px 0 0; padding-left: 22px; }
+.anl-schritte { margin: 6px 0 0; padding-left: 22px; line-height: 1.6; }
+.anl-quellen { margin-top: 10px; }
+.anl-quellen > summary { cursor: pointer; width: max-content; }
+
+/* Befundzeilen der Ausruestung (teile/charakter_ausruestung.js): klickbar wie die Zeilen der Seite Kaempfe, aber
+   mit eigenen Klassen, damit Aenderungen dort hier nichts verschieben. */
+.ch-aus-zeile {
+  display: grid;
+  grid-template-columns: 22px 1fr auto auto;
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-klein);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+.ch-aus-zeile:hover, .ch-aus-zeile.offen { background: var(--flaeche-leicht-hover); }
+.ch-aus-zeile.offen { border-color: var(--border-strong); scroll-margin-top: 8px; }
+/* Die offene Zeile bleibt oben stehen, buendig an der Oberkante: sticky haelt sonst den Innenabstand von `.rumpf
+   .inhalt` frei, und Text scrollt darueber durch. In niedrigen Fenstern nicht, dort verdeckte sie zu viel. */
+@media (min-height: 700px) {
+  .ch-aus-zeile.offen, .ch-fr-anleitung[open] > summary { position: sticky; top: calc(-1 * var(--inhalt-oben)); z-index: 2; }
+}
+.ch-aus-zeile:focus-visible { outline: 2px solid var(--akzent-hell); outline-offset: 2px; }
+.ch-aus-zeile .klein { font-size: 14px; color: var(--text-gedaempft); }
+.ch-aus-pfeil { color: var(--text-gedaempft); font-size: 26px; line-height: 1; }
+.ch-aus-name { font-weight: 600; font-size: 16px; }
+.ch-aus-zeile:hover .ch-aus-name { color: var(--akzent-hell); }
+.ch-aus-block + .ch-aus-block { margin-top: 8px; }
+.ch-aus-block > .karte { margin-top: 8px; }
+.ch-aus-nicht { margin: 0 0 12px; }
+.ch-aus-schliessen { margin-top: 14px; }
+.ch-aus-fraktale { margin-top: 18px; }
+.ch-aus-fraktale > summary { cursor: pointer; width: max-content; font-weight: 600; }
+.ch-aus-fraktale > p { margin: 10px 0; }
+
+/* Planer (teile/charakter_fraktale.js) */
+.ch-fr-anleitung[open] > summary { background: var(--karte-dicht); }
+.ch-fr-anleitung > .knoepfe { margin-top: 10px; }
+.ch-fr-vergleich { margin: 10px 0; }
+.ch-fr-fuer { margin: 0 0 8px; }
+
+/* Woche (teile/charakter_woche.js): drei Kontostaende in einer Reihe statt zwei und eine allein. */
+.kacheln.ch-wo-konto { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Drei schmale Spalten: lange Woerter wie "Magnetitscherben" trennen statt aus der Kachel zu laufen. */
+.kacheln.ch-wo-konto .label { hyphens: auto; overflow-wrap: break-word; }
+/* Zahlen auf einer Hoehe, auch wenn ein Label zwei Zeilen braucht: die Zeilen der Kacheln teilen ein Raster. */
+.kacheln.ch-wo-konto { grid-template-rows: auto auto auto; }
+.kacheln.ch-wo-konto > .kachel { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+/* Planer: +9 ist die Empfehlung (hervorgehoben), die Mischung steht gedaempft darunter, gleich breit. */
+.ch-fr-empfohlen { border-color: var(--akzent); }
+.ch-fr-wege-block > .karte { margin-bottom: 0; }
+.ch-fr-summe { margin: 10px 0; }
+.ch-fr-platz { margin: 8px 0; }
+.ch-fr-wichtig { margin: 12px 0; padding: 10px 14px; border: 1px solid var(--gelb); border-radius: var(--radius-klein); background: var(--gelb-bg); }
+.ch-fr-wichtig > strong { color: var(--gelb); }
+.ch-fr-guenstiger { margin: 12px 0 var(--abstand); padding: 12px 16px; border: 1px dashed var(--border-strong); border-radius: var(--radius); color: var(--text-gedaempft); }
+.ch-fr-guenstiger p { margin: 4px 0; }
+.ch-fr-guenstiger-wert { font-size: 1.1rem; font-weight: 600; color: var(--text); }
+.ch-rechte-hinweis { border-color: var(--gelb); background: var(--gelb-bg); }
+.ch-rechte-hinweis .ch-status > span { color: var(--gelb); }
+.ch-aus-gruppe { margin: 14px 0 2px; }
+.ch-fr-wichtig > p { margin: 0; }
+.ch-fr-wichtig > ul { margin: 4px 0 0; padding-left: 22px; }

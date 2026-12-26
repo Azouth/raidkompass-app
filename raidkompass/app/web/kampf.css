@@ -1,0 +1,177 @@
+/* Kampfseite: oben Rolle, Ergebnis, Noten, Tipp, Boons; unten Raid-Lead-Teil, Squad, Details, Tipps. Farben und
+   Abstaende nur ueber theme.css; die Grafik-Bausteine bringen grafik.css mit. */
+
+.kampf-seite .karte > .klein { margin: 0 0 6px; }
+
+/* ---------- Oben fuer alle (teile/kampf_kopf.js) ---------- */
+.kopf-karte { border-color: color-mix(in srgb, var(--akzent) 35%, var(--border)); }
+.ks-rolle { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 17px; }
+.ks-rolle b { font-weight: 600; }
+.ks-rolle .knopf.klein { padding: 4px 12px; font-size: 14px; }
+.kampf-seite .leise { color: var(--label); font-size: 14px; }
+.ks-sicht { margin: 6px 0 0; }
+.ks-sicht .text-link { margin-left: 8px; }
+.rolle-karte { margin-top: 10px; padding: 12px 14px; border: 1px solid color-mix(in srgb, var(--gelb) 45%, var(--border)); border-radius: var(--radius-klein); }
+.rolle-karte[hidden] { display: none; }
+.rolle-karte > .klein { margin: 0; }
+.rolle-karte .knoepfe { margin-top: 10px; }
+.rolle-meldung:empty { display: none; }
+/* Kennzahl-Zeile: grosse Zahl, kleines Wort darunter (Vorbild alter Analyzer); schmal, damit die Noten oben bleiben */
+.ks-zahlen { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.ks-zahl { display: flex; flex-direction: column; gap: 2px; min-width: 120px; padding: 8px 16px; border: 1px solid var(--karte-rand); border-radius: var(--radius-kachel); background: var(--karte-stufe); }
+.ks-zahl > b { font-size: 24px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.ks-zahl > span { font-size: 14px; color: var(--text-gedaempft); }
+.ks-zahl.kill > b { color: var(--gruen); }
+.ks-zahl.wipe > b { color: var(--rot); }
+/* "alle Ziele" unter "Dein DPS": so bleibt die Kachel schmal und die Kennzahlen im kleinen Fenster in einer Reihe */
+.ks-zahl.dps .ks-zusatz { display: block; }
+/* Beim Kill fehlt die Leiste darunter, die sonst den Abstand zu den Noten gibt */
+.ks-zahlen + .ks-noten-kopf, .ks-zahlen + .ks-satz { margin-top: 18px; }
+.ks-reste { margin: 10px 0 0; }
+/* Leiste 100 -> 0: gefuellt ist das geschaffte Boss-Leben; Text darueber, Phasennamen darunter */
+.ks-leben { position: relative; height: 12px; margin: 38px 0 30px; border-radius: 6px; background: var(--spur); }
+.ks-weg { position: absolute; inset: 0 auto 0 0; border-radius: 6px; background: var(--verlauf); }
+.ks-strich { position: absolute; top: -5px; bottom: -5px; width: 2px; margin-left: -1px; background: var(--text-gedaempft); cursor: help; }
+.ks-strich span { position: absolute; top: 20px; left: 50%; transform: translateX(-50%); font-size: 14px; color: var(--text-gedaempft); white-space: nowrap; font-style: normal; }
+/* "57 % uebrig" beginnt am Anfang des leeren Rests; bei schmalem Rest endet es rechts */
+.ks-ende { position: absolute; top: -26px; margin-left: 6px; font-size: 15px; font-weight: 600; white-space: nowrap; }
+.ks-ende.rechts { margin-left: 0; transform: translateX(-100%); }
+.ks-noten-kopf { display: flex; align-items: baseline; gap: 10px; margin: 4px 0 10px; font-weight: 600; }
+.ks-noten { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+/* Inhalt oben statt mittig: Kacheln einer Reihe sind gleich hoch, kurze standen sonst verloren in der Mitte. */
+.ks-kachel { display: flex; align-items: flex-start; gap: 16px; padding: 16px; border: 1px solid var(--karte-rand); border-radius: var(--radius-kachel); background: var(--karte-stufe); box-shadow: var(--lichtkante); }
+.ks-kachel-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ks-bereich { font-size: 16px; font-weight: 600; }
+.ks-halb { font-size: 14px; color: var(--text-gedaempft); line-height: 1.35; }
+.ks-kachel .inline-balken { flex-wrap: wrap; gap: 4px 8px; min-width: 0; }
+/* Proportionale Schrift: "88,7 % von 100" passt so auch im kleinen Fenster in die Kachel */
+.ks-kachel .inline-balken .mono { min-width: 0; text-align: left; font-family: var(--schrift); }
+.ks-kachel .inline-balken .spur { min-width: 50px; }
+/* Beschriftete Spur (Schaden) in eigener Zeile: S-Grenze und Mitte liegen nur 10 % der Mitte auseinander */
+.ks-kachel .inline-balken { display: flex; }
+.ks-kachel .inline-balken .spur.beschriftet { flex-basis: 100%; }
+/* Schaden-Note: Zeilen unter der Spur (naechste Note, Bestwert, Vergleichsblock) */
+.ks-zeile { display: block; color: var(--text-gedaempft); }
+/* Tipp: Rand links statt Farbwort */
+.ks-tipp { display: flex; gap: 10px; align-items: baseline; margin-top: 16px; padding: 10px 14px; border-left: 3px solid var(--akzent-hell);
+  border-radius: var(--radius-klein); background: var(--flaeche-tief); font-size: 16px; line-height: 1.45; }
+.ks-tipp b { white-space: nowrap; }
+.ks-boons { margin-top: 18px; }
+/* Karte "Deine Gruppe": Note, wer, Rollenleistung; die eigene Zeile mit Akzentkante wie in der Squad-Tabelle */
+.ks-gruppe { margin-top: 18px; }
+.ks-gl { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.ks-gl-kopf { display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(0, 42%); gap: 12px; padding: 0 10px 4px 13px; font-size: 14px; color: var(--text-gedaempft); }
+.ks-legende { margin: 12px 0 0; color: var(--text-gedaempft); }
+.ks-legende b { color: var(--gelb); }
+.ks-gl-zeile { display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(0, 42%); align-items: center; gap: 12px; padding: 6px 10px; border-left: 3px solid transparent; border-radius: var(--radius-klein); }
+.ks-gl-zeile.ich { border-left-color: var(--akzent); background: color-mix(in srgb, var(--akzent) 8%, transparent); }
+.ks-gl-wer { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; min-width: 0; }
+.ks-gl-wer .leise { flex-basis: 100%; font-size: 14px; }
+.ks-gl-leistung { display: grid; grid-template-columns: 120px minmax(0, 1fr); align-items: center; gap: 8px; }
+.ks-gl-was { font-size: 14px; color: var(--text-gedaempft); }
+.ks-gl-zeile > .abzeichen { justify-self: start; }
+.ks-gl-leistung .inline-balken { display: flex; min-width: 0; }
+.ks-gl-leistung .inline-balken .spur { min-width: 40px; }
+.kampf-seite .ks-unter { margin: 0 0 10px; font-size: 14px; font-weight: 600; color: var(--text-gedaempft); letter-spacing: 0.08em; text-transform: uppercase; }
+.ich-karte { border-color: color-mix(in srgb, var(--gelb) 45%, var(--border)); }
+.ich-karte .knoepfe { margin-top: 10px; flex-wrap: wrap; }
+.ich-meldung:empty { display: none; }
+
+/* ---------- Unten fuer Raid-Leads ---------- */
+.ks-trenner { display: flex; align-items: center; gap: 12px; margin-top: 8px; color: var(--label); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
+.ks-trenner::after { content: ""; flex: 1; height: 1px; background: var(--border-strong); }
+.kampf-seite .guide-link { font-weight: 500; }
+.detail-karte details.aufklapp:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+.ks-schaden .ks-unter { margin-top: 0; }
+.ks-satz { margin: 0 0 6px; font-size: 16px; color: var(--text-gedaempft); }
+.ks-eins { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 28px; margin: 10px 0 12px; }
+.ks-zahl { font-size: 30px; font-weight: 600; line-height: 1.15; }
+.ks-zahl.akzent { color: var(--akzent-hell); }
+.ks-quelle { margin: 8px 0 0; }
+.ks-schaden-satz { margin: 0 0 6px; }
+
+/* ---------- Squad ---------- */
+.kampf-squad td { vertical-align: top; }
+.kampf-squad td:first-child { position: sticky; left: 0; z-index: 1; background: var(--panel); }
+.kampf-squad tr.ich td:first-child { background: color-mix(in srgb, var(--akzent) 10%, var(--panel)); box-shadow: inset 3px 0 0 var(--akzent-hell); }
+/* Schmale Balken, damit die ganze Squad bei 960 Pixeln moeglichst ohne Querrollen passt. */
+.kampf-squad .inline-balken { min-width: 0; gap: 6px; }
+.kampf-squad .inline-balken .mono { min-width: 52px; }
+.kampf-squad .inline-balken .spur { min-width: 36px; }
+.abgabe-zeile { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; column-gap: 8px; white-space: nowrap; }
+.abgabe-zeile .abgabe-boon { flex-basis: 100%; text-align: right; }
+.abgabe-zeile + .abgabe-zeile { margin-top: 4px; }
+.abgabe-boon { font-size: 14px; color: var(--text-gedaempft); }
+.tod-zelle { position: relative; min-width: 96px; }
+.tz-zeile, .tz-mehr > summary { display: inline-flex; gap: 10px; justify-content: flex-end; font-family: var(--schrift-mono); }
+.tz-mehr > summary { cursor: pointer; list-style: none; }
+.tz-mehr > summary::after { content: "›"; color: var(--label); }
+.tz-mehr[open] > summary::after { content: "⌄"; }
+.tz-mehr > summary::-webkit-details-marker { display: none; }
+.tz b { margin-right: 3px; }
+.tz.down { color: var(--gelb); }
+.tz.tod { color: var(--rot); }
+.tz.grau { color: var(--label); }
+.tz-ursache { max-width: 190px; margin: 4px 0 0 auto; text-align: right; }
+
+/* ---------- Downs, Tode und Hinweise ---------- */
+.hinweise { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.hinweis { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 12px 16px; border-radius: var(--radius-kachel); background: var(--karte-stufe); }
+.hinweis[hidden] { display: none; }
+.hw-zeichen { font-weight: 700; text-align: center; line-height: 1.5; }
+.hinweis.hw-mechanik .hw-zeichen { color: var(--gelb); }
+.hinweis.hw-treffer .hw-zeichen { color: var(--rot); }
+.hinweis.hw-fehler .hw-zeichen, .hinweis.hw-verbrauch .hw-zeichen { color: var(--akzent-hell); }
+.hinweis.hw-gut .hw-zeichen { color: var(--gruen); }
+.hinweis.hw-grau, .hinweis.hw-unbekannt { background: transparent; border: 1px solid var(--border); color: var(--text-gedaempft); }
+.hinweis.hw-grau .hw-zeichen, .hinweis.hw-unbekannt .hw-zeichen { color: var(--label); }
+.hinweis.unsicher { border: 1px dashed var(--border-strong); }
+.hw-text { line-height: 1.45; }
+.hw-ausweichen { margin-top: 4px; color: var(--text); font-size: 15px; }
+.hw-ausweichen::before { content: "\2192  "; color: var(--akzent-hell); }
+.hw-ziel { font-family: var(--schrift-mono); font-size: 14px; white-space: nowrap; }
+/* Zeilen mit Ziel reagieren als Ganzes (Fund: das Gruppenthema sah nicht klickbar aus) */
+.hinweis.klickbar { cursor: pointer; }
+.hinweis.klickbar:hover { outline: 1px solid var(--akzent-hell); }
+
+/* ---------- Aufklappbare Teile und Tipps ---------- */
+/* Nur <details>: "aufklapp" heisst auf der Seite Kaempfe auch der Pfeil in .wing-leiste (coach.css). */
+details.aufklapp { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 12px; }
+.karte > details.aufklapp:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+.aufklapp > summary { cursor: pointer; width: max-content; max-width: 100%; font-weight: 600; color: var(--text); }
+.aufklapp > summary:hover { color: var(--akzent-hell); }
+.aufklapp > summary:focus-visible { outline: 2px solid var(--akzent-hell); outline-offset: 2px; border-radius: 3px; }
+.aufklapp-inhalt { margin-top: 10px; }
+.tipps-frage { border-color: color-mix(in srgb, var(--akzent) 35%, var(--border)); }
+.tipps-frage .knoepfe { margin: 10px 0; }
+.tp-stand { margin: 0 0 8px; }
+.tp-gruende { margin: 6px 0; padding-left: 20px; line-height: 1.5; }
+.tp-waffen { display: flex; flex-wrap: wrap; gap: 12px 40px; }
+.tp-abstand { margin-top: 12px; }
+.tp-skills { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.tp-skills li { display: inline-flex; align-items: center; gap: 6px; }
+.skill-bild { width: 26px; height: 26px; border-radius: 3px; }
+.tp-meldung:empty { display: none; }
+
+/* ---------- Startseite: Abzeichen des letzten Kampfes (seiten/start.js) ---------- */
+/* Zwischen Pillen, Noten und Knoepfen je eine Gruppe Abstand (16 px). */
+.start-noten { margin: var(--abstand-kacheln) 0; }
+.start-noten-liste { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: var(--abstand-zeilen); }
+.start-note { display: inline-flex; align-items: center; gap: 8px; }
+.ks-grenzen { margin: 8px 0 0; }
+.ks-was { margin-left: 6px; }
+.ks-schaden .knoepfe { margin-top: 10px; align-items: center; }
+
+/* Kopf im kleinen Fenster kompakter: Pillen und Zurueck in einer Zeile, ohne Tastenhinweis */
+@media (max-width: 1100px) {
+  .titelzeile:has(+ .kampf-seite) > .rechts { flex-wrap: nowrap; gap: 8px; }
+  .titelzeile:has(+ .kampf-seite) > .rechts .knopf { padding: 6px 12px; white-space: nowrap; }
+  .titelzeile:has(+ .kampf-seite) > .rechts .taste { display: none; }
+  .ks-kachel { gap: 10px; padding: 12px; }
+  /* Kleines Fenster: zwei Spalten statt drei schmaler, eine einzelne letzte Kachel ueber die ganze Breite. */
+  .ks-noten { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ks-noten > .ks-kachel:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .ks-gl-leistung { grid-template-columns: 100px minmax(0, 1fr); }
+  .ks-kachel .abzeichen.kurz.gross { min-width: 44px; height: 44px; border-radius: 11px; font-size: 24px; }
+  .ks-kachel .abzeichen.kurz.gross .buchstabe { font-size: 24px; }
+}

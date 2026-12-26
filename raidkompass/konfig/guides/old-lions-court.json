@@ -1,0 +1,9188 @@
+{
+ "stand": 1,
+ "slug": "old-lions-court",
+ "trigger_ids": [
+  25413,
+  25414
+ ],
+ "nr": 4,
+ "sicherheit": "entwurf",
+ "einleitung": "Drei Bosse, runde Arena: Vermilion (rot), Arsenite (grün) und Indigo (blau).",
+ "pruefung": {
+  "mess": {
+   "datum": "2026-12-22",
+   "beleg": "eigene Auswertung"
+  },
+  "fakten": {
+   "datum": "2026-12-20",
+   "beleg": "eigene Auswertung"
+  },
+  "sicht": {
+   "datum": "2026-12-22",
+   "beleg": "eigene Auswertung"
+  }
+ },
+ "spielbuild": {
+  "build": 211604,
+  "datum": "2026-12-14",
+  "quelle": "L2",
+  "hinweis": "Positionen aus 6 Top-Logs, das ist der neueste Spielstand darin."
+ },
+ "quellen": {
+  "Q1": {
+   "titel": "Guild Wars 2 Wiki: Old Lion's Court",
+   "url": "https://wiki.guildwars2.com/wiki/Old_Lion%27s_Court",
+   "abruf": "2026-12-22"
+  },
+  "Q2": {
+   "titel": "Snow Crows: Old Lion's Court CM",
+   "url": "https://snowcrows.com/guides/strikes/old-lions-court-cm",
+   "datum": "2026-11-10",
+   "abruf": "2026-12-20"
+  },
+  "Q3": {
+   "titel": "Hardstuck: Old Lion's Court",
+   "url": "https://hardstuck.gg/gw2/guides/end-of-dragons/old-lions-court/",
+   "abruf": "2026-12-20"
+  },
+  "Q4": {
+   "titel": "Elite Insights: OldLionsCourt.cs (Radien, Zeiten)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidEncounters/EndOfDragons/Bosses/OldLionsCourt.cs",
+   "abruf": "2026-12-20"
+  },
+  "L1": {
+   "titel": "Messung Normal: 3 Logs, nach Top-Gruppen gemessen",
+   "log": "guide-messung/old-lions-court.json",
+   "modus": "normal",
+   "abruf": "2026-12-22"
+  },
+  "L2": {
+   "titel": "Messung CM: 3 Logs, nach Top-Gruppen gemessen",
+   "log": "guide-messung/old-lions-court.json",
+   "modus": "cm",
+   "abruf": "2026-12-22"
+  },
+  "L3": {
+   "titel": "Messung Szenen: 6 Replays (3 Normal, 3 CM)",
+   "log": "guide-messung/old-lions-court-szenen.json",
+   "abruf": "2026-12-22"
+  }
+ },
+ "begriffe": [
+  {
+   "wort": "Breakbar",
+   "erklaerung": "Leiste unter dem Lebensbalken. Leert ihr sie mit CC, ist der Gegner kurz wehrlos."
+  },
+  {
+   "wort": "CC",
+   "erklaerung": "Crowd Control: Fähigkeiten wie Betäuben, Wegstoßen oder Umwerfen. Sie leeren die Breakbar."
+  },
+  {
+   "wort": "Vermilion",
+   "erklaerung": "Prototype Vermilion, der rote Watchknight (im deutschen Spiel: Prototyp Vermillion)."
+  },
+  {
+   "wort": "Arsenite",
+   "erklaerung": "Prototype Arsenite, der grüne Watchknight (im deutschen Spiel: Prototyp Arsenit)."
+  },
+  {
+   "wort": "Indigo",
+   "erklaerung": "Prototype Indigo, der blaue Watchknight (im deutschen Spiel: Prototyp Indigo)."
+  },
+  {
+   "wort": "Puzzle",
+   "erklaerung": "Nur im CM: Alle drei stehen zugleich da. An der Aufstellung erkennt ihr, wen ihr brechen müsst."
+  },
+  {
+   "wort": "Ladung",
+   "erklaerung": "Tribocharge: ein blauer Effekt auf dir. Nach fünf Sekunden bleibt dort, wo du stehst, eine rote Fläche."
+  },
+  {
+   "wort": "Sog",
+   "erklaerung": "Pernicious Vortex: Arsenite zieht euch zu sich heran."
+  }
+ ],
+ "arena": {
+  "gelaende": {
+   "art": "prozedural",
+   "stil": "saal",
+   "umgebung": "halle"
+  },
+  "rechteck": [
+   -1450,
+   2983,
+   1600,
+   6033
+  ],
+  "drehung": 0,
+  "r": 1420,
+  "r_quelle": "L3",
+  "legende": "Norden ist oben. Im Normalmodus steht Vermilion rechts, Arsenite links oben und Indigo links unten. Im CM landen alle zuerst in der Mitte.",
+  "formen": [
+   {
+    "art": "kreis",
+    "mitte": "mitte",
+    "r": 1420,
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "wand",
+    "material": "stein",
+    "quelle": "L3"
+   }
+  ],
+  "orte": {
+   "mitte": {
+    "x": 75,
+    "y": 4508,
+    "quelle": "Q4"
+   },
+   "lp_rot": {
+    "x": 675,
+    "y": 4508,
+    "quelle": "L3",
+    "messung": "landeplaetze/rot"
+   },
+   "lp_gruen": {
+    "x": -225,
+    "y": 5027,
+    "quelle": "L3",
+    "messung": "landeplaetze/gruen"
+   },
+   "lp_blau": {
+    "x": -225,
+    "y": 3988,
+    "quelle": "L3",
+    "messung": "landeplaetze/blau"
+   },
+   "lp_cm": {
+    "x": 75,
+    "y": 4508,
+    "quelle": "L3",
+    "messung": "landeplaetze/cm"
+   },
+   "lp_letzte_rot": {
+    "x": 75,
+    "y": 5108,
+    "quelle": "L3",
+    "messung": "landeplaetze/letzte_rot"
+   },
+   "lp_letzte_gruen": {
+    "x": -445,
+    "y": 4208,
+    "quelle": "L3",
+    "messung": "landeplaetze/letzte_gruen"
+   },
+   "lp_letzte_blau": {
+    "x": 595,
+    "y": 4208,
+    "quelle": "L3",
+    "messung": "landeplaetze/letzte_blau"
+   },
+   "rf_g_1": {
+    "x": 614,
+    "y": 4840,
+    "quelle": "L3",
+    "messung": "reihenfolge/gruppe/0"
+   },
+   "rf_g_2": {
+    "x": 650,
+    "y": 4701,
+    "quelle": "L3",
+    "messung": "reihenfolge/gruppe/5"
+   },
+   "rf_g_3": {
+    "x": 815,
+    "y": 4683,
+    "quelle": "L3",
+    "messung": "reihenfolge/gruppe/8"
+   },
+   "rf_g_4": {
+    "x": 409,
+    "y": 4685,
+    "quelle": "L3",
+    "messung": "reihenfolge/gruppe/12"
+   },
+   "rf_g_5": {
+    "x": -158,
+    "y": 4655,
+    "quelle": "L3",
+    "messung": "reihenfolge/gruppe/13"
+   },
+   "rf_g_6": {
+    "x": -333,
+    "y": 4745,
+    "quelle": "L3",
+    "messung": "reihenfolge/gruppe/14"
+   },
+   "rf_g_7": {
+    "x": -448,
+    "y": 4843,
+    "quelle": "L3",
+    "messung": "reihenfolge/gruppe/18"
+   },
+   "rf_g_8": {
+    "x": -465,
+    "y": 4512,
+    "quelle": "L3",
+    "messung": "reihenfolge/gruppe/26"
+   },
+   "rf_g_9": {
+    "x": -468,
+    "y": 3962,
+    "quelle": "L3",
+    "messung": "reihenfolge/gruppe/27"
+   },
+   "rf_g_10": {
+    "x": -352,
+    "y": 3822,
+    "quelle": "L3",
+    "messung": "reihenfolge/gruppe/28"
+   },
+   "rf_d1": {
+    "x": 500,
+    "y": 4640,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "rf_d2": {
+    "x": -420,
+    "y": 4760,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "rf_d3": {
+    "x": -300,
+    "y": 3800,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "rc_d": {
+    "x": 290,
+    "y": 4600,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "landung_gruen_b": {
+    "x": -225,
+    "y": 5027,
+    "quelle": "L3",
+    "messung": "landung_gruen/boss"
+   },
+   "landung_gruen_d0": {
+    "x": 560,
+    "y": 4680,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "landung_gruen_d1": {
+    "x": -440,
+    "y": 4640,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "landung_gruen_f": {
+    "x": 330,
+    "y": 4560,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "landung_gruen_g_1": {
+    "x": 842,
+    "y": 4702,
+    "quelle": "L3",
+    "messung": "landung_gruen/gruppe/0"
+   },
+   "landung_gruen_g_2": {
+    "x": 658,
+    "y": 4699,
+    "quelle": "L3",
+    "messung": "landung_gruen/gruppe/1"
+   },
+   "landung_gruen_g_3": {
+    "x": 498,
+    "y": 4682,
+    "quelle": "L3",
+    "messung": "landung_gruen/gruppe/2"
+   },
+   "landung_gruen_g_4": {
+    "x": 222,
+    "y": 4717,
+    "quelle": "L3",
+    "messung": "landung_gruen/gruppe/3"
+   },
+   "landung_gruen_g_5": {
+    "x": -65,
+    "y": 4686,
+    "quelle": "L3",
+    "messung": "landung_gruen/gruppe/4"
+   },
+   "landung_gruen_g_6": {
+    "x": -211,
+    "y": 4656,
+    "quelle": "L3",
+    "messung": "landung_gruen/gruppe/5"
+   },
+   "landung_gruen_g_7": {
+    "x": -323,
+    "y": 4727,
+    "quelle": "L3",
+    "messung": "landung_gruen/gruppe/6"
+   },
+   "landung_gruen_g_8": {
+    "x": -439,
+    "y": 4761,
+    "quelle": "L3",
+    "messung": "landung_gruen/gruppe/8"
+   },
+   "landung_blau_b": {
+    "x": -225,
+    "y": 3988,
+    "quelle": "L3",
+    "messung": "landung_blau/boss"
+   },
+   "landung_blau_d0": {
+    "x": -430,
+    "y": 4600,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "landung_blau_d1": {
+    "x": -340,
+    "y": 3760,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "landung_blau_f": {
+    "x": -150,
+    "y": 4420,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "landung_blau_g_1": {
+    "x": -532,
+    "y": 4754,
+    "quelle": "L3",
+    "messung": "landung_blau/gruppe/0"
+   },
+   "landung_blau_g_2": {
+    "x": -505,
+    "y": 4604,
+    "quelle": "L3",
+    "messung": "landung_blau/gruppe/1"
+   },
+   "landung_blau_g_3": {
+    "x": -443,
+    "y": 4395,
+    "quelle": "L3",
+    "messung": "landung_blau/gruppe/2"
+   },
+   "landung_blau_g_4": {
+    "x": -446,
+    "y": 4101,
+    "quelle": "L3",
+    "messung": "landung_blau/gruppe/3"
+   },
+   "landung_blau_g_5": {
+    "x": -434,
+    "y": 3858,
+    "quelle": "L3",
+    "messung": "landung_blau/gruppe/4"
+   },
+   "landung_blau_g_6": {
+    "x": -342,
+    "y": 3861,
+    "quelle": "L3",
+    "messung": "landung_blau/gruppe/5"
+   },
+   "landung_blau_g_7": {
+    "x": -419,
+    "y": 3787,
+    "quelle": "L3",
+    "messung": "landung_blau/gruppe/8"
+   },
+   "landung_blau_g_8": {
+    "x": -339,
+    "y": 3846,
+    "quelle": "L3",
+    "messung": "landung_blau/gruppe/14"
+   },
+   "landung_rot_b": {
+    "x": -425,
+    "y": 4516,
+    "quelle": "L3",
+    "messung": "landung_rot/boss"
+   },
+   "landung_rot_d0": {
+    "x": 300,
+    "y": 4640,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "landung_rot_d1": {
+    "x": -200,
+    "y": 4700,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "landung_rot_f": {
+    "x": 560,
+    "y": 4640,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "landung_rot_g_1": {
+    "x": 252,
+    "y": 4727,
+    "quelle": "L3",
+    "messung": "landung_rot/gruppe/0"
+   },
+   "landung_rot_g_2": {
+    "x": 301,
+    "y": 4838,
+    "quelle": "L3",
+    "messung": "landung_rot/gruppe/2"
+   },
+   "landung_rot_g_3": {
+    "x": 59,
+    "y": 4910,
+    "quelle": "L3",
+    "messung": "landung_rot/gruppe/4"
+   },
+   "landung_rot_g_4": {
+    "x": -157,
+    "y": 4911,
+    "quelle": "L3",
+    "messung": "landung_rot/gruppe/5"
+   },
+   "landung_rot_g_5": {
+    "x": -185,
+    "y": 4807,
+    "quelle": "L3",
+    "messung": "landung_rot/gruppe/6"
+   },
+   "landung_rot_g_6": {
+    "x": -197,
+    "y": 4693,
+    "quelle": "L3",
+    "messung": "landung_rot/gruppe/13"
+   },
+   "landung_rot_g_7": {
+    "x": -101,
+    "y": 4679,
+    "quelle": "L3",
+    "messung": "landung_rot/gruppe/15"
+   },
+   "erstes_rot": {
+    "x": 875,
+    "y": 4508,
+    "quelle": "L3",
+    "messung": "triple/t1/rot"
+   },
+   "erstes_gruen": {
+    "x": -491,
+    "y": 5073,
+    "quelle": "L3",
+    "messung": "triple/t1/gruen"
+   },
+   "erstes_blau": {
+    "x": 75,
+    "y": 3708,
+    "quelle": "L3",
+    "messung": "triple/t1/blau"
+   },
+   "erstes_g_1": {
+    "x": -292,
+    "y": 3975,
+    "quelle": "L3",
+    "messung": "triple/t1/gruppe/0"
+   },
+   "erstes_g_2": {
+    "x": -332,
+    "y": 4190,
+    "quelle": "L3",
+    "messung": "triple/t1/gruppe/1"
+   },
+   "erstes_g_3": {
+    "x": -359,
+    "y": 4412,
+    "quelle": "L3",
+    "messung": "triple/t1/gruppe/2"
+   },
+   "erstes_g_4": {
+    "x": -400,
+    "y": 4666,
+    "quelle": "L3",
+    "messung": "triple/t1/gruppe/3"
+   },
+   "erstes_g_5": {
+    "x": -446,
+    "y": 4804,
+    "quelle": "L3",
+    "messung": "triple/t1/gruppe/4"
+   },
+   "erstes_g_6": {
+    "x": -439,
+    "y": 4938,
+    "quelle": "L3",
+    "messung": "triple/t1/gruppe/6"
+   },
+   "erstes_g_7": {
+    "x": -133,
+    "y": 4823,
+    "quelle": "L3",
+    "messung": "triple/t1/gruppe/8"
+   },
+   "erstes_g_8": {
+    "x": 139,
+    "y": 4817,
+    "quelle": "L3",
+    "messung": "triple/t1/gruppe/9"
+   },
+   "erstes_g_9": {
+    "x": 445,
+    "y": 4784,
+    "quelle": "L3",
+    "messung": "triple/t1/gruppe/10"
+   },
+   "erstes_g_10": {
+    "x": 624,
+    "y": 4770,
+    "quelle": "L3",
+    "messung": "triple/t1/gruppe/11"
+   },
+   "erstes_g_11": {
+    "x": 731,
+    "y": 4815,
+    "quelle": "L3",
+    "messung": "triple/t1/gruppe/13"
+   },
+   "erstes_db": {
+    "x": -322,
+    "y": 4974,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "erstes_ds": {
+    "x": 575,
+    "y": 4508,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "erstes_d0": {
+    "x": -6,
+    "y": 4709,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "zweites_rot": {
+    "x": 75,
+    "y": 5308,
+    "quelle": "L3",
+    "messung": "triple/t2/rot"
+   },
+   "zweites_gruen": {
+    "x": 75,
+    "y": 4508,
+    "quelle": "L3",
+    "messung": "triple/t2/gruen"
+   },
+   "zweites_blau": {
+    "x": 875,
+    "y": 4508,
+    "quelle": "L3",
+    "messung": "triple/t2/blau"
+   },
+   "zweites_g_1": {
+    "x": 220,
+    "y": 4403,
+    "quelle": "L3",
+    "messung": "triple/t2/gruppe/0"
+   },
+   "zweites_g_2": {
+    "x": 177,
+    "y": 4547,
+    "quelle": "L3",
+    "messung": "triple/t2/gruppe/2"
+   },
+   "zweites_g_3": {
+    "x": 121,
+    "y": 4786,
+    "quelle": "L3",
+    "messung": "triple/t2/gruppe/3"
+   },
+   "zweites_g_4": {
+    "x": 111,
+    "y": 5058,
+    "quelle": "L3",
+    "messung": "triple/t2/gruppe/4"
+   },
+   "zweites_g_5": {
+    "x": 489,
+    "y": 4994,
+    "quelle": "L3",
+    "messung": "triple/t2/gruppe/8"
+   },
+   "zweites_g_6": {
+    "x": 788,
+    "y": 4898,
+    "quelle": "L3",
+    "messung": "triple/t2/gruppe/9"
+   },
+   "zweites_g_7": {
+    "x": 1045,
+    "y": 4773,
+    "quelle": "L3",
+    "messung": "triple/t2/gruppe/10"
+   },
+   "zweites_g_8": {
+    "x": 1141,
+    "y": 4714,
+    "quelle": "L3",
+    "messung": "triple/t2/gruppe/11"
+   },
+   "zweites_db": {
+    "x": 110,
+    "y": 5153,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "zweites_ds": {
+    "x": 1205,
+    "y": 4508,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "zweites_d0": {
+    "x": 135,
+    "y": 4768,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "drittes_rot": {
+    "x": 75,
+    "y": 3708,
+    "quelle": "L3",
+    "messung": "triple/t3/rot"
+   },
+   "drittes_gruen": {
+    "x": 75,
+    "y": 5308,
+    "quelle": "L3",
+    "messung": "triple/t3/gruen"
+   },
+   "drittes_blau": {
+    "x": -725,
+    "y": 4508,
+    "quelle": "L3",
+    "messung": "triple/t3/blau"
+   },
+   "drittes_g_1": {
+    "x": -25,
+    "y": 4565,
+    "quelle": "L3",
+    "messung": "triple/t3/gruppe/0"
+   },
+   "drittes_g_2": {
+    "x": -137,
+    "y": 4572,
+    "quelle": "L3",
+    "messung": "triple/t3/gruppe/3"
+   },
+   "drittes_g_3": {
+    "x": -398,
+    "y": 4514,
+    "quelle": "L3",
+    "messung": "triple/t3/gruppe/5"
+   },
+   "drittes_g_4": {
+    "x": -101,
+    "y": 4298,
+    "quelle": "L3",
+    "messung": "triple/t3/gruppe/9"
+   },
+   "drittes_g_5": {
+    "x": 137,
+    "y": 4180,
+    "quelle": "L3",
+    "messung": "triple/t3/gruppe/10"
+   },
+   "drittes_g_6": {
+    "x": 230,
+    "y": 4074,
+    "quelle": "L3",
+    "messung": "triple/t3/gruppe/12"
+   },
+   "drittes_db": {
+    "x": -500,
+    "y": 4543,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "drittes_ds": {
+    "x": 405,
+    "y": 3708,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "drittes_d0": {
+    "x": -65,
+    "y": 4568,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "gruen_mitte_rot": {
+    "x": -588,
+    "y": 4955,
+    "quelle": "L3",
+    "messung": "puzzle/gruen_mitte/rot"
+   },
+   "gruen_mitte_gruen": {
+    "x": 75,
+    "y": 4508,
+    "quelle": "L3",
+    "messung": "puzzle/gruen_mitte/gruen"
+   },
+   "gruen_mitte_blau": {
+    "x": 522,
+    "y": 5171,
+    "quelle": "L3",
+    "messung": "puzzle/gruen_mitte/blau"
+   },
+   "gruen_mitte_g_1": {
+    "x": -363,
+    "y": 4984,
+    "quelle": "L3",
+    "messung": "puzzle/gruen_mitte/gruppe/0"
+   },
+   "gruen_mitte_g_2": {
+    "x": -12,
+    "y": 5066,
+    "quelle": "L3",
+    "messung": "puzzle/gruen_mitte/gruppe/4"
+   },
+   "gruen_mitte_g_3": {
+    "x": 319,
+    "y": 5294,
+    "quelle": "L3",
+    "messung": "puzzle/gruen_mitte/gruppe/5"
+   },
+   "gruen_mitte_g_4": {
+    "x": 517,
+    "y": 5435,
+    "quelle": "L3",
+    "messung": "puzzle/gruen_mitte/gruppe/6"
+   },
+   "gruen_mitte_db": {
+    "x": -395,
+    "y": 4884,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "gruen_mitte_ds": {
+    "x": 707,
+    "y": 5445,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "gruen_mitte_d0": {
+    "x": -31,
+    "y": 4680,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "gruen_innen_rot": {
+    "x": 269,
+    "y": 3731,
+    "quelle": "L3",
+    "messung": "puzzle/gruen_innen/rot"
+   },
+   "gruen_innen_gruen": {
+    "x": 487,
+    "y": 5193,
+    "quelle": "L3",
+    "messung": "puzzle/gruen_innen/gruen"
+   },
+   "gruen_innen_blau": {
+    "x": -701,
+    "y": 4314,
+    "quelle": "L3",
+    "messung": "puzzle/gruen_innen/blau"
+   },
+   "gruen_innen_g_1": {
+    "x": -11,
+    "y": 4574,
+    "quelle": "L3",
+    "messung": "puzzle/gruen_innen/gruppe/0"
+   },
+   "gruen_innen_g_2": {
+    "x": 152,
+    "y": 4506,
+    "quelle": "L3",
+    "messung": "puzzle/gruen_innen/gruppe/3"
+   },
+   "gruen_innen_g_3": {
+    "x": 277,
+    "y": 4708,
+    "quelle": "L3",
+    "messung": "puzzle/gruen_innen/gruppe/4"
+   },
+   "gruen_innen_g_4": {
+    "x": 342,
+    "y": 4859,
+    "quelle": "L3",
+    "messung": "puzzle/gruen_innen/gruppe/5"
+   },
+   "gruen_innen_g_5": {
+    "x": 362,
+    "y": 4995,
+    "quelle": "L3",
+    "messung": "puzzle/gruen_innen/gruppe/6"
+   },
+   "gruen_innen_g_6": {
+    "x": 327,
+    "y": 4886,
+    "quelle": "L3",
+    "messung": "puzzle/gruen_innen/gruppe/9"
+   },
+   "gruen_innen_g_7": {
+    "x": 293,
+    "y": 4379,
+    "quelle": "L3",
+    "messung": "puzzle/gruen_innen/gruppe/10"
+   },
+   "gruen_innen_g_8": {
+    "x": 281,
+    "y": 4125,
+    "quelle": "L3",
+    "messung": "puzzle/gruen_innen/gruppe/11"
+   },
+   "gruen_innen_db": {
+    "x": 424,
+    "y": 5065,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "gruen_innen_ds": {
+    "x": 196,
+    "y": 4022,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "gruen_innen_d0": {
+    "x": 238,
+    "y": 4739,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "gruen_aussen_rot": {
+    "x": 863,
+    "y": 4646,
+    "quelle": "L3",
+    "messung": "puzzle/gruen_aussen/rot"
+   },
+   "gruen_aussen_gruen": {
+    "x": -713,
+    "y": 4369,
+    "quelle": "L3",
+    "messung": "puzzle/gruen_aussen/gruen"
+   },
+   "gruen_aussen_blau": {
+    "x": 214,
+    "y": 3720,
+    "quelle": "L3",
+    "messung": "puzzle/gruen_aussen/blau"
+   },
+   "gruen_aussen_g_1": {
+    "x": -103,
+    "y": 4615,
+    "quelle": "L3",
+    "messung": "puzzle/gruen_aussen/gruppe/0"
+   },
+   "gruen_aussen_g_2": {
+    "x": 60,
+    "y": 4557,
+    "quelle": "L3",
+    "messung": "puzzle/gruen_aussen/gruppe/3"
+   },
+   "gruen_aussen_g_3": {
+    "x": 98,
+    "y": 4368,
+    "quelle": "L3",
+    "messung": "puzzle/gruen_aussen/gruppe/4"
+   },
+   "gruen_aussen_g_4": {
+    "x": 167,
+    "y": 4100,
+    "quelle": "L3",
+    "messung": "puzzle/gruen_aussen/gruppe/5"
+   },
+   "gruen_aussen_g_5": {
+    "x": 211,
+    "y": 3954,
+    "quelle": "L3",
+    "messung": "puzzle/gruen_aussen/gruppe/6"
+   },
+   "gruen_aussen_g_6": {
+    "x": 221,
+    "y": 4091,
+    "quelle": "L3",
+    "messung": "puzzle/gruen_aussen/gruppe/9"
+   },
+   "gruen_aussen_g_7": {
+    "x": 346,
+    "y": 4443,
+    "quelle": "L3",
+    "messung": "puzzle/gruen_aussen/gruppe/10"
+   },
+   "gruen_aussen_g_8": {
+    "x": 459,
+    "y": 4693,
+    "quelle": "L3",
+    "messung": "puzzle/gruen_aussen/gruppe/11"
+   },
+   "gruen_aussen_db": {
+    "x": 405,
+    "y": 3864,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "gruen_aussen_ds": {
+    "x": 806,
+    "y": 4971,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "gruen_aussen_d0": {
+    "x": 170,
+    "y": 4371,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "tr_rot": {
+    "x": 675,
+    "y": 4508,
+    "quelle": "L3",
+    "messung": "trennen/rot"
+   },
+   "tr_gruen": {
+    "x": -525,
+    "y": 4508,
+    "quelle": "L3",
+    "messung": "trennen/gruen"
+   },
+   "tr_gruppe": {
+    "x": 848,
+    "y": 4605,
+    "quelle": "L3",
+    "messung": "trennen/gruppe"
+   },
+   "na_rot": {
+    "x": 347,
+    "y": 4724,
+    "quelle": "L3",
+    "messung": "trennen/nah/rot"
+   },
+   "na_blau": {
+    "x": 75,
+    "y": 4508,
+    "quelle": "L3",
+    "messung": "trennen/nah/blau"
+   },
+   "tr_d0": {
+    "x": 300,
+    "y": 4560,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "tr_d1": {
+    "x": -820,
+    "y": 4740,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "na_d": {
+    "x": 270,
+    "y": 4900,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "na_g": {
+    "x": 560,
+    "y": 4560,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "dr_rot": {
+    "x": 675,
+    "y": 4508,
+    "quelle": "L3",
+    "messung": "doppelring/rot"
+   },
+   "dr_d0": {
+    "x": 420,
+    "y": 4700,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "dr_in": {
+    "x": 560,
+    "y": 4660,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "dr_au": {
+    "x": 200,
+    "y": 4800,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "dr_f": {
+    "x": 342,
+    "y": 4712,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ha_s0": {
+    "x": 1170,
+    "y": 4020,
+    "quelle": "L3",
+    "messung": "hammer/schlaege/0"
+   },
+   "ha_s1": {
+    "x": 1150,
+    "y": 3980,
+    "quelle": "L3",
+    "messung": "hammer/schlaege/1"
+   },
+   "ha_p": {
+    "x": 970,
+    "y": 4110,
+    "quelle": "L3",
+    "messung": "hammer/flaeche/0"
+   },
+   "ha_r_1": {
+    "x": 75,
+    "y": 4508,
+    "quelle": "L3",
+    "messung": "hammer/rot/0"
+   },
+   "ha_r_2": {
+    "x": 386,
+    "y": 4372,
+    "quelle": "L3",
+    "messung": "hammer/rot/3"
+   },
+   "ha_r_3": {
+    "x": 554,
+    "y": 4299,
+    "quelle": "L3",
+    "messung": "hammer/rot/4"
+   },
+   "ha_r_4": {
+    "x": 700,
+    "y": 4234,
+    "quelle": "L3",
+    "messung": "hammer/rot/7"
+   },
+   "ha_r_5": {
+    "x": 924,
+    "y": 4132,
+    "quelle": "L3",
+    "messung": "hammer/rot/8"
+   },
+   "ha_d0": {
+    "x": 520,
+    "y": 4640,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ha_d1": {
+    "x": 590,
+    "y": 4330,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ha_g1": {
+    "x": 700,
+    "y": 4470,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ha_t_1": {
+    "x": 523,
+    "y": 4314,
+    "quelle": "L3",
+    "messung": "hammer/tank/0"
+   },
+   "ha_t_2": {
+    "x": 638,
+    "y": 4263,
+    "quelle": "L3",
+    "messung": "hammer/tank/1"
+   },
+   "ha_t_3": {
+    "x": 695,
+    "y": 4237,
+    "quelle": "L3",
+    "messung": "hammer/tank/2"
+   },
+   "ha_t_4": {
+    "x": 751,
+    "y": 4212,
+    "quelle": "L3",
+    "messung": "hammer/tank/3"
+   },
+   "ha_t_5": {
+    "x": 839,
+    "y": 4172,
+    "quelle": "L3",
+    "messung": "hammer/tank/4"
+   },
+   "ha_t_6": {
+    "x": 1030,
+    "y": 4083,
+    "quelle": "L3",
+    "messung": "hammer/tank/5"
+   },
+   "ha_t_7": {
+    "x": 1116,
+    "y": 4044,
+    "quelle": "L3",
+    "messung": "hammer/tank/6"
+   },
+   "ha_t_8": {
+    "x": 1173,
+    "y": 4018,
+    "quelle": "L3",
+    "messung": "hammer/tank/7"
+   },
+   "ha_t_9": {
+    "x": 1230,
+    "y": 3992,
+    "quelle": "L3",
+    "messung": "hammer/tank/8"
+   },
+   "ha_t_10": {
+    "x": 1287,
+    "y": 3967,
+    "quelle": "L3",
+    "messung": "hammer/tank/9"
+   },
+   "ha_t_11": {
+    "x": 1316,
+    "y": 3880,
+    "quelle": "L3",
+    "messung": "hammer/tank/14"
+   },
+   "ha_gr_1": {
+    "x": 587,
+    "y": 4556,
+    "quelle": "L3",
+    "messung": "hammer/gruppe/0"
+   },
+   "ha_gr_2": {
+    "x": 411,
+    "y": 4526,
+    "quelle": "L3",
+    "messung": "hammer/gruppe/2"
+   },
+   "ha_gr_3": {
+    "x": 572,
+    "y": 4491,
+    "quelle": "L3",
+    "messung": "hammer/gruppe/3"
+   },
+   "kl_b": {
+    "x": -509,
+    "y": 4203,
+    "quelle": "L3",
+    "messung": "klinge/gruen/0"
+   },
+   "kl_f": {
+    "x": -900,
+    "y": 3520,
+    "quelle": "L3",
+    "messung": "klinge/flaeche"
+   },
+   "kl_z_1": {
+    "x": -756,
+    "y": 3776,
+    "quelle": "L3",
+    "messung": "klinge/ziel/0"
+   },
+   "kl_z_2": {
+    "x": -864,
+    "y": 3597,
+    "quelle": "L3",
+    "messung": "klinge/ziel/5"
+   },
+   "kl_z_3": {
+    "x": -913,
+    "y": 3515,
+    "quelle": "L3",
+    "messung": "klinge/ziel/6"
+   },
+   "kl_z_4": {
+    "x": -830,
+    "y": 3646,
+    "quelle": "L3",
+    "messung": "klinge/ziel/12"
+   },
+   "kl_z_5": {
+    "x": -794,
+    "y": 3706,
+    "quelle": "L3",
+    "messung": "klinge/ziel/13"
+   },
+   "kl_g": {
+    "x": -592,
+    "y": 4211,
+    "quelle": "L3",
+    "messung": "klinge/gruppe/3"
+   },
+   "kl_x": {
+    "x": -690,
+    "y": 4330,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "kl_h": {
+    "x": -640,
+    "y": 4060,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "so_d0": {
+    "x": 300,
+    "y": 4560,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "so_d1": {
+    "x": 930,
+    "y": 4870,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "so_d2": {
+    "x": 600,
+    "y": 4730,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "so_f1": {
+    "x": 170,
+    "y": 4530,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "so_gr_1": {
+    "x": 337,
+    "y": 4500,
+    "quelle": "L3",
+    "messung": "sog/gruppe/0"
+   },
+   "so_gr_2": {
+    "x": 400,
+    "y": 4503,
+    "quelle": "L3",
+    "messung": "sog/gruppe/3"
+   },
+   "so_gr_3": {
+    "x": 464,
+    "y": 4541,
+    "quelle": "L3",
+    "messung": "sog/gruppe/4"
+   },
+   "so_gr_4": {
+    "x": 570,
+    "y": 4605,
+    "quelle": "L3",
+    "messung": "sog/gruppe/5"
+   },
+   "so_gr_5": {
+    "x": 506,
+    "y": 4653,
+    "quelle": "L3",
+    "messung": "sog/gruppe/7"
+   },
+   "wi_d0": {
+    "x": 520,
+    "y": 3870,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "wi_d1": {
+    "x": 190,
+    "y": 4300,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "wi_f0": {
+    "x": 560,
+    "y": 3700,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "wi_f1": {
+    "x": 800,
+    "y": 3340,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "wi_g_1": {
+    "x": -46,
+    "y": 4137,
+    "quelle": "L3",
+    "messung": "wind/gruppe/0"
+   },
+   "wi_g_2": {
+    "x": -12,
+    "y": 4273,
+    "quelle": "L3",
+    "messung": "wind/gruppe/1"
+   },
+   "wi_g_3": {
+    "x": 6,
+    "y": 4335,
+    "quelle": "L3",
+    "messung": "wind/gruppe/2"
+   },
+   "wi_g_4": {
+    "x": -43,
+    "y": 4251,
+    "quelle": "L3",
+    "messung": "wind/gruppe/4"
+   },
+   "bl_b": {
+    "x": 75,
+    "y": 4508,
+    "quelle": "L3",
+    "messung": "blitze/blau"
+   },
+   "bl_s": {
+    "x": -330,
+    "y": 4420,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "bl_f": {
+    "x": -740,
+    "y": 4010,
+    "quelle": "L3",
+    "messung": "blitze/flaeche"
+   },
+   "bl_a0": {
+    "x": 10,
+    "y": 4710,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "bl_a1": {
+    "x": -20,
+    "y": 5000,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "bl_b0": {
+    "x": 190,
+    "y": 4640,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "bl_b1": {
+    "x": 500,
+    "y": 4720,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "bl_d0": {
+    "x": -120,
+    "y": 4540,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "bl_bg": {
+    "x": -660,
+    "y": 4330,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "bl_rand": {
+    "x": -730,
+    "y": 4000,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "bl_x": {
+    "x": -90,
+    "y": 4470,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "bl_g_1": {
+    "x": -77,
+    "y": 4659,
+    "quelle": "L3",
+    "messung": "blitze/gruppe/0"
+   },
+   "bl_g_2": {
+    "x": -82,
+    "y": 4552,
+    "quelle": "L3",
+    "messung": "blitze/gruppe/5"
+   },
+   "bl_g_3": {
+    "x": -104,
+    "y": 4669,
+    "quelle": "L3",
+    "messung": "blitze/gruppe/9"
+   },
+   "bl_g_4": {
+    "x": -125,
+    "y": 4570,
+    "quelle": "L3",
+    "messung": "blitze/gruppe/12"
+   },
+   "ru_o": {
+    "x": 80,
+    "y": 4510,
+    "quelle": "L3",
+    "messung": "rueckstoss/ort"
+   },
+   "ru_d0": {
+    "x": 170,
+    "y": 4570,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ru_d1": {
+    "x": 480,
+    "y": 4720,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ru_g_1": {
+    "x": 729,
+    "y": 4814,
+    "quelle": "L3",
+    "messung": "rueckstoss/gruppe/0"
+   },
+   "ru_g_2": {
+    "x": 684,
+    "y": 4715,
+    "quelle": "L3",
+    "messung": "rueckstoss/gruppe/5"
+   },
+   "sc_d1": {
+    "x": 240,
+    "y": 4900,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "sc_d2": {
+    "x": -250,
+    "y": 4360,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "sc_d3": {
+    "x": 420,
+    "y": 4320,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "sc_g_1": {
+    "x": 173,
+    "y": 4454,
+    "quelle": "L3",
+    "messung": "schluss/gruppe/0"
+   },
+   "sc_g_2": {
+    "x": 189,
+    "y": 4720,
+    "quelle": "L3",
+    "messung": "schluss/gruppe/2"
+   },
+   "sc_g_3": {
+    "x": 153,
+    "y": 4879,
+    "quelle": "L3",
+    "messung": "schluss/gruppe/4"
+   },
+   "sc_g_4": {
+    "x": -23,
+    "y": 4762,
+    "quelle": "L3",
+    "messung": "schluss/gruppe/11"
+   },
+   "sc_g_5": {
+    "x": -164,
+    "y": 4621,
+    "quelle": "L3",
+    "messung": "schluss/gruppe/12"
+   },
+   "sc_g_6": {
+    "x": -256,
+    "y": 4456,
+    "quelle": "L3",
+    "messung": "schluss/gruppe/16"
+   },
+   "sc_g_7": {
+    "x": -422,
+    "y": 4401,
+    "quelle": "L3",
+    "messung": "schluss/gruppe/18"
+   },
+   "sc_g_8": {
+    "x": -249,
+    "y": 4399,
+    "quelle": "L3",
+    "messung": "schluss/gruppe/19"
+   },
+   "sc_g_9": {
+    "x": 3,
+    "y": 4299,
+    "quelle": "L3",
+    "messung": "schluss/gruppe/20"
+   },
+   "sc_g_10": {
+    "x": 215,
+    "y": 4230,
+    "quelle": "L3",
+    "messung": "schluss/gruppe/21"
+   },
+   "sc_g_11": {
+    "x": 370,
+    "y": 4251,
+    "quelle": "L3",
+    "messung": "schluss/gruppe/22"
+   },
+   "sc_t_1": {
+    "x": -674,
+    "y": 4352,
+    "quelle": "L3",
+    "messung": "schluss/tank/0"
+   },
+   "sc_t_2": {
+    "x": -668,
+    "y": 4180,
+    "quelle": "L3",
+    "messung": "schluss/tank/5"
+   },
+   "sc_t_3": {
+    "x": -731,
+    "y": 4012,
+    "quelle": "L3",
+    "messung": "schluss/tank/6"
+   },
+   "sc_t_4": {
+    "x": -579,
+    "y": 3851,
+    "quelle": "L3",
+    "messung": "schluss/tank/7"
+   },
+   "sc_t_5": {
+    "x": -189,
+    "y": 3667,
+    "quelle": "L3",
+    "messung": "schluss/tank/11"
+   },
+   "sc_t_6": {
+    "x": -115,
+    "y": 3916,
+    "quelle": "L3",
+    "messung": "schluss/tank/12"
+   },
+   "sc_t_7": {
+    "x": -248,
+    "y": 4186,
+    "quelle": "L3",
+    "messung": "schluss/tank/16"
+   },
+   "sc_t_8": {
+    "x": -593,
+    "y": 4302,
+    "quelle": "L3",
+    "messung": "schluss/tank/18"
+   },
+   "sc_t_9": {
+    "x": -205,
+    "y": 4131,
+    "quelle": "L3",
+    "messung": "schluss/tank/20"
+   },
+   "sc_t_10": {
+    "x": 110,
+    "y": 4078,
+    "quelle": "L3",
+    "messung": "schluss/tank/21"
+   },
+   "sc_t_11": {
+    "x": 419,
+    "y": 4095,
+    "quelle": "L3",
+    "messung": "schluss/tank/22"
+   },
+   "ro_r": {
+    "x": 675,
+    "y": 4508,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_g": {
+    "x": -225,
+    "y": 5027,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_b": {
+    "x": -225,
+    "y": 3988,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_m": {
+    "x": 75,
+    "y": 4508,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_t1r": {
+    "x": 875,
+    "y": 4508,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_t1g": {
+    "x": -491,
+    "y": 5073,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_t1b": {
+    "x": 75,
+    "y": 3708,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_lr": {
+    "x": 75,
+    "y": 5108,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_lg": {
+    "x": -445,
+    "y": 4208,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_lb": {
+    "x": 595,
+    "y": 4208,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_d1": {
+    "x": 620,
+    "y": 4820,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_t": {
+    "x": -430,
+    "y": 4760,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_z": {
+    "x": 970,
+    "y": 4111,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_zt": {
+    "x": 1200,
+    "y": 3960,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_dz": {
+    "x": 600,
+    "y": 4460,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_h": {
+    "x": -300,
+    "y": 4640,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_dd": {
+    "x": 860,
+    "y": 4640,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_dg": {
+    "x": -820,
+    "y": 4750,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_p": {
+    "x": 990,
+    "y": 4240,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_gg": {
+    "x": -525,
+    "y": 4508,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_se": {
+    "x": 200,
+    "y": 4920,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_st": {
+    "x": -640,
+    "y": 4060,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_fern": {
+    "x": -900,
+    "y": 3520,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_pr": {
+    "x": -588,
+    "y": 4955,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_pb": {
+    "x": 522,
+    "y": 5171,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "ro_pd": {
+    "x": -300,
+    "y": 4800,
+    "quelle": "Q1",
+    "beispiel": true
+   }
+  }
+ },
+ "rollen": [
+  {
+   "id": "dps",
+   "name": "DPS",
+   "kurz": "Greif den Boss an, der gerade dran ist, und bring CC mit."
+  },
+  {
+   "id": "tank",
+   "name": "Tank",
+   "kurz": "Führ deinen Boss am Rand, weg von den anderen."
+  },
+  {
+   "id": "heiler",
+   "name": "Heiler",
+   "kurz": "Halt die Gruppe am Leben, vor allem bei Sog und Wind."
+  }
+ ],
+ "modi": {
+  "normal": {
+   "enrage_s": null,
+   "quelle": "Q1"
+  },
+  "cm": {
+   "enrage_s": 780,
+   "quelle": "Q1",
+   "unterschiede": [
+    "Der Kampf beginnt mit einem Puzzle, weitere folgen bei 60 und 20 Prozent.",
+    "Die Reihenfolge der Puzzles ist zufällig, ihr müsst sie an Arsenite ablesen.",
+    "Rote Flächen werden größer und bleiben bis zum Ende des Durchgangs liegen.",
+    "Tödliche Flächen sind nur wenige Sekunden lang zu sehen.",
+    "Fehler machen die Bosse je fünf Prozent stärker."
+   ]
+  }
+ },
+ "sonderaufgaben": "Grüner Strang oder Ladung auf dir: Lauf sofort an den Rand, ohne auf eine Ansage zu warten.",
+ "schritte": [
+  {
+   "id": "eins",
+   "titel": "Einer nach dem anderen",
+   "hp": "100 bis 80 %",
+   "ei_phasen": [
+    "Vermilion 100% - 80%",
+    "Arsenite 100% - 80%",
+    "Indigo 100% - 80%"
+   ],
+   "mechaniken": [
+    "rot",
+    "gruen",
+    "blau",
+    "reihenfolge",
+    "Dysp.H",
+    "ThunUlti.H",
+    "DualHrz.H",
+    "weisser_ring",
+    "GravWave.C",
+    "hammer",
+    "Red.VermIndi.H",
+    "PernVort.H",
+    "CrackWind.H"
+   ],
+   "was": "Erst Vermilion rechts, dann Arsenite links oben, dann Indigo links unten.",
+   "nur_in": [
+    "normal"
+   ],
+   "szenen": {
+    "dps": {
+     "satz": "Greif zuerst Vermilion rechts an. Lauf danach zu Arsenite links oben, dann zu Indigo links unten. Jeder verschwindet bei 80 Prozent.",
+     "kurz": "Rot rechts, Grün links oben, Blau links unten.",
+     "objekte": [
+      {
+       "art": "boss",
+       "mechanik": "rot",
+       "ort": "ro_r",
+       "text": "1. Vermilion",
+       "marke": "vermilion",
+       "beispiel": true
+      },
+      {
+       "art": "boss",
+       "mechanik": "gruen",
+       "ort": "ro_g",
+       "text": "2. Arsenite",
+       "marke": "arsenite",
+       "beispiel": true
+      },
+      {
+       "art": "boss",
+       "mechanik": "blau",
+       "ort": "ro_b",
+       "text": "3. Indigo",
+       "marke": "indigo",
+       "beispiel": true
+      },
+      {
+       "art": "pfeil",
+       "von": "ro_r",
+       "nach": "ro_g",
+       "bewegung": "laufweg",
+       "text": "Danach hierher"
+      },
+      {
+       "art": "pfeil",
+       "von": "ro_g",
+       "nach": "ro_b",
+       "bewegung": "laufweg"
+      },
+      {
+       "art": "du",
+       "ort": "ro_d1",
+       "beispiel": true
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Bleib am nächsten an Vermilion, dann folgt er dir. Führ ihn an den Rand und halt ihn dort.",
+     "kurz": "Führ Vermilion an den Rand."
+    },
+    "heiler": {
+     "satz": "Lauf mit der Gruppe von Boss zu Boss. Heil sie, wenn Sog und Wind kommen.",
+     "kurz": "Lauf mit und heil bei Sog und Wind."
+    }
+   },
+   "alles": {
+    "satz": "Alle laufen zusammen: rechts, links oben, links unten.",
+    "objekte": [
+     {
+      "art": "boss",
+      "mechanik": "rot",
+      "ort": "ro_r",
+      "text": "1. Vermilion",
+      "marke": "vermilion",
+      "beispiel": true
+     },
+     {
+      "art": "boss",
+      "mechanik": "gruen",
+      "ort": "ro_g",
+      "text": "2. Arsenite",
+      "marke": "arsenite",
+      "beispiel": true
+     },
+     {
+      "art": "boss",
+      "mechanik": "blau",
+      "ort": "ro_b",
+      "text": "3. Indigo",
+      "marke": "indigo",
+      "beispiel": true
+     },
+     {
+      "art": "pfeil",
+      "von": "ro_r",
+      "nach": "ro_g",
+      "bewegung": "laufweg",
+      "text": "Danach hierher"
+     },
+     {
+      "art": "pfeil",
+      "von": "ro_g",
+      "nach": "ro_b",
+      "bewegung": "laufweg"
+     },
+     {
+      "art": "gruppe",
+      "ort": "ro_d1",
+      "text": "Gruppe",
+      "beispiel": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "triple",
+   "titel": "Alle drei landen",
+   "hp": "bei 80, 40 und 10 %",
+   "ei_phasen": [],
+   "mechaniken": [
+    "triple",
+    "sicherer_bereich",
+    "WovShld.A",
+    "MalfWovShld.A"
+   ],
+   "was": "Alle drei landen zugleich, eine Breakbar muss leer sein.",
+   "nur_in": [
+    "normal"
+   ],
+   "szenen": {
+    "dps": {
+     "satz": "Brich beim ersten Mal Arsenite und lauf zu Vermilion. Brich beim zweiten Mal Vermilion und lauf hinter Indigo. Brich beim dritten Mal Indigo und lauf rechts neben Vermilion.",
+     "kurz": "Brich erst Grün, später Rot, zuletzt Blau.",
+     "objekte": [
+      {
+       "art": "boss",
+       "mechanik": "gruen",
+       "ort": "ro_t1g",
+       "text": "Arsenite: brechen",
+       "marke": "arsenite",
+       "beispiel": true
+      },
+      {
+       "art": "boss",
+       "mechanik": "rot",
+       "ort": "ro_t1r",
+       "text": "Vermilion: hinlaufen",
+       "marke": "vermilion",
+       "beispiel": true
+      },
+      {
+       "art": "boss",
+       "mechanik": "blau",
+       "ort": "ro_t1b",
+       "text": "Indigo",
+       "marke": "indigo",
+       "beispiel": true
+      },
+      {
+       "art": "kreis",
+       "mechanik": "sicherer_bereich",
+       "ort": "ro_t1r",
+       "r": 600,
+       "text": "Danach sicher"
+      },
+      {
+       "art": "du",
+       "ort": "ro_t",
+       "beispiel": true
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Setz alles an CC ein, was du hast. Lauf danach mit den anderen in den hellen Bereich.",
+     "kurz": "Hilf mit CC und lauf in den hellen Bereich."
+    },
+    "heiler": {
+     "satz": "Hilf mit CC und lauf dann vor. Heil alle, die spät ankommen.",
+     "kurz": "Hilf mit CC, dann heil im hellen Bereich."
+    }
+   },
+   "alles": {
+    "satz": "Beim ersten Mal: Arsenite brechen, dann zu Vermilion.",
+    "objekte": [
+     {
+      "art": "boss",
+      "mechanik": "gruen",
+      "ort": "ro_t1g",
+      "text": "Arsenite: brechen",
+      "marke": "arsenite",
+      "beispiel": true
+     },
+     {
+      "art": "boss",
+      "mechanik": "rot",
+      "ort": "ro_t1r",
+      "text": "Vermilion: hinlaufen",
+      "marke": "vermilion",
+      "beispiel": true
+     },
+     {
+      "art": "boss",
+      "mechanik": "blau",
+      "ort": "ro_t1b",
+      "text": "Indigo",
+      "marke": "indigo",
+      "beispiel": true
+     },
+     {
+      "art": "kreis",
+      "mechanik": "sicherer_bereich",
+      "ort": "ro_t1r",
+      "r": 600,
+      "text": "Danach sicher"
+     },
+     {
+      "art": "gruppe",
+      "ort": "ro_t",
+      "text": "Gruppe",
+      "beispiel": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "zwei",
+   "titel": "Ein zweiter landet dazu",
+   "hp": "80 bis 40 %",
+   "ei_phasen": [
+    "Vermilion 80% - 40%",
+    "Arsenite 80% - 40%",
+    "Indigo 80% - 40%"
+   ],
+   "mechaniken": [
+    "Fix.Verm.A",
+    "Fix.Arse.A",
+    "Fix.Indi.A",
+    "DualHrz.H",
+    "weisser_ring",
+    "GravWave.C",
+    "hammer",
+    "Red.VermIndi.H",
+    "Red.Arse.H",
+    "Blade.A",
+    "BladeOut.H",
+    "BladeBack.H",
+    "PernVort.H",
+    "riss",
+    "CrackWind.H",
+    "TriBolt.H",
+    "TriChg.H",
+    "saeule",
+    "Spgt.H",
+    "Dysp.H",
+    "ThunUlti.H",
+    "WovShld.A",
+    "MalfWovShld.A",
+    "Expo.A",
+    "VermFall.H",
+    "ArseFall.H",
+    "IndiFall.H"
+   ],
+   "was": "Wieder Rot, Grün, Blau, dazu landet jedes Mal der Nächste.",
+   "nur_in": [
+    "normal"
+   ],
+   "szenen": {
+    "dps": {
+     "satz": "Greif wieder erst Rot, dann Grün, dann Blau an. Landet ein zweiter dazu, lauf zuerst in den sicheren Bereich. Leg rote Flächen an den Rand.",
+     "kurz": "Erst sicher stehen, dann weiter angreifen.",
+     "objekte": [
+      {
+       "art": "boss",
+       "mechanik": "rot",
+       "ort": "ro_z",
+       "text": "Vermilion: dran",
+       "marke": "vermilion",
+       "beispiel": true
+      },
+      {
+       "art": "boss",
+       "mechanik": "gruen",
+       "ort": "ro_h",
+       "text": "Arsenite landet dazu",
+       "marke": "arsenite",
+       "beispiel": true
+      },
+      {
+       "art": "kegel",
+       "mechanik": "Dysp.H",
+       "ort": "ro_h",
+       "richtung": 150,
+       "breite": 180,
+       "r": 1000,
+       "text": "Tödliche Hälfte"
+      },
+      {
+       "art": "spieler",
+       "ort": "ro_zt",
+       "text": "Ziel von Vermilion",
+       "beispiel": true
+      },
+      {
+       "art": "du",
+       "ort": "ro_dz",
+       "beispiel": true
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Führ deinen Boss am Rand entlang. Zieh ihn so, dass die Gruppe im sicheren Bereich bleiben kann.",
+     "kurz": "Führ deinen Boss am Rand.",
+     "objekte": [
+      {
+       "art": "boss",
+       "mechanik": "rot",
+       "ort": "ro_z",
+       "text": "Vermilion: dran",
+       "marke": "vermilion",
+       "beispiel": true
+      },
+      {
+       "art": "boss",
+       "mechanik": "gruen",
+       "ort": "ro_h",
+       "text": "Arsenite landet dazu",
+       "marke": "arsenite",
+       "beispiel": true
+      },
+      {
+       "art": "kegel",
+       "mechanik": "Dysp.H",
+       "ort": "ro_h",
+       "richtung": 150,
+       "breite": 180,
+       "r": 1000,
+       "text": "Tödliche Hälfte"
+      },
+      {
+       "art": "du",
+       "ort": "ro_zt",
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Steh bei der Gruppe im sicheren Bereich. Heil alle, die rote Flächen wegbringen.",
+     "kurz": "Heil die Gruppe im sicheren Bereich."
+    }
+   },
+   "alles": {
+    "satz": "Die Gruppe steht an Vermilion, weg von der tödlichen Hälfte.",
+    "objekte": [
+     {
+      "art": "boss",
+      "mechanik": "rot",
+      "ort": "ro_z",
+      "text": "Vermilion: dran",
+      "marke": "vermilion",
+      "beispiel": true
+     },
+     {
+      "art": "boss",
+      "mechanik": "gruen",
+      "ort": "ro_h",
+      "text": "Arsenite landet dazu",
+      "marke": "arsenite",
+      "beispiel": true
+     },
+     {
+      "art": "kegel",
+      "mechanik": "Dysp.H",
+      "ort": "ro_h",
+      "richtung": 150,
+      "breite": 180,
+      "r": 1000,
+      "text": "Tödliche Hälfte"
+     },
+     {
+      "art": "spieler",
+      "ort": "ro_zt",
+      "text": "Ziel von Vermilion",
+      "beispiel": true
+     },
+     {
+      "art": "gruppe",
+      "ort": "ro_dz",
+      "text": "Gruppe",
+      "beispiel": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "drei",
+   "titel": "Zwei zugleich",
+   "hp": "40 bis 10 %",
+   "ei_phasen": [
+    "Vermilion 40% - 10%",
+    "Arsenite 40% - 10%",
+    "Indigo 40% - 10%"
+   ],
+   "mechaniken": [
+    "Fix.Verm.A",
+    "Fix.Arse.A",
+    "Fix.Indi.A",
+    "DualHrz.H",
+    "weisser_ring",
+    "GravWave.C",
+    "hammer",
+    "Red.VermIndi.H",
+    "Red.Arse.H",
+    "Blade.A",
+    "BladeOut.H",
+    "BladeBack.H",
+    "PernVort.H",
+    "riss",
+    "CrackWind.H",
+    "TriBolt.H",
+    "TriChg.H",
+    "saeule",
+    "PwrTrns.A",
+    "Spgt.H",
+    "Dysp.H",
+    "ThunUlti.H",
+    "WovShld.A",
+    "MalfWovShld.A",
+    "Expo.A",
+    "VermFall.H",
+    "ArseFall.H",
+    "IndiFall.H"
+   ],
+   "was": "Zwei Bosse stehen zugleich da, nur einer ist verwundbar.",
+   "nur_in": [
+    "normal"
+   ],
+   "szenen": {
+    "dps": {
+     "satz": "Greif den an, der gerade verwundbar ist. Bleib weg vom zweiten Boss. Lauf mit Strang oder Ladung an den Rand.",
+     "kurz": "Greif den verwundbaren Boss an.",
+     "objekte": [
+      {
+       "art": "boss",
+       "mechanik": "rot",
+       "ort": "ro_r",
+       "text": "Vermilion: dran",
+       "marke": "vermilion",
+       "beispiel": true
+      },
+      {
+       "art": "boss",
+       "mechanik": "gruen",
+       "ort": "ro_gg",
+       "text": "Arsenite: weghalten",
+       "marke": "arsenite",
+       "beispiel": true
+      },
+      {
+       "art": "spieler",
+       "ort": "ro_dg",
+       "text": "Ziel von Arsenite",
+       "beispiel": true
+      },
+      {
+       "art": "du",
+       "ort": "ro_dd",
+       "beispiel": true
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Zieh den zweiten Boss weit weg von der Gruppe. Achte auf den gelben Strang, dann stehen sie zu nah.",
+     "kurz": "Zieh den zweiten Boss weit weg.",
+     "objekte": [
+      {
+       "art": "boss",
+       "mechanik": "rot",
+       "ort": "ro_r",
+       "text": "Vermilion: dran",
+       "marke": "vermilion",
+       "beispiel": true
+      },
+      {
+       "art": "boss",
+       "mechanik": "gruen",
+       "ort": "ro_gg",
+       "text": "Arsenite: weghalten",
+       "marke": "arsenite",
+       "beispiel": true
+      },
+      {
+       "art": "du",
+       "ort": "ro_dg",
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Heil die Gruppe am ersten Boss. Behalte den Spieler am zweiten Boss im Blick.",
+     "kurz": "Heil die Gruppe und den Spieler am zweiten Boss."
+    }
+   },
+   "alles": {
+    "satz": "Die Gruppe steht an Vermilion, einer zieht Arsenite nach links.",
+    "objekte": [
+     {
+      "art": "boss",
+      "mechanik": "rot",
+      "ort": "ro_r",
+      "text": "Vermilion: dran",
+      "marke": "vermilion",
+      "beispiel": true
+     },
+     {
+      "art": "boss",
+      "mechanik": "gruen",
+      "ort": "ro_gg",
+      "text": "Arsenite: weghalten",
+      "marke": "arsenite",
+      "beispiel": true
+     },
+     {
+      "art": "spieler",
+      "ort": "ro_dg",
+      "text": "Ziel von Arsenite",
+      "beispiel": true
+     },
+     {
+      "art": "gruppe",
+      "ort": "ro_dd",
+      "text": "Gruppe",
+      "beispiel": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "ende",
+   "titel": "Schluss: alle drei",
+   "hp": "10 bis 0 %",
+   "ei_phasen": [
+    "Vermilion 10% - 0%",
+    "Arsenite 10% - 0%",
+    "Indigo 10% - 0%"
+   ],
+   "mechaniken": [
+    "schluss",
+    "Fix.Verm.A",
+    "Fix.Arse.A",
+    "Fix.Indi.A",
+    "DualHrz.H",
+    "weisser_ring",
+    "GravWave.C",
+    "hammer",
+    "Red.VermIndi.H",
+    "Red.Arse.H",
+    "Blade.A",
+    "BladeOut.H",
+    "BladeBack.H",
+    "PernVort.H",
+    "riss",
+    "CrackWind.H",
+    "TriBolt.H",
+    "TriChg.H",
+    "saeule",
+    "PwrTrns.A"
+   ],
+   "was": "Alle drei stehen im Dreieck: Rot oben, Grün links unten, Blau rechts unten.",
+   "nur_in": [
+    "normal"
+   ],
+   "szenen": {
+    "dps": {
+     "satz": "Besieg zuerst Vermilion oben. Lauf dann zu Arsenite links unten und zuletzt zu Indigo rechts unten.",
+     "kurz": "Erst Rot oben, dann Grün, dann Blau.",
+     "objekte": [
+      {
+       "art": "boss",
+       "mechanik": "rot",
+       "ort": "ro_lr",
+       "text": "1. Vermilion",
+       "marke": "vermilion",
+       "beispiel": true
+      },
+      {
+       "art": "boss",
+       "mechanik": "gruen",
+       "ort": "ro_lg",
+       "text": "2. Arsenite",
+       "marke": "arsenite",
+       "beispiel": true
+      },
+      {
+       "art": "boss",
+       "mechanik": "blau",
+       "ort": "ro_lb",
+       "text": "3. Indigo",
+       "marke": "indigo",
+       "beispiel": true
+      },
+      {
+       "art": "du",
+       "ort": "ro_se",
+       "beispiel": true
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Halt Arsenite links unten fest, bis die Gruppe kommt. Bleib weg von den anderen beiden.",
+     "kurz": "Halt Arsenite links unten fest.",
+     "objekte": [
+      {
+       "art": "boss",
+       "mechanik": "rot",
+       "ort": "ro_lr",
+       "text": "1. Vermilion",
+       "marke": "vermilion",
+       "beispiel": true
+      },
+      {
+       "art": "boss",
+       "mechanik": "gruen",
+       "ort": "ro_lg",
+       "text": "2. Arsenite",
+       "marke": "arsenite",
+       "beispiel": true
+      },
+      {
+       "art": "boss",
+       "mechanik": "blau",
+       "ort": "ro_lb",
+       "text": "3. Indigo",
+       "marke": "indigo",
+       "beispiel": true
+      },
+      {
+       "art": "du",
+       "ort": "ro_st",
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Lauf mit der Gruppe von Rot zu Grün zu Blau. Heil auch den Spieler an Arsenite.",
+     "kurz": "Lauf mit und heil auch den Spieler an Arsenite."
+    }
+   },
+   "alles": {
+    "satz": "Die Gruppe beginnt oben bei Vermilion, einer hält Arsenite fest.",
+    "objekte": [
+     {
+      "art": "boss",
+      "mechanik": "rot",
+      "ort": "ro_lr",
+      "text": "1. Vermilion",
+      "marke": "vermilion",
+      "beispiel": true
+     },
+     {
+      "art": "boss",
+      "mechanik": "gruen",
+      "ort": "ro_lg",
+      "text": "2. Arsenite",
+      "marke": "arsenite",
+      "beispiel": true
+     },
+     {
+      "art": "boss",
+      "mechanik": "blau",
+      "ort": "ro_lb",
+      "text": "3. Indigo",
+      "marke": "indigo",
+      "beispiel": true
+     },
+     {
+      "art": "spieler",
+      "ort": "ro_st",
+      "text": "Ziel von Arsenite",
+      "beispiel": true
+     },
+     {
+      "art": "gruppe",
+      "ort": "ro_se",
+      "text": "Gruppe",
+      "beispiel": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "cm_puzzle",
+   "titel": "Puzzle: alle drei landen",
+   "hp": "bei 100, 60 und 20 %",
+   "ei_phasen": [],
+   "mechaniken": [
+    "puzzle",
+    "sicherer_bereich",
+    "WovShld.A",
+    "MalfWovShld.A"
+   ],
+   "was": "Die Aufstellung von Arsenite verrät, wen ihr brechen müsst.",
+   "nur_in": [
+    "cm"
+   ],
+   "szenen": {
+    "dps": {
+     "satz": "Brich Vermilion, wenn Arsenite in der Mitte steht. Brich Arsenite, wenn er nach innen schaut. Brich Indigo, wenn Arsenite nach außen schaut.",
+     "kurz": "Schau auf Arsenite, dann brich den richtigen.",
+     "objekte": [
+      {
+       "art": "boss",
+       "mechanik": "gruen",
+       "ort": "ro_m",
+       "text": "Arsenite: in der Mitte",
+       "marke": "arsenite",
+       "beispiel": true
+      },
+      {
+       "art": "boss",
+       "mechanik": "rot",
+       "ort": "ro_pr",
+       "text": "Vermilion: brechen",
+       "marke": "vermilion",
+       "beispiel": true
+      },
+      {
+       "art": "boss",
+       "mechanik": "blau",
+       "ort": "ro_pb",
+       "text": "Indigo: dahinter sicher",
+       "marke": "indigo",
+       "beispiel": true
+      },
+      {
+       "art": "du",
+       "ort": "ro_pd",
+       "beispiel": true
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Setz sofort CC ein, sobald euer Lead den Namen sagt. Lauf danach mit in den hellen Bereich.",
+     "kurz": "Setz CC ein und lauf in den hellen Bereich."
+    },
+    "heiler": {
+     "satz": "Hilf mit CC und lauf dann vor in den hellen Bereich. Heil alle, die spät ankommen.",
+     "kurz": "Hilf mit CC, dann heil im hellen Bereich."
+    }
+   },
+   "alles": {
+    "satz": "Beispiel: Arsenite steht in der Mitte, also Vermilion brechen und hinter Indigo.",
+    "objekte": [
+     {
+      "art": "boss",
+      "mechanik": "gruen",
+      "ort": "ro_m",
+      "text": "Arsenite: in der Mitte",
+      "marke": "arsenite",
+      "beispiel": true
+     },
+     {
+      "art": "boss",
+      "mechanik": "rot",
+      "ort": "ro_pr",
+      "text": "Vermilion: brechen",
+      "marke": "vermilion",
+      "beispiel": true
+     },
+     {
+      "art": "boss",
+      "mechanik": "blau",
+      "ort": "ro_pb",
+      "text": "Indigo: dahinter sicher",
+      "marke": "indigo",
+      "beispiel": true
+     },
+     {
+      "art": "gruppe",
+      "ort": "ro_pd",
+      "text": "Gruppe",
+      "beispiel": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "cm_eins",
+   "titel": "Einer nach dem anderen",
+   "hp": "100 bis 60 %",
+   "ei_phasen": [
+    "Vermilion 100% - 60%",
+    "Arsenite 100% - 60%",
+    "Indigo 100% - 60%"
+   ],
+   "mechaniken": [
+    "rot",
+    "gruen",
+    "blau",
+    "reihenfolge_cm",
+    "Fix.Verm.A",
+    "Fix.Arse.A",
+    "Fix.Indi.A",
+    "DualHrz.H",
+    "weisser_ring",
+    "GravWave.C",
+    "hammer",
+    "Red.VermIndi.H",
+    "Red.Arse.H",
+    "Blade.A",
+    "BladeOut.H",
+    "BladeBack.H",
+    "PernVort.H",
+    "riss",
+    "CrackWind.H",
+    "TriBolt.H",
+    "TriChg.H",
+    "saeule",
+    "Spgt.H",
+    "Dysp.H",
+    "ThunUlti.H",
+    "WovShld.A",
+    "MalfWovShld.A",
+    "Expo.A",
+    "VermFall.H",
+    "ArseFall.H",
+    "IndiFall.H",
+    "Empowered.A",
+    "flaeche_cm"
+   ],
+   "was": "Jeder landet in der Mitte, später landet der Nächste dazu.",
+   "nur_in": [
+    "cm"
+   ],
+   "szenen": {
+    "dps": {
+     "satz": "Greif erst Rot, dann Grün, dann Blau an. Landet ein zweiter dazu, lauf in den sicheren Bereich. Leg jede rote Fläche ganz an den Rand.",
+     "kurz": "Greif Rot, Grün, Blau an und halt die Mitte frei.",
+     "objekte": [
+      {
+       "art": "boss",
+       "mechanik": "rot",
+       "ort": "ro_z",
+       "text": "Vermilion: dran",
+       "marke": "vermilion",
+       "beispiel": true
+      },
+      {
+       "art": "spieler",
+       "ort": "ro_zt",
+       "text": "Ziel von Vermilion",
+       "beispiel": true
+      },
+      {
+       "art": "kreis",
+       "mechanik": "flaeche_cm",
+       "ort": "ro_p",
+       "text": "Rote Fläche"
+      },
+      {
+       "art": "du",
+       "ort": "ro_dz",
+       "beispiel": true
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Führ Vermilion oder Arsenite an den Rand und bleib dort. Übernimm jedes Mal denselben Boss.",
+     "kurz": "Führ deinen Boss an den Rand.",
+     "objekte": [
+      {
+       "art": "boss",
+       "mechanik": "rot",
+       "ort": "ro_z",
+       "text": "Vermilion: dran",
+       "marke": "vermilion",
+       "beispiel": true
+      },
+      {
+       "art": "kreis",
+       "mechanik": "flaeche_cm",
+       "ort": "ro_p",
+       "text": "Rote Fläche"
+      },
+      {
+       "art": "du",
+       "ort": "ro_zt",
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Führ einen der beiden laufenden Bosse, wenn ihr so eingeteilt seid. Heil sonst die Gruppe.",
+     "kurz": "Führ einen Boss oder heil die Gruppe."
+    }
+   },
+   "alles": {
+    "satz": "Das Ziel hält Vermilion am Rand, die Gruppe steht zur Mitte hin.",
+    "objekte": [
+     {
+      "art": "boss",
+      "mechanik": "rot",
+      "ort": "ro_z",
+      "text": "Vermilion: dran",
+      "marke": "vermilion",
+      "beispiel": true
+     },
+     {
+      "art": "spieler",
+      "ort": "ro_zt",
+      "text": "Ziel von Vermilion",
+      "beispiel": true
+     },
+     {
+      "art": "kreis",
+      "mechanik": "flaeche_cm",
+      "ort": "ro_p",
+      "text": "Rote Fläche"
+     },
+     {
+      "art": "gruppe",
+      "ort": "ro_dz",
+      "text": "Gruppe",
+      "beispiel": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "cm_zwei",
+   "titel": "Zwei zugleich",
+   "hp": "60 bis 20 %",
+   "ei_phasen": [
+    "Vermilion 60% - 20%",
+    "Arsenite 60% - 20%",
+    "Indigo 60% - 20%"
+   ],
+   "mechaniken": [
+    "Fix.Verm.A",
+    "Fix.Arse.A",
+    "Fix.Indi.A",
+    "DualHrz.H",
+    "weisser_ring",
+    "GravWave.C",
+    "hammer",
+    "Red.VermIndi.H",
+    "Red.Arse.H",
+    "Blade.A",
+    "BladeOut.H",
+    "BladeBack.H",
+    "PernVort.H",
+    "riss",
+    "CrackWind.H",
+    "TriBolt.H",
+    "TriChg.H",
+    "saeule",
+    "PwrTrns.A",
+    "Spgt.H",
+    "Dysp.H",
+    "ThunUlti.H",
+    "WovShld.A",
+    "MalfWovShld.A",
+    "Expo.A",
+    "VermFall.H",
+    "ArseFall.H",
+    "IndiFall.H",
+    "Empowered.A",
+    "flaeche_cm"
+   ],
+   "was": "Zwei Bosse stehen zugleich da, nur einer ist verwundbar.",
+   "nur_in": [
+    "cm"
+   ],
+   "szenen": {
+    "dps": {
+     "satz": "Greif den verwundbaren Boss an. Bleib dem zweiten fern. Lauf mit Strang oder Ladung ganz an den Rand.",
+     "kurz": "Greif den verwundbaren Boss an.",
+     "objekte": [
+      {
+       "art": "boss",
+       "mechanik": "rot",
+       "ort": "ro_r",
+       "text": "Vermilion: dran",
+       "marke": "vermilion",
+       "beispiel": true
+      },
+      {
+       "art": "boss",
+       "mechanik": "gruen",
+       "ort": "ro_gg",
+       "text": "Arsenite: weghalten",
+       "marke": "arsenite",
+       "beispiel": true
+      },
+      {
+       "art": "spieler",
+       "ort": "ro_dg",
+       "text": "Ziel von Arsenite",
+       "beispiel": true
+      },
+      {
+       "art": "spieler",
+       "ort": "ro_fern",
+       "text": "Lockt die Klinge",
+       "beispiel": true
+      },
+      {
+       "art": "du",
+       "ort": "ro_dd",
+       "beispiel": true
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Zieh den zweiten Boss weit weg von der Gruppe. Kommt der gelbe Strang, stehen sie zu nah.",
+     "kurz": "Zieh den zweiten Boss weit weg.",
+     "objekte": [
+      {
+       "art": "boss",
+       "mechanik": "rot",
+       "ort": "ro_r",
+       "text": "Vermilion: dran",
+       "marke": "vermilion",
+       "beispiel": true
+      },
+      {
+       "art": "boss",
+       "mechanik": "gruen",
+       "ort": "ro_gg",
+       "text": "Arsenite: weghalten",
+       "marke": "arsenite",
+       "beispiel": true
+      },
+      {
+       "art": "du",
+       "ort": "ro_dg",
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Heil die Gruppe am ersten Boss. Behalte die Spieler am Rand im Blick.",
+     "kurz": "Heil die Gruppe und die Spieler am Rand."
+    }
+   },
+   "alles": {
+    "satz": "Die Gruppe steht an Vermilion, einer zieht Arsenite weg.",
+    "objekte": [
+     {
+      "art": "boss",
+      "mechanik": "rot",
+      "ort": "ro_r",
+      "text": "Vermilion: dran",
+      "marke": "vermilion",
+      "beispiel": true
+     },
+     {
+      "art": "boss",
+      "mechanik": "gruen",
+      "ort": "ro_gg",
+      "text": "Arsenite: weghalten",
+      "marke": "arsenite",
+      "beispiel": true
+     },
+     {
+      "art": "spieler",
+      "ort": "ro_dg",
+      "text": "Ziel von Arsenite",
+      "beispiel": true
+     },
+     {
+      "art": "spieler",
+      "ort": "ro_fern",
+      "text": "Lockt die Klinge",
+      "beispiel": true
+     },
+     {
+      "art": "gruppe",
+      "ort": "ro_dd",
+      "text": "Gruppe",
+      "beispiel": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "cm_ende",
+   "titel": "Schluss: alle drei",
+   "hp": "20 bis 0 %",
+   "ei_phasen": [
+    "Vermilion 20% - 0%",
+    "Arsenite 20% - 0%",
+    "Indigo 20% - 0%"
+   ],
+   "mechaniken": [
+    "schluss",
+    "Fix.Verm.A",
+    "Fix.Arse.A",
+    "Fix.Indi.A",
+    "DualHrz.H",
+    "weisser_ring",
+    "GravWave.C",
+    "hammer",
+    "Red.VermIndi.H",
+    "Red.Arse.H",
+    "Blade.A",
+    "BladeOut.H",
+    "BladeBack.H",
+    "PernVort.H",
+    "riss",
+    "CrackWind.H",
+    "TriBolt.H",
+    "TriChg.H",
+    "saeule",
+    "PwrTrns.A",
+    "Empowered.A",
+    "flaeche_cm"
+   ],
+   "was": "Alle drei stehen im Dreieck: Rot oben, Grün links unten, Blau rechts unten.",
+   "nur_in": [
+    "cm"
+   ],
+   "szenen": {
+    "dps": {
+     "satz": "Besieg zuerst Vermilion oben. Lauf dann zu Arsenite links unten und zuletzt zu Indigo rechts unten.",
+     "kurz": "Erst Rot oben, dann Grün, dann Blau.",
+     "objekte": [
+      {
+       "art": "boss",
+       "mechanik": "rot",
+       "ort": "ro_lr",
+       "text": "1. Vermilion",
+       "marke": "vermilion",
+       "beispiel": true
+      },
+      {
+       "art": "boss",
+       "mechanik": "gruen",
+       "ort": "ro_lg",
+       "text": "2. Arsenite",
+       "marke": "arsenite",
+       "beispiel": true
+      },
+      {
+       "art": "boss",
+       "mechanik": "blau",
+       "ort": "ro_lb",
+       "text": "3. Indigo",
+       "marke": "indigo",
+       "beispiel": true
+      },
+      {
+       "art": "du",
+       "ort": "ro_se",
+       "beispiel": true
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Halt Arsenite links unten fest, bis die Gruppe kommt. Bleib weg von den anderen beiden.",
+     "kurz": "Halt Arsenite links unten fest.",
+     "objekte": [
+      {
+       "art": "boss",
+       "mechanik": "rot",
+       "ort": "ro_lr",
+       "text": "1. Vermilion",
+       "marke": "vermilion",
+       "beispiel": true
+      },
+      {
+       "art": "boss",
+       "mechanik": "gruen",
+       "ort": "ro_lg",
+       "text": "2. Arsenite",
+       "marke": "arsenite",
+       "beispiel": true
+      },
+      {
+       "art": "boss",
+       "mechanik": "blau",
+       "ort": "ro_lb",
+       "text": "3. Indigo",
+       "marke": "indigo",
+       "beispiel": true
+      },
+      {
+       "art": "du",
+       "ort": "ro_st",
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Lauf mit der Gruppe von Rot zu Grün zu Blau. Heil auch den Spieler an Arsenite.",
+     "kurz": "Lauf mit und heil auch den Spieler an Arsenite."
+    }
+   },
+   "alles": {
+    "satz": "Die Gruppe beginnt oben bei Vermilion, einer hält Arsenite fest.",
+    "objekte": [
+     {
+      "art": "boss",
+      "mechanik": "rot",
+      "ort": "ro_lr",
+      "text": "1. Vermilion",
+      "marke": "vermilion",
+      "beispiel": true
+     },
+     {
+      "art": "boss",
+      "mechanik": "gruen",
+      "ort": "ro_lg",
+      "text": "2. Arsenite",
+      "marke": "arsenite",
+      "beispiel": true
+     },
+     {
+      "art": "boss",
+      "mechanik": "blau",
+      "ort": "ro_lb",
+      "text": "3. Indigo",
+      "marke": "indigo",
+      "beispiel": true
+     },
+     {
+      "art": "spieler",
+      "ort": "ro_st",
+      "text": "Ziel von Arsenite",
+      "beispiel": true
+     },
+     {
+      "art": "gruppe",
+      "ort": "ro_se",
+      "text": "Gruppe",
+      "beispiel": true
+     }
+    ]
+   }
+  }
+ ],
+ "mechaniken": [
+  {
+   "id": "rot",
+   "form": "boss",
+   "text": {
+    "name": "Vermilion",
+    "was": "Der rote Watchknight. Er kommt immer als Erster dran und folgt seinem Ziel."
+   },
+   "art": "wissen",
+   "info": "Vermilion ist rot und immer als Erster dran.",
+   "tun": "Steh nah an ihm.",
+   "verhalten": {
+    "art": "folgt",
+    "beleg": "Er läuft dem Spieler mit dem roten Zeichen nach.",
+    "quelle": "Q1"
+   }
+  },
+  {
+   "id": "gruen",
+   "form": "boss",
+   "text": {
+    "name": "Arsenite",
+    "was": "Der grüne Watchknight. Er kommt als Zweiter dran und folgt seinem Ziel."
+   },
+   "art": "wissen",
+   "info": "Arsenite ist grün und als Zweiter dran.",
+   "tun": "Steh an seiner Seite.",
+   "verhalten": {
+    "art": "folgt",
+    "beleg": "Er läuft dem Spieler mit dem grünen Zeichen nach.",
+    "quelle": "Q1"
+   }
+  },
+  {
+   "id": "blau",
+   "form": "boss",
+   "text": {
+    "name": "Indigo",
+    "was": "Der blaue Watchknight. Er kommt als Dritter dran und läuft nie."
+   },
+   "art": "wissen",
+   "info": "Indigo ist blau, als Dritter dran und läuft nie.",
+   "tun": "Bleib nah bei ihm.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Er bleibt stehen, wo er gelandet ist.",
+    "quelle": "Q1"
+   }
+  },
+  {
+   "id": "reihenfolge",
+   "form": "symbol",
+   "text": {
+    "name": "Reihenfolge",
+    "was": "Die drei wechseln sich immer gleich ab: Vermilion, Arsenite, Indigo."
+   },
+   "art": "aufgabe",
+   "info": "Die drei kommen nacheinander dran: Rot, Grün, Blau.",
+   "tun": "Greif immer den an, der gerade verwundbar ist."
+  },
+  {
+   "id": "reihenfolge_cm",
+   "form": "symbol",
+   "text": {
+    "name": "Reihenfolge im CM",
+    "was": "Nach dem ersten Puzzle landet jeder von ihnen in der Mitte."
+   },
+   "nur_cm": true,
+   "art": "aufgabe",
+   "info": "Im CM landen sie zuerst alle nacheinander in der Mitte.",
+   "tun": "Greif erst Rot, dann Grün, dann Blau an."
+  },
+  {
+   "ei_name": "Dysp.H",
+   "form": "kegel",
+   "r": 3000,
+   "breite": 180,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "sicher",
+   "info": "Landet Arsenite, wird eine Hälfte der Arena tödlich.",
+   "tun": "Lauf auf die andere Hälfte.",
+   "legende": "Tödliche Hälfte",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Die Fläche lädt rund zwölf Sekunden auf und löst dann aus.",
+    "quelle": "L3"
+   },
+   "zeit": {
+    "laedt": 12000,
+    "lebt": 14000,
+    "quelle": "L3",
+    "beleg": "Replays: Auslösung 11 bis 13,5 s nach dem Erscheinen."
+   }
+  },
+  {
+   "ei_name": "ThunUlti.H",
+   "form": "kegel",
+   "r": 3000,
+   "breite": 240,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "sicher",
+   "info": "Landet Indigo, ist nur das Drittel hinter ihm sicher.",
+   "tun": "Lauf hinter seinen Rücken.",
+   "legende": "Tödliche Fläche",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Die Fläche lädt rund zwölf Sekunden auf und löst dann aus.",
+    "quelle": "L3"
+   },
+   "zeit": {
+    "laedt": 12000,
+    "lebt": 14000,
+    "quelle": "L3",
+    "beleg": "Replays: Auslösung 11 bis 13,5 s nach dem Erscheinen."
+   }
+  },
+  {
+   "ei_name": "Spgt.H",
+   "form": "ring",
+   "r": 2000,
+   "r_innen": 600,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "sicher",
+   "info": "Landet Vermilion, ist nur der Kreis um ihn sicher.",
+   "tun": "Lauf ganz nah an ihn heran.",
+   "legende": "Tödliche Fläche",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Die Fläche lädt rund zwölf Sekunden auf und löst dann aus.",
+    "quelle": "L3"
+   },
+   "zeit": {
+    "laedt": 13400,
+    "lebt": 15000,
+    "quelle": "L3",
+    "beleg": "CM-Replays: Auslösung 13,4 s nach dem Erscheinen."
+   }
+  },
+  {
+   "ei_name": "WovShld.A",
+   "form": "symbol",
+   "art": "cc",
+   "info": "Beim Landen schützt ihn ein Schild, nur die Breakbar nimmt Schaden.",
+   "tun": "Brich sie nur, wenn euer Lead es ansagt."
+  },
+  {
+   "ei_name": "MalfWovShld.A",
+   "form": "symbol",
+   "art": "cc",
+   "info": "Ist die Breakbar leer, dreht sich die tödliche Fläche um.",
+   "tun": "Lauf danach auf die andere Seite."
+  },
+  {
+   "ei_name": "Expo.A",
+   "form": "symbol",
+   "art": "cc",
+   "info": "Nach einer gebrochenen Breakbar nimmt der Boss kurz mehr Schaden.",
+   "tun": "Nutz dann deine stärksten Fähigkeiten."
+  },
+  {
+   "id": "triple",
+   "form": "kreis",
+   "text": {
+    "name": "Alle drei landen",
+    "was": "Bei 80, 40 und 10 Prozent landen alle drei zugleich. Eine Breakbar muss leer sein, sonst gibt es keinen sicheren Platz."
+   },
+   "r": 1420,
+   "farbe": "orange",
+   "quelle": "L3",
+   "art": "cc",
+   "info": "Bei 80, 40 und 10 Prozent landen alle drei, die ganze Arena wird tödlich.",
+   "tun": "Brich die richtige Breakbar und lauf zum hellen Bereich.",
+   "legende": "Tödlich",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Die drei Flächen decken zusammen die ganze Arena ab, dann lösen sie aus.",
+    "quelle": "L3"
+   },
+   "zeit": {
+    "laedt": 14000,
+    "lebt": 17000,
+    "quelle": "L3",
+    "beleg": "3 Normal-Logs: Auslösung 14 bis 16 s nach der leeren Breakbar."
+   }
+  },
+  {
+   "id": "puzzle",
+   "form": "kreis",
+   "text": {
+    "name": "Puzzle",
+    "was": "Dieselben drei Aufstellungen wie im Normalmodus, aber gedreht und in zufälliger Reihenfolge."
+   },
+   "nur_cm": true,
+   "r": 1420,
+   "farbe": "orange",
+   "quelle": "L3",
+   "art": "cc",
+   "info": "Bei 100, 60 und 20 Prozent zeigt die Aufstellung, wen ihr brechen müsst.",
+   "tun": "Schau, wo Arsenite steht und wohin er schaut.",
+   "legende": "Tödlich",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Die drei Flächen decken zusammen die ganze Arena ab, dann lösen sie aus.",
+    "quelle": "L3"
+   },
+   "zeit": {
+    "laedt": 8500,
+    "lebt": 12000,
+    "quelle": "L3",
+    "beleg": "3 CM-Logs: Auslösung 8,5 bis 11 s nach der leeren Breakbar."
+   }
+  },
+  {
+   "id": "sicherer_bereich",
+   "form": "kegel",
+   "text": {
+    "name": "Heller Bereich",
+    "was": "Nach der leeren Breakbar zeigt eine helle Fläche, wo ihr überlebt."
+   },
+   "r": 600,
+   "breite": 180,
+   "farbe": "weiss",
+   "quelle": "Q4",
+   "art": "sicher",
+   "info": "Die helle Fläche erscheint, sobald die richtige Breakbar leer ist.",
+   "tun": "Lauf sofort hinein und bleib dort.",
+   "legende": "Sicherer Bereich",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Der helle Bereich bleibt bis zur Auslösung liegen.",
+    "quelle": "L3"
+   },
+   "zeit": {
+    "lebt": 17000,
+    "quelle": "L3",
+    "beleg": "Replays: 8,5 bis 16 s sichtbar."
+   }
+  },
+  {
+   "ei_name": "Fix.Verm.A",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Ein rotes Zeichen über dir zeigt, dass Vermilion dir folgt.",
+   "tun": "Führ ihn an den Rand, weg von den anderen."
+  },
+  {
+   "ei_name": "Fix.Arse.A",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Ein grünes Zeichen über dir zeigt, dass Arsenite dir folgt.",
+   "tun": "Führ ihn an den Rand, weg von den anderen."
+  },
+  {
+   "ei_name": "Fix.Indi.A",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Ein blaues Zeichen zeigt Indigos Ziel, sein Blitz springt auf Nahe über.",
+   "tun": "Halt etwas Abstand zur Gruppe."
+  },
+  {
+   "ei_name": "PwrTrns.A",
+   "form": "faden",
+   "farbe": "gelb",
+   "art": "aufgabe",
+   "info": "Stehen zwei Bosse zu nah, macht ein gelber Strang sie stärker.",
+   "tun": "Zieh sie auseinander.",
+   "legende": "Gelber Strang",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Der Strang hängt, solange zwei von ihnen nah beieinander stehen.",
+    "quelle": "L3"
+   }
+  },
+  {
+   "ei_name": "DualHrz.H",
+   "form": "ring",
+   "r": 440,
+   "r_innen": 340,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "sicher",
+   "info": "Vermilion legt einen orangen Ring, daneben siehst du einen weißen.",
+   "tun": "Lauf auf die Seite mit dem weißen Ring.",
+   "legende": "Oranger Ring",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Der Ring liegt vier Sekunden um Vermilion, dann trifft er.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "lebt": 4100,
+    "quelle": "L3",
+    "beleg": "Replays: Ring 4,1 s sichtbar."
+   }
+  },
+  {
+   "id": "weisser_ring",
+   "form": "ring",
+   "text": {
+    "name": "Weißer Ring",
+    "was": "Er liegt innen oder außen am orangen Ring. Jeder Spieler sieht seinen eigenen."
+   },
+   "r": 340,
+   "r_innen": 300,
+   "farbe": "weiss",
+   "quelle": "Q4",
+   "art": "sicher",
+   "info": "Jeder Spieler sieht seinen eigenen weißen Ring, innen oder außen.",
+   "tun": "Folg deinem Ring, nicht den anderen.",
+   "legende": "Weißer Ring",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Er liegt so lange wie der orange Ring.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "lebt": 4000,
+    "quelle": "Q4",
+    "beleg": "Elite Insights: 4000 ms."
+   }
+  },
+  {
+   "ei_name": "GravWave.C",
+   "form": "kreis",
+   "r": 100,
+   "r_ende": 3000,
+   "farbe": "weiss",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Steht jemand falsch, läuft eine Welle durch die ganze Arena.",
+   "tun": "Weich ihr aus, sobald sie bei dir ist.",
+   "legende": "Welle",
+   "verhalten": {
+    "art": "waechst",
+    "beleg": "Die Welle läuft von Vermilion nach außen.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "waechst": 3000,
+    "lebt": 3000,
+    "quelle": "Q4",
+    "beleg": "Elite Insights: 3000 ms, Radius geschätzt."
+   }
+  },
+  {
+   "id": "hammer",
+   "form": "kreis",
+   "text": {
+    "name": "Hammer",
+    "was": "Vermilion schlägt am Ende seiner Angriffskette vor sich auf den Boden."
+   },
+   "r": 400,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Der Hammer trifft einen großen Kreis vor Vermilion.",
+   "tun": "Steh neben oder hinter ihm.",
+   "legende": "Hammer",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Der Kreis liegt eine Sekunde vor ihm, dann schlägt er zu.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "laedt": 1000,
+    "lebt": 1000,
+    "quelle": "Q4",
+    "beleg": "Elite Insights: 1000 ms."
+   }
+  },
+  {
+   "ei_name": "Red.VermIndi.H",
+   "form": "kreis",
+   "r": 100,
+   "r_ende": 320,
+   "farbe": "rot",
+   "quelle": "Q4",
+   "art": "raus",
+   "info": "Vermilion und die Ladung von Indigo lassen rote Flächen zurück.",
+   "tun": "Leg sie an den Rand und bleib draußen.",
+   "legende": "Rote Fläche",
+   "verhalten": {
+    "art": "waechst",
+    "beleg": "Die Fläche wächst zehn Sekunden lang und bleibt dann liegen.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "waechst": 10000,
+    "lebt": 90000,
+    "quelle": "L3",
+    "beleg": "Normal-Replays: wächst 10 s, liegt danach höchstens 80 s."
+   }
+  },
+  {
+   "ei_name": "Red.Arse.H",
+   "form": "kreis",
+   "r": 100,
+   "r_ende": 320,
+   "farbe": "rot",
+   "quelle": "Q4",
+   "art": "raus",
+   "info": "Wo Arsenites Klinge einschlägt, wächst eine rote Fläche.",
+   "tun": "Steh am Rand, wenn sie dich trifft.",
+   "legende": "Rote Fläche",
+   "verhalten": {
+    "art": "waechst",
+    "beleg": "Die Fläche wächst zehn Sekunden lang und bleibt dann liegen.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "waechst": 10000,
+    "lebt": 90000,
+    "quelle": "L3",
+    "beleg": "Normal-Replays: wächst 10 s, liegt danach höchstens 80 s."
+   }
+  },
+  {
+   "id": "flaeche_cm",
+   "form": "kreis",
+   "text": {
+    "name": "Rote Flächen im CM",
+    "was": "Sie werden größer und bleiben liegen, bis der Durchgang vorbei ist."
+   },
+   "nur_cm": true,
+   "r": 100,
+   "r_ende": 400,
+   "farbe": "rot",
+   "quelle": "Q4",
+   "art": "raus",
+   "info": "Im CM wachsen die Flächen weiter und verschwinden nicht von selbst.",
+   "tun": "Leg jede Fläche ganz an den Rand.",
+   "legende": "Rote Fläche",
+   "verhalten": {
+    "art": "waechst",
+    "beleg": "Die Fläche wächst zehn Sekunden lang und bleibt dann liegen.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "waechst": 10000,
+    "quelle": "L3",
+    "beleg": "CM-Replays: wächst 10 s auf Radius 400 und bleibt bis zum Ende des Durchgangs."
+   }
+  },
+  {
+   "ei_name": "Blade.A",
+   "form": "faden",
+   "anzahl": {
+    "min": 1,
+    "max": 1
+   },
+   "farbe": "gruen",
+   "art": "raus",
+   "zuweisung": "zufall",
+   "info": "Ein grüner Strang zeigt, wen Arsenites Klinge trifft.",
+   "tun": "Lauf an den Rand, am besten macht das immer derselbe.",
+   "legende": "Grüner Strang",
+   "verhalten": {
+    "art": "folgt",
+    "beleg": "Der Strang hängt am Ziel, bis die Klinge einschlägt.",
+    "quelle": "Q1"
+   }
+  },
+  {
+   "ei_name": "BladeOut.H",
+   "form": "symbol",
+   "symbol": "schwert",
+   "art": "ausweichen",
+   "info": "Die Klinge trifft auf dem Weg zum Ziel jeden, der dazwischen steht.",
+   "tun": "Steh nicht zwischen Arsenite und dem Ziel."
+  },
+  {
+   "ei_name": "BladeBack.H",
+   "form": "symbol",
+   "symbol": "schwert",
+   "art": "ausweichen",
+   "info": "Die Klinge fliegt danach auf demselben Weg zurück.",
+   "tun": "Lauf erst los, wenn sie vorbei ist."
+  },
+  {
+   "ei_name": "PernVort.H",
+   "form": "kreis",
+   "r": 300,
+   "farbe": "rot",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Arsenite zieht fünf Sekunden lang alle zu sich heran.",
+   "tun": "Lauf vorher weit weg und dann gegen den Sog.",
+   "legende": "Sog",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Der Kreis ist vier Sekunden als Warnung da, dann zieht er fünf Sekunden.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "laedt": 4000,
+    "lebt": 9000,
+    "quelle": "L3",
+    "beleg": "6 Replays: Warnung 4,0 s, Sog 5,0 s."
+   }
+  },
+  {
+   "id": "riss",
+   "form": "kreis",
+   "text": {
+    "name": "Rupture",
+    "was": "Arsenite reißt einen kleinen Kreis in den Boden."
+   },
+   "r": 180,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Ein kleiner oranger Kreis neben Arsenite schlägt nach zwei Sekunden ein.",
+   "tun": "Tritt aus dem Kreis."
+  },
+  {
+   "ei_name": "CrackWind.H",
+   "form": "ring",
+   "r": 2500,
+   "r_innen": 1120,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "sicher",
+   "info": "Indigos Wind drückt alle nach außen, dort macht er am meisten Schaden.",
+   "tun": "Lauf gegen den Wind zu Indigo.",
+   "legende": "Viel Schaden",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Der äußere Bereich ist vier Sekunden lang markiert.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "lebt": 4000,
+    "quelle": "Q4",
+    "beleg": "Elite Insights: 4000 ms."
+   }
+  },
+  {
+   "ei_name": "TriBolt.H",
+   "form": "kreis",
+   "r": 220,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "anzahl": {
+    "min": 3,
+    "max": 3
+   },
+   "zuweisung": "zufall",
+   "art": "raus",
+   "info": "Drei Spieler bekommen zwei Sekunden lang einen orangen Kreis.",
+   "tun": "Steh allein in deinem Kreis.",
+   "legende": "Blitzkreis",
+   "verhalten": {
+    "art": "folgt",
+    "beleg": "Der Kreis folgt dem Spieler und füllt sich zwei Sekunden lang.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "laedt": 2000,
+    "lebt": 2000,
+    "quelle": "Q4",
+    "beleg": "Elite Insights: 2000 ms."
+   }
+  },
+  {
+   "ei_name": "TriChg.H",
+   "form": "kreis",
+   "r": 100,
+   "farbe": "blau",
+   "quelle": "Q4",
+   "anzahl": {
+    "min": 1,
+    "max": 1
+   },
+   "zuweisung": "zufall",
+   "art": "raus",
+   "info": "Einer der drei trägt danach fünf Sekunden lang eine Ladung.",
+   "tun": "Lauf an den Rand, dort bleibt die rote Fläche.",
+   "legende": "Ladung",
+   "verhalten": {
+    "art": "folgt",
+    "beleg": "Die Ladung folgt dem Spieler fünf Sekunden lang.",
+    "quelle": "L3"
+   },
+   "zeit": {
+    "laedt": 5000,
+    "lebt": 5000,
+    "quelle": "L3",
+    "beleg": "39 Ladungen in 6 Logs: nach 5,0 s entsteht die Fläche."
+   }
+  },
+  {
+   "id": "saeule",
+   "form": "faden",
+   "text": {
+    "name": "Säule",
+    "was": "Ein blauer Strang verbindet dich mit der Säule. Nach fünf Sekunden springst du dorthin zurück."
+   },
+   "farbe": "blau",
+   "art": "wissen",
+   "info": "Ein blauer Strang führt von dir zur Säule.",
+   "tun": "Lauf trotzdem weg, du kommst von selbst zurück.",
+   "legende": "Blauer Strang",
+   "verhalten": {
+    "art": "folgt",
+    "beleg": "Der Strang hängt am Spieler, bis die Ladung auslöst.",
+    "quelle": "Q1"
+   }
+  },
+  {
+   "ei_name": "VermFall.H",
+   "form": "kreis",
+   "r": 200,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Ein Kreis zeigt, wo gleich ein Boss landet.",
+   "tun": "Geh aus dem Kreis.",
+   "legende": "Landeplatz",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Der Kreis füllt sich fünf Sekunden lang, dann landet der Boss.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "laedt": 5000,
+    "lebt": 5000,
+    "quelle": "L3",
+    "beleg": "Replays: 5,0 s."
+   }
+  },
+  {
+   "ei_name": "ArseFall.H",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Auch Arsenite trifft beim Landen alle unter sich.",
+   "tun": "Steh nicht in dem Kreis am Boden."
+  },
+  {
+   "ei_name": "IndiFall.H",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Auch Indigo trifft beim Landen alle unter sich.",
+   "tun": "Warte neben dem Kreis, bis er steht."
+  },
+  {
+   "id": "schluss",
+   "form": "symbol",
+   "text": {
+    "name": "Schluss",
+    "was": "Bei 10 Prozent stehen alle drei zugleich, im CM bei 20 Prozent."
+   },
+   "art": "aufgabe",
+   "info": "Am Ende stehen alle drei zugleich in einem Dreieck.",
+   "tun": "Besieg erst Rot, dann Grün, dann Blau."
+  },
+  {
+   "ei_name": "Empowered.A",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Im CM macht jeder Fehler den Boss fünf Prozent stärker.",
+   "tun": "Pass bei weißem Ring, Sog und Wind besonders auf."
+  }
+ ],
+ "geplant_gespielt": {
+  "geplant": "Bei jeder einzelnen Landung könntet ihr die Breakbar brechen. Dann dreht sich die tödliche Fläche um.",
+  "quelle": "Q1",
+  "punkte": [
+   {
+    "thema": "Einzelne Landungen",
+    "heute": "Viele Gruppen brechen die Breakbar dann nicht. Sie stellen sich sicher hin und warten die Fläche ab.",
+    "quelle": "Q1",
+    "sicherheit": "wahrscheinlich"
+   },
+   {
+    "thema": "Alle drei landen",
+    "heute": "In drei von drei Normal-Logs gleich: erst Arsenite, dann Vermilion, zuletzt Indigo brechen.",
+    "quelle": "L3",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Klinge im CM",
+    "heute": "Gruppen teilen dafür meist einen festen Fernkämpfer ein. Er lockt die Klinge jedes Mal an den Rand.",
+    "quelle": "L3",
+    "sicherheit": "sicher"
+   }
+  ]
+ },
+ "cheese": [],
+ "videos": [
+  {
+   "titel": "GW2 | QUICK GUIDE To Old Lion's Court Strike Mission",
+   "kanal": "Spudzie",
+   "datum": "2022-11-09",
+   "url": "https://www.youtube.com/watch?v=n7zCI2eLFbs",
+   "art": "erklaerung",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  },
+  {
+   "titel": "GW2 - How to Beat Old Lion's Court CM - Raid Guide",
+   "kanal": "Vallun",
+   "datum": "2022-12-18",
+   "url": "https://www.youtube.com/watch?v=YgqHyhHbBh0",
+   "art": "erklaerung",
+   "modus": "cm",
+   "zeitmarke_s": 0
+  },
+  {
+   "titel": "Heal Chronomancer (Red Tank) | Old Lion's Court CM",
+   "kanal": "Baronoke",
+   "datum": "2024-10-14",
+   "url": "https://www.youtube.com/watch?v=gHNFN9mqx4E",
+   "art": "pov",
+   "modus": "cm",
+   "zeitmarke_s": 0
+  }
+ ],
+ "unklar": [
+  {
+   "id": "innenkreis",
+   "thema": "Innenkreis im Pflaster",
+   "text": "Snow Crows setzt dort Marker. Keine Quelle nennt seine Größe, darum fehlt er in der Zeichnung.",
+   "quellen": [
+    "Q2"
+   ],
+   "bezug": [
+    "kopf"
+   ]
+  },
+  {
+   "id": "flaechen-dauer",
+   "thema": "Wie lange rote Flächen im Normalmodus liegen",
+   "text": "Das Wiki nennt eine Minute. In den Logs lagen sie nach dem Wachsen noch bis zu 80 Sekunden.",
+   "quellen": [
+    "Q1",
+    "L3"
+   ],
+   "bezug": [
+    "mechanik:Red.VermIndi.H",
+    "mechanik:Red.Arse.H"
+   ]
+  },
+  {
+   "id": "cm-landeplaetze",
+   "thema": "Landeplätze im CM",
+   "text": "Im ersten Durchgang landet jeder in der Mitte. Wo der Zweite dazu landet, war in jedem Log anders.",
+   "quellen": [
+    "L3"
+   ],
+   "bezug": [
+    "schritt:cm_eins",
+    "schritt:cm_zwei"
+   ]
+  },
+  {
+   "id": "doppelring-seite",
+   "thema": "Regel hinter dem weißen Ring",
+   "text": "Laut Wiki hängt deine Seite vom letzten Mal ab. Die Logs zeigen den Ring nur für den aufzeichnenden Spieler.",
+   "quellen": [
+    "Q1",
+    "Q4"
+   ],
+   "bezug": [
+    "mechanik:weisser_ring"
+   ]
+  }
+ ],
+ "geklaert": [
+  {
+   "id": "puzzle-regeln",
+   "text": "Neun von neun Puzzles in drei CM-Logs passen zu einer Regel. Es zählt nur, wo Arsenite steht und wohin er schaut.",
+   "quellen": [
+    "L3",
+    "Q1",
+    "Q2"
+   ]
+  },
+  {
+   "id": "halber-kreis",
+   "text": "Beim Brechen von Indigo ist nur der halbe Kreis um Vermilion sicher, immer die Seite weg von Indigo. Das zeigen sechs Logs.",
+   "quellen": [
+    "L3",
+    "Q4"
+   ]
+  },
+  {
+   "id": "ladung-platz",
+   "text": "Die Fläche der Ladung entsteht beim Spieler, nicht an der Säule. Geprüft an 39 Ladungen in sechs Logs.",
+   "quellen": [
+    "L3"
+   ]
+  }
+ ],
+ "mechanik_liste": [
+  {
+   "id": "reihenfolge",
+   "name": "Wer ist wann dran?",
+   "karten": [
+    "reihenfolge"
+   ],
+   "modi": [
+    "normal"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "eins",
+     "triple",
+     "zwei",
+     "drei",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 9500,
+    "zeitachse": {
+     "start": 0,
+     "raffung": [
+      {
+       "von": 0,
+       "bis": 9500,
+       "faktor": 8
+      }
+     ]
+    },
+    "ausschnitt": [
+     -1450,
+     2983,
+     1600,
+     6033
+    ],
+    "akteure": [
+     {
+      "id": "rot",
+      "art": "boss",
+      "text": "Vermilion (rot)",
+      "marke": "vermilion",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "lp_rot"
+       }
+      ],
+      "bis": 2538
+     },
+     {
+      "id": "gruen",
+      "art": "boss",
+      "text": "Arsenite (grün)",
+      "marke": "arsenite",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 2788,
+        "ort": "lp_gruen"
+       }
+      ],
+      "von": 2788,
+      "bis": 6175
+     },
+     {
+      "id": "blau",
+      "art": "boss",
+      "text": "Indigo (blau)",
+      "marke": "indigo",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 6412,
+        "ort": "lp_blau"
+       }
+      ],
+      "von": 6412
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rf_g_1"
+       },
+       {
+        "t": 1000,
+        "ort": "rf_g_1"
+       },
+       {
+        "t": 1250,
+        "ort": "rf_g_2"
+       },
+       {
+        "t": 1750,
+        "ort": "rf_g_2"
+       },
+       {
+        "t": 2000,
+        "ort": "rf_g_3"
+       },
+       {
+        "t": 2750,
+        "ort": "rf_g_3"
+       },
+       {
+        "t": 3000,
+        "ort": "rf_g_4"
+       },
+       {
+        "t": 3250,
+        "ort": "rf_g_5"
+       },
+       {
+        "t": 3500,
+        "ort": "rf_g_6"
+       },
+       {
+        "t": 4250,
+        "ort": "rf_g_6"
+       },
+       {
+        "t": 4500,
+        "ort": "rf_g_7"
+       },
+       {
+        "t": 6250,
+        "ort": "rf_g_7"
+       },
+       {
+        "t": 6500,
+        "ort": "rf_g_8"
+       },
+       {
+        "t": 6750,
+        "ort": "rf_g_9"
+       },
+       {
+        "t": 7000,
+        "ort": "rf_g_10"
+       },
+       {
+        "t": 9500,
+        "ort": "rf_g_10"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rf_d1"
+       },
+       {
+        "t": 2750,
+        "ort": "rf_d1"
+       },
+       {
+        "t": 3500,
+        "ort": "rf_d2"
+       },
+       {
+        "t": 6312,
+        "ort": "rf_d2"
+       },
+       {
+        "t": 6938,
+        "ort": "rf_d3"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "z_g",
+      "art": "ziel",
+      "von": 2550,
+      "bis": 6125,
+      "ort": "rf_d2",
+      "beispiel": true
+     },
+     {
+      "id": "z_b",
+      "art": "ziel",
+      "von": 6188,
+      "ort": "rf_d3",
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "rot",
+      "t": 0,
+      "bild": 2375,
+      "ansage": "Erst Vermilion (rot)",
+      "text": "Bring ihn auf 80 Prozent, dann verschwindet er.",
+      "befehl": "Greif Vermilion rechts an."
+     },
+     {
+      "id": "gruen",
+      "t": 2550,
+      "bild": 5000,
+      "ansage": "Dann Arsenite (grün)",
+      "text": "Bring auch ihn auf 80 Prozent.",
+      "befehl": "Lauf nach links oben."
+     },
+     {
+      "id": "blau",
+      "t": 6188,
+      "bild": 8750,
+      "ansage": "Dann Indigo (blau)",
+      "text": "Merk dir: Rot, Grün, Blau, so geht es immer weiter.",
+      "befehl": "Lauf nach links unten."
+     }
+    ]
+   }
+  },
+  {
+   "id": "reihenfolge_cm",
+   "name": "Wer ist im CM dran?",
+   "karten": [
+    "reihenfolge_cm"
+   ],
+   "modi": [
+    "cm"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "cm_eins",
+     "cm_zwei",
+     "cm_ende"
+    ]
+   },
+   "szene": {
+    "dauer": 12000,
+    "ausschnitt": [
+     -1450,
+     2983,
+     1600,
+     6033
+    ],
+    "akteure": [
+     {
+      "id": "rot",
+      "art": "boss",
+      "text": "Vermilion (rot)",
+      "marke": "vermilion",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "lp_cm"
+       }
+      ],
+      "bis": 3800
+     },
+     {
+      "id": "gruen",
+      "art": "boss",
+      "text": "Arsenite (grün)",
+      "marke": "arsenite",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 4200,
+        "ort": "lp_cm"
+       }
+      ],
+      "von": 4200,
+      "bis": 7800
+     },
+     {
+      "id": "blau",
+      "art": "boss",
+      "text": "Indigo (blau)",
+      "marke": "indigo",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 8200,
+        "ort": "lp_cm"
+       }
+      ],
+      "von": 8200
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": false,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rc_d"
+       }
+      ]
+     }
+    ],
+    "flaechen": [],
+    "schritte": [
+     {
+      "id": "rot",
+      "t": 0,
+      "bild": 2500,
+      "ansage": "Erst Vermilion (rot)",
+      "text": "Bring ihn von 100 auf 60 Prozent.",
+      "befehl": "Greif Vermilion in der Mitte an."
+     },
+     {
+      "id": "gruen",
+      "t": 4000,
+      "bild": 6500,
+      "ansage": "Dann Arsenite (grün)",
+      "text": "Bring auch ihn auf 60 Prozent.",
+      "befehl": "Greif Arsenite an."
+     },
+     {
+      "id": "blau",
+      "t": 8000,
+      "bild": 10500,
+      "ansage": "Dann Indigo (blau)",
+      "text": "Mach dich danach bereit für das nächste Puzzle.",
+      "befehl": "Greif Indigo an."
+     }
+    ]
+   }
+  },
+  {
+   "id": "landung_gruen",
+   "name": "Arsenite: richtige Hälfte",
+   "karten": [
+    "Dysp.H"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "eins",
+     "triple",
+     "zwei",
+     "drei",
+     "ende",
+     "cm_puzzle",
+     "cm_eins",
+     "cm_zwei",
+     "cm_ende"
+    ]
+   },
+   "szene": {
+    "dauer": 11101,
+    "zeitachse": {
+     "start": 21500,
+     "raffung": [
+      {
+       "von": 5000,
+       "bis": 6601,
+       "faktor": 4
+      }
+     ]
+    },
+    "ausschnitt": [
+     -1450,
+     2983,
+     1600,
+     6033
+    ],
+    "akteure": [
+     {
+      "id": "gruen",
+      "art": "boss",
+      "text": "Arsenite (grün)",
+      "marke": "arsenite",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 985,
+        "ort": "landung_gruen_b"
+       }
+      ],
+      "von": 985
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "landung_gruen_g_1"
+       },
+       {
+        "t": 1000,
+        "ort": "landung_gruen_g_2"
+       },
+       {
+        "t": 2000,
+        "ort": "landung_gruen_g_3"
+       },
+       {
+        "t": 3000,
+        "ort": "landung_gruen_g_4"
+       },
+       {
+        "t": 4000,
+        "ort": "landung_gruen_g_5"
+       },
+       {
+        "t": 5000,
+        "ort": "landung_gruen_g_6"
+       },
+       {
+        "t": 5250,
+        "ort": "landung_gruen_g_7"
+       },
+       {
+        "t": 5500,
+        "ort": "landung_gruen_g_7"
+       },
+       {
+        "t": 5750,
+        "ort": "landung_gruen_g_8"
+       },
+       {
+        "t": 10198,
+        "ort": "landung_gruen_g_8"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "richtig"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "landung_gruen_d0"
+       },
+       {
+        "t": 1600,
+        "ort": "landung_gruen_d0"
+       },
+       {
+        "t": 5000,
+        "ort": "landung_gruen_d1"
+       }
+      ]
+     },
+     {
+      "id": "du_f",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "falsch"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "landung_gruen_d0"
+       },
+       {
+        "t": 1600,
+        "ort": "landung_gruen_d0"
+       },
+       {
+        "t": 4200,
+        "ort": "landung_gruen_f"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "tod",
+      "art": "kegel",
+      "mechanik": "Dysp.H",
+      "von": 1885,
+      "bis": 9001,
+      "ort": "landung_gruen_b",
+      "bis_wand": true,
+      "beispiel": true,
+      "richtung": 30.0
+     },
+     {
+      "id": "ziel_s",
+      "art": "ziel",
+      "von": 1885,
+      "bis": 5000,
+      "ort": "landung_gruen_d1",
+      "beispiel": true,
+      "nur_in": [
+       "richtig"
+      ]
+     },
+     {
+      "id": "f_t",
+      "art": "marke",
+      "mechanik": "Dysp.H",
+      "von": 8101,
+      "symbol": "tot",
+      "legende": "Tot",
+      "an": "du_f",
+      "beispiel": true,
+      "nur_in": [
+       "falsch"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "landet",
+      "t": 0,
+      "bild": 4200,
+      "ansage": "Arsenite landet",
+      "text": "Schau, welche Hälfte sich füllt, und geh auf die andere.",
+      "befehl": "Lauf auf die freie Hälfte.",
+      "nur_in": [
+       "richtig"
+      ]
+     },
+     {
+      "id": "warten",
+      "t": 5000,
+      "bild": 6576,
+      "ansage": "Fläche lädt auf",
+      "text": "Warte dort, nach rund zwölf Sekunden löst sie aus.",
+      "befehl": "Bleib im sicheren Bereich.",
+      "nur_in": [
+       "richtig"
+      ]
+     },
+     {
+      "id": "ende",
+      "t": 9001,
+      "ansage": "Fläche ist weg",
+      "text": "Nutz die Zeit, sein Schild ist jetzt weg.",
+      "befehl": "Greif Arsenite an.",
+      "nur_in": [
+       "richtig"
+      ]
+     },
+     {
+      "id": "f_lauf",
+      "t": 0,
+      "bild": 4200,
+      "ansage": "Arsenite landet",
+      "text": "Bleib nie auf der Seite, die sich füllt.",
+      "befehl": "Such zuerst den sicheren Bereich.",
+      "nur_in": [
+       "falsch"
+      ]
+     },
+     {
+      "id": "f_warten",
+      "t": 5000,
+      "bild": 6576,
+      "ansage": "Du stehst in der Fläche",
+      "text": "Nutz die Zeit, noch kannst du die Seite wechseln.",
+      "befehl": "Lauf sofort hinüber.",
+      "nur_in": [
+       "falsch"
+      ]
+     },
+     {
+      "id": "f_tot",
+      "t": 7901,
+      "bild": 8701,
+      "ansage": "Die Fläche löst aus",
+      "text": "Merk dir: Diese Fläche tötet dich sofort.",
+      "befehl": "Lauf nächstes Mal früher los.",
+      "nur_in": [
+       "falsch"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "richtig",
+      "art": "richtig",
+      "name": "Im sicheren Bereich"
+     },
+     {
+      "id": "falsch",
+      "art": "falsch",
+      "name": "In der Fläche"
+     }
+    ]
+   }
+  },
+  {
+   "id": "landung_blau",
+   "name": "Indigo: hinter ihn",
+   "karten": [
+    "ThunUlti.H"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "eins",
+     "triple",
+     "zwei",
+     "drei",
+     "ende",
+     "cm_puzzle",
+     "cm_eins",
+     "cm_zwei",
+     "cm_ende"
+    ]
+   },
+   "szene": {
+    "dauer": 11109,
+    "zeitachse": {
+     "start": 50500,
+     "raffung": [
+      {
+       "von": 5000,
+       "bis": 6609,
+       "faktor": 4
+      }
+     ]
+    },
+    "ausschnitt": [
+     -1450,
+     2983,
+     1600,
+     6033
+    ],
+    "akteure": [
+     {
+      "id": "blau",
+      "art": "boss",
+      "text": "Indigo (blau)",
+      "marke": "indigo",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 1035,
+        "ort": "landung_blau_b"
+       }
+      ],
+      "von": 1035
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "landung_blau_g_1"
+       },
+       {
+        "t": 1000,
+        "ort": "landung_blau_g_2"
+       },
+       {
+        "t": 2000,
+        "ort": "landung_blau_g_3"
+       },
+       {
+        "t": 3000,
+        "ort": "landung_blau_g_4"
+       },
+       {
+        "t": 4000,
+        "ort": "landung_blau_g_5"
+       },
+       {
+        "t": 5000,
+        "ort": "landung_blau_g_6"
+       },
+       {
+        "t": 5500,
+        "ort": "landung_blau_g_6"
+       },
+       {
+        "t": 5750,
+        "ort": "landung_blau_g_7"
+       },
+       {
+        "t": 8172,
+        "ort": "landung_blau_g_7"
+       },
+       {
+        "t": 9172,
+        "ort": "landung_blau_g_8"
+       },
+       {
+        "t": 10172,
+        "ort": "landung_blau_g_8"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "richtig"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "landung_blau_d0"
+       },
+       {
+        "t": 1600,
+        "ort": "landung_blau_d0"
+       },
+       {
+        "t": 5000,
+        "ort": "landung_blau_d1"
+       }
+      ]
+     },
+     {
+      "id": "du_f",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "falsch"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "landung_blau_d0"
+       },
+       {
+        "t": 1600,
+        "ort": "landung_blau_d0"
+       },
+       {
+        "t": 4200,
+        "ort": "landung_blau_f"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "tod",
+      "art": "kegel",
+      "mechanik": "ThunUlti.H",
+      "von": 1935,
+      "bis": 9009,
+      "ort": "landung_blau_b",
+      "bis_wand": true,
+      "beispiel": true,
+      "richtung": 60.0
+     },
+     {
+      "id": "ziel_s",
+      "art": "ziel",
+      "von": 1935,
+      "bis": 5000,
+      "ort": "landung_blau_d1",
+      "beispiel": true,
+      "nur_in": [
+       "richtig"
+      ]
+     },
+     {
+      "id": "f_t",
+      "art": "marke",
+      "mechanik": "ThunUlti.H",
+      "von": 8109,
+      "symbol": "tot",
+      "legende": "Tot",
+      "an": "du_f",
+      "beispiel": true,
+      "nur_in": [
+       "falsch"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "landet",
+      "t": 0,
+      "bild": 4200,
+      "ansage": "Indigo landet",
+      "text": "Achte auf seinen Rücken, dort bleibt ein Drittel frei.",
+      "befehl": "Lauf hinter seinen Rücken.",
+      "nur_in": [
+       "richtig"
+      ]
+     },
+     {
+      "id": "warten",
+      "t": 5000,
+      "bild": 6584,
+      "ansage": "Fläche lädt auf",
+      "text": "Warte dort, nach rund zwölf Sekunden löst sie aus.",
+      "befehl": "Bleib im sicheren Bereich.",
+      "nur_in": [
+       "richtig"
+      ]
+     },
+     {
+      "id": "ende",
+      "t": 9009,
+      "ansage": "Fläche ist weg",
+      "text": "Nutz die Zeit, sein Schild ist jetzt weg.",
+      "befehl": "Greif Indigo an.",
+      "nur_in": [
+       "richtig"
+      ]
+     },
+     {
+      "id": "f_lauf",
+      "t": 0,
+      "bild": 4200,
+      "ansage": "Indigo landet",
+      "text": "Steh nie vor oder neben ihm.",
+      "befehl": "Such zuerst den sicheren Bereich.",
+      "nur_in": [
+       "falsch"
+      ]
+     },
+     {
+      "id": "f_warten",
+      "t": 5000,
+      "bild": 6584,
+      "ansage": "Du stehst in der Fläche",
+      "text": "Nutz die Zeit, noch kannst du die Seite wechseln.",
+      "befehl": "Lauf sofort hinüber.",
+      "nur_in": [
+       "falsch"
+      ]
+     },
+     {
+      "id": "f_tot",
+      "t": 7909,
+      "bild": 8709,
+      "ansage": "Die Fläche löst aus",
+      "text": "Merk dir: Diese Fläche tötet dich sofort.",
+      "befehl": "Lauf nächstes Mal früher los.",
+      "nur_in": [
+       "falsch"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "richtig",
+      "art": "richtig",
+      "name": "Im sicheren Bereich"
+     },
+     {
+      "id": "falsch",
+      "art": "falsch",
+      "name": "In der Fläche"
+     }
+    ]
+   }
+  },
+  {
+   "id": "landung_rot",
+   "name": "Vermilion: ganz nah ran",
+   "karten": [
+    "Spgt.H"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "eins",
+     "triple",
+     "zwei",
+     "drei",
+     "ende",
+     "cm_puzzle",
+     "cm_eins",
+     "cm_zwei",
+     "cm_ende"
+    ]
+   },
+   "szene": {
+    "dauer": 11738,
+    "zeitachse": {
+     "start": 127000,
+     "raffung": [
+      {
+       "von": 5000,
+       "bis": 7238,
+       "faktor": 4
+      }
+     ]
+    },
+    "ausschnitt": [
+     -1450,
+     2983,
+     1600,
+     6033
+    ],
+    "akteure": [
+     {
+      "id": "rot",
+      "art": "boss",
+      "text": "Vermilion (rot)",
+      "marke": "vermilion",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 1107,
+        "ort": "landung_rot_b"
+       }
+      ],
+      "von": 1107
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "landung_rot_g_1"
+       },
+       {
+        "t": 1000,
+        "ort": "landung_rot_g_1"
+       },
+       {
+        "t": 2000,
+        "ort": "landung_rot_g_2"
+       },
+       {
+        "t": 3000,
+        "ort": "landung_rot_g_2"
+       },
+       {
+        "t": 4000,
+        "ort": "landung_rot_g_3"
+       },
+       {
+        "t": 5000,
+        "ort": "landung_rot_g_4"
+       },
+       {
+        "t": 5250,
+        "ort": "landung_rot_g_5"
+       },
+       {
+        "t": 6750,
+        "ort": "landung_rot_g_5"
+       },
+       {
+        "t": 7000,
+        "ort": "landung_rot_g_6"
+       },
+       {
+        "t": 7287,
+        "ort": "landung_rot_g_6"
+       },
+       {
+        "t": 8287,
+        "ort": "landung_rot_g_7"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "richtig"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "landung_rot_d0"
+       },
+       {
+        "t": 1600,
+        "ort": "landung_rot_d0"
+       },
+       {
+        "t": 5000,
+        "ort": "landung_rot_d1"
+       }
+      ]
+     },
+     {
+      "id": "du_f",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "falsch"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "landung_rot_d0"
+       },
+       {
+        "t": 1600,
+        "ort": "landung_rot_d0"
+       },
+       {
+        "t": 4200,
+        "ort": "landung_rot_f"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "tod",
+      "art": "ring",
+      "mechanik": "Spgt.H",
+      "von": 2007,
+      "bis": 9638,
+      "ort": "landung_rot_b",
+      "bis_wand": true,
+      "beispiel": true
+     },
+     {
+      "id": "ziel_s",
+      "art": "ziel",
+      "von": 2007,
+      "bis": 5000,
+      "ort": "landung_rot_d1",
+      "beispiel": true,
+      "nur_in": [
+       "richtig"
+      ]
+     },
+     {
+      "id": "f_t",
+      "art": "marke",
+      "mechanik": "Spgt.H",
+      "von": 8738,
+      "symbol": "tot",
+      "legende": "Tot",
+      "an": "du_f",
+      "beispiel": true,
+      "nur_in": [
+       "falsch"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "landet",
+      "t": 0,
+      "bild": 4200,
+      "ansage": "Vermilion landet",
+      "text": "Achte auf den Kreis um ihn, nur darin bist du sicher.",
+      "befehl": "Lauf dicht an ihn heran.",
+      "nur_in": [
+       "richtig"
+      ]
+     },
+     {
+      "id": "warten",
+      "t": 5000,
+      "bild": 7213,
+      "ansage": "Fläche lädt auf",
+      "text": "Warte dort, nach rund zwölf Sekunden löst sie aus.",
+      "befehl": "Bleib im sicheren Bereich.",
+      "nur_in": [
+       "richtig"
+      ]
+     },
+     {
+      "id": "ende",
+      "t": 9638,
+      "ansage": "Fläche ist weg",
+      "text": "Nutz die Zeit, sein Schild ist jetzt weg.",
+      "befehl": "Greif Vermilion an.",
+      "nur_in": [
+       "richtig"
+      ]
+     },
+     {
+      "id": "f_lauf",
+      "t": 0,
+      "bild": 4200,
+      "ansage": "Vermilion landet",
+      "text": "Bleib nicht draußen stehen.",
+      "befehl": "Such zuerst den sicheren Bereich.",
+      "nur_in": [
+       "falsch"
+      ]
+     },
+     {
+      "id": "f_warten",
+      "t": 5000,
+      "bild": 7213,
+      "ansage": "Du stehst in der Fläche",
+      "text": "Nutz die Zeit, noch kannst du die Seite wechseln.",
+      "befehl": "Lauf sofort hinüber.",
+      "nur_in": [
+       "falsch"
+      ]
+     },
+     {
+      "id": "f_tot",
+      "t": 8538,
+      "bild": 9338,
+      "ansage": "Die Fläche löst aus",
+      "text": "Merk dir: Diese Fläche tötet dich sofort.",
+      "befehl": "Lauf nächstes Mal früher los.",
+      "nur_in": [
+       "falsch"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "richtig",
+      "art": "richtig",
+      "name": "Im sicheren Bereich"
+     },
+     {
+      "id": "falsch",
+      "art": "falsch",
+      "name": "In der Fläche"
+     }
+    ]
+   }
+  },
+  {
+   "id": "leiste",
+   "name": "Schild und Breakbar",
+   "karten": [
+    "WovShld.A",
+    "MalfWovShld.A",
+    "Expo.A"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "eins",
+     "triple",
+     "zwei",
+     "drei",
+     "ende",
+     "cm_puzzle",
+     "cm_eins",
+     "cm_zwei",
+     "cm_ende"
+    ]
+   }
+  },
+  {
+   "id": "triple",
+   "name": "Alle drei landen",
+   "karten": [
+    "triple",
+    "sicherer_bereich"
+   ],
+   "modi": [
+    "normal"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "triple"
+    ]
+   },
+   "szene": {
+    "dauer": 18833,
+    "zeitachse": {
+     "raffung": [
+      {
+       "von": 11500,
+       "bis": 14333,
+       "faktor": 3
+      }
+     ]
+    },
+    "ausschnitt": [
+     -1450,
+     2983,
+     1600,
+     6033
+    ],
+    "akteure": [
+     {
+      "id": "rot_erstes",
+      "art": "boss",
+      "text": "Vermilion (rot)",
+      "marke": "vermilion",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "erstes_rot"
+       }
+      ],
+      "nur_in": [
+       "erstes"
+      ]
+     },
+     {
+      "id": "gruen_erstes",
+      "art": "boss",
+      "text": "Arsenite (grün)",
+      "marke": "arsenite",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "erstes_gruen"
+       }
+      ],
+      "nur_in": [
+       "erstes"
+      ],
+      "breakbar": {
+       "von": 2200,
+       "bis": 5999,
+       "beleg": {
+        "quelle": "L3",
+        "satz": "Replay: Breakbar in dieser Zeit gebrochen."
+       }
+      }
+     },
+     {
+      "id": "blau_erstes",
+      "art": "boss",
+      "text": "Indigo (blau)",
+      "marke": "indigo",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "erstes_blau"
+       }
+      ],
+      "nur_in": [
+       "erstes"
+      ]
+     },
+     {
+      "id": "gr_erstes",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "erstes"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "erstes_g_1"
+       },
+       {
+        "t": 1000,
+        "ort": "erstes_g_2"
+       },
+       {
+        "t": 2000,
+        "ort": "erstes_g_3"
+       },
+       {
+        "t": 3000,
+        "ort": "erstes_g_4"
+       },
+       {
+        "t": 4000,
+        "ort": "erstes_g_5"
+       },
+       {
+        "t": 5000,
+        "ort": "erstes_g_5"
+       },
+       {
+        "t": 6000,
+        "ort": "erstes_g_6"
+       },
+       {
+        "t": 7000,
+        "ort": "erstes_g_6"
+       },
+       {
+        "t": 8000,
+        "ort": "erstes_g_7"
+       },
+       {
+        "t": 9000,
+        "ort": "erstes_g_8"
+       },
+       {
+        "t": 10000,
+        "ort": "erstes_g_9"
+       },
+       {
+        "t": 11000,
+        "ort": "erstes_g_10"
+       },
+       {
+        "t": 11667,
+        "ort": "erstes_g_10"
+       },
+       {
+        "t": 12000,
+        "ort": "erstes_g_11"
+       },
+       {
+        "t": 18333,
+        "ort": "erstes_g_11"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "erstes"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "erstes_d0"
+       },
+       {
+        "t": 1200,
+        "ort": "erstes_d0"
+       },
+       {
+        "t": 2850,
+        "ort": "erstes_db"
+       },
+       {
+        "t": 6499,
+        "ort": "erstes_db"
+       },
+       {
+        "t": 10542,
+        "ort": "erstes_ds"
+       }
+      ]
+     },
+     {
+      "id": "rot_zweites",
+      "art": "boss",
+      "text": "Vermilion (rot)",
+      "marke": "vermilion",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "zweites_rot"
+       }
+      ],
+      "nur_in": [
+       "zweites"
+      ],
+      "breakbar": {
+       "von": 1900,
+       "bis": 6000,
+       "beleg": {
+        "quelle": "L3",
+        "satz": "Replay: Breakbar in dieser Zeit gebrochen."
+       }
+      }
+     },
+     {
+      "id": "gruen_zweites",
+      "art": "boss",
+      "text": "Arsenite (grün)",
+      "marke": "arsenite",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "zweites_gruen"
+       }
+      ],
+      "nur_in": [
+       "zweites"
+      ]
+     },
+     {
+      "id": "blau_zweites",
+      "art": "boss",
+      "text": "Indigo (blau)",
+      "marke": "indigo",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "zweites_blau"
+       }
+      ],
+      "nur_in": [
+       "zweites"
+      ]
+     },
+     {
+      "id": "gr_zweites",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "zweites"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "zweites_g_1"
+       },
+       {
+        "t": 1000,
+        "ort": "zweites_g_1"
+       },
+       {
+        "t": 2000,
+        "ort": "zweites_g_2"
+       },
+       {
+        "t": 3000,
+        "ort": "zweites_g_3"
+       },
+       {
+        "t": 4000,
+        "ort": "zweites_g_4"
+       },
+       {
+        "t": 7000,
+        "ort": "zweites_g_4"
+       },
+       {
+        "t": 8000,
+        "ort": "zweites_g_5"
+       },
+       {
+        "t": 9000,
+        "ort": "zweites_g_6"
+       },
+       {
+        "t": 10000,
+        "ort": "zweites_g_7"
+       },
+       {
+        "t": 11000,
+        "ort": "zweites_g_8"
+       },
+       {
+        "t": 18333,
+        "ort": "zweites_g_8"
+       }
+      ]
+     },
+     {
+      "id": "du_zweites",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "zweites"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "zweites_d0"
+       },
+       {
+        "t": 1200,
+        "ort": "zweites_d0"
+       },
+       {
+        "t": 2743,
+        "ort": "zweites_db"
+       },
+       {
+        "t": 6500,
+        "ort": "zweites_db"
+       },
+       {
+        "t": 11528,
+        "ort": "zweites_ds"
+       }
+      ]
+     },
+     {
+      "id": "rot_drittes",
+      "art": "boss",
+      "text": "Vermilion (rot)",
+      "marke": "vermilion",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "drittes_rot"
+       }
+      ],
+      "nur_in": [
+       "drittes"
+      ]
+     },
+     {
+      "id": "gruen_drittes",
+      "art": "boss",
+      "text": "Arsenite (grün)",
+      "marke": "arsenite",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "drittes_gruen"
+       }
+      ],
+      "nur_in": [
+       "drittes"
+      ]
+     },
+     {
+      "id": "blau_drittes",
+      "art": "boss",
+      "text": "Indigo (blau)",
+      "marke": "indigo",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "drittes_blau"
+       }
+      ],
+      "nur_in": [
+       "drittes"
+      ],
+      "breakbar": {
+       "von": 1798,
+       "bis": 6800,
+       "beleg": {
+        "quelle": "L3",
+        "satz": "Replay: Breakbar in dieser Zeit gebrochen."
+       }
+      }
+     },
+     {
+      "id": "gr_drittes",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "drittes"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "drittes_g_1"
+       },
+       {
+        "t": 2000,
+        "ort": "drittes_g_1"
+       },
+       {
+        "t": 3000,
+        "ort": "drittes_g_2"
+       },
+       {
+        "t": 4000,
+        "ort": "drittes_g_2"
+       },
+       {
+        "t": 5000,
+        "ort": "drittes_g_3"
+       },
+       {
+        "t": 8000,
+        "ort": "drittes_g_3"
+       },
+       {
+        "t": 9000,
+        "ort": "drittes_g_4"
+       },
+       {
+        "t": 10000,
+        "ort": "drittes_g_5"
+       },
+       {
+        "t": 11000,
+        "ort": "drittes_g_5"
+       },
+       {
+        "t": 11667,
+        "ort": "drittes_g_6"
+       },
+       {
+        "t": 18333,
+        "ort": "drittes_g_6"
+       }
+      ]
+     },
+     {
+      "id": "du_drittes",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "drittes"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "drittes_d0"
+       },
+       {
+        "t": 1200,
+        "ort": "drittes_d0"
+       },
+       {
+        "t": 2943,
+        "ort": "drittes_db"
+       },
+       {
+        "t": 7300,
+        "ort": "drittes_db"
+       },
+       {
+        "t": 11742,
+        "ort": "drittes_ds"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "tod_erstes",
+      "art": "kreis",
+      "mechanik": "triple",
+      "von": 5999,
+      "bis": 17224,
+      "ort": "mitte",
+      "hinein": true,
+      "bis_wand": true,
+      "beispiel": true,
+      "nur_in": [
+       "erstes"
+      ]
+     },
+     {
+      "id": "sicher_erstes",
+      "art": "kreis",
+      "mechanik": "sicherer_bereich",
+      "von": 5999,
+      "bis": 17224,
+      "ort": "erstes_rot",
+      "hinein": true,
+      "bis_wand": true,
+      "beispiel": true,
+      "nur_in": [
+       "erstes"
+      ]
+     },
+     {
+      "id": "ziel_erstes",
+      "art": "ziel",
+      "von": 5999,
+      "bis": 10542,
+      "ort": "erstes_ds",
+      "beispiel": true,
+      "nur_in": [
+       "erstes"
+      ]
+     },
+     {
+      "id": "ok_erstes",
+      "art": "marke",
+      "mechanik": "sicherer_bereich",
+      "von": 16324,
+      "symbol": "geschuetzt",
+      "legende": "Sicher",
+      "an": "du",
+      "beispiel": true,
+      "nur_in": [
+       "erstes"
+      ]
+     },
+     {
+      "id": "tod_zweites",
+      "art": "kreis",
+      "mechanik": "triple",
+      "von": 6000,
+      "bis": 16960,
+      "ort": "mitte",
+      "hinein": true,
+      "bis_wand": true,
+      "beispiel": true,
+      "nur_in": [
+       "zweites"
+      ]
+     },
+     {
+      "id": "sicher_zweites",
+      "art": "kegel",
+      "mechanik": "sicherer_bereich",
+      "von": 6000,
+      "bis": 16960,
+      "ort": "zweites_blau",
+      "richtung": 0.0,
+      "hinein": true,
+      "bis_wand": true,
+      "beispiel": true,
+      "nur_in": [
+       "zweites"
+      ],
+      "r": 3000,
+      "breite": 120,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: sicher sind 120 Grad hinter Indigo."
+      }
+     },
+     {
+      "id": "ziel_zweites",
+      "art": "ziel",
+      "von": 6000,
+      "bis": 11528,
+      "ort": "zweites_ds",
+      "beispiel": true,
+      "nur_in": [
+       "zweites"
+      ]
+     },
+     {
+      "id": "ok_zweites",
+      "art": "marke",
+      "mechanik": "sicherer_bereich",
+      "von": 16060,
+      "symbol": "geschuetzt",
+      "legende": "Sicher",
+      "an": "du_zweites",
+      "beispiel": true,
+      "nur_in": [
+       "zweites"
+      ]
+     },
+     {
+      "id": "tod_drittes",
+      "art": "kreis",
+      "mechanik": "triple",
+      "von": 6800,
+      "bis": 16816,
+      "ort": "mitte",
+      "hinein": true,
+      "bis_wand": true,
+      "beispiel": true,
+      "nur_in": [
+       "drittes"
+      ]
+     },
+     {
+      "id": "sicher_drittes",
+      "art": "kegel",
+      "mechanik": "sicherer_bereich",
+      "von": 6800,
+      "bis": 16816,
+      "ort": "drittes_rot",
+      "richtung": 0.0,
+      "hinein": true,
+      "bis_wand": true,
+      "beispiel": true,
+      "nur_in": [
+       "drittes"
+      ]
+     },
+     {
+      "id": "ziel_drittes",
+      "art": "ziel",
+      "von": 6800,
+      "bis": 11742,
+      "ort": "drittes_ds",
+      "beispiel": true,
+      "nur_in": [
+       "drittes"
+      ]
+     },
+     {
+      "id": "ok_drittes",
+      "art": "marke",
+      "mechanik": "sicherer_bereich",
+      "von": 15916,
+      "symbol": "geschuetzt",
+      "legende": "Sicher",
+      "an": "du_drittes",
+      "beispiel": true,
+      "nur_in": [
+       "drittes"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "lesen_erstes",
+      "t": 0,
+      "bild": 5099,
+      "ansage": "Alle drei landen",
+      "text": "Lauf zu Arsenite links oben und setz CC ein.",
+      "befehl": "Brich zuerst Arsenite.",
+      "nur_in": [
+       "erstes"
+      ]
+     },
+     {
+      "id": "laufen_erstes",
+      "t": 5999,
+      "bild": 10342,
+      "ansage": "Breakbar ist leer",
+      "text": "Stell dich in den hellen Kreis um ihn.",
+      "befehl": "Lauf zu Vermilion.",
+      "nur_in": [
+       "erstes"
+      ]
+     },
+     {
+      "id": "warten_erstes",
+      "t": 14824,
+      "bild": 16824,
+      "ansage": "Alles andere ist tödlich",
+      "text": "Warte, bis alle Flächen ausgelöst haben.",
+      "befehl": "Bleib im hellen Kreis.",
+      "nur_in": [
+       "erstes"
+      ]
+     },
+     {
+      "id": "lesen_zweites",
+      "t": 0,
+      "bild": 5100,
+      "ansage": "Alle drei landen",
+      "text": "Lauf zu Vermilion oben und setz CC ein.",
+      "befehl": "Brich jetzt Vermilion.",
+      "nur_in": [
+       "zweites"
+      ]
+     },
+     {
+      "id": "laufen_zweites",
+      "t": 6000,
+      "bild": 11328,
+      "ansage": "Breakbar ist leer",
+      "text": "Stell dich ganz rechts hinter seinen Rücken.",
+      "befehl": "Lauf rechts hinter Indigo.",
+      "nur_in": [
+       "zweites"
+      ]
+     },
+     {
+      "id": "warten_zweites",
+      "t": 14560,
+      "bild": 16560,
+      "ansage": "Alles andere ist tödlich",
+      "text": "Warte, bis alle Flächen ausgelöst haben.",
+      "befehl": "Bleib hinter Indigo.",
+      "nur_in": [
+       "zweites"
+      ]
+     },
+     {
+      "id": "lesen_drittes",
+      "t": 0,
+      "bild": 5900,
+      "ansage": "Alle drei landen",
+      "text": "Lauf zu Indigo links und setz CC ein.",
+      "befehl": "Brich jetzt Indigo.",
+      "nur_in": [
+       "drittes"
+      ]
+     },
+     {
+      "id": "laufen_drittes",
+      "t": 6800,
+      "bild": 11542,
+      "ansage": "Breakbar ist leer",
+      "text": "Stell dich auf seine rechte Seite, weg von Indigo.",
+      "befehl": "Lauf hinter Vermilion.",
+      "nur_in": [
+       "drittes"
+      ]
+     },
+     {
+      "id": "warten_drittes",
+      "t": 14416,
+      "bild": 16416,
+      "ansage": "Alles andere ist tödlich",
+      "text": "Merk dir: Diesmal ist nur der halbe Kreis sicher.",
+      "befehl": "Bleib auf der rechten Hälfte.",
+      "nur_in": [
+       "drittes"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "erstes",
+      "art": "richtig",
+      "name": "Erstes Mal: 80 %"
+     },
+     {
+      "id": "zweites",
+      "art": "wahl",
+      "name": "Zweites Mal: 40 %"
+     },
+     {
+      "id": "drittes",
+      "art": "wahl",
+      "name": "Drittes Mal: 10 %"
+     }
+    ]
+   }
+  },
+  {
+   "id": "puzzle",
+   "name": "Puzzle: wen brechen?",
+   "karten": [
+    "puzzle"
+   ],
+   "modi": [
+    "cm"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "cm_puzzle"
+    ]
+   },
+   "szene": {
+    "dauer": 19200,
+    "zeitachse": {
+     "raffung": [
+      {
+       "von": 12000,
+       "bis": 13600,
+       "faktor": 2
+      }
+     ]
+    },
+    "ausschnitt": [
+     -1450,
+     2983,
+     1600,
+     6033
+    ],
+    "akteure": [
+     {
+      "id": "rot_gruen_mitte",
+      "art": "boss",
+      "text": "Vermilion (rot)",
+      "marke": "vermilion",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruen_mitte_rot"
+       }
+      ],
+      "nur_in": [
+       "gruen_mitte"
+      ],
+      "blick": -34,
+      "breakbar": {
+       "von": 5700,
+       "bis": 8402,
+       "beleg": {
+        "quelle": "L3",
+        "satz": "Replay: Breakbar in dieser Zeit gebrochen."
+       }
+      }
+     },
+     {
+      "id": "gruen_gruen_mitte",
+      "art": "boss",
+      "text": "Arsenite (grün)",
+      "marke": "arsenite",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruen_mitte_gruen"
+       }
+      ],
+      "nur_in": [
+       "gruen_mitte"
+      ],
+      "blick": 101,
+      "groesse": "gross"
+     },
+     {
+      "id": "blau_gruen_mitte",
+      "art": "boss",
+      "text": "Indigo (blau)",
+      "marke": "indigo",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruen_mitte_blau"
+       }
+      ],
+      "nur_in": [
+       "gruen_mitte"
+      ],
+      "blick": -124
+     },
+     {
+      "id": "gr_gruen_mitte",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "gruen_mitte"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruen_mitte_g_1"
+       },
+       {
+        "t": 5700,
+        "ort": "gruen_mitte_g_1"
+       },
+       {
+        "t": 8700,
+        "ort": "gruen_mitte_g_1"
+       },
+       {
+        "t": 9700,
+        "ort": "gruen_mitte_g_2"
+       },
+       {
+        "t": 10700,
+        "ort": "gruen_mitte_g_3",
+        "superspeed": true
+       },
+       {
+        "t": 11700,
+        "ort": "gruen_mitte_g_4"
+       },
+       {
+        "t": 16100,
+        "ort": "gruen_mitte_g_4"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "gruen_mitte"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruen_mitte_d0"
+       },
+       {
+        "t": 1200,
+        "ort": "gruen_mitte_d0"
+       },
+       {
+        "t": 2869,
+        "ort": "gruen_mitte_db"
+       },
+       {
+        "t": 8902,
+        "ort": "gruen_mitte_db"
+       },
+       {
+        "t": 12923,
+        "ort": "gruen_mitte_ds"
+       }
+      ]
+     },
+     {
+      "id": "rot_gruen_innen",
+      "art": "boss",
+      "text": "Vermilion (rot)",
+      "marke": "vermilion",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruen_innen_rot"
+       }
+      ],
+      "nur_in": [
+       "gruen_innen"
+      ],
+      "blick": 14
+     },
+     {
+      "id": "gruen_gruen_innen",
+      "art": "boss",
+      "text": "Arsenite (grün)",
+      "marke": "arsenite",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruen_innen_gruen"
+       }
+      ],
+      "nur_in": [
+       "gruen_innen"
+      ],
+      "blick": -151,
+      "breakbar": {
+       "von": 1900,
+       "bis": 8402,
+       "beleg": {
+        "quelle": "L3",
+        "satz": "Replay: Breakbar in dieser Zeit gebrochen."
+       }
+      },
+      "groesse": "gross"
+     },
+     {
+      "id": "blau_gruen_innen",
+      "art": "boss",
+      "text": "Indigo (blau)",
+      "marke": "indigo",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruen_innen_blau"
+       }
+      ],
+      "nur_in": [
+       "gruen_innen"
+      ],
+      "blick": 149
+     },
+     {
+      "id": "gr_gruen_innen",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "gruen_innen"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruen_innen_g_1"
+       },
+       {
+        "t": 2000,
+        "ort": "gruen_innen_g_1"
+       },
+       {
+        "t": 3000,
+        "ort": "gruen_innen_g_2"
+       },
+       {
+        "t": 4000,
+        "ort": "gruen_innen_g_3"
+       },
+       {
+        "t": 5000,
+        "ort": "gruen_innen_g_4"
+       },
+       {
+        "t": 6000,
+        "ort": "gruen_innen_g_5"
+       },
+       {
+        "t": 8000,
+        "ort": "gruen_innen_g_5"
+       },
+       {
+        "t": 9000,
+        "ort": "gruen_innen_g_6"
+       },
+       {
+        "t": 10000,
+        "ort": "gruen_innen_g_7",
+        "superspeed": true
+       },
+       {
+        "t": 11000,
+        "ort": "gruen_innen_g_8"
+       },
+       {
+        "t": 16400,
+        "ort": "gruen_innen_g_8"
+       }
+      ]
+     },
+     {
+      "id": "du_gruen_innen",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "gruen_innen"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruen_innen_d0"
+       },
+       {
+        "t": 1200,
+        "ort": "gruen_innen_d0"
+       },
+       {
+        "t": 2701,
+        "ort": "gruen_innen_db"
+       },
+       {
+        "t": 8902,
+        "ort": "gruen_innen_db"
+       },
+       {
+        "t": 12586,
+        "ort": "gruen_innen_ds"
+       }
+      ]
+     },
+     {
+      "id": "rot_gruen_aussen",
+      "art": "boss",
+      "text": "Vermilion (rot)",
+      "marke": "vermilion",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruen_aussen_rot"
+       }
+      ],
+      "nur_in": [
+       "gruen_aussen"
+      ],
+      "blick": -170
+     },
+     {
+      "id": "gruen_gruen_aussen",
+      "art": "boss",
+      "text": "Arsenite (grün)",
+      "marke": "arsenite",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruen_aussen_gruen"
+       }
+      ],
+      "nur_in": [
+       "gruen_aussen"
+      ],
+      "blick": -170,
+      "groesse": "gross"
+     },
+     {
+      "id": "blau_gruen_aussen",
+      "art": "boss",
+      "text": "Indigo (blau)",
+      "marke": "indigo",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruen_aussen_blau"
+       }
+      ],
+      "nur_in": [
+       "gruen_aussen"
+      ],
+      "blick": 100,
+      "breakbar": {
+       "von": 2200,
+       "bis": 8402,
+       "beleg": {
+        "quelle": "L3",
+        "satz": "Replay: Breakbar in dieser Zeit gebrochen."
+       }
+      }
+     },
+     {
+      "id": "gr_gruen_aussen",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "gruen_aussen"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruen_aussen_g_1"
+       },
+       {
+        "t": 2000,
+        "ort": "gruen_aussen_g_1"
+       },
+       {
+        "t": 3000,
+        "ort": "gruen_aussen_g_2"
+       },
+       {
+        "t": 4000,
+        "ort": "gruen_aussen_g_3"
+       },
+       {
+        "t": 5000,
+        "ort": "gruen_aussen_g_4"
+       },
+       {
+        "t": 6000,
+        "ort": "gruen_aussen_g_5"
+       },
+       {
+        "t": 8000,
+        "ort": "gruen_aussen_g_5"
+       },
+       {
+        "t": 9000,
+        "ort": "gruen_aussen_g_6"
+       },
+       {
+        "t": 10000,
+        "ort": "gruen_aussen_g_7"
+       },
+       {
+        "t": 11000,
+        "ort": "gruen_aussen_g_8"
+       },
+       {
+        "t": 16400,
+        "ort": "gruen_aussen_g_8"
+       }
+      ]
+     },
+     {
+      "id": "du_gruen_aussen",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "gruen_aussen"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruen_aussen_d0"
+       },
+       {
+        "t": 1200,
+        "ort": "gruen_aussen_d0"
+       },
+       {
+        "t": 3435,
+        "ort": "gruen_aussen_db"
+       },
+       {
+        "t": 8902,
+        "ort": "gruen_aussen_db"
+       },
+       {
+        "t": 12806,
+        "ort": "gruen_aussen_ds"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "tod_gruen_mitte",
+      "art": "kreis",
+      "mechanik": "puzzle",
+      "von": 8402,
+      "bis": 17541,
+      "ort": "mitte",
+      "hinein": true,
+      "bis_wand": true,
+      "beispiel": true,
+      "nur_in": [
+       "gruen_mitte"
+      ]
+     },
+     {
+      "id": "sicher_gruen_mitte",
+      "art": "kegel",
+      "mechanik": "sicherer_bereich",
+      "von": 8402,
+      "bis": 17541,
+      "ort": "gruen_mitte_blau",
+      "richtung": 56.0,
+      "hinein": true,
+      "bis_wand": true,
+      "beispiel": true,
+      "nur_in": [
+       "gruen_mitte"
+      ],
+      "r": 3000,
+      "breite": 120,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: sicher sind 120 Grad hinter Indigo."
+      }
+     },
+     {
+      "id": "ziel_gruen_mitte",
+      "art": "ziel",
+      "von": 8402,
+      "bis": 12923,
+      "ort": "gruen_mitte_ds",
+      "beispiel": true,
+      "nur_in": [
+       "gruen_mitte"
+      ]
+     },
+     {
+      "id": "ok_gruen_mitte",
+      "art": "marke",
+      "mechanik": "sicherer_bereich",
+      "von": 16641,
+      "symbol": "geschuetzt",
+      "legende": "Sicher",
+      "an": "du",
+      "beispiel": true,
+      "nur_in": [
+       "gruen_mitte"
+      ]
+     },
+     {
+      "id": "tod_gruen_innen",
+      "art": "kreis",
+      "mechanik": "puzzle",
+      "von": 8402,
+      "bis": 16005,
+      "ort": "mitte",
+      "hinein": true,
+      "bis_wand": true,
+      "beispiel": true,
+      "nur_in": [
+       "gruen_innen"
+      ]
+     },
+     {
+      "id": "sicher_gruen_innen",
+      "art": "kreis",
+      "mechanik": "sicherer_bereich",
+      "von": 8402,
+      "bis": 16005,
+      "ort": "gruen_innen_rot",
+      "hinein": true,
+      "bis_wand": true,
+      "beispiel": true,
+      "nur_in": [
+       "gruen_innen"
+      ]
+     },
+     {
+      "id": "ziel_gruen_innen",
+      "art": "ziel",
+      "von": 8402,
+      "bis": 12586,
+      "ort": "gruen_innen_ds",
+      "beispiel": true,
+      "nur_in": [
+       "gruen_innen"
+      ]
+     },
+     {
+      "id": "ok_gruen_innen",
+      "art": "marke",
+      "mechanik": "sicherer_bereich",
+      "von": 15105,
+      "symbol": "geschuetzt",
+      "legende": "Sicher",
+      "an": "du_gruen_innen",
+      "beispiel": true,
+      "nur_in": [
+       "gruen_innen"
+      ]
+     },
+     {
+      "id": "tod_gruen_aussen",
+      "art": "kreis",
+      "mechanik": "puzzle",
+      "von": 8402,
+      "bis": 16341,
+      "ort": "mitte",
+      "hinein": true,
+      "bis_wand": true,
+      "beispiel": true,
+      "nur_in": [
+       "gruen_aussen"
+      ]
+     },
+     {
+      "id": "sicher_gruen_aussen",
+      "art": "kegel",
+      "mechanik": "sicherer_bereich",
+      "von": 8402,
+      "bis": 16341,
+      "ort": "gruen_aussen_rot",
+      "richtung": 100.0,
+      "hinein": true,
+      "bis_wand": true,
+      "beispiel": true,
+      "nur_in": [
+       "gruen_aussen"
+      ]
+     },
+     {
+      "id": "ziel_gruen_aussen",
+      "art": "ziel",
+      "von": 8402,
+      "bis": 12806,
+      "ort": "gruen_aussen_ds",
+      "beispiel": true,
+      "nur_in": [
+       "gruen_aussen"
+      ]
+     },
+     {
+      "id": "ok_gruen_aussen",
+      "art": "marke",
+      "mechanik": "sicherer_bereich",
+      "von": 15441,
+      "symbol": "geschuetzt",
+      "legende": "Sicher",
+      "an": "du_gruen_aussen",
+      "beispiel": true,
+      "nur_in": [
+       "gruen_aussen"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "lesen_gruen_mitte",
+      "t": 0,
+      "bild": 7502,
+      "ansage": "Arsenite steht in der Mitte",
+      "text": "Setz sofort CC gegen Vermilion ein.",
+      "befehl": "Brich Vermilion.",
+      "nur_in": [
+       "gruen_mitte"
+      ]
+     },
+     {
+      "id": "laufen_gruen_mitte",
+      "t": 8402,
+      "bild": 12723,
+      "ansage": "Breakbar ist leer",
+      "text": "Stell dich hinter ihn zum Rand hin.",
+      "befehl": "Lauf hinter Indigos Rücken.",
+      "nur_in": [
+       "gruen_mitte"
+      ]
+     },
+     {
+      "id": "warten_gruen_mitte",
+      "t": 15141,
+      "bild": 17141,
+      "ansage": "Alles andere ist tödlich",
+      "text": "Warte, bis alles ausgelöst hat.",
+      "befehl": "Bleib hinter Indigo.",
+      "nur_in": [
+       "gruen_mitte"
+      ]
+     },
+     {
+      "id": "lesen_gruen_innen",
+      "t": 0,
+      "bild": 7502,
+      "ansage": "Arsenite schaut nach innen",
+      "text": "Achte darauf: Vermilion schaut an der Mitte vorbei.",
+      "befehl": "Brich Arsenite.",
+      "nur_in": [
+       "gruen_innen"
+      ]
+     },
+     {
+      "id": "laufen_gruen_innen",
+      "t": 8402,
+      "bild": 12386,
+      "ansage": "Breakbar ist leer",
+      "text": "Stell dich nah an ihn, rundherum ist es sicher.",
+      "befehl": "Lauf zu Vermilion.",
+      "nur_in": [
+       "gruen_innen"
+      ]
+     },
+     {
+      "id": "warten_gruen_innen",
+      "t": 13605,
+      "bild": 15605,
+      "ansage": "Alles andere ist tödlich",
+      "text": "Warte, bis alles ausgelöst hat.",
+      "befehl": "Bleib nah an Vermilion.",
+      "nur_in": [
+       "gruen_innen"
+      ]
+     },
+     {
+      "id": "lesen_gruen_aussen",
+      "t": 0,
+      "bild": 7502,
+      "ansage": "Arsenite schaut nach außen",
+      "text": "Achte darauf: Die beiden anderen schauen zur Mitte.",
+      "befehl": "Brich Indigo.",
+      "nur_in": [
+       "gruen_aussen"
+      ]
+     },
+     {
+      "id": "laufen_gruen_aussen",
+      "t": 8402,
+      "bild": 12606,
+      "ansage": "Breakbar ist leer",
+      "text": "Stell dich auf die Seite, die von Indigo wegzeigt.",
+      "befehl": "Lauf zu Vermilion.",
+      "nur_in": [
+       "gruen_aussen"
+      ]
+     },
+     {
+      "id": "warten_gruen_aussen",
+      "t": 13941,
+      "bild": 15941,
+      "ansage": "Alles andere ist tödlich",
+      "text": "Merk dir: Diesmal ist nur der halbe Kreis sicher.",
+      "befehl": "Bleib auf dieser Hälfte.",
+      "nur_in": [
+       "gruen_aussen"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "gruen_mitte",
+      "art": "richtig",
+      "name": "Grün steht in der Mitte"
+     },
+     {
+      "id": "gruen_innen",
+      "art": "wahl",
+      "name": "Grün schaut nach innen"
+     },
+     {
+      "id": "gruen_aussen",
+      "art": "wahl",
+      "name": "Grün schaut nach außen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fuehren",
+   "name": "Bosse getrennt halten",
+   "karten": [
+    "Fix.Verm.A",
+    "Fix.Arse.A",
+    "Fix.Indi.A",
+    "PwrTrns.A"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "zwei",
+     "drei",
+     "ende",
+     "cm_eins",
+     "cm_zwei",
+     "cm_ende"
+    ]
+   },
+   "szene": {
+    "dauer": 8000,
+    "ausschnitt": [
+     -1450,
+     2983,
+     1600,
+     6033
+    ],
+    "akteure": [
+     {
+      "id": "rot",
+      "art": "boss",
+      "text": "Vermilion (rot)",
+      "marke": "vermilion",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "tr_rot"
+       }
+      ],
+      "nur_in": [
+       "weit"
+      ]
+     },
+     {
+      "id": "gruen",
+      "art": "boss",
+      "text": "Arsenite (grün)",
+      "marke": "arsenite",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "lp_cm"
+       },
+       {
+        "t": 1500,
+        "ort": "lp_cm"
+       },
+       {
+        "t": 4500,
+        "ort": "tr_gruen"
+       }
+      ],
+      "nur_in": [
+       "weit"
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "weit"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "tr_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "weit"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "tr_d0"
+       },
+       {
+        "t": 600,
+        "ort": "tr_d0"
+       },
+       {
+        "t": 5200,
+        "ort": "tr_d1"
+       }
+      ]
+     },
+     {
+      "id": "rot_f",
+      "art": "boss",
+      "text": "Vermilion (rot)",
+      "marke": "vermilion",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "na_rot"
+       }
+      ],
+      "nur_in": [
+       "nah"
+      ]
+     },
+     {
+      "id": "blau_f",
+      "art": "boss",
+      "text": "Indigo (blau)",
+      "marke": "indigo",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "na_blau"
+       }
+      ],
+      "nur_in": [
+       "nah"
+      ]
+     },
+     {
+      "id": "gruppe_f",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "nah"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "na_g"
+       }
+      ]
+     },
+     {
+      "id": "du_f",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": false,
+      "nur_in": [
+       "nah"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "na_d"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "fix",
+      "art": "marke",
+      "mechanik": "Fix.Arse.A",
+      "von": 0,
+      "an": "du",
+      "symbol": "stern",
+      "legende": "Arsenite folgt dir",
+      "beispiel": true,
+      "nur_in": [
+       "weit"
+      ]
+     },
+     {
+      "id": "fix_f",
+      "art": "marke",
+      "mechanik": "Fix.Verm.A",
+      "von": 0,
+      "an": "du_f",
+      "symbol": "stern",
+      "legende": "Vermilion folgt dir",
+      "beispiel": true,
+      "nur_in": [
+       "nah"
+      ]
+     },
+     {
+      "id": "strang",
+      "art": "faden",
+      "mechanik": "PwrTrns.A",
+      "von": 500,
+      "an": "rot_f",
+      "zu": "blau_f",
+      "beispiel": true,
+      "nur_in": [
+       "nah"
+      ]
+     },
+     {
+      "id": "st_r",
+      "art": "marke",
+      "mechanik": "PwrTrns.A",
+      "von": 1500,
+      "symbol": "gestaerkt",
+      "legende": "Wird stärker",
+      "an": "rot_f",
+      "beispiel": true,
+      "nur_in": [
+       "nah"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "fix",
+      "t": 0,
+      "bild": 1300,
+      "ansage": "Arsenite folgt dir",
+      "text": "Achte auf das grüne Zeichen über deinem Kopf.",
+      "befehl": "Zieh ihn an den Rand.",
+      "nur_in": [
+       "weit"
+      ]
+     },
+     {
+      "id": "weit",
+      "t": 2500,
+      "bild": 5500,
+      "ansage": "Weit weg von Vermilion",
+      "text": "Lass viel Abstand zu den anderen Bossen.",
+      "befehl": "Halt ihn dort.",
+      "nur_in": [
+       "weit"
+      ]
+     },
+     {
+      "id": "f_nah",
+      "t": 0,
+      "bild": 2500,
+      "ansage": "Zwei Bosse stehen zu nah",
+      "text": "Achte auf den gelben Strang zwischen den beiden.",
+      "befehl": "Zieh Vermilion weg.",
+      "nur_in": [
+       "nah"
+      ]
+     },
+     {
+      "id": "f_stark",
+      "t": 4000,
+      "bild": 6500,
+      "ansage": "Der Strang macht sie stärker",
+      "text": "Merk dir: Mehr als 500 Einheiten Abstand reichen.",
+      "befehl": "Trenn die beiden sofort.",
+      "nur_in": [
+       "nah"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "weit",
+      "art": "richtig",
+      "name": "Weit auseinander"
+     },
+     {
+      "id": "nah",
+      "art": "falsch",
+      "name": "Zu nah"
+     }
+    ]
+   }
+  },
+  {
+   "id": "doppelring",
+   "name": "Doppelring von Vermilion",
+   "karten": [
+    "DualHrz.H",
+    "weisser_ring",
+    "GravWave.C"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "eins",
+     "triple",
+     "zwei",
+     "drei",
+     "ende",
+     "cm_puzzle",
+     "cm_eins",
+     "cm_zwei",
+     "cm_ende"
+    ]
+   },
+   "szene": {
+    "dauer": 9000,
+    "zeitachse": {
+     "start": 7500
+    },
+    "ausschnitt": [
+     -250,
+     3620,
+     1550,
+     5420
+    ],
+    "akteure": [
+     {
+      "id": "rot",
+      "art": "boss",
+      "text": "Vermilion (rot)",
+      "marke": "vermilion",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "dr_rot"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "innen"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "dr_d0"
+       },
+       {
+        "t": 1300,
+        "ort": "dr_d0"
+       },
+       {
+        "t": 2600,
+        "ort": "dr_in"
+       }
+      ]
+     },
+     {
+      "id": "du_au",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "aussen"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "dr_d0"
+       },
+       {
+        "t": 1300,
+        "ort": "dr_d0"
+       },
+       {
+        "t": 2700,
+        "ort": "dr_au"
+       }
+      ]
+     },
+     {
+      "id": "du_f",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "falsch"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "dr_d0"
+       },
+       {
+        "t": 1300,
+        "ort": "dr_d0"
+       },
+       {
+        "t": 2200,
+        "ort": "dr_f"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "orange",
+      "art": "ring",
+      "mechanik": "DualHrz.H",
+      "von": 471,
+      "ort": "dr_rot"
+     },
+     {
+      "id": "w_in",
+      "art": "ring",
+      "mechanik": "weisser_ring",
+      "von": 471,
+      "bis": 4471,
+      "ort": "dr_rot",
+      "nur_in": [
+       "innen",
+       "falsch"
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "w_au",
+      "art": "ring",
+      "mechanik": "weisser_ring",
+      "von": 471,
+      "bis": 4471,
+      "ort": "dr_rot",
+      "r": 500,
+      "r_innen": 440,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: weißer Ring außen 440 bis 500."
+      },
+      "nur_in": [
+       "aussen"
+      ]
+     },
+     {
+      "id": "welle",
+      "art": "welle",
+      "mechanik": "GravWave.C",
+      "von": 5571,
+      "ort": "dr_rot",
+      "bis_wand": true,
+      "nur_in": [
+       "falsch"
+      ]
+     },
+     {
+      "id": "f_t",
+      "art": "marke",
+      "mechanik": "DualHrz.H",
+      "von": 4571,
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "an": "du_f",
+      "beispiel": true,
+      "nur_in": [
+       "falsch"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "innen",
+      "t": 0,
+      "bild": 2700,
+      "ansage": "Weißer Ring innen",
+      "text": "Schau, auf welcher Seite dein weißer Ring liegt.",
+      "befehl": "Geh nah an Vermilion.",
+      "nur_in": [
+       "innen"
+      ]
+     },
+     {
+      "id": "innen_w",
+      "t": 3000,
+      "bild": 4300,
+      "ansage": "Orange trifft gleich",
+      "text": "Warte, bis der orange Ring verschwunden ist.",
+      "befehl": "Bleib innen.",
+      "nur_in": [
+       "innen"
+      ]
+     },
+     {
+      "id": "innen_e",
+      "t": 4700,
+      "bild": 7000,
+      "ansage": "Ring vorbei",
+      "text": "Merk dir: Beim nächsten Mal kann dein Ring außen liegen.",
+      "befehl": "Mach weiter Schaden.",
+      "nur_in": [
+       "innen"
+      ]
+     },
+     {
+      "id": "aussen",
+      "t": 0,
+      "bild": 2800,
+      "ansage": "Weißer Ring außen",
+      "text": "Schau, auf welcher Seite dein weißer Ring liegt.",
+      "befehl": "Geh nach außen.",
+      "nur_in": [
+       "aussen"
+      ]
+     },
+     {
+      "id": "aussen_w",
+      "t": 3000,
+      "bild": 4300,
+      "ansage": "Orange trifft gleich",
+      "text": "Lauf nicht den anderen nach, jeder hat seine eigene Seite.",
+      "befehl": "Bleib außen.",
+      "nur_in": [
+       "aussen"
+      ]
+     },
+     {
+      "id": "aussen_e",
+      "t": 4700,
+      "bild": 7000,
+      "ansage": "Ring vorbei",
+      "text": "Merk dir: Beim nächsten Mal kann dein Ring innen liegen.",
+      "befehl": "Lauf zurück an Vermilion.",
+      "nur_in": [
+       "aussen"
+      ]
+     },
+     {
+      "id": "f_steh",
+      "t": 0,
+      "bild": 3500,
+      "ansage": "Du stehst auf Orange",
+      "text": "Bleib nie auf dem orangen Ring stehen.",
+      "befehl": "Geh zu deinem weißen Ring.",
+      "nur_in": [
+       "falsch"
+      ]
+     },
+     {
+      "id": "f_t",
+      "t": 4400,
+      "bild": 6600,
+      "ansage": "Orange trifft dich",
+      "text": "Merk dir: Danach läuft eine Welle durch die ganze Arena.",
+      "befehl": "Lauf nächstes Mal zu Weiß.",
+      "nur_in": [
+       "falsch"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "innen",
+      "art": "richtig",
+      "name": "Weiß innen"
+     },
+     {
+      "id": "aussen",
+      "art": "wahl",
+      "name": "Weiß außen"
+     },
+     {
+      "id": "falsch",
+      "art": "falsch",
+      "name": "Auf Orange"
+     }
+    ]
+   }
+  },
+  {
+   "id": "hammer",
+   "name": "Hammer und rote Fläche",
+   "karten": [
+    "hammer",
+    "Red.VermIndi.H"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "eins",
+     "triple",
+     "zwei",
+     "drei",
+     "ende",
+     "cm_puzzle",
+     "cm_eins",
+     "cm_zwei",
+     "cm_ende"
+    ]
+   },
+   "szene": {
+    "dauer": 17000,
+    "zeitachse": {
+     "start": 116500,
+     "raffung": [
+      {
+       "von": 15000,
+       "bis": 17000,
+       "faktor": 3
+      }
+     ]
+    },
+    "ausschnitt": [
+     -1450,
+     2983,
+     1600,
+     6033
+    ],
+    "akteure": [
+     {
+      "id": "rot",
+      "art": "boss",
+      "text": "Vermilion (rot)",
+      "marke": "vermilion",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ha_r_1"
+       },
+       {
+        "t": 1200,
+        "ort": "ha_r_1"
+       },
+       {
+        "t": 1800,
+        "ort": "ha_r_2",
+        "superspeed": true
+       },
+       {
+        "t": 2400,
+        "ort": "ha_r_3"
+       },
+       {
+        "t": 3600,
+        "ort": "ha_r_3"
+       },
+       {
+        "t": 4200,
+        "ort": "ha_r_4"
+       },
+       {
+        "t": 4800,
+        "ort": "ha_r_5",
+        "superspeed": true
+       },
+       {
+        "t": 15000,
+        "ort": "ha_r_5"
+       }
+      ]
+     },
+     {
+      "id": "tank",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L3",
+      "text": "Ziel von Vermilion",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ha_t_1"
+       },
+       {
+        "t": 600,
+        "ort": "ha_t_2"
+       },
+       {
+        "t": 1200,
+        "ort": "ha_t_3"
+       },
+       {
+        "t": 1800,
+        "ort": "ha_t_4"
+       },
+       {
+        "t": 2400,
+        "ort": "ha_t_5"
+       },
+       {
+        "t": 3000,
+        "ort": "ha_t_6"
+       },
+       {
+        "t": 3600,
+        "ort": "ha_t_7"
+       },
+       {
+        "t": 4200,
+        "ort": "ha_t_8"
+       },
+       {
+        "t": 4800,
+        "ort": "ha_t_9"
+       },
+       {
+        "t": 5400,
+        "ort": "ha_t_10"
+       },
+       {
+        "t": 7800,
+        "ort": "ha_t_10"
+       },
+       {
+        "t": 8400,
+        "ort": "ha_t_11"
+       },
+       {
+        "t": 15000,
+        "ort": "ha_t_11"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ha_gr_1"
+       },
+       {
+        "t": 1000,
+        "ort": "ha_gr_1"
+       },
+       {
+        "t": 2000,
+        "ort": "ha_gr_2"
+       },
+       {
+        "t": 3000,
+        "ort": "ha_gr_3"
+       },
+       {
+        "t": 4000,
+        "ort": "ha_gr_3"
+       },
+       {
+        "t": 5600,
+        "ort": "ha_g1"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ha_d0"
+       },
+       {
+        "t": 2500,
+        "ort": "ha_d0"
+       },
+       {
+        "t": 5200,
+        "ort": "ha_d1"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "h0",
+      "art": "kreis",
+      "mechanik": "hammer",
+      "von": 6493,
+      "ort": "ha_s0",
+      "bis_wand": true
+     },
+     {
+      "id": "h1",
+      "art": "kreis",
+      "mechanik": "hammer",
+      "von": 12487,
+      "ort": "ha_s1",
+      "bis_wand": true
+     },
+     {
+      "id": "feld",
+      "art": "kreis",
+      "mechanik": "Red.VermIndi.H",
+      "von": 8457,
+      "ort": "ha_p",
+      "bis_wand": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "fuehren",
+      "t": 0,
+      "bild": 4500,
+      "ansage": "Vermilion folgt seinem Ziel",
+      "text": "Zieh ihn an den Rand, wenn er dir folgt.",
+      "befehl": "Bleib an seiner Seite."
+     },
+     {
+      "id": "hammer",
+      "t": 6300,
+      "bild": 7200,
+      "ansage": "Hammer nach vorn",
+      "text": "Achte auf den Kreis, er trifft nach einer Sekunde.",
+      "befehl": "Steh nicht vor ihm."
+     },
+     {
+      "id": "flaeche",
+      "t": 8357,
+      "bild": 12687,
+      "ansage": "Rote Fläche unter ihm",
+      "text": "Merk dir: Sie wächst zehn Sekunden lang weiter.",
+      "befehl": "Geh aus der Fläche."
+     },
+     {
+      "id": "rand",
+      "t": 15000,
+      "ansage": "Fläche liegt am Rand",
+      "text": "Achte darauf, jede weitere Fläche nimmt euch Platz.",
+      "befehl": "Lass die Mitte frei."
+     }
+    ]
+   }
+  },
+  {
+   "id": "klinge",
+   "name": "Klinge an den Rand locken",
+   "karten": [
+    "Blade.A",
+    "BladeOut.H",
+    "BladeBack.H",
+    "Red.Arse.H"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "eins",
+     "triple",
+     "zwei",
+     "drei",
+     "ende",
+     "cm_puzzle",
+     "cm_eins",
+     "cm_zwei",
+     "cm_ende"
+    ]
+   },
+   "szene": {
+    "dauer": 10667,
+    "zeitachse": {
+     "start": 84500,
+     "raffung": [
+      {
+       "von": 8000,
+       "bis": 10667,
+       "faktor": 3
+      }
+     ]
+    },
+    "ausschnitt": [
+     -1450,
+     3200,
+     350,
+     5000
+    ],
+    "akteure": [
+     {
+      "id": "gruen",
+      "art": "boss",
+      "text": "Arsenite (grün)",
+      "marke": "arsenite",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kl_b"
+       }
+      ]
+     },
+     {
+      "id": "gr",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kl_g"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "rand"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kl_z_1"
+       },
+       {
+        "t": 2000,
+        "ort": "kl_z_1"
+       },
+       {
+        "t": 2500,
+        "ort": "kl_z_2",
+        "superspeed": true
+       },
+       {
+        "t": 3000,
+        "ort": "kl_z_3"
+       },
+       {
+        "t": 5500,
+        "ort": "kl_z_3"
+       },
+       {
+        "t": 6000,
+        "ort": "kl_z_4"
+       },
+       {
+        "t": 6500,
+        "ort": "kl_z_5"
+       },
+       {
+        "t": 8000,
+        "ort": "kl_h"
+       }
+      ]
+     },
+     {
+      "id": "du_f",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": false,
+      "nur_in": [
+       "gruppe"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kl_x"
+       }
+      ]
+     },
+     {
+      "id": "klinge",
+      "art": "objekt",
+      "symbol": "schwert",
+      "farbe": "rot",
+      "legende": "Klinge",
+      "quelle": "L3",
+      "beispiel": true,
+      "von": 4317,
+      "bis": 7100,
+      "nur_in": [
+       "rand"
+      ],
+      "weg": [
+       {
+        "t": 4317,
+        "ort": "kl_b"
+       },
+       {
+        "t": 5267,
+        "ort": "kl_f"
+       },
+       {
+        "t": 6000,
+        "ort": "kl_f"
+       },
+       {
+        "t": 7100,
+        "ort": "kl_b"
+       }
+      ]
+     },
+     {
+      "id": "klinge_f",
+      "art": "objekt",
+      "symbol": "schwert",
+      "farbe": "rot",
+      "legende": "Klinge",
+      "quelle": "L3",
+      "beispiel": true,
+      "von": 4317,
+      "bis": 7100,
+      "nur_in": [
+       "gruppe"
+      ],
+      "weg": [
+       {
+        "t": 4317,
+        "ort": "kl_b"
+       },
+       {
+        "t": 5267,
+        "ort": "kl_x"
+       },
+       {
+        "t": 6000,
+        "ort": "kl_x"
+       },
+       {
+        "t": 7100,
+        "ort": "kl_b"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "strang",
+      "art": "faden",
+      "mechanik": "Blade.A",
+      "von": 2317,
+      "bis": 5267,
+      "an": "gruen",
+      "zu": "du",
+      "beispiel": true,
+      "nur_in": [
+       "rand"
+      ]
+     },
+     {
+      "id": "strang_f",
+      "art": "faden",
+      "mechanik": "Blade.A",
+      "von": 2317,
+      "bis": 5267,
+      "an": "gruen",
+      "zu": "du_f",
+      "beispiel": true,
+      "nur_in": [
+       "gruppe"
+      ]
+     },
+     {
+      "id": "feld",
+      "art": "kreis",
+      "mechanik": "Red.Arse.H",
+      "von": 5267,
+      "ort": "kl_f",
+      "bis_wand": true,
+      "nur_in": [
+       "rand"
+      ]
+     },
+     {
+      "id": "feld_f",
+      "art": "kreis",
+      "mechanik": "Red.Arse.H",
+      "von": 5267,
+      "ort": "kl_x",
+      "bis_wand": true,
+      "nur_in": [
+       "gruppe"
+      ]
+     },
+     {
+      "id": "f_t",
+      "art": "marke",
+      "mechanik": "Red.Arse.H",
+      "von": 6200,
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "an": "gr",
+      "beispiel": true,
+      "nur_in": [
+       "gruppe"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "strang",
+      "t": 0,
+      "bild": 3600,
+      "ansage": "Grüner Strang zu dir",
+      "text": "Zieh los, die Klinge trifft den Entferntesten.",
+      "befehl": "Lauf an den Rand.",
+      "nur_in": [
+       "rand"
+      ]
+     },
+     {
+      "id": "klinge",
+      "t": 4200,
+      "bild": 5600,
+      "ansage": "Klinge schlägt ein",
+      "text": "Geh weg, dort wächst jetzt eine rote Fläche.",
+      "befehl": "Lauf danach zurück.",
+      "nur_in": [
+       "rand"
+      ]
+     },
+     {
+      "id": "feld",
+      "t": 7000,
+      "ansage": "Fläche liegt am Rand",
+      "text": "Steh nicht zwischen Klinge und Arsenite.",
+      "befehl": "Mach weiter Schaden.",
+      "nur_in": [
+       "rand"
+      ]
+     },
+     {
+      "id": "f_strang",
+      "t": 0,
+      "bild": 3600,
+      "ansage": "Du bleibst bei der Gruppe",
+      "text": "Achte auf den grünen Bildschirmrand.",
+      "befehl": "Lauf an den Rand.",
+      "nur_in": [
+       "gruppe"
+      ]
+     },
+     {
+      "id": "f_feld",
+      "t": 4200,
+      "bild": 6800,
+      "ansage": "Fläche unter der Gruppe",
+      "text": "Merk dir: Jetzt muss die ganze Gruppe umziehen.",
+      "befehl": "Lauf nächstes Mal nach außen.",
+      "nur_in": [
+       "gruppe"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "rand",
+      "art": "richtig",
+      "name": "Am Rand"
+     },
+     {
+      "id": "gruppe",
+      "art": "falsch",
+      "name": "In der Gruppe"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sog",
+   "name": "Sog von Arsenite",
+   "karten": [
+    "PernVort.H"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "eins",
+     "triple",
+     "zwei",
+     "drei",
+     "ende",
+     "cm_puzzle",
+     "cm_eins",
+     "cm_zwei",
+     "cm_ende"
+    ]
+   },
+   "szene": {
+    "dauer": 11000,
+    "zeitachse": {
+     "start": 154500
+    },
+    "ausschnitt": [
+     -1450,
+     2983,
+     1600,
+     6033
+    ],
+    "akteure": [
+     {
+      "id": "gruen",
+      "art": "boss",
+      "text": "Arsenite (grün)",
+      "marke": "arsenite",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "lp_cm"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "so_gr_1"
+       },
+       {
+        "t": 2000,
+        "ort": "so_gr_1"
+       },
+       {
+        "t": 3000,
+        "ort": "so_gr_2"
+       },
+       {
+        "t": 4000,
+        "ort": "so_gr_3"
+       },
+       {
+        "t": 5000,
+        "ort": "so_gr_4"
+       },
+       {
+        "t": 6000,
+        "ort": "so_gr_4"
+       },
+       {
+        "t": 7000,
+        "ort": "so_gr_5"
+       },
+       {
+        "t": 11000,
+        "ort": "so_gr_5"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "weg"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "so_d0"
+       },
+       {
+        "t": 1003,
+        "ort": "so_d0"
+       },
+       {
+        "t": 4703,
+        "ort": "so_d1"
+       },
+       {
+        "t": 9703,
+        "ort": "so_d2"
+       }
+      ]
+     },
+     {
+      "id": "du_f",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "nah"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "so_d0"
+       },
+       {
+        "t": 4703,
+        "ort": "so_d0"
+       },
+       {
+        "t": 5503,
+        "ort": "so_f1"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "sog",
+      "art": "kreis",
+      "mechanik": "PernVort.H",
+      "von": 703,
+      "ort": "mitte",
+      "effekt": "sog"
+     },
+     {
+      "id": "f_t",
+      "art": "marke",
+      "mechanik": "PernVort.H",
+      "von": 5503,
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "an": "du_f",
+      "beispiel": true,
+      "nur_in": [
+       "nah"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "ringe",
+      "t": 0,
+      "bild": 4000,
+      "ansage": "Arsenite lädt den Sog auf",
+      "text": "Geh so weit hinaus, wie du in vier Sekunden kommst.",
+      "befehl": "Lauf weg von ihm.",
+      "nur_in": [
+       "weg"
+      ]
+     },
+     {
+      "id": "sog",
+      "t": 4703,
+      "bild": 7500,
+      "ansage": "Er zieht euch heran",
+      "text": "Bleib in Bewegung, er zieht fünf Sekunden lang.",
+      "befehl": "Lauf gegen den Sog.",
+      "nur_in": [
+       "weg"
+      ]
+     },
+     {
+      "id": "ende",
+      "t": 9500,
+      "ansage": "Sog vorbei",
+      "text": "Geh wieder nah heran.",
+      "befehl": "Greif Arsenite wieder an.",
+      "nur_in": [
+       "weg"
+      ]
+     },
+     {
+      "id": "f_steh",
+      "t": 0,
+      "bild": 4000,
+      "ansage": "Du bleibst bei ihm",
+      "text": "Reagier sofort auf den roten Kreis.",
+      "befehl": "Lauf weg von ihm.",
+      "nur_in": [
+       "nah"
+      ]
+     },
+     {
+      "id": "f_t",
+      "t": 5003,
+      "bild": 7500,
+      "ansage": "Du wirst hineingezogen",
+      "text": "Merk dir: Im Kreis nimmst du danach mehr Schaden.",
+      "befehl": "Kämpf dich nach außen.",
+      "nur_in": [
+       "nah"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "weg",
+      "art": "richtig",
+      "name": "Weg von Arsenite"
+     },
+     {
+      "id": "nah",
+      "art": "falsch",
+      "name": "Bei Arsenite"
+     }
+    ]
+   }
+  },
+  {
+   "id": "riss",
+   "name": "Rupture von Arsenite",
+   "karten": [
+    "riss"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "eins",
+     "triple",
+     "zwei",
+     "drei",
+     "ende",
+     "cm_puzzle",
+     "cm_eins",
+     "cm_zwei",
+     "cm_ende"
+    ]
+   }
+  },
+  {
+   "id": "wind",
+   "name": "Wind von Indigo",
+   "karten": [
+    "CrackWind.H"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "eins",
+     "triple",
+     "zwei",
+     "drei",
+     "ende",
+     "cm_puzzle",
+     "cm_eins",
+     "cm_zwei",
+     "cm_ende"
+    ]
+   },
+   "szene": {
+    "dauer": 8500,
+    "zeitachse": {
+     "start": 193000
+    },
+    "ausschnitt": [
+     -1450,
+     2983,
+     1600,
+     6033
+    ],
+    "akteure": [
+     {
+      "id": "blau",
+      "art": "boss",
+      "text": "Indigo (blau)",
+      "marke": "indigo",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "lp_cm"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wi_g_1"
+       },
+       {
+        "t": 1000,
+        "ort": "wi_g_2"
+       },
+       {
+        "t": 2000,
+        "ort": "wi_g_3"
+       },
+       {
+        "t": 3000,
+        "ort": "wi_g_3"
+       },
+       {
+        "t": 4000,
+        "ort": "wi_g_4"
+       },
+       {
+        "t": 8000,
+        "ort": "wi_g_4"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "ran"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wi_d0"
+       },
+       {
+        "t": 1041,
+        "ort": "wi_d0"
+       },
+       {
+        "t": 4300,
+        "ort": "wi_d1"
+       }
+      ]
+     },
+     {
+      "id": "du_f",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "weg"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wi_f0"
+       },
+       {
+        "t": 2541,
+        "ort": "wi_f0"
+       },
+       {
+        "t": 5541,
+        "ort": "wi_f1"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "rand",
+      "art": "ring",
+      "mechanik": "CrackWind.H",
+      "von": 741,
+      "ort": "mitte",
+      "bis_wand": true
+     },
+     {
+      "id": "f_t",
+      "art": "marke",
+      "von": 5600,
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "an": "du_f",
+      "beispiel": true,
+      "nur_in": [
+       "weg"
+      ],
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replays: Der Wind pulst bis 6,2 s nach Beginn."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "laden",
+      "t": 0,
+      "bild": 3600,
+      "ansage": "Indigo ruft den Wind",
+      "text": "Halt auf ihn zu, der Wind drückt dich nach außen.",
+      "befehl": "Lauf zu Indigo hin.",
+      "nur_in": [
+       "ran"
+      ]
+     },
+     {
+      "id": "wind",
+      "t": 4741,
+      "bild": 6300,
+      "ansage": "Der Wind schiebt",
+      "text": "Lauf weiter gegen den Wind, bis er aufhört.",
+      "befehl": "Bleib nah an ihm.",
+      "nur_in": [
+       "ran"
+      ]
+     },
+     {
+      "id": "f_weg",
+      "t": 0,
+      "bild": 4000,
+      "ansage": "Du stehst weit außen",
+      "text": "Geh früh los, gegen den Wind bist du langsam.",
+      "befehl": "Lauf zu ihm nach innen.",
+      "nur_in": [
+       "weg"
+      ]
+     },
+     {
+      "id": "f_t",
+      "t": 4741,
+      "bild": 6300,
+      "ansage": "Er weht dich an den Rand",
+      "text": "Merk dir: Je weiter außen, desto mehr Schaden.",
+      "befehl": "Bleib nächstes Mal nah.",
+      "nur_in": [
+       "weg"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "ran",
+      "art": "richtig",
+      "name": "Nah an Indigo"
+     },
+     {
+      "id": "weg",
+      "art": "falsch",
+      "name": "Weit außen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "blitze",
+   "name": "Blitzkreis und Ladung",
+   "karten": [
+    "TriBolt.H",
+    "TriChg.H",
+    "saeule"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "zwei",
+     "drei",
+     "ende",
+     "cm_eins",
+     "cm_zwei",
+     "cm_ende"
+    ]
+   },
+   "szene": {
+    "dauer": 13000,
+    "zeitachse": {
+     "start": 145500
+    },
+    "ausschnitt": [
+     -1200,
+     3350,
+     850,
+     5400
+    ],
+    "akteure": [
+     {
+      "id": "blau",
+      "art": "boss",
+      "text": "Indigo (blau)",
+      "marke": "indigo",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bl_b"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bl_g_1"
+       },
+       {
+        "t": 4000,
+        "ort": "bl_g_1"
+       },
+       {
+        "t": 5000,
+        "ort": "bl_g_2"
+       },
+       {
+        "t": 8000,
+        "ort": "bl_g_2"
+       },
+       {
+        "t": 9000,
+        "ort": "bl_g_3"
+       },
+       {
+        "t": 11000,
+        "ort": "bl_g_3"
+       },
+       {
+        "t": 12000,
+        "ort": "bl_g_4"
+       }
+      ]
+     },
+     {
+      "id": "a",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bl_a0"
+       },
+       {
+        "t": 700,
+        "ort": "bl_a0"
+       },
+       {
+        "t": 2300,
+        "ort": "bl_a1"
+       },
+       {
+        "t": 4800,
+        "ort": "bl_a1"
+       },
+       {
+        "t": 6300,
+        "ort": "bl_a0"
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bl_b0"
+       },
+       {
+        "t": 700,
+        "ort": "bl_b0"
+       },
+       {
+        "t": 2300,
+        "ort": "bl_b1"
+       },
+       {
+        "t": 4800,
+        "ort": "bl_b1"
+       },
+       {
+        "t": 6300,
+        "ort": "bl_b0"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "raus"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bl_d0"
+       },
+       {
+        "t": 700,
+        "ort": "bl_d0"
+       },
+       {
+        "t": 1900,
+        "ort": "bl_s"
+       },
+       {
+        "t": 4900,
+        "ort": "bl_s"
+       },
+       {
+        "t": 6600,
+        "ort": "bl_bg"
+       },
+       {
+        "t": 8400,
+        "ort": "bl_rand"
+       },
+       {
+        "t": 9500,
+        "ort": "bl_rand"
+       },
+       {
+        "t": 9750,
+        "ort": "bl_s",
+        "art": "sprung"
+       }
+      ]
+     },
+     {
+      "id": "du_f",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "gruppe"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bl_d0"
+       },
+       {
+        "t": 700,
+        "ort": "bl_d0"
+       },
+       {
+        "t": 1900,
+        "ort": "bl_s"
+       },
+       {
+        "t": 4900,
+        "ort": "bl_s"
+       },
+       {
+        "t": 6300,
+        "ort": "bl_x"
+       }
+      ]
+     },
+     {
+      "id": "saeule",
+      "art": "objekt",
+      "symbol": "saeule",
+      "legende": "Säule",
+      "quelle": "L3",
+      "von": 4600,
+      "bis": 10200,
+      "weg": [
+       {
+        "t": 4600,
+        "ort": "bl_s"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "k_a",
+      "art": "kreis",
+      "mechanik": "TriBolt.H",
+      "von": 2635,
+      "an": "a",
+      "hinein": true,
+      "anzahl": "keine"
+     },
+     {
+      "id": "k_b",
+      "art": "kreis",
+      "mechanik": "TriBolt.H",
+      "von": 2635,
+      "an": "b",
+      "hinein": true,
+      "anzahl": "keine"
+     },
+     {
+      "id": "k_du",
+      "art": "kreis",
+      "mechanik": "TriBolt.H",
+      "von": 2635,
+      "an": "du",
+      "hinein": true,
+      "anzahl": "keine",
+      "nur_in": [
+       "raus"
+      ]
+     },
+     {
+      "id": "k_du_f",
+      "art": "kreis",
+      "mechanik": "TriBolt.H",
+      "von": 2635,
+      "an": "du_f",
+      "hinein": true,
+      "anzahl": "keine",
+      "nur_in": [
+       "gruppe"
+      ]
+     },
+     {
+      "id": "l_du",
+      "art": "kreis",
+      "mechanik": "TriChg.H",
+      "von": 4600,
+      "an": "du",
+      "hinein": true,
+      "nur_in": [
+       "raus"
+      ]
+     },
+     {
+      "id": "l_du_f",
+      "art": "kreis",
+      "mechanik": "TriChg.H",
+      "von": 4600,
+      "an": "du_f",
+      "hinein": true,
+      "nur_in": [
+       "gruppe"
+      ]
+     },
+     {
+      "id": "s_du",
+      "art": "faden",
+      "mechanik": "saeule",
+      "von": 4600,
+      "bis": 9600,
+      "an": "du",
+      "zu": "saeule",
+      "beispiel": true,
+      "nur_in": [
+       "raus"
+      ]
+     },
+     {
+      "id": "s_du_f",
+      "art": "faden",
+      "mechanik": "saeule",
+      "von": 4600,
+      "bis": 9600,
+      "an": "du_f",
+      "zu": "saeule",
+      "beispiel": true,
+      "nur_in": [
+       "gruppe"
+      ]
+     },
+     {
+      "id": "feld",
+      "art": "kreis",
+      "mechanik": "Red.VermIndi.H",
+      "von": 9600,
+      "ort": "bl_f",
+      "nur_in": [
+       "raus"
+      ]
+     },
+     {
+      "id": "feld_f",
+      "art": "kreis",
+      "mechanik": "Red.VermIndi.H",
+      "von": 9600,
+      "ort": "bl_x",
+      "nur_in": [
+       "gruppe"
+      ]
+     },
+     {
+      "id": "f_t",
+      "art": "marke",
+      "mechanik": "Red.VermIndi.H",
+      "von": 10100,
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "an": "gruppe",
+      "beispiel": true,
+      "nur_in": [
+       "gruppe"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "kreis",
+      "t": 0,
+      "bild": 4000,
+      "ansage": "Drei Blitzkreise",
+      "text": "Geh ein Stück weg, bis sich kein Kreis berührt.",
+      "befehl": "Steh allein in deinem Kreis.",
+      "nur_in": [
+       "raus"
+      ]
+     },
+     {
+      "id": "ladung",
+      "t": 4600,
+      "bild": 8000,
+      "ansage": "Blauer Strang: Ladung",
+      "text": "Lauf sofort los, du hast fünf Sekunden.",
+      "befehl": "Lauf an den Rand.",
+      "nur_in": [
+       "raus"
+      ]
+     },
+     {
+      "id": "zurueck",
+      "t": 9600,
+      "bild": 11500,
+      "ansage": "Zurück an der Säule",
+      "text": "Merk dir: Die rote Fläche liegt jetzt weit draußen.",
+      "befehl": "Mach weiter Schaden.",
+      "nur_in": [
+       "raus"
+      ]
+     },
+     {
+      "id": "f_kreis",
+      "t": 0,
+      "bild": 4000,
+      "ansage": "Drei Blitzkreise",
+      "text": "Achte danach auf einen blauen Strang an dir.",
+      "befehl": "Steh allein in deinem Kreis.",
+      "nur_in": [
+       "gruppe"
+      ]
+     },
+     {
+      "id": "f_bleib",
+      "t": 4600,
+      "bild": 8000,
+      "ansage": "Du bleibst in der Gruppe",
+      "text": "Lauf sofort los, du hast fünf Sekunden.",
+      "befehl": "Lauf an den Rand.",
+      "nur_in": [
+       "gruppe"
+      ]
+     },
+     {
+      "id": "f_t",
+      "t": 9600,
+      "bild": 11500,
+      "ansage": "Fläche unter der Gruppe",
+      "text": "Merk dir: Sie entsteht dort, wo du gerade stehst.",
+      "befehl": "Lauf nächstes Mal nach außen.",
+      "nur_in": [
+       "gruppe"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "raus",
+      "art": "richtig",
+      "name": "An den Rand"
+     },
+     {
+      "id": "gruppe",
+      "art": "falsch",
+      "name": "In der Gruppe"
+     }
+    ]
+   }
+  },
+  {
+   "id": "landeplatz",
+   "name": "Platz machen beim Landen",
+   "karten": [
+    "VermFall.H",
+    "ArseFall.H",
+    "IndiFall.H"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "zwei",
+     "drei",
+     "ende",
+     "cm_eins",
+     "cm_zwei",
+     "cm_ende"
+    ]
+   },
+   "szene": {
+    "dauer": 8000,
+    "zeitachse": {
+     "start": 102277
+    },
+    "ausschnitt": [
+     -850,
+     3600,
+     1000,
+     5450
+    ],
+    "akteure": [
+     {
+      "id": "rot",
+      "art": "boss",
+      "text": "Vermilion (rot)",
+      "marke": "vermilion",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 5590,
+        "ort": "ru_o"
+       }
+      ],
+      "von": 5590
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ru_g_1"
+       },
+       {
+        "t": 4000,
+        "ort": "ru_g_1"
+       },
+       {
+        "t": 5000,
+        "ort": "ru_g_2"
+       },
+       {
+        "t": 7000,
+        "ort": "ru_g_2"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ru_d0"
+       },
+       {
+        "t": 900,
+        "ort": "ru_d0"
+       },
+       {
+        "t": 2700,
+        "ort": "ru_d1"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "kreis",
+      "art": "kreis",
+      "mechanik": "VermFall.H",
+      "von": 600,
+      "ort": "ru_o"
+     },
+     {
+      "id": "z",
+      "art": "ziel",
+      "von": 600,
+      "bis": 2800,
+      "ort": "ru_d1",
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "kreis",
+      "t": 0,
+      "bild": 2000,
+      "ansage": "Kreis am Boden",
+      "text": "Mach Platz, hier landet gleich einer der drei Bosse.",
+      "befehl": "Geh aus dem Kreis."
+     },
+     {
+      "id": "landet",
+      "t": 5400,
+      "bild": 6500,
+      "ansage": "Der Boss landet",
+      "text": "Schau nach, wer gelandet ist.",
+      "befehl": "Greif ihn an."
+     }
+    ]
+   }
+  },
+  {
+   "id": "schluss",
+   "name": "Schluss: alle drei zugleich",
+   "karten": [
+    "schluss"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "ende",
+     "cm_ende"
+    ]
+   },
+   "szene": {
+    "dauer": 9500,
+    "zeitachse": {
+     "start": 371500,
+     "raffung": [
+      {
+       "von": 0,
+       "bis": 9500,
+       "faktor": 4
+      }
+     ]
+    },
+    "ausschnitt": [
+     -1450,
+     2983,
+     1600,
+     6033
+    ],
+    "akteure": [
+     {
+      "id": "rot",
+      "art": "boss",
+      "text": "Vermilion (rot)",
+      "marke": "vermilion",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "lp_letzte_rot"
+       }
+      ],
+      "bis": 2850
+     },
+     {
+      "id": "gruen",
+      "art": "boss",
+      "text": "Arsenite (grün)",
+      "marke": "arsenite",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "lp_letzte_gruen"
+       }
+      ],
+      "bis": 6650
+     },
+     {
+      "id": "blau",
+      "art": "boss",
+      "text": "Indigo (blau)",
+      "marke": "indigo",
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "lp_letzte_blau"
+       }
+      ],
+      "bis": 9325
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sc_g_1"
+       },
+       {
+        "t": 375,
+        "ort": "sc_g_1"
+       },
+       {
+        "t": 750,
+        "ort": "sc_g_2"
+       },
+       {
+        "t": 1125,
+        "ort": "sc_g_2"
+       },
+       {
+        "t": 1500,
+        "ort": "sc_g_3"
+       },
+       {
+        "t": 3750,
+        "ort": "sc_g_3"
+       },
+       {
+        "t": 4125,
+        "ort": "sc_g_4"
+       },
+       {
+        "t": 4500,
+        "ort": "sc_g_5"
+       },
+       {
+        "t": 5625,
+        "ort": "sc_g_5"
+       },
+       {
+        "t": 6000,
+        "ort": "sc_g_6"
+       },
+       {
+        "t": 6375,
+        "ort": "sc_g_6"
+       },
+       {
+        "t": 6750,
+        "ort": "sc_g_7"
+       },
+       {
+        "t": 7125,
+        "ort": "sc_g_8"
+       },
+       {
+        "t": 7500,
+        "ort": "sc_g_9"
+       },
+       {
+        "t": 7875,
+        "ort": "sc_g_10"
+       },
+       {
+        "t": 8250,
+        "ort": "sc_g_11"
+       },
+       {
+        "t": 9000,
+        "ort": "sc_g_11"
+       }
+      ]
+     },
+     {
+      "id": "tank",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L3",
+      "text": "Ziel von Arsenite",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sc_t_1"
+       },
+       {
+        "t": 1500,
+        "ort": "sc_t_1"
+       },
+       {
+        "t": 1875,
+        "ort": "sc_t_2"
+       },
+       {
+        "t": 2250,
+        "ort": "sc_t_3"
+       },
+       {
+        "t": 2625,
+        "ort": "sc_t_4"
+       },
+       {
+        "t": 3750,
+        "ort": "sc_t_4"
+       },
+       {
+        "t": 4125,
+        "ort": "sc_t_5"
+       },
+       {
+        "t": 4500,
+        "ort": "sc_t_6"
+       },
+       {
+        "t": 5625,
+        "ort": "sc_t_6"
+       },
+       {
+        "t": 6000,
+        "ort": "sc_t_7"
+       },
+       {
+        "t": 6375,
+        "ort": "sc_t_7"
+       },
+       {
+        "t": 6750,
+        "ort": "sc_t_8"
+       },
+       {
+        "t": 7125,
+        "ort": "sc_t_8"
+       },
+       {
+        "t": 7500,
+        "ort": "sc_t_9"
+       },
+       {
+        "t": 7875,
+        "ort": "sc_t_10"
+       },
+       {
+        "t": 8250,
+        "ort": "sc_t_11"
+       },
+       {
+        "t": 9000,
+        "ort": "sc_t_11"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sc_d1"
+       },
+       {
+        "t": 3125,
+        "ort": "sc_d1"
+       },
+       {
+        "t": 4250,
+        "ort": "sc_d2"
+       },
+       {
+        "t": 6875,
+        "ort": "sc_d2"
+       },
+       {
+        "t": 7875,
+        "ort": "sc_d3"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "z2",
+      "art": "ziel",
+      "von": 2850,
+      "bis": 6500,
+      "ort": "sc_d2",
+      "beispiel": true
+     },
+     {
+      "id": "z3",
+      "art": "ziel",
+      "von": 6650,
+      "ort": "sc_d3",
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "rot",
+      "t": 0,
+      "bild": 2500,
+      "ansage": "Erst Vermilion oben",
+      "text": "Lass die anderen beiden stehen, bis er besiegt ist.",
+      "befehl": "Greif Vermilion an."
+     },
+     {
+      "id": "gruen",
+      "t": 2850,
+      "bild": 5500,
+      "ansage": "Dann Arsenite links unten",
+      "text": "Konzentrier dich auf ihn, bis auch er besiegt ist.",
+      "befehl": "Lauf zu Arsenite."
+     },
+     {
+      "id": "blau",
+      "t": 6650,
+      "bild": 8750,
+      "ansage": "Zuletzt Indigo",
+      "text": "Halt durch, danach ist der Kampf vorbei.",
+      "befehl": "Lauf zu Indigo rechts unten."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gestaerkt",
+   "name": "Fehler machen sie stärker",
+   "karten": [
+    "Empowered.A"
+   ],
+   "modi": [
+    "cm"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "cm_eins",
+     "cm_zwei",
+     "cm_ende"
+    ]
+   }
+  },
+  {
+   "id": "flaechen_cm",
+   "name": "Rote Flächen im CM",
+   "karten": [
+    "flaeche_cm"
+   ],
+   "modi": [
+    "cm"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "cm_eins",
+     "cm_zwei",
+     "cm_ende"
+    ]
+   }
+  }
+ ],
+ "ohne_szene": []
+}

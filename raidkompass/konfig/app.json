@@ -1,0 +1,467 @@
+{
+ "name": "Raidkompass",
+ "server_url": "https://server.example",
+ "update_url": "https://server.example",
+ "download_url": null,
+ "kanal": "stable",
+ "keyring_dienst": "Raidkompass",
+ "_sprachen": "Zu raidkompass/sprache.py: angeboten = Sprachen zur Wahl in den Einstellungen und fuer die Windows-Vorgabe, die Auswahl erscheint erst ab zwei; vorhanden = Sprachen mit Textdateien (texte/<code>.json, Uebersetzungen in konfig/uebersetzung.json). RAIDKOMPASS_SPRACHE (nur Tests, Exe-Tests, Bilder) wirkt auch auf vorhandene, nicht angebotene. Freischalten: Code in angeboten eintragen. namen: Name jeder Sprache in ihr selbst.",
+ "sprachen": {
+  "angeboten": [
+   "de",
+   "en"
+  ],
+  "vorhanden": [
+   "de",
+   "en"
+  ],
+  "namen": {
+   "de": "Deutsch",
+   "en": "English"
+  }
+ },
+ "ei_version": "3.33.1.0",
+ "import": {
+  "abfrage_s": 5,
+  "stabil_s": 3,
+  "ei_timeout_s": 120,
+  "max_versuche": 3,
+  "ei_prozesse_max": 4,
+  "logs_je_aufruf": 7
+ },
+ "aufbereiten": {
+  "prozesse_max": 2,
+  "logs_je_aufruf": 7,
+  "berichte_je_durchlauf": 20,
+  "rollen_je_durchlauf": 25,
+  "schaetzung_je_minute": 12
+ },
+ "verlauf": {
+  "median_letzte": 5,
+  "trend_ab": 6,
+  "trend_fenster_max": 5,
+  "trend_gleich_prozent": 2,
+  "band_letzte": 10,
+  "band_ab": 3,
+  "vergleich_min": 2,
+  "_noten": "Noten-Verlauf (verlauf_noten.py): Vergleich der letzten fenster_tage gegen die fenster_tage davor, je Zeitraum mindestens min_kaempfe. gleich: Aenderung unter gleich_prozent (Ueberleben, Mechaniken, Wiederbelebungen) bzw. gleich_prozentpunkte (Prozentwerte). Vorschlag erst ab vorschlag_min Kaempfen mit Rolle und vorschlag_anteil Mehrheit. wingman_abrufe_max: so viele fehlende Wingman-Statistiken holt ein Aufruf hoechstens nach. letzte_n: Kachel 'letzte N gegen die N davor'. spiegel_punkte: so viele neueste Punkte je Reihe schickt die Seite in der Spiegelansicht (der Server laesst je Liste hoechstens 300 durch, betrieb.json).",
+  "noten": {
+   "fenster_tage": 30,
+   "min_kaempfe": 3,
+   "gleich_prozent": 10,
+   "gleich_prozentpunkte": 2,
+   "mechaniken_top": 3,
+   "letzte_n": 5,
+   "vorschlag_min": 5,
+   "vorschlag_anteil": 0.6,
+   "wingman_abrufe_max": 4,
+   "spiegel_punkte": 200
+  }
+ },
+ "boons": {
+  "quickness": 1187,
+  "alacrity": 30328,
+  "regeneration": 718,
+  "aegis": 743
+ },
+ "spiel": {
+  "exe": "Gw2-64.exe",
+  "archiv": "Gw2.dat",
+  "dateidialog_filter": "Guild Wars 2 (*.exe)",
+  "registry_schluessel": "SOFTWARE\\ArenaNet\\Guild Wars 2",
+  "registry_wert": "Path",
+  "uninstall_schluessel": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Guild Wars 2",
+  "uninstall_werte": [
+   "DisplayIcon",
+   "UninstallString",
+   "InstallLocation"
+  ],
+  "steam_registry_schluessel": "Software\\Valve\\Steam",
+  "steam_registry_wert": "SteamPath",
+  "steam_app_id": "1284210",
+  "standardpfade": [
+   "C:\\Program Files\\Guild Wars 2",
+   "C:\\Program Files (x86)\\Guild Wars 2",
+   "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Guild Wars 2"
+  ],
+  "arcdps_ini": "addons\\arcdps\\arcdps.ini",
+  "ini_abschnitte": [
+   "session",
+   "main"
+  ],
+  "ini_logpfad_schluessel": "boss_encounter_path",
+  "logs_unterordner": "arcdps.cbtlogs",
+  "dokumente_logs": "Guild Wars 2\\addons\\arcdps\\arcdps.cbtlogs",
+  "log_endungen": [
+   ".zevtc",
+   ".evtc"
+  ]
+ },
+ "dateien": {
+  "_warum": "Unter Windows scheitert das Ersetzen einer Datei, solange ein anderer sie liest (Nachbar-Thread, Virenscanner). Dann bis ersetzen_versuche mal je ersetzen_warten_s Sekunden warten (raidkompass.dateien.ersetzen).",
+  "ersetzen_versuche": 50,
+  "ersetzen_warten_s": 0.02
+ },
+ "update_timeout_s": 30,
+ "update_pruefen_min": 60,
+ "update_schliessen_max_s": 30,
+ "anzeige": {
+  "kategorien": [
+   "Raid",
+   "Raid Encounter",
+   "Fraktal",
+   "Golem",
+   "Sonstige"
+  ],
+  "letzte_kaempfe": 5,
+  "wartende_zeigen": 12,
+  "kampfliste_max": 200,
+  "punkte_max": 10,
+  "puls_ms": 2000,
+  "aktualisieren_min_s": 8,
+  "mitschau_ms": 500,
+  "_mitschau_ms": "So oft fragt die offene Mitschau-Karte (Raid-Abend eines Mitglieds) die Bruecke nach dem gezeigten Guide (nur die Bruecke, kein Netz)."
+ },
+ "abend_live": {
+  "_zweck": "Raid-Abend live: vorlauf_min = so viele Minuten vor dem Start-Klick gehoeren Versuche schon zum gestarteten Abend, aber nie vor das Ende des vorigen. abfrage_s = Abstand der Abfrage beim Server, solange Abende laufen oder die Live-Verbindung fehlt (Rueckfall fuer einen verpassten Push); oeffnen_min_s = fruehestens so bald nach der letzten Abfrage fragt das Oeffnen eines Guides erneut; plan_wiederholen_s = Pause nach einem gescheiterten Holen des Plans; plan_warten_s = so lange wartet das Senden nach 409 hoechstens auf einen schon laufenden Abruf der Kopie; abende_max = so viele Abende nimmt die App aus einer Nachricht an; cache_max_kb = groesste Plan-Kopie, die die App von der Platte liest. uhr_toleranz_min = so viele Minuten vor dem Abendbeginn zaehlt ein Log noch fuer den Vorschlag \"Laut Log bist du bei ...\" (Uhren weichen ab).",
+  "vorlauf_min": 60,
+  "abfrage_s": 60,
+  "oeffnen_min_s": 10,
+  "plan_wiederholen_s": 15,
+  "plan_warten_s": 10,
+  "abende_max": 20,
+  "cache_max_kb": 4096,
+  "uhr_toleranz_min": 10
+ },
+ "squad": {
+  "heil_stufe": 10,
+  "_boon_unklar_ab": "Geeicht an 158 unklaren Kaempfen: Boon-Abgabe 40 bis 55 % ist meist Nebenwirkung eines DPS-Builds, ab 50 ueberlappt sie mit echten Boon-Gebern.",
+  "boon_unklar_ab": 50
+ },
+ "zugang": {
+  "hello_timeout_s": 5,
+  "_arcdps_frisch_s": "Vor jedem Download und jeder Installation von arcdps fragt die App den Abschalter neu, wenn die letzte Nachfrage aelter ist (Zugang.arcdps_frisch).",
+  "arcdps_frisch_s": 600,
+  "_gilden": "Gildenwahl: hoechstens so viele Gilden aus /v1/hello, Namen hoechstens so lang (fremde Eingabe).",
+  "gilden_max": 50,
+  "gilde_name_max": 100,
+  "kulanz_stunden": 12,
+  "uhr_toleranz_min": 5,
+  "_pruefen_s": "Frist je Zustand bis zur naechsten Nachfrage beim Server. Jeder Zustand braucht eine, sonst bleibt er fuer immer stehen. fehler_wiederholen_s gilt nach einer abgebrochenen Pruefung.",
+  "pruefen_s": {
+   "pruefen": 15,
+   "ok": 1800,
+   "offline": 60,
+   "keine_verbindung": 60,
+   "wartet": 60,
+   "login": 300,
+   "update_pflicht": 300,
+   "gesperrt": 300
+  },
+  "fehler_wiederholen_s": 15,
+  "_knopf_nach_s": "So lange zeigt das Fenster \"Verbindung wird geprueft\" nur den Ladekreis, danach den Knopf \"Erneut versuchen\".",
+  "knopf_nach_s": 20
+ },
+ "live": {
+  "warten_s": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   30
+  ],
+  "streuung": 0.2,
+  "ping_s": 30,
+  "nachricht_kb": 64,
+  "willkommen_timeout_s": 10,
+  "ansicht_entprellen_s": 1,
+  "ereignisse_sammeln_s": 2,
+  "ereignisse_je_nachricht": 50,
+  "untaetig_nach_s": 300,
+  "quittung_warten_s": 30,
+  "empfang_takt_s": 0.25,
+  "ablehnungen_max": 3,
+  "zeigen_abstand_s": 0.7,
+  "_zeigen_abstand_s": "Mitschauen: hoechstens so oft geht der gezeigte Guide des Leads hinaus; der letzte Stand kommt immer an (nachlaufend)."
+ },
+ "ereignisse": {
+  "fehler_sperre_min": 60,
+  "import_melden_min": 5,
+  "_lokal_max_tage": "Nie gesendete Eintraege der Warteschlange verfallen nach so vielen Tagen",
+  "lokal_max_tage": 7
+ },
+ "einrichtung": {
+  "intervall_min": 10,
+  "arcdps_stand_ms": 500,
+  "_arcdps_warten_ms": "So oft fragt die arcdps-Karte im Zustand 'wartet' nach, ob die Automatik nach dem ersten Spielstart die Log-Speicherung eingeschaltet hat. Der Hintergrund-Takt selbst laeuft alle import.abfrage_s.",
+  "arcdps_warten_ms": 3000,
+  "arcdps_bereiche": [
+   "arcdps",
+   "healing",
+   "boon_table",
+   "ini",
+   "log_speichern",
+   "vorlage"
+  ]
+ },
+ "guides": {
+  "_eigen": "Gruppentaktik: Zwischenspeicher im Datenordner unter cache/, Abgleich mit dem Server hoechstens alle eigen_abgleich_s Sekunden (beim Oeffnen der Guide-Seite).",
+  "eigen_datei": "guides_eigen.json",
+  "eigen_abgleich_s": 300
+ },
+ "leitstand": {
+  "abfrage_ms": 1000,
+  "neu_laden_s": 60,
+  "fehler_stunden": 24,
+  "raid_puffer_min": 30,
+  "raid_kategorien": [
+   "Raid",
+   "Raid Encounter",
+   "Fraktal"
+  ]
+ },
+ "impressum": "https://mein.online-impressum.de/raidkompass/",
+ "anleitung_arcdps": "https://raidcore.gg/gw2/guides/tools/arcdps/getting-started",
+ "neustart_warten_s": 30,
+ "diagnose": {
+  "zeilen_max": 400,
+  "protokoll_tage": 30
+ },
+ "gilde": {
+  "_zweck": "Gilden-Verwaltung und Glocke: Rechte in der Reihenfolge der Oberflaeche, Grenzen wie beim Server (betrieb.json gilden.rechte, glocke).",
+  "rechte": [
+   "notizen_senden",
+   "mitschauen",
+   "abend_starten",
+   "termine_anlegen",
+   "termine_anmelden",
+   "fragen_an_lead",
+   "hilfe_tickets"
+  ],
+  "grund_max": 200,
+  "nachricht_max": 400,
+  "_termine": "Raid-Termine der Gilde: Zeitzonen zur Auswahl (IANA, die erste ist die Vorgabe; der Server prueft gegen alle IANA-Zonen, termine.zone_pruefen), hoechstens so viele Discord-Rollen zum Anmelden wie der Server (termine_modelle.TerminEinstellungen).",
+  "zeitzonen": [
+   "Europe/Berlin",
+   "Europe/London",
+   "Europe/Helsinki",
+   "America/New_York",
+   "America/Chicago",
+   "America/Denver",
+   "America/Los_Angeles",
+   "America/Sao_Paulo",
+   "Australia/Sydney",
+   "UTC"
+  ],
+  "termin_rollen_max": 10
+ },
+ "hilfe": {
+  "text_max": 1000,
+  "hinweis_max": 200,
+  "inhalt_max_kb": 56,
+  "spiegel_seiten": [
+   "start",
+   "kaempfe",
+   "kampf",
+   "verlauf",
+   "abend",
+   "einstellungen",
+   "einfuehrung",
+   "guides",
+   "konto",
+   "charakter",
+   "builds",
+   "impressum",
+   "datenschutz",
+   "nutzung",
+   "hilfe",
+   "ticket",
+   "admin",
+   "admin_mitglied",
+   "admin_meldungen",
+   "hilfe_spiegel",
+   "gilde"
+  ],
+  "spiegel_nur_ort": [
+   "charakter",
+   "builds",
+   "impressum",
+   "datenschutz",
+   "nutzung",
+   "hilfe",
+   "ticket",
+   "admin",
+   "admin_mitglied",
+   "admin_meldungen",
+   "hilfe_spiegel",
+   "gilde"
+  ],
+  "entfernen": [
+   "konto",
+   "aufzeichner_konto"
+  ],
+  "fremd": {
+   "_zweck": "Mitspieler behalten im Spiegel nur 'behalten', alle anderen Werte null; aus Listen je Spieler ('listen', Schluessel nach Spielernummer in 'nach_nr') fallen ihre Eintraege ganz weg; 'immer_leer' ist der Wert eines unbenannten Besten",
+   "behalten": [
+    "nr",
+    "name",
+    "ich",
+    "gruppe"
+   ],
+   "listen": [
+    "je_spieler",
+    "cc",
+    "striche",
+    "episoden"
+   ],
+   "nach_nr": [
+    "beitrag"
+   ],
+   "immer_leer": [
+    "phasen.bester"
+   ]
+  },
+  "bereiche": [
+   "einrichtung",
+   "auswertung",
+   "abend",
+   "guides",
+   "builds",
+   "konto",
+   "sonstiges"
+  ],
+  "bereich_je_seite": {
+   "einstellungen": "einrichtung",
+   "einfuehrung": "einrichtung",
+   "start": "auswertung",
+   "kaempfe": "auswertung",
+   "kampf": "auswertung",
+   "verlauf": "auswertung",
+   "abend": "abend",
+   "guides": "guides",
+   "konto": "konto",
+   "builds": "builds",
+   "datenschutz": "konto",
+   "nutzung": "konto"
+  },
+  "besuche_max": 20,
+  "besuche_ohne": [
+   "hilfe",
+   "ticket"
+  ],
+  "letzte_seiten": 3,
+  "codes_max": 10,
+  "hervorheben_s": 6,
+  "meldung_s": 8,
+  "angebot_merken_s": 10
+ },
+ "messung": {
+  "_zweck": "Latenz-Messung Wipe bis Hinweis: nur Zeitstempel, Nummern und feste Woerter in logs/latenz.jsonl, nur lokal, nie gesendet. an: false schreibt nichts. max_zeilen: bei Erreichen bleibt die neuere Haelfte. seiten: nur diese Seiten-IDs landen in der Datei, alles andere als 'andere'.",
+  "an": true,
+  "max_zeilen": 5000,
+  "auswertung": {
+   "_zweck": "latenz_auswerten.py: frisch_s = ein Log zaehlt als live, wenn der Durchlauf hoechstens so lange nach dem Schreiben der Datei kam (sonst Nachimport); r1_p90_max_s, r2_max_s, r3_min_s sind die Schwellen fuer die Auswertung.",
+   "frisch_s": 120,
+   "r1_p90_max_s": 30,
+   "r2_max_s": 60,
+   "r3_min_s": 10
+  },
+  "seiten": [
+   "start",
+   "kampf",
+   "kaempfe",
+   "abend",
+   "verlauf",
+   "guides",
+   "charakter",
+   "builds",
+   "konto",
+   "einstellungen",
+   "admin"
+  ]
+ },
+ "datenschutz": {
+  "verantwortlicher": "Name des Betreibers",
+  "anschrift": "Anschrift des Betreibers",
+  "email": "kontakt@server.example",
+  "stand": "2026-12-22",
+  "_kurzinfo_version": "Wer die Einfuehrung kennt und eine kleinere Zahl gesehen hat, bekommt einmal das Fenster 'Datenschutz verbessert'. Nur erhoehen, wenn es dazu einen neuen Text gibt.",
+  "kurzinfo_version": 13
+ },
+ "termine": {
+  "_zweck": "Raid-Anmeldung in der App. vorlage = Plaetze je Gruppe fuer einen neuen Termin (Standard 10er); plaetze_max, titel_max, hinweis_max und kann_max wie der Server (termine_modelle.py): die App prueft vorher, der Server entscheidet. rolle_gruppe = welche Rolle welche Plaetze belegt; kann = Auswahl 'kann auch' (Tank und Kite nur dort). abend_start_vor_h = ab so vielen Stunden vor Beginn zeigt der Termin den Knopf 'Raid-Abend starten' (wie der Server, betrieb.json); liste_gueltig_s = so lange nutzt die Startkachel die zuletzt geholte Liste, wenn kein Push kam; abfrage_ohne_live_s = so oft frischt der offene Reiter auf, solange die Live-Verbindung fehlt.",
+  "vorlage": {
+   "heal": 2,
+   "boon": 2,
+   "dps": 6
+  },
+  "plaetze_max": 20,
+  "titel_max": 80,
+  "hinweis_max": 200,
+  "kann_max": 3,
+  "gruppen": [
+   "heal",
+   "boon",
+   "dps"
+  ],
+  "rolle_gruppe": {
+   "dps": "dps",
+   "qdps": "boon",
+   "adps": "boon",
+   "hq": "heal",
+   "ha": "heal"
+  },
+  "kann": [
+   "dps",
+   "qdps",
+   "adps",
+   "hq",
+   "ha",
+   "tank",
+   "kite"
+  ],
+  "abend_start_vor_h": 3,
+  "liste_gueltig_s": 60,
+  "abfrage_ohne_live_s": 60,
+  "_klassen": "Klassen-Zeichen wie im Discord-Bild: Kuerzel und Klassenfarbe; eigene Zeichnung, keine ArenaNet-Bilder.",
+  "klassen": {
+   "Guardian": {
+    "kurz": "GU",
+    "farbe": "#72C1D9"
+   },
+   "Warrior": {
+    "kurz": "WA",
+    "farbe": "#FFD166"
+   },
+   "Revenant": {
+    "kurz": "RE",
+    "farbe": "#D16E5A"
+   },
+   "Ranger": {
+    "kurz": "RA",
+    "farbe": "#8CDC82"
+   },
+   "Thief": {
+    "kurz": "TH",
+    "farbe": "#C08F95"
+   },
+   "Engineer": {
+    "kurz": "EN",
+    "farbe": "#D09C59"
+   },
+   "Elementalist": {
+    "kurz": "EL",
+    "farbe": "#F68A87"
+   },
+   "Mesmer": {
+    "kurz": "ME",
+    "farbe": "#B679D5"
+   },
+   "Necromancer": {
+    "kurz": "NE",
+    "farbe": "#52A76F"
+   }
+  }
+ }
+}

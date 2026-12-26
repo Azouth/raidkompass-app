@@ -1,0 +1,27 @@
+{
+  "hinweis": "Mitgelieferte Programme fuer die Seite Einstellungen > Lizenzen. Lizenzen aus den Paketangaben (importlib.metadata). Healing Stats und Boon Table liefert die App nicht mit.",
+  "programme": [
+    {"name": "Elite Insights", "zweck": "wertet die arcdps-Logs auf deinem PC aus", "lizenz": "MIT"},
+    {"name": ".NET-Laufzeit", "zweck": "braucht Elite Insights zum Laufen", "lizenz": "MIT"},
+    {"name": "Python", "zweck": "Programmiersprache der App", "lizenz": "PSF-Lizenz"},
+    {"name": "pywebview", "zweck": "das App-Fenster", "lizenz": "BSD-3-Clause"},
+    {"name": "Inter (Schrift)", "zweck": "Schrift der App", "lizenz": "SIL Open Font License 1.1"},
+    {"name": "Velopack", "zweck": "Installation und Updates", "lizenz": "MIT"},
+    {"name": "httpx, httpcore, h11, anyio, idna", "zweck": "Verbindung zum Raidkompass-Server", "lizenz": "BSD-3-Clause und MIT"},
+    {"name": "websockets", "zweck": "Live-Verbindung zum Server", "lizenz": "BSD-3-Clause"},
+    {"name": "keyring", "zweck": "merkt sich die Anmeldung sicher auf deinem PC", "lizenz": "MIT"},
+    {"name": "jaraco.classes, jaraco.context, jaraco.functools, more-itertools", "zweck": "Teile von keyring", "lizenz": "MIT"},
+    {"name": "pywin32-ctypes", "zweck": "Teil von keyring (Windows-Anmeldespeicher)", "lizenz": "BSD-3-Clause"},
+    {"name": "pydantic, pydantic-core, annotated-types, typing-inspection", "zweck": "prüft die Antworten von ArenaNet", "lizenz": "MIT"},
+    {"name": "typing-extensions", "zweck": "Teil von pydantic", "lizenz": "PSF-2.0"},
+    {"name": "certifi", "zweck": "prüft die Zertifikate des Servers", "lizenz": "MPL-2.0"},
+    {"name": "platformdirs", "zweck": "findet den Datenordner der App", "lizenz": "MIT"},
+    {"name": "pythonnet, bottle, proxy_tools", "zweck": "Teile von pywebview", "lizenz": "MIT"},
+    {"name": "clr-loader, cffi", "zweck": "Teile von pythonnet", "lizenz": "MIT"},
+    {"name": "pycparser", "zweck": "Teil von cffi", "lizenz": "BSD-3-Clause"},
+    {"name": "PyInstaller", "zweck": "baut die App zu einer Exe", "lizenz": "GPL-2.0 mit Ausnahme für gebaute Programme"},
+    {"name": "MetaBattle (Build-Daten)", "zweck": "Vorlagen und Beschreibungen der Raid-Builds unter konfig/builds/metabattle", "lizenz": "CC BY-SA 4.0"},
+    {"name": "arcdps Healing Stats", "zweck": "nicht mitgeliefert: auf Wunsch von der offiziellen Seite (GitHub) geladen", "lizenz": "MIT"},
+    {"name": "arcdps Boon Table", "zweck": "nicht mitgeliefert: auf Wunsch von der offiziellen Seite (GitHub) geladen", "lizenz": "MIT"}
+  ]
+}

@@ -1,0 +1,159 @@
+/* Reiter "Termine" und Startkachel (Raid-Anmeldung). Nur Variablen aus theme.css (kern); Klassenfarben kommen als
+   --k aus app.json. Klassen mit "tm-". */
+
+/* Liste der Termine oben */
+.tm-liste { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: var(--abstand-gruppen); align-items: stretch; }
+.tm-termin {
+  display: flex; flex-direction: column; gap: 2px; text-align: left; min-width: 200px; max-width: 320px;
+  padding: 10px 14px; border-radius: var(--radius-kachel); font: inherit; font-size: 14px; color: var(--text-gedaempft);
+  background: var(--karte); border: 1px solid var(--karte-rand); box-shadow: var(--lichtkante); cursor: pointer;
+}
+.tm-termin b { font-size: 15px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tm-termin.an { border-color: var(--akzent-rand); background: var(--akzent-flaeche); }
+.tm-termin.aus b { text-decoration: line-through; }
+.tm-termin:hover { border-color: var(--hover-rand); }
+.tm-termin:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }
+.tm-neu { margin-left: auto; align-self: center; }
+
+/* Raster: Kopf und Aufstellung ueber die ganze Breite, darunter zwei Spalten */
+.tm-raster-seite { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--abstand-kacheln); align-items: start; }
+.tm-raster-seite > .tm-held, .tm-raster-seite > .tm-voll { grid-column: 1 / -1; }
+@media (max-width: 1180px) { .tm-raster-seite { grid-template-columns: minmax(0, 1fr); } }
+
+/* Kopfkarte (held-karte aus coach.css) */
+.tm-held .boss { font-size: 40px; overflow-wrap: anywhere; }
+.tm-held .tm-satz { margin: 0 0 12px; color: var(--text); }
+.tm-zahl { text-align: right; }
+.tm-zahl .wert { font-size: 40px; color: var(--akzent-hell); line-height: 1; margin-bottom: 6px; }
+.tm-frage { margin: 8px 0; font-weight: 600; }
+
+.tm-live { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--gruen); font-weight: 600;
+  text-transform: none; letter-spacing: 0; }
+.tm-live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gruen); }
+.tm-meldung:empty { display: none; }
+.tm-meldung.rot { color: var(--rot); }
+.tm-meldung.gruen { color: var(--gruen); }
+
+/* Symbole: Form plus Farbe aus dem Thema */
+.tm-sym { flex: none; vertical-align: -3px; }
+.tm-sym-herz { color: var(--gruen); }
+.tm-sym-schwert { color: var(--rot); }
+.tm-sym-sanduhr { color: var(--gelb); }
+.tm-sym-schild { color: var(--cyan); }
+.tm-sym-pfeil { color: var(--akzent-hell); }
+
+/* Aufstellung wie das Glas-Bild im Discord: links Heal und Boon-DPS, rechts DPS, darunter Warteliste und Ersatz */
+.tm-raster { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 12px; margin-top: 14px; }
+.tm-links, .tm-rechts-spalte { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.tm-bank { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.tm-raster.leitung .tm-bank { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 1180px) {
+  .tm-raster.leitung { grid-template-columns: minmax(0, 1fr); }
+  .tm-raster.leitung .tm-links { flex-direction: row; }
+  .tm-raster.leitung .tm-links > * { flex: 1; min-width: 0; }
+}
+.tm-gruppe { background: var(--karte-stufe); border: 1px solid var(--karte-rand); border-radius: 20px; padding: 10px 12px 12px;
+  box-shadow: var(--lichtkante); min-width: 0; }
+.tm-gruppe.flach { background: var(--flaeche-tief); }
+.tm-kopf { display: flex; align-items: center; gap: 8px; margin: 2px 2px 10px; min-height: 24px; flex-wrap: wrap; }
+.tm-titel { font-size: 14px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: var(--label); }
+.tm-titel .begriff { text-transform: uppercase; }
+.tm-info { flex-basis: 100%; margin-top: -6px; font-size: 14px; color: var(--text-schwach); }
+.tm-kopf .tm-pille { margin-left: auto; }
+.tm-slots { display: grid; gap: 8px; }
+.tm-slots.s2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.tm-slot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-height: 54px; padding: 7px 10px; border-radius: 14px;
+  background: var(--flaeche-leicht); border: 1px solid var(--karte-rand); min-width: 0; }
+.tm-slot.ich { border-color: var(--akzent-rand); background: var(--akzent-flaeche); }
+/* Auf der Akzentflaeche des eigenen Platzes reicht das Akzentlila nicht fuer 4,5:1. */
+.tm-slot.ich .tm-pille.akzent { color: var(--text); }
+.tm-slot.frei { background: transparent; border: 1px dashed var(--border-strong); }
+.tm-slot.frei .tm-name { color: var(--akzent-hell); }
+.tm-token { flex: none; width: 34px; height: 34px; border-radius: 10px; display: inline-flex; align-items: center;
+  justify-content: center; font-size: 14px; font-weight: 800; color: color-mix(in srgb, var(--k) 45%, #fff);
+  background: color-mix(in srgb, var(--k) 20%, transparent); border: 1px solid color-mix(in srgb, var(--k) 75%, transparent); }
+/* Die Klassenfarbe erreicht auf ihrer eigenen Tonung keine 4,5:1 (Mesmer 2,0): im dunklen Thema heller; im hellen
+   Thema sind Gelb und Hellgruen als Schrift zu blass, dort dunkler gemischt. Die Farbe traegt Rand und Flaeche. */
+:root[data-thema="hell"] .huelle :not(.thema-dunkel) .tm-token { color: color-mix(in srgb, var(--k) 50%, #000); }
+.tm-plus { flex: none; width: 30px; height: 30px; margin: 2px; border-radius: 50%; border: 1.5px dashed var(--akzent-hell);
+  color: var(--akzent-hell); display: inline-flex; align-items: center; justify-content: center; font-size: 20px; }
+/* Wird der Text schmaler als 140 px (viele Pillen der Leitung), rutschen die Pillen in eine eigene Zeile. */
+.tm-text { min-width: 0; flex: 1 1 140px; }
+.tm-name { font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
+.tm-zeile2 { font-size: 14px; color: var(--text-gedaempft); line-height: 1.35; }
+/* "kann ..." in der Farbe der Zeile: --text-schwach kam auf der Flaeche eines Platzes nur auf 3,6:1. */
+.tm-kann { color: inherit; }
+.tm-rechts { display: flex; gap: 6px; align-items: center; flex: none; flex-wrap: wrap; justify-content: flex-end; margin-left: auto; }
+.tm-pille { border-radius: 999px; padding: 1px 9px; font-size: 14px; font-weight: 600; white-space: nowrap;
+  background: var(--flaeche-leicht); border: 1px solid var(--border-strong); color: var(--text); }
+.tm-pille.akzent { background: var(--akzent-flaeche); border-color: var(--akzent-rand); color: var(--akzent-hell); }
+.tm-pille.gruen { background: var(--gruen-bg); border-color: var(--gruen); color: var(--gruen); }
+.tm-weg { font-size: 14px; color: var(--label); border: 1px solid var(--border); border-radius: 999px; padding: 1px 8px; }
+.tm-leer { color: var(--label); font-size: 14px; padding: 6px 4px; }
+.tm-weg-zeile { margin-top: 12px; }
+.tm-rund { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border-strong); display: inline-flex;
+  align-items: center; justify-content: center; background: var(--flaeche-leicht); color: var(--text); font: inherit;
+  font-size: 16px; cursor: pointer; padding: 0; }
+.tm-rund:hover:not(:disabled) { border-color: var(--hover-rand); }
+.tm-rund:disabled { opacity: 0.45; cursor: default; }
+.tm-menue { grid-column: 1 / -1; margin: -2px 0 4px; padding: 12px; border-radius: 14px; background: var(--flaeche-tief); border: 1px solid var(--karte-rand); }
+.tm-menue .feld input { width: 100%; }
+.tm-menue .knoepfe { margin-top: 10px; }
+.knopf.klein { padding: 5px 12px; font-size: 14px; }
+.nw { white-space: nowrap; }
+
+/* Deine Anmeldung, Neuer Termin */
+.tm-feld { margin-top: 14px; }
+.tm-feld > .label, .tm-feld .feld > .label { display: block; margin-bottom: 6px; }
+.tm-reihe { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-top: 14px; }
+.tm-reihe .feld select, .tm-reihe .feld input, .tm-formular .feld input { width: 100%; min-width: 0; }
+.tm-auswahl { display: flex; flex-wrap: wrap; gap: 8px; }
+.tm-wahl { border-radius: 999px; padding: 7px 13px; font: inherit; font-size: 14.5px; border: 1px solid var(--border-strong);
+  background: var(--flaeche-leicht); color: var(--text); display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.tm-wahl.an { background: var(--pille); color: var(--pille-text); font-weight: 700; border-color: transparent; }
+:root[data-thema="hell"] .tm-wahl.an:not(.mehr) { background: var(--akzent); color: #fff; }
+:root[data-thema="hell"] .tm-wahl.an:not(.mehr) .tm-sym { color: #fff; }
+.tm-wahl.an.mehr { background: var(--akzent-flaeche); color: var(--text); border-color: var(--akzent-rand); }
+.tm-wahl:focus-visible, .tm-char:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }
+.tm-chars { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; max-height: 260px; overflow-y: auto; padding: 2px; }
+.tm-char { display: flex; gap: 10px; align-items: center; text-align: left; padding: 8px 12px; border-radius: 16px; font: inherit;
+  font-size: 14.5px; color: var(--text); background: var(--karte-stufe); border: 1px solid var(--karte-rand); cursor: pointer; min-width: 0; }
+.tm-char > span:last-child { display: flex; flex-direction: column; min-width: 0; }
+.tm-char-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tm-char.an { border-color: var(--akzent-hell); background: var(--akzent-flaeche); box-shadow: inset 0 0 0 1px var(--akzent-hell); }
+.tm-vorschau { margin-top: 14px; padding: 12px; border-radius: 16px; background: var(--flaeche-tief); }
+.tm-vorschau .label { margin-bottom: 6px; }
+.tm-privat { margin: 12px 0; }
+.tm-anmeldung .knoepfe, .tm-formular .knoepfe, .tm-discord .knoepfe { margin-top: 12px; }
+.tm-stufe { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; margin-bottom: 8px;
+  border-radius: var(--radius-klein); background: var(--input); border: 1px solid var(--border); }
+.tm-stufe > span:first-child { display: inline-flex; gap: 8px; align-items: center; }
+.tm-stufe-knoepfe { display: inline-flex; gap: 10px; align-items: center; }
+.tm-stufe-wert { min-width: 2ch; text-align: center; font-size: 16px; }
+
+/* Startkachel */
+.tm-start .boss { font-size: 24px; margin: 2px 0 6px; overflow-wrap: anywhere; }
+.tm-start .pillen { margin-bottom: 12px; }
+
+/* Raid-Abend aus dem Termin und Rueckblick: Vorschau links, Text und Knoepfe rechts; "Ganz ansehen" zeigt das Bild
+   in voller Breite. */
+/* Wohin es geht: Gilde und Discord-Kanal im Formular, bei "Raid-Abend starten" (auch auf der Seite Raid-Abend,
+   teile/abend_steuer.js) Gilde und Rueckblick. Beschriftung links, Wert rechts im Akzent, damit es vor dem Klick
+   auffaellt. */
+.tm-ort { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; align-items: baseline; margin: 12px 0;
+  padding: 10px 14px; border-radius: var(--radius-klein); background: var(--akzent-flaeche); border: 1px solid var(--akzent-rand); }
+.tm-ort-wert { color: var(--text); overflow-wrap: anywhere; }
+.tm-ort-wert b { font-weight: 700; }
+.tm-abend { margin: 10px 0 4px; }
+.tm-abend .klein { margin-top: 6px; }
+.tm-abend-ab { margin: 10px 0 0; }
+.tm-rb { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.tm-rb-bild { display: block; width: 100%; max-height: 300px; object-fit: cover; object-position: top;
+  border-radius: var(--radius-klein); border: 1px solid var(--karte-rand); }
+.tm-rueckblick.gross .tm-rb { grid-template-columns: minmax(0, 1fr); }
+.tm-rueckblick.gross .tm-rb-bild { max-height: none; max-width: 900px; object-fit: contain; }
+.tm-rb-zeile { font-size: 17px; font-weight: 600; margin: 0 0 8px; color: var(--text); }
+.tm-rb-ziel { margin: 10px 0 0; } /* wohin er geht: unter den Termin oder in den Rueckblick-Kanal */
+.tm-rb-text .knoepfe { margin-top: 14px; }
+.tm-rb-neu { margin-top: 10px; }
+@media (max-width: 1180px) { .tm-rb { grid-template-columns: minmax(0, 1fr); } }

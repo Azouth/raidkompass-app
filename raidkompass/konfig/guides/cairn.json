@@ -1,0 +1,3397 @@
+{
+ "stand": 9,
+ "slug": "cairn",
+ "trigger_ids": [
+  17194
+ ],
+ "nr": 1,
+ "sicherheit": "entwurf",
+ "pruefung": {
+  "mess": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "sicht": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "fakten": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  }
+ },
+ "einleitung": "Du kämpfst auf einer runden Plattform und bleibst nah bei Cairn.",
+ "spielbuild": {
+  "build": 211544,
+  "datum": "2026-12-10",
+  "quelle": "L1",
+  "hinweis": "Positionen aus 10 eigenen Logs der Spielstände 204489 bis 211544 und einem Top-Log."
+ },
+ "quellen": {
+  "Q1": {
+   "titel": "Hardstuck: Cairn the Indomitable",
+   "url": "https://hardstuck.gg/gw2/guides/w4-bastion-of-the-penitent/cairn-the-indomitable/",
+   "abruf": "2026-12-13"
+  },
+  "Q2": {
+   "titel": "GuildJen: Bastion of the Penitent (Wing 4) Raid Guide",
+   "url": "https://guildjen.com/bastion-of-the-penitent-wing-4-raid-guide/",
+   "datum": "2025-08-24",
+   "abruf": "2026-12-13"
+  },
+  "Q3": {
+   "titel": "Snow Crows: Cairn the Indomitable",
+   "url": "https://snowcrows.com/guides/raids/bastion-penitent/cairn-the-indomitable",
+   "abruf": "2026-12-13"
+  },
+  "Q4": {
+   "titel": "Elite Insights: Cairn.cs (Radien, Wellen, Agony)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidWings/W4/Bosses/Cairn.cs",
+   "abruf": "2026-12-12"
+  },
+  "Q5": {
+   "titel": "Guild Wars 2 Wiki: Cairn the Indomitable",
+   "url": "https://wiki.guildwars2.com/wiki/Cairn_the_Indomitable",
+   "abruf": "2026-12-12"
+  },
+  "Q6": {
+   "titel": "dps.report: Cairn-Log, Agony bei 23 und 43 s",
+   "url": "https://dps.report (Log ohne Link)",
+   "datum": "2026-05-17",
+   "abruf": "2026-12-12"
+  },
+  "Q7": {
+   "titel": "Elite Insights: Kartenbild Cairn (Plattform, Rune)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/ParserHelpers/Images/LogImages.cs",
+   "abruf": "2026-12-12"
+  },
+  "L1": {
+   "titel": "Messung Cairn Normal: 10 eigene, 1 Top-Log (Median)",
+   "log": "guide-messung/cairn.json",
+   "modus": "normal",
+   "abruf": "2026-12-13"
+  },
+  "L2": {
+   "titel": "Top-Log Normal (0:52), nach Top-Gruppen gemessen",
+   "log": "dps.report (Log ohne Link)",
+   "modus": "normal",
+   "datum": "2026-05-17",
+   "abruf": "2026-12-13"
+  },
+  "Q8": {
+   "titel": "Guild Wars 2 Wiki: Bastion of the Penitent (Ablauf Cairn)",
+   "url": "https://wiki.guildwars2.com/wiki/Bastion_of_the_Penitent",
+   "abruf": "2026-12-20"
+  },
+  "L3": {
+   "titel": "Messung Szenen: 10 eigene Logs und 11 Replays",
+   "log": "guide-messung/cairn-szenen.json",
+   "modus": "normal",
+   "abruf": "2026-12-20"
+  }
+ },
+ "begriffe": [
+  {
+   "wort": "Rune",
+   "erklaerung": "Der Kreis mit vier Schwertern am Boden. Dort fliegen die Kristalle über euch weg. Nutzt keine Reflexion: zurückgeworfene Kristalle treffen euch. Sichtbar ab Shader Mittel."
+  },
+  {
+   "wort": "Celestial Dash",
+   "erklaerung": "Eine Sonderfähigkeit auf eigener Taste: ein kurzer Sprung nach vorn."
+  },
+  {
+   "wort": "Agony",
+   "erklaerung": "Ein Kreis, der mit einem Spieler mitläuft (englisch Shared Agony). Wer darin steht, verliert einen großen Teil seines Lebens."
+  },
+  {
+   "wort": "Agony-Träger",
+   "erklaerung": "Der Spieler mit dem roten Kreis. Er geht allein nach außen."
+  },
+  {
+   "wort": "Countdown",
+   "erklaerung": "Nur im CM: Wer 10 Sekunden lang Celestial Dash nicht nutzt, schießt unkontrolliert nach vorn."
+  },
+  {
+   "wort": "Versteinerung",
+   "erklaerung": "Nur im CM: Bei 99 Stacks Unseen Burden bist du versteinert und stirbst kurz darauf. Nur Celestial Dash geht noch: spring damit in einen gültigen Green, der dir 25 Stacks nimmt."
+  },
+  {
+   "wort": "Stability",
+   "erklaerung": "Ein Boon (im deutschen Spiel: Stabilität), der vor Wegstoßen und Hochschleudern schützt."
+  },
+  {
+   "wort": "Boon",
+   "erklaerung": "Eine Verstärkung, die Spieler sich gegenseitig geben, zum Beispiel Stability."
+  },
+  {
+   "wort": "Wirbel",
+   "erklaerung": "Kleine orange Kreise nahe Cairn. Alle 4 Sekunden kommen bis zu drei neue. Wer nach 3 Sekunden noch darin steht, landet weit draußen nahe dem Rand: tritt daneben."
+  },
+  {
+   "wort": "Green",
+   "erklaerung": "Ein grüner Kreis am Boden, der sich langsam füllt. Die Kugeln zeigen, wie viele hineinmüssen (1, 2 oder 4): je mehr, desto größer. Ohne Kugeln reicht einer."
+  },
+  {
+   "wort": "Schwert-Drehung",
+   "erklaerung": "Cairn zieht einen langen Streifen von sich bis an den Rand und dreht ihn einmal gegen den Uhrzeigersinn: spring mit Celestial Dash darüber oder weich aus."
+  },
+  {
+   "wort": "Kristalle",
+   "erklaerung": "Ein Fächer aus Blutstein-Splittern, der von Cairn nach außen fliegt und wegstößt. In der Rune dicht an Cairn fliegen sie über dich weg."
+  },
+  {
+   "wort": "Welle",
+   "erklaerung": "Ab 25 % nach dem Schwert möglich: drei Ringe, die nacheinander von Cairn nach außen laufen und wegstoßen. Wer dicht an Cairn steht, bleibt verschont."
+  },
+  {
+   "wort": "Marker",
+   "erklaerung": "Zeichen am Boden, die der Lead für die Linien setzt. Ein Marker-Pack für Blish HUD (Zusatzprogramm) zeigt sie für Raids fertig an."
+  },
+  {
+   "wort": "Gruppe bei Cairn",
+   "erklaerung": "Alle ohne Agony-Kreis, dicht beisammen in der Rune."
+  }
+ ],
+ "arena": {
+  "gelaende": {"art": "prozedural", "stil": "festung", "umgebung": "miasma"},
+  "rechteck": [
+   12981,
+   642,
+   15725,
+   3386
+  ],
+  "drehung": 0,
+  "r": 1370,
+  "r_quelle": "Q7",
+  "legende": "Norden ist oben, Cairn steht in der Mitte auf der Rune. Die Gruppe wählt eine Linie, im Bild zum Beispiel oben rechts. Am Rand geht es in die Tiefe.",
+  "formen": [
+   {
+    "art": "kreis",
+    "mitte": "mitte",
+    "r": 1370,
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "abgrund",
+    "quelle": "Q7"
+   },
+   {
+    "art": "kreis",
+    "mitte": "mitte",
+    "r": 350,
+    "ebene": "boden",
+    "muster": "rune",
+    "quelle": "Q7",
+    "legende": "Rune",
+    "material": "magie",
+    "farbe": "gruen"
+   }
+  ],
+  "orte": {
+   "mitte": {
+    "x": 14353,
+    "y": 2014,
+    "quelle": "Q6"
+   },
+   "cairn": {
+    "x": 14353,
+    "y": 2014,
+    "quelle": "L1",
+    "messung": "normal/alle/boss_start/Cairn the Indomitable"
+   },
+   "cairn_cm": {
+    "x": 14353,
+    "y": 2014,
+    "quelle": "Q6",
+    "beispiel": true
+   },
+   "gruppe_a": {
+    "x": 14567,
+    "y": 2295,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 75 %/gruppe"
+   },
+   "gruppe_e": {
+    "x": 14555,
+    "y": 2203,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 25 bis 0 %/gruppe"
+   },
+   "gruppe_a_cm": {
+    "x": 14567,
+    "y": 2295,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "gruppe_e_cm": {
+    "x": 14555,
+    "y": 2203,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "linie_rechts": {
+    "winkel": 0,
+    "anteil": 0.22,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "linie_unten": {
+    "winkel": 270,
+    "anteil": 0.22,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "linie_links": {
+    "winkel": 180,
+    "anteil": 0.22,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "green_p1_1a": {
+    "x": 13718,
+    "y": 1847,
+    "quelle": "L3",
+    "messung": "greens/muster/P1/orte/P1_1a"
+   },
+   "green_p1_1b": {
+    "x": 14202,
+    "y": 1363,
+    "quelle": "L3",
+    "messung": "greens/muster/P1/orte/P1_1b"
+   },
+   "green_p1_2a": {
+    "x": 14193,
+    "y": 2330,
+    "quelle": "L3",
+    "messung": "greens/muster/P1/orte/P1_2a"
+   },
+   "green_p1_2b": {
+    "x": 15051,
+    "y": 2409,
+    "quelle": "L3",
+    "messung": "greens/muster/P1/orte/P1_2b"
+   },
+   "green_p1_4": {
+    "x": 14631,
+    "y": 1700,
+    "quelle": "L3",
+    "messung": "greens/muster/P1/orte/P1_4"
+   },
+   "agony_start": {
+    "x": 14573,
+    "y": 2184,
+    "quelle": "L3",
+    "messung": "agony/beispiel/start"
+   },
+   "agony_unterwegs": {
+    "x": 14428,
+    "y": 2258,
+    "quelle": "L3",
+    "messung": "agony/beispiel/unterwegs"
+   },
+   "agony_platz": {
+    "x": 14161,
+    "y": 2161,
+    "quelle": "L3",
+    "messung": "agony/beispiel/platz"
+   },
+   "agony_gruppe": {
+    "x": 14510,
+    "y": 2116,
+    "quelle": "L3",
+    "messung": "agony/beispiel/gruppe"
+   },
+   "wirbel_1": {
+    "x": 14530,
+    "y": 1940,
+    "quelle": "L3",
+    "messung": "wirbel/beispiel/kreise/W1"
+   },
+   "wirbel_2": {
+    "x": 14470,
+    "y": 2130,
+    "quelle": "L3",
+    "messung": "wirbel/beispiel/kreise/W2"
+   },
+   "wirbel_3": {
+    "x": 14530,
+    "y": 2130,
+    "quelle": "L3",
+    "messung": "wirbel/beispiel/kreise/W3"
+   },
+   "wirbel_du": {
+    "x": 14465,
+    "y": 2136,
+    "quelle": "L3",
+    "messung": "wirbel/beispiel/spieler_im_kreis"
+   },
+   "wirbel_frei": {
+    "x": 14297,
+    "y": 2160,
+    "quelle": "L3",
+    "messung": "wirbel/beispiel/frei"
+   },
+   "wirbel_ziel": {
+    "x": 13377,
+    "y": 1839,
+    "quelle": "L3",
+    "messung": "wirbel/beispiel_versetzt/nachher"
+   },
+   "kristall_gruppe": {
+    "x": 14462,
+    "y": 2160,
+    "quelle": "L3",
+    "messung": "kristalle/beispiel/gruppe"
+   },
+   "kristall_du": {
+    "x": 14465,
+    "y": 2136,
+    "quelle": "L3",
+    "messung": "kristalle/beispiel/spieler_in_gruppe"
+   },
+   "kristall_falsch": {
+    "x": 14343,
+    "y": 2460,
+    "quelle": "L3",
+    "messung": "kristalle/beispiel/falsch_ort"
+   },
+   "sprung_c1": {
+    "x": 14936,
+    "y": 2004,
+    "quelle": "L3",
+    "messung": "energy_surge/muster/C/orte/C1"
+   },
+   "sprung_c2": {
+    "x": 15007,
+    "y": 2679,
+    "quelle": "L3",
+    "messung": "energy_surge/muster/C/orte/C2"
+   },
+   "sprung_c3": {
+    "x": 14483,
+    "y": 981,
+    "quelle": "L3",
+    "messung": "energy_surge/muster/C/orte/C3"
+   },
+   "sprung_c4": {
+    "x": 13570,
+    "y": 2360,
+    "quelle": "L3",
+    "messung": "energy_surge/muster/C/orte/C4"
+   },
+   "sprung_gruppe": {
+    "x": 14416,
+    "y": 2168,
+    "quelle": "L3",
+    "messung": "energy_surge/beispiel_gruppe/gruppe"
+   },
+   "sprung_du": {
+    "x": 14416,
+    "y": 2298,
+    "quelle": "L3",
+    "messung": "energy_surge/beispiel_gruppe/gruppe"
+   },
+   "green_p1_4_platz": {
+    "x": 14595,
+    "y": 1822,
+    "quelle": "L3",
+    "messung": "greens/muster/P1/platz_gruppe"
+   },
+   "green_p1_1a_platz": {
+    "x": 13718,
+    "y": 1795,
+    "quelle": "L3",
+    "messung": "greens/muster/P1/platz_agony"
+   },
+   "green_sprung_c": {
+    "x": 14915,
+    "y": 2016,
+    "quelle": "L3",
+    "messung": "energy_surge/muster/C/green_danach"
+   },
+   "kristall_1_start": {
+    "x": 14652,
+    "y": 2196,
+    "quelle": "L3",
+    "messung": "kristalle/beispiel/bahnen/K1/start"
+   },
+   "kristall_1_ende": {
+    "x": 15498,
+    "y": 2710,
+    "quelle": "L3",
+    "messung": "kristalle/beispiel/bahnen/K1/ende"
+   },
+   "kristall_2_start": {
+    "x": 14571,
+    "y": 2288,
+    "quelle": "L3",
+    "messung": "kristalle/beispiel/bahnen/K2/start"
+   },
+   "kristall_2_ende": {
+    "x": 15188,
+    "y": 3062,
+    "quelle": "L3",
+    "messung": "kristalle/beispiel/bahnen/K2/ende"
+   },
+   "kristall_3_start": {
+    "x": 14464,
+    "y": 2346,
+    "quelle": "L3",
+    "messung": "kristalle/beispiel/bahnen/K3/start"
+   },
+   "kristall_3_ende": {
+    "x": 14780,
+    "y": 3284,
+    "quelle": "L3",
+    "messung": "kristalle/beispiel/bahnen/K3/ende"
+   },
+   "kristall_4_start": {
+    "x": 14346,
+    "y": 2364,
+    "quelle": "L3",
+    "messung": "kristalle/beispiel/bahnen/K4/start"
+   },
+   "kristall_4_ende": {
+    "x": 14324,
+    "y": 3354,
+    "quelle": "L3",
+    "messung": "kristalle/beispiel/bahnen/K4/ende"
+   },
+   "kristall_5_start": {
+    "x": 14227,
+    "y": 2340,
+    "quelle": "L3",
+    "messung": "kristalle/beispiel/bahnen/K5/start"
+   },
+   "kristall_5_ende": {
+    "x": 13869,
+    "y": 3264,
+    "quelle": "L3",
+    "messung": "kristalle/beispiel/bahnen/K5/ende"
+   },
+   "kristall_6_start": {
+    "x": 14122,
+    "y": 2277,
+    "quelle": "L3",
+    "messung": "kristalle/beispiel/bahnen/K6/start"
+   },
+   "kristall_6_ende": {
+    "x": 13468,
+    "y": 3021,
+    "quelle": "L3",
+    "messung": "kristalle/beispiel/bahnen/K6/ende"
+   },
+   "kristall_7_start": {
+    "x": 14046,
+    "y": 2182,
+    "quelle": "L3",
+    "messung": "kristalle/beispiel/bahnen/K7/start"
+   },
+   "kristall_7_ende": {
+    "x": 13177,
+    "y": 2656,
+    "quelle": "L3",
+    "messung": "kristalle/beispiel/bahnen/K7/ende"
+   },
+   "kristall_8_start": {
+    "x": 14007,
+    "y": 2068,
+    "quelle": "L3",
+    "messung": "kristalle/beispiel/bahnen/K8/start"
+   },
+   "kristall_8_ende": {
+    "x": 13029,
+    "y": 2220,
+    "quelle": "L3",
+    "messung": "kristalle/beispiel/bahnen/K8/ende"
+   },
+   "kristall_9_start": {
+    "x": 14010,
+    "y": 1945,
+    "quelle": "L3",
+    "messung": "kristalle/beispiel/bahnen/K9/start"
+   },
+   "kristall_9_ende": {
+    "x": 13039,
+    "y": 1751,
+    "quelle": "L3",
+    "messung": "kristalle/beispiel/bahnen/K9/ende"
+   },
+   "gruppe_b": {
+    "x": 14468,
+    "y": 2154,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 75 bis 50 %/gruppe"
+   },
+   "schwert_ende": {
+    "x": 14352,
+    "y": 3415,
+    "quelle": "L3",
+    "messung": "schwert/beispiel/schwert_ende"
+   },
+   "schwert_gruppe": {
+    "x": 14563,
+    "y": 2016,
+    "quelle": "L3",
+    "messung": "schwert/beispiel/gruppe"
+   },
+   "schwert_du": {
+    "x": 14668,
+    "y": 2018,
+    "quelle": "L3",
+    "messung": "schwert/beispiel/du"
+   },
+   "schwert_du_nachher": {
+    "x": 15268,
+    "y": 2023,
+    "quelle": "L3",
+    "messung": "schwert/beispiel/du_nachher"
+   },
+   "kristall_falsch_nachher": {
+    "x": 14339,
+    "y": 2660,
+    "quelle": "L3",
+    "messung": "kristalle/rueckstoss/beispiel_nachher"
+   }
+  }
+ },
+ "rollen": [
+  {
+   "id": "dps",
+   "name": "DPS",
+   "kurz": "Mach Schaden."
+  },
+  {
+   "id": "heiler",
+   "name": "Heiler",
+   "kurz": "Halt die Gruppe am Leben."
+  },
+  {
+   "id": "agony",
+   "name": "Agony-Träger",
+   "kurz": "Trag den Agony-Kreis auf deine Linie.",
+   "aufgabe": "shared_agony",
+   "ueber": "dps"
+  }
+ ],
+ "modi": {
+  "normal": {
+   "enrage_s": 480,
+   "quelle": "Q5"
+  },
+  "cm": {
+   "enrage_s": 480,
+   "quelle": "Q5",
+   "unterschiede": [
+    "Countdown: Nutz alle 10 Sekunden Celestial Dash, sonst schießt du unkontrolliert nach vorn.",
+    "Bei 99 Stacks versteinerst du: Spring mit Celestial Dash in einen Green, Stability hilft nicht."
+   ]
+  }
+ },
+ "sonderaufgaben": "Der Lead setzt Marker: Gruppe auf eine Linie, Agony-Träger auf die anderen.",
+ "schritte": [
+  {
+   "id": "anfang",
+   "titel": "Bis 25 %: Rune, Greens, Agony",
+   "hp": "100 bis 25 %",
+   "hp_bereich": [
+    100,
+    25
+   ],
+   "ei_phasen": [],
+   "mechaniken": [
+    "Green.C",
+    "Stab.Green.C",
+    "Port",
+    "KB",
+    "Refl.KB",
+    "Agony",
+    "Agony 25",
+    "Agony 50",
+    "Agony 75",
+    "Sweep",
+    "Leap"
+   ],
+   "was": "Cairn steht in der Mitte und lässt Greens, Wirbel und Agony erscheinen.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh mit der Gruppe auf eurer gewählten Linie der Rune. Geh in einen Green, sobald er sich füllt. Tritt aus den Wirbeln.",
+     "kurz": "Bleib in der Rune, geh in Greens, tritt aus Wirbeln.",
+     "objekte": [
+      {
+       "art": "strahl",
+       "mechanik": "Sweep",
+       "von": "cairn",
+       "nach": {
+        "winkel": 215,
+        "anteil": 1.0
+       },
+       "breite": 80,
+       "text": "Schwert dreht: ausweichen"
+      },
+      {
+       "art": "bogen",
+       "von": 215,
+       "nach": 335,
+       "anteil": 0.9,
+       "bewegung": "gegner"
+      },
+      {
+       "art": "bogen",
+       "von": 335,
+       "nach": 95,
+       "anteil": 0.9,
+       "bewegung": "gegner",
+       "rang": "neben"
+      },
+      {
+       "art": "bogen",
+       "von": 95,
+       "nach": 215,
+       "anteil": 0.9,
+       "bewegung": "gegner",
+       "rang": "neben"
+      },
+      {
+       "art": "kugel",
+       "mechanik": "KB",
+       "ort": {
+        "winkel": 330,
+        "anteil": 0.4
+       },
+       "nach": {
+        "winkel": 330,
+        "anteil": 0.8
+       },
+       "text": "Kristalle: in die Rune"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Agony",
+       "ort": "linie_rechts",
+       "fuellung": "umriss",
+       "text": "Agony: raus",
+       "seite": "oben"
+      },
+      {
+       "art": "spieler",
+       "ort": "linie_rechts",
+       "beispiel": true,
+       "rang": "neben"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Green.C",
+       "ort": {
+        "winkel": 140,
+        "anteil": 0.45
+       },
+       "text": "Green: hinein",
+       "boden": "teilen",
+       "r": 180,
+       "anzahl": {
+        "min": 4,
+        "max": 4
+       }
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Green.C",
+       "ort": {
+        "winkel": 90,
+        "anteil": 0.72
+       },
+       "text": "Kleiner Green",
+       "boden": "teilen",
+       "r": 60,
+       "anzahl": {
+        "min": 1,
+        "max": 1
+       }
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Port",
+       "ort": {
+        "winkel": 250,
+        "anteil": 0.42
+       },
+       "text": "Wirbel: meiden"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Port",
+       "ort": {
+        "winkel": 195,
+        "anteil": 0.33
+       }
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Port",
+       "ort": {
+        "winkel": 110,
+        "anteil": 0.33
+       }
+      },
+      {
+       "art": "boss",
+       "ort": "cairn"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_a"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Steh mit der Gruppe in der Rune und heil sie. Heil die Agony-Träger aus der Entfernung.",
+     "kurz": "Heil in der Rune, heil Agony-Träger aus der Ferne."
+    },
+    "agony": {
+     "satz": "Lauf mit dem Agony-Kreis auf eine andere Linie als die Gruppe. Steh allein, weit weg von Gruppe und anderen Kreisen. Geh bei Greens allein in den kleinen Green mit einer Kugel.",
+     "kurz": "Lauf auf eine freie Linie der Rune und steh allein.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "cairn"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_a",
+       "text": "Gruppe",
+       "begriff": "Gruppe bei Cairn"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Agony",
+       "ort": "linie_rechts",
+       "fuellung": "umriss",
+       "text": "Agony: raus",
+       "seite": "oben"
+      },
+      {
+       "art": "ziel",
+       "ort": "linie_unten",
+       "text": "frei"
+      },
+      {
+       "art": "ziel",
+       "ort": "linie_links",
+       "text": "frei"
+      },
+      {
+       "art": "du",
+       "ort": "linie_rechts"
+      }
+     ]
+    }
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "was": "Im CM kommt Countdown dazu: Nutz alle 10 Sekunden Celestial Dash.",
+     "szenen": {
+      "dps": {
+       "satz": "Steh mit der Gruppe auf eurer gewählten Linie der Rune. Nutz alle 10 Sekunden Celestial Dash.",
+       "kurz": "Bleib in der Rune, nutz alle 10 s Celestial Dash, geh in Greens.",
+       "objekte": [
+        {
+         "art": "strahl",
+         "mechanik": "Sweep",
+         "von": "cairn",
+         "nach": {
+          "winkel": 215,
+          "anteil": 1.0
+         },
+         "breite": 80,
+         "text": "Schwert dreht: ausweichen"
+        },
+        {
+         "art": "bogen",
+         "von": 215,
+         "nach": 335,
+         "anteil": 0.9,
+         "bewegung": "gegner"
+        },
+        {
+         "art": "bogen",
+         "von": 335,
+         "nach": 95,
+         "anteil": 0.9,
+         "bewegung": "gegner",
+         "rang": "neben"
+        },
+        {
+         "art": "bogen",
+         "von": 95,
+         "nach": 215,
+         "anteil": 0.9,
+         "bewegung": "gegner",
+         "rang": "neben"
+        },
+        {
+         "art": "kugel",
+         "mechanik": "KB",
+         "ort": {
+          "winkel": 330,
+          "anteil": 0.4
+         },
+         "nach": {
+          "winkel": 330,
+          "anteil": 0.8
+         },
+         "text": "Kristalle: in die Rune"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "Agony",
+         "ort": "linie_rechts",
+         "fuellung": "umriss",
+         "text": "Agony: raus",
+         "seite": "oben"
+        },
+        {
+         "art": "spieler",
+         "ort": "linie_rechts",
+         "beispiel": true,
+         "rang": "neben"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "Green.C",
+         "ort": {
+          "winkel": 140,
+          "anteil": 0.45
+         },
+         "text": "Green: hinein",
+         "boden": "teilen",
+         "r": 180,
+         "anzahl": {
+          "min": 4,
+          "max": 4
+         }
+        },
+        {
+         "art": "kreis",
+         "mechanik": "Green.C",
+         "ort": {
+          "winkel": 90,
+          "anteil": 0.72
+         },
+         "text": "Kleiner Green",
+         "boden": "teilen",
+         "r": 60,
+         "anzahl": {
+          "min": 1,
+          "max": 1
+         }
+        },
+        {
+         "art": "kreis",
+         "mechanik": "Port",
+         "ort": {
+          "winkel": 250,
+          "anteil": 0.42
+         },
+         "text": "Wirbel: meiden"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "Port",
+         "ort": {
+          "winkel": 195,
+          "anteil": 0.33
+         }
+        },
+        {
+         "art": "kreis",
+         "mechanik": "Port",
+         "ort": {
+          "winkel": 110,
+          "anteil": 0.33
+         }
+        },
+        {
+         "art": "boss",
+         "ort": "cairn_cm"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_a_cm"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Steh mit der Gruppe in der Rune und heil sie. Heil die Agony-Träger aus der Entfernung.",
+       "kurz": "Heil in der Rune, heil Agony-Träger aus der Ferne."
+      },
+      "agony": {
+       "satz": "Lauf mit dem Agony-Kreis auf eine andere Linie als die Gruppe. Steh allein, weit weg von Gruppe und anderen Kreisen. Geh bei Greens allein in den kleinen Green mit einer Kugel.",
+       "kurz": "Lauf auf eine freie Linie der Rune und steh allein.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "cairn_cm"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_a_cm",
+         "text": "Gruppe",
+         "begriff": "Gruppe bei Cairn"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "Agony",
+         "ort": "linie_rechts",
+         "fuellung": "umriss",
+         "text": "Agony: raus",
+         "seite": "oben"
+        },
+        {
+         "art": "ziel",
+         "ort": "linie_unten",
+         "text": "frei"
+        },
+        {
+         "art": "ziel",
+         "ort": "linie_links",
+         "text": "frei"
+        },
+        {
+         "art": "du",
+         "ort": "linie_rechts"
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "ende",
+   "titel": "Unter 25 %: Schwert und Wellen",
+   "hp": "25 bis 0 %",
+   "hp_bereich": [
+    25,
+    0
+   ],
+   "ei_phasen": [],
+   "mechaniken": [
+    "Donut",
+    "Agony",
+    "Agony 25",
+    "Agony 50",
+    "Agony 75",
+    "KB",
+    "Sweep"
+   ],
+   "was": "Nach dem Schwert kann Cairn jetzt drei Wellen nach außen schicken.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh dicht an Cairn, näher als die erste Welle. Dort stoßen dich die Wellen nicht weg.",
+     "kurz": "Steh dicht an Cairn, innen bleiben die Wellen harmlos.",
+     "objekte": [
+      {
+       "art": "ring",
+       "mechanik": "Donut",
+       "ort": "mitte",
+       "r": 700,
+       "r_innen": 400,
+       "text": "Welle: innen bleiben"
+      },
+      {
+       "art": "pfeil",
+       "von": {
+        "winkel": 60,
+        "anteil": 0.42
+       },
+       "nach": {
+        "winkel": 60,
+        "anteil": 0.8
+       },
+       "bewegung": "gegner"
+      },
+      {
+       "art": "boss",
+       "ort": "cairn"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_e"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib dicht an Cairn und heil nach jeder Welle. Heil Spieler, die eine Welle weggestoßen hat.",
+     "kurz": "Heil dicht an Cairn."
+    },
+    "agony": {
+     "satz": "Lauf nur so weit weg, dass niemand in deinem Kreis steht. Bleib dabei innerhalb der ersten Welle.",
+     "kurz": "Lauf knapp von der Gruppe weg, bleib innerhalb der ersten Welle.",
+     "objekte": [
+      {
+       "art": "ring",
+       "mechanik": "Donut",
+       "ort": "mitte",
+       "r": 700,
+       "r_innen": 400,
+       "text": "Welle: innen bleiben"
+      },
+      {
+       "art": "pfeil",
+       "von": {
+        "winkel": 60,
+        "anteil": 0.42
+       },
+       "nach": {
+        "winkel": 60,
+        "anteil": 0.8
+       },
+       "bewegung": "gegner"
+      },
+      {
+       "art": "boss",
+       "ort": "cairn"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_e",
+       "text": "Gruppe",
+       "begriff": "Gruppe bei Cairn"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Agony",
+       "ort": {
+        "winkel": 200,
+        "anteil": 0.24
+       },
+       "fuellung": "umriss",
+       "text": "Agony: raus",
+       "seite": "oben"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 200,
+        "anteil": 0.24
+       },
+       "beispiel": true
+      }
+     ]
+    }
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "was": "Im CM läuft Countdown weiter, nahe dem Rand stürzt du schnell ab.",
+     "szenen": {
+      "dps": {
+       "satz": "Steh dicht an Cairn, näher als die erste Welle. Dort stoßen dich die Wellen nicht weg.",
+       "kurz": "Steh dicht an Cairn, innen bleiben die Wellen harmlos.",
+       "objekte": [
+        {
+         "art": "ring",
+         "mechanik": "Donut",
+         "ort": "mitte",
+         "r": 700,
+         "r_innen": 400,
+         "text": "Welle: innen bleiben"
+        },
+        {
+         "art": "pfeil",
+         "von": {
+          "winkel": 60,
+          "anteil": 0.42
+         },
+         "nach": {
+          "winkel": 60,
+          "anteil": 0.8
+         },
+         "bewegung": "gegner"
+        },
+        {
+         "art": "boss",
+         "ort": "cairn_cm"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_e_cm"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Bleib dicht an Cairn und heil nach jeder Welle. Heil Spieler, die eine Welle weggestoßen hat.",
+       "kurz": "Heil dicht an Cairn."
+      },
+      "agony": {
+       "satz": "Lauf nur so weit weg, dass niemand in deinem Kreis steht. Bleib dabei innerhalb der ersten Welle.",
+       "kurz": "Lauf knapp von der Gruppe weg, bleib innerhalb der ersten Welle.",
+       "objekte": [
+        {
+         "art": "ring",
+         "mechanik": "Donut",
+         "ort": "mitte",
+         "r": 700,
+         "r_innen": 400,
+         "text": "Welle: innen bleiben"
+        },
+        {
+         "art": "pfeil",
+         "von": {
+          "winkel": 60,
+          "anteil": 0.42
+         },
+         "nach": {
+          "winkel": 60,
+          "anteil": 0.8
+         },
+         "bewegung": "gegner"
+        },
+        {
+         "art": "boss",
+         "ort": "cairn_cm"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_e_cm",
+         "text": "Gruppe",
+         "begriff": "Gruppe bei Cairn"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "Agony",
+         "ort": {
+          "winkel": 200,
+          "anteil": 0.24
+         },
+         "fuellung": "umriss",
+         "text": "Agony: raus",
+         "seite": "oben"
+        },
+        {
+         "art": "du",
+         "ort": {
+          "winkel": 200,
+          "anteil": 0.24
+         },
+         "beispiel": true
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ ],
+ "mechaniken": [
+  {
+   "id": "cairn",
+   "form": "boss",
+   "text": {
+    "name": "Cairn",
+    "was": "Cairn ist ein Kristallwesen mit Schwert. Er springt manchmal quer über die Plattform."
+   },
+   "art": "wissen",
+   "info": "Cairn steht in der Mitte und springt manchmal quer über die Plattform.",
+   "tun": "Bleib bei Cairn in der Rune."
+  },
+  {
+   "ei_name": "Green.C",
+   "form": "kreis",
+   "r": 120,
+   "farbe": "gruen",
+   "quelle": "Q4",
+   "anzahl": {
+    "min": 1
+   },
+   "zuweisung": "frei",
+   "art": "teilen",
+   "info": "Ohne Green fliegst du hoch und bekommst 25 Stacks.",
+   "tun": "Geh in einen Green, die Kugeln zeigen, wie viele hineinmüssen.",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Der Green füllt sich von innen, nach drei oder sechs Sekunden trifft er.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "erstes": 2500,
+    "laedt": 2900,
+    "lebt": 2900,
+    "quelle": "L3",
+    "beleg": "Replays: Der erste Green erscheint bei 2,5 s, die Greens nach Sprung und Schwert ebenso 0,4 s nach Cast-Beginn; sie zünden nach 3,3 s und sind 2,9 s zu sehen (Elite Insights: 3300 ms)."
+   }
+  },
+  {
+   "id": "green_4",
+   "form": "kreis",
+   "text": {
+    "name": "Großer Green",
+    "was": "Ein großer Green mit vier Kugeln."
+   },
+   "r": 180,
+   "farbe": "gruen",
+   "quelle": "Q4",
+   "anzahl": {
+    "min": 4
+   },
+   "zuweisung": "frei",
+   "art": "teilen",
+   "info": "Der große Green schützt erst, wenn mindestens vier darin stehen.",
+   "tun": "Geh mit der Gruppe hinein.",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Der Green füllt sich sechs Sekunden lang von innen, dann trifft er.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "erstes": 35900,
+    "laedt": 5900,
+    "lebt": 5900,
+    "quelle": "L3",
+    "beleg": "Eigene Logs: erster dieser Greens bei 35,3 bis 35,9 s nach Cast-Beginn plus 0,4 s (10 Logs). Replays: sie zünden 6,3 s nach Cast-Beginn und sind 5,9 s zu sehen."
+   }
+  },
+  {
+   "id": "green_2",
+   "form": "kreis",
+   "text": {
+    "name": "Mittlerer Green",
+    "was": "Ein mittlerer Green mit zwei Kugeln."
+   },
+   "r": 80,
+   "farbe": "gruen",
+   "quelle": "Q4",
+   "anzahl": {
+    "min": 2
+   },
+   "zuweisung": "frei",
+   "art": "teilen",
+   "info": "Der mittlere Green schützt erst ab zwei Spielern.",
+   "tun": "Geh zu zweit hinein.",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Der Green füllt sich sechs Sekunden lang von innen, dann trifft er.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "erstes": 35900,
+    "laedt": 5900,
+    "lebt": 5900,
+    "quelle": "L3",
+    "beleg": "Eigene Logs: erster dieser Greens bei 35,3 bis 35,9 s nach Cast-Beginn plus 0,4 s (10 Logs). Replays: sie zünden 6,3 s nach Cast-Beginn und sind 5,9 s zu sehen."
+   }
+  },
+  {
+   "id": "green_1",
+   "form": "kreis",
+   "text": {
+    "name": "Kleiner Green",
+    "was": "Ein kleiner Green mit einer Kugel."
+   },
+   "r": 60,
+   "farbe": "gruen",
+   "quelle": "Q4",
+   "anzahl": {
+    "min": 1
+   },
+   "zuweisung": "frei",
+   "art": "teilen",
+   "info": "Der kleine Green schützt schon einen Spieler.",
+   "tun": "Nimm ihn, wenn du einen Agony-Kreis trägst.",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Der Green füllt sich sechs Sekunden lang von innen, dann trifft er.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "erstes": 35900,
+    "laedt": 5900,
+    "lebt": 5900,
+    "quelle": "L3",
+    "beleg": "Eigene Logs: erster dieser Greens bei 35,3 bis 35,9 s nach Cast-Beginn plus 0,4 s (10 Logs). Replays: sie zünden 6,3 s nach Cast-Beginn und sind 5,9 s zu sehen."
+   }
+  },
+  {
+   "ei_name": "Stab.Green.C",
+   "form": "symbol",
+   "art": "sicher",
+   "info": "Mit Stability wirft dich der Angriff nicht hoch.",
+   "tun": "Geh trotzdem in einen Green, dort sinken deine Stacks."
+  },
+  {
+   "ei_name": "Port",
+   "form": "kreis",
+   "r": 90,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Der Wirbel versetzt dich nach drei Sekunden weit nach außen.",
+   "tun": "Tritt aus dem Wirbel oder weich ihm aus.",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Im kleinen orangen Kreis wächst drei Sekunden lang eine Füllung, dann versetzt er dich.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "erstes": 6300,
+    "takt": 4400,
+    "laedt": 3000,
+    "lebt": 3000,
+    "quelle": "L3",
+    "beleg": "11 Replays: erste Wirbel bei 6,2 bis 7,1 s, dann alle 4,4 s, jeder Kreis 3,0 s (384 Kreise). Eigene Logs: Getroffene landen 1000 von der Mitte (177 Fälle)."
+   }
+  },
+  {
+   "ei_name": "KB",
+   "form": "kugel",
+   "farbe": "lila",
+   "art": "sicher",
+   "info": "Cairns Kristalle stoßen jeden außerhalb der Rune weg.",
+   "tun": "Bleib in der Rune.",
+   "verhalten": {
+    "art": "bewegt",
+    "beleg": "Cairn schießt die Kristalle als Fächer von sich weg nach außen.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "erstes": 1700,
+    "takt": 4400,
+    "lebt": 2500,
+    "quelle": "L3",
+    "beleg": "11 Replays: erste Salve bei 1,7 s, dann alle 4,4 s; je 9 Kristalle, jeder fliegt 2,5 s (1023 Kristalle)."
+   }
+  },
+  {
+   "ei_name": "Refl.KB",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Zurückgeworfene Kristalle treffen deine Gruppe.",
+   "tun": "Reflektier die Kristalle nie."
+  },
+  {
+   "ei_name": "Agony",
+   "form": "kreis",
+   "r": 200,
+   "farbe": "rot",
+   "quelle": "Q4",
+   "art": "aufgabe",
+   "info": "Ab Sekunde 22 bekommt alle 20 Sekunden der Entfernteste Agony.",
+   "tun": "Lauf auf eine freie Linie der Rune und steh allein.",
+   "verhalten": {
+    "art": "folgt",
+    "beleg": "Der rote Kreis liegt als Umriss am Träger und läuft mit ihm mit.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "erstes": 22000,
+    "takt": 20000,
+    "lebt": 62000,
+    "quelle": "L3",
+    "beleg": "10 eigene Logs: erster Kreis bei 21,95 bis 22,0 s, dann alle 20,0 bis 21,1 s (68 Abstände), jeder 62 s lang."
+   }
+  },
+  {
+   "ei_name": "Agony 25",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Der Nächste am Träger verliert 25 % Leben.",
+   "tun": "Halt Abstand zu Spielern mit Agony-Kreis."
+  },
+  {
+   "ei_name": "Agony 50",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Der Zweitnächste am Träger verliert 50 % Leben.",
+   "tun": "Halt Abstand zu Spielern mit Agony-Kreis."
+  },
+  {
+   "ei_name": "Agony 75",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Der Drittnächste am Träger verliert 75 % Leben.",
+   "tun": "Halt Abstand zu Spielern mit Agony-Kreis."
+  },
+  {
+   "ei_name": "Sweep",
+   "form": "strahl",
+   "farbe": "lila",
+   "art": "ausweichen",
+   "info": "Cairns Schwert dreht sich gegen den Uhrzeigersinn und schleudert dich zurück.",
+   "tun": "Weich dem Schwert mit Ausweichrolle oder Celestial Dash aus.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Der Arm zeigt erst fest in eine Richtung und dreht sich dann einmal ganz gegen den Uhrzeigersinn um Cairn.",
+    "quelle": "Q4"
+   },
+   "breite": 80,
+   "zeit": {
+    "laedt": 1400,
+    "quelle": "L3",
+    "beleg": "Eigene Logs: Treffer auf der Linie bei 1,4 s, ab 2,3 s eine Runde in 1,1 s."
+   },
+   "quelle": "Q4"
+  },
+  {
+   "ei_name": "Leap",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Cairn springt fünfmal und stößt weg, wer in seiner Bahn steht.",
+   "tun": "Steh neben seiner Bahn und geh danach in den Green."
+  },
+  {
+   "ei_name": "Donut",
+   "form": "ring",
+   "farbe": "lila",
+   "quelle": "Q4",
+   "art": "sicher",
+   "info": "Unter 25 % schieben dich nach dem Schwert schwarze Wellen nach außen.",
+   "tun": "Steh dicht an Cairn, dort bleibst du verschont.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Jede Welle ist ein festes Band; es kommen drei nacheinander, jedes weiter außen.",
+    "quelle": "Q4"
+   }
+  }
+ ],
+ "geplant_gespielt": {
+  "geplant": "Celestial Dash löst fast alles. Geh in Greens, bleib in der Rune, trag Agony abseits der Gruppe.",
+  "quelle": "Q1",
+  "punkte": [
+   {
+    "thema": "Greens",
+    "heute": "Im Normalmodus überspringen Gruppen sie oft: Stability verhindert das Hochschleudern, die Stacks nehmen sie in Kauf.",
+    "quelle": "Q3",
+    "sicherheit": "wahrscheinlich"
+   },
+   {
+    "thema": "Aufstellung",
+    "heute": "Alle stehen dicht in der Rune, niemand weicht den Kristallen mehr aus.",
+    "quelle": "Q2",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Gruppe",
+    "heute": "Gruppen spielen ohne Tank, eher mit Zustandsschaden und einem zusätzlichen Heiler. Kämpfe in unseren Logs dauern im Median gut 2 Minuten.",
+    "quelle": "L1",
+    "sicherheit": "wahrscheinlich"
+   }
+  ]
+ },
+ "cheese": [
+  {
+   "titel": "Greens überspringen",
+   "text": "Alle haben Stability, wenn ein Green zündet. Niemand fliegt hoch, die Gruppe bleibt am Boss.",
+   "wer": "Stammgruppen und schnelle Gruppen, nur im Normalmodus",
+   "risiko": "Fehlt die Stability, fliegen Spieler hoch; die Stacks steigen schneller.",
+   "voraussetzungen": [
+    "Ein Support gibt Stability genau zum Zünden des Greens",
+    "Nur im Normalmodus"
+   ],
+   "ausloeser": "Ein Green erscheint und die Stability liegt auf der Gruppe.",
+   "abbruch": "Die Stability fehlt kurz vor dem Zünden.",
+   "rueckfall": "Geht sofort in den Green, wie sonst auch.",
+   "quelle": "Q3",
+   "modus": "normal"
+  }
+ ],
+ "videos": [
+  {
+   "titel": "[Guild Wars 2] SC Daily Cairn [0:52] cDD",
+   "kanal": "Evo",
+   "datum": "2026-05-17",
+   "url": "https://www.youtube.com/watch?v=VG6jiYWpnCw",
+   "art": "rekord",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  },
+  {
+   "titel": "[GW2] Cairn CM & MO CM | Celestial Troubadour",
+   "kanal": "Luthi",
+   "datum": "2026-05-25",
+   "url": "https://www.youtube.com/watch?v=6H2SjIhl5kU",
+   "art": "pov",
+   "modus": "cm",
+   "zeitmarke_s": 0
+  },
+  {
+   "titel": "Cairn the Indomitable [CM] (Power Alacrity Mechanist)",
+   "kanal": "PRiSMaTiKoR",
+   "datum": "2026-11-17",
+   "url": "https://www.youtube.com/watch?v=5s7t_CkgYyE",
+   "art": "pov",
+   "modus": "cm",
+   "zeitmarke_s": 0
+  }
+ ],
+ "unklar": [
+  {
+   "id": "green-orte",
+   "thema": "Wo Greens erscheinen",
+   "text": "Die Orte der Greens ab 75 % sind aus Replays gemessen. Für 100 bis 75 % ist nur der große Green am Stapelplatz belegt. Die alte Skizze zeigt die Greens geschätzt.",
+   "quellen": [
+    "L3",
+    "Q4"
+   ],
+   "bezug": [
+    "mechanik:Green.C"
+   ]
+  },
+  {
+   "id": "g_a570_agony-abstand",
+   "thema": "Wen der Agony-Kreis wie stark trifft",
+   "text": "Snow Crows nennt den Nächsten, Mittleren und Entferntesten, aber keinen Bezugspunkt. Hier steht der Abstand zum Träger. Das ist nicht belegt.",
+   "quellen": [
+    "Q3"
+   ],
+   "bezug": [
+    "mechanik:Agony 25",
+    "mechanik:Agony 50",
+    "mechanik:Agony 75"
+   ]
+  }
+ ],
+ "geklaert": [
+  {
+   "id": "g_stapelplatz",
+   "text": "Keine feste Himmelsrichtung: Die Gruppe wählt eine Linie, der Lead setzt Marker, die Agony-Träger nehmen die anderen Linien. Laut Raid-Lead (2026-12-14) nutzen Gruppen dafür Marker-Packs für Blish HUD. Oben rechts in der Skizze ist ein Beispiel aus euren Logs.",
+   "quellen": [
+    "L1",
+    "Q3"
+   ]
+  },
+  {
+   "id": "agony-start",
+   "text": "Der erste rote Kreis kommt 22 Sekunden nach Kampfbeginn, dann alle 20 Sekunden (eigene Logs: 21,95 bis 22,0 s in allen 10; Wiki 7:37 Restzeit, also 23 s, je nach Kampfbeginn der Auswertung). Die Snow-Crows-Angabe passt nicht dazu.",
+   "quellen": [
+    "L3",
+    "Q5",
+    "Q6"
+   ]
+  },
+  {
+   "id": "g_linien",
+   "text": "Agony-Träger stehen im Median 300 von der Mitte und 340 von der Gruppe, etwa eine Vierteldrehung um Cairn versetzt (70 Fälle in 10 eigenen Logs).",
+   "quellen": [
+    "L3",
+    "Q3",
+    "Q2"
+   ]
+  }
+ ],
+ "mechanik_liste": [
+  {
+   "id": "greens",
+   "name": "In Greens stehen",
+   "karten": [
+    "Green.C",
+    "green_4",
+    "green_2",
+    "green_1",
+    "Stab.Green.C"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": {
+      "variante": "gruppe"
+     },
+     "heiler": {
+      "variante": "gruppe"
+     },
+     "agony": {
+      "variante": "agony"
+     }
+    },
+    "schritte": [
+     "anfang",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 8500,
+    "ausschnitt": [
+     13560,
+     1080,
+     15230,
+     2750
+    ],
+    "zeitachse": {
+     "start": 63900
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "cairn"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "text": "Gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_b"
+       },
+       {
+        "t": 600,
+        "ort": "gruppe_b"
+       },
+       {
+        "t": 2400,
+        "ort": "green_p1_4_platz"
+       },
+       {
+        "t": 6300,
+        "ort": "green_p1_4_platz"
+       },
+       {
+        "t": 8300,
+        "ort": "gruppe_b"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "gruppe"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_b"
+       },
+       {
+        "t": 600,
+        "ort": "gruppe_b"
+       },
+       {
+        "t": 2400,
+        "ort": "green_p1_4"
+       },
+       {
+        "t": 6300,
+        "ort": "green_p1_4"
+       },
+       {
+        "t": 8300,
+        "ort": "gruppe_b"
+       }
+      ]
+     },
+     {
+      "id": "du_agony",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "agony"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "agony_platz"
+       },
+       {
+        "t": 600,
+        "ort": "agony_platz"
+       },
+       {
+        "t": 2700,
+        "ort": "green_p1_1a_platz"
+       },
+       {
+        "t": 6300,
+        "ort": "green_p1_1a_platz"
+       },
+       {
+        "t": 8400,
+        "ort": "agony_platz"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "green_gross",
+      "art": "kreis",
+      "mechanik": "green_4",
+      "ort": "green_p1_4",
+      "von": 400,
+      "legende": "Green"
+     },
+     {
+      "id": "green_mittel_a",
+      "art": "kreis",
+      "mechanik": "green_2",
+      "ort": "green_p1_2a",
+      "von": 400,
+      "legende": "Green"
+     },
+     {
+      "id": "green_mittel_b",
+      "art": "kreis",
+      "mechanik": "green_2",
+      "ort": "green_p1_2b",
+      "von": 400,
+      "legende": "Green"
+     },
+     {
+      "id": "green_klein_a",
+      "art": "kreis",
+      "mechanik": "green_1",
+      "ort": "green_p1_1a",
+      "von": 400,
+      "legende": "Green"
+     },
+     {
+      "id": "green_klein_b",
+      "art": "kreis",
+      "mechanik": "green_1",
+      "ort": "green_p1_1b",
+      "von": 400,
+      "legende": "Green"
+     },
+     {
+      "id": "agony_kreis",
+      "art": "kreis",
+      "mechanik": "Agony",
+      "an": "du_agony",
+      "von": 0,
+      "legende": "Agony",
+      "nur_in": [
+       "agony"
+      ],
+      "fuellung": "umriss"
+     },
+     {
+      "id": "ziel_gross",
+      "art": "ziel",
+      "ort": "green_p1_4",
+      "von": 0,
+      "bis": 6300,
+      "beispiel": true,
+      "nur_in": [
+       "gruppe"
+      ]
+     },
+     {
+      "id": "ziel_klein",
+      "art": "ziel",
+      "ort": "green_p1_1a_platz",
+      "von": 0,
+      "bis": 6300,
+      "beispiel": true,
+      "nur_in": [
+       "agony"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "gruppe_hin",
+      "t": 0,
+      "ansage": "Fünf Greens erscheinen",
+      "text": "Lauf mit der Gruppe in den großen Green mit vier Kugeln.",
+      "bild": 2000,
+      "nur_in": [
+       "gruppe"
+      ],
+      "befehl": "Lauf in den großen Green."
+     },
+     {
+      "id": "gruppe_drin",
+      "t": 2400,
+      "ansage": "Drin bleiben, bis er zündet",
+      "text": "Bleib im Green, bis er sich ganz gefüllt hat.",
+      "nur_in": [
+       "gruppe"
+      ],
+      "befehl": "Bleib drin, bis er voll ist."
+     },
+     {
+      "id": "gruppe_zurueck",
+      "t": 6300,
+      "ansage": "Zurück an Cairn",
+      "text": "Geh zurück an deinen Platz, der Green hat dir 25 Stacks genommen.",
+      "nur_in": [
+       "gruppe"
+      ],
+      "befehl": "Geh zurück an Cairn."
+     },
+     {
+      "id": "agony_hin",
+      "t": 0,
+      "ansage": "Fünf Greens erscheinen",
+      "text": "Lauf allein in einen kleinen Green mit einer Kugel.",
+      "bild": 2200,
+      "nur_in": [
+       "agony"
+      ],
+      "befehl": "Lauf allein in einen kleinen Green."
+     },
+     {
+      "id": "agony_drin",
+      "t": 2700,
+      "ansage": "Allein drin bleiben",
+      "text": "Bleib allein im Green, damit dein Kreis niemanden trifft.",
+      "nur_in": [
+       "agony"
+      ],
+      "befehl": "Bleib allein drin."
+     },
+     {
+      "id": "agony_zurueck",
+      "t": 6300,
+      "ansage": "Zurück auf deinen Platz",
+      "text": "Geh zurück an deinen Platz, weit weg von der Gruppe.",
+      "nur_in": [
+       "agony"
+      ],
+      "befehl": "Geh zurück auf deinen Platz."
+     }
+    ],
+    "varianten": [
+     {
+      "id": "gruppe",
+      "art": "wahl",
+      "name": "Mit der Gruppe"
+     },
+     {
+      "id": "agony",
+      "art": "wahl",
+      "name": "Mit Agony-Kreis"
+     }
+    ]
+   }
+  },
+  {
+   "id": "agony",
+   "name": "Agony rausbringen",
+   "karten": [
+    "Agony",
+    "Agony 25",
+    "Agony 50",
+    "Agony 75"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "agony": null
+    },
+    "schritte": [
+     "anfang",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 12000,
+    "ausschnitt": [
+     13760,
+     1500,
+     14960,
+     2700
+    ],
+    "zeitachse": {
+     "start": 21956,
+     "spruenge": [
+      {
+       "bei": 9000,
+       "ms": 53000
+      }
+     ]
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "cairn"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "text": "Gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "agony_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "raus"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "agony_start"
+       },
+       {
+        "t": 1500,
+        "ort": "agony_unterwegs"
+       },
+       {
+        "t": 3500,
+        "ort": "agony_platz"
+       },
+       {
+        "t": 9000,
+        "ort": "agony_platz"
+       },
+       {
+        "t": 11000,
+        "ort": "agony_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "du_bleibt",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "bleiben"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "agony_start"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "agony_raus",
+      "art": "kreis",
+      "mechanik": "Agony",
+      "an": "du",
+      "von": 0,
+      "legende": "Agony",
+      "nur_in": [
+       "raus"
+      ],
+      "fuellung": "umriss"
+     },
+     {
+      "id": "agony_bleibt",
+      "art": "kreis",
+      "mechanik": "Agony",
+      "an": "du_bleibt",
+      "von": 0,
+      "legende": "Agony",
+      "nur_in": [
+       "bleiben"
+      ],
+      "fuellung": "umriss"
+     },
+     {
+      "id": "ziel_platz",
+      "art": "ziel",
+      "ort": "agony_platz",
+      "von": 0,
+      "bis": 9000,
+      "beispiel": true,
+      "nur_in": [
+       "raus"
+      ]
+     },
+     {
+      "id": "ziel_gruppe",
+      "art": "ziel",
+      "ort": "agony_gruppe",
+      "von": 9000,
+      "nur_in": [
+       "raus"
+      ]
+     },
+     {
+      "id": "agony_treffer_1",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "Agony 25",
+      "an": "gruppe",
+      "von": 3000,
+      "beispiel": true,
+      "nur_in": [
+       "bleiben"
+      ]
+     },
+     {
+      "id": "agony_treffer_2",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "Agony 50",
+      "an": "gruppe",
+      "von": 3000,
+      "beispiel": true,
+      "nur_in": [
+       "bleiben"
+      ]
+     },
+     {
+      "id": "agony_treffer_3",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "Agony 75",
+      "an": "gruppe",
+      "von": 3000,
+      "beispiel": true,
+      "nur_in": [
+       "bleiben"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "raus",
+      "t": 0,
+      "ansage": "Agony: roter Kreis an dir",
+      "text": "Lauf allein von der Gruppe weg, aber bleib in der Rune.",
+      "bild": 3500,
+      "nur_in": [
+       "raus"
+      ],
+      "befehl": "Lauf allein auf deinen Platz in der Rune."
+     },
+     {
+      "id": "allein",
+      "t": 4000,
+      "ansage": "Allein stehen bleiben",
+      "text": "Bleib dort und lass dich aus der Ferne heilen.",
+      "nur_in": [
+       "raus"
+      ],
+      "befehl": "Bleib allein stehen."
+     },
+     {
+      "id": "weg",
+      "t": 9000,
+      "ansage": "Kreis weg",
+      "text": "Geh zurück zur Gruppe, sobald der Kreis nach einer Minute verschwindet.",
+      "nur_in": [
+       "raus"
+      ],
+      "befehl": "Geh zurück zur Gruppe."
+     },
+     {
+      "id": "im_stack",
+      "t": 0,
+      "ansage": "Roter Kreis in der Gruppe",
+      "text": "Bleib mit dem Kreis nie in der Gruppe stehen.",
+      "bild": 2000,
+      "nur_in": [
+       "bleiben"
+      ],
+      "befehl": "Lauf aus der Gruppe heraus."
+     },
+     {
+      "id": "schaden",
+      "t": 3000,
+      "ansage": "Drei Spieler verlieren Leben",
+      "text": "Merk dir: Die drei Nächsten verlieren 25, 50 und 75 % Leben.",
+      "nur_in": [
+       "bleiben"
+      ],
+      "befehl": "Lauf mit dem Kreis allein weg."
+     }
+    ],
+    "varianten": [
+     {
+      "id": "raus",
+      "art": "richtig",
+      "name": "Allein raus"
+     },
+     {
+      "id": "bleiben",
+      "art": "falsch",
+      "name": "In der Gruppe"
+     }
+    ]
+   }
+  },
+  {
+   "id": "kristalle",
+   "name": "In der Rune bleiben",
+   "karten": [
+    "KB",
+    "Refl.KB"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "agony": null
+    },
+    "schritte": [
+     "anfang",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 2100,
+    "zeitachse": {
+     "start": 22384
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "cairn"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "text": "Gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kristall_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "rune"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kristall_du"
+       }
+      ]
+     },
+     {
+      "id": "du_aussen",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "aussen"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kristall_falsch"
+       },
+       {
+        "t": 690,
+        "ort": "kristall_falsch"
+       },
+       {
+        "t": 1190,
+        "ort": "kristall_falsch_nachher",
+        "art": "stoss"
+       }
+      ]
+     },
+     {
+      "id": "kristall_1",
+      "art": "objekt",
+      "symbol": "kugel",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 437,
+        "ort": "kristall_1_start"
+       },
+       {
+        "t": 1675,
+        "ort": "kristall_1_ende"
+       }
+      ],
+      "bis": 1675,
+      "legende": "Kristall",
+      "flugbahn": true, "farbe": "lila"
+     },
+     {
+      "id": "kristall_2",
+      "art": "objekt",
+      "symbol": "kugel",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 481,
+        "ort": "kristall_2_start"
+       },
+       {
+        "t": 1719,
+        "ort": "kristall_2_ende"
+       }
+      ],
+      "bis": 1719,
+      "legende": "Kristall",
+      "flugbahn": true, "farbe": "lila"
+     },
+     {
+      "id": "kristall_3",
+      "art": "objekt",
+      "symbol": "kugel",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 523,
+        "ort": "kristall_3_start"
+       },
+       {
+        "t": 1761,
+        "ort": "kristall_3_ende"
+       }
+      ],
+      "bis": 1761,
+      "legende": "Kristall",
+      "flugbahn": true, "farbe": "lila"
+     },
+     {
+      "id": "kristall_4",
+      "art": "objekt",
+      "symbol": "kugel",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 567,
+        "ort": "kristall_4_start"
+       },
+       {
+        "t": 1805,
+        "ort": "kristall_4_ende"
+       }
+      ],
+      "bis": 1805,
+      "legende": "Kristall",
+      "flugbahn": true, "farbe": "lila"
+     },
+     {
+      "id": "kristall_5",
+      "art": "objekt",
+      "symbol": "kugel",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 607,
+        "ort": "kristall_5_start"
+       },
+       {
+        "t": 1845,
+        "ort": "kristall_5_ende"
+       }
+      ],
+      "bis": 1845,
+      "legende": "Kristall",
+      "flugbahn": true, "farbe": "lila"
+     },
+     {
+      "id": "kristall_6",
+      "art": "objekt",
+      "symbol": "kugel",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 609,
+        "ort": "kristall_6_start"
+       },
+       {
+        "t": 1847,
+        "ort": "kristall_6_ende"
+       }
+      ],
+      "bis": 1847,
+      "legende": "Kristall",
+      "flugbahn": true, "farbe": "lila"
+     },
+     {
+      "id": "kristall_7",
+      "art": "objekt",
+      "symbol": "kugel",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 651,
+        "ort": "kristall_7_start"
+       },
+       {
+        "t": 1889,
+        "ort": "kristall_7_ende"
+       }
+      ],
+      "bis": 1889,
+      "legende": "Kristall",
+      "flugbahn": true, "farbe": "lila"
+     },
+     {
+      "id": "kristall_8",
+      "art": "objekt",
+      "symbol": "kugel",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 691,
+        "ort": "kristall_8_start"
+       },
+       {
+        "t": 1929,
+        "ort": "kristall_8_ende"
+       }
+      ],
+      "bis": 1929,
+      "legende": "Kristall",
+      "flugbahn": true, "farbe": "lila"
+     },
+     {
+      "id": "kristall_9",
+      "art": "objekt",
+      "symbol": "kugel",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 733,
+        "ort": "kristall_9_start"
+       },
+       {
+        "t": 1971,
+        "ort": "kristall_9_ende"
+       }
+      ],
+      "bis": 1971,
+      "legende": "Kristall",
+      "flugbahn": true, "farbe": "lila"
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "kristall_flaeche_1",
+      "art": "kreis",
+      "mechanik": "KB",
+      "an": "kristall_1",
+      "von": 437,
+      "bis": 1675,
+      "r": 100,
+      "legende": "Kristall",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kristall mit r 100 wie bei Elite Insights. Gezeigt vom Rand der Rune bis zum Plattformrand. Näher an Cairn trifft fast nichts."
+      }
+     },
+     {
+      "id": "kristall_flaeche_2",
+      "art": "kreis",
+      "mechanik": "KB",
+      "an": "kristall_2",
+      "von": 481,
+      "bis": 1719,
+      "r": 100,
+      "legende": "Kristall",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kristall mit r 100 wie bei Elite Insights. Gezeigt vom Rand der Rune bis zum Plattformrand. Näher an Cairn trifft fast nichts."
+      }
+     },
+     {
+      "id": "kristall_flaeche_3",
+      "art": "kreis",
+      "mechanik": "KB",
+      "an": "kristall_3",
+      "von": 523,
+      "bis": 1761,
+      "r": 100,
+      "legende": "Kristall",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kristall mit r 100 wie bei Elite Insights. Gezeigt vom Rand der Rune bis zum Plattformrand. Näher an Cairn trifft fast nichts."
+      }
+     },
+     {
+      "id": "kristall_flaeche_4",
+      "art": "kreis",
+      "mechanik": "KB",
+      "an": "kristall_4",
+      "von": 567,
+      "bis": 1805,
+      "r": 100,
+      "legende": "Kristall",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kristall mit r 100 wie bei Elite Insights. Gezeigt vom Rand der Rune bis zum Plattformrand. Näher an Cairn trifft fast nichts."
+      }
+     },
+     {
+      "id": "kristall_flaeche_5",
+      "art": "kreis",
+      "mechanik": "KB",
+      "an": "kristall_5",
+      "von": 607,
+      "bis": 1845,
+      "r": 100,
+      "legende": "Kristall",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kristall mit r 100 wie bei Elite Insights. Gezeigt vom Rand der Rune bis zum Plattformrand. Näher an Cairn trifft fast nichts."
+      }
+     },
+     {
+      "id": "kristall_flaeche_6",
+      "art": "kreis",
+      "mechanik": "KB",
+      "an": "kristall_6",
+      "von": 609,
+      "bis": 1847,
+      "r": 100,
+      "legende": "Kristall",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kristall mit r 100 wie bei Elite Insights. Gezeigt vom Rand der Rune bis zum Plattformrand. Näher an Cairn trifft fast nichts."
+      }
+     },
+     {
+      "id": "kristall_flaeche_7",
+      "art": "kreis",
+      "mechanik": "KB",
+      "an": "kristall_7",
+      "von": 651,
+      "bis": 1889,
+      "r": 100,
+      "legende": "Kristall",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kristall mit r 100 wie bei Elite Insights. Gezeigt vom Rand der Rune bis zum Plattformrand. Näher an Cairn trifft fast nichts."
+      }
+     },
+     {
+      "id": "kristall_flaeche_8",
+      "art": "kreis",
+      "mechanik": "KB",
+      "an": "kristall_8",
+      "von": 691,
+      "bis": 1929,
+      "r": 100,
+      "legende": "Kristall",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kristall mit r 100 wie bei Elite Insights. Gezeigt vom Rand der Rune bis zum Plattformrand. Näher an Cairn trifft fast nichts."
+      }
+     },
+     {
+      "id": "kristall_flaeche_9",
+      "art": "kreis",
+      "mechanik": "KB",
+      "an": "kristall_9",
+      "von": 733,
+      "bis": 1971,
+      "r": 100,
+      "legende": "Kristall",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kristall mit r 100 wie bei Elite Insights. Gezeigt vom Rand der Rune bis zum Plattformrand. Näher an Cairn trifft fast nichts."
+      }
+     },
+     {
+      "id": "kristall_treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "KB",
+      "an": "du_aussen",
+      "von": 690,
+      "beispiel": true,
+      "nur_in": [
+       "aussen"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "rune",
+      "t": 0,
+      "ansage": "Kristalle fliegen los",
+      "text": "Bleib dicht an Cairn, dort fliegen die Kristalle über dich.",
+      "bild": 1000,
+      "nur_in": [
+       "rune"
+      ],
+      "befehl": "Bleib dicht an Cairn."
+     },
+     {
+      "id": "aussen",
+      "t": 0,
+      "ansage": "Außerhalb der Rune",
+      "text": "Merk dir: Dort trifft dich fast jede Salve und stößt dich weg.",
+      "bild": 1400,
+      "nur_in": [
+       "aussen"
+      ],
+      "befehl": "Geh zurück in die Rune."
+     }
+    ],
+    "varianten": [
+     {
+      "id": "rune",
+      "art": "richtig",
+      "name": "In der Rune"
+     },
+     {
+      "id": "aussen",
+      "art": "falsch",
+      "name": "Außerhalb"
+     }
+    ]
+   }
+  },
+  {
+   "id": "wirbel",
+   "name": "Aus Wirbeln treten",
+   "karten": [
+    "Port"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "agony": null
+    },
+    "schritte": [
+     "anfang",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 6000,
+    "ausschnitt": [
+     13250,
+     1400,
+     14750,
+     2900
+    ],
+    "zeitachse": {
+     "start": 24064
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "cairn"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "daneben"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wirbel_du"
+       },
+       {
+        "t": 800,
+        "ort": "wirbel_frei"
+       },
+       {
+        "t": 3000,
+        "ort": "wirbel_frei"
+       },
+       {
+        "t": 4500,
+        "ort": "wirbel_du"
+       }
+      ]
+     },
+     {
+      "id": "du_bleibt",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "stehen"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wirbel_du"
+       },
+       {
+        "t": 3000,
+        "ort": "wirbel_ziel",
+        "art": "sprung"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "wirbel_1",
+      "art": "kreis",
+      "mechanik": "Port",
+      "ort": "wirbel_1",
+      "von": 0,
+      "legende": "Wirbel",
+      "effekt": "portal"
+     },
+     {
+      "id": "wirbel_2",
+      "art": "kreis",
+      "mechanik": "Port",
+      "ort": "wirbel_2",
+      "von": 0,
+      "legende": "Wirbel",
+      "effekt": "portal"
+     },
+     {
+      "id": "wirbel_3",
+      "art": "kreis",
+      "mechanik": "Port",
+      "ort": "wirbel_3",
+      "von": 0,
+      "legende": "Wirbel",
+      "effekt": "portal"
+     },
+     {
+      "id": "wirbel_versetzt",
+      "art": "pfeil",
+      "bewegung": "teleport",
+      "mechanik": "Port",
+      "ort": "wirbel_du",
+      "nach": "wirbel_ziel",
+      "von": 3000,
+      "nur_in": [
+       "stehen"
+      ]
+     },
+     {
+      "id": "wirbel_tor",
+      "art": "marke",
+      "symbol": "teleport",
+      "legende": "Versetzt",
+      "mechanik": "Port",
+      "an": "du_bleibt",
+      "von": 3000,
+      "beispiel": true,
+      "nur_in": [
+       "stehen"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "daneben",
+      "t": 0,
+      "ansage": "Wirbel unter dir",
+      "text": "Tritt sofort aus dem Wirbel, dem orangen Kreis.",
+      "bild": 1500,
+      "nur_in": [
+       "daneben"
+      ],
+      "befehl": "Tritt aus dem Wirbel."
+     },
+     {
+      "id": "zurueck",
+      "t": 3000,
+      "ansage": "Wirbel weg",
+      "text": "Geh zurück an deinen Platz bei Cairn.",
+      "nur_in": [
+       "daneben"
+      ],
+      "befehl": "Geh zurück zu Cairn."
+     },
+     {
+      "id": "stehen",
+      "t": 0,
+      "ansage": "Wirbel unter dir",
+      "text": "Bleib nie im Wirbel stehen.",
+      "bild": 2500,
+      "nur_in": [
+       "stehen"
+      ],
+      "befehl": "Tritt sofort aus dem Wirbel."
+     },
+     {
+      "id": "versetzt",
+      "t": 3000,
+      "ansage": "Weit nach außen versetzt",
+      "text": "Merk dir: Am Rand kann dich ein Stoß hinunterwerfen.",
+      "nur_in": [
+       "stehen"
+      ],
+      "befehl": "Lauf sofort zurück zu Cairn."
+     }
+    ],
+    "varianten": [
+     {
+      "id": "daneben",
+      "art": "richtig",
+      "name": "Daneben treten"
+     },
+     {
+      "id": "stehen",
+      "art": "falsch",
+      "name": "Stehen bleiben"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sprung",
+   "name": "Cairns Sprüngen ausweichen",
+   "karten": [
+    "Leap"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "agony": null
+    },
+    "schritte": [
+     "anfang",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 11500,
+    "zeitachse": {
+     "start": 109958
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "cairn"
+       },
+       {
+        "t": 1100,
+        "ort": "sprung_c1",
+        "art": "flug"
+       },
+       {
+        "t": 1480,
+        "ort": "sprung_c1"
+       },
+       {
+        "t": 2580,
+        "ort": "sprung_c2",
+        "art": "flug"
+       },
+       {
+        "t": 2960,
+        "ort": "sprung_c2"
+       },
+       {
+        "t": 4060,
+        "ort": "sprung_c3",
+        "art": "flug"
+       },
+       {
+        "t": 4440,
+        "ort": "sprung_c3"
+       },
+       {
+        "t": 5540,
+        "ort": "sprung_c4",
+        "art": "flug"
+       },
+       {
+        "t": 5920,
+        "ort": "sprung_c4"
+       },
+       {
+        "t": 7020,
+        "ort": "cairn",
+        "art": "flug"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "text": "Gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sprung_gruppe"
+       },
+       {
+        "t": 7800,
+        "ort": "sprung_gruppe"
+       },
+       {
+        "t": 9800,
+        "ort": "green_sprung_c"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sprung_du"
+       },
+       {
+        "t": 7700,
+        "ort": "sprung_du"
+       },
+       {
+        "t": 9800,
+        "ort": "green_sprung_c"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "green_danach",
+      "art": "kreis",
+      "mechanik": "Green.C",
+      "ort": "green_sprung_c",
+      "von": 7800,
+      "legende": "Green",
+      "anzahl": "keine"
+     },
+     {
+      "id": "ziel_green",
+      "art": "ziel",
+      "ort": "green_sprung_c",
+      "von": 7020
+     }
+    ],
+    "schritte": [
+     {
+      "id": "springt",
+      "t": 0,
+      "ansage": "Cairn springt fünfmal",
+      "text": "Bleib neben Cairn, aber nicht in der Bahn zum ersten Ziel.",
+      "bild": 1300,
+      "befehl": "Bleib neben Cairn stehen."
+     },
+     {
+      "id": "abwarten",
+      "t": 2960,
+      "ansage": "Sprünge abwarten",
+      "text": "Bleib stehen, bis Cairn wieder in der Mitte landet.",
+      "befehl": "Warte, bis Cairn zurück ist."
+     },
+     {
+      "id": "green",
+      "t": 7020,
+      "ansage": "Green am ersten Ziel",
+      "text": "Lauf mit der Gruppe in den Green, wo Cairn zuerst gelandet ist.",
+      "befehl": "Lauf in den Green."
+     },
+     {
+      "id": "drin",
+      "t": 9800,
+      "ansage": "Drin bleiben, bis er zündet",
+      "text": "Bleib im Green, bis er sich ganz gefüllt hat.",
+      "befehl": "Bleib drin, bis er voll ist."
+     }
+    ],
+    "ausschnitt": [
+     13288,
+     830,
+     15288,
+     2830
+    ]
+   }
+  },
+  {
+   "id": "schwert",
+   "name": "Dem Schwert ausweichen",
+   "karten": [
+    "Sweep"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "agony": null
+    },
+    "schritte": [
+     "anfang",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 5300,
+    "zeitachse": {
+     "start": 156672
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "blick": 90,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "cairn"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "text": "Gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "schwert_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "ausweichen"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "schwert_du"
+       }
+      ],
+      "anzeige": [
+       {
+        "art": "ausweichen",
+        "von": 2900,
+        "bis": 3600,
+        "legende": "Ausweichrolle"
+       }
+      ]
+     },
+     {
+      "id": "du_steht",
+      "art": "du",
+      "text": "Du",
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "stehen"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "schwert_du"
+       },
+       {
+        "t": 3300,
+        "ort": "schwert_du"
+       },
+       {
+        "t": 4500,
+        "ort": "schwert_du_nachher",
+        "art": "stoss"
+       }
+      ],
+      "beispiel": true
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "schwert_linie",
+      "art": "strahl",
+      "mechanik": "Sweep",
+      "ort": "cairn",
+      "nach": "schwert_ende",
+      "von": 0,
+      "bis": 1500,
+      "legende": "Schwert",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Eigene Logs: Die Linie trifft bei 1,4 s, wie bei Elite Insights."
+      }
+     },
+     {
+      "id": "schwert_dreht",
+      "art": "strahl",
+      "mechanik": "Sweep",
+      "ort": "cairn",
+      "nach": "schwert_ende",
+      "von": 2300,
+      "bis": 3400,
+      "dreht": 327,
+      "legende": "Schwert",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Treffer in eigenen Logs: ab 2,3 s eine Runde in 1,1 s. Sie dreht gegen den Uhrzeigersinn."
+      }
+     },
+     {
+      "id": "schwert_treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "Sweep",
+      "an": "du_steht",
+      "von": 3123,
+      "beispiel": true,
+      "nur_in": [
+       "stehen"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "zeigt",
+      "t": 0,
+      "ansage": "Schwert zeigt nach oben",
+      "text": "Stell dich nicht auf den Streifen, er zeigt je Phase anders.",
+      "bild": 1000,
+      "befehl": "Geh vom Streifen des Schwerts weg."
+     },
+     {
+      "id": "dreht",
+      "t": 2300,
+      "ansage": "Schwert dreht sich",
+      "text": "Weich mit einer Ausweichrolle aus, wenn das Schwert kommt.",
+      "bild": 3120,
+      "nur_in": [
+       "ausweichen"
+      ],
+      "befehl": "Weich mit einer Ausweichrolle aus."
+     },
+     {
+      "id": "vorbei",
+      "t": 3800,
+      "ansage": "Schwert vorbei",
+      "text": "Bleib an deinem Platz, gleich kommen Greens.",
+      "nur_in": [
+       "ausweichen"
+      ],
+      "befehl": "Bleib an deinem Platz."
+     },
+     {
+      "id": "getroffen",
+      "t": 2300,
+      "ansage": "Keine Ausweichrolle",
+      "text": "Merk dir: Das Schwert trifft dich und wirft dich weg.",
+      "bild": 3150,
+      "nur_in": [
+       "stehen"
+      ],
+      "befehl": "Weich mit einer Ausweichrolle aus."
+     }
+    ],
+    "varianten": [
+     {
+      "id": "ausweichen",
+      "art": "richtig",
+      "name": "Ausweichen"
+     },
+     {
+      "id": "stehen",
+      "art": "falsch",
+      "name": "Stehen bleiben"
+     }
+    ]
+   }
+  },
+  {
+   "id": "welle",
+   "name": "Bei Wellen nah an Cairn",
+   "karten": [
+    "Donut"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "agony": null
+    },
+    "schritte": [
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 6200,
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "cairn"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "text": "Gruppe",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_e"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "nah"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "schwert_du"
+       }
+      ]
+     },
+     {
+      "id": "du_weit",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "weit"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kristall_falsch"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "welle_1",
+      "art": "ring",
+      "mechanik": "Donut",
+      "an": "boss",
+      "von": 1700,
+      "bis": 2300,
+      "r": 700,
+      "r_innen": 400,
+      "legende": "Welle",
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Ring 400 bis 700, 1,2 bis 1,8 s nach Cast-Beginn."
+      },
+      "farbe": "schwarz"
+     },
+     {
+      "id": "welle_2",
+      "art": "ring",
+      "mechanik": "Donut",
+      "an": "boss",
+      "von": 2900,
+      "bis": 3500,
+      "r": 1000,
+      "r_innen": 700,
+      "legende": "Welle",
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Ring 700 bis 1000, 2,4 bis 3,0 s nach Cast-Beginn."
+      },
+      "farbe": "schwarz"
+     },
+     {
+      "id": "welle_3",
+      "art": "ring",
+      "mechanik": "Donut",
+      "an": "boss",
+      "von": 4700,
+      "bis": 5300,
+      "r": 1300,
+      "r_innen": 1000,
+      "legende": "Welle",
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Ring 1000 bis 1300, 4,2 bis 4,8 s nach Cast-Beginn."
+      },
+      "farbe": "schwarz"
+     },
+     {
+      "id": "welle_treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "Donut",
+      "an": "du_weit",
+      "von": 1700,
+      "beispiel": true,
+      "nur_in": [
+       "weit"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "kommt",
+      "t": 0,
+      "ansage": "Wellen nach dem Schwert",
+      "text": "Bleib dicht an Cairn, die Wellen kommen erst unter 25 %.",
+      "bild": 1000,
+      "befehl": "Bleib dicht an Cairn."
+     },
+     {
+      "id": "erste",
+      "t": 1700,
+      "ansage": "Erste Welle",
+      "text": "Bleib innen, die Welle trifft nur weiter außen.",
+      "bild": 2000,
+      "nur_in": [
+       "nah"
+      ],
+      "befehl": "Bleib innen stehen."
+     },
+     {
+      "id": "zweite",
+      "t": 3200,
+      "ansage": "Zweite Welle",
+      "text": "Bleib stehen, die nächste Welle ist noch breiter.",
+      "bild": 3300,
+      "nur_in": [
+       "nah"
+      ],
+      "befehl": "Bleib innen stehen."
+     },
+     {
+      "id": "dritte",
+      "t": 4700,
+      "ansage": "Dritte Welle",
+      "text": "Bleib stehen, bis auch die dritte Welle durch ist.",
+      "bild": 5000,
+      "nur_in": [
+       "nah"
+      ],
+      "befehl": "Bleib innen, bis alle durch sind."
+     },
+     {
+      "id": "weit_erste",
+      "t": 1700,
+      "ansage": "Erste Welle trifft",
+      "text": "Merk dir: Weit weg von Cairn trifft dich jede Welle.",
+      "bild": 2000,
+      "nur_in": [
+       "weit"
+      ],
+      "befehl": "Geh dicht an Cairn heran."
+     }
+    ],
+    "varianten": [
+     {
+      "id": "nah",
+      "art": "richtig",
+      "name": "Dicht an Cairn"
+     },
+     {
+      "id": "weit",
+      "art": "falsch",
+      "name": "Weit weg"
+     }
+    ],
+    "ausschnitt": [
+     12981,
+     642,
+     15725,
+     3386
+    ]
+   }
+  }
+ ],
+ "ohne_szene": []
+}

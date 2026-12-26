@@ -1,0 +1,266 @@
+{
+ "id": "engineer-mechanist-rifle",
+ "klasse": "Engineer",
+ "spezialisierung": "Mechanist",
+ "anzeige_name": "Rifle Mechanist",
+ "rolle": "power_dps",
+ "nur_bosse": [],
+ "einsteiger": false,
+ "empfohlen": false,
+ "schwierigkeit": 1,
+ "leicht": "wenig_tasten",
+ "chatcode": "[&DQMGNyYfRh8NGwAAEBsAABobAAAOGwAACRsAAAAAAAAAAAAAAAAAAAAAAAABVQAA]",
+ "build": {
+  "spez": [
+   {
+    "id": 6,
+    "wahl": [
+     3,
+     1,
+     3
+    ],
+    "traits": [
+     1882,
+     482,
+     1947
+    ]
+   },
+   {
+    "id": 38,
+    "wahl": [
+     3,
+     3,
+     1
+    ],
+    "traits": [
+     1914,
+     1923,
+     510
+    ]
+   },
+   {
+    "id": 70,
+    "wahl": [
+     3,
+     3,
+     1
+    ],
+    "traits": [
+     2279,
+     2294,
+     2292
+    ]
+   }
+  ],
+  "heal": 63049,
+  "utilities": [
+   63111,
+   63253,
+   63113
+  ],
+  "elite": 63095,
+  "legenden": [],
+  "tiere": [],
+  "waffen": [
+   {
+    "satz": 1,
+    "haupt": "Rifle",
+    "neben": null
+   }
+  ]
+ },
+ "pflicht": {
+  "traits": [],
+  "skills": [],
+  "waffen": []
+ },
+ "alternativen": {},
+ "ausruestung": {
+  "werte": [
+   {
+    "plaetze": [
+     "Helm",
+     "Shoulders",
+     "Coat",
+     "Gloves",
+     "Leggings",
+     "Boots",
+     "Backpack",
+     "Amulet",
+     "Accessory1",
+     "Accessory2",
+     "Ring1",
+     "Ring2",
+     "WeaponA1",
+     "WeaponA2",
+     "WeaponB1",
+     "WeaponB2"
+    ],
+    "erlaubt": [
+     1077
+    ]
+   }
+  ],
+  "rune": [
+   74978
+  ],
+  "sigille": [
+   {
+    "satz": 1,
+    "erlaubt": [
+     24615,
+     24554
+    ]
+   }
+  ],
+  "relikt": [
+   104241
+  ],
+  "infusionen": [
+   39620
+  ],
+  "essen": [
+   41569
+  ],
+  "verbrauch": [
+   77569
+  ]
+ },
+ "anzeige": {
+  "item:104241": {
+   "name": "Relikt des Adlers",
+   "icon": "https://render.guildwars2.com/file/DFF4EB43AD0803F60D105658052321A0BE1AF02C/3592832.png"
+  },
+  "item:24554": {
+   "name": "Überlegenes Sigill der Luft",
+   "icon": "https://render.guildwars2.com/file/C337CC61DF2F5EE44B7D053EFF33059111024444/220676.png"
+  },
+  "item:24615": {
+   "name": "Überlegenes Sigill der Heftigkeit",
+   "icon": "https://render.guildwars2.com/file/D7420E430D002E07382035EF0D0F77370C4EE6B8/220662.png"
+  },
+  "item:39620": {
+   "name": "Mächtige +5 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/1B18A669E1900107755B12ABAA7DD2071E974C53/511835.png"
+  },
+  "item:41569": {
+   "name": "Schüssel mit süßer scharfer Butternusskürbissuppe",
+   "icon": "https://render.guildwars2.com/file/FD0A2497B8C711A73AE9A6020118A895091E68E5/561719.png"
+  },
+  "item:74978": {
+   "name": "Überlegene Rune des Drachenjägers",
+   "icon": "https://render.guildwars2.com/file/E698E699D9A75AC90CA47A3FBA0259216C29041D/1201528.png"
+  },
+  "item:77569": {
+   "name": "Kuchenform mit Früchtekuchen",
+   "icon": "https://render.guildwars2.com/file/0740D7B130A25DC9A1910F4A02B892F53E6B1EDB/1322539.png"
+  },
+  "skill:63049": {
+   "name": "Gleichrichter-Siegel",
+   "icon": "https://render.guildwars2.com/file/C1060E52F505962C04A32B0267CA0C75475D1105/2503669.png"
+  },
+  "skill:63095": {
+   "name": "Übertaktungs-Siegel",
+   "icon": "https://render.guildwars2.com/file/A82F0980D5ED24F305FA57F3A929C1E90D26327F/2503668.png"
+  },
+  "skill:63111": {
+   "name": "Verschiebungs-Siegel",
+   "icon": "https://render.guildwars2.com/file/EB1BBD04D00E70E40117034CE91F5DC2A9E3C334/2503689.png"
+  },
+  "skill:63113": {
+   "name": "Supraleitendes Siegel",
+   "icon": "https://render.guildwars2.com/file/99C42595B3D1FA7C96C3703B66F241792F08B107/2503691.png"
+  },
+  "skill:63253": {
+   "name": "Wucht-Siegel",
+   "icon": "https://render.guildwars2.com/file/C540CA603AE4BDE57698082CE62396075699DD63/2503690.png"
+  },
+  "spez:38": {
+   "name": "Schusswaffen",
+   "icon": "https://render.guildwars2.com/file/67A2C92B59BC94EDD3D857C2DD18E1A02A631F98/1011990.png"
+  },
+  "spez:6": {
+   "name": "Sprengstoff",
+   "icon": "https://render.guildwars2.com/file/7DCC0CC4CE0E550C36F37F65469FF3103E2F2DA5/1011989.png"
+  },
+  "spez:70": {
+   "name": "Mech-Lenker",
+   "icon": "https://render.guildwars2.com/file/F86CDF34404C0B5A01CD0CBB9D7D0DC1D8CC48CF/2503608.png"
+  },
+  "trait:1882": {
+   "name": "Glaskanone",
+   "icon": "https://render.guildwars2.com/file/63B2BD4FCDA047EA740E5DEA0EBF593308320713/1012344.png"
+  },
+  "trait:1914": {
+   "name": "Starkes Kaliber",
+   "icon": "https://render.guildwars2.com/file/BA01D09FE6ADFCF4BCC0B7BF061FC8A506BE4C4E/1012356.png"
+  },
+  "trait:1923": {
+   "name": "Ohne Zielfernrohr",
+   "icon": "https://render.guildwars2.com/file/BDE5F642B025FACD7B44D9599822CBF80DA6F257/1012359.png"
+  },
+  "trait:1947": {
+   "name": "Großer Knaller",
+   "icon": "https://render.guildwars2.com/file/0122FE72473C12BA0661EABA18F5B83022066EDB/2261506.png"
+  },
+  "trait:2279": {
+   "name": "Mech-Arme: Jade-Kanonen",
+   "icon": "https://render.guildwars2.com/file/73600241FA662501C5D617719A7B4792F30B2846/2503622.png"
+  },
+  "trait:2292": {
+   "name": "Mech-Kern: Jade-Dynamo",
+   "icon": "https://render.guildwars2.com/file/521FEBAE995F2BFB38F9EF3176DBDCFC075173F4/2503626.png"
+  },
+  "trait:2294": {
+   "name": "Mech-Rahmen: Variabler Masseverteiler",
+   "icon": "https://render.guildwars2.com/file/715CE76B90B40EE7E30AE1D1FA3F7432D30C5D94/2503624.png"
+  },
+  "trait:482": {
+   "name": "Zielsuchende Rakete",
+   "icon": "https://render.guildwars2.com/file/284CE83D6CC7169E1B0D045054566E0D0A7D052B/1012345.png"
+  },
+  "trait:510": {
+   "name": "Heavy Metal",
+   "icon": "https://render.guildwars2.com/file/68380515301D93ABD5E7A4C89748F80CD819EB3F/1012357.png"
+  },
+  "werte:1077": {
+   "name": "Berserkerhafter",
+   "attribute": [
+    "Power",
+    "Precision",
+    "CritDamage"
+   ]
+  }
+ },
+ "texte": {
+  "kurz": "Du machst Power-Schaden aus der Ferne und brauchst dafür eine einzige Taste.",
+  "so_spielst_du": [
+   "Halt Strg und klick mit rechts auf F1 bis F3, dann greift dein Mech von selbst an.",
+   "Setz Waffenfertigkeit 2 ein, sobald sie bereit ist, dazwischen läuft der Auto-Angriff.",
+   "Willst du mehr Schaden, nimm Waffenfertigkeit 3 und Übertaktungs-Siegel dazu.",
+   "Heb dir Waffenfertigkeit 4 für die Breakbar auf."
+  ],
+  "ueben": "Üb am Golem, bis du die Tasten nicht mehr suchen musst. Achte dann auf den Boss statt auf deine Leiste."
+ },
+ "links": {
+  "rotation": "https://www.youtube.com/watch?v=ZnDGtSrShu0",
+  "weitere": [
+   "https://en.gw2skills.net/editor/?PeSAQlxycZvMYWMOuLfxPA-DSIYRUwfGtJBqQBIz7EHJM2AvlIW2AA-e"
+  ]
+ },
+ "quelle": {
+  "art": "video",
+  "ersteller": "Nick The Infamous",
+  "url": "https://www.youtube.com/watch?v=ZnDGtSrShu0",
+  "abgerufen": "2026-12-23",
+  "stand_quelle": "Video vom 2026-05-17, Build-Link der Videobeschreibung",
+  "lizenz": null
+ },
+ "balance_stand": "2026-04-14",
+ "pruefung": {
+  "datum": "2026-12-23",
+  "status": "quelle_alt",
+  "faktencheck": "faktencheck-builds-li.md#engineer-mechanist-rifle"
+ },
+ "richtwert": null
+}

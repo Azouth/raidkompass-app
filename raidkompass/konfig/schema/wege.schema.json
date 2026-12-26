@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raidkompass.schema/wege.schema.json",
+  "title": "Wege 'Wo bekomme ich das?' mit Anleitung",
+  "description": "Datei raidkompass/konfig/wege.json. Je Weg Kosten (Richtwerte mit Stand, Spannen mit 'bis'), Voraussetzungen, Ort, Du-Schritte, Warnungen und Quellen. Was das Schema nicht ausdruecken kann (Rang-Regeln, Dominanz, Abdeckung, Textregeln, Quellenalter), prueft werkzeuge/wege_pruefen.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["_zweck", "stand", "quellen_max_tage", "zeit_sofort_bei", "werte_arten", "waehrungen", "items", "wege"],
+  "properties": {
+    "_zweck": {"type": "string"},
+    "stand": {"$ref": "#/$defs/datum", "description": "Inhaltsstand der Datei."},
+    "quellen_max_tage": {"type": "integer", "minimum": 1, "description": "Quellen aelter als so viele Tage sind ein Hinweis (kein Fehler)."},
+    "zeit_sofort_bei": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"enum": ["gilde", "meisterschaft", "erweiterung", "handwerk", "stufe", "freischaltung"]},
+      "description": "Voraussetzungs-Arten, die den Weg trotz Voraussetzung 'sofort' machen, sobald die Waehrung laut Brieftasche reicht (der Abgleich prueft sie mit: Gilde ueber die Lage, Stufe 80 hat jeder Abgleich-Charakter). Jede andere Voraussetzung haelt die Zeit aus der Datei."
+    },
+    "werte_arten": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["arten", "andere_wenn"],
+      "description": "Lage 'Werte': kraft oder andere (Zustand, Heilung, Segen). andere_wenn: Attributnamen aus /v2/itemstats, bei denen die Werte als 'andere' gelten.",
+      "properties": {
+        "_hinweis": {"type": "string"},
+        "arten": {"type": "array", "items": {"enum": ["kraft", "andere"]}, "minItems": 2, "maxItems": 2, "uniqueItems": true},
+        "andere_wenn": {"$ref": "#/$defs/namen"}
+      }
+    },
+    "waehrungen": {"$ref": "#/$defs/namensliste", "description": "Waehrungs-ID (/v2/currencies, Brieftasche) -> deutscher Name."},
+    "items": {"$ref": "#/$defs/namensliste", "description": "Item-ID -> deutscher Name, fuer Zutaten in kosten.dazu und preis_items."},
+    "wege": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/weg"}}
+  },
+  "$defs": {
+    "datum": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "name": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+    "namen": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "namensliste": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"pattern": "^[1-9][0-9]*$"},
+      "additionalProperties": {"$ref": "#/$defs/text"}
+    },
+    "text": {"type": "string", "minLength": 2, "maxLength": 300, "not": {"pattern": "[<>]"}},
+    "menge": {"type": "number", "minimum": 0},
+    "anteil": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["menge"],
+      "description": "Menge einer Waehrung (waehrung) oder eines Gegenstands (item); bis = obere Grenze einer Spanne.",
+      "properties": {
+        "waehrung": {"type": "integer", "minimum": 1},
+        "item": {"type": "integer", "minimum": 1},
+        "menge": {"type": "number", "exclusiveMinimum": 0},
+        "bis": {"type": "number", "exclusiveMinimum": 0}
+      },
+      "oneOf": [{"required": ["waehrung"]}, {"required": ["item"]}]
+    },
+    "kosten": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["gold", "relikte", "waehrung", "richtwert_stand"],
+      "description": "Je Stueck. gold = fester Goldanteil (Haendler); Handelsposten-Teile stehen in preis_items und kommen dazu. gold_bis = obere Grenze, wenn der Wert unsicher ist ('15 bis 30 Gold'). relikte = Fraktal-Relikte (Waehrung 7). waehrung = Hauptwaehrung (Vertrag 4.2), dazu = weitere Waehrungen und Zutaten.",
+      "properties": {
+        "gold": {"$ref": "#/$defs/menge"},
+        "gold_bis": {"type": "number", "exclusiveMinimum": 0},
+        "relikte": {"$ref": "#/$defs/menge"},
+        "waehrung": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "menge"],
+              "properties": {
+                "id": {"type": "integer", "minimum": 1},
+                "menge": {"type": "number", "exclusiveMinimum": 0},
+                "bis": {"type": "number", "exclusiveMinimum": 0}
+              }
+            }
+          ]
+        },
+        "dazu": {"type": "array", "items": {"$ref": "#/$defs/anteil"}},
+        "richtwert_stand": {"$ref": "#/$defs/datum"},
+        "offen": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 40}, "maxItems": 3, "description": "Zutaten ohne Preis (z. B. Insignie): die Kostenliste nennt sie als Preis unbekannt, die Summe heisst Teilsumme."}
+      }
+    },
+    "preis_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "menge", "richtwert"],
+      "description": "Gegenstand aus dem Handelsposten: Live-Preis (Sofortkauf) aus /v2/commerce/prices, sonst richtwert (Gold je Stueck, Stand kosten.richtwert_stand).",
+      "properties": {
+        "id": {"type": "integer", "minimum": 1},
+        "menge": {"type": "number", "exclusiveMinimum": 0},
+        "richtwert": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "vault_angebot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "preis", "grenze", "saison", "saison_ende", "stand"],
+      "description": "Angebot im Gewoelbe des Zauberers: id aus /v2/wizardsvault/listings, preis in Astralem Ruhm, grenze je Saison, Saison und Stand-Datum.",
+      "properties": {
+        "id": {"type": "integer", "minimum": 1},
+        "preis": {"type": "integer", "minimum": 1},
+        "grenze": {"type": "integer", "minimum": 1},
+        "saison": {"$ref": "#/$defs/text"},
+        "saison_ende": {"$ref": "#/$defs/datum"},
+        "stand": {"$ref": "#/$defs/datum"}
+      }
+    },
+    "voraussetzung": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["art", "text"],
+      "description": "art gilde wird gegen die Lage geprueft (mit oder ohne Gilde); die anderen Arten zeigt die Karte nur an.",
+      "properties": {
+        "art": {"enum": ["gilde", "meisterschaft", "erweiterung", "handwerk", "stufe", "freischaltung"]},
+        "schluessel": {"$ref": "#/$defs/name"},
+        "text": {"$ref": "#/$defs/text"}
+      }
+    },
+    "quelle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["titel", "url", "abgerufen"],
+      "properties": {
+        "titel": {"$ref": "#/$defs/text"},
+        "url": {"type": "string", "pattern": "^https://[^\\s<>\"]+$", "maxLength": 400},
+        "abgerufen": {"$ref": "#/$defs/datum"}
+      }
+    },
+    "weg": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "fuer", "rang", "teuer", "titel", "kosten", "preis_items", "werte", "passt_zu", "voraussetzungen", "ort", "schritte", "warnungen", "zerstoert", "quellen", "sicherheit", "zeit", "zeit_text"],
+      "properties": {
+        "id": {"$ref": "#/$defs/name"},
+        "fuer": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/name"}, "description": "Befund-Arten (ausruestung.json arten und build_abgleich.json arten), fuer die der Weg gilt; leer bei Wegen nur fuer Planer-Schritte (Aufruf per id aus qualwiderstand.json)."},
+        "gruppen": {"$ref": "#/$defs/namen", "description": "Nur fuer diese Gruppen; fehlt das Feld, gilt der Weg fuer jede Gruppe."},
+        "rang": {"type": "integer", "minimum": 1, "description": "Reihenfolge, billigster Weg zuerst."},
+        "teuer": {"type": "boolean"},
+        "titel": {"$ref": "#/$defs/text"},
+        "kosten": {"$ref": "#/$defs/kosten"},
+        "preis_items": {"type": "array", "items": {"$ref": "#/$defs/preis_item"}},
+        "vault_angebot": {"$ref": "#/$defs/vault_angebot"},
+        "werte": {"enum": ["frei", "gruppe", "fest", "keine"], "description": "Werte frei waehlbar, aus einer Gruppe, fest vorgegeben oder ohne Werte (Rune, Infusion)."},
+        "passt_zu": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["kraft", "andere"]}},
+        "voraussetzungen": {"type": "array", "items": {"$ref": "#/$defs/voraussetzung"}},
+        "ort": {"$ref": "#/$defs/text"},
+        "schritte": {"type": "array", "minItems": 1, "maxItems": 8, "items": {"$ref": "#/$defs/text"}},
+        "warnungen": {"type": "array", "maxItems": 5, "items": {"$ref": "#/$defs/text"}},
+        "zerstoert": {"type": "boolean", "description": "Kann etwas zerstoeren (Infusion, Rune, Sigill); verlangt mindestens eine Warnung."},
+        "quellen": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/quelle"}},
+        "sicherheit": {"enum": ["sicher", "wahrscheinlich", "unklar"]},
+        "zeit": {"enum": ["sofort", "tage", "wochen"], "description": "Wie lange es dauert, wenn dir die Waehrung des Wegs noch fehlt (Gold zaehlt nicht, der Handelsposten ist sofort). Die Stufen stehen auch in build_abgleich.json (zeit_stufen), ein Test haelt beide gleich. Reicht die Waehrung laut Brieftasche, setzt bezugswege 'sofort'."},
+        "zeit_text": {"$ref": "#/$defs/text", "description": "Ein bis zwei Saetze: was die Zeit bestimmt (Wochenlimit, Saisongrenze, Sammeln)."}
+      }
+    }
+  }
+}

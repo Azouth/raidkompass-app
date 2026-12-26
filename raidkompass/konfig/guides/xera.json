@@ -1,0 +1,3813 @@
+{
+ "stand": 14,
+ "slug": "xera",
+ "trigger_ids": [
+  16246
+ ],
+ "nr": 4,
+ "sicherheit": "entwurf",
+ "pruefung": {
+  "mess": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "sicht": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "fakten": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  }
+ },
+ "einleitung": "Hoch über den Wolken. Du räumst Außenplattformen, weichst der Schwerkraft aus und gleitest im Kreis.",
+ "spielbuild": {
+  "build": 210914,
+  "datum": "2026-12-02",
+  "quelle": "L2",
+  "hinweis": "Positionen überlagert aus 10 eigenen Logs und einem Top-Log; 210914 ist der neueste Spielstand."
+ },
+ "quellen": {
+  "Q1": {
+   "titel": "Hardstuck: Xera",
+   "url": "https://hardstuck.gg/gw2/guides/w3-stronghold-of-the-faithful/xera/",
+   "abruf": "2026-12-13"
+  },
+  "Q2": {
+   "titel": "GuildJen: Stronghold of the Faithful (Wing 3) Raid Guide",
+   "url": "https://guildjen.com/stronghold-of-the-faithful-wing-3-raid-guide/",
+   "datum": "2025-08-24",
+   "abruf": "2026-12-13"
+  },
+  "Q3": {
+   "titel": "Snow Crows: Xera",
+   "url": "https://snowcrows.com/guides/raids/stronghold-faithful/xera",
+   "abruf": "2026-12-13"
+  },
+  "Q4": {
+   "titel": "Elite Insights: Xera.cs (Radien, Schwerkraft, Kuppel)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidWings/W3/Bosses/Xera.cs",
+   "abruf": "2026-12-12"
+  },
+  "Q5": {
+   "titel": "Guild Wars 2 Wiki: Xera",
+   "url": "https://wiki.guildwars2.com/wiki/Xera",
+   "abruf": "2026-12-12"
+  },
+  "Q6": {
+   "titel": "dps.report: Xera-Log, Splitter und Intervention",
+   "url": "https://dps.report (Log ohne Link)",
+   "datum": "2026-12-02",
+   "abruf": "2026-12-12"
+  },
+  "Q7": {
+   "titel": "Elite Insights: Kartenbild Xera (sechs Außenplattformen)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/ParserHelpers/Images/LogImages.cs",
+   "abruf": "2026-12-12"
+  },
+  "Q8": {
+   "titel": "Granite Roots Gamer: Tanking Xera (Video, Marker)",
+   "url": "https://www.youtube.com/watch?v=_IAwfNOBi20",
+   "datum": "2025-10-18",
+   "abruf": "2026-12-13"
+  },
+  "L1": {
+   "titel": "Messung Xera Normal: 10 eigene, 1 Top-Log (Median)",
+   "log": "guide-messung/xera.json",
+   "modus": "normal",
+   "abruf": "2026-12-17"
+  },
+  "L2": {
+   "titel": "Top-Log Normal (5:52), nach Top-Gruppen gemessen",
+   "log": "dps.report (Log ohne Link)",
+   "modus": "normal",
+   "datum": "2026-12-02",
+   "abruf": "2026-12-13"
+  },
+  "Q9": {
+   "titel": "Guild Wars 2 Wiki: Derangement",
+   "url": "https://wiki.guildwars2.com/wiki/Derangement",
+   "abruf": "2026-12-18"
+  },
+  "Q10": {
+   "titel": "Guild Wars 2 Wiki (deutsch): Pein",
+   "url": "https://wiki-de.guildwars2.com/wiki/Pein",
+   "abruf": "2026-12-18"
+  },
+  "L3": {
+   "titel": "Messung Szenen: 11 Logs und 2 Replays",
+   "log": "guide-messung/xera-szenen.json",
+   "modus": "normal",
+   "abruf": "2026-12-20"
+  }
+ },
+ "begriffe": [
+  {
+   "wort": "Außenplattform",
+   "erklaerung": "Eine der sechs kleinen Inseln um die große Plattform in der Mitte."
+  },
+  {
+   "wort": "Fragment",
+   "erklaerung": "Ein roter Blutstein-Kristall im Ring um Xera, um ihn ein oranger Kreis. Steht Xera darin, macht sie doppelten Schaden und ihre Zustände werden zu Boons. Du bekommst dort jede Sekunde einen Stack."
+  },
+  {
+   "wort": "Splitter",
+   "erklaerung": "Ein großer roter Blutsteinbrocken auf einer Außenplattform. Zerstör ihn, wenn die Aufgabe dort erledigt ist."
+  },
+  {
+   "wort": "Schwerkraft-Hälfte",
+   "erklaerung": "Eine lila leuchtende Hälfte der Plattform. Wer nach etwa sieben Sekunden noch darin steht, wird hochgezogen und bekommt viele Stacks: geh rechtzeitig auf die andere Hälfte."
+  },
+  {
+   "wort": "Stack",
+   "erklaerung": "Zähler an dir (im deutschen Spiel: Stapel), hier für Derangement. Ab 10 kommen Zustände, ab 50 Pein und Schwäche, ab 90 Furcht, bei 99 stirbst du."
+  },
+  {
+   "wort": "Intervention",
+   "erklaerung": "Sonderaktion eines Spielers: eine gelbe Kuppel, die alle darin schützt. Wirk sie, wenn die Marionetten die Arme zurückziehen. Zu früh gewirkt, ist sie beim Einschlag weg: Wer draußen steht, stirbt."
+  },
+  {
+   "wort": "Marionette",
+   "erklaerung": "Vier große Puppen am Rand der Plattform. Ziehen sie die Arme zurück, schlägt Xeras tödlicher Angriff gleich ein."
+  },
+  {
+   "wort": "Ley-Linie",
+   "erklaerung": "Ein leuchtender Luftstrom zwischen zwei Plattformen, der dich beim Gleiten hinüberträgt. Ohne die Beherrschung Ley-Linien-Gleiten fällst du in die Tiefe."
+  },
+  {
+   "wort": "Marker",
+   "erklaerung": "Symbole wie Pfeil, Herz oder Kreis. Der Lead setzt sie auf den Boden."
+  },
+  {
+   "wort": "Laser",
+   "erklaerung": "Xeras Angriff (Temporal Shred): Rote Kugeln fliegen von ihr nach außen. Wo sie aufschlagen, liegen kleine lila Kreise mit rotem Rand. Weich Kugeln und Kreisen aus."
+  },
+  {
+   "wort": "Teilgruppe",
+   "erklaerung": "Eine der zwei Gruppen, die vor dem Kampf Außenplattformen räumt."
+  },
+  {
+   "wort": "Gruppe an Xera",
+   "erklaerung": "Die Spieler, die bei Xera in der Mitte Schaden machen oder heilen."
+  },
+  {
+   "wort": "Knopf",
+   "erklaerung": "Ein Knopf auf einer Außenplattform. Sind alle drei besetzt, fällt die Blase über dem Splitter."
+  },
+  {
+   "wort": "Kugel in Riss",
+   "erklaerung": "Eine Kugel, die du auf einer Außenplattform in einen Riss schiebst."
+  },
+  {
+   "wort": "Breakbar",
+   "erklaerung": "Leiste unter dem Lebensbalken. Leert ihr sie mit CC, ist der Gegner kurz wehrlos."
+  },
+  {
+   "wort": "CC",
+   "erklaerung": "Crowd Control: Fähigkeiten wie Betäuben, Wegstoßen oder Umwerfen. Sie leeren die Breakbar."
+  }
+ ],
+ "arena": {
+  "gelaende": {"art": "prozedural", "stil": "wolken", "umgebung": "wolken"},
+  "rechteck": [
+   -5992,
+   -5992,
+   69,
+   -522
+  ],
+  "drehung": 0,
+  "r": 3100,
+  "r_quelle": "L3",
+  "legende": "Norden ist oben, ihr kommt oben rechts auf einer Außenplattform an. Mitten über den Wolken liegt die große Plattform, ringsum sechs kleine. Der lila Halbkreis ist die Schwerkraft-Hälfte.",
+  "formen": [
+   {
+    "material": "stein",
+    "art": "kreis",
+    "mitte": "mitte",
+    "r": 1150,
+    "ebene": "boden",
+    "muster": "speichen",
+    "rand": "abgrund",
+    "quelle": "Q4",
+    "legende": "Plattform"
+   },
+   {
+    "material": "stein",
+    "art": "kreis",
+    "mitte": "platte_rechts",
+    "r": 700,
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "abgrund",
+    "quelle": "Q7",
+    "legende": "Plattform"
+   },
+   {
+    "material": "stein",
+    "art": "kreis",
+    "mitte": "platte_oben_links",
+    "r": 700,
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "abgrund",
+    "quelle": "Q7",
+    "legende": "Plattform"
+   },
+   {
+    "material": "stein",
+    "art": "kreis",
+    "mitte": "platte_links",
+    "r": 700,
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "abgrund",
+    "quelle": "Q7",
+    "legende": "Plattform"
+   },
+   {
+    "material": "stein",
+    "art": "kreis",
+    "mitte": "platte_unten_rechts",
+    "r": 700,
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "abgrund",
+    "quelle": "Q7",
+    "legende": "Plattform"
+   },
+   {
+    "material": "stein",
+    "art": "kreis",
+    "mitte": "platte_oben_rechts",
+    "r": 700,
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "abgrund",
+    "quelle": "Q7",
+    "legende": "Plattform"
+   },
+   {
+    "material": "stein",
+    "art": "kreis",
+    "mitte": "platte_unten_links",
+    "r": 700,
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "abgrund",
+    "quelle": "Q7",
+    "legende": "Plattform"
+   }
+  ],
+  "orte": {
+   "mitte": {
+    "x": -3025,
+    "y": -3159,
+    "quelle": "L1",
+    "messung": "normal/alle/boss_start/Xera"
+   },
+   "xera_1": {
+    "x": -3044,
+    "y": -3037,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 50 %/boss/Xera"
+   },
+   "gruppe_1": {
+    "x": -3150,
+    "y": -3200,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 50 %/gruppe"
+   },
+   "tank_1": {
+    "x": -3040,
+    "y": -2860,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 50 %/rollen/tank"
+   },
+   "xera_2": {
+    "x": -3045,
+    "y": -3158,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 50 bis 0 %/boss/Xera"
+   },
+   "gruppe_2": {
+    "x": -3030,
+    "y": -3320,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 50 bis 0 %/gruppe"
+   },
+   "tank_2": {
+    "x": -2900,
+    "y": -3080,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 50 bis 0 %/rollen/tank"
+   },
+   "xera_gleiten": {
+    "x": -3033,
+    "y": -3115,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Pause nach 50 %/boss/Xera"
+   },
+   "platte_rechts": {
+    "x": -630,
+    "y": -3083,
+    "quelle": "Q7"
+   },
+   "platte_oben_links": {
+    "x": -4310,
+    "y": -1362,
+    "quelle": "Q7"
+   },
+   "platte_links": {
+    "x": -5293,
+    "y": -3345,
+    "quelle": "Q7"
+   },
+   "platte_unten_rechts": {
+    "x": -1688,
+    "y": -5052,
+    "quelle": "Q7"
+   },
+   "platte_oben_rechts": {
+    "x": -1972,
+    "y": -1226,
+    "quelle": "Q7"
+   },
+   "platte_unten_links": {
+    "x": -3827,
+    "y": -5288,
+    "quelle": "Q7"
+   },
+   "knopf_du": {
+    "x": -4892,
+    "y": -3058,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "ankunft": {
+    "x": -2040,
+    "y": -1403,
+    "quelle": "L1",
+    "messung": "normal/alle/start"
+   },
+   "knopf_so_1": {
+    "x": -1635,
+    "y": -5613,
+    "quelle": "L3",
+    "messung": "knoepfe/orte/knopf_so_1"
+   },
+   "knopf_so_2": {
+    "x": -1289,
+    "y": -4772,
+    "quelle": "L3",
+    "messung": "knoepfe/orte/knopf_so_2"
+   },
+   "knopf_so_3": {
+    "x": -2189,
+    "y": -4880,
+    "quelle": "L3",
+    "messung": "knoepfe/orte/knopf_so_3"
+   },
+   "knopf_w_1": {
+    "x": -5227,
+    "y": -3904,
+    "quelle": "L3",
+    "messung": "knoepfe/orte/knopf_w_1"
+   },
+   "knopf_w_2": {
+    "x": -4892,
+    "y": -3058,
+    "quelle": "L3",
+    "messung": "knoepfe/orte/knopf_w_2"
+   },
+   "knopf_w_3": {
+    "x": -5788,
+    "y": -3157,
+    "quelle": "L3",
+    "messung": "knoepfe/orte/knopf_w_3"
+   },
+   "splitter_so": {
+    "x": -1701,
+    "y": -5087,
+    "quelle": "L3",
+    "messung": "knoepfe/orte/splitter_so"
+   },
+   "splitter_w": {
+    "x": -5314,
+    "y": -3379,
+    "quelle": "L3",
+    "messung": "knoepfe/orte/splitter_w"
+   },
+   "splitter_o": {
+    "x": -607,
+    "y": -3092,
+    "quelle": "L3",
+    "messung": "knoepfe/orte/splitter_o"
+   },
+   "splitter_nw": {
+    "x": -4327,
+    "y": -1371,
+    "quelle": "L3",
+    "messung": "knoepfe/orte/splitter_nw"
+   },
+   "kugel_o_1": {
+    "x": -811,
+    "y": -2992,
+    "quelle": "L3",
+    "messung": "kugeln/orte/kugel_o_1"
+   },
+   "kugel_o_2": {
+    "x": -413,
+    "y": -2973,
+    "quelle": "L3",
+    "messung": "kugeln/orte/kugel_o_2"
+   },
+   "kugel_o_3": {
+    "x": -603,
+    "y": -3327,
+    "quelle": "L3",
+    "messung": "kugeln/orte/kugel_o_3"
+   },
+   "riss_o_1": {
+    "x": -725,
+    "y": -2674,
+    "quelle": "L3",
+    "messung": "kugeln/orte/riss_o_1"
+   },
+   "riss_o_2": {
+    "x": -899,
+    "y": -3385,
+    "quelle": "L3",
+    "messung": "kugeln/orte/riss_o_2"
+   },
+   "riss_o_3": {
+    "x": -205,
+    "y": -3250,
+    "quelle": "L3",
+    "messung": "kugeln/orte/riss_o_3"
+   },
+   "fragment_1": {
+    "x": -3266,
+    "y": -4055,
+    "quelle": "L3",
+    "messung": "fragmente/orte/fragment_1"
+   },
+   "fragment_2": {
+    "x": -3676,
+    "y": -3816,
+    "quelle": "L3",
+    "messung": "fragmente/orte/fragment_2"
+   },
+   "fragment_3": {
+    "x": -3910,
+    "y": -3400,
+    "quelle": "L3",
+    "messung": "fragmente/orte/fragment_3"
+   },
+   "fragment_4": {
+    "x": -3917,
+    "y": -2934,
+    "quelle": "L3",
+    "messung": "fragmente/orte/fragment_4"
+   },
+   "schwer_nach": {
+    "x": -3071,
+    "y": -3093,
+    "quelle": "L3",
+    "messung": "schwerkraft/gruppe/nach_6s"
+   },
+   "schwer_vor": {
+    "x": -3044,
+    "y": -3129,
+    "quelle": "L3",
+    "messung": "schwerkraft/gruppe/vor"
+   },
+   "schwer_du": {
+    "x": -2718,
+    "y": -3328,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "schwer_bogen": {
+    "x": -2943,
+    "y": -2864,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "schwer_sicher": {
+    "x": -3367,
+    "y": -2953,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "schieb_1": {
+    "x": -834,
+    "y": -3079,
+    "quelle": "Q5",
+    "beispiel": true
+   },
+   "schieb_1_ende": {
+    "x": -748,
+    "y": -2761,
+    "quelle": "Q5",
+    "beispiel": true
+   },
+   "schieb_2": {
+    "x": -467,
+    "y": -2901,
+    "quelle": "Q5",
+    "beispiel": true
+   },
+   "schieb_2_ende": {
+    "x": -259,
+    "y": -3178,
+    "quelle": "Q5",
+    "beispiel": true
+   },
+   "schieb_3": {
+    "x": -515,
+    "y": -3310,
+    "quelle": "Q5",
+    "beispiel": true
+   },
+   "schieb_3_ende": {
+    "x": -811,
+    "y": -3368,
+    "quelle": "Q5",
+    "beispiel": true
+   },
+   "laser_mitte": {
+    "x": -3030,
+    "y": -3160,
+    "quelle": "L3",
+    "messung": "laser/szene_kugeln/k1/start"
+   },
+   "laser_k1": {
+    "x": -4168,
+    "y": -3324,
+    "quelle": "L3",
+    "messung": "laser/szene_kugeln/k1/ende"
+   },
+   "laser_k2": {
+    "x": -3867,
+    "y": -3949,
+    "quelle": "L3",
+    "messung": "laser/szene_kugeln/k2/ende"
+   },
+   "laser_k3": {
+    "x": -3768,
+    "y": -2278,
+    "quelle": "L3",
+    "messung": "laser/szene_kugeln/k3/ende"
+   },
+   "laser_k4": {
+    "x": -4171,
+    "y": -3017,
+    "quelle": "L3",
+    "messung": "laser/szene_kugeln/k4/ende"
+   },
+   "laser_k5": {
+    "x": -4035,
+    "y": -3720,
+    "quelle": "L3",
+    "messung": "laser/szene_kugeln/k5/ende"
+   },
+   "laser_gruppe": {
+    "x": -3772,
+    "y": -2993,
+    "quelle": "L3",
+    "messung": "laser/gruppe_bei_laser/ort"
+   },
+   "laser_xera": {
+    "x": -3821,
+    "y": -2894,
+    "quelle": "L3",
+    "messung": "laser/gruppe_bei_laser/xera"
+   },
+   "kuppel_du_start": {
+    "x": -2450,
+    "y": -3100,
+    "quelle": "Q5",
+    "beispiel": true
+   },
+   "kuppel_du": {
+    "x": -2930,
+    "y": -3200,
+    "quelle": "Q5",
+    "beispiel": true
+   },
+   "laser_du": {
+    "x": -3544,
+    "y": -2547,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "laser_seite": {
+    "x": -3391,
+    "y": -2419,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "kuppel": {
+    "x": -3005,
+    "y": -3145,
+    "quelle": "L3",
+    "messung": "kuppel/orte/kuppel"
+   },
+   "kuppel_gruppe": {"x": -3037, "y": -3184, "quelle": "L3", "messung": "kuppel/gruppe_nach_2_5s"},
+   "gleit_p4": {
+    "x": -4095,
+    "y": -5001,
+    "quelle": "L3",
+    "messung": "gleiten/orte/p4"
+   },
+   "gleit_splitter_p4": {
+    "x": -3853,
+    "y": -5293,
+    "quelle": "L3",
+    "messung": "gleiten/splitter_a/p4"
+   },
+   "gleit_p5": {
+    "x": -5128,
+    "y": -3195,
+    "quelle": "L3",
+    "messung": "gleiten/orte/p5"
+   },
+   "gleit_splitter_p5": {
+    "x": -5704,
+    "y": -3123,
+    "quelle": "L3",
+    "messung": "gleiten/splitter_a/p5"
+   },
+   "gleit_p6": {
+    "x": -4205,
+    "y": -1480,
+    "quelle": "L3",
+    "messung": "gleiten/orte/p6"
+   },
+   "gleit_splitter_p6": {
+    "x": -4454,
+    "y": -885,
+    "quelle": "L3",
+    "messung": "gleiten/splitter_a/p6",
+    "beispiel": true
+   },
+   "gleit_p1": {
+    "x": -2083,
+    "y": -1408,
+    "quelle": "L3",
+    "messung": "gleiten/orte/p1"
+   },
+   "gleit_splitter_p1": {
+    "x": -1979,
+    "y": -776,
+    "quelle": "L3",
+    "messung": "gleiten/splitter_a/p1",
+    "beispiel": true
+   },
+   "gleit_p2": {
+    "x": -679,
+    "y": -3008,
+    "quelle": "L3",
+    "messung": "gleiten/orte/p2"
+   },
+   "gleit_splitter_p2": {
+    "x": -513,
+    "y": -2887,
+    "quelle": "L3",
+    "messung": "gleiten/splitter_a/p2",
+    "beispiel": true
+   },
+   "gleit_p3": {
+    "x": -1931,
+    "y": -5045,
+    "quelle": "L3",
+    "messung": "gleiten/orte/p3"
+   },
+   "gleit_splitter_p3": {
+    "x": -2005,
+    "y": -4690,
+    "quelle": "L3",
+    "messung": "gleiten/splitter_a/p3",
+    "beispiel": true
+   },
+   "insel_o": {
+    "x": -843,
+    "y": -3036,
+    "quelle": "L3",
+    "messung": "insel/landung/40"
+   },
+   "insel_w": {
+    "x": -5162,
+    "y": -3446,
+    "quelle": "L3",
+    "messung": "insel/landung/20"
+   },
+   "frag_du": {
+    "x": -2880,
+    "y": -3080,
+    "quelle": "Q5",
+    "beispiel": true
+   }
+  },
+  "orientierung": {
+   "merkpunkte": [
+    {
+     "ort": "ankunft",
+     "text": "Hier kommt ihr an",
+     "quelle": "L1",
+     "szenen": ["kugeln", "knoepfe"]
+    }
+   ]
+  },
+  "objekte": [
+   {
+    "art": "objekt",
+    "symbol": "knopf",
+    "ort": "knopf_so_1",
+    "nummer": "1",
+    "legende": "Knopf",
+    "begriff": "Knopf",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "symbol": "knopf",
+    "ort": "knopf_so_2",
+    "nummer": "2",
+    "legende": "Knopf",
+    "begriff": "Knopf",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "symbol": "knopf",
+    "ort": "knopf_so_3",
+    "nummer": "3",
+    "legende": "Knopf",
+    "begriff": "Knopf",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "symbol": "knopf",
+    "ort": "knopf_w_1",
+    "nummer": "1",
+    "legende": "Knopf",
+    "begriff": "Knopf",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "symbol": "knopf",
+    "ort": "knopf_w_2",
+    "nummer": "2",
+    "legende": "Knopf",
+    "begriff": "Knopf",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "symbol": "knopf",
+    "ort": "knopf_w_3",
+    "nummer": "3",
+    "legende": "Knopf",
+    "begriff": "Knopf",
+    "rang": "neben"
+   }
+  ]
+ },
+ "rollen": [
+  {
+   "id": "dps",
+   "name": "DPS",
+   "kurz": "Mach Schaden."
+  },
+  {
+   "id": "tank",
+   "name": "Tank",
+   "kurz": "Halt Xera in der Mitte."
+  },
+  {
+   "id": "heiler",
+   "name": "Heiler",
+   "kurz": "Halt die Gruppe am Leben."
+  },
+  {
+   "id": "splitter",
+   "name": "Splitter-Läufer",
+   "kurz": "Steh auf Knöpfen, zerstör Splitter.",
+   "aufgabe": "button",
+   "ueber": "dps"
+  }
+ ],
+ "modi": {
+  "normal": {
+   "enrage_s": 660,
+   "quelle": "Q5"
+  }
+ },
+ "sonderaufgaben": "Vor dem Kampf: Lerne Ley-Linien-Gleiten; die Gruppe teilt sich in zwei Teilgruppen.",
+ "schritte": [
+  {
+   "id": "vorlauf",
+   "titel": "Vor dem Kampf: Knöpfe und Kugeln",
+   "hp": "vor dem Kampf",
+   "ei_phasen": [
+    "Pre Event"
+   ],
+   "abschnitte": [
+    "Vor dem Boss"
+   ],
+   "mechaniken": [
+    "Button1",
+    "Button2",
+    "Button3"
+   ],
+   "was": "Du besiegst eine Illusion, dann räumen zwei Teilgruppen die Außenplattformen.",
+   "szenen": {
+    "dps": {
+     "satz": "Folg deiner Teilgruppe auf die Außenplattformen, besiege dort die Gegner. Geh danach zur Treffpunkt-Plattform.",
+     "kurz": "Räum mit der Teilgruppe Plattformen, geh zum Treffpunkt.",
+     "objekte": [
+      {
+       "art": "objekt",
+       "symbol": "knopf",
+       "ort": "platte_links",
+       "text": "Knöpfe",
+       "begriff": "Knopf"
+      },
+      {
+       "art": "objekt",
+       "symbol": "knopf",
+       "ort": "platte_unten_rechts",
+       "text": "Knöpfe",
+       "begriff": "Knopf"
+      },
+      {
+       "art": "objekt",
+       "symbol": "portal",
+       "farbe": "lila",
+       "ort": "platte_rechts",
+       "text": "Kugel in Riss",
+       "begriff": "Kugel in Riss"
+      },
+      {
+       "art": "objekt",
+       "symbol": "portal",
+       "farbe": "lila",
+       "ort": "platte_oben_links",
+       "text": "Kugel in Riss",
+       "begriff": "Kugel in Riss"
+      },
+      {
+       "art": "du",
+       "ort": "ankunft",
+       "beispiel": true
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Räum mit deiner Teilgruppe die Plattformen. Geh danach als Erster zur Mitte.",
+     "kurz": "Räum Plattformen, geh zuerst in die Mitte."
+    },
+    "heiler": {
+     "satz": "Bleib bei deiner Teilgruppe und heil auf den Außenplattformen. Bleib nicht allein zurück.",
+     "kurz": "Heil deine Teilgruppe."
+    },
+    "splitter": {
+     "satz": "Stell dich mit zwei anderen gleichzeitig auf die drei Knöpfe. Hast du 9 oder 10 Stacks, wechsle im Uhrzeigersinn zum nächsten Knopf.",
+     "kurz": "Steh zu dritt auf den Knöpfen, wechsle bei 9 bis 10 Stacks.",
+     "objekte": [
+      {
+       "art": "objekt",
+       "symbol": "knopf",
+       "ort": "platte_links",
+       "text": "Knöpfe",
+       "begriff": "Knopf"
+      },
+      {
+       "art": "objekt",
+       "symbol": "knopf",
+       "ort": "platte_unten_rechts",
+       "text": "Knöpfe",
+       "begriff": "Knopf"
+      },
+      {
+       "art": "du",
+       "ort": "knopf_du"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "erste",
+   "titel": "Erste Hälfte: Fragmente und Schwerkraft",
+   "hp": "100 bis 50 %",
+   "hp_bereich": [
+    100,
+    50
+   ],
+   "ei_phasen": [
+    "Main Fight",
+    "Phase 1",
+    "Xera Breakbar 1"
+   ],
+   "mechaniken": [
+    "Gravity Half",
+    "fragmente",
+    "Orb",
+    "Orb Aoe",
+    "CC.X",
+    "CCed.X",
+    "CC.X Fail",
+    "Stacks",
+    "Shield",
+    "In Bubble"
+   ],
+   "was": "Xera hält die Mitte: Schwerkraft-Hälfte, Fragmente, Laser, Breakbar, bei 75 % Intervention.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh mit der Gruppe bei Xera und greif sie an. Zerstör die Fragmente neben dem Tank, geh aus der lila Hälfte. Bei 75 % stell dich in die gelbe Kuppel.",
+     "kurz": "DPS auf Xera, zerstör Fragmente, geh bei 75 % in die Kuppel.",
+     "objekte": [
+      {
+       "art": "kegel",
+       "mechanik": "Gravity Half",
+       "ort": "xera_1",
+       "richtung": 330,
+       "breite": 180,
+       "text": "Schwerkraft: hier raus"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Orb Aoe",
+       "ort": {
+        "winkel": 235,
+        "anteil": 0.245
+       },
+       "text": "Laserkreis: raus",
+       "boden": "leuchtend"
+      },
+      {
+       "art": "kugel",
+       "mechanik": "Orb",
+       "ort": {
+        "winkel": 20,
+        "anteil": 0.123
+       },
+       "nach": {
+        "winkel": 20,
+        "anteil": 0.306
+       },
+       "text": "Rote Kugel: ausweichen"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "fragmente",
+       "ort": {
+        "winkel": 166,
+        "anteil": 0.296
+       },
+       "fuellung": "umriss",
+       "text": "Fragment: zerstören"
+      },
+      {
+       "art": "objekt",
+       "symbol": "pylon",
+       "farbe": "rot",
+       "ort": {
+        "winkel": 166,
+        "anteil": 0.296
+       },
+       "rang": "neben"
+      },
+      {
+       "art": "boss",
+       "ort": "xera_1"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_1"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Halt Xera in der Mitte. Zieh sie vor Schwerkraft und Laser zum nächsten Marker. Bei 75 % stell dich in die gelbe Kuppel.",
+     "kurz": "Halt Xera, zieh sie vor Schwerkraft und Laser zum Marker.",
+     "objekte": [
+      {
+       "art": "kegel",
+       "mechanik": "Gravity Half",
+       "ort": "xera_1",
+       "richtung": 330,
+       "breite": 180,
+       "text": "Schwerkraft: hier raus"
+      },
+      {
+       "art": "boss",
+       "ort": "xera_1"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_1",
+       "text": "Gruppe",
+       "begriff": "Gruppe an Xera"
+      },
+      {
+       "art": "du",
+       "ort": "tank_1"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib bei der Gruppe und heil nach dem Laser. Brich mit allen die Breakbar, sobald sie erscheint. Bei 75 % stell dich in die gelbe Kuppel.",
+     "kurz": "Heil die Gruppe, brich die Breakbar mit."
+    },
+    "splitter": {
+     "satz": "Mach Schaden wie die DPS. Bei 75 % stell dich in die gelbe Kuppel.",
+     "kurz": "Mach Schaden, geh bei 75 % in die Kuppel."
+    }
+   },
+   "ausschnitt": [
+    -4300,
+    -4450,
+    -150,
+    -1850
+   ]
+  },
+  {
+   "id": "gleiten",
+   "titel": "Bei 50 %: über die Plattformen gleiten",
+   "hp": "bei 50 %",
+   "hp_bereich": [
+    50,
+    50
+   ],
+   "ei_phasen": [
+    "Gliding"
+   ],
+   "mechaniken": [
+    "TP Out",
+    "TP Back"
+   ],
+   "was": "Xera verschwindet, jeder zerstörte Splitter öffnet die Ley-Linie zur nächsten Plattform.",
+   "szenen": {
+    "dps": {
+     "satz": "Folg sofort den roten Pfeilen zur Treffpunkt-Plattform und zerstör dort den Splitter. Gleit dann im Uhrzeigersinn weiter. Liegt die nächste Plattform noch in Bändern, warte: dort nimmst du Schaden.",
+     "kurz": "Folg den roten Pfeilen, zerstör Splitter, gleit weiter.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "xera_gleiten"
+      },
+      {
+       "art": "bogen",
+       "von": 200,
+       "nach": 20,
+       "anteil": 0.735,
+       "text": "Uhrzeigersinn"
+      },
+      {
+       "art": "objekt",
+       "symbol": "kugel",
+       "farbe": "rot",
+       "ort": "platte_rechts",
+       "text": "Splitter: zerstören"
+      },
+      {
+       "art": "objekt",
+       "symbol": "kugel",
+       "farbe": "rot",
+       "ort": "platte_links"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 200,
+        "anteil": 0.735
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Gleit mit der Gruppe. Sei als Erster zurück in der Mitte.",
+     "kurz": "Gleit mit, sei als Erster zurück bei Xera."
+    },
+    "heiler": {
+     "satz": "Gleit mit der Gruppe mit und heil auf jeder Plattform. Wer zu tief fällt, braucht Hilfe.",
+     "kurz": "Gleit mit, heil auf jeder Plattform."
+    },
+    "splitter": {
+     "satz": "Gleit mit der Gruppe und zerstör die Splitter wie alle anderen.",
+     "kurz": "Gleit mit, zerstör Splitter."
+    }
+   }
+  },
+  {
+   "id": "zweite",
+   "titel": "Zweite Hälfte: Intervention bei 40, 20 und 10 %",
+   "hp": "50 bis 0 %",
+   "hp_bereich": [
+    50,
+    0
+   ],
+   "ei_phasen": [
+    "Phase 2",
+    "Xera Breakbar 2",
+    "Xera Breakbar 3"
+   ],
+   "mechaniken": [
+    "Gravity Half",
+    "fragmente",
+    "Orb",
+    "Orb Aoe",
+    "CC.X",
+    "CCed.X",
+    "CC.X Fail",
+    "Stacks",
+    "Shield",
+    "In Bubble"
+   ],
+   "was": "Wie die erste Hälfte, bei 40, 20 und 10 % kommt die Intervention.",
+   "szenen": {
+    "dps": {
+     "satz": "Mach Schaden auf Xera, stell dich bei 40, 20 und 10 % in die gelbe Kuppel. Holt Xera dich auf eine Außenplattform: Schieb Kugeln in Risse oder besetz einen freien Knopf, dann zerstör den Splitter.",
+     "kurz": "Geh bei 40, 20, 10 % in die Kuppel, draußen zu Kugel oder Knopf.",
+     "objekte": [
+      {
+       "art": "kegel",
+       "mechanik": "Gravity Half",
+       "ort": "xera_2",
+       "richtung": 150,
+       "breite": 180,
+       "text": "Schwerkraft: hier raus"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Orb Aoe",
+       "ort": {
+        "winkel": 235,
+        "anteil": 0.245
+       },
+       "text": "Laserkreis: raus",
+       "boden": "leuchtend"
+      },
+      {
+       "art": "kugel",
+       "mechanik": "Orb",
+       "ort": {
+        "winkel": 20,
+        "anteil": 0.123
+       },
+       "nach": {
+        "winkel": 20,
+        "anteil": 0.306
+       },
+       "text": "Rote Kugel: ausweichen"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Shield",
+       "ort": {
+        "winkel": 300,
+        "anteil": 0.074
+       },
+       "text": "Kuppel: alle hinein"
+      },
+      {
+       "art": "boss",
+       "ort": "xera_2"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_2"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Halt Xera in der Mitte und zieh sie vor jeder Schwerkraft-Hälfte weg. Die Hälfte dreht jetzt im Uhrzeigersinn.",
+     "kurz": "Halt Xera, zieh sie vor Schwerkraft weg.",
+     "objekte": [
+      {
+       "art": "kegel",
+       "mechanik": "Gravity Half",
+       "ort": "xera_2",
+       "richtung": 150,
+       "breite": 180,
+       "text": "Schwerkraft: hier raus"
+      },
+      {
+       "art": "boss",
+       "ort": "xera_2"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_2",
+       "text": "Gruppe",
+       "begriff": "Gruppe an Xera"
+      },
+      {
+       "art": "du",
+       "ort": "tank_2"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Heil nach jedem Laser und halt Ausschau nach der Intervention: in der gelben Kuppel ist die Gruppe geschützt, wer draußen steht, stirbt.",
+     "kurz": "Heil, schick alle in die gelbe Kuppel."
+    },
+    "splitter": {
+     "satz": "Mach Schaden wie die DPS. Holt Xera dich auf eine Außenplattform: Steh auf einem freien Knopf, bis die Blase über dem Splitter fällt.",
+     "kurz": "Mach Schaden, besetz auf der Außenplattform freie Knöpfe."
+    }
+   },
+   "ausschnitt": [
+    -4300,
+    -4450,
+    -150,
+    -1850
+   ]
+  }
+ ],
+ "mechaniken": [
+  {
+   "id": "xera",
+   "form": "boss",
+   "text": {
+    "name": "Xera",
+    "was": "Sie steht fast den ganzen Kampf in der Mitte der großen Plattform. Bei 50 % wird sie kurz unangreifbar."
+   },
+   "art": "wissen",
+   "info": "Xera steht in der Mitte, bei 50 % ist sie kurz unangreifbar.",
+   "tun": "Greif sie in der Mitte an."
+  },
+  {
+   "id": "fragmente",
+   "form": "kreis",
+   "r": 760,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "text": {
+    "name": "Bloodstone Fragments",
+    "was": "Zwölf Stücke im Ring um Xera. Sie erscheinen im Uhrzeigersinn, in der zweiten Hälfte gegen den Uhrzeigersinn.",
+    "ausweichen": "Die DPS zerstören die beiden Fragmente links und rechts vom Tank-Platz."
+   },
+   "art": "aufgabe",
+   "info": "Zwölf Fragmente erscheinen der Reihe nach im Ring um Xera.",
+   "tun": "Zerstör die zwei Fragmente links und rechts vom Tank.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Jedes Fragment steht fest an seinem Platz im Ring, der orange Kreis liegt um es; die zwölf erscheinen nacheinander.",
+    "quelle": "Q2"
+   },
+   "zeit": {
+    "erstes": 10000,
+    "takt": 10000,
+    "quelle": "L3",
+    "beleg": "Replays: erstes Fragment 8 bis 10 s nach Beginn der Hälfte, dann etwa alle 10 s; es bleibt bis zum Ende der Hälfte stehen."
+   }
+  },
+  {
+   "ei_name": "Gravity Half",
+   "form": "kegel",
+   "r": 1150,
+   "farbe": "lila",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Eine Schwerkraft-Hälfte leuchtet lila, bis 50 % alle 30 s, danach alle 25 s.",
+   "tun": "Geh rechtzeitig auf die andere Hälfte.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Das rosa Feld deckt 7 Sekunden eine halbe Plattform ab und erscheint dann an der nächsten Stelle des festen Musters.",
+    "quelle": "Q3"
+   },
+   "breite": 180,
+   "zeit": {
+    "erstes": 29500,
+    "takt": 30000,
+    "laedt": 7000,
+    "lebt": 7000,
+    "quelle": "L3",
+    "beleg": "Wiki: alle 30 s ab Xeras Erscheinen, in der zweiten Hälfte alle 25 s. Eigene Logs: Hochziehen 36,5 und 66,7 s nach Kampfbeginn, also 7 s nach dem Start."
+   }
+  },
+  {
+   "ei_name": "Orb",
+   "form": "kugel",
+   "farbe": "rot",
+   "art": "ausweichen",
+   "info": "Xeras Laser schickt rote Laser-Kugeln nach außen.",
+   "tun": "Halt Abstand zu den Laser-Kugeln.",
+   "verhalten": {
+    "art": "bewegt",
+    "beleg": "Der Laser in der Mitte schickt rote Kugeln quer über die Plattform nach außen zum Rand.",
+    "quelle": "Q3"
+   },
+   "zeit": {
+    "lebt": 6000,
+    "quelle": "L3",
+    "beleg": "Replay: je 0,6 s drei Kugeln, jede fliegt 6 s lang 1200 weit nach außen; erste Welle 44 bis 60 s nach Beginn der zweiten Hälfte (11 Logs)."
+   }
+  },
+  {
+   "ei_name": "Orb Aoe",
+   "form": "kreis",
+   "r": 120,
+   "farbe": "rot",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Wo eine Laser-Kugel aufschlägt, liegt ein kleiner Kreis.",
+   "tun": "Verlass den Kreis um die Kugel.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Elite Insights nennt den Einschlag der Kugel als festen Kreis mit Radius 120.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "lebt": 1500,
+    "quelle": "Q4",
+    "beleg": "Elite Insights zeichnet den Kreis unter dem Getroffenen 1,5 s lang."
+   }
+  },
+  {
+   "ei_name": "Shield",
+   "form": "kreis",
+   "r": 240,
+   "farbe": "gelb",
+   "quelle": "Q4",
+   "art": "sicher",
+   "info": "Die Intervention setzt eine gelbe Kuppel, die alle darin schützt.",
+   "tun": "Setz die Kuppel kurz vor dem Einschlag und stell dich hinein.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Intervention setzt eine große Kuppel an eine Stelle, unter der die Gruppe steht.",
+    "quelle": "Q3"
+   },
+   "zeit": {
+    "lebt": 6000,
+    "quelle": "L3",
+    "beleg": "Replays: Die Kuppel steht 6,0 s und kommt 6,5 bis 8,5 s nach der Ansage (7 Kuppeln). Wiki: Einschlag 10 s nach der Ansage."
+   }
+  },
+  {
+   "ei_name": "In Bubble",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Die Intervention schützt alle in ihrer Kuppel.",
+   "tun": "Bleib in der Kuppel."
+  },
+  {
+   "ei_name": "Stacks",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Derangement-Stacks steigen bei allen Spielern.",
+   "tun": "Achte auf deine Stacks, bei 99 stirbst du."
+  },
+  {
+   "id": "kugeln",
+   "form": "kugel",
+   "farbe": "lila",
+   "text": {
+    "name": "Kugeln und Risse",
+    "was": "Auf den Außenplattformen rechts und oben links: je drei Kugeln und Risse. Sind alle Kugeln in den Rissen, fällt die Blase über dem Splitter. Nach etwa 30 s macht die erste Plattform sehr hohen Schaden, nach 60 s die zweite."
+   },
+   "art": "aufgabe",
+   "info": "Drei Kugeln müssen in drei Risse.",
+   "tun": "Schieb jede Kugel in einen Riss, dann zerstör den Splitter.",
+   "symbol": "kugel",
+   "verhalten": {
+    "art": "bewegt",
+    "beleg": "Im Replay wandern die Kugeln 120 bis 450 weit, bis sie in einem Riss verschwinden.",
+    "quelle": "L3"
+   }
+  },
+  {
+   "id": "splitter",
+   "form": "objekt",
+   "symbol": "kugel",
+   "farbe": "rot",
+   "text": {
+    "name": "Splitter beim Gleiten",
+    "was": "Nach 50 % steht auf jeder Außenplattform ein roter Splitter. Ist er zerstört, öffnet sich die Ley-Linie zur nächsten Plattform."
+   },
+   "art": "aufgabe",
+   "info": "Auf jeder Außenplattform steht ein Splitter.",
+   "tun": "Zerstör ihn und gleit zur nächsten Plattform.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die sechs Splitter erscheinen 14 s nach 50 % und stehen bis zum Zerstören an ihrem Platz (zwei Replays).",
+    "quelle": "L3"
+   }
+  },
+  {
+   "ei_name": "Button1",
+   "form": "objekt",
+   "anzahl": {
+    "min": 1,
+    "max": 1
+   },
+   "zuweisung": "gruppe",
+   "folge": "Sind alle drei Knöpfe besetzt, fällt die Blase. Kurz vor 11 Stacks verlierst du dein ganzes Leben.",
+   "art": "aufgabe",
+   "info": "Du stehst auf dem Knopf mit der Nummer 1.",
+   "tun": "Bleib dort, bis alle drei Knöpfe besetzt sind.",
+   "symbol": "knopf"
+  },
+  {
+   "ei_name": "Button2",
+   "form": "objekt",
+   "anzahl": {
+    "min": 1,
+    "max": 1
+   },
+   "zuweisung": "gruppe",
+   "folge": "Sind alle drei Knöpfe besetzt, fällt die Blase. Kurz vor 11 Stacks verlierst du dein ganzes Leben.",
+   "art": "aufgabe",
+   "info": "Du stehst auf dem Knopf mit der Nummer 2.",
+   "tun": "Bleib dort, bis alle drei Knöpfe besetzt sind.",
+   "symbol": "knopf"
+  },
+  {
+   "ei_name": "Button3",
+   "form": "objekt",
+   "anzahl": {
+    "min": 1,
+    "max": 1
+   },
+   "zuweisung": "gruppe",
+   "folge": "Sind alle drei Knöpfe besetzt, fällt die Blase. Kurz vor 11 Stacks verlierst du dein ganzes Leben.",
+   "art": "aufgabe",
+   "info": "Du stehst auf dem Knopf mit der Nummer 3.",
+   "tun": "Bleib dort, bis alle drei Knöpfe besetzt sind.",
+   "symbol": "knopf"
+  },
+  {
+   "ei_name": "TP Out",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Xera teleportiert dich auf eine Außenplattform.",
+   "tun": "Erledige dort die Aufgabe: Knopf oder Kugel."
+  },
+  {
+   "ei_name": "TP Back",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Du bist zurück auf der großen Plattform.",
+   "tun": "Mach mit der Gruppe weiter Schaden auf Xera."
+  },
+  {
+   "ei_name": "CC.X",
+   "form": "symbol",
+   "art": "cc",
+   "info": "Xera startet einen Angriff mit Breakbar.",
+   "tun": "Brich die Breakbar sofort mit CC."
+  },
+  {
+   "ei_name": "CCed.X",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Die Gruppe hat die Breakbar rechtzeitig gebrochen.",
+   "tun": "Mach weiter wie bisher."
+  },
+  {
+   "ei_name": "CC.X Fail",
+   "form": "symbol",
+   "art": "cc",
+   "info": "Niemand hat die Breakbar rechtzeitig gebrochen.",
+   "tun": "Setz Betäuben und Wegstoßen gleichzeitig mit den anderen ein."
+  }
+ ],
+ "mechanik_liste": [
+  {
+   "id": "kugeln",
+   "name": "Kugeln in die Risse",
+   "symbol": "kugel",
+   "karten": [
+    "kugeln"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "tank": null,
+     "heiler": null
+    },
+    "schritte": [
+     "vorlauf",
+     "zweite"
+    ]
+   },
+   "szene": {
+    "dauer": 13000,
+    "ausschnitt": [
+     -1400,
+     -3850,
+     140,
+     -2300
+    ],
+    "akteure": [
+     {
+      "id": "kugel_1",
+      "art": "objekt",
+      "symbol": "kugel",
+      "legende": "Kugel",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kugel_o_1"
+       },
+       {
+        "t": 3500,
+        "ort": "kugel_o_1"
+       },
+       {
+        "t": 7000,
+        "ort": "riss_o_1"
+       }
+      ],
+      "bis": 7000
+     },
+     {
+      "id": "kugel_2",
+      "art": "objekt",
+      "legende": "Kugel",
+      "symbol": "kugel",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kugel_o_2"
+       },
+       {
+        "t": 4000,
+        "ort": "kugel_o_2"
+       },
+       {
+        "t": 8500,
+        "ort": "riss_o_3"
+       }
+      ],
+      "bis": 8500
+     },
+     {
+      "id": "kugel_3",
+      "art": "objekt",
+      "legende": "Kugel",
+      "symbol": "kugel",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kugel_o_3"
+       },
+       {
+        "t": 3500,
+        "ort": "kugel_o_3"
+       },
+       {
+        "t": 7500,
+        "ort": "riss_o_2"
+       }
+      ],
+      "bis": 7500
+     },
+     {
+      "id": "mit_2",
+      "art": "spieler",
+      "text": "Mitspieler",
+      "beispiel": true,
+      "quelle": "Q5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "schieb_2"
+       },
+       {
+        "t": 4000,
+        "ort": "schieb_2"
+       },
+       {
+        "t": 8500,
+        "ort": "schieb_2_ende"
+       }
+      ]
+     },
+     {
+      "text": "Mitspieler",
+      "id": "mit_3",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "Q5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "schieb_3"
+       },
+       {
+        "t": 3500,
+        "ort": "schieb_3"
+       },
+       {
+        "t": 7500,
+        "ort": "schieb_3_ende"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q5",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "splitter_o"
+       },
+       {
+        "t": 2500,
+        "ort": "schieb_1"
+       },
+       {
+        "t": 3500,
+        "ort": "schieb_1"
+       },
+       {
+        "t": 7000,
+        "ort": "schieb_1_ende"
+       },
+       {
+        "t": 8500,
+        "ort": "schieb_1_ende"
+       },
+       {
+        "t": 10000,
+        "ort": "splitter_o"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "riss_1",
+      "art": "marke",
+      "symbol": "portal",
+      "farbe": "lila",
+      "legende": "Riss",
+      "mechanik": "kugeln",
+      "ort": "riss_o_1",
+      "von": 0,
+      "bis": 7000,
+      "beispiel": true
+     },
+     {
+      "id": "riss_2",
+      "art": "marke",
+      "symbol": "portal",
+      "farbe": "lila",
+      "legende": "Riss",
+      "mechanik": "kugeln",
+      "ort": "riss_o_2",
+      "von": 0,
+      "bis": 7500,
+      "beispiel": true
+     },
+     {
+      "id": "riss_3",
+      "art": "marke",
+      "symbol": "portal",
+      "farbe": "lila",
+      "legende": "Riss",
+      "mechanik": "kugeln",
+      "ort": "riss_o_3",
+      "von": 0,
+      "bis": 8500,
+      "beispiel": true
+     },
+     {
+      "id": "splitter",
+      "art": "marke",
+      "symbol": "kugel",
+      "farbe": "rot",
+      "legende": "Splitter",
+      "ort": "splitter_o",
+      "von": 0,
+      "bis": 12000,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Der Splitter fällt in den Replays 4 bis 10 s nach der letzten Kugel."
+      },
+      "text": "Splitter"
+     },
+     {
+      "id": "ziel_kugel",
+      "art": "ziel",
+      "bis": 3000,
+      "ort": "schieb_1",
+      "von": 0,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "ziel_riss",
+      "art": "pfeil",
+      "bewegung": "stoss",
+      "mechanik": "kugeln",
+      "legende": "Kugel rollt zum Riss",
+      "ort": "kugel_o_1",
+      "nach": "riss_o_1",
+      "von": 3500,
+      "bis": 7000,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replays: Die Kugel wandert von ihrem Startort bis in den Riss."
+      }
+     },
+     {
+      "id": "ziel_splitter",
+      "art": "ziel",
+      "ort": "splitter_o",
+      "von": 8500,
+      "bis": 10000,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "riss_1_zu",
+      "art": "marke",
+      "symbol": "erledigt",
+      "ort": "riss_o_1",
+      "von": 7000,
+      "bis": 13000,
+      "mechanik": "kugeln",
+      "legende": "Kugel im Riss",
+      "beispiel": true
+     },
+     {
+      "id": "riss_2_zu",
+      "art": "marke",
+      "symbol": "erledigt",
+      "ort": "riss_o_2",
+      "von": 7500,
+      "bis": 13000,
+      "mechanik": "kugeln",
+      "legende": "Kugel im Riss",
+      "beispiel": true
+     },
+     {
+      "id": "riss_3_zu",
+      "art": "marke",
+      "symbol": "erledigt",
+      "ort": "riss_o_3",
+      "von": 8500,
+      "bis": 13000,
+      "mechanik": "kugeln",
+      "legende": "Kugel im Riss",
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "such",
+      "t": 0,
+      "ansage": "Drei Kugeln, drei Risse",
+      "text": "Such dir eine Kugel und den Riss gleich daneben.",
+      "befehl": "Stell dich an eine Kugel."
+     },
+     {
+      "id": "schieben",
+      "t": 3000,
+      "ansage": "Kugel in den Riss",
+      "text": "Lauf gegen die Kugel und schieb sie in den Riss.",
+      "befehl": "Lauf von hinten gegen die Kugel.",
+      "bild": 6000
+     },
+     {
+      "id": "drin",
+      "t": 7000,
+      "bild": 8000,
+      "ansage": "Kugeln im Riss",
+      "text": "Warte am Riss, bis alle drei Kugeln drin sind.",
+      "befehl": "Warte am Riss."
+     },
+     {
+      "id": "splitter",
+      "t": 8500,
+      "ansage": "Splitter angreifbar",
+      "text": "Zerstör den Splitter, sobald alle drei Kugeln in Rissen sind.",
+      "befehl": "Greif den Splitter an."
+     }
+    ]
+   }
+  },
+  {
+   "id": "knoepfe",
+   "name": "Drei Knöpfe halten",
+   "symbol": "knopf",
+   "karten": [
+    "Button2",
+    "Button1",
+    "Button3"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "splitter": {
+      "schritt": "wechseln"
+     },
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "vorlauf",
+     "zweite"
+    ]
+   },
+   "szene": {
+    "dauer": 11500,
+    "ausschnitt": [
+     -6050,
+     -4100,
+     -4540,
+     -2590
+    ],
+    "zeitachse": {
+     "raffung": [
+      {
+       "von": 2500,
+       "bis": 5500,
+       "faktor": 3
+      }
+     ]
+    },
+    "akteure": [
+     {
+      "id": "mit_1",
+      "art": "spieler",
+      "text": "Mitspieler",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "knopf_w_1"
+       },
+       {
+        "t": 5500,
+        "ort": "knopf_w_1"
+       },
+       {
+        "t": 8900,
+        "ort": "knopf_w_3"
+       }
+      ],
+      "nur_in": [
+       "wechseln"
+      ]
+     },
+     {
+      "text": "Mitspieler",
+      "id": "mit_3",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "knopf_w_3"
+       },
+       {
+        "t": 5500,
+        "ort": "knopf_w_3"
+       },
+       {
+        "t": 8900,
+        "ort": "knopf_w_2"
+       }
+      ],
+      "nur_in": [
+       "wechseln"
+      ]
+     },
+     {
+      "anzeige": [{"art": "stapel", "von": 2000, "bis": 2667, "wert": 0, "maximum": 11, "legende": "Knopf-Stacks"}, {"art": "stapel", "von": 2667, "bis": 3000, "wert": 1, "maximum": 11, "legende": "Knopf-Stacks"}, {"art": "stapel", "von": 3000, "bis": 3333, "wert": 2, "maximum": 11, "legende": "Knopf-Stacks"}, {"art": "stapel", "von": 3333, "bis": 3667, "wert": 3, "maximum": 11, "legende": "Knopf-Stacks"}, {"art": "stapel", "von": 3667, "bis": 4000, "wert": 4, "maximum": 11, "legende": "Knopf-Stacks"}, {"art": "stapel", "von": 4000, "bis": 4333, "wert": 5, "maximum": 11, "legende": "Knopf-Stacks"}, {"art": "stapel", "von": 4333, "bis": 4667, "wert": 6, "maximum": 11, "legende": "Knopf-Stacks"}, {"art": "stapel", "von": 4667, "bis": 5000, "wert": 7, "maximum": 11, "legende": "Knopf-Stacks"}, {"art": "stapel", "von": 5000, "bis": 5333, "wert": 8, "maximum": 11, "legende": "Knopf-Stacks"}, {"art": "stapel", "von": 5333, "bis": 6000, "wert": 9, "maximum": 11, "legende": "Knopf-Stacks"}, {"art": "stapel", "von": 8900, "bis": 9900, "wert": 0, "maximum": 11, "legende": "Knopf-Stacks"}, {"art": "stapel", "von": 9900, "bis": 10900, "wert": 1, "maximum": 11, "legende": "Knopf-Stacks"}, {"art": "stapel", "von": 10900, "bis": 11500, "wert": 2, "maximum": 11, "legende": "Knopf-Stacks"}],
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "wechseln"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "insel_w"
+       },
+       {
+        "t": 2000,
+        "ort": "knopf_w_2"
+       },
+       {
+        "t": 5500,
+        "ort": "knopf_w_2"
+       },
+       {
+        "t": 8900,
+        "ort": "knopf_w_1"
+       }
+      ]
+     },
+     {
+      "anzeige": [{"art": "stapel", "von": 2000, "bis": 2667, "wert": 0, "maximum": 11, "legende": "Knopf-Stacks"}, {"art": "stapel", "von": 2667, "bis": 3000, "wert": 1, "maximum": 11, "legende": "Knopf-Stacks"}, {"art": "stapel", "von": 3000, "bis": 3333, "wert": 2, "maximum": 11, "legende": "Knopf-Stacks"}, {"art": "stapel", "von": 3333, "bis": 3667, "wert": 3, "maximum": 11, "legende": "Knopf-Stacks"}, {"art": "stapel", "von": 3667, "bis": 4000, "wert": 4, "maximum": 11, "legende": "Knopf-Stacks"}, {"art": "stapel", "von": 4000, "bis": 4333, "wert": 5, "maximum": 11, "legende": "Knopf-Stacks"}, {"art": "stapel", "von": 4333, "bis": 4667, "wert": 6, "maximum": 11, "legende": "Knopf-Stacks"}, {"art": "stapel", "von": 4667, "bis": 5000, "wert": 7, "maximum": 11, "legende": "Knopf-Stacks"}, {"art": "stapel", "von": 5000, "bis": 5333, "wert": 8, "maximum": 11, "legende": "Knopf-Stacks"}, {"art": "stapel", "von": 5333, "bis": 6000, "wert": 9, "maximum": 11, "legende": "Knopf-Stacks"}, {"art": "stapel", "von": 6000, "bis": 7000, "wert": 10, "maximum": 11, "legende": "Knopf-Stacks"}, {"art": "stapel", "von": 7000, "bis": 11500, "wert": 11, "maximum": 11, "legende": "Knopf-Stacks"}],
+      "id": "du_bleibt",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "bleiben"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "insel_w"
+       },
+       {
+        "t": 2000,
+        "ort": "knopf_w_2"
+       }
+      ]
+     },
+     {
+      "id": "mit_1_bleibt",
+      "art": "spieler",
+      "text": "Mitspieler",
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "bleiben"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "knopf_w_1"
+       }
+      ]
+     },
+     {
+      "id": "mit_3_bleibt",
+      "art": "spieler",
+      "text": "Mitspieler",
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "bleiben"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "knopf_w_3"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "splitter",
+      "art": "marke",
+      "symbol": "kugel",
+      "farbe": "rot",
+      "legende": "Splitter",
+      "ort": "splitter_w",
+      "von": 0,
+      "bis": 10500,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Der Knopf-Splitter fällt in den Replays 20 bis 33 s nach der Ankunft."
+      }
+     },
+     {
+      "id": "ziel_knopf",
+      "art": "ziel",
+      "bis": 2500,
+      "ort": "knopf_w_2",
+      "von": 0,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "ziel_knopf_2",
+      "art": "ziel",
+      "ort": "knopf_w_1",
+      "von": 5500,
+      "bis": 8900,
+      "nur_in": [
+       "wechseln"
+      ],
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {"id": "elf_tot", "art": "marke", "symbol": "tot", "legende": "Tot", "mechanik": "Button1", "an": "du_bleibt", "von": 7000, "beleg": {"quelle": "Q5", "satz": "Wiki: Kurz vor 11 Stacks Schaden in Höhe des ganzen Lebens."}, "nur_in": ["bleiben"]}
+    ],
+    "schritte": [
+     {
+      "id": "drauf",
+      "t": 0,
+      "ansage": "Alle drei Knöpfe besetzen",
+      "text": "Stell dich mit zwei anderen gleichzeitig auf die drei Knöpfe.",
+      "befehl": "Stell dich auf einen freien Knopf."
+     },
+     {
+      "id": "stacks",
+      "t": 2500,
+      "ansage": "Jede Sekunde ein Stack",
+      "text": "Bleib stehen und greif den Splitter an, bis du 9 Stacks hast.",
+      "befehl": "Greif den Splitter an.",
+      "bild": 4100
+     },
+     {
+      "id": "wechseln",
+      "t": 5500,
+      "ansage": "Bei 9 Stacks wechseln",
+      "text": "Geh im Uhrzeigersinn zum nächsten Knopf.",
+      "befehl": "Wechsel zum nächsten Knopf.",
+      "nur_in": [
+       "wechseln"
+      ]
+     },
+     {
+      "id": "weiter",
+      "t": 8900,
+      "ansage": "Neuer Knopf, neue Stacks",
+      "text": "Bleib dort, bis der Splitter fällt.",
+      "befehl": "Greif weiter den Splitter an.",
+      "nur_in": [
+       "wechseln"
+      ]
+     },
+     {
+      "id": "zu_lange",
+      "t": 5500,
+      "ansage": "Stehen geblieben",
+      "text": "Bleib nie länger als 10 Stacks auf einem Knopf.",
+      "befehl": "Wechsel bei 9 Stacks.",
+      "nur_in": [
+       "bleiben"
+      ]
+     },
+     {
+      "id": "elf",
+      "t": 7000,
+      "ansage": "Bei 11 Stacks: tot",
+      "text": "Merk dir: Bei 11 Stacks verlierst du dein ganzes Leben.",
+      "befehl": "Wechsel spätestens bei 9 Stacks.",
+      "nur_in": [
+       "bleiben"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "wechseln",
+      "art": "richtig",
+      "name": "Bei 9 wechseln"
+     },
+     {
+      "id": "bleiben",
+      "art": "falsch",
+      "name": "Stehen bleiben"
+     }
+    ]
+   }
+  },
+  {
+   "id": "schwerkraft",
+   "name": "Schwerkraft-Hälfte meiden",
+   "karten": [
+    "Gravity Half"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "tank": null,
+     "heiler": null
+    },
+    "schritte": [
+     "erste",
+     "zweite"
+    ]
+   },
+   "szene": {
+    "dauer": 11000,
+    "ausschnitt": [
+     -4250,
+     -4400,
+     -1800,
+     -1900
+    ],
+    "zeitachse": {
+     "start": 29500
+    },
+    "akteure": [
+     {
+      "id": "xera",
+      "art": "boss",
+      "marke": "xera",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mitte"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q3",
+      "zeige_weg": true,
+      "nur_in": [
+       "rueber"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "schwer_du"
+       },
+       {
+        "t": 300,
+        "ort": "schwer_du"
+       },
+       {
+        "t": 2200,
+        "ort": "schwer_bogen"
+       },
+       {
+        "t": 4000,
+        "ort": "schwer_sicher"
+       },
+       {
+        "t": 7500,
+        "ort": "schwer_sicher"
+       },
+       {
+        "t": 9100,
+        "ort": "schwer_bogen"
+       },
+       {
+        "t": 11000,
+        "ort": "schwer_du"
+       }
+      ],
+      "anzeige": [
+       {
+        "art": "stapel",
+        "von": 0,
+        "bis": 11000,
+        "wert": 10,
+        "maximum": 99,
+        "legende": "Derangement-Stacks",
+        "stufen": [
+         {
+          "ab": 30,
+          "ton": "silber"
+         },
+         {
+          "ab": 60,
+          "ton": "gold"
+         },
+         {
+          "ab": 90,
+          "ton": "rot"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "du_bleibt",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q3",
+      "nur_in": [
+       "bleiben"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "schwer_du"
+       }
+      ],
+      "anzeige": [{"art": "stapel", "von": 0, "bis": 7500, "wert": 10, "maximum": 99, "legende": "Derangement-Stacks", "stufen": [{"ab": 30, "ton": "silber"}, {"ab": 60, "ton": "gold"}, {"ab": 90, "ton": "rot"}]}, {"art": "stapel", "von": 7500, "bis": 11000, "wert": 35, "maximum": 99, "legende": "Derangement-Stacks", "stufen": [{"ab": 30, "ton": "silber"}, {"ab": 60, "ton": "gold"}, {"ab": 90, "ton": "rot"}]}, {"art": "hochgezogen", "von": 7500, "bis": 11000, "legende": "Hochgezogen"}]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "haelfte",
+      "art": "kegel",
+      "mechanik": "Gravity Half",
+      "ort": "mitte",
+      "richtung": 330,
+      "von": 0,
+      "legende": "Schwerkraft-Hälfte"
+     },
+     {
+      "id": "ziel_sicher",
+      "art": "ziel",
+      "bis": 4500,
+      "ort": "schwer_sicher",
+      "von": 0,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "du_getroffen",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "Gravity Half",
+      "an": "du_bleibt",
+      "von": 7500,
+      "nur_in": [
+       "bleiben"
+      ],
+      "beleg": {
+       "quelle": "Q5",
+       "satz": "Wiki: Wer drin bleibt, fliegt hoch und nimmt schweren Schaden."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "leuchtet",
+      "t": 0,
+      "ansage": "Hälfte leuchtet lila",
+      "text": "Geh sofort über die Mitte auf die andere Hälfte.",
+      "befehl": "Lauf auf die andere Hälfte.",
+      "nur_in": [
+       "rueber"
+      ]
+     },
+     {
+      "id": "warten",
+      "t": 4500,
+      "ansage": "Draußen warten",
+      "text": "Bleib dort, bis die Hälfte nach 7 Sekunden verschwindet.",
+      "befehl": "Warte auf der sicheren Hälfte.",
+      "nur_in": [
+       "rueber"
+      ]
+     },
+     {
+      "id": "zurueck",
+      "t": 7500,
+      "ansage": "Zurück an deinen Platz",
+      "text": "Geh zurück an deinen Platz bei Xera.",
+      "befehl": "Lauf zurück zu Xera.",
+      "bild": 10900,
+      "nur_in": [
+       "rueber"
+      ]
+     },
+     {
+      "id": "drin",
+      "t": 0,
+      "ansage": "Hälfte leuchtet lila",
+      "text": "Bleib nicht in der lila Hälfte stehen.",
+      "befehl": "Geh auf die andere Seite.",
+      "nur_in": [
+       "bleiben"
+      ]
+     },
+     {
+      "id": "zu_spaet",
+      "t": 4500,
+      "ansage": "Noch drin",
+      "text": "Geh spätestens jetzt raus, sonst ist es zu spät.",
+      "befehl": "Lauf sofort raus.",
+      "nur_in": [
+       "bleiben"
+      ]
+     },
+     {
+      "id": "hoch",
+      "t": 7500,
+      "ansage": "Hochgezogen",
+      "text": "Merk dir: Wer drin bleibt, fliegt hoch und bekommt 25 Stacks.",
+      "befehl": "Geh nächstes Mal früher raus.",
+      "nur_in": [
+       "bleiben"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "rueber",
+      "art": "richtig",
+      "name": "Auf die andere Hälfte"
+     },
+     {
+      "id": "bleiben",
+      "art": "falsch",
+      "name": "Drin bleiben"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fragmente",
+   "name": "Fragmente meiden",
+   "karten": [
+    "fragmente"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "tank": null,
+     "heiler": null
+    },
+    "schritte": [
+     "erste",
+     "zweite"
+    ]
+   },
+   "szene": {
+    "dauer": 10000,
+    "ausschnitt": [
+     -4700,
+     -4850,
+     -1850,
+     -1850
+    ],
+    "zeitachse": {
+     "start": 10000,
+     "raffung": [
+      {
+       "von": 1500,
+       "bis": 7500,
+       "faktor": 5
+      }
+     ]
+    },
+    "akteure": [
+     {
+      "id": "xera",
+      "art": "boss",
+      "marke": "xera",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "xera_1"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "frag_du"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "schwer_vor"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "fragment_1",
+      "art": "kreis",
+      "mechanik": "fragmente",
+      "ort": "fragment_1",
+      "von": 0,
+      "legende": "Fragment"
+     },
+     {
+      "id": "fragment_2",
+      "art": "kreis",
+      "mechanik": "fragmente",
+      "ort": "fragment_2",
+      "von": 3500,
+      "legende": "Fragment"
+     },
+     {
+      "id": "fragment_3",
+      "art": "kreis",
+      "mechanik": "fragmente",
+      "ort": "fragment_3",
+      "von": 5500,
+      "legende": "Fragment"
+     },
+     {
+      "id": "fragment_4",
+      "art": "kreis",
+      "mechanik": "fragmente",
+      "ort": "fragment_4",
+      "von": 7500,
+      "legende": "Fragment"
+     },
+     {
+      "id": "stein_1",
+      "art": "marke",
+      "symbol": "pylon",
+      "farbe": "rot",
+      "legende": "Fragment",
+      "mechanik": "fragmente",
+      "ort": "fragment_1",
+      "von": 0
+     },
+     {
+      "id": "stein_2",
+      "art": "marke",
+      "symbol": "pylon",
+      "farbe": "rot",
+      "legende": "Fragment",
+      "mechanik": "fragmente",
+      "ort": "fragment_2",
+      "von": 3500
+     },
+     {
+      "id": "stein_3",
+      "art": "marke",
+      "symbol": "pylon",
+      "farbe": "rot",
+      "legende": "Fragment",
+      "mechanik": "fragmente",
+      "ort": "fragment_3",
+      "von": 5500
+     },
+     {
+      "id": "stein_4",
+      "art": "marke",
+      "symbol": "pylon",
+      "farbe": "rot",
+      "legende": "Fragment",
+      "mechanik": "fragmente",
+      "ort": "fragment_4",
+      "von": 7500
+     }
+    ],
+    "schritte": [
+     {
+      "id": "erstes",
+      "t": 0,
+      "ansage": "Erstes Fragment",
+      "text": "Schau auf den Ring: Dort erscheint alle 10 Sekunden ein Fragment.",
+      "befehl": "Behalt den Ring im Blick."
+     },
+     {
+      "id": "ring",
+      "t": 3500,
+      "ansage": "Im Uhrzeigersinn weiter",
+      "text": "Bleib mit der Gruppe außerhalb der orangen Kreise.",
+      "befehl": "Halt Abstand zu den Fragmenten.",
+      "bild": 5600
+     },
+     {
+      "id": "xera_frei",
+      "t": 7500,
+      "ansage": "Xera bleibt draußen",
+      "text": "Halt Xera aus den orangen Kreisen, dort macht sie doppelten Schaden.",
+      "befehl": "Führ sie an den Kreisen vorbei."
+     }
+    ],
+    "ohne_objekte": [
+     "knopf_so_1",
+     "knopf_so_2",
+     "knopf_so_3",
+     "knopf_w_1",
+     "knopf_w_2",
+     "knopf_w_3"
+    ]
+   }
+  },
+  {
+   "id": "laser",
+   "name": "Laser-Kugeln ausweichen",
+   "karten": [
+    "Orb",
+    "Orb Aoe"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "tank": null,
+     "heiler": null
+    },
+    "schritte": [
+     "zweite"
+    ]
+   },
+   "szene": {
+    "dauer": 7500,
+    "ausschnitt": [
+     -4350,
+     -4400,
+     -1750,
+     -1900
+    ],
+    "zeitachse": {
+     "start": 194000
+    },
+    "akteure": [
+     {
+      "id": "laser",
+      "art": "objekt",
+      "symbol": "pylon",
+      "text": "Laser",
+      "legende": "Laser",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "laser_mitte"
+       }
+      ]
+     },
+     {
+      "id": "xera",
+      "art": "boss",
+      "marke": "xera",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "laser_xera"
+       }
+      ]
+     },
+     {
+      "farbe": "rot",
+      "id": "kugel_k1",
+      "art": "objekt",
+      "legende": "Laser-Kugel",
+      "symbol": "kugel",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "laser_mitte"
+       },
+       {
+        "t": 5750,
+        "ort": "laser_k1"
+       }
+      ],
+      "bis": 5750,
+      "flugbahn": true
+     },
+     {
+      "farbe": "rot",
+      "id": "kugel_k2",
+      "art": "objekt",
+      "legende": "Laser-Kugel",
+      "symbol": "kugel",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "laser_mitte"
+       },
+       {
+        "t": 5750,
+        "ort": "laser_k2"
+       }
+      ],
+      "bis": 5750,
+      "flugbahn": true
+     },
+     {
+      "farbe": "rot",
+      "id": "kugel_k3",
+      "art": "objekt",
+      "legende": "Laser-Kugel",
+      "symbol": "kugel",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 610,
+        "ort": "laser_mitte"
+       },
+       {
+        "t": 6360,
+        "ort": "laser_k3"
+       }
+      ],
+      "bis": 6360,
+      "flugbahn": true
+     },
+     {
+      "farbe": "rot",
+      "id": "kugel_k4",
+      "art": "objekt",
+      "legende": "Laser-Kugel",
+      "symbol": "kugel",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 1170,
+        "ort": "laser_mitte"
+       },
+       {
+        "t": 6920,
+        "ort": "laser_k4"
+       }
+      ],
+      "bis": 6920,
+      "flugbahn": true
+     },
+     {
+      "farbe": "rot",
+      "id": "kugel_k5",
+      "art": "objekt",
+      "legende": "Laser-Kugel",
+      "symbol": "kugel",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 1170,
+        "ort": "laser_mitte"
+       },
+       {
+        "t": 6920,
+        "ort": "laser_k5"
+       }
+      ],
+      "bis": 6920,
+      "flugbahn": true
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q3",
+      "zeige_weg": true,
+      "nur_in": [
+       "seite"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "laser_du"
+       },
+       {
+        "t": 3200,
+        "ort": "laser_du"
+       },
+       {
+        "t": 4000,
+        "ort": "laser_seite"
+       },
+       {
+        "t": 5300,
+        "ort": "laser_seite"
+       },
+       {
+        "t": 6100,
+        "ort": "laser_du"
+       }
+      ],
+      "anzeige": [
+       {
+        "art": "stapel",
+        "von": 0,
+        "bis": 7500,
+        "wert": 16,
+        "maximum": 99,
+        "legende": "Derangement-Stacks"
+       }
+      ]
+     },
+     {
+      "anzeige": [{"art": "stapel", "von": 0, "bis": 4600, "wert": 16, "maximum": 99, "legende": "Derangement-Stacks"}, {"art": "stapel", "von": 4600, "bis": 7500, "wert": 21, "maximum": 99, "legende": "Derangement-Stacks"}, {"art": "hochgezogen", "von": 4600, "bis": 6100, "legende": "Hochgezogen", "beleg": {"quelle": "Q5", "satz": "Wiki: Ein Treffer der Laser-Kugel hebt dich hoch und gibt Derangement."}}],
+      "id": "du_bleibt",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q3",
+      "nur_in": [
+       "stehen"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "laser_du"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "treffer",
+      "art": "kreis",
+      "mechanik": "Orb Aoe",
+      "ort": "laser_du",
+      "von": 4600,
+      "legende": "Laser-Treffer",
+      "nur_in": [
+       "stehen"
+      ]
+     },
+     {
+      "id": "ziel_seite",
+      "art": "ziel",
+      "bis": 5300,
+      "ort": "laser_seite",
+      "von": 3200,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {"id": "laser_getroffen", "art": "marke", "symbol": "getroffen", "legende": "Getroffen", "mechanik": "Orb", "an": "du_bleibt", "von": 4600, "bis": 5300, "beispiel": true, "nur_in": ["stehen"]}
+    ],
+    "schritte": [
+     {
+      "id": "strahl",
+      "t": 0,
+      "ansage": "Laser in der Mitte",
+      "text": "Schau zur Mitte: Von dort fliegen Kugeln nach außen.",
+      "befehl": "Behalt die Laser-Kugeln im Blick."
+     },
+     {
+      "id": "seite",
+      "t": 3300,
+      "ansage": "Kugel kommt auf dich zu",
+      "text": "Geh einen Schritt zur Seite, bis die Kugel vorbei ist.",
+      "befehl": "Tritt zur Seite.",
+      "bild": 4600,
+      "nur_in": [
+       "seite"
+      ]
+     },
+     {
+      "id": "zurueck",
+      "t": 5300,
+      "ansage": "Zurück an deinen Platz",
+      "text": "Geh zurück an deinen Platz.",
+      "befehl": "Stell dich wieder zu Xera.",
+      "nur_in": [
+       "seite"
+      ]
+     },
+     {
+      "id": "bahn",
+      "t": 3300,
+      "ansage": "Kugel kommt auf dich zu",
+      "text": "Bleib nicht in der Bahn einer Kugel stehen.",
+      "befehl": "Tritt aus der Bahn.",
+      "bild": 4700,
+      "nur_in": [
+       "stehen"
+      ]
+     },
+     {
+      "id": "getroffen",
+      "t": 5300,
+      "ansage": "Hochgezogen",
+      "text": "Merk dir: Ein Treffer hebt dich hoch und gibt Stacks.",
+      "befehl": "Weich der nächsten Kugel aus.",
+      "bild": 5500,
+      "nur_in": [
+       "stehen"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "seite",
+      "art": "richtig",
+      "name": "Zur Seite gehen"
+     },
+     {
+      "id": "stehen",
+      "art": "falsch",
+      "name": "Stehen bleiben"
+     }
+    ]
+   }
+  },
+  {
+   "id": "kuppel",
+   "name": "In die gelbe Kuppel",
+   "karten": [
+    "Shield"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "tank": null,
+     "heiler": null
+    },
+    "schritte": [
+     "erste",
+     "zweite"
+    ]
+   },
+   "szene": {
+    "dauer": 13500,
+    "ausschnitt": [
+     -3900,
+     -4000,
+     -2150,
+     -2300
+    ],
+    "zeitachse": {
+     "start": 34000
+    },
+    "akteure": [
+     {
+      "id": "xera",
+      "art": "boss",
+      "marke": "xera",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "xera_1"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q5",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kuppel_du_start"
+       },
+       {
+        "t": 3000,
+        "ort": "kuppel_du"
+       }
+      ]
+     },
+     {"id": "gruppe", "art": "gruppe", "quelle": "L3", "beispiel": true, "weg": [{"t": 0, "ort": "kuppel_gruppe"}]}
+    ],
+    "flaechen": [
+     {
+      "id": "einschlag",
+      "art": "kreis",
+      "ort": "mitte",
+      "r": 1150,
+      "von": 10000,
+      "bis": 10800,
+      "legende": "Einschlag",
+      "farbe": "rot",
+      "beleg": {
+       "quelle": "Q5",
+       "satz": "Wiki: 10 s nach der Ansage stirbt, wer außerhalb der Kuppel steht."
+      }
+     },
+     {
+      "id": "kuppel",
+      "art": "kreis",
+      "mechanik": "Shield",
+      "ort": "kuppel",
+      "von": 7000,
+      "legende": "Kuppel",
+      "nur_in": [
+       "spaet"
+      ]
+     },
+     {
+      "id": "kuppel_frueh",
+      "art": "kreis",
+      "mechanik": "Shield",
+      "ort": "kuppel",
+      "von": 2000,
+      "legende": "Kuppel",
+      "nur_in": [
+       "frueh"
+      ]
+     },
+     {
+      "id": "ziel_gruppe",
+      "art": "ziel",
+      "bis": 3500,
+      "ort": "kuppel_du",
+      "von": 0,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {"id": "du_tot", "art": "marke", "symbol": "tot", "legende": "Tot", "mechanik": "Shield", "an": "du", "von": 10000, "beispiel": true, "nur_in": ["frueh"]},
+     {"id": "gruppe_tot", "art": "marke", "symbol": "tot", "legende": "Tot", "mechanik": "Shield", "an": "gruppe", "von": 10000, "beispiel": true, "nur_in": ["frueh"]}
+    ],
+    "schritte": [
+     {
+      "id": "ansage",
+      "t": 0,
+      "ansage": "Ansage: Kuppel kommt",
+      "text": "Geh zur Gruppe in die Mitte, ein Spieler setzt die Kuppel.",
+      "befehl": "Lauf zur Gruppe."
+     },
+     {
+      "id": "warten",
+      "t": 3500,
+      "ansage": "Auf die Kuppel warten",
+      "text": "Warte etwa 7 s, bis die Marionetten die Arme zurückziehen.",
+      "befehl": "Bleib bei der Gruppe.",
+      "nur_in": [
+       "spaet"
+      ]
+     },
+     {
+      "id": "rein",
+      "t": 7000,
+      "ansage": "Rein in die Kuppel",
+      "text": "Stell dich in die gelbe Kuppel.",
+      "befehl": "Geh in die Kuppel.",
+      "bild": 10400,
+      "nur_in": [
+       "spaet"
+      ]
+     },
+     {
+      "id": "haelt",
+      "t": 11000,
+      "ansage": "Die Kuppel hält",
+      "text": "Bleib drin, bis die Kuppel verschwindet.",
+      "befehl": "Bleib in der Kuppel.",
+      "nur_in": [
+       "spaet"
+      ]
+     },
+     {
+      "id": "zu_frueh",
+      "t": 3500,
+      "ansage": "Kuppel zu früh",
+      "text": "Setz die Kuppel nicht gleich nach der Ansage.",
+      "befehl": "Setz die Kuppel später.",
+      "nur_in": [
+       "frueh"
+      ]
+     },
+     {
+      "id": "weg",
+      "t": 8000,
+      "ansage": "Einschlag ohne Kuppel",
+      "text": "Merk dir: Nach 6 Sekunden ist die Kuppel weg, der Einschlag trifft jeden.",
+      "befehl": "Warte mit der Kuppel bis kurz vorher.",
+      "bild": 10400,
+      "nur_in": [
+       "frueh"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "spaet",
+      "art": "richtig",
+      "name": "Kurz vor dem Einschlag"
+     },
+     {
+      "id": "frueh",
+      "art": "falsch",
+      "name": "Zu früh gesetzt"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gleiten",
+   "name": "Im Kreis gleiten",
+   "karten": [
+    "splitter"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "tank": null,
+     "heiler": null
+    },
+    "schritte": [
+     "gleiten"
+    ]
+   },
+   "szene": {
+    "ohne_objekte": ["knopf_so_1", "knopf_so_2", "knopf_so_3", "knopf_w_1", "knopf_w_2", "knopf_w_3"],
+    "dauer": 26700,
+    "zeitachse": {
+     "start": 60000,
+     "raffung": [
+      {
+       "von": 0,
+       "bis": 26700,
+       "faktor": 3
+      }
+     ],
+     "spruenge": [
+      {
+       "bei": 22000,
+       "ms": 19900
+      }
+     ]
+    },
+    "akteure": [
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_1"
+       },
+       {
+        "t": 2333,
+        "ort": "gleit_p4",
+        "art": "flug"
+       },
+       {
+        "t": 6133,
+        "ort": "gleit_p4"
+       },
+       {
+        "t": 8333,
+        "ort": "gleit_p5",
+        "art": "flug"
+       },
+       {
+        "t": 9383,
+        "ort": "gleit_p5"
+       },
+       {
+        "t": 11333,
+        "ort": "gleit_p6",
+        "art": "flug"
+       },
+       {
+        "t": 11883,
+        "ort": "gleit_p6"
+       },
+       {
+        "t": 14333,
+        "ort": "gleit_p1",
+        "art": "flug"
+       },
+       {
+        "t": 14633,
+        "ort": "gleit_p1"
+       },
+       {
+        "t": 17500,
+        "ort": "gleit_p2",
+        "art": "flug"
+       },
+       {
+        "t": 17733,
+        "ort": "gleit_p2"
+       },
+       {
+        "t": 21000,
+        "ort": "gleit_p3",
+        "art": "flug"
+       },
+       {
+        "t": 23500,
+        "ort": "gleit_p3"
+       },
+       {
+        "t": 24867,
+        "ort": "gruppe_2",
+        "art": "flug"
+       }
+      ]
+     },
+     {
+      "id": "xera",
+      "art": "boss",
+      "marke": "xera",
+      "quelle": "Q5",
+      "bis": 700,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "xera_1"
+       }
+      ]
+     },
+     {
+      "id": "xera_zurueck",
+      "art": "boss",
+      "marke": "xera",
+      "quelle": "L3",
+      "von": 23500,
+      "weg": [
+       {
+        "t": 23500,
+        "ort": "xera_2"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "splitter_p4",
+      "art": "marke",
+      "symbol": "kugel",
+      "farbe": "rot",
+      "legende": "Splitter",
+      "mechanik": "splitter",
+      "ort": "gleit_splitter_p4",
+      "von": 4667,
+      "bis": 6133,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replays: Die Splitter kommen 14 s nach 50 % und fallen der Reihe nach 18 bis 66 s nach 50 %."
+      },
+      "text": "Splitter"
+     },
+     {
+      "id": "splitter_p5",
+      "art": "marke",
+      "symbol": "kugel",
+      "farbe": "rot",
+      "legende": "Splitter",
+      "mechanik": "splitter",
+      "ort": "gleit_splitter_p5",
+      "von": 4667,
+      "bis": 9383,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replays: Die Splitter kommen 14 s nach 50 % und fallen der Reihe nach 18 bis 66 s nach 50 %."
+      }
+     },
+     {
+      "id": "splitter_p6",
+      "art": "marke",
+      "symbol": "kugel",
+      "farbe": "rot",
+      "legende": "Splitter",
+      "mechanik": "splitter",
+      "ort": "gleit_splitter_p6",
+      "von": 4667,
+      "bis": 11883,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replays: Die Splitter kommen 14 s nach 50 % und fallen der Reihe nach 18 bis 66 s nach 50 %."
+      }
+     },
+     {
+      "id": "splitter_p1",
+      "art": "marke",
+      "symbol": "kugel",
+      "farbe": "rot",
+      "legende": "Splitter",
+      "mechanik": "splitter",
+      "ort": "gleit_splitter_p1",
+      "von": 4667,
+      "bis": 14633,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replays: Die Splitter kommen 14 s nach 50 % und fallen der Reihe nach 18 bis 66 s nach 50 %."
+      }
+     },
+     {
+      "id": "splitter_p2",
+      "art": "marke",
+      "symbol": "kugel",
+      "farbe": "rot",
+      "legende": "Splitter",
+      "mechanik": "splitter",
+      "ort": "gleit_splitter_p2",
+      "von": 4667,
+      "bis": 17733,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replays: Die Splitter kommen 14 s nach 50 % und fallen der Reihe nach 18 bis 66 s nach 50 %."
+      }
+     },
+     {
+      "id": "splitter_p3",
+      "art": "marke",
+      "symbol": "kugel",
+      "farbe": "rot",
+      "legende": "Splitter",
+      "mechanik": "splitter",
+      "ort": "gleit_splitter_p3",
+      "von": 4667,
+      "bis": 21933,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replays: Die Splitter kommen 14 s nach 50 % und fallen der Reihe nach 18 bis 66 s nach 50 %."
+      }
+     },
+     {
+      "id": "ziel_p4",
+      "art": "ziel",
+      "ort": "gleit_p4",
+      "von": 0,
+      "bis": 2333,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "ziel_p5",
+      "art": "ziel",
+      "ort": "gleit_p5",
+      "von": 5500,
+      "bis": 8333,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "ziel_p6",
+      "art": "ziel",
+      "ort": "gleit_p6",
+      "von": 9383,
+      "bis": 11333,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "ziel_p1",
+      "art": "ziel",
+      "ort": "gleit_p1",
+      "von": 11883,
+      "bis": 14333,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "ziel_p2",
+      "art": "ziel",
+      "ort": "gleit_p2",
+      "von": 14633,
+      "bis": 17500,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "ziel_p3",
+      "art": "ziel",
+      "ort": "gleit_p3",
+      "von": 17733,
+      "bis": 23700,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "ziel_mitte",
+      "art": "ziel",
+      "ort": "gruppe_2",
+      "von": 23700,
+      "bis": 24867,
+      "beleg": {
+       "quelle": "L1",
+       "satz": "Dort steht die Gruppe im Median der Phase 50 bis 0 %."
+      }
+     },
+     {"bahn": "ley", "id": "ley_1", "art": "faden", "ort": "gruppe_1", "nach": "gleit_p4", "von": 0, "bis": 2333, "legende": "Ley-Linie", "beleg": {"quelle": "Q5", "satz": "Wiki: Nach jedem Splitter erscheint eine Ley-Linie zur nächsten Plattform."}},
+     {"bahn": "ley", "id": "ley_2", "art": "faden", "ort": "gleit_p4", "nach": "gleit_p5", "von": 6133, "bis": 8333, "legende": "Ley-Linie", "beleg": {"quelle": "Q5", "satz": "Wiki: Nach jedem Splitter erscheint eine Ley-Linie zur nächsten Plattform."}},
+     {"bahn": "ley", "id": "ley_3", "art": "faden", "ort": "gleit_p5", "nach": "gleit_p6", "von": 9383, "bis": 11333, "legende": "Ley-Linie", "beleg": {"quelle": "Q5", "satz": "Wiki: Nach jedem Splitter erscheint eine Ley-Linie zur nächsten Plattform."}},
+     {"bahn": "ley", "id": "ley_4", "art": "faden", "ort": "gleit_p6", "nach": "gleit_p1", "von": 11883, "bis": 14633, "legende": "Ley-Linie", "beleg": {"quelle": "Q5", "satz": "Wiki: Nach jedem Splitter erscheint eine Ley-Linie zur nächsten Plattform."}},
+     {"bahn": "ley", "id": "ley_5", "art": "faden", "ort": "gleit_p1", "nach": "gleit_p2", "von": 14633, "bis": 17733, "legende": "Ley-Linie", "beleg": {"quelle": "Q5", "satz": "Wiki: Nach jedem Splitter erscheint eine Ley-Linie zur nächsten Plattform."}},
+     {"bahn": "ley", "id": "ley_6", "art": "faden", "ort": "gleit_p2", "nach": "gleit_p3", "von": 17733, "bis": 21933, "legende": "Ley-Linie", "beleg": {"quelle": "Q5", "satz": "Wiki: Nach jedem Splitter erscheint eine Ley-Linie zur nächsten Plattform."}}
+    ],
+    "schritte": [
+     {
+      "id": "los",
+      "t": 0,
+      "ansage": "50 %: Xera verschwindet",
+      "text": "Gleit sofort zur Außenplattform unten links.",
+      "befehl": "Gleit nach unten links.",
+      "bild": 400
+     },
+     {
+      "id": "splitter",
+      "t": 2400,
+      "ansage": "Splitter zerstören",
+      "text": "Zerstör den Splitter, dann öffnet sich die nächste Ley-Linie.",
+      "befehl": "Greif den Splitter an.",
+      "bild": 5500
+     },
+     {"id": "ley", "t": 6133, "ansage": "Ley-Linie offen", "text": "Gleit über die Ley-Linie zur nächsten Plattform.", "befehl": "Gleit über die Ley-Linie."},
+     {
+      "id": "kreis",
+      "t": 7800,
+      "ansage": "Im Uhrzeigersinn weiter",
+      "text": "Gleit im Uhrzeigersinn zur nächsten Außenplattform.",
+      "befehl": "Lande auf der nächsten Plattform."
+     },
+     {
+      "id": "kreis_3",
+      "t": 9383,
+      "bild": 10500,
+      "ansage": "Dritte Plattform",
+      "text": "Gleit über die neue Ley-Linie zur dritten Plattform.",
+      "befehl": "Gleit zur dritten Plattform."
+     },
+     {
+      "id": "kreis_4",
+      "t": 11883,
+      "bild": 13000,
+      "ansage": "Vierte Plattform",
+      "text": "Gleit nach dem Splitter weiter zur vierten Plattform.",
+      "befehl": "Gleit zur vierten Plattform."
+     },
+     {
+      "id": "kreis_5",
+      "t": 14633,
+      "bild": 16000,
+      "ansage": "Fünfte Plattform",
+      "text": "Gleit weiter zur fünften Plattform.",
+      "befehl": "Gleit zur fünften Plattform."
+     },
+     {
+      "id": "kreis_6",
+      "t": 17733,
+      "bild": 19500,
+      "ansage": "Letzte Plattform",
+      "text": "Gleit zur letzten Plattform und zerstör ihren Splitter.",
+      "befehl": "Zerstör den letzten Splitter."
+     },
+     {
+      "id": "warten",
+      "t": 21933,
+      "ansage": "Auf die Mitte warten",
+      "text": "Warte auf der letzten Außenplattform, bis die Mitte wieder da ist.",
+      "befehl": "Bleib auf der letzten Plattform.",
+      "bild": 22500
+     },
+     {
+      "id": "zurueck",
+      "t": 23700,
+      "ansage": "Zurück zu Xera",
+      "text": "Gleit zur Mitte und stell dich zu Xera.",
+      "befehl": "Mach wieder Schaden auf Xera."
+     }
+    ]
+   }
+  },
+  {
+   "id": "insel",
+   "name": "Zur Außenplattform geholt",
+   "karten": [
+    "TP Out"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "splitter": null
+    },
+    "schritte": [
+     "zweite"
+    ]
+   },
+   "szene": {
+    "dauer": 19000,
+    "zeitachse": {
+     "start": 171200,
+     "raffung": [
+      {
+       "von": 1500,
+       "bis": 7500,
+       "faktor": 3
+      },
+      {
+       "von": 11000,
+       "bis": 17000,
+       "faktor": 3
+      }
+     ],
+     "spruenge": [
+      {
+       "bei": 9500,
+       "ms": 28500
+      }
+     ]
+    },
+    "akteure": [
+     {
+      "id": "xera",
+      "art": "boss",
+      "marke": "xera",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "xera_2"
+       }
+      ],
+      "groesse": "klein"
+     },
+     {
+      "id": "tank",
+      "art": "spieler",
+      "text": "Tank",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "tank_2"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_2"
+       },
+       {
+        "t": 1500,
+        "ort": "gruppe_2"
+       },
+       {
+        "t": 2000,
+        "ort": "insel_o",
+        "art": "sprung"
+       },
+       {
+        "t": 2800,
+        "ort": "schieb_1"
+       },
+       {
+        "t": 3000,
+        "ort": "schieb_1"
+       },
+       {
+        "t": 6000,
+        "ort": "schieb_1_ende"
+       },
+       {
+        "t": 7500,
+        "ort": "schieb_1_ende"
+       },
+       {
+        "t": 8000,
+        "ort": "gruppe_2",
+        "art": "sprung"
+       },
+       {
+        "t": 11000,
+        "ort": "gruppe_2"
+       },
+       {
+        "t": 11500,
+        "ort": "insel_w",
+        "art": "sprung"
+       },
+       {
+        "t": 12500,
+        "ort": "knopf_w_2"
+       },
+       {
+        "t": 17000,
+        "ort": "knopf_w_2"
+       },
+       {
+        "t": 17500,
+        "ort": "gruppe_2",
+        "art": "sprung"
+       }
+      ]
+     },
+     {"id": "kugel_1", "art": "objekt", "symbol": "kugel", "legende": "Kugel", "quelle": "L3", "beispiel": true, "von": 2000, "bis": 6000, "weg": [{"t": 0, "ort": "kugel_o_1"}, {"t": 3000, "ort": "kugel_o_1"}, {"t": 6000, "ort": "riss_o_1"}]},
+     {"id": "kugel_2", "art": "objekt", "symbol": "kugel", "legende": "Kugel", "quelle": "L3", "beispiel": true, "von": 2000, "bis": 7000, "weg": [{"t": 0, "ort": "kugel_o_2"}, {"t": 3000, "ort": "kugel_o_2"}, {"t": 7000, "ort": "riss_o_3"}]},
+     {"id": "kugel_3", "art": "objekt", "symbol": "kugel", "legende": "Kugel", "quelle": "L3", "beispiel": true, "von": 2000, "bis": 6500, "weg": [{"t": 0, "ort": "kugel_o_3"}, {"t": 3000, "ort": "kugel_o_3"}, {"t": 6500, "ort": "riss_o_2"}]},
+     {"id": "mit_o_2", "art": "spieler", "beispiel": true, "quelle": "Q5", "von": 2000, "bis": 7500, "weg": [{"t": 2000, "ort": "schieb_2"}, {"t": 3000, "ort": "schieb_2"}, {"t": 7000, "ort": "schieb_2_ende"}]},
+     {"id": "mit_o_3", "art": "spieler", "beispiel": true, "quelle": "Q5", "von": 2000, "bis": 7500, "weg": [{"t": 2000, "ort": "schieb_3"}, {"t": 3000, "ort": "schieb_3"}, {"t": 6500, "ort": "schieb_3_ende"}]},
+     {"id": "mit_w_1", "art": "spieler", "beispiel": true, "quelle": "L3", "von": 11500, "bis": 17500, "weg": [{"t": 11500, "ort": "knopf_w_1"}]},
+     {"id": "mit_w_3", "art": "spieler", "beispiel": true, "quelle": "L3", "von": 11500, "bis": 17500, "weg": [{"t": 11500, "ort": "knopf_w_3"}]}
+    ],
+    "flaechen": [{"beispiel": true, "farbe": "lila", "id": "riss_1", "art": "marke", "mechanik": "kugeln", "symbol": "portal", "legende": "Riss", "ort": "riss_o_1", "von": 2000, "bis": 6000}, {"beispiel": true, "farbe": "lila", "id": "riss_2", "art": "marke", "mechanik": "kugeln", "symbol": "portal", "legende": "Riss", "ort": "riss_o_3", "von": 2000, "bis": 7000}, {"beispiel": true, "farbe": "lila", "id": "riss_3", "art": "marke", "mechanik": "kugeln", "symbol": "portal", "legende": "Riss", "ort": "riss_o_2", "von": 2000, "bis": 6500}, {"beleg": {"quelle": "L3", "satz": "Der Splitter fällt in den Replays 4 bis 10 s nach der letzten Kugel."}, "beispiel": true, "farbe": "rot", "id": "splitter_o", "art": "marke", "symbol": "kugel", "legende": "Splitter", "ort": "splitter_o", "von": 2000, "bis": 8000, "text": "Splitter"}, {"beleg": {"quelle": "L3", "satz": "Der Splitter fällt in den Replays 4 bis 10 s nach der letzten Kugel."}, "beispiel": true, "farbe": "rot", "id": "splitter_w", "art": "marke", "symbol": "kugel", "legende": "Splitter", "ort": "splitter_w", "von": 11000, "bis": 17500, "text": "Splitter"}],
+    "schritte": [
+     {
+      "id": "geholt",
+      "t": 0,
+      "ansage": "Xera holt fünf von euch",
+      "text": "Merk dir: Xera holt fünf Spieler auf eine Außenplattform, nie den Tank.",
+      "befehl": "Mach dich für die Außenplattform bereit."
+     },
+     {
+      "id": "ost",
+      "t": 1500,
+      "ansage": "40 %: Außenplattform rechts",
+      "text": "Schieb mit den anderen die drei Kugeln in die Risse.",
+      "befehl": "Schieb die Kugeln in die Risse.",
+      "bild": 4500
+     },
+     {
+      "id": "zurueck",
+      "t": 8000,
+      "ansage": "Zurück in der Mitte",
+      "text": "Mach wieder Schaden auf Xera und weich den Kugeln aus.",
+      "befehl": "Mach Schaden auf Xera."
+     },
+     {
+      "id": "wieder",
+      "t": 9500,
+      "ansage": "Bei 20 % wieder fünf",
+      "text": "Merk dir: Bei 20 % holt Xera wieder fünf Spieler weg.",
+      "befehl": "Mach dich wieder bereit."
+     },
+     {
+      "id": "west",
+      "t": 11000,
+      "ansage": "20 %: Außenplattform links",
+      "text": "Stell dich auf einen freien Knopf und zerstör den Splitter.",
+      "befehl": "Stell dich auf einen Knopf.",
+      "bild": 14500
+     },
+     {
+      "id": "zurueck_2",
+      "t": 17500,
+      "ansage": "Wieder zurück",
+      "text": "Mach weiter Schaden auf Xera.",
+      "befehl": "Greif Xera wieder an."
+     }
+    ]
+   }
+  },
+  {
+   "id": "breakbar",
+   "name": "Breakbar brechen",
+   "karten": [
+    "CC.X",
+    "CCed.X"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "tank": null,
+     "heiler": null
+    },
+    "schritte": [
+     "erste",
+     "zweite"
+    ]
+   },
+   "szene": {
+    "dauer": 7500,
+    "zeitachse": {
+     "start": 90800
+    },
+    "akteure": [
+     {
+      "id": "xera",
+      "art": "boss",
+      "marke": "xera",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "xera_1"
+       }
+      ],
+      "breakbar": {
+       "von": 0,
+       "bis": 5000,
+       "beleg": {
+        "quelle": "L3",
+        "satz": "Eigene Logs: gebrochen nach Median 5 s."
+       }
+      }
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "text": "Gruppe",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_1"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kuppel_du"
+       }
+      ]
+     }
+    ],
+    "flaechen": [{"id": "xera_gebrochen", "art": "marke", "symbol": "gebrochen", "an": "xera", "von": 5000, "legende": "Breakbar gebrochen", "beispiel": true, "beleg": {"quelle": "L3", "satz": "Eigene Logs: gebrochen nach Median 5 s."}}],
+    "schritte": [
+     {
+      "id": "leiste",
+      "t": 0,
+      "ansage": "Breakbar über Xera: jetzt CC",
+      "bild": 2500,
+      "text": "Setz CC ein, etwa Betäuben oder Wegstoßen, egal wo du stehst.",
+      "befehl": "Brich die Breakbar mit CC."
+     },
+     {
+      "id": "gebrochen",
+      "t": 5000,
+      "ansage": "Breakbar gebrochen",
+      "text": "Merk dir: Gemeinsam bricht die Gruppe sie in etwa 5 s.",
+      "befehl": "Mach wieder Schaden auf Xera."
+     }
+    ]
+   }
+  }
+ ],
+ "ohne_szene": [
+  {
+   "karte": "CC.X Fail",
+   "grund": "Folge der Breakbar, kein eigener Ort und keine eigene Aufgabe."
+  }
+ ],
+ "geplant_gespielt": {
+  "geplant": "Der Tank folgt festen Zeiten, Fernkämpfer gehen an Knöpfe, Nahkämpfer an Splitter. Die Intervention wartet, bis die Marionetten die Arme zurückziehen.",
+  "quelle": "Q1",
+  "punkte": [
+   {
+    "thema": "Laser",
+    "heute": "Starke Gruppen lassen Xera in der ersten Hälfte in der Mitte: Sie ist vor dem Laser schon bei 75 %. Statt des Lasers kommt dann die Intervention.",
+    "quelle": "Q1",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Breakbar",
+    "heute": "Gruppen brechen die Breakbar so schnell wie möglich: Xera macht dann 80 % weniger Schaden.",
+    "quelle": "Q1",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Plattformen",
+    "heute": "Knöpfe und Gleiten bleiben Pflicht. Im Top-Log dauerte das Gleiten 93 Sekunden.",
+    "quelle": "L2",
+    "sicherheit": "sicher"
+   }
+  ]
+ },
+ "cheese": [
+  {
+   "titel": "Laser überspringen",
+   "text": "Mit hohem Schaden ist Xera bei 75 %, bevor der erste Laser kommt. Der Tank bleibt dann in der Mitte.",
+   "wer": "Stammgruppen mit hohem Schaden",
+   "risiko": "Zu wenig Schaden: Der Laser trifft den Tank.",
+   "voraussetzungen": [
+    "Hoher Schaden ab der ersten Sekunde",
+    "Der Tank kennt die Laser-Zeit"
+   ],
+   "ausloeser": "Der Kampf beginnt und Xera verliert schnell Leben.",
+   "abbruch": "Der Laser kündigt sich an und Xera steht noch über 75 %.",
+   "rueckfall": "Der Tank zieht Xera sofort zum Laser-Marker, wie sonst auch.",
+   "quelle": "Q1"
+  },
+  {
+   "titel": "Splitter aus der Ferne",
+   "text": "Fernkämpfer zerstören die Splitter, damit niemand dicht daneben Stacks sammelt.",
+   "wer": "Stammgruppen",
+   "risiko": "Nahkämpfer müssen trotzdem mithelfen, sonst dauert es zu lange.",
+   "voraussetzungen": [
+    "Genug Fernkämpfer in der Gruppe"
+   ],
+   "ausloeser": "Ein Splitter erscheint auf deiner Außenplattform.",
+   "abbruch": "Der Splitter steht nach einigen Sekunden noch.",
+   "rueckfall": "Alle gehen zum Splitter und zerstören ihn aus der Nähe.",
+   "quelle": "Q2"
+  }
+ ],
+ "videos": [
+  {
+   "titel": "GW2 | Xera | Solo Heal Alacrity Druid | Tank PoV + Tips-ish",
+   "kanal": "Simetra",
+   "datum": "2025-05-20",
+   "url": "https://www.youtube.com/watch?v=5hmKryXD7b4",
+   "art": "pov",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  },
+  {
+   "titel": "Having TROUBLE Tanking Xera? (Alacrity Heal Specter)",
+   "kanal": "Granite Roots Gamer",
+   "datum": "2025-10-18",
+   "url": "https://www.youtube.com/watch?v=_IAwfNOBi20",
+   "art": "erklaerung",
+   "modus": "normal",
+   "zeitmarke_s": 14
+  },
+  {
+   "titel": "[GW2] Infallible Stronghold of the Faithful | Mesmer PoV",
+   "kanal": "Luthi",
+   "datum": "2026-04-13",
+   "url": "https://www.youtube.com/watch?v=yzxy2Q9fxAI",
+   "art": "rekord",
+   "modus": "normal",
+   "zeitmarke_s": 530
+  }
+ ],
+ "unklar": [
+  {
+   "id": "marker-lage",
+   "thema": "Lage der Tank-Marker",
+   "text": "Pfeil, Kreis und Herz stammen aus einem Video. Quadrat und Stern sind nicht belegt. Der Guide nennt nur den nächsten Marker.",
+   "quellen": [
+    "Q8",
+    "Q3"
+   ],
+   "bezug": [
+    "schritt:erste",
+    "schritt:zweite"
+   ]
+  }
+ ],
+ "geklaert": [
+  {
+   "id": "intervention-prozente",
+   "text": "Im Top-Log kommt die Intervention bei 37,5, 17,5 und 10,2 % Leben, also nach den Schwellen 40, 20 und 10 % (Snow Crows), nicht 35 und 15 % (Hardstuck).",
+   "quellen": [
+    "Q6",
+    "Q3",
+    "Q1"
+   ]
+  },
+  {
+   "id": "g_plattform-zuordnung",
+   "text": "In 11 Logs und 2 Replays liegen die Knöpfe immer im Südosten und Westen, die Kugeln im Osten und Nordwesten.",
+   "quellen": [
+    "L3"
+   ]
+  }
+ ]
+}

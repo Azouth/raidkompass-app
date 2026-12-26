@@ -1,0 +1,3996 @@
+{
+ "stand": 1,
+ "slug": "icebrood-construct",
+ "trigger_ids": [
+  22154
+ ],
+ "nr": 1,
+ "sicherheit": "entwurf",
+ "einleitung": "Ein riesiger Eisgolem, der im Boden steckt. Du stehst dicht an ihm und springst über seine Wellen.",
+ "pruefung": {
+  "mess": {
+   "datum": "2026-12-22",
+   "beleg": "eigene Auswertung"
+  },
+  "sicht": {
+   "datum": "2026-12-22",
+   "beleg": "eigene Auswertung"
+  },
+  "fakten": {
+   "datum": "2026-12-20",
+   "beleg": "eigene Auswertung"
+  }
+ },
+ "spielbuild": {
+  "build": 211823,
+  "datum": "2026-12-15",
+  "quelle": "L1",
+  "hinweis": "Positionen aus 4 öffentlichen Logs der Spielstände 210914 und 211823; das ist der neueste."
+ },
+ "quellen": {
+  "Q1": {
+   "titel": "Snow Crows: Shiverpeaks Pass",
+   "url": "https://snowcrows.com/guides/strikes/icebrood-saga/shiverpeak-pass",
+   "datum": "2025-12-30",
+   "abruf": "2026-12-22"
+  },
+  "Q2": {
+   "titel": "Hardstuck: Shiverpeaks Pass",
+   "url": "https://hardstuck.gg/gw2/guides/icebrood-saga/shiverpeaks-pass/",
+   "abruf": "2026-12-22"
+  },
+  "Q3": {
+   "titel": "MetaBattle: Icebrood Construct Strategy Guide",
+   "url": "https://metabattle.com/wiki/Guide:Icebrood_Construct_(Shiverpeaks_Pass)_Raid_Encounter_Strategy_Guide",
+   "datum": "2026-06-07",
+   "abruf": "2026-12-22"
+  },
+  "Q4": {
+   "titel": "Elite Insights: IcebroodConstruct.cs (Radien, Effekte)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidEncounters/IcebroodSaga/Grothmar/Bosses/IcebroodConstruct.cs",
+   "abruf": "2026-12-22"
+  },
+  "Q5": {
+   "titel": "Guild Wars 2 Wiki: Shiverpeaks Pass",
+   "url": "https://wiki.guildwars2.com/wiki/Shiverpeaks_Pass",
+   "abruf": "2026-12-20"
+  },
+  "Q6": {
+   "titel": "GuildJen: Shiverpeaks Pass Raid Guide",
+   "url": "https://guildjen.com/shiverpeaks-pass-raid-guide/",
+   "datum": "2026-04-07",
+   "abruf": "2026-12-20"
+  },
+  "L1": {
+   "titel": "Messung Icebrood Construct: 4 öffentliche Logs (Median)",
+   "log": "guide-messung/icebrood-construct.json",
+   "modus": "normal",
+   "abruf": "2026-12-22"
+  },
+  "L2": {
+   "titel": "Messung Szenen: 4 öffentliche Logs mit Replay",
+   "log": "guide-messung/icebrood-construct-szenen.json",
+   "modus": "normal",
+   "abruf": "2026-12-22"
+  }
+ },
+ "begriffe": [
+  {
+   "wort": "Icebrood Construct",
+   "erklaerung": "Ein riesiger Golem aus Eis (im deutschen Spiel: Eisbrut-Konstrukt). Der Kampf heißt auch Shiverpeaks Pass."
+  },
+  {
+   "wort": "Welle",
+   "erklaerung": "Ice Shock Wave: ein Ring, der vom Einschlag nach außen läuft (im deutschen Spiel: Eisstoßwelle)."
+  },
+  {
+   "wort": "Eiskugeln",
+   "erklaerung": "Spinning Ice: weiße Brocken, die 20 Sekunden lang weit draußen um den Boss kreisen."
+  },
+  {
+   "wort": "Schwung",
+   "erklaerung": "Der Boss fegt mit dem Arm über die halbe Arena, auf seiner rechten Seite."
+  },
+  {
+   "wort": "Kreisel",
+   "erklaerung": "Nach dem Armschwung zieht ein Wind alle rund acht Sekunden lang um den Boss herum."
+  },
+  {
+   "wort": "Ice Flail",
+   "erklaerung": "Der Armschwung unter 50 % (im deutschen Spiel: Eisflegel). Er kommt zweimal hintereinander."
+  },
+  {
+   "wort": "Platte",
+   "erklaerung": "Eine Eisplatte am Boden. Sie schießt erst kleine Kugeln, später zerschlägt der Boss die rechte."
+  },
+  {
+   "wort": "Platten",
+   "erklaerung": "Zwei Eisplatten am Boden. Sie schießen erst kleine Kugeln, später zerschlägt der Boss die rechte."
+  },
+  {
+   "wort": "große Welle",
+   "erklaerung": "Deadly Ice Shock Wave: Er zerschlägt eine Platte. Die Welle trifft jeden und lässt sich nicht blocken."
+  },
+  {
+   "wort": "Stunbreak",
+   "erklaerung": "Eine Fähigkeit, die eine Betäubung oder ein Umwerfen sofort beendet."
+  },
+  {
+   "wort": "Aegis",
+   "erklaerung": "Ein Boon (im deutschen Spiel: Aegis), der den nächsten Treffer blockt."
+  }
+ ],
+ "arena": {
+  "gelaende": {
+   "art": "prozedural",
+   "stil": "eisschlucht",
+   "umgebung": "fels"
+  },
+  "rechteck": [
+   -32076,
+   -11105,
+   -29376,
+   -8405
+  ],
+  "drehung": 0,
+  "r": 1200,
+  "r_quelle": "Q4",
+  "legende": "Norden ist oben. Der Boss steckt in der Mitte fest. Der Rand ist nur ungefähr.",
+  "formen": [
+   {
+    "art": "kreis",
+    "mitte": "mitte",
+    "r": 1250,
+    "ebene": "boden",
+    "muster": "keins",
+    "rand": "kante",
+    "material": "keins",
+    "quelle": "Q4"
+   }
+  ],
+  "objekte": [],
+  "orte": {
+   "feste_boss": {
+    "x": -30726,
+    "y": -9755,
+    "quelle": "L2",
+    "messung": "feste/orte/boss"
+   },
+   "feste_einschlag_oben_rechts": {
+    "x": -30200,
+    "y": -9300,
+    "quelle": "L2",
+    "messung": "feste/orte/einschlag_oben_rechts"
+   },
+   "feste_einschlag_unten_rechts": {
+    "x": -30270,
+    "y": -10280,
+    "quelle": "L2",
+    "messung": "feste/orte/einschlag_unten_rechts"
+   },
+   "feste_einschlag_unten_links": {
+    "x": -31260,
+    "y": -10210,
+    "quelle": "L2",
+    "messung": "feste/orte/einschlag_unten_links"
+   },
+   "feste_einschlag_oben_links": {
+    "x": -31180,
+    "y": -9230,
+    "quelle": "L2",
+    "messung": "feste/orte/einschlag_oben_links"
+   },
+   "welle_du_1": {
+    "x": -31042,
+    "y": -9973,
+    "quelle": "L2",
+    "messung": "welle/orte/du_1",
+    "beispiel": true
+   },
+   "welle_du_3": {
+    "x": -31037,
+    "y": -9911,
+    "quelle": "L2",
+    "messung": "welle/orte/du_3",
+    "beispiel": true
+   },
+   "welle_du_5": {
+    "x": -31096,
+    "y": -9822,
+    "quelle": "L2",
+    "messung": "welle/orte/du_5",
+    "beispiel": true
+   },
+   "welle_du_6": {
+    "x": -31093,
+    "y": -9836,
+    "quelle": "L2",
+    "messung": "welle/orte/du_6",
+    "beispiel": true
+   },
+   "welle_gruppe_1": {
+    "x": -30994,
+    "y": -9896,
+    "quelle": "L2",
+    "messung": "welle/orte/gruppe_1",
+    "beispiel": true
+   },
+   "welle_gruppe_2": {
+    "x": -30984,
+    "y": -9904,
+    "quelle": "L2",
+    "messung": "welle/orte/gruppe_2",
+    "beispiel": true
+   },
+   "kugeln_du_1": {
+    "x": -30982,
+    "y": -9943,
+    "quelle": "L2",
+    "messung": "kugeln/orte/du_1",
+    "beispiel": true
+   },
+   "kugeln_gruppe_1": {
+    "x": -30927,
+    "y": -9924,
+    "quelle": "L2",
+    "messung": "kugeln/orte/gruppe_1",
+    "beispiel": true
+   },
+   "kugeln_weit_t1": {
+    "x": -30644,
+    "y": -10388,
+    "quelle": "L2",
+    "messung": "kugeln/orte/weit_t1",
+    "beispiel": true
+   },
+   "kugeln_welle": {
+    "x": -30200,
+    "y": -9300,
+    "quelle": "L2",
+    "messung": "kugeln/orte/welle"
+   },
+   "armschwung_s1_1": {
+    "x": -30917,
+    "y": -9855,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s1_1",
+    "beispiel": true
+   },
+   "armschwung_s1_4": {
+    "x": -30840,
+    "y": -9938,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s1_4",
+    "beispiel": true
+   },
+   "armschwung_s1_5": {
+    "x": -30642,
+    "y": -9960,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s1_5",
+    "beispiel": true
+   },
+   "armschwung_s1_6": {
+    "x": -30506,
+    "y": -9816,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s1_6",
+    "beispiel": true
+   },
+   "armschwung_s1_7": {
+    "x": -30536,
+    "y": -9618,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s1_7",
+    "beispiel": true
+   },
+   "armschwung_s1_8": {
+    "x": -30708,
+    "y": -9515,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s1_8",
+    "beispiel": true
+   },
+   "armschwung_s1_9": {
+    "x": -30898,
+    "y": -9579,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s1_9",
+    "beispiel": true
+   },
+   "armschwung_s1_10": {
+    "x": -30978,
+    "y": -9764,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s1_10",
+    "beispiel": true
+   },
+   "armschwung_s1_11": {
+    "x": -30897,
+    "y": -9949,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s1_11",
+    "beispiel": true
+   },
+   "armschwung_s1_12": {
+    "x": -30709,
+    "y": -10019,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s1_12",
+    "beispiel": true
+   },
+   "armschwung_s1_13": {
+    "x": -30525,
+    "y": -9935,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s1_13",
+    "beispiel": true
+   },
+   "armschwung_s1_14": {
+    "x": -30451,
+    "y": -9746,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s1_14",
+    "beispiel": true
+   },
+   "armschwung_s1_15": {
+    "x": -30527,
+    "y": -9558,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s1_15",
+    "beispiel": true
+   },
+   "armschwung_s1_16": {
+    "x": -30711,
+    "y": -9470,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s1_16",
+    "beispiel": true
+   },
+   "armschwung_s1_17": {
+    "x": -30863,
+    "y": -9498,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s1_17",
+    "beispiel": true
+   },
+   "armschwung_s2_1": {
+    "x": -30866,
+    "y": -9833,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s2_1",
+    "beispiel": true
+   },
+   "armschwung_s2_4": {
+    "x": -30782,
+    "y": -9905,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s2_4",
+    "beispiel": true
+   },
+   "armschwung_s2_5": {
+    "x": -30596,
+    "y": -9863,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s2_5",
+    "beispiel": true
+   },
+   "armschwung_s2_6": {
+    "x": -30569,
+    "y": -9673,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s2_6",
+    "beispiel": true
+   },
+   "armschwung_s2_7": {
+    "x": -30734,
+    "y": -9570,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s2_7",
+    "beispiel": true
+   },
+   "armschwung_s2_8": {
+    "x": -30900,
+    "y": -9672,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s2_8",
+    "beispiel": true
+   },
+   "armschwung_s2_9": {
+    "x": -30892,
+    "y": -9868,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s2_9",
+    "beispiel": true
+   },
+   "armschwung_s2_10": {
+    "x": -30719,
+    "y": -9963,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s2_10",
+    "beispiel": true
+   },
+   "armschwung_s2_11": {
+    "x": -30544,
+    "y": -9870,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s2_11",
+    "beispiel": true
+   },
+   "armschwung_s2_12": {
+    "x": -30521,
+    "y": -9673,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s2_12",
+    "beispiel": true
+   },
+   "armschwung_s2_13": {
+    "x": -30665,
+    "y": -9536,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s2_13",
+    "beispiel": true
+   },
+   "armschwung_s2_14": {
+    "x": -30862,
+    "y": -9565,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s2_14",
+    "beispiel": true
+   },
+   "armschwung_s2_15": {
+    "x": -30966,
+    "y": -9737,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s2_15",
+    "beispiel": true
+   },
+   "armschwung_s2_16": {
+    "x": -30903,
+    "y": -9927,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s2_16",
+    "beispiel": true
+   },
+   "armschwung_s2_17": {
+    "x": -30770,
+    "y": -10006,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s2_17",
+    "beispiel": true
+   },
+   "armschwung_s3_1": {
+    "x": -30887,
+    "y": -9843,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s3_1",
+    "beispiel": true
+   },
+   "armschwung_s3_4": {
+    "x": -30806,
+    "y": -9920,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s3_4",
+    "beispiel": true
+   },
+   "armschwung_s3_5": {
+    "x": -30611,
+    "y": -9908,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s3_5",
+    "beispiel": true
+   },
+   "armschwung_s3_6": {
+    "x": -30529,
+    "y": -9730,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s3_6",
+    "beispiel": true
+   },
+   "armschwung_s3_7": {
+    "x": -30641,
+    "y": -9568,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s3_7",
+    "beispiel": true
+   },
+   "armschwung_s3_8": {
+    "x": -30838,
+    "y": -9575,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s3_8",
+    "beispiel": true
+   },
+   "armschwung_s3_9": {
+    "x": -30945,
+    "y": -9742,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s3_9",
+    "beispiel": true
+   },
+   "armschwung_s3_10": {
+    "x": -30873,
+    "y": -9927,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s3_10",
+    "beispiel": true
+   },
+   "armschwung_s3_11": {
+    "x": -30681,
+    "y": -9984,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s3_11",
+    "beispiel": true
+   },
+   "armschwung_s3_12": {
+    "x": -30517,
+    "y": -9870,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s3_12",
+    "beispiel": true
+   },
+   "armschwung_s3_13": {
+    "x": -30496,
+    "y": -9671,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s3_13",
+    "beispiel": true
+   },
+   "armschwung_s3_14": {
+    "x": -30632,
+    "y": -9523,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s3_14",
+    "beispiel": true
+   },
+   "armschwung_s3_15": {
+    "x": -30833,
+    "y": -9522,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s3_15",
+    "beispiel": true
+   },
+   "armschwung_s3_16": {
+    "x": -30973,
+    "y": -9668,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s3_16",
+    "beispiel": true
+   },
+   "armschwung_s3_17": {
+    "x": -30987,
+    "y": -9822,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s3_17",
+    "beispiel": true
+   },
+   "armschwung_s4_1": {
+    "x": -30896,
+    "y": -9865,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s4_1",
+    "beispiel": true
+   },
+   "armschwung_s4_2": {
+    "x": -30874,
+    "y": -9838,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s4_2",
+    "beispiel": true
+   },
+   "armschwung_s4_4": {
+    "x": -30791,
+    "y": -9912,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s4_4",
+    "beispiel": true
+   },
+   "armschwung_s4_5": {
+    "x": -30600,
+    "y": -9881,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s4_5",
+    "beispiel": true
+   },
+   "armschwung_s4_6": {
+    "x": -30550,
+    "y": -9694,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s4_6",
+    "beispiel": true
+   },
+   "armschwung_s4_7": {
+    "x": -30623,
+    "y": -9635,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s4_7",
+    "beispiel": true
+   },
+   "armschwung_s4_8": {
+    "x": -30750,
+    "y": -9592,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s4_8",
+    "beispiel": true
+   },
+   "armschwung_s4_9": {
+    "x": -30830,
+    "y": -9624,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s4_9",
+    "beispiel": true
+   },
+   "armschwung_s4_10": {
+    "x": -30884,
+    "y": -9759,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s4_10",
+    "beispiel": true
+   },
+   "armschwung_s4_11": {
+    "x": -30843,
+    "y": -9898,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s4_11",
+    "beispiel": true
+   },
+   "armschwung_s4_12": {
+    "x": -30721,
+    "y": -9904,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s4_12",
+    "beispiel": true
+   },
+   "armschwung_s4_13": {
+    "x": -30623,
+    "y": -9871,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s4_13",
+    "beispiel": true
+   },
+   "armschwung_s4_14": {
+    "x": -30508,
+    "y": -9790,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s4_14",
+    "beispiel": true
+   },
+   "armschwung_s4_15": {
+    "x": -30494,
+    "y": -9688,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s4_15",
+    "beispiel": true
+   },
+   "armschwung_s4_16": {
+    "x": -30567,
+    "y": -9610,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s4_16",
+    "beispiel": true
+   },
+   "armschwung_s4_17": {
+    "x": -30668,
+    "y": -9623,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s4_17",
+    "beispiel": true
+   },
+   "armschwung_s4_18": {
+    "x": -30612,
+    "y": -9897,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s4_18",
+    "beispiel": true
+   },
+   "armschwung_s4_19": {
+    "x": -30722,
+    "y": -9971,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s4_19",
+    "beispiel": true
+   },
+   "armschwung_s5_1": {
+    "x": -30944,
+    "y": -9864,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s5_1",
+    "beispiel": true
+   },
+   "armschwung_s5_4": {
+    "x": -30966,
+    "y": -10001,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s5_4",
+    "beispiel": true
+   },
+   "armschwung_s5_5": {
+    "x": -30784,
+    "y": -10098,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s5_5",
+    "beispiel": true
+   },
+   "armschwung_s5_6": {
+    "x": -30580,
+    "y": -10075,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s5_6",
+    "beispiel": true
+   },
+   "armschwung_s5_7": {
+    "x": -30424,
+    "y": -9942,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s5_7",
+    "beispiel": true
+   },
+   "armschwung_s5_8": {
+    "x": -30395,
+    "y": -9736,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s5_8",
+    "beispiel": true
+   },
+   "armschwung_s5_9": {
+    "x": -30469,
+    "y": -9543,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s5_9",
+    "beispiel": true
+   },
+   "armschwung_s5_10": {
+    "x": -30640,
+    "y": -9429,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s5_10",
+    "beispiel": true
+   },
+   "armschwung_s5_11": {
+    "x": -30845,
+    "y": -9435,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s5_11",
+    "beispiel": true
+   },
+   "armschwung_s5_12": {
+    "x": -31010,
+    "y": -9557,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s5_12",
+    "beispiel": true
+   },
+   "armschwung_s5_13": {
+    "x": -31076,
+    "y": -9751,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s5_13",
+    "beispiel": true
+   },
+   "armschwung_s5_14": {
+    "x": -31023,
+    "y": -9949,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s5_14",
+    "beispiel": true
+   },
+   "armschwung_s5_15": {
+    "x": -30868,
+    "y": -10085,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s5_15",
+    "beispiel": true
+   },
+   "armschwung_s5_16": {
+    "x": -30666,
+    "y": -10090,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s5_16",
+    "beispiel": true
+   },
+   "armschwung_s5_17": {
+    "x": -30522,
+    "y": -10024,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s5_17",
+    "beispiel": true
+   },
+   "armschwung_s5_18": {
+    "x": -30616,
+    "y": -10028,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s5_18",
+    "beispiel": true
+   },
+   "armschwung_s5_19": {
+    "x": -30824,
+    "y": -9980,
+    "quelle": "L2",
+    "messung": "armschwung/orte/s5_19",
+    "beispiel": true
+   },
+   "arm_bricht_gruppe_1": {
+    "x": -30978,
+    "y": -9900,
+    "quelle": "L2",
+    "messung": "arm_bricht/orte/gruppe_1",
+    "beispiel": true
+   },
+   "arm_bricht_gruppe_2": {
+    "x": -31021,
+    "y": -9888,
+    "quelle": "L2",
+    "messung": "arm_bricht/orte/gruppe_2",
+    "beispiel": true
+   },
+   "arm_bricht_du_1": {
+    "x": -31066,
+    "y": -9971,
+    "quelle": "L2",
+    "messung": "arm_bricht/orte/du_1",
+    "beispiel": true
+   },
+   "arm_bricht_fliegt_1": {
+    "x": -31235,
+    "y": -10078,
+    "quelle": "L2",
+    "messung": "arm_bricht/orte/fliegt_1",
+    "beispiel": true
+   },
+   "arm_bricht_fliegt_2": {
+    "x": -31096,
+    "y": -9963,
+    "quelle": "L2",
+    "messung": "arm_bricht/orte/fliegt_2",
+    "beispiel": true
+   },
+   "flail_du_1": {
+    "x": -31134,
+    "y": -9874,
+    "quelle": "L2",
+    "messung": "flail/orte/du_1",
+    "beispiel": true
+   },
+   "flail_du_2": {
+    "x": -31125,
+    "y": -9902,
+    "quelle": "L2",
+    "messung": "flail/orte/du_2",
+    "beispiel": true
+   },
+   "flail_gruppe_1": {
+    "x": -31025,
+    "y": -9887,
+    "quelle": "L2",
+    "messung": "flail/orte/gruppe_1",
+    "beispiel": true
+   },
+   "flail_vorn_t3": {
+    "x": -30454,
+    "y": -9534,
+    "quelle": "L2",
+    "messung": "flail/orte/vorn_t3",
+    "beispiel": true
+   },
+   "flail_platte_rechts": {
+    "x": -31110,
+    "y": -10080,
+    "quelle": "L2",
+    "messung": "flail/orte/platte_rechts"
+   },
+   "flail_platte_links": {
+    "x": -30200,
+    "y": -9300,
+    "quelle": "L2",
+    "messung": "flail/orte/platte_links"
+   },
+   "deadly_du_1": {
+    "x": -30400,
+    "y": -9431,
+    "quelle": "L2",
+    "messung": "deadly/orte/du_1",
+    "beispiel": true
+   },
+   "deadly_gruppe_1": {
+    "x": -30554,
+    "y": -9527,
+    "quelle": "L2",
+    "messung": "deadly/orte/gruppe_1",
+    "beispiel": true
+   },
+   "deadly_gruppe_2": {
+    "x": -30460,
+    "y": -9553,
+    "quelle": "L2",
+    "messung": "deadly/orte/gruppe_2",
+    "beispiel": true
+   },
+   "deadly_platte_rechts": {
+    "x": -30400,
+    "y": -10140,
+    "quelle": "L2",
+    "messung": "deadly/orte/platte_rechts"
+   },
+   "deadly_platte_links": {
+    "x": -31180,
+    "y": -9230,
+    "quelle": "L2",
+    "messung": "deadly/orte/platte_links"
+   },
+   "deadly_weg_1": {
+    "x": -30681,
+    "y": -9237,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "deadly_weg_2": {
+    "x": -31012,
+    "y": -9216,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "gruppe_1": {
+    "x": -30960,
+    "y": -9908,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Phase 1/gruppe",
+    "beispiel": true
+   },
+   "gruppe_2": {
+    "x": -30981,
+    "y": -9857,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Phase 2/gruppe",
+    "beispiel": true
+   },
+   "gruppe_pause": {
+    "x": -30931,
+    "y": -9868,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Pause nach 50 %/gruppe",
+    "beispiel": true
+   },
+   "boss_1": {
+    "x": -30726,
+    "y": -9755,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Phase 1/boss/Legendary Icebrood Construct"
+   },
+   "boss_2": {
+    "x": -30726,
+    "y": -9755,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Phase 2/boss/Legendary Icebrood Construct"
+   },
+   "boss_pause": {
+    "x": -30726,
+    "y": -9755,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Pause nach 50 %/boss/Legendary Icebrood Construct"
+   },
+   "mitte": {
+    "x": -30726,
+    "y": -9755,
+    "quelle": "L1",
+    "messung": "normal/alle/boss_start/Legendary Icebrood Construct"
+   }
+  }
+ },
+ "rollen": [
+  {
+   "id": "dps",
+   "name": "DPS",
+   "kurz": "Mach Schaden."
+  },
+  {
+   "id": "heiler",
+   "name": "Heiler",
+   "kurz": "Halt die Gruppe am Leben."
+  }
+ ],
+ "modi": {
+  "normal": {
+   "enrage_s": 720,
+   "quelle": "Q2"
+  }
+ },
+ "sonderaufgaben": "Feste Sonderrollen gibt es hier nicht, sprecht nur ab, wer Stability gibt.",
+ "schritte": [
+  {
+   "id": "anfang",
+   "titel": "Anfang: drei Wellen, dann Eis",
+   "hp": "100 bis 85 %",
+   "hp_bereich": [
+    100,
+    85
+   ],
+   "ei_phasen": [
+    "Phase 1"
+   ],
+   "mechaniken": [
+    "konstrukt",
+    "ShockWave.H",
+    "einschlag",
+    "SpinIce.H",
+    "aura"
+   ],
+   "was": "Er schlägt dreimal zu, dann kreisen Eiskugeln, alle 29 Sekunden von vorn.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh mit allen dicht am Boss. Spring über jede Welle, die auf dich zukommt. Bleib innen, solange die Eiskugeln kreisen.",
+     "kurz": "Steh dicht am Boss und spring über die Wellen.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_1"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "einschlag",
+       "ort": {
+        "x": -30270,
+        "y": -10280
+       },
+       "text": "Einschlag",
+       "beispiel": true
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_1",
+       "text": "Gruppe"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": -31144,
+        "y": -9718
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Steh mit der Gruppe dicht am Boss. Heil durchgehend, alle verlieren alle drei Sekunden etwas Leben.",
+     "kurz": "Heil durchgehend, bleib dicht am Boss."
+    }
+   }
+  },
+  {
+   "id": "schwung",
+   "titel": "Ab 85 %: Armschwung dazu",
+   "hp": "85 bis 50 %",
+   "hp_bereich": [
+    85,
+    50
+   ],
+   "ei_phasen": [
+    "Phase 1"
+   ],
+   "mechaniken": [
+    "A.Swing",
+    "ArmSwing.CC",
+    "Ice Arm Swing",
+    "I.Crystal",
+    "ShockWave.H",
+    "einschlag",
+    "SpinIce.H",
+    "aura"
+   ],
+   "was": "Nach den Eiskugeln fegt sein Arm über die halbe Arena.",
+   "szenen": {
+    "dps": {
+     "satz": "Benutz Stability, wenn er nach den Eiskugeln ausholt. Danach treibt ihr um den Boss, mach dabei weiter Schaden. Lauf am Ende zurück zur Gruppe.",
+     "kurz": "Benutz Stability beim Schwung, dann sammelt euch wieder.",
+     "objekte": [
+      {
+       "art": "kegel",
+       "mechanik": "A.Swing",
+       "ort": "boss_1",
+       "richtung": -131.5,
+       "breite": 195,
+       "text": "Schwung"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_1"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_1",
+       "text": "Gruppe"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": -31144,
+        "y": -9718
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Gib Stability, bevor er nach den Eiskugeln ausholt. Heil im Kreisel weiter und hol danach alle wieder zusammen.",
+     "kurz": "Gib Stability vor dem Schwung, heil im Kreisel weiter."
+    }
+   }
+  },
+  {
+   "id": "bruch",
+   "titel": "50 %: der Arm bricht",
+   "hp": "bei 50 %",
+   "hp_bereich": [
+    50,
+    50
+   ],
+   "ei_phasen": [],
+   "abschnitte": [
+    "Pause nach 50 %"
+   ],
+   "mechaniken": [
+    "arm_bricht",
+    "aura"
+   ],
+   "was": "Er nimmt zehn Sekunden keinen Schaden, dann stößt er alle weg.",
+   "szenen": {
+    "dps": {
+     "satz": "Heb dir starke Angriffe für danach auf. Benutz Stability oder Aegis kurz vor dem Ende der Pause.",
+     "kurz": "Warte zehn Sekunden, dann benutz Stability.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_pause"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_pause",
+       "text": "Gruppe"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": -31126,
+        "y": -9741
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Heil in der Pause alle voll. Gib nach etwa neun Sekunden Stability oder Aegis.",
+     "kurz": "Heil alle voll, gib nach neun Sekunden Stability."
+    }
+   }
+  },
+  {
+   "id": "platten",
+   "titel": "Unter 50 %: Platten und große Welle",
+   "hp": "50 bis 0 %",
+   "hp_bereich": [
+    50,
+    0
+   ],
+   "ei_phasen": [
+    "Phase 2"
+   ],
+   "mechaniken": [
+    "platten",
+    "Ice Orbs",
+    "Frostbite.H",
+    "I.Flail",
+    "IceFlail.CC",
+    "einschlag_platte",
+    "D.IceWave",
+    "Deadly Ice Shock Wave",
+    "I.Crystal",
+    "aura"
+   ],
+   "was": "Er stellt zwei Platten auf, schwingt zweimal und zerschlägt die rechte.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh hinter dem Boss, wenn die Platten erscheinen, und bleib dort. Benutz nach dem zweiten Schwung Stability und Protection gegen die große Welle.",
+     "kurz": "Steh hinter ihm, benutz Stability vor der großen Welle.",
+     "objekte": [
+      {
+       "art": "kegel",
+       "mechanik": "I.Flail",
+       "ort": "boss_2",
+       "richtung": -46,
+       "breite": 195,
+       "text": "Schwung"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_2"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "platten",
+       "ort": {
+        "x": -31110,
+        "y": -10080
+       },
+       "beispiel": true,
+       "text": "Rechte Platte"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "platten",
+       "ort": {
+        "x": -30200,
+        "y": -9300
+       },
+       "beispiel": true,
+       "text": "Linke Platte",
+       "rang": "neben"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_2",
+       "text": "Gruppe"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": -31141,
+        "y": -9644
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Gib nach dem zweiten Schwung Stability und Protection. Halt eine starke Heilung für die große Welle bereit.",
+     "kurz": "Gib Stability und Protection, dann heil die große Welle weg."
+    }
+   }
+  }
+ ],
+ "mechaniken": [
+  {
+   "id": "konstrukt",
+   "form": "boss",
+   "art": "wissen",
+   "info": "Das Icebrood Construct steckt im Boden und dreht sich nur.",
+   "tun": "Steh dicht an ihm und mach Schaden.",
+   "text": {
+    "name": "Icebrood Construct",
+    "was": "Ein riesiger Eisgolem. Er steckt im Boden fest und dreht sich nur."
+   },
+   "verhalten": {
+    "art": "fest",
+    "beleg": "In vier Logs steht der Boss immer am selben Punkt.",
+    "quelle": "L2"
+   }
+  },
+  {
+   "ei_name": "ShockWave.H",
+   "form": "kreis",
+   "art": "ausweichen",
+   "info": "Er schlägt dreimal zu, jedes Mal läuft eine Welle nach außen.",
+   "tun": "Spring über jede Welle.",
+   "r": 60,
+   "r_ende": 1200,
+   "farbe": "blau",
+   "quelle": "L2",
+   "legende": "Welle",
+   "verhalten": {
+    "art": "waechst",
+    "beleg": "Snow Crows: Die Welle läuft vom Einschlag nach außen, bis 1200 weit.",
+    "quelle": "Q1"
+   },
+   "zeit": {
+    "erstes": 1894,
+    "waechst": 2400,
+    "lebt": 2400,
+    "quelle": "L2",
+    "beleg": "76 Treffer in vier Logs: Die Welle läuft 500 E/s schnell."
+   }
+  },
+  {
+   "id": "einschlag",
+   "form": "kreis",
+   "art": "ausweichen",
+   "info": "Unter seinem Arm erscheint ein Kreis, dort schlägt er zu.",
+   "tun": "Geh aus dem Kreis.",
+   "r": 200,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "legende": "Einschlag",
+   "text": {
+    "name": "Einschlag",
+    "was": "Sein Arm trifft den Kreis nach anderthalb Sekunden. Dort beginnt die Welle.",
+    "ausweichen": "Bleib dicht am Boss, der Kreis liegt weiter draußen."
+   },
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Elite Insights: Kreis r 200 am Einschlag. Er schlägt nach 1,5 s zu.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "laedt": 1500,
+    "lebt": 1500,
+    "quelle": "L2",
+    "beleg": "Die Welle startet in vier Logs 1,5 s nach Cast-Beginn."
+   }
+  },
+  {
+   "ei_name": "SpinIce.H",
+   "form": "geschosse",
+   "art": "ausweichen",
+   "info": "Eiskugeln kreisen 20 Sekunden lang weit um den Boss.",
+   "tun": "Bleib dicht am Boss.",
+   "stueck": 1,
+   "r": 600,
+   "r_ende": 600,
+   "farbe": "weiss",
+   "quelle": "L2",
+   "legende": "Eiskugel",
+   "verhalten": {
+    "art": "bewegt",
+    "beleg": "Replay: 24 Kugeln kreisen auf festen Bahnen ab 600 um den Boss.",
+    "quelle": "L2"
+   },
+   "zeit": {
+    "erstes": 19200,
+    "lebt": 20000,
+    "quelle": "L2",
+    "beleg": "Sechs Casts in vier Logs: Kugeln ab 2,8 s nach Cast-Beginn, 20 s lang."
+   }
+  },
+  {
+   "ei_name": "A.Swing",
+   "form": "kegel",
+   "art": "ausweichen",
+   "info": "Sein Arm fegt über seine ganze rechte Seite.",
+   "tun": "Benutz Stability, bevor der Arm kommt.",
+   "r": 1200,
+   "breite": 195,
+   "farbe": "orange",
+   "quelle": "L2",
+   "legende": "Schwung",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Der Arm fegt in 0,5 s von hinten nach vorn.",
+    "quelle": "L2"
+   },
+   "zeit": {
+    "erstes": 21682,
+    "laedt": 1500,
+    "lebt": 2100,
+    "quelle": "L2",
+    "beleg": "Zwölf Treffer in vier Logs, 1,5 bis 2,0 s nach Cast-Beginn."
+   }
+  },
+  {
+   "ei_name": "ArmSwing.CC",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Ohne Stability wirft dich der Schwung um.",
+   "tun": "Heb dir Stability oder einen Stunbreak auf."
+  },
+  {
+   "ei_name": "Ice Arm Swing",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Nach dem Schwung treibt ihr acht Sekunden um den Boss.",
+   "tun": "Mach dabei weiter Schaden."
+  },
+  {
+   "ei_name": "I.Crystal",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Unter einem Spieler erscheint ein roter Kreis, dann fällt Eis.",
+   "tun": "Geh aus dem roten Kreis."
+  },
+  {
+   "id": "aura",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Alle drei Sekunden verliert ihr alle etwas Leben.",
+   "tun": "Bleib bei den Heilern.",
+   "text": {
+    "name": "Frostbite Aura",
+    "was": "Alle drei Sekunden nehmen alle etwas Schaden, egal wo sie stehen."
+   }
+  },
+  {
+   "id": "arm_bricht",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Bei 50 % bricht sein Arm, dann stößt er alle weg.",
+   "tun": "Benutz Stability kurz vor dem Ende der Pause.",
+   "text": {
+    "name": "Shatter Arm",
+    "was": "Er nimmt zehn Sekunden keinen Schaden. Kurz vor dem Ende dreht er sich und stößt alle weg.",
+    "ausweichen": "Stability oder Aegis verhindert den Stoß."
+   },
+   "zeit": {
+    "quelle": "L2",
+    "beleg": "Vier Logs: Der Stoß kommt 9,7 s nach Beginn der Pause."
+   }
+  },
+  {
+   "ei_name": "I.Flail",
+   "form": "kegel",
+   "art": "ausweichen",
+   "info": "Ab 50 % fegt er zweimal hintereinander über seine rechte Seite.",
+   "tun": "Steh hinter ihm.",
+   "r": 1200,
+   "breite": 195,
+   "farbe": "orange",
+   "quelle": "L2",
+   "legende": "Schwung",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Der Arm fegt in rund einer Sekunde über die halbe Arena.",
+    "quelle": "L2"
+   },
+   "zeit": {
+    "laedt": 2000,
+    "lebt": 3200,
+    "quelle": "L2",
+    "beleg": "18 Treffer in vier Logs, 1,8 bis 3,2 s nach Cast-Beginn."
+   }
+  },
+  {
+   "ei_name": "IceFlail.CC",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Ohne Stability stößt dich auch dieser Schwung weg.",
+   "tun": "Benutz Stability oder einen Stunbreak."
+  },
+  {
+   "id": "platten",
+   "form": "kreis",
+   "art": "wissen",
+   "info": "Er stellt zwei Eisplatten auf, rechts und links von sich.",
+   "tun": "Merk dir die rechte Platte.",
+   "text": {
+    "name": "Eisplatten",
+    "was": "Zwei Platten aus Eis. Die rechte zerschlägt er nach drei Drehungen."
+   },
+   "r": 90,
+   "farbe": "blau",
+   "quelle": "L2",
+   "legende": "Eisplatte",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Beide Platten bleiben liegen, bis er die rechte zerschlägt.",
+    "quelle": "L2"
+   },
+   "zeit": {
+    "lebt": 25000,
+    "quelle": "L2",
+    "beleg": "Log T3: rechte Platte von 89,6 bis 112,0 s, die linke bleibt länger."
+   }
+  },
+  {
+   "ei_name": "Ice Orbs",
+   "form": "geschosse",
+   "art": "ausweichen",
+   "info": "Die Platten schießen kleine Eiskugeln in alle Richtungen.",
+   "tun": "Bleib am Boss, sie bremsen dich nur kurz.",
+   "stueck": 3,
+   "r_ende": 1200,
+   "dreht": 7.7,
+   "farbe": "tuerkis",
+   "quelle": "L2",
+   "legende": "Kleine Eiskugel",
+   "verhalten": {
+    "art": "bewegt",
+    "beleg": "Replay: drei Kugeln je Wurf, sie fliegen 300 E/s geradeaus.",
+    "quelle": "L2"
+   },
+   "zeit": {
+    "lebt": 4000,
+    "quelle": "L2",
+    "beleg": "Replay: alle 0,52 s ein Wurf, 11 s lang, je 4 Grad weiter."
+   }
+  },
+  {
+   "ei_name": "Frostbite.H",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Eine frische Platte macht Schaden, solange sie schießt.",
+   "tun": "Steig erst später auf die Platte."
+  },
+  {
+   "ei_name": "D.IceWave",
+   "form": "kreis",
+   "art": "ausweichen",
+   "info": "Er zerschlägt die rechte Platte, die Welle trifft alle.",
+   "tun": "Benutz Stability und Protection, dann heil dich.",
+   "r": 60,
+   "r_ende": 1200,
+   "farbe": "rot",
+   "quelle": "L2",
+   "legende": "Große Welle",
+   "verhalten": {
+    "art": "waechst",
+    "beleg": "Schaden in Logs: Wer weiter von der Platte steht, wird später getroffen.",
+    "quelle": "L2"
+   },
+   "zeit": {
+    "waechst": 1560,
+    "lebt": 1560,
+    "quelle": "L2",
+    "beleg": "16 Treffer in vier Wellen: Start 2,45 s nach Cast-Beginn, 770 E/s."
+   }
+  },
+  {
+   "id": "einschlag_platte",
+   "form": "kreis",
+   "art": "wissen",
+   "info": "Er holt aus und zielt auf die rechte Platte.",
+   "tun": "Halt dich bereit.",
+   "r": 200,
+   "farbe": "orange",
+   "quelle": "Q3",
+   "legende": "Hier schlägt er zu",
+   "text": {
+    "name": "Schlag auf die Platte",
+    "was": "Er dreht sich zur rechten Platte und holt vier Sekunden aus."
+   },
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "MetaBattle: Er dreht sich zur Platte und schlägt sie kaputt.",
+    "quelle": "Q3"
+   },
+   "zeit": {
+    "laedt": 4376,
+    "lebt": 4376,
+    "quelle": "L2",
+    "beleg": "Log T3: Drehung bei 104,8 s, Einschlag bei 112,0 s."
+   }
+  },
+  {
+   "ei_name": "Deadly Ice Shock Wave",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "So heißt die große Welle im Log.",
+   "tun": "Merk dir: Sie kommt nach jedem Paar Schwünge."
+  }
+ ],
+ "geplant_gespielt": {
+  "geplant": "Ihr springt von einer Eisplatte über die große Welle.",
+  "quelle": "Q3",
+  "punkte": [
+   {
+    "thema": "Große Welle",
+    "heute": "Fast alle bleiben am Boss und halten sie mit Stability aus.",
+    "quelle": "L2",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Platz",
+    "heute": "Die Gruppe steht den ganzen Kampf an einer Stelle dicht am Boss.",
+    "quelle": "L2",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Roter Kreis",
+    "heute": "Kaum jemand geht raus, die Heiler heilen den Treffer weg.",
+    "quelle": "L2",
+    "sicherheit": "wahrscheinlich"
+   },
+   {
+    "thema": "Tempo",
+    "heute": "Volle Gruppen brauchen rund eine Minute. Drei Spieler brauchten knapp drei Minuten.",
+    "quelle": "L2",
+    "sicherheit": "sicher"
+   }
+  ]
+ },
+ "cheese": [],
+ "videos": [
+  {
+   "titel": "Get Good At Shiverpeaks Pass | Guild Wars 2 TL;DR",
+   "kanal": "ProjektDyad",
+   "datum": "2026-03-06",
+   "url": "https://www.youtube.com/watch?v=8t5VOBsJMIw",
+   "art": "erklaerung",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  }
+ ],
+ "unklar": [
+  {
+   "id": "g_rand",
+   "thema": "Wo die Lichtung aufhört",
+   "text": "Keine Quelle nennt die Kante. Spieler standen in vier Logs höchstens 775 vom Boss. Die Karte zeigt darum 1250, etwas mehr als die Wellen.",
+   "quellen": [
+    "L2"
+   ],
+   "bezug": [
+    "ort:mitte"
+   ]
+  },
+  {
+   "id": "g_wellen-start",
+   "thema": "Wann die Welle losläuft",
+   "text": "Elite Insights zeichnet die Welle erst drei Sekunden nach dem Ausholen. Der Schaden in vier Logs passt zu anderthalb Sekunden. Die Szene folgt den Logs.",
+   "quellen": [
+    "Q4",
+    "L2"
+   ],
+   "bezug": [
+    "mechanik:ShockWave.H"
+   ]
+  },
+  {
+   "id": "g_schwung-breite",
+   "thema": "Wie breit der Schwung ist",
+   "text": "Die Guides sagen halbe Arena. Treffer in Logs reichen bis knapp hinter den Boss. Die Szene zeigt 195 Grad, wie ein Vermerk in Elite Insights.",
+   "quellen": [
+    "Q3",
+    "Q4",
+    "L2"
+   ],
+   "bezug": [
+    "mechanik:A.Swing",
+    "mechanik:I.Flail"
+   ]
+  },
+  {
+   "id": "g_kristall",
+   "thema": "Größe des roten Kreises",
+   "text": "Keine Quelle nennt den Radius. In Logs trafen Kristalle Spieler bis rund 190 vom Ziel. Darum gibt es dazu keine Szene.",
+   "quellen": [
+    "Q1",
+    "L2"
+   ],
+   "bezug": [
+    "mechanik:I.Crystal"
+   ]
+  },
+  {
+   "id": "g_platten-groesse",
+   "thema": "Größe der Eisplatten",
+   "text": "Der Ort der Platten ist gemessen, ihre Größe nicht. Die Karte zeigt sie mit Radius 90.",
+   "quellen": [
+    "L2"
+   ],
+   "bezug": [
+    "mechanik:platten"
+   ]
+  },
+  {
+   "id": "g_umwerfen",
+   "thema": "Wirft die Welle um",
+   "text": "Hardstuck sagt, die Welle wirft um. Laut Wiki tut sie das wegen eines Fehlers nicht. In vier Logs kostete sie nur Leben.",
+   "quellen": [
+    "Q2",
+    "Q5",
+    "L2"
+   ],
+   "bezug": [
+    "mechanik:ShockWave.H"
+   ]
+  }
+ ],
+ "geklaert": [
+  {
+   "id": "drehsinn",
+   "text": "Drehung: nach jedem Schlag 90 Grad gegen den Uhrzeigersinn, je Durchgang ein Viertel weiter. So steht es im Wiki, und vier Logs zeigen es.",
+   "quellen": [
+    "Q5",
+    "L2"
+   ]
+  },
+  {
+   "id": "g_platten-lage",
+   "text": "Eisplatten: Die rechte liegt 503 vom Boss, die linke rund 695. Sechs Durchgänge in vier Logs.",
+   "quellen": [
+    "L2"
+   ]
+  },
+  {
+   "id": "g_phase2-folge",
+   "text": "Unter 50 % dreht er sich dreimal um 90 Grad: Schwung, Schwung, große Welle. In allen fünf Durchgängen gleich.",
+   "quellen": [
+    "L2",
+    "Q3"
+   ]
+  }
+ ],
+ "mechanik_liste": [
+  {
+   "id": "welle",
+   "name": "Wellen: jedes Mal springen",
+   "karten": [
+    "ShockWave.H",
+    "einschlag"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "anfang",
+     "schwung"
+    ]
+   },
+   "szene": {
+    "dauer": 10800,
+    "zeitachse": {
+     "start": 5700
+    },
+    "ausschnitt": [
+     -31750,
+     -10830,
+     -29880,
+     -9080
+    ],
+    "varianten": [
+     {
+      "id": "springen",
+      "art": "richtig",
+      "name": "Springen"
+     },
+     {
+      "id": "stehen",
+      "art": "falsch",
+      "name": "Stehen bleiben"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "feste_boss",
+        "blick": -49
+       },
+       {
+        "t": 5750,
+        "ort": "feste_boss",
+        "blick": 41
+       },
+       {
+        "t": 8800,
+        "ort": "feste_boss",
+        "blick": -139
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "welle_gruppe_1"
+       },
+       {
+        "t": 6300,
+        "ort": "welle_gruppe_2"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "welle_du_1"
+       },
+       {
+        "t": 2800,
+        "ort": "welle_du_1"
+       },
+       {
+        "t": 4300,
+        "ort": "welle_du_3"
+       },
+       {
+        "t": 5300,
+        "ort": "welle_du_3"
+       },
+       {
+        "t": 6300,
+        "ort": "welle_du_5"
+       },
+       {
+        "t": 10300,
+        "ort": "welle_du_6"
+       }
+      ],
+      "anzeige": [
+       {
+        "art": "springen",
+        "von": 3644,
+        "bis": 4294,
+        "legende": "Springen",
+        "beleg": {
+         "quelle": "Q2",
+         "satz": "Hardstuck und Snow Crows: Über die Welle kannst du springen."
+        }
+       },
+       {
+        "art": "springen",
+        "von": 8321,
+        "bis": 8971,
+        "legende": "Springen",
+        "beleg": {
+         "quelle": "Q2",
+         "satz": "Hardstuck und Snow Crows: Über die Welle kannst du springen."
+        }
+       }
+      ],
+      "nur_in": [
+       "springen"
+      ]
+     },
+     {
+      "id": "du_steht",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "welle_du_1"
+       },
+       {
+        "t": 2800,
+        "ort": "welle_du_1"
+       },
+       {
+        "t": 4300,
+        "ort": "welle_du_3"
+       },
+       {
+        "t": 5300,
+        "ort": "welle_du_3"
+       },
+       {
+        "t": 6300,
+        "ort": "welle_du_5"
+       },
+       {
+        "t": 10300,
+        "ort": "welle_du_6"
+       }
+      ],
+      "nur_in": [
+       "stehen"
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "schlag_2",
+      "art": "kreis",
+      "mechanik": "einschlag",
+      "ort": "feste_einschlag_unten_rechts",
+      "von": 782
+     },
+     {
+      "id": "welle_2",
+      "art": "welle",
+      "mechanik": "ShockWave.H",
+      "ort": "feste_einschlag_unten_rechts",
+      "von": 2282,
+      "bis_wand": true
+     },
+     {
+      "id": "schlag_3",
+      "art": "kreis",
+      "mechanik": "einschlag",
+      "ort": "feste_einschlag_unten_links",
+      "von": 6302
+     },
+     {
+      "id": "welle_3",
+      "art": "welle",
+      "mechanik": "ShockWave.H",
+      "ort": "feste_einschlag_unten_links",
+      "von": 7802,
+      "bis_wand": true
+     },
+     {
+      "id": "treffer_1",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "an": "du_steht",
+      "von": 3944,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Vier Logs: 78 Treffer, jeder kostet Leben."
+      },
+      "nur_in": [
+       "stehen"
+      ],
+      "bis": 5444
+     },
+     {
+      "id": "treffer_2",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "an": "du_steht",
+      "von": 8621,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Vier Logs: 78 Treffer, jeder kostet Leben."
+      },
+      "nur_in": [
+       "stehen"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "schlag",
+      "t": 0,
+      "bild": 2132,
+      "ansage": "Schlag vor ihm",
+      "text": "Merk dir die Stelle, dort beginnt die Welle.",
+      "befehl": "Bleib am Boss und schau auf den Kreis."
+     },
+     {
+      "id": "springen",
+      "t": 2282,
+      "bild": 3894,
+      "ansage": "Welle: jetzt springen",
+      "text": "Weich aus, wenn du den Sprung nicht schaffst.",
+      "befehl": "Spring, wenn die Welle bei dir ist.",
+      "nur_in": [
+       "springen"
+      ]
+     },
+     {
+      "id": "hinten",
+      "t": 5750,
+      "bild": 7652,
+      "ansage": "Dritter Schlag: hinter ihm",
+      "text": "Rechne mit einem Einschlag ganz nah bei der Gruppe.",
+      "befehl": "Schau auch hinter den Boss.",
+      "nur_in": [
+       "springen"
+      ]
+     },
+     {
+      "id": "nochmal",
+      "t": 7802,
+      "bild": 8591,
+      "ansage": "Kurzer Weg, früher springen",
+      "text": "Beeil dich, nach einer Sekunde ist die Welle da.",
+      "befehl": "Spring früher als beim letzten Mal.",
+      "nur_in": [
+       "springen"
+      ]
+     },
+     {
+      "id": "steht",
+      "t": 2282,
+      "bild": 4294,
+      "ansage": "Du bleibst am Boden",
+      "text": "Warte nicht, die Welle erreicht jeden Platz am Boss.",
+      "befehl": "Spring beim nächsten Schlag.",
+      "nur_in": [
+       "stehen"
+      ]
+     },
+     {
+      "id": "steht_hinten",
+      "t": 5750,
+      "bild": 9121,
+      "ansage": "Die Welle trifft wieder",
+      "text": "Merk dir: Drei Schläge kommen kurz nacheinander.",
+      "befehl": "Achte auf seinen Arm.",
+      "nur_in": [
+       "stehen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "kugeln",
+   "name": "Eiskugeln: nah am Boss",
+   "karten": [
+    "SpinIce.H"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "anfang",
+     "schwung"
+    ]
+   },
+   "szene": {
+    "dauer": 10500,
+    "zeitachse": {
+     "start": 16000
+    },
+    "ausschnitt": [
+     -31960,
+     -10850,
+     -29640,
+     -8650
+    ],
+    "varianten": [
+     {
+      "id": "nah",
+      "art": "richtig",
+      "name": "Dicht am Boss"
+     },
+     {
+      "id": "weit",
+      "art": "falsch",
+      "name": "Weit draußen"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "feste_boss"
+       }
+      ],
+      "blick": -49
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kugeln_gruppe_1"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kugeln_du_1"
+       }
+      ],
+      "anzeige": [
+       {
+        "art": "springen",
+        "von": 4460,
+        "bis": 5110,
+        "legende": "Springen",
+        "beleg": {
+         "quelle": "Q2",
+         "satz": "Hardstuck und Snow Crows: Über die Welle kannst du springen."
+        }
+       }
+      ],
+      "nur_in": [
+       "nah"
+      ]
+     },
+     {
+      "id": "du_weit",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kugeln_weit_t1"
+       }
+      ],
+      "nur_in": [
+       "weit"
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "welle",
+      "art": "welle",
+      "mechanik": "ShockWave.H",
+      "ort": "kugeln_welle",
+      "von": 2735,
+      "bis_wand": true
+     },
+     {
+      "id": "kugel_600_1",
+      "art": "geschosse",
+      "mechanik": "SpinIce.H",
+      "ort": "feste_boss",
+      "richtung": 41,
+      "stueck": 1,
+      "r": 600,
+      "r_ende": 600,
+      "dreht": 19.1,
+      "von": 3200,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Replay T2: Kugel auf der Bahn 600, 200 E/s, 20 s lang."
+      }
+     },
+     {
+      "id": "kugel_600_2",
+      "art": "geschosse",
+      "mechanik": "SpinIce.H",
+      "ort": "feste_boss",
+      "richtung": 41,
+      "stueck": 1,
+      "r": 600,
+      "r_ende": 600,
+      "dreht": -38.2,
+      "von": 3200,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Replay T2: Kugel auf der Bahn 600, 400 E/s, 20 s lang."
+      }
+     },
+     {
+      "id": "kugel_600_3",
+      "art": "geschosse",
+      "mechanik": "SpinIce.H",
+      "ort": "feste_boss",
+      "richtung": 41,
+      "stueck": 1,
+      "r": 600,
+      "r_ende": 600,
+      "dreht": -57.3,
+      "von": 3200,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Replay T2: Kugel auf der Bahn 600, 600 E/s, 20 s lang."
+      }
+     },
+     {
+      "id": "kugel_600_4",
+      "art": "geschosse",
+      "mechanik": "SpinIce.H",
+      "ort": "feste_boss",
+      "richtung": 41,
+      "stueck": 1,
+      "r": 600,
+      "r_ende": 600,
+      "dreht": 95.5,
+      "von": 3200,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Replay T2: Kugel auf der Bahn 600, 1000 E/s, 20 s lang."
+      }
+     },
+     {
+      "id": "kugel_600_5",
+      "art": "geschosse",
+      "mechanik": "SpinIce.H",
+      "ort": "feste_boss",
+      "richtung": 41,
+      "stueck": 1,
+      "r": 600,
+      "r_ende": 600,
+      "dreht": -114.6,
+      "von": 3200,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Replay T2: Kugel auf der Bahn 600, 1200 E/s, 20 s lang."
+      }
+     },
+     {
+      "id": "kugel_600_6",
+      "art": "geschosse",
+      "mechanik": "SpinIce.H",
+      "ort": "feste_boss",
+      "richtung": 41,
+      "stueck": 1,
+      "r": 600,
+      "r_ende": 600,
+      "dreht": 152.8,
+      "von": 3200,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Replay T2: Kugel auf der Bahn 600, 1600 E/s, 20 s lang."
+      }
+     },
+     {
+      "id": "kugel_900_1",
+      "art": "geschosse",
+      "mechanik": "SpinIce.H",
+      "ort": "feste_boss",
+      "richtung": 41,
+      "stueck": 1,
+      "r": 900,
+      "r_ende": 900,
+      "dreht": 12.7,
+      "von": 3200,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Replay T2: Kugel auf der Bahn 900, 200 E/s, 20 s lang."
+      }
+     },
+     {
+      "id": "kugel_900_2",
+      "art": "geschosse",
+      "mechanik": "SpinIce.H",
+      "ort": "feste_boss",
+      "richtung": 41,
+      "stueck": 1,
+      "r": 900,
+      "r_ende": 900,
+      "dreht": -25.5,
+      "von": 3200,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Replay T2: Kugel auf der Bahn 900, 400 E/s, 20 s lang."
+      }
+     },
+     {
+      "id": "kugel_900_3",
+      "art": "geschosse",
+      "mechanik": "SpinIce.H",
+      "ort": "feste_boss",
+      "richtung": 41,
+      "stueck": 1,
+      "r": 900,
+      "r_ende": 900,
+      "dreht": -38.2,
+      "von": 3200,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Replay T2: Kugel auf der Bahn 900, 600 E/s, 20 s lang."
+      }
+     },
+     {
+      "id": "kugel_900_4",
+      "art": "geschosse",
+      "mechanik": "SpinIce.H",
+      "ort": "feste_boss",
+      "richtung": 41,
+      "stueck": 1,
+      "r": 900,
+      "r_ende": 900,
+      "dreht": 63.7,
+      "von": 3200,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Replay T2: Kugel auf der Bahn 900, 1000 E/s, 20 s lang."
+      }
+     },
+     {
+      "id": "kugel_900_5",
+      "art": "geschosse",
+      "mechanik": "SpinIce.H",
+      "ort": "feste_boss",
+      "richtung": 41,
+      "stueck": 1,
+      "r": 900,
+      "r_ende": 900,
+      "dreht": -76.4,
+      "von": 3200,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Replay T2: Kugel auf der Bahn 900, 1200 E/s, 20 s lang."
+      }
+     },
+     {
+      "id": "kugel_900_6",
+      "art": "geschosse",
+      "mechanik": "SpinIce.H",
+      "ort": "feste_boss",
+      "richtung": 41,
+      "stueck": 1,
+      "r": 900,
+      "r_ende": 900,
+      "dreht": 101.9,
+      "von": 3200,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Replay T2: Kugel auf der Bahn 900, 1600 E/s, 20 s lang."
+      }
+     },
+     {
+      "id": "kugel_1200_1",
+      "art": "geschosse",
+      "mechanik": "SpinIce.H",
+      "ort": "feste_boss",
+      "richtung": 41,
+      "stueck": 1,
+      "r": 1200,
+      "r_ende": 1200,
+      "dreht": 9.5,
+      "von": 3200,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Replay T2: Kugel auf der Bahn 1200, 200 E/s, 20 s lang."
+      }
+     },
+     {
+      "id": "kugel_1200_2",
+      "art": "geschosse",
+      "mechanik": "SpinIce.H",
+      "ort": "feste_boss",
+      "richtung": 41,
+      "stueck": 1,
+      "r": 1200,
+      "r_ende": 1200,
+      "dreht": -19.1,
+      "von": 3200,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Replay T2: Kugel auf der Bahn 1200, 400 E/s, 20 s lang."
+      }
+     },
+     {
+      "id": "kugel_1200_3",
+      "art": "geschosse",
+      "mechanik": "SpinIce.H",
+      "ort": "feste_boss",
+      "richtung": 41,
+      "stueck": 1,
+      "r": 1200,
+      "r_ende": 1200,
+      "dreht": -28.6,
+      "von": 3200,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Replay T2: Kugel auf der Bahn 1200, 600 E/s, 20 s lang."
+      }
+     },
+     {
+      "id": "kugel_1200_4",
+      "art": "geschosse",
+      "mechanik": "SpinIce.H",
+      "ort": "feste_boss",
+      "richtung": 41,
+      "stueck": 1,
+      "r": 1200,
+      "r_ende": 1200,
+      "dreht": 47.7,
+      "von": 3200,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Replay T2: Kugel auf der Bahn 1200, 1000 E/s, 20 s lang."
+      }
+     },
+     {
+      "id": "kugel_1200_5",
+      "art": "geschosse",
+      "mechanik": "SpinIce.H",
+      "ort": "feste_boss",
+      "richtung": 41,
+      "stueck": 1,
+      "r": 1200,
+      "r_ende": 1200,
+      "dreht": -57.3,
+      "von": 3200,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Replay T2: Kugel auf der Bahn 1200, 1200 E/s, 20 s lang."
+      }
+     },
+     {
+      "id": "kugel_1200_6",
+      "art": "geschosse",
+      "mechanik": "SpinIce.H",
+      "ort": "feste_boss",
+      "richtung": 41,
+      "stueck": 1,
+      "r": 1200,
+      "r_ende": 1200,
+      "dreht": 76.4,
+      "von": 3200,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Replay T2: Kugel auf der Bahn 1200, 1600 E/s, 20 s lang."
+      }
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "an": "du_weit",
+      "von": 4279,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Log T1: Ein Spieler am Rand bekam vier Treffer in 1,6 s."
+      },
+      "nur_in": [
+       "weit"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "schlag",
+      "t": 0,
+      "bild": 3135,
+      "ansage": "Schlag, dann kommt Eis",
+      "text": "Spring auch hier über die Welle.",
+      "befehl": "Steh dicht am Boss.",
+      "nur_in": [
+       "nah"
+      ]
+     },
+     {
+      "id": "kreisen",
+      "t": 3200,
+      "bild": 5800,
+      "ansage": "Eiskugeln kreisen",
+      "text": "Lauf nicht nach außen, dort liegen ihre Bahnen.",
+      "befehl": "Bleib am Boss stehen.",
+      "nur_in": [
+       "nah"
+      ]
+     },
+     {
+      "id": "weiter",
+      "t": 7500,
+      "bild": 9200,
+      "ansage": "20 s lang: innen bleiben",
+      "text": "Warte mit weiten Wegen, bis die Kugeln weg sind.",
+      "befehl": "Mach weiter Schaden.",
+      "nur_in": [
+       "nah"
+      ]
+     },
+     {
+      "id": "draussen",
+      "t": 0,
+      "bild": 3435,
+      "ansage": "Du stehst weit draußen",
+      "text": "Bleib bei der Gruppe, dort heilen dich die anderen.",
+      "befehl": "Lauf zum Boss.",
+      "nur_in": [
+       "weit"
+      ]
+     },
+     {
+      "id": "getroffen",
+      "t": 3979,
+      "bild": 4779,
+      "ansage": "Kugeln treffen dich",
+      "text": "Merk dir: Jede Kugel auf deiner Bahn trifft neu.",
+      "befehl": "Geh nach innen, dicht an den Boss.",
+      "nur_in": [
+       "weit"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "armschwung",
+   "name": "Armschwung und Kreisel",
+   "karten": [
+    "A.Swing",
+    "ArmSwing.CC",
+    "Ice Arm Swing"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "schwung"
+    ]
+   },
+   "szene": {
+    "dauer": 11800,
+    "zeitachse": {
+     "start": 20000,
+     "raffung": [
+      {
+       "von": 5200,
+       "bis": 8200,
+       "faktor": 2
+      }
+     ]
+    },
+    "ausschnitt": [
+     -31570,
+     -10600,
+     -29880,
+     -8910
+    ],
+    "varianten": [
+     {
+      "id": "stabil",
+      "art": "richtig",
+      "name": "Mit Stability"
+     },
+     {
+      "id": "ohne",
+      "art": "falsch",
+      "name": "Ohne Stability"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "feste_boss"
+       }
+      ],
+      "blick": -49
+     },
+     {
+      "id": "spieler_0",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "armschwung_s1_1"
+       },
+       {
+        "t": 4000,
+        "ort": "armschwung_s1_1",
+        "art": "flug"
+       },
+       {
+        "t": 4600,
+        "ort": "armschwung_s1_4",
+        "art": "flug"
+       },
+       {
+        "t": 5200,
+        "ort": "armschwung_s1_5",
+        "art": "flug"
+       },
+       {
+        "t": 5500,
+        "ort": "armschwung_s1_6",
+        "art": "flug"
+       },
+       {
+        "t": 5800,
+        "ort": "armschwung_s1_7",
+        "art": "flug"
+       },
+       {
+        "t": 6100,
+        "ort": "armschwung_s1_8",
+        "art": "flug"
+       },
+       {
+        "t": 6400,
+        "ort": "armschwung_s1_9",
+        "art": "flug"
+       },
+       {
+        "t": 6700,
+        "ort": "armschwung_s1_10",
+        "art": "flug"
+       },
+       {
+        "t": 7000,
+        "ort": "armschwung_s1_11",
+        "art": "flug"
+       },
+       {
+        "t": 7300,
+        "ort": "armschwung_s1_12",
+        "art": "flug"
+       },
+       {
+        "t": 7600,
+        "ort": "armschwung_s1_13",
+        "art": "flug"
+       },
+       {
+        "t": 7900,
+        "ort": "armschwung_s1_14",
+        "art": "flug"
+       },
+       {
+        "t": 8200,
+        "ort": "armschwung_s1_15",
+        "art": "flug"
+       },
+       {
+        "t": 8800,
+        "ort": "armschwung_s1_16",
+        "art": "flug"
+       },
+       {
+        "t": 9400,
+        "ort": "armschwung_s1_17",
+        "art": "flug"
+       }
+      ]
+     },
+     {
+      "id": "spieler_1",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "armschwung_s2_1"
+       },
+       {
+        "t": 4000,
+        "ort": "armschwung_s2_1",
+        "art": "flug"
+       },
+       {
+        "t": 4600,
+        "ort": "armschwung_s2_4",
+        "art": "flug"
+       },
+       {
+        "t": 5200,
+        "ort": "armschwung_s2_5",
+        "art": "flug"
+       },
+       {
+        "t": 5500,
+        "ort": "armschwung_s2_6",
+        "art": "flug"
+       },
+       {
+        "t": 5800,
+        "ort": "armschwung_s2_7",
+        "art": "flug"
+       },
+       {
+        "t": 6100,
+        "ort": "armschwung_s2_8",
+        "art": "flug"
+       },
+       {
+        "t": 6400,
+        "ort": "armschwung_s2_9",
+        "art": "flug"
+       },
+       {
+        "t": 6700,
+        "ort": "armschwung_s2_10",
+        "art": "flug"
+       },
+       {
+        "t": 7000,
+        "ort": "armschwung_s2_11",
+        "art": "flug"
+       },
+       {
+        "t": 7300,
+        "ort": "armschwung_s2_12",
+        "art": "flug"
+       },
+       {
+        "t": 7600,
+        "ort": "armschwung_s2_13",
+        "art": "flug"
+       },
+       {
+        "t": 7900,
+        "ort": "armschwung_s2_14",
+        "art": "flug"
+       },
+       {
+        "t": 8200,
+        "ort": "armschwung_s2_15",
+        "art": "flug"
+       },
+       {
+        "t": 8800,
+        "ort": "armschwung_s2_16",
+        "art": "flug"
+       },
+       {
+        "t": 9400,
+        "ort": "armschwung_s2_17",
+        "art": "flug"
+       }
+      ]
+     },
+     {
+      "id": "spieler_2",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "armschwung_s3_1"
+       },
+       {
+        "t": 4000,
+        "ort": "armschwung_s3_1",
+        "art": "flug"
+       },
+       {
+        "t": 4600,
+        "ort": "armschwung_s3_4",
+        "art": "flug"
+       },
+       {
+        "t": 5200,
+        "ort": "armschwung_s3_5",
+        "art": "flug"
+       },
+       {
+        "t": 5500,
+        "ort": "armschwung_s3_6",
+        "art": "flug"
+       },
+       {
+        "t": 5800,
+        "ort": "armschwung_s3_7",
+        "art": "flug"
+       },
+       {
+        "t": 6100,
+        "ort": "armschwung_s3_8",
+        "art": "flug"
+       },
+       {
+        "t": 6400,
+        "ort": "armschwung_s3_9",
+        "art": "flug"
+       },
+       {
+        "t": 6700,
+        "ort": "armschwung_s3_10",
+        "art": "flug"
+       },
+       {
+        "t": 7000,
+        "ort": "armschwung_s3_11",
+        "art": "flug"
+       },
+       {
+        "t": 7300,
+        "ort": "armschwung_s3_12",
+        "art": "flug"
+       },
+       {
+        "t": 7600,
+        "ort": "armschwung_s3_13",
+        "art": "flug"
+       },
+       {
+        "t": 7900,
+        "ort": "armschwung_s3_14",
+        "art": "flug"
+       },
+       {
+        "t": 8200,
+        "ort": "armschwung_s3_15",
+        "art": "flug"
+       },
+       {
+        "t": 8800,
+        "ort": "armschwung_s3_16",
+        "art": "flug"
+       },
+       {
+        "t": 9400,
+        "ort": "armschwung_s3_17",
+        "art": "flug"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "armschwung_s4_1"
+       },
+       {
+        "t": 3700,
+        "ort": "armschwung_s4_2"
+       },
+       {
+        "t": 4000,
+        "ort": "armschwung_s4_2",
+        "art": "flug"
+       },
+       {
+        "t": 4600,
+        "ort": "armschwung_s4_4",
+        "art": "flug"
+       },
+       {
+        "t": 5200,
+        "ort": "armschwung_s4_5",
+        "art": "flug"
+       },
+       {
+        "t": 5500,
+        "ort": "armschwung_s4_6",
+        "art": "flug"
+       },
+       {
+        "t": 5800,
+        "ort": "armschwung_s4_7",
+        "art": "flug"
+       },
+       {
+        "t": 6100,
+        "ort": "armschwung_s4_8",
+        "art": "flug"
+       },
+       {
+        "t": 6400,
+        "ort": "armschwung_s4_9",
+        "art": "flug"
+       },
+       {
+        "t": 6700,
+        "ort": "armschwung_s4_10",
+        "art": "flug"
+       },
+       {
+        "t": 7000,
+        "ort": "armschwung_s4_11",
+        "art": "flug"
+       },
+       {
+        "t": 7300,
+        "ort": "armschwung_s4_12",
+        "art": "flug"
+       },
+       {
+        "t": 7600,
+        "ort": "armschwung_s4_13",
+        "art": "flug"
+       },
+       {
+        "t": 7900,
+        "ort": "armschwung_s4_14",
+        "art": "flug"
+       },
+       {
+        "t": 8200,
+        "ort": "armschwung_s4_15",
+        "art": "flug"
+       },
+       {
+        "t": 8800,
+        "ort": "armschwung_s4_16",
+        "art": "flug"
+       },
+       {
+        "t": 9400,
+        "ort": "armschwung_s4_17",
+        "art": "flug"
+       },
+       {
+        "t": 10000,
+        "ort": "armschwung_s4_18",
+        "art": "flug"
+       },
+       {
+        "t": 11000,
+        "ort": "armschwung_s4_19"
+       }
+      ],
+      "nur_in": [
+       "stabil"
+      ]
+     },
+     {
+      "id": "du_fliegt",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "armschwung_s5_1"
+       },
+       {
+        "t": 4000,
+        "ort": "armschwung_s5_1",
+        "art": "flug"
+       },
+       {
+        "t": 4600,
+        "ort": "armschwung_s5_4",
+        "art": "flug"
+       },
+       {
+        "t": 5200,
+        "ort": "armschwung_s5_5",
+        "art": "flug"
+       },
+       {
+        "t": 5500,
+        "ort": "armschwung_s5_6",
+        "art": "flug"
+       },
+       {
+        "t": 5800,
+        "ort": "armschwung_s5_7",
+        "art": "flug"
+       },
+       {
+        "t": 6100,
+        "ort": "armschwung_s5_8",
+        "art": "flug"
+       },
+       {
+        "t": 6400,
+        "ort": "armschwung_s5_9",
+        "art": "flug"
+       },
+       {
+        "t": 6700,
+        "ort": "armschwung_s5_10",
+        "art": "flug"
+       },
+       {
+        "t": 7000,
+        "ort": "armschwung_s5_11",
+        "art": "flug"
+       },
+       {
+        "t": 7300,
+        "ort": "armschwung_s5_12",
+        "art": "flug"
+       },
+       {
+        "t": 7600,
+        "ort": "armschwung_s5_13",
+        "art": "flug"
+       },
+       {
+        "t": 7900,
+        "ort": "armschwung_s5_14",
+        "art": "flug"
+       },
+       {
+        "t": 8200,
+        "ort": "armschwung_s5_15",
+        "art": "flug"
+       },
+       {
+        "t": 8800,
+        "ort": "armschwung_s5_16",
+        "art": "flug"
+       },
+       {
+        "t": 9400,
+        "ort": "armschwung_s5_17",
+        "art": "flug"
+       },
+       {
+        "t": 10000,
+        "ort": "armschwung_s5_18",
+        "art": "flug"
+       },
+       {
+        "t": 11000,
+        "ort": "armschwung_s5_19"
+       }
+      ],
+      "nur_in": [
+       "ohne"
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "arm",
+      "art": "kegel",
+      "mechanik": "A.Swing",
+      "ort": "feste_boss",
+      "richtung": -131.5,
+      "von": 1994,
+      "bis_wand": true
+     },
+     {
+      "id": "stabil",
+      "art": "kreis",
+      "an": "du",
+      "r": 95,
+      "farbe": "gelb",
+      "effekt": "stabilitaet",
+      "hinein": true,
+      "legende": "Stability",
+      "von": 0,
+      "bis": 4994,
+      "beispiel": true,
+      "nur_in": [
+       "stabil"
+      ],
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Snow Crows: Stability verhindert das Umwerfen."
+      }
+     },
+     {
+      "id": "um",
+      "art": "marke",
+      "symbol": "niedergeschlagen",
+      "legende": "Umgeworfen",
+      "an": "du_fliegt",
+      "von": 3844,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Log T3: Der einzige Spieler ohne Stability fiel um."
+      },
+      "nur_in": [
+       "ohne"
+      ],
+      "bis": 6197
+     }
+    ],
+    "schritte": [
+     {
+      "id": "holt_aus",
+      "t": 0,
+      "bild": 3294,
+      "ansage": "Er holt mit dem Arm aus",
+      "text": "Achte auf ihn, sobald die Eiskugeln kreisen.",
+      "befehl": "Halt Stability bereit.",
+      "nur_in": [
+       "stabil"
+      ]
+     },
+     {
+      "id": "kreisel",
+      "t": 4124,
+      "bild": 6250,
+      "ansage": "Alle treiben im Kreis",
+      "text": "Warte ab, nach acht Sekunden hört es von selbst auf.",
+      "befehl": "Mach weiter Schaden.",
+      "nur_in": [
+       "stabil"
+      ]
+     },
+     {
+      "id": "sammeln",
+      "t": 8200,
+      "bild": 11300,
+      "ansage": "Vorbei: wieder sammeln",
+      "text": "Bleib danach dort, sonst fehlen dir Heilung und Boons.",
+      "befehl": "Lauf zurück zur Gruppe.",
+      "nur_in": [
+       "stabil"
+      ]
+     },
+     {
+      "id": "ohne",
+      "t": 0,
+      "bild": 3294,
+      "ansage": "Du hast keine Stability",
+      "text": "Steh nie ohne Schutz auf seiner rechten Seite.",
+      "befehl": "Weich dem Schwung aus.",
+      "nur_in": [
+       "ohne"
+      ]
+     },
+     {
+      "id": "fliegt",
+      "t": 4124,
+      "bild": 5700,
+      "ansage": "Der Arm wirft dich um",
+      "text": "Pass auf, weit draußen kreisen noch Eiskugeln.",
+      "befehl": "Benutz einen Stunbreak.",
+      "nur_in": [
+       "ohne"
+      ]
+     },
+     {
+      "id": "allein",
+      "t": 8200,
+      "bild": 11300,
+      "ansage": "Vorbei: wieder sammeln",
+      "text": "Merk dir: Heb dir Stability für den Schwung auf.",
+      "befehl": "Lauf sofort zurück zur Gruppe.",
+      "nur_in": [
+       "ohne"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "arm_bricht",
+   "name": "50 %: Stoß überstehen",
+   "karten": [
+    "arm_bricht"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "bruch"
+    ]
+   },
+   "szene": {
+    "dauer": 8400,
+    "zeitachse": {
+     "start": 21400,
+     "raffung": [
+      {
+       "von": 2000,
+       "bis": 4100,
+       "faktor": 3
+      }
+     ]
+    },
+    "ausschnitt": [
+     -31560,
+     -10500,
+     -30160,
+     -9100
+    ],
+    "varianten": [
+     {
+      "id": "stabil",
+      "art": "richtig",
+      "name": "Mit Stability"
+     },
+     {
+      "id": "ohne",
+      "art": "falsch",
+      "name": "Ohne Stability"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "feste_boss"
+       }
+      ],
+      "blick": -49,
+      "anzeige": [
+       {
+        "art": "zeit",
+        "von": 590,
+        "bis": 6390,
+        "legende": "Unverwundbar: Sekunden",
+        "beleg": {
+         "quelle": "L2",
+         "satz": "Vier Logs: genau 10,0 s unverwundbar."
+        }
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "arm_bricht_gruppe_1"
+       },
+       {
+        "t": 4100,
+        "ort": "arm_bricht_gruppe_2"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "arm_bricht_du_1"
+       }
+      ],
+      "nur_in": [
+       "stabil"
+      ]
+     },
+     {
+      "id": "du_fliegt",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "arm_bricht_du_1"
+       },
+       {
+        "t": 5900,
+        "ort": "arm_bricht_du_1"
+       },
+       {
+        "t": 7000,
+        "ort": "arm_bricht_fliegt_1",
+        "art": "flug"
+       },
+       {
+        "t": 8100,
+        "ort": "arm_bricht_fliegt_2"
+       }
+      ],
+      "nur_in": [
+       "ohne"
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "stabil_du",
+      "art": "kreis",
+      "an": "du",
+      "r": 95,
+      "farbe": "gelb",
+      "effekt": "stabilitaet",
+      "hinein": true,
+      "legende": "Stability",
+      "von": 4300,
+      "beispiel": true,
+      "nur_in": [
+       "stabil"
+      ],
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Snow Crows: Stability verhindert das Umwerfen, Aegis auch den Schaden."
+      }
+     },
+     {
+      "id": "stabil_gruppe",
+      "art": "kreis",
+      "an": "gruppe",
+      "r": 95,
+      "farbe": "gelb",
+      "effekt": "stabilitaet",
+      "hinein": true,
+      "legende": "Stability",
+      "von": 4300,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Snow Crows: Stability verhindert das Umwerfen, Aegis auch den Schaden."
+      }
+     },
+     {
+      "id": "stoss",
+      "art": "pfeil",
+      "bewegung": "stoss",
+      "ort": "arm_bricht_du_1",
+      "nach": "arm_bricht_fliegt_1",
+      "von": 6110,
+      "bis": 8400,
+      "legende": "Rückstoß",
+      "nur_in": [
+       "ohne"
+      ],
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Log T4: Vier Spieler ohne Stability flogen rund 200 weit."
+      }
+     },
+     {
+      "id": "um",
+      "art": "marke",
+      "symbol": "niedergeschlagen",
+      "legende": "Umgeworfen",
+      "an": "du_fliegt",
+      "von": 6110,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Der Schlag stieß alle zehn Spieler ohne Stability weg."
+      },
+      "nur_in": [
+       "ohne"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "pause",
+      "t": 0,
+      "bild": 3200,
+      "ansage": "50 %: der Arm bricht",
+      "text": "Warte, er nimmt zehn Sekunden lang keinen Schaden.",
+      "befehl": "Heb deine starken Angriffe auf."
+     },
+     {
+      "id": "bereit",
+      "t": 4100,
+      "bild": 6000,
+      "ansage": "Gleich dreht er sich",
+      "text": "Zähl mit, der Stoß kommt kurz vor dem Ende.",
+      "befehl": "Benutz jetzt Stability oder Aegis.",
+      "nur_in": [
+       "stabil"
+      ]
+     },
+     {
+      "id": "steht",
+      "t": 6110,
+      "bild": 7100,
+      "ansage": "Du bleibst stehen",
+      "text": "Achte ab jetzt auf die Eisplatten.",
+      "befehl": "Mach sofort wieder Schaden.",
+      "nur_in": [
+       "stabil"
+      ]
+     },
+     {
+      "id": "ohne",
+      "t": 4100,
+      "bild": 6000,
+      "ansage": "Du hast keine Stability",
+      "text": "Weit weglaufen kostet dich Zeit am Boss.",
+      "befehl": "Weich aus, wenn er sich dreht.",
+      "nur_in": [
+       "ohne"
+      ]
+     },
+     {
+      "id": "fliegt",
+      "t": 6110,
+      "bild": 7100,
+      "ansage": "Er stößt dich weg",
+      "text": "Merk dir: Zähl nach dem Armbruch neun Sekunden mit.",
+      "befehl": "Lauf zurück zum Boss.",
+      "nur_in": [
+       "ohne"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "flail",
+   "name": "Ice Flail: hinten stehen",
+   "karten": [
+    "I.Flail",
+    "IceFlail.CC"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "platten"
+    ]
+   },
+   "szene": {
+    "dauer": 11000,
+    "zeitachse": {
+     "start": 48300
+    },
+    "ausschnitt": [
+     -31570,
+     -10600,
+     -29880,
+     -8910
+    ],
+    "varianten": [
+     {
+      "id": "hinten",
+      "art": "richtig",
+      "name": "Hinter dem Boss"
+     },
+     {
+      "id": "vorn",
+      "art": "falsch",
+      "name": "Vor dem Boss"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "feste_boss",
+        "blick": 41
+       },
+       {
+        "t": 6300,
+        "ort": "feste_boss",
+        "blick": 131
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "flail_gruppe_1"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "flail_du_1"
+       },
+       {
+        "t": 9200,
+        "ort": "flail_du_2"
+       }
+      ],
+      "nur_in": [
+       "hinten"
+      ]
+     },
+     {
+      "id": "du_vorn",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "flail_vorn_t3"
+       }
+      ],
+      "nur_in": [
+       "vorn"
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "platte_rechts",
+      "art": "kreis",
+      "mechanik": "platten",
+      "ort": "flail_platte_rechts",
+      "text": "Platte",
+      "von": 0,
+      "hinein": true
+     },
+     {
+      "id": "platte_links",
+      "art": "kreis",
+      "mechanik": "platten",
+      "ort": "flail_platte_links",
+      "text": "Platte",
+      "von": 0,
+      "hinein": true
+     },
+     {
+      "id": "flail_1",
+      "art": "kegel",
+      "mechanik": "I.Flail",
+      "ort": "feste_boss",
+      "richtung": -46,
+      "von": 822,
+      "bis_wand": true
+     },
+     {
+      "id": "flail_2",
+      "art": "kegel",
+      "mechanik": "I.Flail",
+      "ort": "feste_boss",
+      "richtung": 44,
+      "von": 6710,
+      "bis_wand": true
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "an": "du_vorn",
+      "von": 2822,
+      "beispiel": true,
+      "mechanik": "I.Flail",
+      "nur_in": [
+       "vorn"
+      ],
+      "bis": 5822
+     },
+     {
+      "id": "treffer_2",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "an": "du_vorn",
+      "von": 9010,
+      "beispiel": true,
+      "mechanik": "I.Flail",
+      "nur_in": [
+       "vorn"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "hinten",
+      "t": 0,
+      "bild": 2522,
+      "ansage": "Schwung über rechts",
+      "text": "Bleib von seiner rechten Seite weg, die trifft er.",
+      "befehl": "Steh hinter dem Boss.",
+      "nur_in": [
+       "hinten"
+      ]
+     },
+     {
+      "id": "dreht",
+      "t": 6100,
+      "bild": 8410,
+      "ansage": "Er dreht sich nach links",
+      "text": "Merk dir den Platz, er liegt jetzt links von ihm.",
+      "befehl": "Bleib einfach stehen.",
+      "nur_in": [
+       "hinten"
+      ]
+     },
+     {
+      "id": "vorn",
+      "t": 0,
+      "bild": 2522,
+      "ansage": "Du stehst vor ihm",
+      "text": "Beeil dich, der Schwung beginnt genau vor ihm.",
+      "befehl": "Lauf hinter den Boss.",
+      "nur_in": [
+       "vorn"
+      ]
+     },
+     {
+      "id": "weg",
+      "t": 2822,
+      "bild": 3522,
+      "ansage": "Der Arm trifft dich",
+      "text": "Merk dir: Ohne Stability wirft er dich auch um.",
+      "befehl": "Benutz einen Stunbreak.",
+      "nur_in": [
+       "vorn"
+      ]
+     },
+     {
+      "id": "nochmal",
+      "t": 6100,
+      "bild": 9410,
+      "ansage": "Zweiter Schwung trifft auch",
+      "text": "Merk dir: Vorn trifft er dich nach jeder Drehung wieder.",
+      "befehl": "Geh sofort hinter ihn.",
+      "nur_in": [
+       "vorn"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "deadly",
+   "name": "Große Welle von der Platte",
+   "karten": [
+    "D.IceWave",
+    "einschlag_platte",
+    "platten",
+    "Ice Orbs",
+    "Frostbite.H",
+    "Deadly Ice Shock Wave"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "platten"
+    ]
+   },
+   "szene": {
+    "dauer": 15000,
+    "zeitachse": {
+     "start": 88000,
+     "raffung": [
+      {
+       "von": 4600,
+       "bis": 7600,
+       "faktor": 5
+      }
+     ]
+    },
+    "ausschnitt": [
+     -31750,
+     -10700,
+     -29700,
+     -8650
+    ],
+    "varianten": [
+     {
+      "id": "halten",
+      "art": "wahl",
+      "name": "Aushalten"
+     },
+     {
+      "id": "springen",
+      "art": "wahl",
+      "name": "Von der Platte springen"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "feste_boss",
+        "blick": 41
+       },
+       {
+        "t": 4620,
+        "ort": "feste_boss",
+        "blick": 131
+       },
+       {
+        "t": 5800,
+        "ort": "feste_boss",
+        "blick": -139
+       },
+       {
+        "t": 6980,
+        "ort": "feste_boss",
+        "blick": -49
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "deadly_gruppe_1"
+       },
+       {
+        "t": 15000,
+        "ort": "deadly_gruppe_2"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "deadly_du_1"
+       }
+      ],
+      "nur_in": [
+       "halten"
+      ]
+     },
+     {
+      "id": "du_springt",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "deadly_du_1"
+       },
+       {
+        "t": 6180,
+        "ort": "deadly_du_1"
+       },
+       {
+        "t": 6600,
+        "ort": "deadly_weg_1"
+       },
+       {
+        "t": 7000,
+        "ort": "deadly_weg_2"
+       },
+       {
+        "t": 7600,
+        "ort": "deadly_platte_links"
+       }
+      ],
+      "anzeige": [
+       {
+        "art": "springen",
+        "von": 13183,
+        "bis": 13883,
+        "legende": "Springen",
+        "beleg": {
+         "quelle": "Q3",
+         "satz": "MetaBattle: Nur ein Sprung von der zweiten Platte geht über die Welle."
+        }
+       }
+      ],
+      "nur_in": [
+       "springen"
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "platte_rechts",
+      "art": "kreis",
+      "mechanik": "platten",
+      "ort": "deadly_platte_rechts",
+      "text": "Rechte Platte",
+      "von": 1556,
+      "bis": 11976,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Die Platte liegt, bis er sie zerschlägt."
+      },
+      "hinein": true
+     },
+     {
+      "id": "platte_links",
+      "art": "kreis",
+      "mechanik": "platten",
+      "ort": "deadly_platte_links",
+      "text": "Linke Platte",
+      "von": 2700,
+      "hinein": true
+     },
+     {
+      "id": "eis_rechts",
+      "art": "geschosse",
+      "mechanik": "Ice Orbs",
+      "ort": "deadly_platte_rechts",
+      "richtung": -139,
+      "von": 2074,
+      "bis": 6360,
+      "wurf_takt": 520,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Replay T3: Alle 0,52 s fliegen drei Kugeln, 11 s lang."
+      }
+     },
+     {
+      "id": "eis_links",
+      "art": "geschosse",
+      "mechanik": "Ice Orbs",
+      "ort": "deadly_platte_links",
+      "richtung": -139,
+      "von": 3274,
+      "bis": 6360,
+      "wurf_takt": 520,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Replay T3: Alle 0,52 s fliegen drei Kugeln, 11 s lang."
+      }
+     },
+     {
+      "id": "schlag",
+      "art": "kreis",
+      "mechanik": "einschlag_platte",
+      "ort": "deadly_platte_rechts",
+      "von": 7600
+     },
+     {
+      "id": "welle",
+      "art": "welle",
+      "mechanik": "D.IceWave",
+      "ort": "deadly_platte_rechts",
+      "von": 11976,
+      "bis_wand": true
+     },
+     {
+      "id": "ziel",
+      "art": "ziel",
+      "ort": "deadly_platte_links",
+      "von": 4880,
+      "bis": 7600,
+      "nur_in": [
+       "springen"
+      ]
+     },
+     {
+      "id": "stabil",
+      "art": "kreis",
+      "an": "du",
+      "r": 95,
+      "farbe": "gelb",
+      "effekt": "stabilitaet",
+      "hinein": true,
+      "legende": "Stability",
+      "von": 10200,
+      "beispiel": true,
+      "nur_in": [
+       "halten"
+      ],
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Snow Crows: Stability gegen das Umwerfen, Protection gegen den Schaden."
+      }
+     },
+     {
+      "id": "stabil_g",
+      "art": "kreis",
+      "an": "gruppe",
+      "r": 95,
+      "farbe": "gelb",
+      "effekt": "stabilitaet",
+      "hinein": true,
+      "legende": "Stability",
+      "von": 10200,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Snow Crows: Stability gegen das Umwerfen, Protection gegen den Schaden."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "platten",
+      "t": 0,
+      "bild": 4300,
+      "ansage": "Zwei Eisplatten erscheinen",
+      "text": "Rechne später mit einem Schlag auf diese Platte.",
+      "befehl": "Merk dir die rechte Platte."
+     },
+     {
+      "id": "dreht",
+      "t": 4600,
+      "bild": 6180,
+      "ansage": "Drei Drehungen später",
+      "text": "Bleib ruhig stehen, die kleinen Kugeln bremsen dich nur.",
+      "befehl": "Bleib am Boss und mach Schaden.",
+      "nur_in": [
+       "halten"
+      ]
+     },
+     {
+      "id": "hin",
+      "t": 4600,
+      "bild": 6340,
+      "ansage": "Nach dem zweiten Schwung",
+      "text": "Vorher macht die Platte selbst Schaden.",
+      "befehl": "Lauf auf die andere Platte.",
+      "nur_in": [
+       "springen"
+      ]
+     },
+     {
+      "id": "laedt",
+      "t": 7600,
+      "bild": 11826,
+      "ansage": "Er zielt auf die Platte",
+      "text": "Spar dir das Ausweichen, es hilft hier nicht.",
+      "befehl": "Benutz Stability und Protection.",
+      "nur_in": [
+       "halten"
+      ]
+     },
+     {
+      "id": "trifft",
+      "t": 11976,
+      "bild": 13047,
+      "ansage": "Die Welle trifft alle",
+      "text": "Geh mit vollem Leben hinein, dann überstehst du sie.",
+      "befehl": "Heil dich und bleib am Boss.",
+      "nur_in": [
+       "halten"
+      ]
+     },
+     {
+      "id": "warten",
+      "t": 7600,
+      "bild": 11826,
+      "ansage": "Warte auf der Platte",
+      "text": "Bleib in der Mitte der Platte und warte auf die Welle.",
+      "befehl": "Schau auf den Boss.",
+      "nur_in": [
+       "springen"
+      ]
+     },
+     {
+      "id": "absprung",
+      "t": 11976,
+      "bild": 13513,
+      "ansage": "Spring über die Welle",
+      "text": "Lauf danach gleich zurück zum Boss.",
+      "befehl": "Spring, kurz bevor sie dich erreicht.",
+      "nur_in": [
+       "springen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "kristall",
+   "name": "Roter Kreis: rausgehen",
+   "karten": [
+    "I.Crystal"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "schwung",
+     "platten"
+    ]
+   }
+  },
+  {
+   "id": "aura",
+   "name": "Dauerschaden: heilen",
+   "karten": [
+    "aura"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "anfang",
+     "schwung",
+     "bruch",
+     "platten"
+    ]
+   }
+  }
+ ],
+ "ohne_szene": []
+}

@@ -1,0 +1,317 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raidkompass.schema/kampfbericht.schema.json",
+  "title": "Kampfbericht",
+  "description": "Abgeleitete Fakten eines Kampfes fuer alle Spieler, ohne Netz (bericht.py, BERICHT_STAND). Zeiten in ms ab Logbeginn. Fehlende Werte heissen unbekannt (null), nie 0. Note, Episode und Ursache nutzen auch dps_vergleich und abend.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["stand", "boss_id", "modus", "erfolg", "dauer_ms", "phasen_da", "katalog", "perspektive", "phasen",
+               "erreichte_phase", "spieler", "gruppen", "episoden", "breakbar", "boss_rest_je_ziel", "boss_leben", "wipe_beginn",
+               "gegner_mechaniken", "wingman_ziele"],
+  "properties": {
+    "stand": {"const": 6, "description": "BERICHT_STAND; ein neuer Stand braucht ein angepasstes Schema. 5 seit 0.1.5 B (2026-12-13): Note mit s_ab und hoechst statt ziel, Boon-Stufen fest. 4 seit T (2026-12-13): boss_leben. 2 seit Z1 (2026-12-13): Perspektive, erreichte Phase, Teil-DPS, Rest-Leben je Ziel, Wipe-Beginn, Folgetod-Grund, Ursache mit Abstand, Ziele der Breakbar-Fenster. 3 seit Z3 (2026-12-13): eine Wipe-Grenze mit Erholung der Squad, Perspektive nur eindeutig oder gewaehlt (auswahl), Bezug der Boon-Abgabe, Ergebnis je Breakbar-Fenster."},
+    "boss_id": {"type": "integer", "description": "triggerID des Logs (positiv, der Modus steht in modus)."},
+    "modus": {"$ref": "#/$defs/modus"},
+    "erfolg": {"type": "boolean"},
+    "dauer_ms": {"$ref": "#/$defs/ms"},
+    "phasen_da": {"type": "boolean", "description": "false bei altem Cache ohne ParsePhases: phasen und breakbar sind dann leer."},
+    "katalog": {"enum": ["geprueft", "entwurf", "keiner"]},
+    "perspektive": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["quelle", "aufgezeichnet_von_mir", "auswahl"],
+      "description": "Wer 'ich' ist, nur eindeutig: aufzeichner (eigenes Konto zeichnet auf), konto (einziges eigenes Konto in einem fremden Mitschnitt), einziger (allein im Log), gewaehlt (vom Spieler fuer diesen Kampf gewaehlt); null ohne mich. aufgezeichnet_von_mir false heisst: Mitschnitt eines anderen, die Werte sind aus seiner Sicht aufgezeichnet. auswahl: Spieler-Nummern fuer 'Wer bist du in diesem Log?' (leer, wenn ich feststehe).",
+      "properties": {
+        "quelle": {"enum": ["konto", "aufzeichner", "einziger", "gewaehlt", null]},
+        "aufgezeichnet_von_mir": {"type": "boolean"},
+        "auswahl": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/nr"}}
+      }
+    },
+    "phasen": {"type": "array", "items": {"$ref": "#/$defs/phase"}},
+    "boss_leben": {
+      "type": "array",
+      "description": "Duenner Lebensverlauf des Haupt-Bosses (id gleich triggerID) als [ms, Prozent], ein Punkt je Aenderung um bewertung.json boss_leben.schritt_prozent; leer ohne eindeutigen Boss. Fuer den Guide-Link (Treffer -> Kampfabschnitt).",
+      "items": {"type": "array", "prefixItems": [{"$ref": "#/$defs/ms"}, {"type": "number", "minimum": 0, "maximum": 100}], "items": false, "minItems": 2}
+    },
+    "erreichte_phase": {
+      "description": "Letzte begonnene Phase ohne Breakbar-Fenster (nr 1 = erste); null ohne Phasen.",
+      "anyOf": [
+        {"type": "null"},
+        {"type": "object", "additionalProperties": false, "required": ["name", "nr"],
+         "properties": {"name": {"type": "string"}, "nr": {"type": "integer", "minimum": 1}}}
+      ]
+    },
+    "spieler": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/spieler"}},
+    "gruppen": {"type": "array", "items": {"$ref": "#/$defs/gruppe"}},
+    "episoden": {"type": "array", "items": {"$ref": "#/$defs/episode"}},
+    "breakbar": {"type": "array", "items": {"$ref": "#/$defs/breakbar"}},
+    "boss_rest": {
+      "type": ["number", "null"], "minimum": 0, "maximum": 100,
+      "description": "Rest-Leben des Haupt-Bosses in Prozent (100 minus healthPercentBurned des einzigen Ziels mit id = triggerID; bei Zwillingen das Mittel aus boss_rest_je_ziel); null, wenn er nicht eindeutig ist oder der Wert fehlt. Optional (abend.py)."
+    },
+    "boss_rest_je_ziel": {
+      "description": "Rest-Leben je Haupt-Ziel bei Bossen mit mehreren (bewertung.json boss_rest, Twin Largos: Nikare und Kenut); sonst null.",
+      "anyOf": [
+        {"type": "null"},
+        {"type": "array", "minItems": 2, "items": {
+          "type": "object", "additionalProperties": false, "required": ["name", "rest"],
+          "properties": {"name": {"type": "string"}, "rest": {"type": "number", "minimum": 0, "maximum": 100}}}}
+      ]
+    },
+    "wipe_ab_ms": {
+      "anyOf": [{"$ref": "#/$defs/ms"}, {"type": "null"}],
+      "description": "Geschaetzter Beginn des verlorenen Rests eines Wipes (erste Folgetod-Episode, die einzige Wipe-Grenze fuer alles); null bei Kill oder ohne Folgetod. Ab hier zaehlen weder Downs und Tode noch Mechanik-Treffer; sie werden als 'nach geschaetztem Wipe-Beginn' grau gezeigt. Optional."
+    },
+    "wipe_beginn": {
+      "description": "Geschaetzter Wipe-Beginn mit Ausloeser: die erste Folgetod-Episode, ihr Grund und wie viele andere da schon ausgefallen waren; null bei Kill oder ohne Folgetod.",
+      "anyOf": [
+        {"type": "null"},
+        {"type": "object", "additionalProperties": false, "required": ["zeit_ms", "nr", "art", "grund", "ausgefallen"],
+         "properties": {"zeit_ms": {"$ref": "#/$defs/ms"}, "nr": {"$ref": "#/$defs/nr"}, "art": {"enum": ["down", "tod"]},
+                        "grund": {"$ref": "#/$defs/folgetod_grund"}, "ausgefallen": {"$ref": "#/$defs/anzahl"}}}
+      ]
+    },
+    "wingman_ziele": {"type": "array", "items": {"type": "string", "minLength": 1},
+      "description": "Namen der Ziele, die Wingman zaehlt (bericht.wingman_ziele), fuer die Anzeige; leer ohne gepruefte Regel W."},
+    "gegner_mechaniken": {
+      "type": "array",
+      "description": "Katalog-Eintraege mit betrifft 'gegner' (z. B. Breakbar, Strengthened): Ereignisse am Boss oder an Adds, keinem Spieler zugeordnet und nie ein persoenlicher Fehler.",
+      "items": {"$ref": "#/$defs/gegner_mechanik"}
+    }
+  },
+  "if": {"properties": {"phasen_da": {"const": false}}},
+  "then": {"properties": {"phasen": {"maxItems": 0}, "breakbar": {"maxItems": 0}}},
+  "$defs": {
+    "ms": {"type": "integer", "minimum": 0},
+    "anzahl": {"type": "integer", "minimum": 0},
+    "prozent": {"type": ["number", "null"], "minimum": 0},
+    "nr": {"type": "integer", "minimum": 0, "description": "Spieler-Nummer im Bericht (Index in spieler)."},
+    "modus": {"enum": ["normal", "cm", "lcm"]},
+    "stufe": {"enum": ["S", "A", "B", "C", "D"]},
+    "note": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stufe", "wert", "einheit", "vorlaeufig", "s_ab", "hoechst"],
+      "properties": {
+        "stufe": {"$ref": "#/$defs/stufe"},
+        "wert": {"type": "number"},
+        "einheit": {"enum": ["prozent", "punkte"]},
+        "vorlaeufig": {"type": "boolean"},
+        "s_ab": {"type": ["number", "null"], "description": "Ab diesem Wert gilt S (nur Boons, sonst null)."},
+        "hoechst": {"type": ["number", "null"], "description": "Ende der Skala, Boons 100 (sonst null)."}
+      }
+    },
+    "note_oder_null": {"anyOf": [{"$ref": "#/$defs/note"}, {"type": "null"}]},
+    "folgetod_grund": {"enum": ["ausgefallen", "ende"],
+                       "description": "ausgefallen: ab dem letzten Zusammenbruch, nach dem die Squad nicht mehr aufstand (mindestens die Haelfte war down oder tot); ende: ab der ersten Episode ohne Mechanik-Ursache in den letzten Sekunden eines Wipes."},
+    "ursache": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["art", "ei_name", "skill", "abstand_ms"],
+      "description": "Vermutete Ursache. abstand_ms = Treffer minus Episode in ms (negativ = davor); bei treffer der letzte Schaden vor dem Down.",
+      "properties": {
+        "art": {"enum": ["mechanik", "treffer", "unbekannt"]},
+        "ei_name": {"type": ["string", "null"]},
+        "skill": {"type": ["string", "null"]},
+        "abstand_ms": {"type": ["integer", "null"]}
+      },
+      "allOf": [
+        {"if": {"properties": {"art": {"const": "mechanik"}}},
+         "then": {"properties": {"ei_name": {"type": "string", "minLength": 1}, "abstand_ms": {"type": "integer"}}}},
+        {"if": {"properties": {"art": {"const": "treffer"}}},
+         "then": {"properties": {"ei_name": {"type": "null"}, "skill": {"type": "string", "minLength": 1}}}},
+        {"if": {"properties": {"art": {"const": "unbekannt"}}},
+         "then": {"properties": {"ei_name": {"type": "null"}, "skill": {"type": "null"}, "abstand_ms": {"type": "null"}}}}
+      ]
+    },
+    "episode_felder": {
+      "description": "Felder einer Episode ohne Abschluss; episode schliesst sie, abend haengt name an.",
+      "type": "object",
+      "required": ["nr", "art", "zeit_ms", "ende_ms", "ausgang", "ursache", "folgetod", "folgetod_grund", "aufgabe", "zaehlt"],
+      "properties": {
+        "nr": {"$ref": "#/$defs/nr"},
+        "art": {"enum": ["down", "tod"]},
+        "zeit_ms": {"$ref": "#/$defs/ms"},
+        "ende_ms": {"anyOf": [{"$ref": "#/$defs/ms"}, {"type": "null"}]},
+        "ausgang": {"enum": ["aufgestanden", "tot", "offen", null]},
+        "ursache": {"$ref": "#/$defs/ursache"},
+        "folgetod": {"type": "boolean", "description": "Tod oder Down nach verlorenem Versuch: grau, nie ein Fehler."},
+        "folgetod_grund": {"anyOf": [{"$ref": "#/$defs/folgetod_grund"}, {"type": "null"}]},
+        "aufgabe": {"type": "boolean", "description": "Folge einer Aufgabe (Kiter, Fixate, Bombe): nie ein Fehler."},
+        "zaehlt": {"type": "boolean"}
+      },
+      "allOf": [
+        {"if": {"properties": {"art": {"const": "tod"}}},
+         "then": {"properties": {"ausgang": {"const": null}}},
+         "else": {"properties": {"ausgang": {"enum": ["aufgestanden", "tot", "offen"]},
+                                 "ursache": {"properties": {"art": {"enum": ["mechanik", "unbekannt"]}}}}}},
+        {"if": {"properties": {"folgetod": {"const": true}}, "required": ["folgetod"]},
+         "then": {"properties": {"folgetod_grund": {"$ref": "#/$defs/folgetod_grund"}}},
+         "else": {"properties": {"folgetod_grund": {"type": "null"}}}},
+        {"if": {"anyOf": [{"properties": {"folgetod": {"const": true}}, "required": ["folgetod"]},
+                          {"properties": {"aufgabe": {"const": true}}, "required": ["aufgabe"]}]},
+         "then": {"properties": {"zaehlt": {"const": false}}}}
+      ]
+    },
+    "episode": {"$ref": "#/$defs/episode_felder", "unevaluatedProperties": false},
+    "phase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "start_ms", "ende_ms", "breakbar"],
+      "properties": {
+        "name": {"type": "string"},
+        "start_ms": {"$ref": "#/$defs/ms"},
+        "ende_ms": {"$ref": "#/$defs/ms"},
+        "breakbar": {"type": "boolean"}
+      }
+    },
+    "mechanik": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ei_name", "art", "episoden", "zeiten_ms", "gruppenthema", "vorlaeufig"],
+      "properties": {
+        "ei_name": {"type": "string", "minLength": 1},
+        "art": {"enum": ["fehler", "aufgabe", "info", "unbekannt"]},
+        "episoden": {"type": "integer", "minimum": 1},
+        "zeiten_ms": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/ms"}},
+        "gruppenthema": {"type": "boolean"},
+        "vorlaeufig": {"type": "boolean"}
+      }
+    },
+    "gegner_mechanik": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ei_name", "art", "episoden", "zeiten_ms", "vorlaeufig"],
+      "properties": {
+        "ei_name": {"type": "string", "minLength": 1},
+        "art": {"enum": ["fehler", "aufgabe", "info", "unbekannt"]},
+        "episoden": {"type": "integer", "minimum": 1},
+        "zeiten_ms": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/ms"}},
+        "vorlaeufig": {"type": "boolean"}
+      }
+    },
+    "ja_nein": {"enum": ["ja", "nein", "unbekannt"]},
+    "spieler": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nr", "name", "konto", "ich", "gruppe", "spez", "rolle", "massstab", "boons", "rolle_quelle",
+                   "boss_dps", "wingman_dps", "dps_teile", "schadensart", "zeit_tot_ms", "zeit_down_ms", "abgabe", "abgabe_bezug", "downs", "tode",
+                   "mechaniken", "aufgaben", "cc", "wiederbelebt", "verbrauch", "noten"],
+      "properties": {
+        "nr": {"$ref": "#/$defs/nr"},
+        "name": {"type": "string"},
+        "konto": {"type": "string"},
+        "ich": {"type": "boolean"},
+        "gruppe": {"type": "integer", "minimum": 0},
+        "spez": {"type": "string"},
+        "rolle": {"enum": ["dps", "boon", "hybrid", "heiler"]},
+        "massstab": {"enum": ["dps", "support", "heiler", "unklar"]},
+        "boons": {"enum": ["quickness", "alacrity", "beide", ""]},
+        "rolle_quelle": {"enum": ["geschaetzt", "bestaetigt"]},
+        "boss_dps": {"type": "number", "minimum": 0},
+        "wingman_dps": {"type": ["number", "null"], "minimum": 0,
+                        "description": "Gesamt-DPS (Power plus Condi) wie gw2wingman: Hauptboss plus feste Zusatzziele, Zeit ab der ersten Unterphase mit dem Hauptboss (bericht.wingman_regel). null, wo nicht nachweislich ist, dass Wingman so rechnet (Boss mit weiteren Zielen, nicht in wingman.json geprueft) oder das Log die Startphase nicht nennt; dann gibt es keinen Vergleich."},
+        "dps_teile": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["power", "condi"],
+          "description": "Kraft- und Zustandsanteil des Boss-DPS (Ziele des ganzen Kampfes), nur Aufteilung; Wingman vergleicht den Gesamtwert (wingman_dps).",
+          "properties": {"power": {"type": "number", "minimum": 0}, "condi": {"type": "number", "minimum": 0}}
+        },
+        "schadensart": {"enum": ["power", "condi"]},
+        "zeit_tot_ms": {"$ref": "#/$defs/ms"},
+        "zeit_down_ms": {"$ref": "#/$defs/ms"},
+        "abgabe": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["quickness", "alacrity"],
+          "properties": {"quickness": {"$ref": "#/$defs/prozent"}, "alacrity": {"$ref": "#/$defs/prozent"}}
+        },
+        "abgabe_bezug": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["quickness", "alacrity"],
+          "description": "Wo die Abgabe gemessen ist: gruppe (eigene Untergruppe) oder squad; das Hoehere zaehlt.",
+          "properties": {"quickness": {"enum": ["gruppe", "squad"]}, "alacrity": {"enum": ["gruppe", "squad"]}}
+        },
+        "downs": {"$ref": "#/$defs/anzahl"},
+        "tode": {"$ref": "#/$defs/anzahl"},
+        "mechaniken": {"type": "array", "description": "Nur Katalog-Eintraege mit betrifft 'spieler' und unbekannte Namen.",
+                       "items": {"$ref": "#/$defs/mechanik"}},
+        "aufgaben": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-z_]+$"}},
+        "cc": {"type": ["number", "null"], "minimum": 0},
+        "wiederbelebt": {"anyOf": [{"$ref": "#/$defs/anzahl"}, {"type": "null"}]},
+        "verbrauch": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["essen", "utility"],
+          "properties": {"essen": {"$ref": "#/$defs/ja_nein"}, "utility": {"$ref": "#/$defs/ja_nein"}}
+        },
+        "noten": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["boons", "ueberleben", "mechaniken"],
+          "properties": {
+            "boons": {"$ref": "#/$defs/note_oder_null"},
+            "ueberleben": {"$ref": "#/$defs/note_oder_null"},
+            "mechaniken": {"$ref": "#/$defs/note_oder_null"}
+          }
+        }
+      },
+      "if": {"properties": {"massstab": {"const": "unklar"}}},
+      "then": {"properties": {"noten": {"properties": {"boons": {"type": "null"}}}}}
+    },
+    "boon_zahlen": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["quickness", "alacrity"],
+      "properties": {"quickness": {"$ref": "#/$defs/prozent"}, "alacrity": {"$ref": "#/$defs/prozent"}}
+    },
+    "gruppe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["gruppe", "mitglieder", "abdeckung", "geber", "noten"],
+      "properties": {
+        "gruppe": {"type": "integer", "minimum": 0},
+        "mitglieder": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/nr"}},
+        "abdeckung": {"$ref": "#/$defs/boon_zahlen"},
+        "geber": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["quickness", "alacrity"],
+          "properties": {
+            "quickness": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/nr"}},
+            "alacrity": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/nr"}}
+          }
+        },
+        "noten": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["quickness", "alacrity"],
+          "properties": {
+            "quickness": {"$ref": "#/$defs/note_oder_null"},
+            "alacrity": {"$ref": "#/$defs/note_oder_null"}
+          }
+        }
+      }
+    },
+    "breakbar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start_ms", "ende_ms", "ziele", "beitrag", "ergebnis"],
+      "properties": {
+        "start_ms": {"$ref": "#/$defs/ms"},
+        "ende_ms": {"$ref": "#/$defs/ms"},
+        "ergebnis": {"enum": ["gebrochen", "verpasst", "unbekannt"],
+                     "description": "Wie das Fenster endete (bewertung.json breakbar); unbekannt ohne passendes Ereignis oder am Kampfende."},
+        "ziele": {"type": "array", "items": {"type": "string"}, "description": "Namen der Ziele des Fensters."},
+        "beitrag": {
+          "type": "object",
+          "description": "Spieler-Nummer (als Text) zu Breakbar-Schaden in diesem Fenster.",
+          "additionalProperties": false,
+          "patternProperties": {"^[0-9]+$": {"type": "number", "minimum": 0}}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+ "schema": 1,
+ "hinweis": "Einrichtungs-Check. Stufen je Code (gruen, gelb, rot), Suchorte, Dateinamen und Erkennungsmuster. Die Stufe grau (unbekannt) wird vom Programm gesetzt und zaehlt nicht fuer die Ampel.",
+ "stufen": {
+  "spiel_fehlt": "rot",
+  "arcdps_fehlt": "rot",
+  "arcdps_doppelt": "rot",
+  "lader_unbekannt": "gelb",
+  "arcdps_nie_geladen": "rot",
+  "arcdps_update_fehlgeschlagen": "gelb",
+  "arcdps_veraltet": "gelb",
+  "healing_fehlt": "gelb",
+  "healing_doppelt": "gelb",
+  "healing_nicht_aktiv": "gelb",
+  "boon_table_fehlt": "gelb",
+  "boon_table_doppelt": "gelb",
+  "ini_fehlt": "gelb",
+  "log_speichern_aus": "rot",
+  "log_ordner_fehlt": "rot",
+  "log_ordner_leer": "gelb",
+  "ei_fehlt": "rot",
+  "ei_startfehler": "rot",
+  "auswertung_abgelehnt": "gelb",
+  "auswertung_fehler": "rot"
+ },
+ "arcdps": {
+  "dateien": [
+   "d3d11.dll",
+   "dxgi.dll",
+   "d3d11_chainload.dll",
+   "addons\\arcdps.dll",
+   "addons\\arcdps\\gw2addon_arcdps.dll"
+  ],
+  "versionsmuster": "^1\\.\\d{4}\\.\\d{4}\\.\\d{4}$",
+  "standalone_dateien": ["d3d11.dll", "dxgi.dll"],
+  "nexus_datei": "d3d11.dll",
+  "lader_dateien": ["d3d11.dll", "d3d11_chainload.dll"],
+  "update_ordner": "addons\\arcdps",
+  "table_ini": "addons\\arcdps\\arcdps_table.ini",
+  "nexus_beschreibung": "Unofficial Guild Wars 2 Addon Engine",
+  "log_datei": "addons\\arcdps\\arcdps.log",
+  "log_zeilen": 200,
+  "log_lesefenster": 200000,
+  "log_fehlzeile": "failed to get arcdps update from server"
+ },
+ "erweiterungen": {
+  "orte": ["", "bin64", "addons"],
+  "dateien": {
+   "healing": ["arcdps_healing_stats.dll", "d3d9_arcdps_healing_stats.dll"],
+   "boon_table": ["d3d9_arcdps_table.dll", "arcdps_table.dll"]
+  }
+ },
+ "log_speichern": {"abschnitt": "session", "schluessel": "boss_encounter_saving", "soll": "1"},
+ "ei_startfehler_gruende": ["ei_fehler"],
+ "pruef_schluessel": [
+  {
+   "abschnitt": "session",
+   "schluessel": "boss_encounter_compress2",
+   "soll": "1",
+   "vergleich": "gleich",
+   "code": "vorlage_komprimiert",
+   "stufe": "gelb"
+  },
+  {
+   "abschnitt": "session",
+   "schluessel": "boss_encounter_autolock",
+   "soll": "1",
+   "vergleich": "gleich",
+   "code": "vorlage_ziel_sperre",
+   "stufe": "gelb"
+  },
+  {
+   "abschnitt": "session",
+   "schluessel": "minimum_log_duration_pve",
+   "soll": null,
+   "vergleich": "hoechstens",
+   "code": "vorlage_mindestdauer",
+   "stufe": "gelb"
+  },
+  {
+   "abschnitt": "session",
+   "schluessel": "boss_encounter_savemap",
+   "soll": null,
+   "vergleich": "gleich",
+   "code": "vorlage_karten_logs",
+   "stufe": "gelb"
+  },
+  {
+   "abschnitt": "session",
+   "schluessel": "check_version3",
+   "soll": "1",
+   "vergleich": "gleich",
+   "code": "vorlage_update_pruefung",
+   "stufe": "gelb"
+  }
+ ]
+}

@@ -1,0 +1,283 @@
+{
+ "id": "warrior-berserker-hammer",
+ "klasse": "Warrior",
+ "spezialisierung": "Berserker",
+ "anzeige_name": "Hammer Berserker",
+ "rolle": "power_dps",
+ "nur_bosse": [],
+ "einsteiger": false,
+ "empfohlen": false,
+ "schwierigkeit": 2,
+ "leicht": "einfache_rotation",
+ "chatcode": "[&DQIEHxY/EhXyEgAArQAAAKkAAADEEgAAwhIAAAAAAAAAAAAAAAAAAAAAAAACMgAzAAA=]",
+ "build": {
+  "spez": [
+   {
+    "id": 4,
+    "wahl": [
+     3,
+     3,
+     1
+    ],
+    "traits": [
+     1444,
+     1449,
+     1437
+    ]
+   },
+   {
+    "id": 22,
+    "wahl": [
+     3,
+     3,
+     3
+    ],
+    "traits": [
+     1372,
+     1367,
+     1708
+    ]
+   },
+   {
+    "id": 18,
+    "wahl": [
+     1,
+     1,
+     1
+    ],
+    "traits": [
+     2049,
+     2011,
+     1928
+    ]
+   }
+  ],
+  "heal": 30189,
+  "utilities": [
+   14516,
+   14404,
+   29941
+  ],
+  "elite": 30343,
+  "legenden": [],
+  "tiere": [],
+  "waffen": [
+   {
+    "satz": 1,
+    "haupt": "Greatsword",
+    "neben": null
+   },
+   {
+    "satz": 2,
+    "haupt": "Hammer",
+    "neben": null
+   }
+  ]
+ },
+ "pflicht": {
+  "traits": [],
+  "skills": [],
+  "waffen": []
+ },
+ "alternativen": {},
+ "ausruestung": {
+  "werte": [
+   {
+    "plaetze": [
+     "Helm",
+     "Shoulders",
+     "Coat",
+     "Gloves",
+     "Leggings",
+     "Boots",
+     "Backpack",
+     "Amulet",
+     "Accessory1",
+     "Accessory2",
+     "Ring1",
+     "Ring2",
+     "WeaponA1",
+     "WeaponA2",
+     "WeaponB1",
+     "WeaponB2"
+    ],
+    "erlaubt": [
+     1077
+    ]
+   }
+  ],
+  "rune": [
+   24836
+  ],
+  "sigille": [
+   {
+    "satz": 1,
+    "erlaubt": [
+     24615,
+     24554
+    ]
+   },
+   {
+    "satz": 2,
+    "erlaubt": [
+     24615,
+     24868
+    ]
+   }
+  ],
+  "relikt": [
+   103574
+  ],
+  "infusionen": [
+   39620
+  ],
+  "essen": [
+   12467
+  ],
+  "verbrauch": [
+   43451
+  ]
+ },
+ "anzeige": {
+  "item:103574": {
+   "name": "Relikt der Klaue",
+   "icon": "https://render.guildwars2.com/file/19B5DB56E495C70754A8BE3621CADC0FD7402845/3375220.png"
+  },
+  "item:12467": {
+   "name": "Teller mit Trüffelsteak",
+   "icon": "https://render.guildwars2.com/file/EB78371F9DADA4A130EDBD0D192D320402370F47/433656.png"
+  },
+  "item:24554": {
+   "name": "Überlegenes Sigill der Luft",
+   "icon": "https://render.guildwars2.com/file/C337CC61DF2F5EE44B7D053EFF33059111024444/220676.png"
+  },
+  "item:24615": {
+   "name": "Überlegenes Sigill der Heftigkeit",
+   "icon": "https://render.guildwars2.com/file/D7420E430D002E07382035EF0D0F77370C4EE6B8/220662.png"
+  },
+  "item:24836": {
+   "name": "Überlegene Rune des Gelehrten",
+   "icon": "https://render.guildwars2.com/file/4378ABC0415950DAC6A05C76920392D72E242EC2/220736.png"
+  },
+  "item:24868": {
+   "name": "Überlegenes Sigill des Einschlags",
+   "icon": "https://render.guildwars2.com/file/D9ACA0C94D90A76B1C500D5DE6D62B6820FEDAE2/221170.png"
+  },
+  "item:39620": {
+   "name": "Mächtige +5 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/1B18A669E1900107755B12ABAA7DD2071E974C53/511835.png"
+  },
+  "item:43451": {
+   "name": "Wirkungsvoller überlegener Wetzstein",
+   "icon": "https://render.guildwars2.com/file/91AC9F70D30C5E3E22635DF4F30CAFA1F6F803A0/219361.png"
+  },
+  "skill:14404": {
+   "name": "Siegel der Macht",
+   "icon": "https://render.guildwars2.com/file/450973A6DE4D0BEE580256F5759F632B7EBC7ADD/103798.png"
+  },
+  "skill:14516": {
+   "name": "Angriff des Bullen",
+   "icon": "https://render.guildwars2.com/file/EE6EF3D05F08D37DF97BA5C657CE191D4C904904/104140.png"
+  },
+  "skill:29941": {
+   "name": "Wilder Stoß",
+   "icon": "https://render.guildwars2.com/file/584D27AD243C071B3505B311D9A50CB9B9C0ED94/1058653.png"
+  },
+  "skill:30189": {
+   "name": "Blutige Abrechnung",
+   "icon": "https://render.guildwars2.com/file/3E80EA264B52D3A3B3CA2E5DA41F57BF35445AF4/1058642.png"
+  },
+  "skill:30343": {
+   "name": "Kopfstoß",
+   "icon": "https://render.guildwars2.com/file/046F1B0E64AC140CB7C0DE26A8D61CE13E02466A/1058637.png"
+  },
+  "spez:18": {
+   "name": "Berserker",
+   "icon": "https://render.guildwars2.com/file/B706475993F16D0BD7DFDF3BB30AA144051CDC94/1029935.png"
+  },
+  "spez:22": {
+   "name": "Verteidigung",
+   "icon": "https://render.guildwars2.com/file/5F0B793A5479007078067CD71D0E01B30602189B/1012030.png"
+  },
+  "spez:4": {
+   "name": "Stärke",
+   "icon": "https://render.guildwars2.com/file/0D48C40A1C042B0BC6DAA4B91AB272E5E90C934C/1012032.png"
+  },
+  "trait:1367": {
+   "name": "Unbarmherziger Hammer",
+   "icon": "https://render.guildwars2.com/file/203E0DEC94900B5305F309A1337D03D70FF9426E/1012804.png"
+  },
+  "trait:1372": {
+   "name": "Die Schwachen ausmerzen",
+   "icon": "https://render.guildwars2.com/file/30A2CFB00C436ACEC5C513360916B5AE030AFCDC/1012788.png"
+  },
+  "trait:1437": {
+   "name": "Kraft des Berserkers",
+   "icon": "https://render.guildwars2.com/file/A795EE78B8DAA836F3C0650CFC037BB71D3517BA/1012816.png"
+  },
+  "trait:1444": {
+   "name": "Spitzenleistung",
+   "icon": "https://render.guildwars2.com/file/08F60C11F460F3236DE65A445337290B7AAED96F/1012812.png"
+  },
+  "trait:1449": {
+   "name": "Große Tapferkeit",
+   "icon": "https://render.guildwars2.com/file/424B39CE4BFF056F3B2ED25F186A7FC5E69538E5/1012815.png"
+  },
+  "trait:1708": {
+   "name": "Entschlossenen Stärke",
+   "icon": "https://render.guildwars2.com/file/630279C914D8BF414C2358281F1A37EDF86B203B/1012794.png"
+  },
+  "trait:1928": {
+   "name": "Blutgebrüll",
+   "icon": "https://render.guildwars2.com/file/382002B6265A4D4F5EC305BD09484B0CEC69ACC9/1029971.png"
+  },
+  "trait:2011": {
+   "name": "Blutige Reaktion",
+   "icon": "https://render.guildwars2.com/file/2FE06152FB14EF659843EC3CB80FCECD72C61F5D/1029970.png"
+  },
+  "trait:2049": {
+   "name": "Raufbold zerschmettern",
+   "icon": "https://render.guildwars2.com/file/780ACDAE6E6AE10E53470AF821FD246E380E65EB/1029973.png"
+  },
+  "werte:1077": {
+   "name": "Berserkerhafter",
+   "attribute": [
+    "Power",
+    "Precision",
+    "CritDamage"
+   ]
+  }
+ },
+ "texte": {
+  "kurz": "Du machst Power-Schaden und wechselst zwischen Großschwert und Hammer.",
+  "so_spielst_du": [
+   "Steh dicht am Boss, deine Waffen treffen nur aus der Nähe.",
+   "Starte mit F2 den Berserker-Modus und halt ihn so lange wie möglich.",
+   "Drück F1 und nutz am Großschwert Fertigkeit 2, 4 und 5, dann wechsle zum Hammer.",
+   "Setz am Hammer Fertigkeit 2, 3 und 4 ein und wechsle wieder zurück.",
+   "Die genaue Reihenfolge siehst du im Video."
+  ],
+  "ueben": "Spiel die Abfolge aus dem Video am Golem erst langsam nach. Vergleich danach deinen DPS mit dem letzten Mal."
+ },
+ "links": {
+  "rotation": "https://www.youtube.com/watch?v=PmoWbh9fHqE",
+  "weitere": [
+   "https://en.gw2skills.net/editor/?PKgAEJlRwSYTMHmJO+O/tKA-DSIYRUxXItlA1GCVUB2+hIIhxe4tonZEA-e"
+  ]
+ },
+ "quelle": {
+  "art": "video",
+  "ersteller": "MrMystic",
+  "url": "https://www.youtube.com/watch?v=PmoWbh9fHqE",
+  "abgerufen": "2026-12-23",
+  "stand_quelle": "Video vom 2025-09-22, Build-Link der Videobeschreibung",
+  "lizenz": null
+ },
+ "balance_stand": "2025-10-28",
+ "pruefung": {
+  "datum": "2026-12-23",
+  "status": "quelle_alt",
+  "faktencheck": "faktencheck-builds-li.md#warrior-berserker-hammer"
+ },
+ "richtwert": null
+}

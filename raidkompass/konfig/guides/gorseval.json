@@ -1,0 +1,3718 @@
+{
+ "stand": 11,
+ "slug": "gorseval",
+ "trigger_ids": [
+  15429
+ ],
+ "nr": 2,
+ "sicherheit": "entwurf",
+ "einleitung": "Ein riesiger Baumgeist in einer runden Arena. Du greifst ihn in der Mitte an und jagst zweimal vier Geister.",
+ "pruefung": {
+  "mess": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "sicht": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "fakten": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  }
+ },
+ "spielbuild": {
+  "build": 211544,
+  "datum": "2026-12-10",
+  "quelle": "L1",
+  "hinweis": "Positionen überlagert aus 10 eigenen Logs der Spielstände 205780 bis 211544; das ist der neueste."
+ },
+ "quellen": {
+  "Q1": {
+   "titel": "Hardstuck: Gorseval",
+   "url": "https://hardstuck.gg/gw2/guides/w1-spirit-vale/gorseval/",
+   "abruf": "2026-12-15"
+  },
+  "Q2": {
+   "titel": "GuildJen: Spirit Vale (Wing 1) Raid Guide",
+   "url": "https://guildjen.com/spirit-vale-wing-1-raid-guide/",
+   "datum": "2026-04-12",
+   "abruf": "2026-12-13"
+  },
+  "Q3": {
+   "titel": "Snow Crows: Gorseval",
+   "url": "https://snowcrows.com/guides/raids/spirit-vale/gorseval",
+   "datum": "2024-06-06",
+   "abruf": "2026-12-13"
+  },
+  "Q4": {
+   "titel": "Elite Insights: Gorseval.cs (Mitte, Radien, Geister-Orte)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidWings/W1/Bosses/Gorseval.cs",
+   "abruf": "2026-12-12"
+  },
+  "Q5": {
+   "titel": "Guild Wars 2 Wiki: Gorseval the Multifarious",
+   "url": "https://wiki.guildwars2.com/wiki/Gorseval_the_Multifarious",
+   "abruf": "2026-12-12"
+  },
+  "Q6": {
+   "titel": "Elite Insights: Kartenbild Gorseval (Plattform vermessen)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/ParserHelpers/Images/LogImages.cs",
+   "abruf": "2026-12-12"
+  },
+  "L1": {
+   "titel": "Messung Gorseval Normal: 10 eigene Logs, 3 Top-Logs (Median)",
+   "log": "guide-messung/gorseval.json",
+   "modus": "normal",
+   "abruf": "2026-12-17"
+  },
+  "L2": {
+   "titel": "Top-Log Normal (2:14), nach Top-Gruppen gemessen",
+   "log": "dps.report (Log ohne Link)",
+   "modus": "normal",
+   "datum": "2026-11-30",
+   "abruf": "2026-12-13"
+  },
+  "L3": {
+   "titel": "Messung Szenen: 10 eigene Logs und 4 Top-Replays",
+   "log": "guide-messung/gorseval-szenen.json",
+   "modus": "normal",
+   "abruf": "2026-12-20"
+  }
+ },
+ "begriffe": [
+  {
+   "wort": "Ghastly Rampage",
+   "erklaerung": "Gorseval spiegelt Schaden, bis ihr die Breakbar brecht: Jeder deiner Treffer schadet auch dir. Setz sofort CC ein und meide Fertigkeiten mit vielen Treffern. Schwarzer Schleim explodiert um ihn."
+  },
+  {
+   "wort": "CC",
+   "erklaerung": "Crowd Control: Fähigkeiten wie Betäuben, Wegstoßen oder Umwerfen. Sie leeren die Breakbar."
+  },
+  {
+   "wort": "Geister",
+   "erklaerung": "Vier helle Geister (Charged Souls) laufen von den Ecken zu Gorseval. Tötet sie, bevor sie ihn erreichen."
+  },
+  {
+   "wort": "World Eater",
+   "erklaerung": "Ein roter Kreis wächst von Gorseval bis zum Rand. Ist er am Rand, stirbt jeder auf der Plattform. Erreicht ihr vorher die nächste Lebensgrenze, stoppt der Angriff."
+  },
+  {
+   "wort": "Tank",
+   "erklaerung": "Der Spieler, den der Boss angreift. Er hält den Boss an seinem Platz."
+  },
+  {
+   "wort": "Zähigkeit",
+   "erklaerung": "Ein Wert der Ausrüstung (englisch Toughness). Gorseval greift den Spieler mit der höchsten Zähigkeit an."
+  },
+  {
+   "wort": "reinige",
+   "erklaerung": "Schädliche Zustände von Spielern entfernen, zum Beispiel mit einer Heilfähigkeit."
+  },
+  {
+   "wort": "Fernwaffe",
+   "erklaerung": "Eine Waffe, mit der du aus der Entfernung angreifst, zum Beispiel Bogen, Gewehr oder Stab."
+  },
+  {
+   "wort": "Fernkämpfer",
+   "erklaerung": "Spieler, die mit einer Fernwaffe aus der Entfernung angreifen."
+  },
+  {
+   "wort": "dunklen Effekt",
+   "erklaerung": "Spectral Darkness von einer dunklen Kugel: Du machst weniger Schaden und nimmst mehr. Goldene Kugeln nehmen ihn wieder ab."
+  },
+  {
+   "wort": "goldenen Kugeln",
+   "erklaerung": "Zwei kleine goldene Kugeln, die eine zerstörte dunkle Kugel hinterlässt. Jede nimmt die Hälfte des dunklen Effekts, mit beiden bist du ihn los."
+  },
+  {
+   "wort": "Geister-Ei",
+   "erklaerung": "Ghastly Prison. Tritt aus dem kleinen orangefarbenen Kreis unter dir. Sitzt du im Ei, drück Taste 1. Die anderen können das Ei zerstören."
+  },
+  {
+   "wort": "Aufwind",
+   "erklaerung": "Updraft: ein Wirbel außerhalb der Plattform hinter einer Wand. Brich mit der Gruppe die Wand auf, gleite hinein und bleib in der Luft, bis World Eater vorbei ist."
+  },
+  {
+   "wort": "dunklen Kugeln",
+   "erklaerung": "Spectral Darkness. Die dunklen Kugeln bleiben stehen. Um jede wächst ein blauer Kugel-Bereich. Darin machst du weniger Schaden und nimmst mehr. Zerstör die Kugeln aus der Ferne."
+  },
+  {
+   "wort": "Schlag",
+   "erklaerung": "Gorseval hebt den Arm und stößt alle im roten Kreis um sich weg. Weich aus oder nutz Stability."
+  },
+  {
+   "wort": "Schleim",
+   "erklaerung": "Schwarze Flächen unter Gorseval oder als Ring um ihn. Geh auf freien Boden. Eine Ausweichrolle schützt dich bei der Explosion nicht."
+  },
+  {
+   "wort": "Gruppe am Boss",
+   "erklaerung": "Die Spieler, die gemeinsam hinter dem Boss stehen und Schaden machen oder heilen."
+  },
+  {
+   "wort": "Breakbar",
+   "erklaerung": "Leiste unter dem Lebensbalken. Leert ihr sie mit CC, ist der Gegner kurz wehrlos."
+  },
+  {
+   "wort": "Kühle",
+   "erklaerung": "Zustand (englisch Chill): Der Gegner läuft viel langsamer, seine Fertigkeiten laden langsamer."
+  },
+  {
+   "wort": "Verkrüppelung",
+   "erklaerung": "Zustand (englisch Cripple): Der Gegner läuft langsamer."
+  },
+  {
+   "wort": "Immobilisieren",
+   "erklaerung": "Zustand (englisch Immobilize): Der Gegner kann sich kurz nicht bewegen."
+  }
+ ],
+ "arena": {
+  "gelaende": {"art": "prozedural", "stil": "ruine", "umgebung": "abgrund"},
+  "rechteck": [
+   -43,
+   -6184,
+   3357,
+   -2784
+  ],
+  "drehung": 0,
+  "r": 1570,
+  "r_quelle": "Q6",
+  "legende": "Norden ist oben, ihr landet links auf der Plattform. Bei Ghastly Rampage zeigt die Karte beide Schleim-Muster im Wechsel. Die vier Geister starten in den Ecken.",
+  "formen": [
+   {
+    "material": "stein",
+    "art": "kreis",
+    "mitte": "mitte",
+    "r": 1570,
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "wand",
+    "quelle": "Q6"
+   }
+  ],
+  "orte": {
+   "rampage_boss": {"x": 1657, "y": -4484, "quelle": "L3", "messung": "normal/gruppe/rampage_replay_boss"},
+   "rampage_ring3_m": {"x": 878, "y": -4934, "quelle": "L3", "messung": "normal/abgeleitet/rampage_ring3_mitte", "beispiel": true},
+   "rampage_ring2_m": {"x": 1189, "y": -4754, "quelle": "L3", "messung": "normal/abgeleitet/rampage_ring2_mitte", "beispiel": true},
+   "rampage_start": {"x": 1550, "y": -4496, "quelle": "L3", "messung": "normal/gruppe/rampage_replay"},
+   "mitte": {
+    "x": 1657,
+    "y": -4484,
+    "quelle": "Q4"
+   },
+   "boss_anfang": {
+    "x": 1386,
+    "y": -4477,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 66 %/boss/Gorseval the Multifarious"
+   },
+   "gruppe_anfang": {
+    "x": 1190,
+    "y": -4496,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 66 %/gruppe"
+   },
+   "tank_anfang": {
+    "x": 1492,
+    "y": -4450,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 66 %/rollen/tank"
+   },
+   "boss_split1": {
+    "x": 1634,
+    "y": -4475,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Pause nach 66 %/boss/Gorseval the Multifarious"
+   },
+   "boss_mitte": {
+    "x": 1657,
+    "y": -4484,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 66 bis 33 %/boss/Gorseval the Multifarious"
+   },
+   "gruppe_mitte": {
+    "x": 1748,
+    "y": -4533,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 66 bis 33 %/gruppe"
+   },
+   "tank_mitte": {
+    "x": 1498,
+    "y": -4418,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 66 bis 33 %/rollen/tank"
+   },
+   "boss_split2": {
+    "x": 1634,
+    "y": -4475,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Pause nach 33 %/boss/Gorseval the Multifarious"
+   },
+   "boss_ende": {
+    "x": 1657,
+    "y": -4484,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 33 bis 0 %/boss/Gorseval the Multifarious"
+   },
+   "gruppe_ende": {
+    "x": 1752,
+    "y": -4543,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 33 bis 0 %/gruppe"
+   },
+   "tank_ende": {
+    "x": 1614,
+    "y": -4427,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 33 bis 0 %/rollen/tank"
+   },
+   "geist_ol": {
+    "x": 843,
+    "y": -3657,
+    "quelle": "Q4"
+   },
+   "geist_or": {
+    "x": 2523,
+    "y": -3665,
+    "quelle": "Q4"
+   },
+   "geist_ul": {
+    "x": 867,
+    "y": -5307,
+    "quelle": "Q4"
+   },
+   "geist_ur": {
+    "x": 2471,
+    "y": -5194,
+    "quelle": "Q4"
+   },
+   "landung": {
+    "x": 609,
+    "y": -4480,
+    "quelle": "L1",
+    "messung": "normal/alle/start"
+   },
+   "geist_start_nw": {
+    "x": 843,
+    "y": -3657,
+    "quelle": "L3",
+    "messung": "normal/geister/spawn_NW"
+   },
+   "geist_tod_nw": {
+    "x": 985,
+    "y": -3804,
+    "quelle": "L3",
+    "messung": "normal/geister/tod_NW"
+   },
+   "trupp_nw": {
+    "x": 1061,
+    "y": -3846,
+    "quelle": "L3",
+    "messung": "normal/geister/team_NW"
+   },
+   "geist_start_no": {
+    "x": 2523,
+    "y": -3665,
+    "quelle": "L3",
+    "messung": "normal/geister/spawn_NO"
+   },
+   "geist_tod_no": {
+    "x": 2118,
+    "y": -4034,
+    "quelle": "L3",
+    "messung": "normal/geister/tod_NO"
+   },
+   "trupp_no": {
+    "x": 2103,
+    "y": -4071,
+    "quelle": "L3",
+    "messung": "normal/geister/team_NO"
+   },
+   "geist_start_sw": {
+    "x": 867,
+    "y": -5307,
+    "quelle": "L3",
+    "messung": "normal/geister/spawn_SW"
+   },
+   "geist_tod_sw": {
+    "x": 995,
+    "y": -5168,
+    "quelle": "L3",
+    "messung": "normal/geister/tod_SW"
+   },
+   "trupp_sw": {
+    "x": 1021,
+    "y": -5131,
+    "quelle": "L3",
+    "messung": "normal/geister/team_SW"
+   },
+   "geist_start_so": {
+    "x": 2471,
+    "y": -5194,
+    "quelle": "L3",
+    "messung": "normal/geister/spawn_SO"
+   },
+   "geist_tod_so": {
+    "x": 1933,
+    "y": -4732,
+    "quelle": "L3",
+    "messung": "normal/geister/tod_SO"
+   },
+   "trupp_so": {
+    "x": 1943,
+    "y": -4738,
+    "quelle": "L3",
+    "messung": "normal/geister/team_SO"
+   },
+   "split_gruppe": {
+    "x": 1212,
+    "y": -4498,
+    "quelle": "L3",
+    "messung": "normal/geister/gruppe_start"
+   },
+   "kugel_1": {
+    "x": 2091,
+    "y": -3644,
+    "quelle": "L3",
+    "messung": "normal/kugeln/orte/K22"
+   },
+   "kugel_2": {
+    "x": 1267,
+    "y": -3742,
+    "quelle": "L3",
+    "messung": "normal/kugeln/orte/K2"
+   },
+   "kugel_3": {
+    "x": 1752,
+    "y": -3367,
+    "quelle": "L3",
+    "messung": "normal/kugeln/orte/K23"
+   },
+   "schlag_du": {
+    "x": 1240,
+    "y": -4625,
+    "quelle": "L3",
+    "messung": "normal/abgeleitet/schlag_du",
+    "beispiel": true
+   },
+   "schlag_raus": {
+    "x": 1106,
+    "y": -4762,
+    "quelle": "L3",
+    "messung": "normal/abgeleitet/schlag_raus",
+    "beispiel": true
+   },
+   "schlag_weg": {
+    "x": 1136,
+    "y": -4732,
+    "quelle": "L3",
+    "messung": "normal/abgeleitet/schlag_weg",
+    "beispiel": true
+   },
+   "ei_du": {
+    "x": 1821,
+    "y": -4433,
+    "quelle": "L3",
+    "messung": "normal/abgeleitet/ei_du",
+    "beispiel": true
+   },
+   "ei_du_raus": {
+    "x": 1900,
+    "y": -4305,
+    "quelle": "L3",
+    "messung": "normal/abgeleitet/ei_du_raus",
+    "beispiel": true
+   },
+   "ei_gruppe_raus": {
+    "x": 1668,
+    "y": -4679,
+    "quelle": "L3",
+    "messung": "normal/abgeleitet/ei_gruppe_raus",
+    "beispiel": true
+   }
+  },
+  "orientierung": {
+   "merkpunkte": [
+    {
+     "ort": "landung",
+     "text": "Hier landet ihr",
+     "quelle": "L1"
+    }
+   ]
+  }
+ },
+ "rollen": [
+  {
+   "id": "dps",
+   "name": "DPS",
+   "kurz": "Mach Schaden."
+  },
+  {
+   "id": "tank",
+   "name": "Tank",
+   "kurz": "Halt Gorseval fest."
+  },
+  {
+   "id": "heiler",
+   "name": "Heiler",
+   "kurz": "Halt die Gruppe am Leben."
+  },
+  {
+   "id": "kugeln",
+   "name": "Kugel-Jäger",
+   "kurz": "Zerstör die dunklen Kugeln.",
+   "ueber": "dps"
+  }
+ ],
+ "modi": {
+  "normal": {
+   "enrage_s": 420,
+   "quelle": "Q5"
+  }
+ },
+ "sonderaufgaben": "Kugel-Jäger: Leg ein bis zwei Fernkämpfer fest, die ab 66 % dunkle Kugeln zerstören.",
+ "schritte": [
+  {
+   "id": "anfang",
+   "titel": "Anfang: Schlag, Schleim und Breakbar",
+   "hp": "100 bis 66 %",
+   "hp_bereich": [
+    100,
+    66
+   ],
+   "ei_phasen": [
+    "Phase 1"
+   ],
+   "mechaniken": [
+    "Slam",
+    "CC.G",
+    "Black",
+    "CC.G End",
+    "world_eater"
+   ],
+   "was": "Bei Ghastly Rampage wechselt der schwarze Schleim zwischen Mitte und Ring.",
+   "szenen": {
+    "dps": {
+     "satz": "Stell dich hinter Gorseval und weich dem Schlag aus. Brich bei Ghastly Rampage sofort die Breakbar mit CC. Geh aus dem schwarzen Schleim, eine Rolle schützt dich hier nicht.",
+     "kurz": "Greif von hinten an, weich aus, brich bei Ghastly Rampage die Breakbar.",
+     "objekte": [
+      {
+       "art": "wechsel",
+       "ort": "boss",
+       "mechanik": "Black",
+       "beispiel": true,
+       "phasen": [
+        {
+         "r_innen": 0,
+         "r": 720
+        },
+        {
+         "r_innen": 720,
+         "r": 1570
+        }
+       ],
+       "text": "Schleim im Wechsel",
+       "begriff": "Schleim"
+      },
+      {
+       "art": "boss",
+       "ort": "mitte",
+       "beispiel": true
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_anfang",
+       "text": "Gruppe",
+       "begriff": "Gruppe am Boss"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 190,
+        "anteil": 0.36
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Stell dich vor Gorseval und halt ihn nahe der Mitte. Hinter ihm steht die Gruppe. Trag die höchste Zähigkeit, damit er nur dich angreift.",
+     "kurz": "Stell dich vor den Boss, halt ihn nahe der Mitte.",
+     "objekte": [
+      {
+       "art": "wechsel",
+       "ort": "boss",
+       "mechanik": "Black",
+       "beispiel": true,
+       "phasen": [
+        {
+         "r_innen": 0,
+         "r": 720
+        },
+        {
+         "r_innen": 720,
+         "r": 1570
+        }
+       ],
+       "text": "Schleim im Wechsel",
+       "begriff": "Schleim"
+      },
+      {
+       "art": "boss",
+       "ort": "mitte",
+       "beispiel": true
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_anfang",
+       "text": "Gruppe",
+       "begriff": "Gruppe am Boss"
+      },
+      {
+       "art": "du",
+       "ort": "tank_anfang"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib bei der Gruppe hinter Gorseval und heil sie. Heil und reinige jeden sofort, der im Schleim stand.",
+     "kurz": "Bleib bei der Gruppe, heil und reinige nach dem Schleim.",
+     "objekte": [
+      {
+       "art": "wechsel",
+       "ort": "boss",
+       "mechanik": "Black",
+       "beispiel": true,
+       "phasen": [
+        {
+         "r_innen": 0,
+         "r": 720
+        },
+        {
+         "r_innen": 720,
+         "r": 1570
+        }
+       ],
+       "text": "Schleim im Wechsel",
+       "begriff": "Schleim"
+      },
+      {
+       "art": "boss",
+       "ort": "mitte",
+       "beispiel": true
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_anfang",
+       "text": "Gruppe",
+       "begriff": "Gruppe am Boss"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 172,
+        "anteil": 0.4
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "kugeln": {
+     "satz": "Mach Schaden auf Gorseval wie alle DPS. Dunkle Kugeln kommen erst ab 66 %, halt bis dahin deine Fernwaffe bereit.",
+     "kurz": "Mach Schaden wie DPS, halt die Fernwaffe bereit."
+    }
+   }
+  },
+  {
+   "id": "split_1",
+   "titel": "Erster Split: vier Geister",
+   "hp": "bei 66 %",
+   "hp_bereich": [
+    66,
+    66
+   ],
+   "ei_phasen": [
+    "Split 1"
+   ],
+   "mechaniken": [
+    "geister",
+    "Spirit Buff",
+    "Kick.S"
+   ],
+   "was": "Gorseval nimmt keinen Schaden: vier Geister laufen von den Ecken zu ihm.",
+   "szenen": {
+    "dps": {
+     "satz": "Lauf mit der Gruppe zum Geist oben links und töte ihn. Lauf dann zum Geist unten links. Brems die zwei Geister von rechts mit Immobilisieren, Kühle oder Verkrüppelung.",
+     "kurz": "Töte die Geister: oben links, unten links, dann rechts.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "geist_ol",
+       "text": "Geist 1",
+       "silhouette": "geist",
+       "farbe": "tuerkis",
+       "begriff": "Geister",
+       "mechanik": "geister",
+       "nach": {
+        "winkel": 135,
+        "anteil": 0.42
+       },
+       "seite": "oben"
+      },
+      {
+       "art": "add",
+       "ort": "geist_ul",
+       "text": "Geist 2",
+       "silhouette": "geist",
+       "farbe": "tuerkis",
+       "begriff": "Geister",
+       "mechanik": "geister",
+       "nach": {
+        "winkel": 226,
+        "anteil": 0.42
+       }
+      },
+      {
+       "art": "add",
+       "ort": "geist_or",
+       "text": "Geist 3",
+       "silhouette": "geist",
+       "farbe": "tuerkis",
+       "begriff": "Geister",
+       "mechanik": "geister",
+       "nach": {
+        "winkel": 45,
+        "anteil": 0.35
+       },
+       "seite": "oben"
+      },
+      {
+       "art": "add",
+       "ort": "geist_ur",
+       "text": "Geist 4",
+       "silhouette": "geist",
+       "farbe": "tuerkis",
+       "begriff": "Geister",
+       "mechanik": "geister",
+       "nach": {
+        "winkel": 315,
+        "anteil": 0.35
+       }
+      },
+      {
+       "art": "boss",
+       "ort": "boss_split1",
+       "text": "Gorseval",
+       "mechanik": "gorseval",
+       "rang": "neben"
+      },
+      {
+       "art": "ziel",
+       "ort": "geist_ol",
+       "beispiel": true
+      },
+      {
+       "art": "pfeil",
+       "von": "du",
+       "nach": {
+        "winkel": 135,
+        "anteil": 0.62
+       }
+      },
+      {
+       "art": "pfeil",
+       "von": {
+        "winkel": 145,
+        "anteil": 0.6
+       },
+       "nach": {
+        "winkel": 215,
+        "anteil": 0.6
+       },
+       "rang": "neben"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 160,
+        "anteil": 0.3
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Hilf bei den Geistern links. Geh vor Split-Ende zurück in die Mitte, sonst läuft Gorseval zur Gruppe.",
+     "kurz": "Hilf bei den Geistern, geh vor Split-Ende zurück zum Boss.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "geist_ol",
+       "text": "Geist 1",
+       "silhouette": "geist",
+       "farbe": "tuerkis",
+       "begriff": "Geister",
+       "mechanik": "geister",
+       "nach": {
+        "winkel": 135,
+        "anteil": 0.42
+       },
+       "seite": "oben"
+      },
+      {
+       "art": "add",
+       "ort": "geist_ul",
+       "text": "Geist 2",
+       "silhouette": "geist",
+       "farbe": "tuerkis",
+       "begriff": "Geister",
+       "mechanik": "geister",
+       "nach": {
+        "winkel": 226,
+        "anteil": 0.42
+       }
+      },
+      {
+       "art": "add",
+       "ort": "geist_or",
+       "text": "Geist 3",
+       "silhouette": "geist",
+       "farbe": "tuerkis",
+       "begriff": "Geister",
+       "mechanik": "geister",
+       "nach": {
+        "winkel": 45,
+        "anteil": 0.35
+       },
+       "seite": "oben"
+      },
+      {
+       "art": "add",
+       "ort": "geist_ur",
+       "text": "Geist 4",
+       "silhouette": "geist",
+       "farbe": "tuerkis",
+       "begriff": "Geister",
+       "mechanik": "geister",
+       "nach": {
+        "winkel": 315,
+        "anteil": 0.35
+       }
+      },
+      {
+       "art": "boss",
+       "ort": "boss_split1",
+       "text": "Gorseval",
+       "mechanik": "gorseval"
+      },
+      {
+       "art": "pfeil",
+       "von": "du",
+       "nach": {
+        "winkel": 160,
+        "anteil": 0.12
+       }
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 118,
+        "anteil": 0.42
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Lauf mit der Gruppe von Geist zu Geist und heile sie unterwegs.",
+     "kurz": "Lauf mit der Gruppe, heil unterwegs."
+    },
+    "kugeln": {
+     "satz": "Hilf wie alle DPS bei den Geistern: oben links, unten links, dann die zwei von rechts.",
+     "kurz": "Töte die Geister wie DPS."
+    }
+   },
+   "alles": {
+    "satz": "Lauft zusammen zuerst nach oben links. Der Tank kehrt vor dem letzten Geist zur Mitte zurück.",
+    "objekte": [
+     {
+      "art": "add",
+      "ort": "geist_ol",
+      "text": "Geist 1",
+      "silhouette": "geist",
+      "farbe": "tuerkis",
+      "begriff": "Geister",
+      "mechanik": "geister",
+      "nach": {
+       "winkel": 135,
+       "anteil": 0.42
+      },
+      "seite": "oben"
+     },
+     {
+      "art": "add",
+      "ort": "geist_ul",
+      "text": "Geist 2",
+      "silhouette": "geist",
+      "farbe": "tuerkis",
+      "begriff": "Geister",
+      "mechanik": "geister",
+      "nach": {
+       "winkel": 226,
+       "anteil": 0.42
+      }
+     },
+     {
+      "art": "add",
+      "ort": "geist_or",
+      "text": "Geist 3",
+      "silhouette": "geist",
+      "farbe": "tuerkis",
+      "begriff": "Geister",
+      "mechanik": "geister",
+      "nach": {
+       "winkel": 45,
+       "anteil": 0.35
+      },
+      "seite": "oben"
+     },
+     {
+      "art": "add",
+      "ort": "geist_ur",
+      "text": "Geist 4",
+      "silhouette": "geist",
+      "farbe": "tuerkis",
+      "begriff": "Geister",
+      "mechanik": "geister",
+      "nach": {
+       "winkel": 315,
+       "anteil": 0.35
+      }
+     },
+     {
+      "art": "boss",
+      "ort": "boss_split1",
+      "text": "Gorseval",
+      "mechanik": "gorseval"
+     },
+     {
+      "art": "spieler",
+      "ort": {
+       "winkel": 160,
+       "anteil": 0.3
+      },
+      "text": "DPS und Heiler",
+      "beispiel": true
+     },
+     {
+      "art": "spieler",
+      "ort": {
+       "winkel": 118,
+       "anteil": 0.42
+      },
+      "text": "Tank",
+      "beispiel": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "mitte",
+   "titel": "Mitte: dunkle Kugeln",
+   "hp": "66 bis 33 %",
+   "hp_bereich": [
+    66,
+    33
+   ],
+   "ei_phasen": [
+    "Phase 2"
+   ],
+   "mechaniken": [
+    "Slam",
+    "CC.G",
+    "Black",
+    "CC.G End",
+    "Orb Debuff",
+    "world_eater"
+   ],
+   "was": "Die dunklen Kugeln bleiben stehen und um jede wächst ein blauer Kugel-Bereich.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh hinter Gorseval und bleib aus den Kugel-Bereichen. Brich bei Ghastly Rampage die Breakbar mit CC.",
+     "kurz": "Greif von hinten an, meide dunkle Kugeln, brich die Breakbar mit CC.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_mitte"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Slam",
+       "ort": "boss_mitte",
+       "fuellung": "umriss",
+       "text": "Schlag",
+       "rang": "neben"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_mitte",
+       "text": "Gruppe",
+       "begriff": "Gruppe am Boss"
+      },
+      {
+       "art": "kugel",
+       "mechanik": "Orb Debuff",
+       "ort": {
+        "winkel": 60,
+        "anteil": 0.62
+       },
+       "text": "Kugel-Bereich wächst",
+       "seite": "oben"
+      },
+      {
+       "art": "kugel",
+       "mechanik": "Orb Debuff",
+       "ort": {
+        "winkel": 300,
+        "anteil": 0.6
+       },
+       "text": "Kugel"
+      },
+      {
+       "art": "kugel",
+       "mechanik": "Orb Debuff",
+       "ort": {
+        "winkel": 200,
+        "anteil": 0.5
+       },
+       "text": "Kugel"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 5,
+        "anteil": 0.17
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Halt Gorseval in der Mitte, die Gruppe steht hinter ihm. Weich dunklen Kugeln aus, auch wenn du dafür einen Schritt gehst.",
+     "kurz": "Halt den Boss in der Mitte, weich dunklen Kugeln aus.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_mitte"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Slam",
+       "ort": "boss_mitte",
+       "fuellung": "umriss",
+       "text": "Schlag",
+       "rang": "neben"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_mitte",
+       "text": "Gruppe",
+       "begriff": "Gruppe am Boss"
+      },
+      {
+       "art": "kugel",
+       "mechanik": "Orb Debuff",
+       "ort": {
+        "winkel": 60,
+        "anteil": 0.62
+       },
+       "text": "Kugel-Bereich wächst",
+       "seite": "oben"
+      },
+      {
+       "art": "kugel",
+       "mechanik": "Orb Debuff",
+       "ort": {
+        "winkel": 300,
+        "anteil": 0.6
+       },
+       "text": "Kugel"
+      },
+      {
+       "art": "kugel",
+       "mechanik": "Orb Debuff",
+       "ort": {
+        "winkel": 200,
+        "anteil": 0.5
+       },
+       "text": "Kugel"
+      },
+      {
+       "art": "du",
+       "ort": "tank_mitte"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib bei der Gruppe und heile sie. Wer eine dunkle Kugel berührt hat, nimmt mehr Schaden: heile ihn zuerst.",
+     "kurz": "Heil die Gruppe, zuerst alle mit dem dunklen Effekt.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_mitte"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Slam",
+       "ort": "boss_mitte",
+       "fuellung": "umriss",
+       "text": "Schlag",
+       "rang": "neben"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_mitte",
+       "text": "Gruppe",
+       "begriff": "Gruppe am Boss"
+      },
+      {
+       "art": "kugel",
+       "mechanik": "Orb Debuff",
+       "ort": {
+        "winkel": 60,
+        "anteil": 0.62
+       },
+       "text": "Kugel-Bereich wächst",
+       "seite": "oben"
+      },
+      {
+       "art": "kugel",
+       "mechanik": "Orb Debuff",
+       "ort": {
+        "winkel": 300,
+        "anteil": 0.6
+       },
+       "text": "Kugel"
+      },
+      {
+       "art": "kugel",
+       "mechanik": "Orb Debuff",
+       "ort": {
+        "winkel": 200,
+        "anteil": 0.5
+       },
+       "text": "Kugel"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 320,
+        "anteil": 0.3
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "kugeln": {
+     "satz": "Zerstör die dunklen Kugeln mit deiner Fernwaffe, bevor jemand hineinläuft. Wer den dunklen Effekt hat, sammelt danach die goldenen Kugeln auf.",
+     "kurz": "Zerstör dunkle Kugeln aus der Ferne.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_mitte"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_mitte",
+       "text": "Gruppe",
+       "begriff": "Gruppe am Boss"
+      },
+      {
+       "art": "kugel",
+       "mechanik": "Orb Debuff",
+       "ort": {
+        "winkel": 60,
+        "anteil": 0.62
+       },
+       "text": "Kugel-Bereich wächst",
+       "seite": "oben"
+      },
+      {
+       "art": "kugel",
+       "mechanik": "Orb Debuff",
+       "ort": {
+        "winkel": 300,
+        "anteil": 0.6
+       },
+       "text": "Kugel"
+      },
+      {
+       "art": "kugel",
+       "mechanik": "Orb Debuff",
+       "ort": {
+        "winkel": 200,
+        "anteil": 0.5
+       },
+       "text": "Kugel"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 30,
+        "anteil": 0.5
+       },
+       "beispiel": true
+      }
+     ]
+    }
+   },
+   "alles": {
+    "satz": "Um jede dunkle Kugel wächst ein blauer Kugel-Bereich. Die Kugeln bleiben stehen.",
+    "gefahr": [],
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "boss_mitte"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_mitte",
+      "text": "Gruppe und Heiler",
+      "begriff": "Gruppe am Boss"
+     },
+     {
+      "art": "kugel",
+      "mechanik": "Orb Debuff",
+      "ort": {
+       "winkel": 60,
+       "anteil": 0.62
+      },
+      "text": "Kugel-Bereich wächst",
+      "seite": "oben"
+     },
+     {
+      "art": "kugel",
+      "mechanik": "Orb Debuff",
+      "ort": {
+       "winkel": 300,
+       "anteil": 0.6
+      },
+      "text": "Kugel"
+     },
+     {
+      "art": "kugel",
+      "mechanik": "Orb Debuff",
+      "ort": {
+       "winkel": 200,
+       "anteil": 0.5
+      },
+      "text": "Kugel"
+     },
+     {
+      "art": "spieler",
+      "ort": {
+       "winkel": 5,
+       "anteil": 0.17
+      },
+      "text": "DPS",
+      "beispiel": true
+     },
+     {
+      "art": "spieler",
+      "ort": "tank_mitte",
+      "text": "Tank"
+     },
+     {
+      "art": "spieler",
+      "ort": {
+       "winkel": 30,
+       "anteil": 0.5
+      },
+      "text": "Kugel-Jäger",
+      "beispiel": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "split_2",
+   "titel": "Zweiter Split: wieder vier Geister",
+   "hp": "bei 33 %",
+   "hp_bereich": [
+    33,
+    33
+   ],
+   "ei_phasen": [
+    "Split 2"
+   ],
+   "mechaniken": [
+    "geister",
+    "Spirit Buff",
+    "Kick.S"
+   ],
+   "was": "Gleicher Ablauf wie im ersten Split: Gorseval nimmt keinen Schaden, vier Geister kommen von den Ecken.",
+   "szenen": {
+    "dps": {
+     "satz": "Töte die Geister wie im ersten Split: oben links, unten links, dann rechts.",
+     "kurz": "Töte sie wie im ersten Split: oben links, unten links, rechts.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "geist_ol",
+       "text": "Geist 1",
+       "silhouette": "geist",
+       "farbe": "tuerkis",
+       "begriff": "Geister",
+       "mechanik": "geister",
+       "nach": {
+        "winkel": 135,
+        "anteil": 0.42
+       },
+       "seite": "oben"
+      },
+      {
+       "art": "add",
+       "ort": "geist_ul",
+       "text": "Geist 2",
+       "silhouette": "geist",
+       "farbe": "tuerkis",
+       "begriff": "Geister",
+       "mechanik": "geister",
+       "nach": {
+        "winkel": 226,
+        "anteil": 0.42
+       }
+      },
+      {
+       "art": "add",
+       "ort": "geist_or",
+       "text": "Geist 3",
+       "silhouette": "geist",
+       "farbe": "tuerkis",
+       "begriff": "Geister",
+       "mechanik": "geister",
+       "nach": {
+        "winkel": 45,
+        "anteil": 0.35
+       },
+       "seite": "oben"
+      },
+      {
+       "art": "add",
+       "ort": "geist_ur",
+       "text": "Geist 4",
+       "silhouette": "geist",
+       "farbe": "tuerkis",
+       "begriff": "Geister",
+       "mechanik": "geister",
+       "nach": {
+        "winkel": 315,
+        "anteil": 0.35
+       }
+      },
+      {
+       "art": "boss",
+       "ort": "boss_split2",
+       "text": "Gorseval",
+       "mechanik": "gorseval",
+       "rang": "neben"
+      },
+      {
+       "art": "ziel",
+       "ort": "geist_ol",
+       "beispiel": true
+      },
+      {
+       "art": "pfeil",
+       "von": "du",
+       "nach": {
+        "winkel": 135,
+        "anteil": 0.62
+       }
+      },
+      {
+       "art": "pfeil",
+       "von": {
+        "winkel": 145,
+        "anteil": 0.6
+       },
+       "nach": {
+        "winkel": 215,
+        "anteil": 0.6
+       },
+       "rang": "neben"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 160,
+        "anteil": 0.3
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Hilf links bei den Geistern, geh vor Split-Ende zurück in die Mitte.",
+     "kurz": "Hilf bei den Geistern, geh vor Split-Ende zurück zum Boss.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "geist_ol",
+       "text": "Geist 1",
+       "silhouette": "geist",
+       "farbe": "tuerkis",
+       "begriff": "Geister",
+       "mechanik": "geister",
+       "nach": {
+        "winkel": 135,
+        "anteil": 0.42
+       },
+       "seite": "oben"
+      },
+      {
+       "art": "add",
+       "ort": "geist_ul",
+       "text": "Geist 2",
+       "silhouette": "geist",
+       "farbe": "tuerkis",
+       "begriff": "Geister",
+       "mechanik": "geister",
+       "nach": {
+        "winkel": 226,
+        "anteil": 0.42
+       }
+      },
+      {
+       "art": "add",
+       "ort": "geist_or",
+       "text": "Geist 3",
+       "silhouette": "geist",
+       "farbe": "tuerkis",
+       "begriff": "Geister",
+       "mechanik": "geister",
+       "nach": {
+        "winkel": 45,
+        "anteil": 0.35
+       },
+       "seite": "oben"
+      },
+      {
+       "art": "add",
+       "ort": "geist_ur",
+       "text": "Geist 4",
+       "silhouette": "geist",
+       "farbe": "tuerkis",
+       "begriff": "Geister",
+       "mechanik": "geister",
+       "nach": {
+        "winkel": 315,
+        "anteil": 0.35
+       }
+      },
+      {
+       "art": "boss",
+       "ort": "boss_split2",
+       "text": "Gorseval",
+       "mechanik": "gorseval"
+      },
+      {
+       "art": "pfeil",
+       "von": "du",
+       "nach": {
+        "winkel": 160,
+        "anteil": 0.12
+       }
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 118,
+        "anteil": 0.42
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Lauf mit der Gruppe von Geist zu Geist und heile sie unterwegs.",
+     "kurz": "Lauf mit der Gruppe, heil unterwegs."
+    },
+    "kugeln": {
+     "satz": "Hilf wie alle DPS bei den Geistern: oben links, unten links, dann die zwei von rechts.",
+     "kurz": "Töte die Geister wie DPS."
+    }
+   },
+   "alles": {
+    "satz": "Lauft zusammen zuerst nach oben links. Der Tank kehrt vor dem letzten Geist zur Mitte zurück.",
+    "objekte": [
+     {
+      "art": "add",
+      "ort": "geist_ol",
+      "text": "Geist 1",
+      "silhouette": "geist",
+      "farbe": "tuerkis",
+      "begriff": "Geister",
+      "mechanik": "geister",
+      "nach": {
+       "winkel": 135,
+       "anteil": 0.42
+      },
+      "seite": "oben"
+     },
+     {
+      "art": "add",
+      "ort": "geist_ul",
+      "text": "Geist 2",
+      "silhouette": "geist",
+      "farbe": "tuerkis",
+      "begriff": "Geister",
+      "mechanik": "geister",
+      "nach": {
+       "winkel": 226,
+       "anteil": 0.42
+      }
+     },
+     {
+      "art": "add",
+      "ort": "geist_or",
+      "text": "Geist 3",
+      "silhouette": "geist",
+      "farbe": "tuerkis",
+      "begriff": "Geister",
+      "mechanik": "geister",
+      "nach": {
+       "winkel": 45,
+       "anteil": 0.35
+      },
+      "seite": "oben"
+     },
+     {
+      "art": "add",
+      "ort": "geist_ur",
+      "text": "Geist 4",
+      "silhouette": "geist",
+      "farbe": "tuerkis",
+      "begriff": "Geister",
+      "mechanik": "geister",
+      "nach": {
+       "winkel": 315,
+       "anteil": 0.35
+      }
+     },
+     {
+      "art": "boss",
+      "ort": "boss_split2",
+      "text": "Gorseval",
+      "mechanik": "gorseval"
+     },
+     {
+      "art": "spieler",
+      "ort": {
+       "winkel": 160,
+       "anteil": 0.3
+      },
+      "text": "DPS und Heiler",
+      "beispiel": true
+     },
+     {
+      "art": "spieler",
+      "ort": {
+       "winkel": 118,
+       "anteil": 0.42
+      },
+      "text": "Tank",
+      "beispiel": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "ende",
+   "titel": "Ende: Eier und Kugeln",
+   "hp": "33 bis 0 %",
+   "hp_bereich": [
+    33,
+    0
+   ],
+   "ei_phasen": [
+    "Phase 3"
+   ],
+   "mechaniken": [
+    "Slam",
+    "CC.G",
+    "Black",
+    "CC.G End",
+    "Orb Debuff",
+    "Egg",
+    "world_eater"
+   ],
+   "was": "Tritt aus dem kleinen orangefarbenen Kreis, sonst sitzt du im Ei.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh dicht bei der Gruppe hinter Gorseval. Erscheint ein kleiner orangefarbener Kreis unter dir, tritt sofort einen Schritt zur Seite. Mach jetzt vollen Schaden.",
+     "kurz": "Bleib dicht bei der Gruppe, tritt aus dem Kreis, mach vollen Schaden.",
+     "objekte": [
+      {
+       "art": "kreis",
+       "mechanik": "world_eater",
+       "ort": "boss",
+       "text": "World Eater",
+       "begriff": "World Eater"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_ende"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Slam",
+       "ort": "boss_ende",
+       "fuellung": "umriss",
+       "text": "Schlag",
+       "rang": "neben"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_ende",
+       "text": "Gruppe",
+       "begriff": "Gruppe am Boss"
+      },
+      {
+       "art": "kugel",
+       "mechanik": "Orb Debuff",
+       "ort": {
+        "winkel": 60,
+        "anteil": 0.62
+       },
+       "text": "Kugel-Bereich wächst",
+       "seite": "oben"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Egg",
+       "ort": "du",
+       "text": "Ei: raus",
+       "boden": "warnung",
+       "begriff": "Geister-Ei"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 25,
+        "anteil": 0.18
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Halt Gorseval in der Mitte. Auch unter dir erscheint ein kleiner orangefarbener Kreis: tritt dann zur Seite, aber bleib vor dem Boss.",
+     "kurz": "Halt den Boss in der Mitte, tritt aus dem Kreis.",
+     "objekte": [
+      {
+       "art": "kreis",
+       "mechanik": "world_eater",
+       "ort": "boss",
+       "text": "World Eater",
+       "begriff": "World Eater"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_ende"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Slam",
+       "ort": "boss_ende",
+       "fuellung": "umriss",
+       "text": "Schlag",
+       "rang": "neben"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_ende",
+       "text": "Gruppe",
+       "begriff": "Gruppe am Boss"
+      },
+      {
+       "art": "kugel",
+       "mechanik": "Orb Debuff",
+       "ort": {
+        "winkel": 60,
+        "anteil": 0.62
+       },
+       "text": "Kugel-Bereich wächst",
+       "seite": "oben"
+      },
+      {
+       "art": "du",
+       "ort": "tank_ende"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib dicht bei der Gruppe und heile sie. Sitzt jemand im Ei, zerstör es.",
+     "kurz": "Bleib dicht bei der Gruppe, heil, zerstör Eier.",
+     "objekte": [
+      {
+       "art": "kreis",
+       "mechanik": "world_eater",
+       "ort": "boss",
+       "text": "World Eater",
+       "begriff": "World Eater"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_ende"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Slam",
+       "ort": "boss_ende",
+       "fuellung": "umriss",
+       "text": "Schlag",
+       "rang": "neben"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_ende",
+       "text": "Gruppe",
+       "begriff": "Gruppe am Boss"
+      },
+      {
+       "art": "kugel",
+       "mechanik": "Orb Debuff",
+       "ort": {
+        "winkel": 60,
+        "anteil": 0.62
+       },
+       "text": "Kugel-Bereich wächst",
+       "seite": "oben"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 330,
+        "anteil": 0.32
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "kugeln": {
+     "satz": "Zerstör weiter die dunklen Kugeln aus der Ferne. Ist keine Kugel da, greif Gorseval an.",
+     "kurz": "Zerstör dunkle Kugeln, sonst Schaden auf den Boss.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_ende"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_ende",
+       "text": "Gruppe",
+       "begriff": "Gruppe am Boss"
+      },
+      {
+       "art": "kugel",
+       "mechanik": "Orb Debuff",
+       "ort": {
+        "winkel": 60,
+        "anteil": 0.62
+       },
+       "text": "Kugel-Bereich wächst",
+       "seite": "oben"
+      },
+      {
+       "art": "kugel",
+       "mechanik": "Orb Debuff",
+       "ort": {
+        "winkel": 300,
+        "anteil": 0.6
+       },
+       "text": "Kugel"
+      },
+      {
+       "art": "kugel",
+       "mechanik": "Orb Debuff",
+       "ort": {
+        "winkel": 200,
+        "anteil": 0.5
+       },
+       "text": "Kugel"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 30,
+        "anteil": 0.5
+       },
+       "beispiel": true
+      }
+     ]
+    }
+   },
+   "alles": {
+    "satz": "Tritt aus dem kleinen orangefarbenen Kreis, sonst sitzt du im Ei. Wächst der rote Kreis von Gorseval aus, mach weiter Schaden.",
+    "gefahr": [],
+    "objekte": [
+     {
+      "art": "kreis",
+      "mechanik": "world_eater",
+      "ort": "boss",
+      "text": "World Eater",
+      "begriff": "World Eater"
+     },
+     {
+      "art": "boss",
+      "ort": "boss_ende"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_ende",
+      "text": "Gruppe und Heiler",
+      "begriff": "Gruppe am Boss"
+     },
+     {
+      "art": "kugel",
+      "mechanik": "Orb Debuff",
+      "ort": {
+       "winkel": 60,
+       "anteil": 0.62
+      },
+      "text": "Kugel-Bereich wächst",
+      "seite": "oben"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "Egg",
+      "ort": {
+       "winkel": 25,
+       "anteil": 0.18
+      },
+      "text": "Ei: raus",
+      "boden": "warnung",
+      "begriff": "Geister-Ei"
+     },
+     {
+      "art": "spieler",
+      "ort": {
+       "winkel": 25,
+       "anteil": 0.18
+      },
+      "text": "DPS",
+      "beispiel": true
+     },
+     {
+      "art": "spieler",
+      "ort": "tank_ende",
+      "text": "Tank"
+     },
+     {
+      "art": "spieler",
+      "ort": {
+       "winkel": 30,
+       "anteil": 0.5
+      },
+      "text": "Kugel-Jäger",
+      "beispiel": true
+     }
+    ]
+   }
+  }
+ ],
+ "mechaniken": [
+  {
+   "id": "gorseval",
+   "form": "boss",
+   "text": {
+    "name": "Gorseval",
+    "was": "Großer Baumgeist. Er steht in der Mitte, die Gruppe dahinter."
+   },
+   "art": "wissen",
+   "info": "Gorseval steht in der Mitte, die Gruppe dahinter.",
+   "tun": "Steh hinter ihm und greif ihn an.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Gorseval bleibt während des Splits in der Mitte.",
+    "quelle": "Q3"
+   }
+  },
+  {
+   "id": "geister",
+   "form": "add",
+   "text": {
+    "name": "Geister (Charged Souls)",
+    "was": "In jedem Split laufen vier Geister von den Ecken zu Gorseval.",
+    "ausweichen": "Töte sie der Reihe nach, bevor einer die Mitte erreicht."
+   },
+   "art": "aufgabe",
+   "info": "In jedem Split laufen vier Geister von den Ecken zu Gorseval.",
+   "tun": "Töte sie der Reihe nach, bevor einer die Mitte erreicht.",
+   "verhalten": {
+    "art": "bewegt",
+    "beleg": "Die vier Charged Souls laufen aus den Ecken auf Gorseval zu.",
+    "quelle": "Q1"
+   }
+  },
+  {
+   "ei_name": "Slam",
+   "form": "kreis",
+   "r": 320,
+   "farbe": "rot",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Gorseval schlägt mit dem Arm und stößt dich weg.",
+   "tun": "Weich aus, wenn er den Arm hebt, oder nutz Stability.",
+   "legende": "Schlag-Kreis",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Der Schlag trifft einen festen Kreis um Gorseval.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "erstes": 2500,
+    "laedt": 1185,
+    "lebt": 1185,
+    "quelle": "Q4",
+    "beleg": "EI: Der rote Kreis steht 1185 ms bis zum Schlag. Eigene Logs: erster Schlag bei 1,6 bis 6,5 s, Median 2,5 s."
+   }
+  },
+  {
+   "ei_name": "CC.G",
+   "form": "symbol",
+   "art": "cc",
+   "info": "Gorseval beginnt Ghastly Rampage mit einer Breakbar.",
+   "tun": "Setz sofort CC ein."
+  },
+  {
+   "ei_name": "Black",
+   "form": "zone",
+   "farbe": "schwarz",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Schwarzer Schleim explodiert unter Gorseval oder als Ring um ihn.",
+   "tun": "Brich sofort die Breakbar und geh aus dem Schleim.",
+   "verhalten": {
+    "art": "wechsel",
+    "beleg": "Je Takt werden drei von fünf Ringen um Gorseval dunkel. Das Muster steht je Phase fest (EI).",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "takt": 4000,
+    "laedt": 3000,
+    "lebt": 3500,
+    "quelle": "Q4",
+    "beleg": "EI: Schleim kommt alle 4 s, explodiert 3 s nach dem Erscheinen und ist nach 3,5 s weg; der sechste Takt trifft die ganze Fläche."
+   }
+  },
+  {
+   "ei_name": "CC.G End",
+   "form": "symbol",
+   "art": "cc",
+   "info": "Bricht niemand die Breakbar, läuft Ghastly Rampage voll durch.",
+   "tun": "Setz dein CC gleichzeitig mit den anderen ein."
+  },
+  {
+   "ei_name": "Orb Debuff",
+   "form": "kugel",
+   "r": 180,
+   "farbe": "blau",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Um jede dunkle Kugel wächst ein blauer Kugel-Bereich.",
+   "tun": "Bleib aus den Kugel-Bereichen und zerstör die Kugeln aus der Ferne.",
+   "legende": "Kugel-Bereich",
+   "verhalten": {
+    "art": "waechst",
+    "beleg": "Um jede ortsfeste Kugel wächst ein blauer Kreis.",
+    "quelle": "Q2"
+   },
+   "zeit": {
+    "takt": 6000,
+    "lebt": 21600,
+    "quelle": "L3",
+    "beleg": "Top-Replays: Die erste Kugel kommt kurz nach dem ersten Split. Danach kommt alle 6 s eine an neuer Stelle. Jede lebt etwa 21,6 s. Elite Insights rechnet den Bereich ab 180 mit 9 je Sekunde größer.",
+    "waechst": 21600
+   },
+   "r_ende": 374
+  },
+  {
+   "ei_name": "Egg",
+   "form": "kreis",
+   "r": 80,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Gorseval sperrt dich in ein Geister-Ei, wenn du im Kreis stehst.",
+   "tun": "Geh aus dem Kreis, drück im Ei die Taste 1.",
+   "legende": "Ei-Kreis",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Der orange Kreis erscheint an deiner Position und bleibt dort.",
+    "quelle": "Q3"
+   },
+   "zeit": {
+    "lebt": 2000,
+    "quelle": "L3",
+    "beleg": "Top-Replays: Der Kreis r 80 steht 2 s, dann sperrt er ein."
+   }
+  },
+  {
+   "ei_name": "Spirit Buff",
+   "form": "add",
+   "art": "aufgabe",
+   "info": "Ein Geist verstärkt Gorseval, sobald er ihn erreicht.",
+   "tun": "Töte die Geister, bevor sie Gorseval erreichen."
+  },
+  {
+   "ei_name": "Kick.S",
+   "form": "add",
+   "art": "ausweichen",
+   "info": "Kleine Geister treten dich weg.",
+   "tun": "Halt Abstand oder nutz Stability."
+  },
+  {
+   "id": "world_eater",
+   "form": "kreis",
+   "text": {
+    "name": "World Eater",
+    "was": "Der rote Kreis wächst bis zum Rand. Erreicht ihr vorher 66 %, 33 % oder 0 %, bricht der Angriff ab.",
+    "ausweichen": "Mach genug Schaden, damit die nächste Lebensgrenze vorher fällt. Der Notausgang steht bei den Tricks."
+   },
+   "art": "wissen",
+   "info": "Erreicht der wachsende rote Kreis den Rand, stirbt jeder auf der Plattform.",
+   "tun": "Mach genug Schaden, damit er bei 66, 33 oder 0 % abbricht.",
+   "r": 600,
+   "quelle": "Q4",
+   "farbe": "rot",
+   "verhalten": {
+    "art": "waechst",
+    "beleg": "Der rote Kreis wächst von Gorseval bis zum Plattformrand.",
+    "quelle": "Q1"
+   }
+  }
+ ],
+ "geplant_gespielt": {
+  "geplant": "Viel CC, Fernkämpfer gegen Kugeln, zwei Trupps für Geister. World Eater sollte gefährlich sein, der Aufwind war der Notausgang.",
+  "quelle": "Q1",
+  "punkte": [
+   {
+    "thema": "Tempo",
+    "heute": "Gruppen erreichen die nächste Lebensgrenze, bevor World Eater fertig ist. Im Top-Log von 2:14 kam er kein einziges Mal.",
+    "quelle": "L2",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Aufstellung",
+    "heute": "Alle stehen dicht hinter dem Boss, die Aufwinde nutzt fast niemand mehr.",
+    "quelle": "L1",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Geister",
+    "heute": "Zufallsgruppen jagen alle vier Geister zusammen und beginnen oben links. Stammgruppen teilen sich auch in zwei Trupps.",
+    "quelle": "Q1",
+    "sicherheit": "wahrscheinlich"
+   },
+   {
+    "thema": "Breakbar",
+    "heute": "Starke Gruppen brechen die ersten zwei Breakbars sofort. Die letzte halten sie bis etwa 18 % zurück.",
+    "quelle": "Q1",
+    "sicherheit": "wahrscheinlich"
+   }
+  ]
+ },
+ "cheese": [
+  {
+   "titel": "Fast, Fast, Slow",
+   "text": "Brich die dritte Breakbar erst bei etwa 18 %, damit World Eater später kommt.",
+   "wer": "Starke Gruppen mit viel Schaden",
+   "risiko": "Bricht die Gruppe die letzte Breakbar zu früh, kommt World Eater früher. Solange sie steht, spiegelt Gorseval Schaden.",
+   "voraussetzungen": [
+    "Genug Schaden bis zur 33 %-Grenze",
+    "Alle sparen CC bis zur Ansage"
+   ],
+   "ausloeser": "Die dritte Ghastly Rampage beginnt, und Gorseval hat noch mehr als 18 %.",
+   "abbruch": "Der Schaden reicht nicht.",
+   "rueckfall": "Brich die Breakbar sofort und spiel normal weiter.",
+   "quelle": "Q1",
+   "modus": "normal"
+  },
+  {
+   "titel": "Notausgang über den Aufwind",
+   "text": "Bei World Eater bricht die Gruppe ein Stück Wand auf. Alle gleiten in einen Aufwind und kommen danach zurück. Jeder Aufwind geht nur einmal.",
+   "wer": "Schwächere Gruppen oder nach Fehlern",
+   "risiko": "Die Aufwinde gehen irgendwann aus. Machen nicht alle mit, scheitert der Plan.",
+   "voraussetzungen": [
+    "Der Tank sagt vorher an: Aufwind oder Schaden",
+    "Alle kennen den Weg zum Aufwind"
+   ],
+   "ausloeser": "Gorseval beginnt World Eater, und die nächste Lebensgrenze ist noch weit weg.",
+   "abbruch": "Es ist kein Aufwind mehr frei.",
+   "rueckfall": "Ab dem nächsten Versuch: Macht genug Schaden, damit ihr die Lebensgrenze vor World Eater erreicht.",
+   "quelle": "Q2",
+   "modus": "normal"
+  },
+  {
+   "titel": "Geister in zwei Trupps",
+   "text": "Die Gruppe teilt sich im Split: Ein Trupp nimmt die zwei Geister oben, der andere die zwei unten.",
+   "wer": "Stammgruppen mit zwei starken Trupps",
+   "risiko": "Fehlt einem Trupp Schaden, erreicht ein Geist Gorseval.",
+   "voraussetzungen": [
+    "Feste Einteilung in zwei Trupps",
+    "In jedem Trupp Schaden und Heilung"
+   ],
+   "ausloeser": "Ein Split beginnt, und die Geister erscheinen an den Ecken.",
+   "abbruch": "Ein Trupp kommt bei seinem ersten Geist nicht voran.",
+   "rueckfall": "Alle laufen zusammen zum nächsten Geist, wie im Standard.",
+   "quelle": "Q1",
+   "modus": "normal"
+  }
+ ],
+ "videos": [
+  {
+   "titel": "GW2 Gorceval Wing 1 2nd Boss! QDPS PoV 2026!",
+   "kanal": "Vokun",
+   "datum": "2026-03-09",
+   "url": "https://www.youtube.com/watch?v=JRyldy7fcZU",
+   "art": "pov",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  },
+  {
+   "titel": "[GW2] Gorseval 1:25 | Boon Chrono",
+   "kanal": "Hmod",
+   "datum": "2026-11-29",
+   "url": "https://www.youtube.com/watch?v=J2FCRIAxKG0",
+   "art": "rekord",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  }
+ ],
+ "unklar": [
+  {
+   "id": "world-eater-dauer",
+   "thema": "Dauer von World Eater",
+   "text": "Elite Insights zeigt 10 Sekunden Wirkzeit, Hardstuck und Snow Crows nennen 13 Sekunden.",
+   "quellen": [
+    "Q4",
+    "Q1",
+    "Q3"
+   ],
+   "bezug": [
+    "mechanik:world_eater"
+   ]
+  },
+  {
+   "id": "world-eater-ausloeser",
+   "thema": "Wann World Eater kommt",
+   "text": "Snow Crows: etwa 25 Sekunden nach dem Ende von Ghastly Rampage. Hardstuck und Wiki: wenn ein Geist Gorseval erreicht.",
+   "quellen": [
+    "Q3",
+    "Q1",
+    "Q5"
+   ],
+   "bezug": [
+    "mechanik:world_eater",
+    "mechanik:Spirit Buff"
+   ]
+  },
+  {
+   "id": "ei-ausweichen",
+   "thema": "Ei ausweichen",
+   "text": "Laut Hardstuck kann man dem Ei nicht ausweichen. Hardstuck und Snow Crows raten trotzdem, aus dem Kreis zu treten.",
+   "quellen": [
+    "Q1",
+    "Q3"
+   ],
+   "bezug": [
+    "mechanik:Egg",
+    "schritt:ende"
+   ]
+  },
+  {
+   "id": "kugel-groesse",
+   "thema": "Größe der dunklen Kugeln",
+   "text": "Elite Insights schätzt die Startgröße und das Tempo. Wie groß der Kreis am Ende ist, bleibt offen.",
+   "quellen": [
+    "Q4"
+   ],
+   "bezug": [
+    "mechanik:Orb Debuff"
+   ]
+  },
+  {
+   "id": "updraft-lage",
+   "thema": "Lage der Aufwinde",
+   "text": "Laut Kartenbild liegen vier Aufwinde in den Ecken außerhalb der Plattform. Im Spiel ist das ungeprüft.",
+   "quellen": [
+    "Q6"
+   ],
+   "bezug": [
+    "cheese:1"
+   ]
+  },
+  {
+   "id": "geister-weg",
+   "thema": "Reihenfolge der Geister",
+   "text": "Unsere Gruppen beginnen links. GuildJen geht von oben links im Uhrzeigersinn weiter. Folge der Ansage deiner Gruppe.",
+   "quellen": [
+    "L1",
+    "Q2"
+   ],
+   "bezug": [
+    "mechanik:geister"
+   ]
+  }
+ ],
+ "geklaert": [
+  {
+   "id": "souls-nord-sued",
+   "text": "Nord und Süd in den Guides passen zu den Diagonalen bei Elite Insights: die zwei oberen und die zwei unteren Ecken.",
+   "quellen": [
+    "Q4",
+    "Q1"
+   ]
+  }
+ ],
+ "mechanik_liste": [
+  {
+   "id": "schlag",
+   "name": "Dem Schlag ausweichen",
+   "karten": [
+    "Slam"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "tank": null,
+     "heiler": null,
+     "kugeln": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 4900,
+    "zeitachse": {
+     "start": 2100
+    },
+    "varianten": [
+     {
+      "id": "raus",
+      "art": "richtig",
+      "name": "Raus aus dem Kreis"
+     },
+     {
+      "id": "stehen",
+      "art": "falsch",
+      "name": "Stehen bleiben"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_anfang"
+       }
+      ]
+     },
+     {
+      "id": "tank",
+      "art": "spieler",
+      "text": "Tank",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "tank_anfang"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_anfang"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "raus"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "schlag_du"
+       },
+       {
+        "t": 700,
+        "ort": "schlag_du"
+       },
+       {
+        "t": 1500,
+        "ort": "schlag_raus"
+       }
+      ]
+     },
+     {
+      "id": "du_steht",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "stehen"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "schlag_du"
+       },
+       {
+        "t": 1585,
+        "ort": "schlag_du"
+       },
+       {
+        "t": 1900,
+        "ort": "schlag_weg",
+        "art": "stoss"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "schlag",
+      "art": "kreis",
+      "mechanik": "Slam",
+      "an": "boss",
+      "von": 400
+     },
+     {
+      "id": "ziel_raus",
+      "art": "ziel",
+      "bis": 2200,
+      "ort": "schlag_raus",
+      "von": 0,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "rueckstoss",
+      "art": "pfeil",
+      "bewegung": "stoss",
+      "mechanik": "Slam",
+      "ort": "schlag_du",
+      "nach": "schlag_weg",
+      "von": 1585,
+      "bis": 2600,
+      "nur_in": ["stehen"],
+      "beleg": {"quelle": "L3", "satz": "Eigene Logs: Getroffene fliegen im Median 149 zurück."}
+     },
+     {
+      "id": "schlag_treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "Slam",
+      "an": "du_steht",
+      "von": 1585,
+      "beispiel": true,
+      "nur_in": ["stehen"]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "arm",
+      "t": 0,
+      "ansage": "Roter Schlag-Kreis",
+      "text": "Geh raus oder nutz Stability, wenn er den Arm hebt.",
+      "befehl": "Tritt aus dem Schlag-Kreis.",
+      "bild": 1000
+     },
+     {
+      "id": "draussen",
+      "t": 2200,
+      "ansage": "Draußen: kein Rückstoß",
+      "text": "Geh danach zurück zur Gruppe, die mit Stability drin bleibt.",
+      "befehl": "Lauf zurück hinter Gorseval.",
+      "nur_in": [
+       "raus"
+      ]
+     },
+     {
+      "id": "weggestossen",
+      "t": 1585,
+      "ansage": "Weggestoßen",
+      "text": "Nutz Stability, sonst wirft dich der Schlag zurück.",
+      "befehl": "Nutz Stability vor dem Schlag.",
+      "nur_in": [
+       "stehen"
+      ],
+      "bild": 1600
+     }
+    ]
+   }
+  },
+  {
+   "id": "rampage",
+   "name": "Ghastly Rampage brechen",
+   "karten": [
+    "CC.G",
+    "CC.G End",
+    "Black"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "tank": null,
+     "heiler": null,
+     "kugeln": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 10800,
+    "zeitachse": {
+     "start": 12800,
+     "raffung": [
+      {
+       "von": 2000,
+       "bis": 7000,
+       "faktor": 4
+      }
+     ]
+    },
+    "varianten": [
+     {
+      "id": "gebrochen",
+      "art": "richtig",
+      "name": "Breakbar gebrochen"
+     },
+     {
+      "id": "abgelaufen",
+      "art": "falsch",
+      "name": "Breakbar läuft ab"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rampage_boss"
+       }
+      ],
+      "nur_in": [
+       "gebrochen"
+      ],
+      "breakbar": {
+       "von": 0,
+       "bis": 4500,
+       "beleg": {
+        "quelle": "L3",
+        "satz": "Eigene Logs: gebrochen nach 4,9 bis 23,3 s, Median 12,1 s."
+       }
+      }
+     },
+     {
+      "id": "boss_ab",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rampage_boss"
+       }
+      ],
+      "quelle": "L3",
+      "nur_in": [
+       "abgelaufen"
+      ],
+      "breakbar": {
+       "von": 0,
+       "bis": 9200,
+       "ende": 0.5,
+       "beleg": {
+        "quelle": "L3",
+        "satz": "Beispiel: Die Breakbar ist halb voll, als der letzte Schleim trifft."
+       }
+      }
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "gebrochen"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rampage_start"
+       },
+       {
+        "t": 4050,
+        "ort": "rampage_start"
+       },
+       {
+        "t": 4450,
+        "ort": "rampage_ring2_m"
+       },
+       {
+        "t": 4950,
+        "ort": "rampage_ring2_m"
+       },
+       {
+        "t": 5350,
+        "ort": "rampage_start"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "gebrochen"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rampage_start"
+       },
+       {
+        "t": 4050,
+        "ort": "rampage_start"
+       },
+       {
+        "t": 4450,
+        "ort": "rampage_ring2_m"
+       },
+       {
+        "t": 4950,
+        "ort": "rampage_ring2_m"
+       },
+       {
+        "t": 5350,
+        "ort": "rampage_start"
+       }
+      ]
+     },
+     {
+      "id": "gruppe_ab",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "abgelaufen"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rampage_start"
+       },
+       {
+        "t": 4050,
+        "ort": "rampage_start"
+       },
+       {
+        "t": 4450,
+        "ort": "rampage_ring2_m"
+       },
+       {
+        "t": 5050,
+        "ort": "rampage_ring2_m"
+       },
+       {
+        "t": 5550,
+        "ort": "rampage_ring3_m"
+       },
+       {
+        "t": 6050,
+        "ort": "rampage_ring3_m"
+       },
+       {
+        "t": 6550,
+        "ort": "rampage_ring2_m"
+       }
+      ]
+     },
+     {
+      "id": "du_ab",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "abgelaufen"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rampage_start"
+       },
+       {
+        "t": 4050,
+        "ort": "rampage_start"
+       },
+       {
+        "t": 4450,
+        "ort": "rampage_ring2_m"
+       },
+       {
+        "t": 5050,
+        "ort": "rampage_ring2_m"
+       },
+       {
+        "t": 5550,
+        "ort": "rampage_ring3_m"
+       },
+       {
+        "t": 6050,
+        "ort": "rampage_ring3_m"
+       },
+       {
+        "t": 6550,
+        "ort": "rampage_ring2_m"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "bis_wand": true,
+      "id": "t1_ring2",
+      "art": "ring",
+      "mechanik": "Black",
+      "ort": "mitte",
+      "von": 2050,
+      "r": 720,
+      "r_innen": 360,
+      "farbe": "schwarz",
+      "legende": "Schleim",
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "EI: Takt 1 der Phase 1 trifft 360 bis 720 um Gorseval."
+      }
+     },
+     {
+      "bis_wand": true,
+      "id": "t1_ring3",
+      "art": "ring",
+      "mechanik": "Black",
+      "ort": "mitte",
+      "von": 2050,
+      "r": 1080,
+      "r_innen": 720,
+      "farbe": "schwarz",
+      "legende": "Schleim",
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "EI: Takt 1 der Phase 1 trifft 720 bis 1080 um Gorseval."
+      }
+     },
+     {
+      "bis_wand": true,
+      "id": "t1_ring5",
+      "art": "ring",
+      "mechanik": "Black",
+      "ort": "mitte",
+      "von": 2050,
+      "r": 1800,
+      "r_innen": 1440,
+      "farbe": "schwarz",
+      "legende": "Schleim",
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "EI: Takt 1 der Phase 1 trifft 1440 bis 1800 um Gorseval."
+      }
+     },
+     {
+      "bis_wand": true,
+      "id": "t2_ring2",
+      "art": "ring",
+      "mechanik": "Black",
+      "ort": "mitte",
+      "von": 3050,
+      "r": 720,
+      "r_innen": 360,
+      "farbe": "schwarz",
+      "legende": "Schleim",
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "EI: Takt 2 der Phase 1 trifft 360 bis 720 um Gorseval."
+      }
+     },
+     {
+      "bis_wand": true,
+      "id": "t2_ring3",
+      "art": "ring",
+      "mechanik": "Black",
+      "ort": "mitte",
+      "von": 3050,
+      "r": 1080,
+      "r_innen": 720,
+      "farbe": "schwarz",
+      "legende": "Schleim",
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "EI: Takt 2 der Phase 1 trifft 720 bis 1080 um Gorseval."
+      }
+     },
+     {
+      "bis_wand": true,
+      "id": "t2_ring4",
+      "art": "ring",
+      "mechanik": "Black",
+      "ort": "mitte",
+      "von": 3050,
+      "r": 1440,
+      "r_innen": 1080,
+      "farbe": "schwarz",
+      "legende": "Schleim",
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "EI: Takt 2 der Phase 1 trifft 1080 bis 1440 um Gorseval."
+      }
+     },
+     {
+      "bis_wand": true,
+      "id": "t3_ring1",
+      "art": "kreis",
+      "mechanik": "Black",
+      "ort": "mitte",
+      "von": 4050,
+      "r": 360,
+      "farbe": "schwarz",
+      "legende": "Schleim",
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "EI: Takt 3 der Phase 1 trifft 0 bis 360 um Gorseval."
+      }
+     },
+     {
+      "bis_wand": true,
+      "id": "t3_ring4",
+      "art": "ring",
+      "mechanik": "Black",
+      "ort": "mitte",
+      "von": 4050,
+      "r": 1440,
+      "r_innen": 1080,
+      "farbe": "schwarz",
+      "legende": "Schleim",
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "EI: Takt 3 der Phase 1 trifft 1080 bis 1440 um Gorseval."
+      }
+     },
+     {
+      "bis_wand": true,
+      "id": "t3_ring5",
+      "art": "ring",
+      "mechanik": "Black",
+      "ort": "mitte",
+      "von": 4050,
+      "r": 1800,
+      "r_innen": 1440,
+      "farbe": "schwarz",
+      "legende": "Schleim",
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "EI: Takt 3 der Phase 1 trifft 1440 bis 1800 um Gorseval."
+      }
+     },
+     {
+      "bis_wand": true,
+      "id": "t4_ring1",
+      "art": "kreis",
+      "mechanik": "Black",
+      "ort": "mitte",
+      "von": 5050,
+      "r": 360,
+      "farbe": "schwarz",
+      "legende": "Schleim",
+      "nur_in": [
+       "abgelaufen"
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "EI: Takt 4 der Phase 1 trifft 0 bis 360 um Gorseval."
+      }
+     },
+     {
+      "bis_wand": true,
+      "id": "t4_ring2",
+      "art": "ring",
+      "mechanik": "Black",
+      "ort": "mitte",
+      "von": 5050,
+      "r": 720,
+      "r_innen": 360,
+      "farbe": "schwarz",
+      "legende": "Schleim",
+      "nur_in": [
+       "abgelaufen"
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "EI: Takt 4 der Phase 1 trifft 360 bis 720 um Gorseval."
+      }
+     },
+     {
+      "bis_wand": true,
+      "id": "t4_ring5",
+      "art": "ring",
+      "mechanik": "Black",
+      "ort": "mitte",
+      "von": 5050,
+      "r": 1800,
+      "r_innen": 1440,
+      "farbe": "schwarz",
+      "legende": "Schleim",
+      "nur_in": [
+       "abgelaufen"
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "EI: Takt 4 der Phase 1 trifft 1440 bis 1800 um Gorseval."
+      }
+     },
+     {
+      "bis_wand": true,
+      "id": "t5_ring1",
+      "art": "kreis",
+      "mechanik": "Black",
+      "ort": "mitte",
+      "von": 6050,
+      "r": 360,
+      "farbe": "schwarz",
+      "legende": "Schleim",
+      "nur_in": [
+       "abgelaufen"
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "EI: Takt 5 der Phase 1 trifft 0 bis 360 um Gorseval."
+      }
+     },
+     {
+      "bis_wand": true,
+      "id": "t5_ring3",
+      "art": "ring",
+      "mechanik": "Black",
+      "ort": "mitte",
+      "von": 6050,
+      "r": 1080,
+      "r_innen": 720,
+      "farbe": "schwarz",
+      "legende": "Schleim",
+      "nur_in": [
+       "abgelaufen"
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "EI: Takt 5 der Phase 1 trifft 720 bis 1080 um Gorseval."
+      }
+     },
+     {
+      "bis_wand": true,
+      "id": "t5_ring5",
+      "art": "ring",
+      "mechanik": "Black",
+      "ort": "mitte",
+      "von": 6050,
+      "r": 1800,
+      "r_innen": 1440,
+      "farbe": "schwarz",
+      "legende": "Schleim",
+      "nur_in": [
+       "abgelaufen"
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "EI: Takt 5 der Phase 1 trifft 1440 bis 1800 um Gorseval."
+      }
+     },
+     {
+      "id": "balken_gebrochen",
+      "art": "marke",
+      "symbol": "gebrochen",
+      "an": "boss",
+      "von": 4500,
+      "beispiel": true,
+      "nur_in": [
+       "gebrochen"
+      ],
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Eigene Logs: gebrochen nach 4,9 bis 23,3 s, Median 12,1 s."
+      },
+      "legende": "Breakbar gebrochen"
+     },
+     {
+      "bis_wand": true,
+      "id": "voll",
+      "art": "kreis",
+      "mechanik": "Black",
+      "an": "boss_ab",
+      "von": 6800,
+      "r": 1800,
+      "farbe": "schwarz",
+      "legende": "Schleim",
+      "nur_in": [
+       "abgelaufen"
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Läuft die Breakbar ab, trifft der sechste Schleim-Takt die ganze Fläche um Gorseval (Radius 1800)."
+      }
+     },
+     {
+      "id": "ziel_ring",
+      "art": "ziel",
+      "bis": 4500,
+      "ort": "rampage_ring2_m",
+      "von": 2000,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {"id": "alle_getroffen", "art": "marke", "symbol": "getroffen", "legende": "Getroffen", "mechanik": "Black", "an": "gruppe_ab", "von": 9200, "beispiel": true, "nur_in": ["abgelaufen"]}
+    ],
+    "schritte": [
+     {
+      "id": "cc",
+      "t": 0,
+      "ansage": "Breakbar: sofort CC",
+      "text": "Setz sofort Betäuben und Wegstoßen ein, aber keine Fertigkeiten mit vielen Treffern.",
+      "befehl": "Betäub ihn oder stoß ihn weg."
+     },
+     {
+      "id": "ringe",
+      "t": 2000,
+      "ansage": "Schleim-Ringe ausweichen",
+      "text": "Stell dich in einen Ring ohne Schleim, er wechselt alle 4 s.",
+      "befehl": "Stell dich in den freien Ring.",
+      "bild": 2100
+     },
+     {
+      "id": "gebrochen",
+      "t": 4500,
+      "ansage": "Gebrochen: Schaden machen",
+      "text": "Mach wieder vollen Schaden, der Schleim hört auf.",
+      "befehl": "Greif Gorseval voll an.",
+      "nur_in": [
+       "gebrochen"
+      ],
+      "bild": 4600
+     },
+     {
+      "id": "ablauf",
+      "t": 6800,
+      "ansage": "Breakbar läuft ab",
+      "text": "Brich die Breakbar früher, sonst deckt der letzte Schleim die ganze Plattform.",
+      "befehl": "Brich die Breakbar schneller.",
+      "nur_in": [
+       "abgelaufen"
+      ]
+     },
+     {
+      "id": "getroffen",
+      "t": 9200,
+      "ansage": "Alle getroffen",
+      "text": "Heil und reinige sofort alle, die der Schleim getroffen hat.",
+      "befehl": "Heil und reinige die Getroffenen.",
+      "nur_in": [
+       "abgelaufen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "geister",
+   "name": "Geister im Split töten",
+   "karten": [
+    "geister",
+    "Spirit Buff"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "tank": null,
+     "heiler": null,
+     "kugeln": null
+    },
+    "schritte": [
+     "split_1",
+     "split_2"
+    ]
+   },
+   "szene": {
+    "dauer": 17500,
+    "zeitachse": {
+     "start": 45000,
+     "raffung": [
+      {
+       "von": 5000,
+       "bis": 13000,
+       "faktor": 2
+      }
+     ]
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_split1"
+       }
+      ]
+     },
+     {
+      "id": "geist_nw",
+      "art": "add",
+      "beispiel": true,
+      "quelle": "L3",
+      "bis": 7900,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "geist_start_nw"
+       },
+       {
+        "t": 4400,
+        "ort": "geist_start_nw"
+       },
+       {
+        "t": 7500,
+        "ort": "geist_tod_nw"
+       }
+      ],
+      "text": "Geist",
+      "legende": "Geist",
+      "silhouette": "geist"
+     },
+     {
+      "id": "geist_sw",
+      "art": "add",
+      "legende": "Geist",
+      "silhouette": "geist",
+      "beispiel": true,
+      "quelle": "L3",
+      "bis": 10900,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "geist_start_sw"
+       },
+       {
+        "t": 4400,
+        "ort": "geist_start_sw"
+       },
+       {
+        "t": 10500,
+        "ort": "geist_tod_sw"
+       }
+      ]
+     },
+     {
+      "id": "geist_so",
+      "art": "add",
+      "legende": "Geist",
+      "silhouette": "geist",
+      "beispiel": true,
+      "quelle": "L3",
+      "bis": 13400,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "geist_start_so"
+       },
+       {
+        "t": 4400,
+        "ort": "geist_start_so"
+       },
+       {
+        "t": 13000,
+        "ort": "geist_tod_so"
+       }
+      ]
+     },
+     {
+      "id": "geist_no",
+      "art": "add",
+      "legende": "Geist",
+      "silhouette": "geist",
+      "beispiel": true,
+      "quelle": "L3",
+      "bis": 16900,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "geist_start_no"
+       },
+       {
+        "t": 4400,
+        "ort": "geist_start_no"
+       },
+       {
+        "t": 16500,
+        "ort": "geist_tod_no"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "split_gruppe"
+       },
+       {
+        "t": 2500,
+        "ort": "trupp_nw"
+       },
+       {
+        "t": 7500,
+        "ort": "trupp_nw"
+       },
+       {
+        "t": 10000,
+        "ort": "trupp_sw"
+       },
+       {
+        "t": 10500,
+        "ort": "trupp_sw"
+       },
+       {
+        "t": 12500,
+        "ort": "trupp_so"
+       },
+       {
+        "t": 13000,
+        "ort": "trupp_so"
+       },
+       {
+        "t": 15600,
+        "ort": "trupp_no"
+       }
+      ],
+      "text": "Gruppe"
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "split_gruppe"
+       },
+       {
+        "t": 2500,
+        "ort": "trupp_nw"
+       },
+       {
+        "t": 7500,
+        "ort": "trupp_nw"
+       },
+       {
+        "t": 10000,
+        "ort": "trupp_sw"
+       },
+       {
+        "t": 10500,
+        "ort": "trupp_sw"
+       },
+       {
+        "t": 12500,
+        "ort": "trupp_so"
+       },
+       {
+        "t": 13000,
+        "ort": "trupp_so"
+       },
+       {
+        "t": 15600,
+        "ort": "trupp_no"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "ziel_nw",
+      "art": "ziel",
+      "bis": 4400,
+      "ort": "trupp_nw",
+      "von": 0,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "ziel_sw",
+      "art": "ziel",
+      "bis": 10500,
+      "ort": "trupp_sw",
+      "von": 7500,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "ziel_so",
+      "art": "ziel",
+      "ort": "trupp_so",
+      "von": 10500,
+      "bis": 12500,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "ziel_no",
+      "art": "ziel",
+      "ort": "trupp_no",
+      "von": 13000,
+      "bis": 15600,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "lauf_so",
+      "art": "pfeil",
+      "bewegung": "gegner",
+      "mechanik": "geister",
+      "ort": "geist_start_so",
+      "nach": "geist_tod_so",
+      "von": 4400,
+      "bis": 13000,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replays: Die Geister rechts laufen von ihrer Ecke zu Gorseval."
+      }
+     },
+     {
+      "id": "lauf_no",
+      "art": "pfeil",
+      "bewegung": "gegner",
+      "mechanik": "geister",
+      "ort": "geist_start_no",
+      "nach": "geist_tod_no",
+      "von": 4400,
+      "bis": 16500,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replays: Die Geister rechts laufen von ihrer Ecke zu Gorseval."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "split",
+      "t": 0,
+      "ansage": "Split: nach oben links",
+      "text": "Lauf mit der Gruppe zum Geist oben links.",
+      "befehl": "Bleib bei deiner Gruppe."
+     },
+     {
+      "id": "losgehen",
+      "t": 4400,
+      "ansage": "Geister laufen los",
+      "text": "Töte ihn und brems die Geister rechts mit Kühle oder Verkrüppelung.",
+      "befehl": "Töte den Geist oben links.",
+      "bild": 6000
+     },
+     {
+      "id": "unten",
+      "t": 7500,
+      "ansage": "Dann unten links",
+      "text": "Lauf weiter zum Geist unten links.",
+      "befehl": "Töte den nächsten Geist."
+     },
+     {
+      "id": "rechts",
+      "t": 10500,
+      "ansage": "Dann unten rechts",
+      "text": "Lauf nach unten rechts zum dritten Geist.",
+      "befehl": "Töte den Geist unten rechts.",
+      "bild": 12000
+     },
+     {
+      "id": "oben_rechts",
+      "t": 13000,
+      "ansage": "Zuletzt oben rechts",
+      "text": "Lauf zum letzten Geist oben rechts.",
+      "befehl": "Töte den letzten Geist."
+     }
+    ]
+   }
+  },
+  {
+   "id": "kugeln",
+   "name": "Dunklen Kugeln ausweichen",
+   "karten": [
+    "Orb Debuff"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "tank": null,
+     "heiler": null,
+     "kugeln": null
+    },
+    "schritte": [
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 15000,
+    "zeitachse": {
+     "start": 72500
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_mitte"
+       }
+      ]
+     },
+     {
+      "id": "tank",
+      "art": "spieler",
+      "text": "Tank",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "tank_mitte"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_mitte"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_mitte"
+       },
+       {
+        "t": 3000,
+        "ort": "gruppe_mitte",
+        "blick": "k1"
+       }
+      ]
+     },
+     {
+      "bis": 8500,
+      "id": "k1",
+      "art": "objekt",
+      "symbol": "kugel",
+      "quelle": "L3",
+      "von": 0,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kugel_1"
+       }
+      ],
+      "text": "Kugel",
+      "legende": "Dunkle Kugel",
+      "farbe": "schwarz"
+     },
+     {
+      "id": "k2",
+      "art": "objekt",
+      "legende": "Dunkle Kugel",
+      "symbol": "kugel",
+      "quelle": "L3",
+      "von": 6000,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kugel_2"
+       }
+      ],
+      "farbe": "schwarz"
+     },
+     {
+      "id": "k3",
+      "art": "objekt",
+      "legende": "Dunkle Kugel",
+      "symbol": "kugel",
+      "quelle": "L3",
+      "von": 12900,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kugel_3"
+       }
+      ],
+      "farbe": "schwarz"
+     },
+     {
+      "id": "gold",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "gelb",
+      "legende": "Goldene Kugel",
+      "quelle": "Q1",
+      "von": 8500,
+      "weg": [{"t": 0, "ort": "kugel_1"}],
+      "text": "Gold",
+      "bis": 13000
+     },
+     {
+      "id": "getroffener",
+      "art": "spieler",
+      "text": "Mitspieler",
+      "beispiel": true,
+      "quelle": "Q1",
+      "von": 9000,
+      "weg": [
+       {
+        "t": 9000,
+        "ort": "gruppe_mitte"
+       },
+       {
+        "t": 13000,
+        "ort": "kugel_1"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "beleg": {"quelle": "Q1", "satz": "Fernkämpfer zerstören die Kugel. Der Zeitpunkt ist ein Beispiel."},
+      "bis": 8500,
+      "id": "kugel_1",
+      "art": "kreis",
+      "mechanik": "Orb Debuff",
+      "ort": "kugel_1",
+      "von": 0
+     },
+     {
+      "id": "kugel_2",
+      "art": "kreis",
+      "mechanik": "Orb Debuff",
+      "ort": "kugel_2",
+      "von": 6000
+     },
+     {
+      "id": "kugel_3",
+      "art": "kreis",
+      "mechanik": "Orb Debuff",
+      "ort": "kugel_3",
+      "von": 12900
+     },
+     {
+      "id": "dunkel",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Dunkler Effekt",
+      "mechanik": "Orb Debuff",
+      "an": "getroffener",
+      "von": 9000,
+      "bis": 13000,
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "erscheint",
+      "t": 0,
+      "ansage": "Dunkle Kugel erscheint",
+      "text": "Achte auf neue Kugeln, alle 6 s kommt eine an anderer Stelle.",
+      "befehl": "Behalt die Kugeln im Blick."
+     },
+     {
+      "id": "zerstoeren",
+      "t": 3000,
+      "ansage": "Aus der Ferne zerstören",
+      "text": "Bleib aus dem blauen Kreis, Fernkämpfer schießen die Kugel ab.",
+      "befehl": "Bleib aus dem Kugel-Bereich."
+     },
+     {
+      "id": "gold",
+      "t": 8500,
+      "ansage": "Getroffen? Gold sammeln",
+      "text": "Sammel goldene Kugeln, wenn du den dunklen Effekt hast.",
+      "befehl": "Lauf durch die goldenen Kugeln."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ei",
+   "name": "Dem Ei ausweichen",
+   "karten": [
+    "Egg"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "tank": null,
+     "heiler": null,
+     "kugeln": null
+    },
+    "schritte": [
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 4000,
+    "zeitachse": {
+     "start": 152800
+    },
+    "varianten": [
+     {
+      "id": "zur_seite",
+      "art": "richtig",
+      "name": "Zur Seite treten"
+     },
+     {
+      "id": "drin",
+      "art": "falsch",
+      "name": "Stehen bleiben"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_ende"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_ende"
+       },
+       {
+        "t": 300,
+        "ort": "gruppe_ende"
+       },
+       {
+        "t": 1100,
+        "ort": "ei_gruppe_raus"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "zur_seite"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ei_du"
+       },
+       {
+        "t": 300,
+        "ort": "ei_du"
+       },
+       {
+        "t": 1000,
+        "ort": "ei_du_raus"
+       }
+      ]
+     },
+     {
+      "id": "du_drin",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "drin"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ei_du"
+       }
+      ]
+     },
+     {
+      "id": "ei_huelle",
+      "art": "objekt",
+      "symbol": "ei",
+      "legende": "Geister-Ei",
+      "quelle": "Q5",
+      "nur_in": ["drin"],
+      "von": 2000,
+      "weg": [{"t": 0, "ort": "ei_du"}],
+      "text": "Geister-Ei"
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "ei_du",
+      "art": "kreis",
+      "mechanik": "Egg",
+      "ort": "ei_du",
+      "von": 0
+     },
+     {
+      "id": "ei_gruppe",
+      "art": "kreis",
+      "mechanik": "Egg",
+      "ort": "gruppe_ende",
+      "von": 0
+     },
+     {
+      "id": "ziel_seite",
+      "art": "ziel",
+      "bis": 1500,
+      "ort": "ei_du_raus",
+      "von": 0,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "gefangen",
+      "art": "marke",
+      "symbol": "festgehalten",
+      "legende": "Gefangen",
+      "mechanik": "Egg",
+      "an": "du_drin",
+      "von": 2000,
+      "beispiel": true,
+      "nur_in": [
+       "drin"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "kreis",
+      "t": 0,
+      "ansage": "Oranger Kreis unter dir",
+      "text": "Schau auf den Boden, der Kreis erscheint unter jedem Spieler.",
+      "befehl": "Achte auf den Ei-Kreis."
+     },
+     {
+      "id": "seite",
+      "t": 1500,
+      "ansage": "Einen Schritt zur Seite",
+      "text": "Tritt sofort heraus, nach 2 s sperrt er jeden ein.",
+      "befehl": "Tritt aus dem Ei-Kreis.",
+      "nur_in": [
+       "zur_seite"
+      ]
+     },
+     {
+      "id": "im_ei",
+      "t": 2000,
+      "ansage": "Im Ei gefangen: Taste 1",
+      "text": "Drück die Taste 1, die anderen zerstören das Ei von außen.",
+      "befehl": "Befrei dich aus dem Ei.",
+      "bild": 2300,
+      "nur_in": [
+       "drin"
+      ]
+     }
+    ]
+   }
+  },
+  {"id": "world_eater", "name": "World Eater verhindern", "karten": ["world_eater"], "zuordnung": {"rollen": {"dps": null, "tank": null, "heiler": null, "kugeln": null}, "schritte": ["split_1", "split_2"]}}
+ ],
+ "ohne_szene": [
+  {
+   "karte": "Kick.S",
+   "grund": "Die kleinen Geister erscheinen selten und an wechselnden Orten (0 bis 9 Tritte je Kampf in 10 Logs); ein fester Ort für eine Szene fehlt."
+  }
+ ]
+}

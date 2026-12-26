@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raidkompass.schema/rotation.schema.json",
+  "title": "Rotation",
+  "description": "Zeitleiste der Skills eines Spielers (rotation.zeitleiste), gleich fuer eigenes und Top-Log. Zeiten relativ zu start_ms (Beginn Phase 1); Casts vor dem Beginn haben negative t_ms. Luecken heissen 'keine Aktion erfasst', nie Leerlauf.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["start_ms", "casts", "skills", "luecken"],
+  "properties": {
+    "start_ms": {"type": "integer", "minimum": 0, "description": "Beginn von Phase 1 in ms ab Logbeginn."},
+    "phasen": {
+      "type": "array",
+      "description": "Phasen dieses Logs relativ zu start_ms (ohne den ganzen Kampf); fehlt in alten Caches.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "t_ms", "ende_ms", "breakbar"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1, "maxLength": 80},
+          "t_ms": {"type": "integer"},
+          "ende_ms": {"type": "integer"},
+          "breakbar": {"type": "boolean"}
+        }
+      }
+    },
+    "casts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "t_ms", "dauer_ms", "abgebrochen", "auto"],
+        "properties": {
+          "id": {"type": "integer", "description": "Skill-ID; Schluessel in skills (negativ: z. B. -2 Waffenwechsel)."},
+          "t_ms": {"type": "integer"},
+          "dauer_ms": {"type": "integer", "minimum": 0},
+          "abgebrochen": {"type": "boolean"},
+          "auto": {"type": "boolean"}
+        }
+      }
+    },
+    "skills": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^-?[0-9]+$": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "symbol"],
+          "properties": {
+            "name": {"type": "string"},
+            "symbol": {"type": ["string", "null"], "description": "Schluessel fuer symbole.daten_uris; null = Kurzname-Kasten."}
+          }
+        }
+      }
+    },
+    "luecken": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["t_ms", "dauer_ms"],
+        "properties": {"t_ms": {"type": "integer"}, "dauer_ms": {"type": "integer", "minimum": 0}}
+      }
+    }
+  }
+}

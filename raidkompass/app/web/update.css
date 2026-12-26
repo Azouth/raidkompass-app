@@ -1,0 +1,62 @@
+/* Update-Fenster (update.js): Notizen, Fortschritt, Rueckfall. Nur Variablen aus theme.css. */
+
+/* Ueber der App, unter den Zugang-Overlays (Anmeldung, Sperre gehen vor). Nur die Notizen scrollen, die
+   Knoepfe bleiben immer im Bild, auch im kleinsten Fenster. */
+.update-overlay { z-index: 45; }
+.update-karte:focus { outline: none; }
+.zugang-karte.update-karte, .zugang-karte:has(.update-inhalt) { display: flex; flex-direction: column; width: min(640px, 100%); max-height: calc(100vh - 48px); }
+.update-inhalt { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+.update-inhalt > * { flex-shrink: 0; }
+.update-notizen {
+  flex: 0 1 auto;
+  min-height: 96px;
+  overflow-y: auto;
+  margin: 4px 0 14px;
+  padding: 4px 14px 4px 16px;
+  border-left: 3px solid var(--akzent);
+  border-radius: var(--radius-klein);
+  background: var(--input);
+  scrollbar-width: auto; /* sichtbare Leiste: lange Notizen gehen weiter (Fund 2, Anfaengerpruefung Schritt 17) */
+  scrollbar-color: var(--akzent-hell) var(--spur);
+}
+.update-notizen:focus-visible { outline: 2px solid var(--akzent-hell); outline-offset: 2px; }
+/* Unten ausblenden, solange es weitergeht */
+.update-notizen-rahmen { position: relative; display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0; }
+.update-notizen-rahmen::after {
+  content: ""; position: absolute; left: 3px; right: 18px; bottom: 14px; height: 44px; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--input));
+}
+.update-notizen-rahmen.am-ende::after { display: none; }
+.update-aeltere summary { margin: 10px 0 4px; color: var(--akzent-hell); font-size: 15px; cursor: pointer; }
+.update-ruhe { margin: 0 0 14px; color: var(--text); font-size: 15px; line-height: 1.5; }
+.update-ruhe p { margin: 0; }
+.update-fehler { display: flex; gap: 10px; align-items: flex-start; }
+.warn-zeichen {
+  flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--rot); color: var(--auf-akzent);
+  font-weight: 700; font-size: 14px; display: grid; place-items: center;
+}
+.update-inhalt > .update-neu { display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0; margin-bottom: 12px; }
+.update-neu[hidden] { display: none; }
+.update-neu > .zugang-unter, .update-mehr { flex-shrink: 0; }
+.update-mehr { margin: -8px 0 0; color: var(--text); font-size: 15px; }
+.update-mehr::before { content: "\2193  "; color: var(--akzent-hell); }
+.update-version { margin: 10px 0 4px; color: var(--akzent-hell); font-size: 15px; font-weight: 600; }
+.update-punkte { margin: 0 0 8px; padding-left: 20px; color: var(--text); font-size: 15px; line-height: 1.55; }
+.update-punkte li + li { margin-top: 6px; }
+.update-spur { margin: 2px 0 6px; }
+.update-spur .fortschritt-fuellung { width: 2%; transition: width 0.4s ease; }
+body.ruhig .update-spur .fortschritt-fuellung { transition: none; }
+@media (prefers-reduced-motion: reduce) { .update-spur .fortschritt-fuellung { transition: none; } }
+.kopf-update { font-size: 14px; padding: 6px 14px; }
+/* Hinweis oben in Zugang-Karten (Einfuehrung, Anmeldung): neue Version da, Knopf zeigt sie in der Karte. */
+.update-angebot {
+  display: flex; align-items: center; gap: 14px; margin: 18px 0 0; padding: 10px 12px 10px 14px;
+  border-left: 3px solid var(--akzent); border-radius: var(--radius-klein); background: var(--input);
+}
+.update-angebot[hidden] { display: none; }
+.update-angebot p { flex: 1 1 auto; margin: 0; color: var(--text); font-size: 15px; line-height: 1.45; }
+.zugang-karte .update-angebot .knopf { flex: none; font-size: 15px; padding: 8px 16px; }
+@media (max-height: 720px) { .update-angebot { margin-top: 12px; padding: 6px 10px 6px 12px; } }
+@media (max-height: 720px) {
+  .zugang-karte.update-karte, .zugang-karte:has(.update-inhalt) { max-height: calc(100vh - 24px); }
+}

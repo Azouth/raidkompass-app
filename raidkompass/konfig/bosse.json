@@ -1,0 +1,320 @@
+{
+ "hinweis": "triggerID zu Anzeigename, Kategorie (Raid, Raid Encounter, Fraktal, Golem) und Wing. Kategorien nach den Ordnern des EI-Quelltexts (Tag v3.33.1.0, LogLogic/). Namen so, wie sie deutsche Raidgruppen sagen (englische Eigennamen). Unbekannte ID: EI-fightName, Kategorie Sonstige.",
+ "bosse": {
+  "15438": {
+   "name_de": "Vale Guardian",
+   "kategorie": "Raid",
+   "wing": 1
+  },
+  "15429": {
+   "name_de": "Gorseval",
+   "kategorie": "Raid",
+   "wing": 1
+  },
+  "15375": {
+   "name_de": "Sabetha",
+   "kategorie": "Raid",
+   "wing": 1
+  },
+  "15415": {
+   "name_de": "Spirit Race",
+   "kategorie": "Raid",
+   "wing": 1
+  },
+  "16123": {
+   "name_de": "Slothasor",
+   "kategorie": "Raid",
+   "wing": 2
+  },
+  "16088": {
+   "name_de": "Bandit Trio",
+   "kategorie": "Raid",
+   "wing": 2
+  },
+  "16115": {
+   "name_de": "Matthias",
+   "kategorie": "Raid",
+   "wing": 2
+  },
+  "16253": {
+   "name_de": "Siege the Stronghold",
+   "kategorie": "Raid",
+   "wing": 3
+  },
+  "16235": {
+   "name_de": "Keep Construct",
+   "kategorie": "Raid",
+   "wing": 3
+  },
+  "16247": {
+   "name_de": "Twisted Castle",
+   "kategorie": "Raid",
+   "wing": 3
+  },
+  "16246": {
+   "name_de": "Xera",
+   "kategorie": "Raid",
+   "wing": 3
+  },
+  "17194": {
+   "name_de": "Cairn",
+   "kategorie": "Raid",
+   "wing": 4
+  },
+  "17172": {
+   "name_de": "Mursaat Overseer",
+   "kategorie": "Raid",
+   "wing": 4
+  },
+  "17188": {
+   "name_de": "Samarog",
+   "kategorie": "Raid",
+   "wing": 4
+  },
+  "17154": {
+   "name_de": "Deimos",
+   "kategorie": "Raid",
+   "wing": 4
+  },
+  "19767": {
+   "name_de": "Soulless Horror",
+   "kategorie": "Raid",
+   "wing": 5
+  },
+  "19828": {
+   "name_de": "River of Souls",
+   "kategorie": "Raid",
+   "wing": 5
+  },
+  "19691": {
+   "name_de": "Broken King",
+   "kategorie": "Raid",
+   "wing": 5
+  },
+  "19536": {
+   "name_de": "Eater of Souls",
+   "kategorie": "Raid",
+   "wing": 5
+  },
+  "19844": {
+   "name_de": "Statue of Darkness (Augen)",
+   "kategorie": "Raid",
+   "wing": 5
+  },
+  "19450": {
+   "name_de": "Dhuum",
+   "kategorie": "Raid",
+   "wing": 5
+  },
+  "43974": {
+   "name_de": "Conjured Amalgamate",
+   "kategorie": "Raid",
+   "wing": 6
+  },
+  "21105": {
+   "name_de": "Twin Largos",
+   "kategorie": "Raid",
+   "wing": 6
+  },
+  "20934": {
+   "name_de": "Qadim",
+   "kategorie": "Raid",
+   "wing": 6
+  },
+  "22006": {
+   "name_de": "Cardinal Adina",
+   "kategorie": "Raid",
+   "wing": 7
+  },
+  "21964": {
+   "name_de": "Cardinal Sabir",
+   "kategorie": "Raid",
+   "wing": 7
+  },
+  "22000": {
+   "name_de": "Qadim the Peerless",
+   "kategorie": "Raid",
+   "wing": 7
+  },
+  "26725": {
+   "name_de": "Greer",
+   "kategorie": "Raid",
+   "wing": 8
+  },
+  "26774": {
+   "name_de": "Decima",
+   "kategorie": "Raid",
+   "wing": 8
+  },
+  "26867": {
+   "name_de": "Decima",
+   "kategorie": "Raid",
+   "wing": 8
+  },
+  "26712": {
+   "name_de": "Ura",
+   "kategorie": "Raid",
+   "wing": 8
+  },
+  "22154": {
+   "name_de": "Icebrood Construct",
+   "kategorie": "Raid Encounter",
+   "wing": null
+  },
+  "22343": {
+   "name_de": "Voice and Claw",
+   "kategorie": "Raid Encounter",
+   "wing": null
+  },
+  "22492": {
+   "name_de": "Fraenir of Jormag",
+   "kategorie": "Raid Encounter",
+   "wing": null
+  },
+  "22521": {
+   "name_de": "Boneskinner",
+   "kategorie": "Raid Encounter",
+   "wing": null
+  },
+  "22711": {
+   "name_de": "Whisper of Jormag",
+   "kategorie": "Raid Encounter",
+   "wing": null
+  },
+  "22836": {
+   "name_de": "Cold War",
+   "kategorie": "Raid Encounter",
+   "wing": null
+  },
+  "21333": {
+   "name_de": "Freezie",
+   "kategorie": "Raid Encounter",
+   "wing": null
+  },
+  "24033": {
+   "name_de": "Aetherblade Hideout",
+   "kategorie": "Raid Encounter",
+   "wing": null
+  },
+  "23957": {
+   "name_de": "Xunlai Jade Junkyard",
+   "kategorie": "Raid Encounter",
+   "wing": null
+  },
+  "24485": {
+   "name_de": "Kaineng Overlook",
+   "kategorie": "Raid Encounter",
+   "wing": null
+  },
+  "24266": {
+   "name_de": "Kaineng Overlook",
+   "kategorie": "Raid Encounter",
+   "wing": null
+  },
+  "43488": {
+   "name_de": "Harvest Temple",
+   "kategorie": "Raid Encounter",
+   "wing": null
+  },
+  "24375": {
+   "name_de": "Harvest Temple",
+   "kategorie": "Raid Encounter",
+   "wing": null
+  },
+  "25413": {
+   "name_de": "Old Lion's Court",
+   "kategorie": "Raid Encounter",
+   "wing": null
+  },
+  "25414": {
+   "name_de": "Old Lion's Court",
+   "kategorie": "Raid Encounter",
+   "wing": null
+  },
+  "25705": {
+   "name_de": "Cosmic Observatory",
+   "kategorie": "Raid Encounter",
+   "wing": null
+  },
+  "25989": {
+   "name_de": "Temple of Febe",
+   "kategorie": "Raid Encounter",
+   "wing": null
+  },
+  "27124": {
+   "name_de": "Guardian's Glade",
+   "kategorie": "Raid Encounter",
+   "wing": null
+  },
+  "28106": {
+   "name_de": "Nexus of Eternity",
+   "kategorie": "Raid Encounter",
+   "wing": null
+  },
+  "17632": {
+   "name_de": "Skorvald",
+   "kategorie": "Fraktal",
+   "wing": null
+  },
+  "17949": {
+   "name_de": "Artsariiv",
+   "kategorie": "Fraktal",
+   "wing": null
+  },
+  "17759": {
+   "name_de": "Arkk",
+   "kategorie": "Fraktal",
+   "wing": null
+  },
+  "17021": {
+   "name_de": "MAMA",
+   "kategorie": "Fraktal",
+   "wing": null
+  },
+  "17028": {
+   "name_de": "Siax",
+   "kategorie": "Fraktal",
+   "wing": null
+  },
+  "16948": {
+   "name_de": "Ensolyss",
+   "kategorie": "Fraktal",
+   "wing": null
+  },
+  "23254": {
+   "name_de": "Ai",
+   "kategorie": "Fraktal",
+   "wing": null
+  },
+  "25577": {
+   "name_de": "Kanaxai",
+   "kategorie": "Fraktal",
+   "wing": null
+  },
+  "26231": {
+   "name_de": "Eparch",
+   "kategorie": "Fraktal",
+   "wing": null
+  },
+  "27010": {
+   "name_de": "Whispering Shadow",
+   "kategorie": "Fraktal",
+   "wing": null
+  },
+  "16199": {
+   "name_de": "Standard Golem",
+   "kategorie": "Golem",
+   "wing": null
+  },
+  "19645": {
+   "name_de": "Medium Golem",
+   "kategorie": "Golem",
+   "wing": null
+  },
+  "19676": {
+   "name_de": "Large Golem",
+   "kategorie": "Golem",
+   "wing": null
+  }
+ }
+}

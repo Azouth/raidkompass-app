@@ -1,0 +1,3975 @@
+{
+ "stand": 20,
+ "slug": "vale-guardian",
+ "trigger_ids": [
+  15438
+ ],
+ "nr": 1,
+ "sicherheit": "entwurf",
+ "einleitung": "Die runde Arena ist in drei Farben geteilt. Greens (grüne Kreise) ziehen sich zusammen. Zweimal teilt sich der Boss in drei Wächter.",
+ "spielbuild": {
+  "build": 211544,
+  "datum": "2026-12-10",
+  "quelle": "L1",
+  "hinweis": "Positionen je Kampfabschnitt aus 10 eigenen Normal-Logs der Spielstände 202990 bis 211544; das ist der neueste."
+ },
+ "quellen": {
+  "Q1": {
+   "titel": "Hardstuck: Vale Guardian",
+   "url": "https://hardstuck.gg/gw2/guides/w1-spirit-vale/vale-guardian/",
+   "abruf": "2026-12-15"
+  },
+  "Q2": {
+   "titel": "GuildJen: Spirit Vale (Wing 1) Raid Guide",
+   "url": "https://guildjen.com/spirit-vale-wing-1-raid-guide/",
+   "datum": "2026-04-12",
+   "abruf": "2026-12-13"
+  },
+  "Q3": {
+   "titel": "Snow Crows: Vale Guardian",
+   "url": "https://snowcrows.com/guides/raids/spirit-vale/vale-guardian",
+   "abruf": "2026-12-11"
+  },
+  "Q4": {
+   "titel": "Elite Insights: ValeGuardian.cs (Arena, Radien, Green)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidWings/W1/Bosses/ValeGuardian.cs",
+   "abruf": "2026-12-15"
+  },
+  "Q5": {
+   "titel": "ArenaNet: A Raiding Retrospective",
+   "url": "https://www.guildwars2.com/en/news/a-raiding-retrospective/",
+   "datum": "2016-06-17",
+   "abruf": "2026-12-13"
+  },
+  "Q6": {
+   "titel": "GW2 Wingman: Patches und Eras",
+   "url": "https://gw2wingman.nevermindcreations.de/api/patches",
+   "abruf": "2026-12-12"
+  },
+  "Q7": {
+   "titel": "Guild Wars 2 Wiki: Spirit Vale (Vale Guardian)",
+   "url": "https://wiki.guildwars2.com/wiki/Spirit_Vale",
+   "abruf": "2026-12-13"
+  },
+  "L1": {
+   "titel": "Messung VG Normal: 10 eigene Logs je Abschnitt (Median)",
+   "log": "guide-messung/vale-guardian.json",
+   "modus": "normal",
+   "abruf": "2026-12-13"
+  },
+  "L2": {
+   "titel": "Messung Szenen: 10 Logs und 2 Replays",
+   "log": "guide-messung/vale-guardian-szenen.json",
+   "modus": "normal",
+   "abruf": "2026-12-20"
+  }
+ },
+ "begriffe": [
+  {
+   "wort": "Seeker",
+   "erklaerung": "Eine rote Kugel folgt langsam einem Spieler. Stoß sie weg oder halt sie fest. Zieh sie nie in die Gruppe."
+  },
+  {
+   "wort": "Split",
+   "erklaerung": "Bei 66 % und 33 % teilt sich der Boss in drei kleine Wächter. Die Gruppe legt sie einzeln um."
+  },
+  {
+   "wort": "Sektor",
+   "erklaerung": "Die Arena ist wie eine Torte in drei Stücke geteilt: Grün oben links, Blau oben rechts, Rot unten. Jedes Stück ist ein Sektor."
+  },
+  {
+   "wort": "Fuge",
+   "erklaerung": "Die Linie, an der zwei Sektoren aneinanderstoßen."
+  },
+  {
+   "wort": "Boon",
+   "erklaerung": "Verstärkung auf Spielern oder Gegnern. Der blaue Wächter schützt sich mit einem Boon. Manche Klassen können ihn entfernen."
+  },
+  {
+   "wort": "Zustandsschaden",
+   "erklaerung": "Schaden über Zeit, zum Beispiel Brennen oder Blutung. Dagegen hilft dem roten Wächter seine Rüstung nicht."
+  },
+  {
+   "wort": "Magic Storm",
+   "erklaerung": "Der Boss bleibt stehen und wirft Kugeln durch die Arena. Das endet, wenn seine Breakbar bricht oder der Sektor wechselt."
+  },
+  {
+   "wort": "blauen Kreis",
+   "erklaerung": "Unstable Magic Spike. Nach zwei Sekunden teleportiert der blaue Kreis dich an eine zufällige Stelle der Arena."
+  },
+  {
+   "wort": "grünen Kreis",
+   "erklaerung": "Im Voice heißt er Green, im Log Distributed Magic. Er zieht sich zusammen. Stehen am Ende zu wenige drin, verlieren alle 80 % Leben."
+  },
+  {
+   "wort": "Einstimmung",
+   "erklaerung": "Im Log heißt sie Pylon Attunement. Du bekommst die Farbe des Sektors, in dem du beim Split stehst. Die Wolke jedes Wächters schadet allen anderen Farben."
+  },
+  {
+   "wort": "Blauer Wächter",
+   "erklaerung": "Steht oben rechts an seiner Säule. Er schützt sich mit einem Boon, den du entfernen kannst."
+  },
+  {
+   "wort": "Grüner Wächter",
+   "erklaerung": "Steht oben links an seiner Säule. Der Grün-Zieher holt ihn zum blauen Wächter."
+  },
+  {
+   "wort": "Roter Wächter",
+   "erklaerung": "Steht unten an seiner Säule. Er nimmt fast nur Zustandsschaden."
+  },
+  {
+   "wort": "Grün-Zieher",
+   "erklaerung": "Holt im Split den grünen Wächter zum blauen."
+  },
+  {
+   "wort": "Rot-Team",
+   "erklaerung": "Zwei bis drei Spieler mit Zustandsschaden. Sie erledigen im Split den roten Wächter."
+  },
+  {
+   "wort": "Gruppe am Boss",
+   "erklaerung": "Die Spieler, die gemeinsam am Boss stehen und Schaden machen oder heilen."
+  },
+  {
+   "wort": "Green",
+   "erklaerung": "Der grüne Kreis zieht sich zusammen. Lauft beim Boss mindestens zu viert hinein, im Split mindestens zu dritt."
+  },
+  {
+   "wort": "Breakbar",
+   "erklaerung": "Leiste unter dem Lebensbalken. Leert ihr sie mit CC, ist der Gegner kurz wehrlos."
+  },
+  {
+   "wort": "CC",
+   "erklaerung": "Crowd Control: Fähigkeiten wie Betäuben, Wegstoßen oder Umwerfen. Sie leeren die Breakbar."
+  }
+ ],
+ "arena": {
+  "gelaende": {"art": "prozedural", "stil": "ruine", "umgebung": "moos"},
+  "rechteck": [
+   -6365,
+   -22213,
+   -3150,
+   -18999
+  ],
+  "drehung": 0,
+  "r": 1600,
+  "r_quelle": "Q4",
+  "legende": "Norden ist oben. Grün oben links, Blau oben rechts, Rot unten.",
+  "formen": [
+   {
+    "material": "stein",
+    "art": "kreis",
+    "mitte": "mitte",
+    "r": 1600,
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "kante",
+    "quelle": "Q4",
+    "rand_material": "barriere"
+   },
+   {
+    "art": "sektoren",
+    "mitte": "mitte",
+    "r": 1600,
+    "ebene": "zonen",
+    "quelle": "Q4",
+    "teile": [
+     {
+      "id": "gruen",
+      "name": "Sektor Grün",
+      "von": 90,
+      "bis": 210,
+      "farbe": "gruen"
+     },
+     {
+      "id": "rot",
+      "name": "Sektor Rot",
+      "von": 210,
+      "bis": 330,
+      "farbe": "rot"
+     },
+     {
+      "id": "blau",
+      "name": "Sektor Blau",
+      "von": 330,
+      "bis": 90,
+      "farbe": "blau"
+     }
+    ]
+   }
+  ],
+  "objekte": [
+   {
+    "art": "objekt",
+    "symbol": "pylon",
+    "ort": {
+     "winkel": 150,
+     "anteil": 1.07
+    },
+    "farbe": "gruen",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "symbol": "pylon",
+    "ort": {
+     "winkel": 270,
+     "anteil": 1.07
+    },
+    "farbe": "rot",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "symbol": "pylon",
+    "ort": {
+     "winkel": 30,
+     "anteil": 1.07
+    },
+    "farbe": "blau",
+    "rang": "neben"
+   },
+   {"art": "objekt", "symbol": "tafel", "ort": "mitte", "legende": "Plakette", "rang": "neben"},
+   {"art": "objekt", "symbol": "rune", "ort": "rune_gruen", "legende": "Rune", "rang": "neben"},
+   {"art": "objekt", "symbol": "rune", "ort": "rune_blau", "legende": "Rune", "rang": "neben"},
+   {"art": "objekt", "symbol": "rune", "ort": "rune_rot", "legende": "Rune", "rang": "neben"}
+  ],
+  "orte": {
+   "rune_rot": {"x": -4766, "y": -21516, "quelle": "L2", "messung": "normal/replays/seeker_start/rot"},
+   "rune_blau": {"x": -4003, "y": -20182, "quelle": "L2", "messung": "normal/replays/seeker_start/blau"},
+   "rune_gruen": {"x": -5546, "y": -20195, "quelle": "L2", "messung": "normal/replays/seeker_start/gruen"},
+   "mitte": {
+    "x": -4750,
+    "y": -20607,
+    "quelle": "Q4"
+   },
+   "boss_anfang": {
+    "x": -3604,
+    "y": -21324,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 66 %/boss/Vale Guardian"
+   },
+   "gruppe_anfang": {
+    "x": -3705,
+    "y": -21260,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 66 %/gruppe"
+   },
+   "tank_anfang": {
+    "x": -3542,
+    "y": -21364,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 66 %/rollen/tank"
+   },
+   "gruppe_split_1": {
+    "x": -4030,
+    "y": -20327,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Pause nach 66 %/gruppe"
+   },
+   "boss_mitte": {
+    "x": -3660,
+    "y": -21340,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 66 bis 33 %/boss/Vale Guardian"
+   },
+   "gruppe_mitte": {
+    "x": -3744,
+    "y": -21261,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 66 bis 33 %/gruppe"
+   },
+   "tank_mitte": {
+    "x": -3608,
+    "y": -21330,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 66 bis 33 %/rollen/tank"
+   },
+   "gruppe_split_2": {
+    "x": -3980,
+    "y": -20302,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Pause nach 33 %/gruppe"
+   },
+   "boss_ende": {
+    "winkel": 220,
+    "anteil": 0.45,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "seeker_blau": {
+    "x": -4003,
+    "y": -20182,
+    "quelle": "L2",
+    "messung": "normal/replays/seeker_start/blau"
+   },
+   "waechter_gruen": {
+    "x": -5881,
+    "y": -20014,
+    "quelle": "L2",
+    "messung": "normal/replays/waechter_start/gruen"
+   },
+   "waechter_blau": {
+    "x": -3642,
+    "y": -19974,
+    "quelle": "L2",
+    "messung": "normal/replays/waechter_start/blau"
+   },
+   "waechter_rot": {
+    "x": -4766,
+    "y": -21944,
+    "quelle": "L2",
+    "messung": "normal/replays/waechter_start/rot"
+   },
+   "seeker_rot": {
+    "x": -4766,
+    "y": -21516,
+    "quelle": "L2",
+    "messung": "normal/replays/seeker_start/rot"
+   },
+   "seeker_gruen": {
+    "x": -5546,
+    "y": -20195,
+    "quelle": "L2",
+    "messung": "normal/replays/seeker_start/gruen"
+   },
+   "green_rot": {
+    "x": -4780,
+    "y": -21640,
+    "quelle": "L2",
+    "messung": "normal/replays/green/beispiele/G1",
+    "beispiel": true
+   },
+   "split_vorher": {
+    "x": -3709,
+    "y": -21105,
+    "quelle": "L2",
+    "messung": "normal/gruppe/split_vorher"
+   },
+   "split_blau": {
+    "x": -3972,
+    "y": -20209,
+    "quelle": "L2",
+    "messung": "normal/gruppe/split_am_blauen_waechter"
+   },
+   "split_blau_rand": {
+    "x": -3972,
+    "y": -20369,
+    "quelle": "L2",
+    "messung": "normal/gruppe/split_am_blauen_waechter",
+    "beispiel": true
+   },
+   "split_green": {
+    "x": -3970,
+    "y": -20145,
+    "quelle": "L2",
+    "messung": "normal/replays/split_green/mitte"
+   },
+   "rot_team": {
+    "x": -4633,
+    "y": -21785,
+    "quelle": "L2",
+    "messung": "normal/gruppe/rot_team"
+   },
+   "zieher_warten": {
+    "x": -4700,
+    "y": -20050,
+    "quelle": "L2",
+    "messung": "normal/gruppe/zieher_beim_losgehen"
+   },
+   "gruen_waechter_12": {
+    "x": -5195,
+    "y": -20042,
+    "quelle": "L2",
+    "messung": "normal/gruppe/gruen_waechter/12_s"
+   },
+   "gruen_waechter_15": {
+    "x": -4517,
+    "y": -20106,
+    "quelle": "L2",
+    "messung": "normal/gruppe/gruen_waechter/15_s"
+   },
+   "gruen_waechter_18": {
+    "x": -4217,
+    "y": -20208,
+    "quelle": "L2",
+    "messung": "normal/gruppe/gruen_waechter/18_s"
+   },
+   "leuchten_gruen": {
+    "x": -3613,
+    "y": -21318,
+    "quelle": "L2",
+    "messung": "normal/phase2_orte/gruen"
+   },
+   "leuchten_blau": {
+    "x": -3795,
+    "y": -21438,
+    "quelle": "L2",
+    "messung": "normal/phase2_orte/blau"
+   },
+   "leuchten_rot": {
+    "x": -3556,
+    "y": -21139,
+    "quelle": "L2",
+    "messung": "normal/phase2_orte/rot"
+   },
+   "tp_ziel": {
+    "x": -4091,
+    "y": -20598,
+    "quelle": "L2",
+    "messung": "normal/zeiten/blau/teleport_beispiel/nach",
+    "beispiel": true
+   },
+   "du_am_boss": {
+    "x": -3832,
+    "y": -21181,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "blau_raus": {
+    "x": -3993,
+    "y": -21080,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "green_rot_rand": {
+    "x": -4717,
+    "y": -21609,
+    "quelle": "L2",
+    "messung": "normal/replays/green/beispiele/G1",
+    "beispiel": true
+   },
+   "rot_team_du": {
+    "x": -4643,
+    "y": -21685,
+    "quelle": "L2",
+    "messung": "normal/gruppe/rot_team",
+    "beispiel": true
+   },
+   "seeker_rot_weg": {
+    "x": -4314,
+    "y": -21354,
+    "quelle": "L2",
+    "messung": "normal/abgeleitet/seeker/seeker_rot_weg",
+    "beispiel": true
+   },
+   "seeker_rot_20": {
+    "x": -4133,
+    "y": -21289,
+    "quelle": "L2",
+    "messung": "normal/abgeleitet/seeker/seeker_rot_20",
+    "beispiel": true
+   },
+   "seeker_blau_weg": {
+    "x": -3922,
+    "y": -20655,
+    "quelle": "L2",
+    "messung": "normal/abgeleitet/seeker/seeker_blau_weg",
+    "beispiel": true
+   },
+   "seeker_blau_20": {
+    "x": -3890,
+    "y": -20845,
+    "quelle": "L2",
+    "messung": "normal/abgeleitet/seeker/seeker_blau_20",
+    "beispiel": true
+   },
+   "seeker_gruen_20": {
+    "x": -4690,
+    "y": -20688,
+    "quelle": "L2",
+    "messung": "normal/abgeleitet/seeker/seeker_gruen_20",
+    "beispiel": true
+   },
+   "seeker_rot_stoss": {
+    "x": -4032,
+    "y": -21252,
+    "quelle": "L2",
+    "messung": "normal/abgeleitet/seeker/seeker_rot_stoss",
+    "beispiel": true
+   },
+   "seeker_blau_stoss": {
+    "x": -3871,
+    "y": -20951,
+    "quelle": "L2",
+    "messung": "normal/abgeleitet/seeker/seeker_blau_stoss",
+    "beispiel": true
+   },
+   "seeker_gruen_stoss": {
+    "x": -4870,
+    "y": -20584,
+    "quelle": "L2",
+    "messung": "normal/abgeleitet/seeker/seeker_gruen_stoss",
+    "beispiel": true
+   }
+  }
+ },
+ "rollen": [
+  {
+   "id": "dps",
+   "name": "DPS",
+   "kurz": "Mach Schaden."
+  },
+  {
+   "id": "tank",
+   "name": "Tank",
+   "kurz": "Halt den Boss fest."
+  },
+  {
+   "id": "heiler",
+   "name": "Heiler",
+   "kurz": "Halt die Gruppe am Leben."
+  },
+  {
+   "id": "gruen",
+   "name": "Green-Team",
+   "kurz": "Geh in jeden Green.",
+   "aufgabe": "green_team",
+   "ueber": "dps"
+  },
+  {
+   "id": "rot",
+   "name": "Rot-Team",
+   "kurz": "Geh im Split zum roten Wächter.",
+   "ueber": "dps"
+  },
+  {
+   "id": "zieher",
+   "name": "Grün-Zieher",
+   "kurz": "Hol den grünen Wächter zu Blau.",
+   "ueber": "dps"
+  }
+ ],
+ "modi": {
+  "normal": {
+   "enrage_s": 480,
+   "quelle": "Q7"
+  }
+ },
+ "sonderaufgaben": "Leg vor dem Pull fest: Green-Team (4 Spieler, gern Fernkampf), Rot-Team (2 bis 3 mit Zustandsschaden), Grün-Zieher, Boon-Entferner für Blau.",
+ "schritte": [
+  {
+   "id": "anfang",
+   "titel": "Anfang: Kreise und Seeker",
+   "hp": "100 bis 66 %",
+   "hp_bereich": [
+    100,
+    66
+   ],
+   "ei_phasen": [
+    "Phase 1"
+   ],
+   "mechaniken": [
+    "Seeker",
+    "Boss TP",
+    "Green",
+    "Green Cast R"
+   ],
+   "was": "Der Tank hält den Boss unten rechts: Greens alle 15 s, blaue Kreise alle 8 s.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh am Boss auf der Seite zur Mitte. Stoß Seeker weg und zieh sie nie in die Gruppe. Geh sofort aus den blauen Kreisen.",
+     "kurz": "Steh am Boss zur Mitte hin, stoß Seeker weg, geh aus blauen Kreisen.",
+     "objekte": [
+      {
+       "art": "kugel",
+       "mechanik": "Seeker",
+       "ort": "seeker_blau",
+       "nach": {
+        "winkel": 345,
+        "anteil": 0.7
+       },
+       "text": "Seeker: wegschieben",
+       "seite": "links"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Boss TP",
+       "fuellung": "laedt",
+       "ort": {
+        "winkel": 316,
+        "anteil": 0.62
+       },
+       "text": "Blauer Kreis: raus"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_anfang",
+       "text": "Gruppe",
+       "begriff": "Gruppe am Boss",
+       "seite": "links"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_anfang"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 322,
+        "anteil": 0.7
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Stell dich unten rechts ganz an den Rand, genau auf die Fuge zwischen Rot und Blau. Dreh den Vale Guardian zu dir, sein Rücken zeigt zur Gruppe.",
+     "kurz": "Stell dich unten rechts auf die Fuge Rot/Blau, dreh den Boss von der Gruppe weg.",
+     "objekte": [
+      {
+       "art": "kugel",
+       "mechanik": "Seeker",
+       "ort": "seeker_blau",
+       "nach": {
+        "winkel": 345,
+        "anteil": 0.7
+       },
+       "text": "Seeker: wegschieben",
+       "seite": "links"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_anfang",
+       "text": "Gruppe",
+       "begriff": "Gruppe am Boss"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_anfang"
+      },
+      {
+       "art": "du",
+       "ort": "tank_anfang"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Steh in der Gruppe und heil nach blauen Kreisen und Seekern. Platzt ein Green, verlieren alle viel Leben. Heil sofort alle hoch.",
+     "kurz": "Heil die Gruppe, nach einem geplatzten Green sofort alle hoch.",
+     "objekte": [
+      {
+       "art": "gruppe",
+       "ort": "gruppe_anfang",
+       "text": "Gruppe",
+       "begriff": "Gruppe am Boss"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_anfang"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 334,
+        "anteil": 0.7
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "gruen": {
+     "satz": "Lauf mit drei anderen in jeden Green, bevor er sich schließt. Zu viert trifft er kaum, mit weniger verlieren alle 80 % Leben.",
+     "kurz": "Lauf zu viert in jeden Green, bevor er zugeht.",
+     "objekte": [
+      {
+       "art": "kreis",
+       "mechanik": "Green",
+       "ort": {
+        "winkel": 276,
+        "anteil": 0.56
+       },
+       "text": "Green",
+       "boden": "teilen"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_anfang",
+       "text": "Gruppe",
+       "begriff": "Gruppe am Boss"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_anfang"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 276,
+        "anteil": 0.6
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "rot": {
+     "satz": "Mach Schaden wie alle DPS am Boss. Im Split bei 66 % gehst du nach unten zum roten Wächter. Halt dafür deinen Zustandsschaden bereit.",
+     "kurz": "Mach Schaden wie DPS, lauf im Split mit Zustandsschaden zu Rot."
+    },
+    "zieher": {
+     "satz": "Mach Schaden wie alle DPS am Boss. Im Split bei 66 % holst du den grünen Wächter zu Blau.",
+     "kurz": "Mach Schaden wie DPS, hol im Split den grünen Wächter zu Blau."
+    }
+   },
+   "alles": {
+    "satz": "Die Gruppe steht am Boss auf der Seite zur Mitte. Das Green-Team läuft in den schrumpfenden Green.",
+    "gefahr": [],
+    "objekte": [
+     {
+      "art": "kugel",
+      "mechanik": "Seeker",
+      "ort": "seeker_blau",
+      "nach": {
+       "winkel": 345,
+       "anteil": 0.7
+      },
+      "text": "Seeker: wegschieben",
+      "seite": "links"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "Boss TP",
+      "fuellung": "laedt",
+      "ort": {
+       "winkel": 316,
+       "anteil": 0.62
+      },
+      "text": "Blauer Kreis: raus"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_anfang",
+      "text": "Gruppe und Heiler",
+      "begriff": "Gruppe am Boss",
+      "seite": "links"
+     },
+     {
+      "art": "boss",
+      "ort": "boss_anfang"
+     },
+     {
+      "art": "spieler",
+      "ort": {
+       "winkel": 322,
+       "anteil": 0.7
+      },
+      "text": "DPS",
+      "beispiel": true
+     },
+     {
+      "art": "spieler",
+      "ort": "tank_anfang",
+      "text": "Tank"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "Green",
+      "ort": {
+       "winkel": 276,
+       "anteil": 0.56
+      },
+      "text": "Green",
+      "boden": "teilen"
+     },
+     {
+      "art": "spieler",
+      "ort": {
+       "winkel": 276,
+       "anteil": 0.6
+      },
+      "text": "Green-Team",
+      "beispiel": true,
+      "seite": "links"
+     }
+    ]
+   }
+  },
+  {
+   "id": "split_1",
+   "titel": "Erster Split: drei Wächter",
+   "hp": "bei 66 %",
+   "hp_bereich": [
+    66,
+    66
+   ],
+   "ei_phasen": [
+    "Split 1"
+   ],
+   "mechaniken": [
+    "Split TP",
+    "Orbs",
+    "Invuln Strip",
+    "Attune R",
+    "Attune B",
+    "Attune G",
+    "Green",
+    "gruen_split"
+   ],
+   "was": "Der Boss teilt sich in drei Wächter an den Säulen: jeder schadet mit seiner Wolke den anderen Farben.",
+   "szenen": {
+    "dps": {
+     "satz": "Lauf sofort nach Blau (oben rechts), bevor die Wächter erscheinen. Kannst du Boons entfernen, nimm dem blauen Wächter den Schutz. Brich bei 1 % seine Breakbar.",
+     "kurz": "Lauf nach Blau, nimm den Schutz, brich bei 1 % die Breakbar.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "waechter_gruen",
+       "text": "Grün kommt zu Blau",
+       "farbe": "gruen",
+       "silhouette": "humanoid",
+       "nach": {
+        "winkel": 52,
+        "anteil": 0.66
+       },
+       "verhalten": {
+        "art": "bewegt",
+        "beleg": "Die Gruppe zieht den grünen Wächter zu Blau.",
+        "quelle": "Q3"
+       }
+      },
+      {
+       "art": "add",
+       "ort": "waechter_blau",
+       "text": "Blauer Wächter",
+       "farbe": "blau",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "add",
+       "ort": "waechter_rot",
+       "text": "Roter Wächter",
+       "farbe": "rot",
+       "silhouette": "humanoid",
+       "rang": "neben"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_split_1",
+       "text": "Gruppe: Blau",
+       "begriff": "Gruppe am Boss"
+      },
+      {
+       "art": "pfeil",
+       "von": {
+        "winkel": 290,
+        "anteil": 0.72
+       },
+       "nach": {
+        "winkel": 335,
+        "anteil": 0.5
+       },
+       "text": "Zuerst zu Blau"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 345,
+        "anteil": 0.42
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Lauf mit nach Blau und hilf am blauen Wächter. Sind alle drei tot, lauf sofort zurück an die Kante unten rechts. Dort kommt der Boss zu dir.",
+     "kurz": "Hilf bei Blau, lauf danach sofort an die Kante unten rechts.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "waechter_gruen",
+       "text": "Grüner Wächter",
+       "farbe": "gruen",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "add",
+       "ort": "waechter_blau",
+       "text": "Blauer Wächter",
+       "farbe": "blau",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "add",
+       "ort": "waechter_rot",
+       "text": "Roter Wächter",
+       "farbe": "rot",
+       "silhouette": "humanoid",
+       "rang": "neben"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_split_1",
+       "text": "Gruppe: Blau",
+       "begriff": "Gruppe am Boss"
+      },
+      {
+       "art": "ziel",
+       "ort": {
+        "winkel": 328,
+        "anteil": 0.89
+       },
+       "text": "Zurück zur Kante",
+       "beispiel": true
+      },
+      {
+       "art": "pfeil",
+       "von": {
+        "winkel": 347,
+        "anteil": 0.5
+       },
+       "nach": {
+        "winkel": 331,
+        "anteil": 0.82
+       }
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 348,
+        "anteil": 0.46
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Lauf mit nach Blau und heil die Gruppe. Kommt der grüne Wächter dazu, trifft seine Wolke die Gruppe. Heil dann mehr.",
+     "kurz": "Heil bei Blau, heil mehr, sobald der grüne Wächter kommt.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "waechter_gruen",
+       "text": "Grüner Wächter",
+       "farbe": "gruen",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "add",
+       "ort": "waechter_blau",
+       "text": "Blauer Wächter",
+       "farbe": "blau",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "add",
+       "ort": "waechter_rot",
+       "text": "Roter Wächter",
+       "farbe": "rot",
+       "silhouette": "humanoid",
+       "rang": "neben"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_split_1",
+       "text": "Gruppe: Blau",
+       "begriff": "Gruppe am Boss"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 10,
+        "anteil": 0.3
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "gruen": {
+     "satz": "Läuft noch ein Green des Bosses, stell dich erst hinein. Lauf dann nach Blau. Am blauen Wächter reichen drei Spieler im Green.",
+     "kurz": "Füll erst den laufenden Green, stell dich dann bei Blau zu dritt in den nächsten.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "waechter_gruen",
+       "text": "Grüner Wächter",
+       "farbe": "gruen",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "add",
+       "ort": "waechter_blau",
+       "text": "Blauer Wächter",
+       "farbe": "blau",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "add",
+       "ort": "waechter_rot",
+       "text": "Roter Wächter",
+       "farbe": "rot",
+       "silhouette": "humanoid",
+       "rang": "neben"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_split_1",
+       "text": "Gruppe: Blau",
+       "begriff": "Gruppe am Boss"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "gruen_split",
+       "ort": {
+        "winkel": 62,
+        "anteil": 0.24
+       },
+       "text": "Green",
+       "r": 180,
+       "boden": "teilen"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 62,
+        "anteil": 0.28
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "rot": {
+     "satz": "Lauf sofort nach unten zu Rot, bevor die Wächter erscheinen. Mach dort nur Zustandsschaden, Kraftschaden prallt fast ab. Brich bei 1 % seine Breakbar.",
+     "kurz": "Lauf zu Rot, mach nur Zustandsschaden, brich bei 1 % die Breakbar.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "waechter_gruen",
+       "text": "Grüner Wächter",
+       "farbe": "gruen",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "add",
+       "ort": "waechter_blau",
+       "text": "Blauer Wächter",
+       "farbe": "blau",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "add",
+       "ort": "waechter_rot",
+       "text": "Roter Wächter",
+       "farbe": "rot",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_split_1",
+       "text": "Gruppe: Blau",
+       "begriff": "Gruppe am Boss"
+      },
+      {
+       "art": "pfeil",
+       "von": {
+        "winkel": 320,
+        "anteil": 0.65
+       },
+       "nach": {
+        "winkel": 282,
+        "anteil": 0.45
+       }
+      },
+      {
+       "art": "spieler",
+       "ort": {
+        "winkel": 262,
+        "anteil": 0.42
+       },
+       "beispiel": true
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 282,
+        "anteil": 0.42
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "zieher": {
+     "satz": "Lauf nach oben links zum grünen Wächter, triff ihn aus der Ferne. Lauf zurück nach Blau, er folgt dir. Halt ihn neben dem blauen Wächter.",
+     "kurz": "Triff den grünen Wächter, lauf nach Blau, halt ihn neben dem blauen.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "waechter_gruen",
+       "text": "Grüner Wächter",
+       "farbe": "gruen",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "add",
+       "ort": "waechter_blau",
+       "text": "Blauer Wächter",
+       "farbe": "blau",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "add",
+       "ort": "waechter_rot",
+       "text": "Roter Wächter",
+       "farbe": "rot",
+       "silhouette": "humanoid",
+       "rang": "neben"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_split_1",
+       "text": "Gruppe: Blau",
+       "begriff": "Gruppe am Boss"
+      },
+      {
+       "art": "pfeil",
+       "von": {
+        "winkel": 128,
+        "anteil": 0.48
+       },
+       "nach": {
+        "winkel": 82,
+        "anteil": 0.62
+       }
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 135,
+        "anteil": 0.4
+       },
+       "beispiel": true
+      }
+     ]
+    }
+   },
+   "alles": {
+    "satz": "Gruppe und Heiler stehen bei Blau, das Rot-Team bei Rot. Der Grün-Zieher holt den grünen Wächter. Danach läuft der Tank zurück an die Kante.",
+    "objekte": [
+     {
+      "art": "add",
+      "ort": "waechter_gruen",
+      "text": "Grün kommt zu Blau",
+      "farbe": "gruen",
+      "silhouette": "humanoid",
+      "nach": {
+       "winkel": 52,
+       "anteil": 0.66
+      },
+      "verhalten": {
+       "art": "bewegt",
+       "beleg": "Die Gruppe zieht den grünen Wächter zu Blau.",
+       "quelle": "Q3"
+      }
+     },
+     {
+      "art": "add",
+      "ort": "waechter_blau",
+      "text": "Blauer Wächter",
+      "farbe": "blau",
+      "silhouette": "humanoid"
+     },
+     {
+      "art": "add",
+      "ort": "waechter_rot",
+      "text": "Roter Wächter",
+      "farbe": "rot",
+      "silhouette": "humanoid"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_split_1",
+      "text": "Gruppe und Heiler: Blau",
+      "begriff": "Gruppe am Boss"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "gruen_split",
+      "ort": {
+       "winkel": 45,
+       "anteil": 0.22
+      },
+      "text": "Green",
+      "boden": "teilen",
+      "r": 180
+     },
+     {
+      "art": "spieler",
+      "ort": {
+       "winkel": 282,
+       "anteil": 0.42
+      },
+      "text": "Rot-Team",
+      "beispiel": true
+     },
+     {
+      "art": "spieler",
+      "ort": {
+       "winkel": 172,
+       "anteil": 0.4
+      },
+      "text": "Grün-Zieher",
+      "beispiel": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "mitte",
+   "titel": "Mitte: ein Sektor leuchtet",
+   "hp": "66 bis 33 %",
+   "hp_bereich": [
+    66,
+    33
+   ],
+   "ei_phasen": [
+    "Phase 2"
+   ],
+   "mechaniken": [
+    "Floor R",
+    "Floor B",
+    "Floor G",
+    "Seeker",
+    "Boss TP",
+    "Green",
+    "CC.VG",
+    "CC.VG Fail"
+   ],
+   "was": "Ein leuchtender Sektor macht Schaden und wandert alle 20 s im Uhrzeigersinn weiter.",
+   "szenen": {
+    "dps": {
+     "satz": "Bleib am Boss. Leuchtet der Boden unter dir, geh mit dem Tank über die Fuge ins Dunkle. Zeigt der Boss eine Breakbar, brich sie sofort mit Betäuben und Wegstoßen.",
+     "kurz": "Bleib am Boss, geh bei Leuchten über die Fuge, brich die Breakbar sofort.",
+     "gefahr": [
+      "blau"
+     ],
+     "objekte": [
+      {
+       "art": "kugel",
+       "mechanik": "Seeker",
+       "ort": "waechter_rot",
+       "nach": {
+        "winkel": 300,
+        "anteil": 0.7
+       },
+       "text": "Seeker",
+       "seite": "links"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_mitte",
+       "text": "Gruppe",
+       "begriff": "Gruppe am Boss",
+       "seite": "links"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_mitte"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 320,
+        "anteil": 0.7
+       },
+       "beispiel": true
+      },
+      {
+       "art": "beschriftung",
+       "ort": {
+        "winkel": 235,
+        "anteil": 1.08
+       },
+       "text": "Leuchten wandert alle 20 s"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Bleib unten rechts auf der Fuge Rot/Blau. Leuchtet eine Seite, stell dich auf die andere. Wechsle lieber zu früh.",
+     "kurz": "Bleib auf der Fuge Rot/Blau, stell dich immer auf die dunkle Seite.",
+     "gefahr": [
+      "blau"
+     ],
+     "objekte": [
+      {
+       "art": "gruppe",
+       "ort": "gruppe_mitte",
+       "text": "Gruppe",
+       "begriff": "Gruppe am Boss"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_mitte"
+      },
+      {
+       "art": "du",
+       "ort": "tank_mitte"
+      },
+      {
+       "art": "beschriftung",
+       "ort": {
+        "winkel": 345,
+        "anteil": 0.97
+       },
+       "text": "leuchtet Rot: hierher"
+      },
+      {
+       "art": "beschriftung",
+       "ort": {
+        "winkel": 235,
+        "anteil": 1.08
+       },
+       "text": "Leuchten wandert alle 20 s"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib bei der Gruppe. Heil sofort, wen ein blauer Kreis auf den leuchtenden Boden teleportiert.",
+     "kurz": "Heil sofort jeden, den ein blauer Kreis teleportiert.",
+     "gefahr": [
+      "blau"
+     ],
+     "objekte": [
+      {
+       "art": "gruppe",
+       "ort": "gruppe_mitte",
+       "text": "Gruppe",
+       "begriff": "Gruppe am Boss"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_mitte"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 310,
+        "anteil": 0.68
+       },
+       "beispiel": true
+      },
+      {
+       "art": "beschriftung",
+       "ort": {
+        "winkel": 235,
+        "anteil": 1.08
+       },
+       "text": "Leuchten wandert alle 20 s"
+      }
+     ]
+    },
+    "gruen": {
+     "satz": "Lauf zu viert in jeden Green, auch wenn sein Sektor leuchtet. Lauf danach sofort zurück. Während der Breakbar kommen keine neuen.",
+     "kurz": "Lauf zu viert in jeden Green, auch wenn es dort leuchtet.",
+     "gefahr": [
+      "blau"
+     ],
+     "objekte": [
+      {
+       "art": "kreis",
+       "mechanik": "Green",
+       "ort": {
+        "winkel": 232,
+        "anteil": 0.6
+       },
+       "text": "Green",
+       "boden": "teilen"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_mitte",
+       "text": "Gruppe",
+       "begriff": "Gruppe am Boss"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_mitte"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 232,
+        "anteil": 0.64
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "rot": {
+     "satz": "Mach Schaden wie alle DPS. Im Split bei 33 % gehst du wieder nach unten zum roten Wächter.",
+     "kurz": "Mach Schaden wie DPS, lauf bei 33 % wieder zu Rot."
+    },
+    "zieher": {
+     "satz": "Mach Schaden wie alle DPS. Im Split bei 33 % holst du wieder den grünen Wächter zu Blau.",
+     "kurz": "Mach Schaden wie DPS, hol bei 33 % wieder den grünen Wächter."
+    }
+   },
+   "alles": {
+    "satz": "Die Gruppe steht am Boss auf der Seite zur Mitte. Das Green-Team läuft in den schrumpfenden Green.",
+    "gefahr": [
+     "blau"
+    ],
+    "objekte": [
+     {
+      "art": "kugel",
+      "mechanik": "Seeker",
+      "ort": "waechter_rot",
+      "nach": {
+       "winkel": 300,
+       "anteil": 0.7
+      },
+      "text": "Seeker",
+      "seite": "links"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_mitte",
+      "text": "Gruppe und Heiler",
+      "begriff": "Gruppe am Boss",
+      "seite": "links"
+     },
+     {
+      "art": "boss",
+      "ort": "boss_mitte"
+     },
+     {
+      "art": "spieler",
+      "ort": {
+       "winkel": 320,
+       "anteil": 0.7
+      },
+      "text": "DPS",
+      "beispiel": true
+     },
+     {
+      "art": "spieler",
+      "ort": "tank_mitte",
+      "text": "Tank"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "Green",
+      "ort": {
+       "winkel": 232,
+       "anteil": 0.6
+      },
+      "text": "Green",
+      "boden": "teilen"
+     },
+     {
+      "art": "spieler",
+      "ort": {
+       "winkel": 232,
+       "anteil": 0.64
+      },
+      "text": "Green-Team",
+      "beispiel": true,
+      "seite": "links"
+     }
+    ]
+   }
+  },
+  {
+   "id": "split_2",
+   "titel": "Zweiter Split: drei Wächter",
+   "hp": "bei 33 %",
+   "hp_bereich": [
+    33,
+    33
+   ],
+   "ei_phasen": [
+    "Split 2"
+   ],
+   "mechaniken": [
+    "Split TP",
+    "Orbs",
+    "Invuln Strip",
+    "Attune R",
+    "Attune B",
+    "Attune G",
+    "Green",
+    "gruen_split"
+   ],
+   "was": "Der Boss teilt sich in drei Wächter an den Säulen: jeder schadet mit seiner Wolke den anderen Farben.",
+   "szenen": {
+    "dps": {
+     "satz": "Lauf sofort nach Blau (oben rechts), bevor die Wächter erscheinen. Kannst du Boons entfernen, nimm dem blauen Wächter den Schutz. Brich bei 1 % seine Breakbar.",
+     "kurz": "Lauf nach Blau, nimm den Schutz, brich bei 1 % die Breakbar.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "waechter_gruen",
+       "text": "Grün kommt zu Blau",
+       "farbe": "gruen",
+       "silhouette": "humanoid",
+       "nach": {
+        "winkel": 52,
+        "anteil": 0.66
+       },
+       "verhalten": {
+        "art": "bewegt",
+        "beleg": "Die Gruppe zieht den grünen Wächter zu Blau.",
+        "quelle": "Q3"
+       }
+      },
+      {
+       "art": "add",
+       "ort": "waechter_blau",
+       "text": "Blauer Wächter",
+       "farbe": "blau",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "add",
+       "ort": "waechter_rot",
+       "text": "Roter Wächter",
+       "farbe": "rot",
+       "silhouette": "humanoid",
+       "rang": "neben"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_split_2",
+       "text": "Gruppe: Blau",
+       "begriff": "Gruppe am Boss"
+      },
+      {
+       "art": "pfeil",
+       "von": {
+        "winkel": 290,
+        "anteil": 0.72
+       },
+       "nach": {
+        "winkel": 335,
+        "anteil": 0.5
+       },
+       "text": "Zuerst zu Blau"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 345,
+        "anteil": 0.42
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Lauf mit nach Blau und hilf am blauen Wächter. Sind alle drei tot, lauf sofort zurück an die Kante unten rechts. Dort kommt der Boss zu dir.",
+     "kurz": "Hilf bei Blau, lauf danach sofort an die Kante unten rechts.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "waechter_gruen",
+       "text": "Grüner Wächter",
+       "farbe": "gruen",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "add",
+       "ort": "waechter_blau",
+       "text": "Blauer Wächter",
+       "farbe": "blau",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "add",
+       "ort": "waechter_rot",
+       "text": "Roter Wächter",
+       "farbe": "rot",
+       "silhouette": "humanoid",
+       "rang": "neben"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_split_2",
+       "text": "Gruppe: Blau",
+       "begriff": "Gruppe am Boss"
+      },
+      {
+       "art": "ziel",
+       "ort": {
+        "winkel": 328,
+        "anteil": 0.89
+       },
+       "text": "Zurück zur Kante",
+       "beispiel": true
+      },
+      {
+       "art": "pfeil",
+       "von": {
+        "winkel": 347,
+        "anteil": 0.5
+       },
+       "nach": {
+        "winkel": 331,
+        "anteil": 0.82
+       }
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 348,
+        "anteil": 0.46
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Lauf mit nach Blau und heil die Gruppe. Kommt der grüne Wächter dazu, trifft seine Wolke die Gruppe. Heil dann mehr.",
+     "kurz": "Heil bei Blau, heil mehr, sobald der grüne Wächter kommt.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "waechter_gruen",
+       "text": "Grüner Wächter",
+       "farbe": "gruen",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "add",
+       "ort": "waechter_blau",
+       "text": "Blauer Wächter",
+       "farbe": "blau",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "add",
+       "ort": "waechter_rot",
+       "text": "Roter Wächter",
+       "farbe": "rot",
+       "silhouette": "humanoid",
+       "rang": "neben"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_split_2",
+       "text": "Gruppe: Blau",
+       "begriff": "Gruppe am Boss"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 10,
+        "anteil": 0.3
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "gruen": {
+     "satz": "Läuft noch ein Green des Bosses, stell dich erst hinein. Lauf dann nach Blau. Am blauen Wächter reichen drei Spieler im Green.",
+     "kurz": "Füll erst den laufenden Green, stell dich dann bei Blau zu dritt in den nächsten.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "waechter_gruen",
+       "text": "Grüner Wächter",
+       "farbe": "gruen",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "add",
+       "ort": "waechter_blau",
+       "text": "Blauer Wächter",
+       "farbe": "blau",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "add",
+       "ort": "waechter_rot",
+       "text": "Roter Wächter",
+       "farbe": "rot",
+       "silhouette": "humanoid",
+       "rang": "neben"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_split_2",
+       "text": "Gruppe: Blau",
+       "begriff": "Gruppe am Boss"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "gruen_split",
+       "ort": {
+        "winkel": 62,
+        "anteil": 0.24
+       },
+       "text": "Green",
+       "r": 180,
+       "boden": "teilen"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 62,
+        "anteil": 0.28
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "rot": {
+     "satz": "Lauf sofort nach unten zu Rot, bevor die Wächter erscheinen. Mach dort nur Zustandsschaden, Kraftschaden prallt fast ab. Brich bei 1 % seine Breakbar.",
+     "kurz": "Lauf zu Rot, mach nur Zustandsschaden, brich bei 1 % die Breakbar.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "waechter_gruen",
+       "text": "Grüner Wächter",
+       "farbe": "gruen",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "add",
+       "ort": "waechter_blau",
+       "text": "Blauer Wächter",
+       "farbe": "blau",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "add",
+       "ort": "waechter_rot",
+       "text": "Roter Wächter",
+       "farbe": "rot",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_split_2",
+       "text": "Gruppe: Blau",
+       "begriff": "Gruppe am Boss"
+      },
+      {
+       "art": "pfeil",
+       "von": {
+        "winkel": 320,
+        "anteil": 0.65
+       },
+       "nach": {
+        "winkel": 282,
+        "anteil": 0.45
+       }
+      },
+      {
+       "art": "spieler",
+       "ort": {
+        "winkel": 262,
+        "anteil": 0.42
+       },
+       "beispiel": true
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 282,
+        "anteil": 0.42
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "zieher": {
+     "satz": "Lauf nach oben links zum grünen Wächter, triff ihn aus der Ferne. Lauf zurück nach Blau, er folgt dir. Halt ihn neben dem blauen Wächter.",
+     "kurz": "Triff den grünen Wächter, lauf nach Blau, halt ihn neben dem blauen.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "waechter_gruen",
+       "text": "Grüner Wächter",
+       "farbe": "gruen",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "add",
+       "ort": "waechter_blau",
+       "text": "Blauer Wächter",
+       "farbe": "blau",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "add",
+       "ort": "waechter_rot",
+       "text": "Roter Wächter",
+       "farbe": "rot",
+       "silhouette": "humanoid",
+       "rang": "neben"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_split_2",
+       "text": "Gruppe: Blau",
+       "begriff": "Gruppe am Boss"
+      },
+      {
+       "art": "pfeil",
+       "von": {
+        "winkel": 128,
+        "anteil": 0.48
+       },
+       "nach": {
+        "winkel": 82,
+        "anteil": 0.62
+       }
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 135,
+        "anteil": 0.4
+       },
+       "beispiel": true
+      }
+     ]
+    }
+   },
+   "alles": {
+    "satz": "Gruppe und Heiler stehen bei Blau, das Rot-Team bei Rot. Der Grün-Zieher holt den grünen Wächter. Danach läuft der Tank zurück an die Kante.",
+    "objekte": [
+     {
+      "art": "add",
+      "ort": "waechter_gruen",
+      "text": "Grün kommt zu Blau",
+      "farbe": "gruen",
+      "silhouette": "humanoid",
+      "nach": {
+       "winkel": 52,
+       "anteil": 0.66
+      },
+      "verhalten": {
+       "art": "bewegt",
+       "beleg": "Die Gruppe zieht den grünen Wächter zu Blau.",
+       "quelle": "Q3"
+      }
+     },
+     {
+      "art": "add",
+      "ort": "waechter_blau",
+      "text": "Blauer Wächter",
+      "farbe": "blau",
+      "silhouette": "humanoid"
+     },
+     {
+      "art": "add",
+      "ort": "waechter_rot",
+      "text": "Roter Wächter",
+      "farbe": "rot",
+      "silhouette": "humanoid"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_split_2",
+      "text": "Gruppe und Heiler: Blau",
+      "begriff": "Gruppe am Boss"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "gruen_split",
+      "ort": {
+       "winkel": 45,
+       "anteil": 0.22
+      },
+      "text": "Green",
+      "boden": "teilen",
+      "r": 180
+     },
+     {
+      "art": "spieler",
+      "ort": {
+       "winkel": 282,
+       "anteil": 0.42
+      },
+      "text": "Rot-Team",
+      "beispiel": true
+     },
+     {
+      "art": "spieler",
+      "ort": {
+       "winkel": 172,
+       "anteil": 0.4
+      },
+      "text": "Grün-Zieher",
+      "beispiel": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "ende",
+   "titel": "Ende: zwei Sektoren leuchten",
+   "hp": "33 bis 0 %",
+   "hp_bereich": [
+    33,
+    0
+   ],
+   "ei_phasen": [
+    "Phase 3"
+   ],
+   "mechaniken": [
+    "Floor R",
+    "Floor B",
+    "Floor G",
+    "Seeker",
+    "Boss TP",
+    "Green",
+    "CC.VG",
+    "CC.VG Fail"
+   ],
+   "was": "Geh mit dem Tank weiter, sobald der nächste Sektor dunkel wird.",
+   "szenen": {
+    "dps": {
+     "satz": "Bleib mit dem Tank im dunklen Sektor. Wird der nächste dunkel, geh sofort mit, im Uhrzeigersinn. Achte auf den vierten Seeker aus der Mitte.",
+     "kurz": "Bleib im dunklen Sektor, geh beim Wechsel sofort mit.",
+     "gefahr": [
+      "gruen",
+      "blau"
+     ],
+     "objekte": [
+      {
+       "art": "kugel",
+       "mechanik": "Seeker",
+       "ort": {
+        "winkel": 60,
+        "anteil": 0.05
+       },
+       "nach": {
+        "winkel": 240,
+        "anteil": 0.3
+       },
+       "text": "Seeker aus der Mitte",
+       "seite": "links"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_ende"
+      },
+      {
+       "art": "gruppe",
+       "ort": {
+        "winkel": 232,
+        "anteil": 0.4
+       },
+       "text": "Gruppe",
+       "beispiel": true,
+       "begriff": "Gruppe am Boss"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 240,
+        "anteil": 0.5
+       },
+       "beispiel": true
+      },
+      {
+       "art": "beschriftung",
+       "ort": {
+        "winkel": 235,
+        "anteil": 1.08
+       },
+       "text": "Mit dem Dunkel mitgehen"
+      },
+      {
+       "art": "bogen",
+       "von": 250,
+       "nach": 185,
+       "anteil": 0.86,
+       "text": "sicher: dann Grün, Blau"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Zieh den Boss im dunklen Rot an die Fuge zu Grün, nah an der Mitte. Wird Grün dunkel, zieh ihn sofort hinüber. Geh danach im Uhrzeigersinn weiter nach Blau.",
+     "kurz": "Zieh den Boss in Rot an die Fuge zu Grün, geh mit dem Dunklen weiter.",
+     "gefahr": [
+      "gruen",
+      "blau"
+     ],
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_ende"
+      },
+      {
+       "art": "gruppe",
+       "ort": {
+        "winkel": 232,
+        "anteil": 0.4
+       },
+       "text": "Gruppe",
+       "beispiel": true,
+       "begriff": "Gruppe am Boss"
+      },
+      {
+       "art": "ziel",
+       "ort": {
+        "winkel": 178,
+        "anteil": 0.42
+       },
+       "text": "wird Grün dunkel: hierher",
+       "beispiel": true
+      },
+      {
+       "art": "pfeil",
+       "von": {
+        "winkel": 212,
+        "anteil": 0.5
+       },
+       "nach": {
+        "winkel": 182,
+        "anteil": 0.43
+       },
+       "text": "erst wenn Grün dunkel"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 214,
+        "anteil": 0.52
+       },
+       "beispiel": true
+      },
+      {
+       "art": "beschriftung",
+       "ort": {
+        "winkel": 235,
+        "anteil": 1.08
+       },
+       "text": "Mit dem Dunkel mitgehen"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib bei der Gruppe im dunklen Sektor, geh beim Wechsel sofort mit. Blaue Kreise treffen jetzt alle. Heil nach jeder Welle.",
+     "kurz": "Bleib mit der Gruppe im dunklen Sektor, heil nach jeder blauen Welle.",
+     "gefahr": [
+      "gruen",
+      "blau"
+     ],
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_ende"
+      },
+      {
+       "art": "gruppe",
+       "ort": {
+        "winkel": 232,
+        "anteil": 0.4
+       },
+       "text": "Gruppe",
+       "beispiel": true,
+       "begriff": "Gruppe am Boss"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 250,
+        "anteil": 0.45
+       },
+       "beispiel": true
+      },
+      {
+       "art": "beschriftung",
+       "ort": {
+        "winkel": 235,
+        "anteil": 1.08
+       },
+       "text": "Mit dem Dunkel mitgehen"
+      },
+      {
+       "art": "bogen",
+       "von": 250,
+       "nach": 185,
+       "anteil": 0.86,
+       "text": "sicher: dann Grün, Blau"
+      }
+     ]
+    },
+    "gruen": {
+     "satz": "Lauf weiter zu viert in jeden Green. Er erscheint im Sektor des Bosses. Zieht der Tank weiter, kommt der nächste im neuen Sektor.",
+     "kurz": "Lauf zu viert in jeden Green, er folgt dem Boss.",
+     "gefahr": [
+      "gruen",
+      "blau"
+     ],
+     "objekte": [
+      {
+       "art": "kreis",
+       "mechanik": "Green",
+       "ort": {
+        "winkel": 262,
+        "anteil": 0.5
+       },
+       "text": "Green",
+       "boden": "teilen"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_ende"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 262,
+        "anteil": 0.54
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "rot": {
+     "satz": "Mach Schaden wie alle DPS. Wechselt der Sektor, geh sofort mit. Es kommt kein Split mehr.",
+     "kurz": "Mach Schaden wie DPS, geh beim Wechsel sofort mit."
+    },
+    "zieher": {
+     "satz": "Mach Schaden wie alle DPS. Wechselt der Sektor, geh sofort mit. Es kommt kein Split mehr.",
+     "kurz": "Mach Schaden wie DPS, geh beim Wechsel sofort mit."
+    }
+   },
+   "alles": {
+    "satz": "Tank und Gruppe stehen im dunklen Rot, das Green-Team im Green. Wird Grün dunkel, ziehen alle hinüber.",
+    "gefahr": [
+     "gruen",
+     "blau"
+    ],
+    "objekte": [
+     {
+      "art": "kugel",
+      "mechanik": "Seeker",
+      "ort": {
+       "winkel": 60,
+       "anteil": 0.05
+      },
+      "nach": {
+       "winkel": 240,
+       "anteil": 0.3
+      },
+      "text": "Seeker aus der Mitte",
+      "seite": "links"
+     },
+     {
+      "art": "boss",
+      "ort": "boss_ende"
+     },
+     {
+      "art": "gruppe",
+      "ort": {
+       "winkel": 232,
+       "anteil": 0.4
+      },
+      "text": "Gruppe",
+      "beispiel": true,
+      "begriff": "Gruppe am Boss"
+     },
+     {
+      "art": "spieler",
+      "ort": {
+       "winkel": 214,
+       "anteil": 0.52
+      },
+      "text": "Tank",
+      "beispiel": true
+     },
+     {
+      "art": "ziel",
+      "ort": {
+       "winkel": 178,
+       "anteil": 0.42
+      },
+      "text": "wird Grün dunkel: hierher",
+      "beispiel": true
+     },
+     {
+      "art": "pfeil",
+      "von": {
+       "winkel": 212,
+       "anteil": 0.5
+      },
+      "nach": {
+       "winkel": 182,
+       "anteil": 0.43
+      },
+      "text": "erst wenn Grün dunkel"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "Green",
+      "ort": {
+       "winkel": 262,
+       "anteil": 0.5
+      },
+      "text": "Green",
+      "boden": "teilen"
+     },
+     {
+      "art": "bogen",
+      "von": 250,
+      "nach": 185,
+      "anteil": 0.86,
+      "text": "sicher: dann Grün, Blau"
+     }
+    ]
+   }
+  }
+ ],
+ "mechaniken": [
+  {
+   "id": "vale_guardian",
+   "form": "boss",
+   "text": {
+    "name": "Vale Guardian",
+    "was": "Großer Wächter aus Licht und Stein. Bis 33 % steht er am Rand unten rechts. Danach wandert er mit dem dunklen Sektor."
+   },
+   "art": "wissen",
+   "info": "Der Wächter steht bis 33 % unten rechts am Rand.",
+   "tun": "Greif ihn an und bleib bei der Gruppe."
+  },
+  {
+   "id": "waechter",
+   "form": "add",
+   "text": {
+    "name": "Wächter",
+    "was": "Je ein Wächter an der Säule seines Sektors: Grün oben links, Blau oben rechts, Rot unten. Rot nimmt fast nur Zustandsschaden, Blau verliert seinen Schutz nur durch Boon-Entfernen."
+   },
+   "art": "aufgabe",
+   "info": "Drei Wächter stehen an Säulen: Grün oben links, Blau oben rechts, Rot unten.",
+   "tun": "Mach Schaden auf den Wächter deines Sektors, entfern bei Blau den Schutz."
+  },
+  {
+   "ei_name": "Seeker",
+   "form": "kugel",
+   "r": 180,
+   "farbe": "rot",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Seeker sind rote Kugeln, die Spielern folgen.",
+   "tun": "Stoß sie weg und zieh sie nie in die Gruppe.",
+   "legende": "Seeker-Bereich",
+   "verhalten": {
+    "art": "bewegt",
+    "beleg": "Die rote Kugel wandert langsam auf einen Spieler zu.",
+    "quelle": "Q2"
+   },
+   "zeit": {
+    "erstes": 1000,
+    "takt": 20400,
+    "lebt": 20000,
+    "quelle": "L2",
+    "beleg": "Eigene Logs: erste Welle bei 1,0 s, dann alle 20,1 bis 20,4 s; Replays: jeder Seeker lebt 20 s."
+   }
+  },
+  {
+   "ei_name": "Green",
+   "form": "kreis",
+   "r": 180,
+   "farbe": "gruen",
+   "quelle": "Q4",
+   "anzahl": {
+    "min": 4
+   },
+   "folge": "Unter vier lebenden Spielern verlieren alle 80 % Leben. Wer down ist oder ausweicht, zählt nicht. Ein fünfter schadet nicht.",
+   "zuweisung": "gruppe",
+   "art": "teilen",
+   "info": "Stehen am Ende unter vier im Green, verlieren alle 80 % Leben.",
+   "tun": "Stell dich mit mindestens drei anderen in den Green, den grünen Kreis.",
+   "verhalten": {
+    "art": "schrumpft",
+    "beleg": "Der weiße Rand bleibt gleich groß, die grüne Fläche darin schrumpft zur Mitte, bis sie auslöst. So im Spiel beobachtet (2026-12-15), passt zu Hardstuck und Elite Insights.",
+    "quelle": "Q1"
+   },
+   "zeit": {
+    "erstes": 11400,
+    "takt": 15500,
+    "lebt": 6700,
+    "waechst": 6700,
+    "quelle": "L2",
+    "beleg": "Eigene Logs: erster grüner Kreis bei 11,0 bis 11,8 s, dann alle 15,1 bis 15,5 s (10 Logs); er löst 6,7 s nach dem Erscheinen aus."
+   }
+  },
+  {
+   "id": "gruen_split",
+   "form": "kreis",
+   "farbe": "gruen",
+   "text": {
+    "name": "Green am blauen Wächter",
+    "was": "Im Split legt der blaue Wächter einen Green neben sich. Er löst nach knapp 7 s aus.",
+    "ausweichen": "Stell dich zu dritt hinein, bevor er platzt."
+   },
+   "anzahl": {
+    "min": 3
+   },
+   "folge": "Unter drei lebenden Spielern verlieren alle 80 % Leben. Ein vierter schadet nicht.",
+   "zuweisung": "gruppe",
+   "art": "teilen",
+   "info": "Der Green beim blauen Wächter zieht sich zusammen.",
+   "tun": "Stell dich zu dritt hinein, bevor er platzt.",
+   "verhalten": {
+    "art": "schrumpft",
+    "beleg": "Auch beim blauen Wächter bleibt der weiße Rand stehen, und die grüne Fläche schrumpft zur Mitte.",
+    "quelle": "Q1"
+   },
+   "r": 180,
+   "quelle": "Q4",
+   "zeit": {
+    "lebt": 6700,
+    "waechst": 6700,
+    "quelle": "L2",
+    "beleg": "Replays: Der Kreis erscheint 3,2 bis 5,1 s nach dem blauen Wächter, 270 bis 480 von ihm entfernt, und löst nach 6,7 s aus."
+   }
+  },
+  {
+   "ei_name": "Boss TP",
+   "form": "kreis",
+   "r": 90,
+   "farbe": "blau",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Blaue Kreise teleportieren dich an eine zufällige Stelle.",
+   "tun": "Geh sofort aus dem blauen Kreis.",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Die blauen Felder lösen nach zwei Sekunden am selben Ort den Teleport aus.",
+    "quelle": "Q1"
+   },
+   "zeit": {
+    "erstes": 1400,
+    "takt": 8500,
+    "lebt": 2000,
+    "laedt": 2000,
+    "quelle": "L2",
+    "beleg": "Eigene Logs: erster Wurf bei 1,4 s, dann alle 8,1 bis 8,5 s (10 Logs); der Kreis lädt 2 s, dann teleportiert er."
+   }
+  },
+  {
+   "id": "sektor_leuchtet",
+   "form": "kegel",
+   "r": 1600,
+   "breite": 120,
+   "quelle": "Q4",
+   "text": {
+    "name": "Leuchtender Sektor",
+    "was": "Ab 66 % leuchtet ein Sektor und schadet allen darin. Das Leuchten wandert alle 20 s im Uhrzeigersinn weiter."
+   },
+   "art": "ausweichen",
+   "info": "Ein leuchtender Sektor schadet allen, die darin stehen.",
+   "tun": "Geh mit dem Tank über die Fuge auf die dunkle Seite.",
+   "legende": "Leuchtender Sektor",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Elite Insights zeichnet den leuchtenden Sektor als Tortenstück mit 120 Grad und Radius 1600 um die Mitte.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "takt": 20000,
+    "lebt": 20000,
+    "quelle": "L2",
+    "beleg": "Eigene Logs: Nach dem ersten Split trifft Blau zuerst 16,0 bis 16,6 s und Rot 36,0 bis 36,6 s nach dem Split-Ende (10 Logs)."
+   }
+  },
+  {
+   "ei_name": "CC.VG",
+   "form": "symbol",
+   "art": "cc",
+   "info": "Beim Magic Storm bleibt der Vale Guardian stehen und zeigt eine Breakbar.",
+   "tun": "Brich die Breakbar sofort mit CC."
+  }
+ ],
+ "geplant_gespielt": {
+  "geplant": "Vier Spieler teilen sich jeden Green. Der Tank hält den Boss am Rand, die Gruppe steht am Boss.",
+  "quelle": "Q7",
+  "punkte": [
+   {
+    "thema": "Green",
+    "heute": "Viele Gruppen schicken niemanden hinein und heilen die Explosion weg. Für Anfänger ist das Green-Team sicherer.",
+    "quelle": "Q7",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Platz des Tanks",
+    "heute": "Meist steht der Tank am Rand auf der Fuge. Nur sehr eingespielte Gruppen tanken in der Mitte.",
+    "quelle": "Q7",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Split",
+    "heute": "Gruppen holen den grünen Wächter zum blauen. 2 bis 3 Spieler mit Zustandsschaden gehen zum roten.",
+    "quelle": "Q7",
+    "sicherheit": "sicher"
+   }
+  ]
+ },
+ "cheese": [
+  {
+   "titel": "Greens wegheilen",
+   "text": "Niemand geht in den Green. Alle stehen eng zusammen, der Heiler fängt die Explosion ab.",
+   "wer": "Stammgruppe mit gutem Heiler",
+   "risiko": "Der Schaden lässt sich nicht blocken. Fehlt Heilung oder kommt ein zweiter Treffer, stirbt die Gruppe.",
+   "voraussetzungen": [
+    "Heiler mit starker Sofortheilung oder Barriere",
+    "Alle haben vor dem Kreis volles Leben"
+   ],
+   "ausloeser": "Ein Green erscheint, der Heiler sagt Durchheilen an.",
+   "abbruch": "Nach einer Explosion fällt jemand unter halbes Leben oder stirbt.",
+   "rueckfall": "Ab dem nächsten Green gehen wieder vier Spieler hinein.",
+   "quelle": "Q7"
+  },
+  {
+   "titel": "Tank in der Mitte",
+   "text": "Der Boss bleibt in der Arenamitte, so läuft die Gruppe weniger.",
+   "wer": "Eingespielte Gruppen mit viel Schaden",
+   "risiko": "Alle drei Seeker sind schneller an der Gruppe. Leuchtende Sektoren treffen leichter alle.",
+   "voraussetzungen": [
+    "Alle kennen Seeker und Sektor-Wechsel sicher",
+    "Die Gruppe macht genug Schaden"
+   ],
+   "ausloeser": "Der Tank sagt vor dem Pull Mitte an.",
+   "abbruch": "Seeker treffen die Gruppe mehrmals oder jemand stirbt vor 66 %.",
+   "rueckfall": "Der Tank geht sofort unten rechts auf die Fuge Rot/Blau, alle folgen.",
+   "quelle": "Q7"
+  }
+ ],
+ "geklaert": [
+  {
+   "id": "gruen-anzahl",
+   "text": "Beides stimmt: Im grünen Kreis des Bosses müssen vier stehen. Im Kreis des blauen Wächters reichen drei.",
+   "quellen": [
+    "Q7"
+   ]
+  },
+  {
+   "id": "magic-storm",
+   "text": "Magic Storm kommt erst nach dem ersten Split. Er endet nach 20 s, beim Sektorwechsel oder wenn die Breakbar bricht. Solange kommen keine neuen grünen Kreise.",
+   "quellen": [
+    "Q7"
+   ]
+  }
+ ],
+ "pruefung": {
+  "fakten": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "mess": {
+   "datum": "2026-12-20",
+   "beleg": "eigene Auswertung"
+  },
+  "sicht": {
+   "datum": "2026-12-20",
+   "beleg": "eigene Auswertung"
+  }
+ },
+ "unklar": [
+  {
+   "id": "sektor-takt",
+   "thema": "Wechsel am Ende",
+   "text": "Snow Crows nennt 15 Sekunden, unsere Logs zeigen 16 bis 17. Richte dich nach dem Leuchten am Boden.",
+   "quellen": [
+    "Q3",
+    "L1",
+    "Q7"
+   ],
+   "bezug": [
+    "schritt:ende"
+   ]
+  },
+  {
+   "id": "sektor-lage",
+   "thema": "Grüner Sektor",
+   "text": "Unsere Logs zeigen Grün oben links, Hardstuck nennt oben rechts. Die Karte folgt den Logs.",
+   "quellen": [
+    "Q1",
+    "L1"
+   ],
+   "bezug": [
+    "ort:waechter_gruen"
+   ]
+  }
+ ],
+ "mechanik_liste": [
+  {
+   "id": "greens",
+   "name": "Greens teilen",
+   "karten": [
+    "Green"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "gruen": null,
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 12000,
+    "zeitachse": {
+     "start": 11400
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_anfang"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_anfang"
+       }
+      ]
+     },
+     {
+      "id": "gruen_team",
+      "art": "gruppe",
+      "text": "Green-Team",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_anfang"
+       },
+       {
+        "t": 500,
+        "ort": "gruppe_anfang"
+       },
+       {
+        "t": 5000,
+        "ort": "green_rot"
+       },
+       {
+        "t": 6900,
+        "ort": "green_rot"
+       },
+       {
+        "t": 11400,
+        "ort": "gruppe_anfang"
+       }
+      ],
+      "anzeige": [
+       {
+        "von": 5000,
+        "bis": 6700,
+        "art": "stapel",
+        "wert": 4,
+        "legende": "Spieler im Green",
+        "nur_in": [
+         "zu_viert"
+        ]
+       },
+       {
+        "von": 5000,
+        "bis": 6700,
+        "art": "stapel",
+        "wert": 3,
+        "legende": "Spieler im Green",
+        "nur_in": [
+         "einer_fehlt"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "zeige_weg": true,
+      "nur_in": [
+       "zu_viert"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "du_am_boss"
+       },
+       {
+        "t": 500,
+        "ort": "du_am_boss"
+       },
+       {
+        "t": 5000,
+        "ort": "green_rot_rand"
+       },
+       {
+        "t": 6900,
+        "ort": "green_rot_rand"
+       },
+       {
+        "t": 11400,
+        "ort": "du_am_boss"
+       }
+      ]
+     },
+     {
+      "id": "du_bleibt",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q1",
+      "nur_in": [
+       "einer_fehlt"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "du_am_boss"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "green",
+      "art": "kreis",
+      "mechanik": "Green",
+      "boden": "teilen",
+      "legende": "Green",
+      "ort": "green_rot",
+      "von": 0,
+      "r_ende": 20,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights lässt die grüne Fläche in 6,7 s auf null schrumpfen. Der Rand bleibt stehen."
+      }
+     },
+     {
+      "id": "platzt",
+      "art": "welle",
+      "ort": "green_rot",
+      "von": 6700,
+      "bis": 7700,
+      "r": 1200,
+      "farbe": "rot",
+      "legende": "Druckwelle",
+      "nur_in": [
+       "einer_fehlt"
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights zeichnet bei zu wenigen Spielern einen dunkelroten Kreis und eine Druckwelle mit Radius 1200, 1 s lang."
+      }
+     },
+     {
+      "id": "ziel_green",
+      "art": "ziel",
+      "ort": "green_rot",
+      "von": 0,
+      "bis": 5000,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {"id": "welle_treffer", "art": "marke", "symbol": "getroffen", "legende": "Getroffen", "mechanik": "Green", "an": "du_bleibt", "von": 7000, "beispiel": true, "nur_in": ["einer_fehlt"]},
+     {
+      "id": "welle_treffer_team",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "Green",
+      "an": "gruen_team",
+      "von": 7000,
+      "beispiel": true,
+      "nur_in": [
+       "einer_fehlt"
+      ]
+     },
+     {
+      "id": "welle_treffer_gruppe",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "Green",
+      "an": "gruppe",
+      "von": 7000,
+      "beispiel": true,
+      "nur_in": [
+       "einer_fehlt"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "rein",
+      "t": 0,
+      "ansage": "Green: zu viert rein",
+      "text": "Lauf mit dem Green-Team sofort in den Green.",
+      "befehl": "Lauf in den Green.",
+      "nur_in": [
+       "zu_viert"
+      ]
+     },
+     {
+      "id": "drin",
+      "t": 5000,
+      "ansage": "Drin bleiben",
+      "text": "Bleib drin, bis die grüne Fläche ganz geschrumpft ist.",
+      "befehl": "Bleib im Green.",
+      "nur_in": [
+       "zu_viert"
+      ]
+     },
+     {
+      "id": "geschafft",
+      "t": 6700,
+      "ansage": "Geschafft: zurück zum Boss",
+      "text": "Lauf zurück an deinen Platz am Boss.",
+      "befehl": "Geh zurück an deinen Platz.",
+      "nur_in": [
+       "zu_viert"
+      ]
+     },
+     {
+      "id": "bleibt",
+      "t": 0,
+      "ansage": "Du bleibst am Boss",
+      "text": "Bleib als Green-Team nie am Boss, sonst fehlt einer im Green.",
+      "befehl": "Lauf als Green-Team in den Green.",
+      "nur_in": [
+       "einer_fehlt"
+      ]
+     },
+     {
+      "id": "nur_drei",
+      "t": 5000,
+      "ansage": "Nur drei im Green",
+      "text": "Merk dir: Unter vier Spielern im Green schlägt er fehl.",
+      "befehl": "Stell dich zu viert in den Green.",
+      "nur_in": [
+       "einer_fehlt"
+      ]
+     },
+     {
+      "id": "platzt",
+      "t": 6700,
+      "ansage": "Alle verlieren 80 % Leben",
+      "text": "Merk dir: Dann verlieren alle 80 % Leben, auch am Boss.",
+      "befehl": "Heil die Gruppe sofort hoch.",
+      "nur_in": [
+       "einer_fehlt"
+      ],
+      "bild": 7300
+     }
+    ],
+    "varianten": [
+     {
+      "id": "zu_viert",
+      "art": "richtig",
+      "name": "Zu viert im Green"
+     },
+     {
+      "id": "einer_fehlt",
+      "art": "falsch",
+      "name": "Einer fehlt"
+     }
+    ]
+   }
+  },
+  {
+   "id": "blaue",
+   "name": "Blauen Kreisen ausweichen",
+   "karten": [
+    "Boss TP"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "tank": null,
+     "heiler": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 5000,
+    "zeitachse": {
+     "start": 1400
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_anfang"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_anfang"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q1",
+      "zeige_weg": true,
+      "nur_in": [
+       "raus"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "du_am_boss"
+       },
+       {
+        "t": 300,
+        "ort": "du_am_boss"
+       },
+       {
+        "t": 1300,
+        "ort": "blau_raus"
+       },
+       {
+        "t": 2500,
+        "ort": "blau_raus"
+       },
+       {
+        "t": 3500,
+        "ort": "du_am_boss"
+       }
+      ]
+     },
+     {
+      "id": "du_steht",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "zeige_weg": true,
+      "nur_in": [
+       "stehen_blau"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "du_am_boss"
+       },
+       {
+        "t": 2000,
+        "ort": "du_am_boss"
+       },
+       {
+        "t": 2100,
+        "ort": "tp_ziel",
+        "art": "sprung"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "blau",
+      "art": "kreis",
+      "mechanik": "Boss TP",
+      "boden": "teleport",
+      "legende": "Teleport",
+      "ort": "du_am_boss",
+      "von": 0
+     },
+     {
+      "id": "ziel_raus",
+      "art": "ziel",
+      "bis": 2000,
+      "ort": "blau_raus",
+      "von": 0,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "tp_weg",
+      "art": "pfeil",
+      "bewegung": "teleport",
+      "mechanik": "Boss TP",
+      "ort": "du_am_boss",
+      "nach": "tp_ziel",
+      "von": 2000,
+      "bis": 3500,
+      "nur_in": [
+       "stehen_blau"
+      ],
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Replays: Wer im blauen Kreis bleibt, landet an einer zufälligen Stelle."
+      }
+     },
+     {
+      "id": "tp_marke",
+      "art": "marke",
+      "symbol": "teleport",
+      "legende": "Weggeworfen",
+      "mechanik": "Boss TP",
+      "an": "du_steht",
+      "von": 2100,
+      "beispiel": true,
+      "nur_in": [
+       "stehen_blau"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "raus_gehen",
+      "t": 0,
+      "ansage": "Blauer Kreis unter dir",
+      "text": "Geh sofort aus dem blauen Kreis.",
+      "befehl": "Tritt aus dem Teleport-Kreis.",
+      "nur_in": [
+       "raus"
+      ]
+     },
+     {
+      "id": "zurueck",
+      "t": 2000,
+      "ansage": "Zurück an deinen Platz",
+      "text": "Geh zurück an deinen Platz am Boss.",
+      "befehl": "Lauf zurück zum Boss.",
+      "nur_in": [
+       "raus"
+      ]
+     },
+     {
+      "id": "stehen",
+      "t": 0,
+      "ansage": "Im Kreis stehen bleiben",
+      "text": "Bleib nie im blauen Kreis stehen.",
+      "befehl": "Geh sofort aus dem Kreis.",
+      "nur_in": [
+       "stehen_blau"
+      ]
+     },
+     {
+      "id": "teleportiert",
+      "t": 2000,
+      "ansage": "Weggeworfen",
+      "text": "Merk dir: Er wirft dich an eine zufällige Stelle der Arena.",
+      "befehl": "Lauf zurück zur Gruppe.",
+      "bild": 2600,
+      "nur_in": [
+       "stehen_blau"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "raus",
+      "art": "richtig",
+      "name": "Raus aus dem Kreis"
+     },
+     {
+      "id": "stehen_blau",
+      "art": "falsch",
+      "name": "Stehen bleiben"
+     }
+    ]
+   }
+  },
+  {
+   "id": "seeker",
+   "name": "Seeker wegstoßen",
+   "karten": [
+    "Seeker"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "tank": null,
+     "heiler": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 11500,
+    "zeitachse": {
+     "start": 1000,
+     "raffung": [
+      {
+       "von": 2500,
+       "bis": 4500,
+       "faktor": 6
+      }
+     ]
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_anfang"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_anfang"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "du_am_boss"
+       }
+      ]
+     },
+     {
+      "id": "seeker_rot",
+      "art": "objekt",
+      "legende": "Seeker",
+      "symbol": "seeker",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "seeker_rot"
+       },
+       {
+        "t": 5000,
+        "ort": "seeker_rot_stoss"
+       },
+       {
+        "t": 5300,
+        "ort": "seeker_rot_weg",
+        "art": "stoss"
+       },
+       {
+        "t": 9000,
+        "ort": "seeker_rot_20"
+       }
+      ],
+      "bis": 10000
+     },
+     {
+      "id": "seeker_blau",
+      "art": "objekt",
+      "legende": "Seeker",
+      "symbol": "seeker",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "seeker_blau"
+       },
+       {
+        "t": 5000,
+        "ort": "seeker_blau_stoss"
+       },
+       {
+        "t": 5300,
+        "ort": "seeker_blau_weg",
+        "art": "stoss"
+       },
+       {
+        "t": 9000,
+        "ort": "seeker_blau_20"
+       }
+      ],
+      "bis": 10000
+     },
+     {
+      "id": "seeker_gruen",
+      "art": "objekt",
+      "symbol": "seeker",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "seeker_gruen"
+       },
+       {
+        "t": 5000,
+        "ort": "seeker_gruen_stoss"
+       },
+       {
+        "t": 9000,
+        "ort": "seeker_gruen_20"
+       }
+      ],
+      "text": "Seeker",
+      "legende": "Seeker",
+      "bis": 10000
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "aura_rot",
+      "art": "kreis",
+      "mechanik": "Seeker",
+      "an": "seeker_rot",
+      "von": 0
+     },
+     {
+      "id": "aura_blau",
+      "art": "kreis",
+      "mechanik": "Seeker",
+      "an": "seeker_blau",
+      "von": 0
+     },
+     {
+      "id": "aura_gruen",
+      "art": "kreis",
+      "mechanik": "Seeker",
+      "an": "seeker_gruen",
+      "von": 0
+     },
+     {"beleg": {"quelle": "L2", "satz": "In Replays fliegt ein gestoßener Seeker im Median 222 weit."}, "id": "stoss_rot", "art": "pfeil", "bewegung": "stoss", "mechanik": "Seeker", "ort": "seeker_rot_stoss", "nach": "seeker_rot_weg", "von": 5000, "bis": 6500},
+     {"beleg": {"quelle": "L2", "satz": "In Replays fliegt ein gestoßener Seeker im Median 222 weit."}, "id": "stoss_blau", "art": "pfeil", "bewegung": "stoss", "mechanik": "Seeker", "ort": "seeker_blau_stoss", "nach": "seeker_blau_weg", "von": 5000, "bis": 6500}
+    ],
+    "schritte": [
+     {
+      "id": "erscheinen",
+      "t": 0,
+      "ansage": "Drei Seeker erscheinen",
+      "text": "Merk dir: Sie erscheinen immer an denselben drei Punkten.",
+      "befehl": "Bleib an deinem Platz."
+     },
+     {
+      "id": "kommen",
+      "t": 2500,
+      "ansage": "Sie kommen langsam zu dir",
+      "text": "Bleib an deinem Platz, Seeker sind viel langsamer als du.",
+      "befehl": "Warte an deinem Platz."
+     },
+     {
+      "id": "stossen",
+      "t": 4500,
+      "ansage": "Seeker wegstoßen",
+      "text": "Stoß die Seeker mit Wegstoßen von der Gruppe weg.",
+      "befehl": "Stoß die Seeker weg.",
+      "bild": 5600
+     },
+     {
+      "id": "weg",
+      "t": 10000,
+      "ansage": "Nach 20 s sind sie weg",
+      "text": "Merk dir: Nach 20 s verschwinden die Seeker von selbst.",
+      "befehl": "Mach weiter Schaden am Boss.",
+      "bild": 10500
+     }
+    ]
+   }
+  },
+  {
+   "id": "split",
+   "name": "Im Split zu deinem Wächter",
+   "karten": [
+    "waechter",
+    "gruen_split"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": {
+      "variante": "blau"
+     },
+     "tank": {
+      "variante": "blau"
+     },
+     "heiler": {
+      "variante": "blau"
+     },
+     "rot": {
+      "variante": "rot"
+     },
+     "zieher": {
+      "variante": "zieher"
+     }
+    },
+    "schritte": [
+     "split_1",
+     "split_2"
+    ]
+   },
+   "szene": {
+    "dauer": 21000,
+    "zeitachse": {
+     "start": 51000
+    },
+    "akteure": [
+     {
+      "id": "w_blau",
+      "farbe": "blau",
+      "art": "add",
+      "text": "Blauer Wächter",
+      "legende": "Blauer Wächter",
+      "silhouette": "konstrukt",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "waechter_blau"
+       }
+      ],
+      "von": 6000,
+      "quelle": "L2"
+     },
+     {
+      "id": "w_rot",
+      "farbe": "rot",
+      "art": "add",
+      "text": "Roter Wächter",
+      "legende": "Roter Wächter",
+      "silhouette": "konstrukt",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "waechter_rot"
+       }
+      ],
+      "von": 6000,
+      "quelle": "L2"
+     },
+     {
+      "id": "w_gruen",
+      "art": "add",
+      "text": "Grüner Wächter",
+      "legende": "Grüner Wächter",
+      "silhouette": "konstrukt",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "waechter_gruen"
+       },
+       {
+        "t": 9300,
+        "ort": "waechter_gruen"
+       },
+       {
+        "t": 12000,
+        "ort": "gruen_waechter_12"
+       },
+       {
+        "t": 15000,
+        "ort": "gruen_waechter_15"
+       },
+       {
+        "t": 18000,
+        "ort": "gruen_waechter_18"
+       }
+      ],
+      "von": 6000,
+      "farbe": "gruen"
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "split_vorher"
+       },
+       {
+        "t": 6000,
+        "ort": "split_blau"
+       }
+      ]
+     },
+     {
+      "id": "rot_team",
+      "art": "gruppe",
+      "text": "Rot-Team",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "split_vorher"
+       },
+       {
+        "t": 6000,
+        "ort": "rot_team"
+       }
+      ]
+     },
+     {
+      "id": "zieher",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "nur_in": [
+       "blau"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "split_vorher"
+       },
+       {
+        "t": 6000,
+        "ort": "zieher_warten"
+       },
+       {
+        "t": 9000,
+        "ort": "zieher_warten"
+       },
+       {
+        "t": 18000,
+        "ort": "split_blau"
+       }
+      ]
+     },
+     {
+      "id": "du_blau",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "zeige_weg": true,
+      "nur_in": [
+       "blau"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "split_vorher"
+       },
+       {
+        "t": 6000,
+        "ort": "split_green"
+       },
+       {
+        "t": 15000,
+        "ort": "split_green"
+       },
+       {
+        "t": 16000,
+        "ort": "split_blau_rand"
+       }
+      ]
+     },
+     {
+      "id": "du_rot",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "zeige_weg": true,
+      "nur_in": [
+       "rot"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "split_vorher"
+       },
+       {
+        "t": 6000,
+        "ort": "rot_team_du",
+        "blick": "w_rot"
+       }
+      ]
+     },
+     {
+      "id": "du_zieher",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "zeige_weg": true,
+      "nur_in": [
+       "zieher"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "split_vorher"
+       },
+       {
+        "t": 6000,
+        "ort": "zieher_warten",
+        "blick": "w_gruen"
+       },
+       {
+        "t": 9000,
+        "ort": "zieher_warten"
+       },
+       {
+        "t": 18000,
+        "ort": "split_blau"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "green_split",
+      "art": "kreis",
+      "mechanik": "gruen_split",
+      "boden": "teilen",
+      "legende": "Green",
+      "ort": "split_green",
+      "von": 4000,
+      "r_ende": 20,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights lässt die grüne Fläche in 6,7 s auf null schrumpfen. Der Rand bleibt stehen."
+      }
+     },
+     {
+      "id": "ziel_green",
+      "art": "ziel",
+      "bis": 10700,
+      "ort": "split_green",
+      "von": 0,
+      "nur_in": [
+       "blau"
+      ],
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "ziel_rot",
+      "art": "ziel",
+      "ort": "rot_team_du",
+      "von": 0,
+      "bis": 6000,
+      "nur_in": [
+       "rot"
+      ],
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "ziel_warten",
+      "art": "ziel",
+      "ort": "zieher_warten",
+      "von": 0,
+      "bis": 6000,
+      "nur_in": [
+       "zieher"
+      ],
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "ziel_blau",
+      "art": "ziel",
+      "ort": "split_blau",
+      "von": 9000,
+      "bis": 18000,
+      "nur_in": [
+       "zieher"
+      ],
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "blau_geschuetzt",
+      "art": "marke",
+      "symbol": "geschuetzt",
+      "an": "w_blau",
+      "von": 6000,
+      "bis": 11700,
+      "beispiel": true,
+      "nur_in": [
+       "blau"
+      ],
+      "beleg": {
+       "quelle": "Q7",
+       "satz": "Wiki: Den Schutz des blauen Wächters nimmt man mit Boon-Entfernen."
+      },
+      "legende": "Geschützt"
+     }
+    ],
+    "schritte": [
+     {
+      "id": "zu_blau",
+      "t": 0,
+      "ansage": "Split: lauf zu Blau",
+      "text": "Lauf sofort in den blauen Sektor für die blaue Einstimmung.",
+      "befehl": "Lauf sofort nach oben rechts.",
+      "nur_in": [
+       "blau"
+      ]
+     },
+     {
+      "id": "green_split",
+      "t": 4000,
+      "ansage": "Green: zu dritt rein",
+      "text": "Stell dich mit mindestens zwei anderen in den Green.",
+      "befehl": "Stell dich in den Green.",
+      "nur_in": [
+       "blau"
+      ]
+     },
+     {
+      "id": "schutz",
+      "t": 10700,
+      "ansage": "Schutz nehmen, Schaden",
+      "text": "Nimm dem blauen Wächter den Schutz und mach Schaden.",
+      "befehl": "Nimm dem Wächter den Schutz.",
+      "nur_in": [
+       "blau"
+      ],
+      "bild": 11000
+     },
+     {
+      "id": "gruen_kommt",
+      "t": 15000,
+      "ansage": "Grün kommt zu euch",
+      "text": "Greif auch den grünen Wächter an, sobald er bei euch ist.",
+      "befehl": "Greif den grünen Wächter an.",
+      "nur_in": [
+       "blau"
+      ]
+     },
+     {
+      "id": "zu_rot",
+      "t": 0,
+      "ansage": "Split: lauf zu Rot",
+      "text": "Lauf mit dem Rot-Team in den roten Sektor, für die rote Einstimmung.",
+      "befehl": "Lauf zum roten Sektor.",
+      "nur_in": [
+       "rot"
+      ]
+     },
+     {
+      "id": "rot_schaden",
+      "t": 6000,
+      "ansage": "Zustandsschaden auf Rot",
+      "text": "Mach Zustandsschaden auf den roten Wächter, bis er tot ist.",
+      "befehl": "Bleib dran, bis Rot fällt.",
+      "nur_in": [
+       "rot"
+      ]
+     },
+     {
+      "id": "zu_gruen",
+      "t": 0,
+      "ansage": "Split: Richtung Grün",
+      "text": "Lauf nach oben, bis der grüne Wächter in Reichweite ist.",
+      "befehl": "Lauf nach oben zum grünen Wächter.",
+      "nur_in": [
+       "zieher"
+      ]
+     },
+     {
+      "id": "angreifen",
+      "t": 6000,
+      "ansage": "Grün aus der Ferne angreifen",
+      "text": "Greif den grünen Wächter aus der Ferne an, sobald er erscheint.",
+      "befehl": "Bleib auf Abstand zum Wächter.",
+      "nur_in": [
+       "zieher"
+      ]
+     },
+     {
+      "id": "ziehen",
+      "t": 9000,
+      "ansage": "Zieh ihn zu Blau",
+      "text": "Lauf zurück zu Blau, der grüne Wächter folgt dir.",
+      "befehl": "Lauf vor dem grünen Wächter her.",
+      "nur_in": [
+       "zieher"
+      ]
+     },
+     {
+      "id": "angekommen",
+      "t": 18000,
+      "ansage": "Bei Blau angekommen",
+      "text": "Bleib bei der Gruppe, bis alle Wächter tot sind.",
+      "befehl": "Bleib bei der Gruppe.",
+      "nur_in": [
+       "zieher"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "blau",
+      "art": "wahl",
+      "name": "Gruppe bei Blau"
+     },
+     {
+      "id": "rot",
+      "art": "wahl",
+      "name": "Rot-Team"
+     },
+     {
+      "id": "zieher",
+      "art": "wahl",
+      "name": "Grün-Zieher"
+     }
+    ]
+   }
+  },
+  {
+   "id": "leuchten",
+   "name": "Dem Leuchten ausweichen",
+   "karten": [
+    "sektor_leuchtet"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "tank": null,
+     "heiler": null
+    },
+    "schritte": [
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 12000,
+    "zeitachse": {
+     "start": 109000,
+     "raffung": [
+      {
+       "von": 4000,
+       "bis": 6000,
+       "faktor": 8
+      }
+     ]
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_mitte"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "leuchten_gruen"
+       },
+       {
+        "t": 2000,
+        "ort": "leuchten_gruen"
+       },
+       {
+        "t": 3500,
+        "ort": "leuchten_blau"
+       },
+       {
+        "t": 8000,
+        "ort": "leuchten_blau"
+       },
+       {
+        "t": 9500,
+        "ort": "leuchten_rot"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "leuchten_gruen"
+       },
+       {
+        "t": 2000,
+        "ort": "leuchten_gruen"
+       },
+       {
+        "t": 3500,
+        "ort": "leuchten_blau"
+       },
+       {
+        "t": 8000,
+        "ort": "leuchten_blau"
+       },
+       {
+        "t": 9500,
+        "ort": "leuchten_rot"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "leuchtet_gruen",
+      "art": "kegel",
+      "mechanik": "sektor_leuchtet",
+      "ort": "mitte",
+      "richtung": 150,
+      "farbe": "gruen",
+      "von": 0,
+      "bis": 2000,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Eigene Logs: Blau trifft zuerst 16,0 bis 16,6 s nach dem Split-Ende, davor leuchtet Grün."
+      },
+      "legende": "Sektor Grün leuchtet"
+     },
+     {
+      "id": "leuchtet_blau",
+      "art": "kegel",
+      "mechanik": "sektor_leuchtet",
+      "ort": "mitte",
+      "richtung": 30,
+      "farbe": "blau",
+      "von": 2000,
+      "legende": "Sektor Blau leuchtet"
+     },
+     {
+      "id": "leuchtet_rot",
+      "art": "kegel",
+      "mechanik": "sektor_leuchtet",
+      "ort": "mitte",
+      "richtung": 270,
+      "farbe": "rot",
+      "von": 8000,
+      "legende": "Sektor Rot leuchtet"
+     },
+     {
+      "id": "ziel_vor_blau",
+      "art": "ziel",
+      "bis": 8000,
+      "ort": "leuchten_blau",
+      "von": 2000,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "ziel_vor_rot",
+      "art": "ziel",
+      "ort": "leuchten_rot",
+      "von": 8000,
+      "bis": 9500,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "wandert",
+      "t": 0,
+      "ansage": "Sektor Grün leuchtet",
+      "text": "Merk dir: Das Leuchten wandert alle 20 s im Uhrzeigersinn.",
+      "befehl": "Bleib mit der Gruppe an der Fuge."
+     },
+     {
+      "id": "blau_leuchtet",
+      "t": 2000,
+      "ansage": "Sektor Blau leuchtet: raus",
+      "text": "Geh mit der Gruppe auf die rote Seite der Fuge.",
+      "befehl": "Geh auf die rote Seite.",
+      "bild": 3600
+     },
+     {
+      "id": "rot_leuchtet",
+      "t": 8000,
+      "ansage": "Sektor Rot leuchtet",
+      "text": "Merk dir: Jetzt leuchtet der Sektor, in dem ihr steht.",
+      "befehl": "Mach dich bereit für die Fuge."
+     },
+     {
+      "id": "zu_blau",
+      "t": 9500,
+      "ansage": "Über die Fuge zu Blau",
+      "text": "Geh mit der Gruppe über die Fuge auf die blaue Seite.",
+      "befehl": "Folg der Gruppe nach Blau."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sturm",
+   "name": "Magic Storm brechen",
+   "karten": [
+    "CC.VG"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "tank": null,
+     "heiler": null
+    },
+    "schritte": [
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 5800,
+    "zeitachse": {
+     "start": 99000,
+     "raffung": [
+      {
+       "von": 1500,
+       "bis": 3800,
+       "faktor": 2
+      }
+     ]
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_mitte"
+       }
+      ],
+      "breakbar": {
+       "von": 0,
+       "bis": 3800,
+       "beleg": {
+        "quelle": "L2",
+        "satz": "Eigene Logs: gebrochen nach Median 6,1 s."
+       }
+      }
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_mitte"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q1",
+      "blick": "boss",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "du_am_boss"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "leuchtet_gruen",
+      "art": "kegel",
+      "mechanik": "sektor_leuchtet",
+      "ort": "mitte",
+      "richtung": 150,
+      "farbe": "gruen",
+      "von": 0,
+      "beleg": {"quelle": "L2", "satz": "Eigene Logs: Storm kommt im Median 4,4 s nach dem Split. Bis 16 s leuchtet Grün."},
+      "legende": "Sektor Grün leuchtet"
+     },
+     {
+      "id": "balken_gebrochen",
+      "art": "marke",
+      "symbol": "gebrochen",
+      "an": "boss",
+      "von": 3800,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Eigene Logs: gebrochen nach Median 6,1 s."
+      },
+      "legende": "Breakbar gebrochen"
+     }
+    ],
+    "schritte": [
+     {
+      "id": "sturm",
+      "t": 0,
+      "ansage": "Magic Storm: sofort brechen",
+      "text": "Setz sofort CC ein, etwa Betäuben oder Wegstoßen.",
+      "befehl": "Brich die Breakbar mit CC."
+     },
+     {
+      "id": "gebrochen",
+      "t": 3800,
+      "ansage": "Gebrochen: Schaden machen",
+      "text": "Mach danach wieder Schaden am Boss.",
+      "befehl": "Greif den Boss voll an."
+     }
+    ]
+   }
+  }
+ ],
+ "ohne_szene": []
+}

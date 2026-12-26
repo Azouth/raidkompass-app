@@ -1,0 +1,6021 @@
+{
+ "stand": 17,
+ "slug": "keep-construct",
+ "trigger_ids": [
+  16235
+ ],
+ "nr": 2,
+ "sicherheit": "entwurf",
+ "pruefung": {
+  "mess": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "sicht": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "fakten": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  }
+ },
+ "einleitung": "Ein Steinkoloss in einer runden Halle. Du legst seinen Kern frei und machst in kurzen Fenstern Schaden.",
+ "spielbuild": {
+  "build": 211479,
+  "datum": "2026-12-08",
+  "quelle": "L3",
+  "hinweis": "Positionen aus eigenen Logs der Spielstände 199694 bis 207318 und zwei Top-Logs; 211479 ist der neueste."
+ },
+ "quellen": {
+  "Q1": {
+   "titel": "Hardstuck: Keep Construct",
+   "url": "https://hardstuck.gg/gw2/guides/w3-stronghold-of-the-faithful/keep-construct/",
+   "abruf": "2026-12-13"
+  },
+  "Q2": {
+   "titel": "GuildJen: Stronghold of the Faithful (Wing 3) Raid Guide",
+   "url": "https://guildjen.com/stronghold-of-the-faithful-wing-3-raid-guide/",
+   "datum": "2025-08-24",
+   "abruf": "2026-12-13"
+  },
+  "Q3": {
+   "titel": "Snow Crows: Keep Construct",
+   "url": "https://snowcrows.com/guides/raids/stronghold-faithful/keep-construct",
+   "abruf": "2026-12-13"
+  },
+  "Q4": {
+   "titel": "Elite Insights: KeepConstruct.cs (Radien, Klingen, Trümmer)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidWings/W3/Bosses/KeepConstruct.cs",
+   "abruf": "2026-12-12"
+  },
+  "Q5": {
+   "titel": "Guild Wars 2 Wiki: Keep Construct",
+   "url": "https://wiki.guildwars2.com/wiki/Keep_Construct",
+   "abruf": "2026-12-12"
+  },
+  "Q6": {
+   "titel": "dps.report: KC-Log, Kampfmitte, Orte der Statuen und Risse",
+   "url": "https://dps.report (Log ohne Link)",
+   "datum": "2026-12-08",
+   "abruf": "2026-12-19"
+  },
+  "Q7": {
+   "titel": "Elite Insights: Kartenbild Keep Construct",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/ParserHelpers/Images/LogImages.cs",
+   "abruf": "2026-12-12"
+  },
+  "L1": {
+   "titel": "Messung KC Normal: 1 eigenes Log (Median je Abschnitt)",
+   "log": "guide-messung/keep-construct.json",
+   "modus": "normal",
+   "abruf": "2026-12-13"
+  },
+  "L2": {
+   "titel": "Messung KC CM: 9 eigene, 1 Top-Log (Median je Abschnitt)",
+   "log": "guide-messung/keep-construct.json",
+   "modus": "cm",
+   "abruf": "2026-12-13"
+  },
+  "L3": {
+   "titel": "Top-Log Normal (5:29), nach Top-Gruppen gemessen",
+   "log": "dps.report (Log ohne Link)",
+   "modus": "normal",
+   "datum": "2026-12-08",
+   "abruf": "2026-12-13"
+  },
+  "L4": {
+   "titel": "Top-Log CM (4:19), nach Top-Gruppen gemessen",
+   "log": "dps.report (Log ohne Link)",
+   "modus": "cm",
+   "datum": "2026-12-07",
+   "abruf": "2026-12-13"
+  },
+  "L5": {
+   "titel": "Messung Szenen: 12 Logs und 3 Replays",
+   "log": "guide-messung/keep-construct-szenen.json",
+   "abruf": "2026-12-20"
+  }
+ },
+ "begriffe": [
+  {
+   "wort": "KC",
+   "erklaerung": "Kurz für Keep Construct, den Steinkoloss."
+  },
+  {
+   "wort": "Projection",
+   "erklaerung": "Heller Geist von einer Statue, der einem Spieler nachläuft. Tötest du ihn an KC, nimmt sein Todeskreis KC einen Schutz-Stack."
+  },
+  {
+   "wort": "Insidious Projection",
+   "erklaerung": "Entsteht, wenn sich die weißen Kreise zweier Projections berühren. Sie macht sehr viel Schaden und nimmt KC keinen Stack: schon eine kann die Gruppe auslöschen."
+  },
+  {
+   "wort": "Retriever Projection",
+   "erklaerung": "Ein Geist, der dorthin läuft, wo der Kern zuletzt lag. Erreicht er ihn, holt er den Kern zurück. Dann baut sich KC wieder auf."
+  },
+  {
+   "wort": "Fixate",
+   "erklaerung": "Ein Gegner hat dich ausgewählt und läuft nur zu dir."
+  },
+  {
+   "wort": "Statue",
+   "erklaerung": "Graue Figuren, je vier am linken und rechten Rand. Leuchtet eine, kommt dort gleich eine Projection heraus."
+  },
+  {
+   "wort": "Kern",
+   "erklaerung": "Das Herz von KC: eine rosa leuchtende Kugel. Nach den grünen Kreisen liegt er frei in der Mitte und lässt sich wie ein Ball schieben."
+  },
+  {
+   "wort": "Riss",
+   "erklaerung": "Eine von fünf dunklen Öffnungen im Boden. Rollt der Kern hinein, schließt sie sich. Je Riss nimmt KC im Burn 75 % mehr Schaden."
+  },
+  {
+   "wort": "Kern-Schieber",
+   "erklaerung": "Ein Spieler, der den Kern mit gezielten Treffern in einen Riss schiebt."
+  },
+  {
+   "wort": "Burn",
+   "erklaerung": "Kurzes Fenster, in dem KC viel mehr Schaden nimmt. Alle machen dann vollen Schaden."
+  },
+  {
+   "wort": "Marker",
+   "erklaerung": "Symbole wie Pfeil, Kreis oder Herz. Der Lead setzt sie auf den Boden."
+  },
+  {
+   "wort": "Alacrity",
+   "erklaerung": "Ein Boon, der Fähigkeiten schneller wieder bereit macht."
+  },
+  {
+   "wort": "Quickness",
+   "erklaerung": "Ein Boon, mit dem du schneller angreifst."
+  },
+  {
+   "wort": "Boon",
+   "erklaerung": "Eine Verstärkung, die Spieler sich gegenseitig geben, zum Beispiel Alacrity oder Quickness."
+  },
+  {
+   "wort": "Magic Blast",
+   "erklaerung": "Angriff von KC nach der Kugelphase. Jede Kugel, die er gefressen hat, macht ihn stärker."
+  },
+  {
+   "wort": "Klingen",
+   "erklaerung": "Rosa Streifen wie Tortenstücke, die von KC bis an die Wand reichen und sich drehen. Unter 75 % Leben kommt einer, alle 25 % einer mehr. Steh zwischen ihnen und geh mit."
+  },
+  {
+   "wort": "Bombe",
+   "erklaerung": "Ein großer oranger Kreis um einen Spieler, der sich langsam füllt. Ist er voll, trifft er alle darin: trag ihn weg von der Gruppe."
+  },
+  {
+   "wort": "Sprung",
+   "erklaerung": "KC markiert einen Spieler mit einem roten Strahl und springt auf dessen Platz. Ein oranger Kreis zeigt die Landung: geh raus, sonst liegst du am Boden."
+  },
+  {
+   "wort": "Trümmer",
+   "erklaerung": "Kleine orange Kreise auf dem Boden, unter 33 %. Nach etwa drei Sekunden fällt dort ein Stein: geh vorher raus."
+  },
+  {
+   "wort": "Kugel",
+   "erklaerung": "Weiße und rote Lichtkugeln, die vom Rand langsam zu KC schweben. Jeder Spieler hat eine der beiden Farben: fang nur Kugeln deiner Farbe."
+  },
+  {
+   "wort": "rote Masse",
+   "erklaerung": "Ein rot leuchtendes Band am Rand der Halle. Wer hineinläuft, nimmt Schaden; rollt der Kern hinein, endet die Phase."
+  },
+  {
+   "wort": "Gruppe vor KC",
+   "erklaerung": "Die Spieler, die vor KC stehen und ihn angreifen."
+  },
+  {
+   "wort": "Green",
+   "erklaerung": "Grüner Kreis am Boden, den sich mehrere Spieler teilen. Hier müssen in jedem mindestens zwei stehen."
+  },
+  {
+   "wort": "Breakbar",
+   "erklaerung": "Leiste unter dem Lebensbalken. Leert ihr sie mit CC, ist der Gegner kurz wehrlos."
+  }
+ ],
+ "arena": {
+  "gelaende": {"art": "prozedural", "stil": "saal", "umgebung": "halle"},
+  "rechteck": [
+   -5250,
+   7960,
+   -2500,
+   11000
+  ],
+  "drehung": 0,
+  "r": 1250,
+  "r_quelle": "Q6",
+  "legende": "Ihr kommt oben über den Steg, KC steht zu Beginn rechts. Graue Statuen stehen links und rechts am Rand. Der rote Ring am Rand ist die rote Masse.",
+  "formen": [
+   {
+    "material": "stein",
+    "art": "kreis",
+    "mitte": "mitte",
+    "r": 1250,
+    "ebene": "boden",
+    "muster": "ringe",
+    "rand": "wand",
+    "quelle": "Q6"
+   },
+   {
+    "art": "weg",
+    "legende": "Steg",
+    "punkte": [
+     {
+      "x": -3850,
+      "y": 10560
+     },
+     {
+      "x": -3850,
+      "y": 10960
+     }
+    ],
+    "breite": 560,
+    "ebene": "boden",
+    "quelle": "Q7"
+   },
+   {
+    "art": "ring",
+    "legende": "Rote Masse",
+    "id": "rand",
+    "titel": "Rote Masse",
+    "mitte": "mitte",
+    "r": 1250,
+    "r_innen": 1120,
+    "ebene": "zonen",
+    "farbe": "rot",
+    "quelle": "geschaetzt"
+   }
+  ],
+  "objekte": [{"art": "objekt", "ort": "statue_lo", "symbol": "statue", "legende": "Statue", "rang": "neben"}, {"art": "objekt", "ort": "statue_lm", "symbol": "statue", "legende": "Statue", "rang": "neben"}, {"art": "objekt", "ort": "statue_lmu", "symbol": "statue", "legende": "Statue", "rang": "neben"}, {"art": "objekt", "ort": "statue_lu", "symbol": "statue", "legende": "Statue", "rang": "neben"}, {"art": "objekt", "ort": "statue_ro", "symbol": "statue", "legende": "Statue", "rang": "neben"}, {"art": "objekt", "ort": "statue_rm", "symbol": "statue", "legende": "Statue", "rang": "neben"}, {"art": "objekt", "ort": "statue_rmu", "symbol": "statue", "legende": "Statue", "rang": "neben"}, {"art": "objekt", "ort": "statue_ru", "symbol": "statue", "legende": "Statue", "rang": "neben"}],
+  "orte": {
+   "ph_falsch_tod": {"x": -4040, "y": 8500, "quelle": "L5", "messung": "phantasmen/abgeleitet/ph_falsch_tod", "beispiel": true},
+   "mitte": {
+    "x": -3876,
+    "y": 9341,
+    "quelle": "Q6"
+   },
+   "kc_mitte": {
+    "x": -3876,
+    "y": 9341,
+    "quelle": "L1",
+    "messung": "normal/eigen/boss_start/Keep Construct"
+   },
+   "kc_mitte_cm": {
+    "x": -3876,
+    "y": 9341,
+    "quelle": "L2",
+    "messung": "cm/top/boss_start/Keep Construct"
+   },
+   "kc_rechts": {
+    "x": -3275,
+    "y": 9341,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 66 %/boss/Keep Construct"
+   },
+   "gruppe_rechts": {
+    "x": -3420,
+    "y": 9370,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 66 %/gruppe"
+   },
+   "tank_rechts": {
+    "x": -3259,
+    "y": 8998,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 66 %/rollen/tank"
+   },
+   "kc_rechts_cm": {
+    "x": -3183,
+    "y": 9341,
+    "quelle": "L2",
+    "messung": "cm/eigen/phasen/Leben 100 bis 66 %/boss/Keep Construct"
+   },
+   "gruppe_rechts_cm": {
+    "x": -3370,
+    "y": 9360,
+    "quelle": "L2",
+    "messung": "cm/eigen/phasen/Leben 100 bis 66 %/gruppe"
+   },
+   "tank_rechts_cm": {
+    "x": -3202,
+    "y": 9524,
+    "quelle": "L2",
+    "messung": "cm/eigen/phasen/Leben 100 bis 66 %/rollen/tank"
+   },
+   "gruppe_burn": {
+    "x": -3700,
+    "y": 9300,
+    "quelle": "L3",
+    "messung": "normal/top/phasen/Burn 1 (1 orbs)/gruppe"
+   },
+   "gruppe_burn_cm": {
+    "x": -3700,
+    "y": 9300,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "kc_spaet": {
+    "x": -3876,
+    "y": 9341,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 33 bis 0 %/boss/Keep Construct"
+   },
+   "gruppe_spaet": {
+    "x": -3760,
+    "y": 9290,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 33 bis 0 %/gruppe"
+   },
+   "kc_spaet_cm": {
+    "x": -3876,
+    "y": 9341,
+    "quelle": "L2",
+    "messung": "cm/eigen/phasen/Leben 33 bis 0 %/boss/Keep Construct"
+   },
+   "gruppe_spaet_cm": {
+    "x": -3780,
+    "y": 9244,
+    "quelle": "L2",
+    "messung": "cm/eigen/phasen/Leben 33 bis 0 %/gruppe"
+   },
+   "tank_spaet_cm": {
+    "x": -3718,
+    "y": 9248,
+    "quelle": "L2",
+    "messung": "cm/eigen/phasen/Leben 33 bis 0 %/rollen/tank"
+   },
+   "tank_spaet": {
+    "x": -3795,
+    "y": 9285,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 33 bis 0 %/rollen/tank"
+   },
+   "statue_lo": {
+    "x": -4674,
+    "y": 10177,
+    "quelle": "Q6"
+   },
+   "statue_lu": {
+    "x": -4709,
+    "y": 8506,
+    "quelle": "Q6"
+   },
+   "statue_ro": {
+    "x": -2996,
+    "y": 10182,
+    "quelle": "Q6"
+   },
+   "statue_rm": {
+    "x": -2705,
+    "y": 9632,
+    "quelle": "Q6"
+   },
+   "statue_ru": {
+    "x": -3024,
+    "y": 8475,
+    "quelle": "Q6"
+   },
+   "kreis_pfeil": {
+    "x": -3820,
+    "y": 10072,
+    "quelle": "Q6",
+    "beispiel": true
+   },
+   "kreis_kreis": {
+    "x": -3191,
+    "y": 9002,
+    "quelle": "Q6",
+    "beispiel": true
+   },
+   "kreis_herz": {
+    "x": -4490,
+    "y": 9018,
+    "quelle": "Q6",
+    "beispiel": true
+   },
+   "riss_1": {
+    "x": -3382,
+    "y": 9929,
+    "quelle": "Q6"
+   },
+   "riss_2": {
+    "x": -4295,
+    "y": 9902,
+    "quelle": "Q6"
+   },
+   "riss_3": {
+    "x": -4548,
+    "y": 9021,
+    "quelle": "Q6"
+   },
+   "riss_4": {
+    "x": -3844,
+    "y": 8606,
+    "quelle": "Q6"
+   },
+   "riss_5": {
+    "x": -3154,
+    "y": 9012,
+    "quelle": "Q6"
+   },
+   "steg": {
+    "x": -3850,
+    "y": 10600,
+    "quelle": "Q7"
+   },
+   "statue_lm": {
+    "x": -4980,
+    "y": 9644,
+    "quelle": "L5",
+    "messung": "statuen/orte/statue_lm"
+   },
+   "statue_lmu": {
+    "x": -5004,
+    "y": 9049,
+    "quelle": "Q6"
+   },
+   "statue_rmu": {
+    "x": -2727,
+    "y": 9019,
+    "quelle": "L5",
+    "messung": "statuen/orte/statue_rmu"
+   },
+   "ph_kc_1": {
+    "x": -3183,
+    "y": 9379,
+    "quelle": "L5",
+    "messung": "phantasmen/orte/ph_kc_1"
+   },
+   "ph_kc_2": {
+    "x": -3185,
+    "y": 8499,
+    "quelle": "L5",
+    "messung": "phantasmen/orte/ph_kc_2"
+   },
+   "ph_kc_3": {
+    "x": -3225,
+    "y": 8663,
+    "quelle": "L5",
+    "messung": "phantasmen/orte/ph_kc_3"
+   },
+   "ph_gruppe_1": {
+    "x": -3141,
+    "y": 9388,
+    "quelle": "L5",
+    "messung": "phantasmen/orte/ph_gruppe_1"
+   },
+   "ph_gruppe_2": {
+    "x": -3177,
+    "y": 8624,
+    "quelle": "L5",
+    "messung": "phantasmen/orte/ph_gruppe_2"
+   },
+   "ph_gruppe_3": {
+    "x": -3216,
+    "y": 8674,
+    "quelle": "L5",
+    "messung": "phantasmen/orte/ph_gruppe_3"
+   },
+   "ph_du_1": {
+    "x": -3192,
+    "y": 9417,
+    "quelle": "L5",
+    "messung": "phantasmen/orte/ph_du_1"
+   },
+   "ph_du_2": {
+    "x": -3230,
+    "y": 8657,
+    "quelle": "L5",
+    "messung": "phantasmen/orte/ph_du_2"
+   },
+   "ph_du_3": {
+    "x": -3170,
+    "y": 8635,
+    "quelle": "L5",
+    "messung": "phantasmen/orte/ph_du_3"
+   },
+   "ph_du_4": {
+    "x": -3214,
+    "y": 8776,
+    "quelle": "L5",
+    "messung": "phantasmen/orte/ph_du_4"
+   },
+   "ph_geist_2": {
+    "x": -3897,
+    "y": 8591,
+    "quelle": "L5",
+    "messung": "phantasmen/orte/ph_geist_2"
+   },
+   "ph_geist_3": {
+    "x": -3439,
+    "y": 8639,
+    "quelle": "L5",
+    "messung": "phantasmen/orte/ph_geist_3"
+   },
+   "ph_geist_tod": {
+    "x": -3445,
+    "y": 8633,
+    "quelle": "L5",
+    "messung": "phantasmen/orte/ph_geist_tod"
+   },
+   "ph_geist_1": {
+    "x": -4709,
+    "y": 8506,
+    "quelle": "L5",
+    "messung": "phantasmen/orte/ph_geist_1"
+   },
+   "ph_falsch_du": {"x": -4010, "y": 8500, "quelle": "L5", "messung": "phantasmen/abgeleitet/ph_falsch_du", "beispiel": true},
+   "bo_0_a": {
+    "x": -3769,
+    "y": 9274,
+    "quelle": "L5",
+    "messung": "bomben/orte/bo_0_a"
+   },
+   "bo_0_b": {
+    "x": -3522,
+    "y": 8475,
+    "quelle": "L5",
+    "messung": "bomben/orte/bo_0_b"
+   },
+   "bo_1_a": {
+    "x": -3734,
+    "y": 9362,
+    "quelle": "L5",
+    "messung": "bomben/orte/bo_1_a"
+   },
+   "bo_1_b": {
+    "x": -4333,
+    "y": 9024,
+    "quelle": "L5",
+    "messung": "bomben/orte/bo_1_b"
+   },
+   "bo_2_a": {
+    "x": -3802,
+    "y": 9280,
+    "quelle": "L5",
+    "messung": "bomben/orte/bo_2_a"
+   },
+   "bo_2_b": {
+    "x": -4813,
+    "y": 9473,
+    "quelle": "L5",
+    "messung": "bomben/orte/bo_2_b"
+   },
+   "bo_3_a": {
+    "x": -3800,
+    "y": 9302,
+    "quelle": "L5",
+    "messung": "bomben/orte/bo_3_a"
+   },
+   "bo_3_b": {
+    "x": -4324,
+    "y": 9080,
+    "quelle": "L5",
+    "messung": "bomben/orte/bo_3_b"
+   },
+   "bo_4_a": {
+    "x": -3815,
+    "y": 9366,
+    "quelle": "L5",
+    "messung": "bomben/orte/bo_4_a"
+   },
+   "bo_4_b": {
+    "x": -4150,
+    "y": 8450,
+    "quelle": "L5",
+    "messung": "bomben/orte/bo_4_b"
+   },
+   "bo_5_a": {
+    "x": -4050,
+    "y": 9620,
+    "quelle": "L5",
+    "messung": "bomben/orte/bo_5_a"
+   },
+   "bo_5_b": {
+    "x": -4431,
+    "y": 10002,
+    "quelle": "L5",
+    "messung": "bomben/orte/bo_5_b"
+   },
+   "bo_6_a": {
+    "x": -3740,
+    "y": 9514,
+    "quelle": "L5",
+    "messung": "bomben/orte/bo_6_a"
+   },
+   "bo_6_b": {
+    "x": -3783,
+    "y": 10211,
+    "quelle": "L5",
+    "messung": "bomben/orte/bo_6_b"
+   },
+   "bo_7_a": {
+    "x": -3853,
+    "y": 9391,
+    "quelle": "L5",
+    "messung": "bomben/orte/bo_7_a"
+   },
+   "bo_7_b": {
+    "x": -3092,
+    "y": 8945,
+    "quelle": "L5",
+    "messung": "bomben/orte/bo_7_b"
+   },
+   "bo_8_a": {
+    "x": -3475,
+    "y": 9408,
+    "quelle": "L5",
+    "messung": "bomben/orte/bo_8_a"
+   },
+   "bo_8_b": {
+    "x": -3306,
+    "y": 9785,
+    "quelle": "L5",
+    "messung": "bomben/orte/bo_8_b"
+   },
+   "bo_9_a": {
+    "x": -3673,
+    "y": 9369,
+    "quelle": "L5",
+    "messung": "bomben/orte/bo_9_a"
+   },
+   "bo_9_b": {
+    "x": -3753,
+    "y": 9319,
+    "quelle": "L5",
+    "messung": "bomben/orte/bo_9_b"
+   },
+   "bo_kc_1": {
+    "x": -3720,
+    "y": 9400,
+    "quelle": "L5",
+    "messung": "bomben/orte/bo_kc_1"
+   },
+   "bo_kc_2": {
+    "x": -4054,
+    "y": 9638,
+    "quelle": "L5",
+    "messung": "bomben/orte/bo_kc_2"
+   },
+   "sp_du_1": {
+    "x": -3277,
+    "y": 8624,
+    "quelle": "L5",
+    "messung": "sprung/orte/sp_du_1"
+   },
+   "sp_du_2": {
+    "x": -3220,
+    "y": 8665,
+    "quelle": "L5",
+    "messung": "sprung/orte/sp_du_2"
+   },
+   "sp_kc_1": {
+    "x": -3185,
+    "y": 8499,
+    "quelle": "L5",
+    "messung": "sprung/orte/sp_kc_1"
+   },
+   "sp_gruppe": {
+    "x": -3170,
+    "y": 8611,
+    "quelle": "L5",
+    "messung": "sprung/orte/sp_gruppe"
+   },
+   "sp_du_raus": {
+    "x": -3330,
+    "y": 9080,
+    "quelle": "Q5",
+    "beispiel": true
+   },
+   "sp_gruppe_raus": {
+    "x": -3680,
+    "y": 8780,
+    "quelle": "Q5",
+    "beispiel": true
+   },
+   "gk_kc": {
+    "x": -3532,
+    "y": 8649,
+    "quelle": "L5",
+    "messung": "gruene_kreise/orte/gk_kc"
+   },
+   "gk_du_1": {
+    "x": -3611,
+    "y": 8865,
+    "quelle": "L5",
+    "messung": "gruene_kreise/orte/gk_du_1"
+   },
+   "gk_du_2": {
+    "x": -4417,
+    "y": 9103,
+    "quelle": "L5",
+    "messung": "gruene_kreise/orte/gk_du_2"
+   },
+   "ke_kern_1": {
+    "x": -3876,
+    "y": 9341,
+    "quelle": "L5",
+    "messung": "kern/orte/ke_kern_1"
+   },
+   "ke_kern_2": {
+    "x": -4057,
+    "y": 9256,
+    "quelle": "L5",
+    "messung": "kern/orte/ke_kern_2"
+   },
+   "ke_kern_3": {
+    "x": -4422,
+    "y": 9092,
+    "quelle": "L5",
+    "messung": "kern/orte/ke_kern_3"
+   },
+   "ke_kern_4": {
+    "x": -4548,
+    "y": 9021,
+    "quelle": "L5",
+    "messung": "kern/orte/ke_kern_4"
+   },
+   "ke_kern_5": {
+    "x": -4606,
+    "y": 9013,
+    "quelle": "L5",
+    "messung": "kern/orte/ke_kern_5"
+   },
+   "ke_kern_6": {
+    "x": -4791,
+    "y": 8939,
+    "quelle": "L5",
+    "messung": "kern/orte/ke_kern_6"
+   },
+   "ke_du_1": {
+    "x": -3726,
+    "y": 9419,
+    "quelle": "L5",
+    "messung": "kern/orte/ke_du_1"
+   },
+   "ke_du_2": {
+    "x": -3759,
+    "y": 9389,
+    "quelle": "L5",
+    "messung": "kern/orte/ke_du_2"
+   },
+   "ke_du_3": {
+    "x": -3899,
+    "y": 9296,
+    "quelle": "L5",
+    "messung": "kern/orte/ke_du_3"
+   },
+   "ke_rueck_1": {
+    "x": -2829,
+    "y": 8932,
+    "quelle": "L5",
+    "messung": "kern/orte/ke_rueck_1"
+   },
+   "ke_rueck_2": {
+    "x": -3510,
+    "y": 9201,
+    "quelle": "L5",
+    "messung": "kern/orte/ke_rueck_2"
+   },
+   "ku_du_0": {
+    "x": -3795,
+    "y": 9439,
+    "quelle": "L5",
+    "messung": "kugeln/orte/ku_du_0"
+   },
+   "ku_du_1": {
+    "x": -3795,
+    "y": 9439,
+    "quelle": "L5",
+    "messung": "kugeln/orte/ku_du_1"
+   },
+   "ku_du_2": {
+    "x": -3757,
+    "y": 9396,
+    "quelle": "L5",
+    "messung": "kugeln/orte/ku_du_2"
+   },
+   "ku_du_3": {
+    "x": -4030,
+    "y": 9389,
+    "quelle": "L5",
+    "messung": "kugeln/orte/ku_du_3"
+   },
+   "ku_du_4": {
+    "x": -4096,
+    "y": 9284,
+    "quelle": "L5",
+    "messung": "kugeln/orte/ku_du_4"
+   },
+   "ku_du_5": {
+    "x": -4154,
+    "y": 9269,
+    "quelle": "L5",
+    "messung": "kugeln/orte/ku_du_5"
+   },
+   "ku_w1_a": {
+    "x": -5000,
+    "y": 9050,
+    "quelle": "L5",
+    "messung": "kugeln/orte/ku_w1_a"
+   },
+   "ku_w1_b": {
+    "x": -4147,
+    "y": 9270,
+    "quelle": "L5",
+    "messung": "kugeln/orte/ku_w1_b"
+   },
+   "ku_r1_a": {
+    "x": -3550,
+    "y": 8190,
+    "quelle": "L5",
+    "messung": "kugeln/orte/ku_r1_a"
+   },
+   "ku_r1_b": {
+    "x": -3761,
+    "y": 8939,
+    "quelle": "L5",
+    "messung": "kugeln/orte/ku_r1_b"
+   },
+   "ku_rot_spieler_a": {
+    "x": -3705,
+    "y": 9216,
+    "quelle": "L5",
+    "messung": "kugeln/orte/ku_rot_spieler_a"
+   },
+   "ku_rot_spieler_b": {
+    "x": -3765,
+    "y": 8937,
+    "quelle": "L5",
+    "messung": "kugeln/orte/ku_rot_spieler_b"
+   },
+   "ku_falsch_du": {
+    "x": -3700,
+    "y": 8700,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "tr_kc": {
+    "x": -3002,
+    "y": 9406,
+    "quelle": "L5",
+    "messung": "truemmer/orte/tr_kc"
+   },
+   "tr_gruppe": {
+    "x": -2889,
+    "y": 9433,
+    "quelle": "L5",
+    "messung": "truemmer/orte/tr_gruppe"
+   },
+   "tr_0": {
+    "x": -3720,
+    "y": 10160,
+    "quelle": "L5",
+    "messung": "truemmer/orte/tr_0"
+   },
+   "tr_1": {
+    "x": -3380,
+    "y": 9030,
+    "quelle": "L5",
+    "messung": "truemmer/orte/tr_1"
+   },
+   "tr_2": {
+    "x": -4020,
+    "y": 8680,
+    "quelle": "L5",
+    "messung": "truemmer/orte/tr_2"
+   },
+   "tr_3": {
+    "x": -3410,
+    "y": 8480,
+    "quelle": "L5",
+    "messung": "truemmer/orte/tr_3"
+   },
+   "tr_4": {
+    "x": -4020,
+    "y": 9230,
+    "quelle": "L5",
+    "messung": "truemmer/orte/tr_4"
+   },
+   "tr_5": {
+    "x": -3940,
+    "y": 8150,
+    "quelle": "L5",
+    "messung": "truemmer/orte/tr_5"
+   },
+   "tr_6": {
+    "x": -3750,
+    "y": 10510,
+    "quelle": "L5",
+    "messung": "truemmer/orte/tr_6"
+   },
+   "tr_7": {
+    "x": -3110,
+    "y": 8760,
+    "quelle": "L5",
+    "messung": "truemmer/orte/tr_7"
+   },
+   "tr_8": {
+    "x": -3960,
+    "y": 9310,
+    "quelle": "L5",
+    "messung": "truemmer/orte/tr_8"
+   },
+   "tr_9": {
+    "x": -3730,
+    "y": 9510,
+    "quelle": "L5",
+    "messung": "truemmer/orte/tr_9"
+   },
+   "tr_10": {
+    "x": -3260,
+    "y": 8430,
+    "quelle": "L5",
+    "messung": "truemmer/orte/tr_10"
+   },
+   "tr_11": {
+    "x": -3890,
+    "y": 10620,
+    "quelle": "L5",
+    "messung": "truemmer/orte/tr_11"
+   },
+   "tr_12": {
+    "x": -3090,
+    "y": 8980,
+    "quelle": "L5",
+    "messung": "truemmer/orte/tr_12"
+   },
+   "tr_13": {
+    "x": -5000,
+    "y": 9290,
+    "quelle": "L5",
+    "messung": "truemmer/orte/tr_13"
+   },
+   "tr_14": {
+    "x": -3210,
+    "y": 8720,
+    "quelle": "L5",
+    "messung": "truemmer/orte/tr_14"
+   },
+   "tr_15": {
+    "x": -3350,
+    "y": 9460,
+    "quelle": "L5",
+    "messung": "truemmer/orte/tr_15"
+   },
+   "tr_16": {
+    "x": -4120,
+    "y": 9540,
+    "quelle": "L5",
+    "messung": "truemmer/orte/tr_16"
+   },
+   "tr_17": {
+    "x": -4980,
+    "y": 9630,
+    "quelle": "L5",
+    "messung": "truemmer/orte/tr_17"
+   },
+   "tr_18": {
+    "x": -4070,
+    "y": 10090,
+    "quelle": "L5",
+    "messung": "truemmer/orte/tr_18"
+   },
+   "tr_19": {
+    "x": -4310,
+    "y": 10390,
+    "quelle": "L5",
+    "messung": "truemmer/orte/tr_19"
+   },
+   "tr_20": {
+    "x": -4300,
+    "y": 9640,
+    "quelle": "L5",
+    "messung": "truemmer/orte/tr_20"
+   },
+   "tr_21": {
+    "x": -3940,
+    "y": 9650,
+    "quelle": "L5",
+    "messung": "truemmer/orte/tr_21"
+   },
+   "tr_22": {
+    "x": -3730,
+    "y": 10150,
+    "quelle": "L5",
+    "messung": "truemmer/orte/tr_22"
+   },
+   "tr_du_1": {
+    "x": -3300,
+    "y": 9420,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "tr_du_2": {
+    "x": -3110,
+    "y": 9720,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "sp_landung": {
+    "x": -3225,
+    "y": 8663,
+    "quelle": "L5",
+    "messung": "sprung/orte/sp_landung"
+   },
+   "kl_du_0": {
+    "x": -3526,
+    "y": 9330,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "kl_du_1": {
+    "x": -3526,
+    "y": 9330,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "kl_du_2": {
+    "x": -3549,
+    "y": 9465,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "kl_du_3": {
+    "x": -3732,
+    "y": 9660,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "kl_du_4": {
+    "x": -4000,
+    "y": 9668,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "kl_du_5": {
+    "x": -4195,
+    "y": 9485,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "kl_du_6": {
+    "x": -4203,
+    "y": 9217,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "kl_du_7": {
+    "x": -4020,
+    "y": 9022,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "kl_du_8": {
+    "x": -3752,
+    "y": 9014,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "kl_du_9": {
+    "x": -3557,
+    "y": 9197,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "kl_du_10": {
+    "x": -3549,
+    "y": 9465,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "bo_3_frei": {
+    "x": -2886,
+    "y": 9451,
+    "quelle": "Q1",
+    "beispiel": true
+   }
+  },
+  "orientierung": {
+   "eingang": {
+    "ort": "steg",
+    "richtung": 90,
+    "text": "Eingang über den Steg",
+    "quelle": "Q7"
+   }
+  }
+ },
+ "rollen": [
+  {
+   "id": "dps",
+   "name": "DPS",
+   "kurz": "Mach Schaden."
+  },
+  {
+   "id": "tank",
+   "name": "Tank",
+   "kurz": "Halt KC ruhig, die Gruppe tötet Projections an ihm."
+  },
+  {
+   "id": "heiler",
+   "name": "Heiler",
+   "kurz": "Halt die Gruppe am Leben."
+  },
+  {
+   "id": "schieber",
+   "name": "Kern-Schieber",
+   "kurz": "Schieb den Kern in einen Riss.",
+   "aufgabe": "core_hit",
+   "ueber": "dps"
+  }
+ ],
+ "modi": {
+  "normal": {
+   "enrage_s": 600,
+   "quelle": "Q5"
+  },
+  "cm": {
+   "enrage_s": 600,
+   "quelle": "Q5",
+   "unterschiede": [
+    "Die rote Masse pulsiert den ganzen Kampf: Halt Abstand."
+   ]
+  }
+ },
+ "sonderaufgaben": "Trag die große Bombe an den Rand; verfolgt dich eine Projection, stell dich hinter KC.",
+ "schritte": [
+  {
+   "id": "anfang",
+   "titel": "Erste Runde: Projections und Bomben",
+   "hp": "100 bis 66 %",
+   "hp_bereich": [
+    100,
+    66
+   ],
+   "ei_phasen": [
+    "Phase 1",
+    "Pre-Burn 1",
+    "Keep Construct Breakbar 1"
+   ],
+   "mechaniken": [
+    "Fixate",
+    "Merge",
+    "Bomb",
+    "Pizza",
+    "Jump"
+   ],
+   "was": "KC steht rechts, Projections verfolgen Spieler, einzelne Spieler tragen große Bomben.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh mit der Gruppe vor KC und greif ihn an. Verfolgt dich eine Projection, stell dich hinter KC und töte sie dort: Zwei getötete Projections öffnen die Breakbar.",
+     "kurz": "DPS auf KC, töte Projections hinter ihm, trag Bomben weg.",
+     "objekte": [
+      {
+       "art": "objekt",
+       "symbol": "statue",
+       "farbe": "grau",
+       "ort": "statue_lo",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "symbol": "statue",
+       "farbe": "grau",
+       "ort": "statue_lmu",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "symbol": "statue",
+       "farbe": "grau",
+       "ort": "statue_lu",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "symbol": "statue",
+       "farbe": "grau",
+       "ort": "statue_ro",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "symbol": "statue",
+       "farbe": "grau",
+       "ort": "statue_rm",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "symbol": "statue",
+       "farbe": "grau",
+       "ort": "statue_ru",
+       "rang": "neben"
+      },
+      {
+       "art": "keile",
+       "mechanik": "Pizza",
+       "ort": "kc_rechts",
+       "zahl": 1,
+       "breite": 33.75,
+       "start": 22.5,
+       "r": 600,
+       "text": "Klinge: nicht darin stehen"
+      },
+      {
+       "art": "boss",
+       "ort": "kc_rechts"
+      },
+      {
+       "art": "add",
+       "ort": "statue_lo",
+       "text": "Projection: an KC töten",
+       "silhouette": "geist",
+       "farbe": "weiss",
+       "mechanik": "Fixate",
+       "nach": "du"
+      },
+      {
+       "art": "pfeil",
+       "von": "du",
+       "nach": {
+        "x": -2950,
+        "y": 9200
+       },
+       "text": "Fixate: hinter KC"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Bomb",
+       "ort": {
+        "winkel": 235,
+        "anteil": 0.62
+       },
+       "fuellung": "umriss",
+       "text": "Bombe: weg von allen",
+       "boden": "warnung"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_rechts"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Halt KC am rechten Rand bei den Statuen. Dort tötet die Gruppe die Projections an ihm.",
+     "kurz": "Halt KC rechts bei den Statuen.",
+     "objekte": [
+      {
+       "art": "objekt",
+       "symbol": "statue",
+       "farbe": "grau",
+       "ort": "statue_lo",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "symbol": "statue",
+       "farbe": "grau",
+       "ort": "statue_lmu",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "symbol": "statue",
+       "farbe": "grau",
+       "ort": "statue_lu",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "symbol": "statue",
+       "farbe": "grau",
+       "ort": "statue_ro",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "symbol": "statue",
+       "farbe": "grau",
+       "ort": "statue_rm",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "symbol": "statue",
+       "farbe": "grau",
+       "ort": "statue_ru",
+       "rang": "neben"
+      },
+      {
+       "art": "keile",
+       "mechanik": "Pizza",
+       "ort": "kc_rechts",
+       "zahl": 1,
+       "breite": 33.75,
+       "start": 22.5,
+       "r": 600,
+       "text": "Klinge: nicht darin stehen"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Jump",
+       "ort": "statue_rm",
+       "text": "Sprung: raus",
+       "boden": "warnung"
+      },
+      {
+       "art": "boss",
+       "ort": "kc_rechts"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_rechts",
+       "text": "Gruppe",
+       "begriff": "Gruppe vor KC"
+      },
+      {
+       "art": "du",
+       "ort": "tank_rechts"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib bei der Gruppe vor KC und heil nach Klingen und Sprung. Heil auch den Bombenträger am Rand.",
+     "kurz": "Heil die Gruppe und den Bombenträger."
+    },
+    "schieber": {
+     "satz": "Mach Schaden, merk dir die Risse am Boden. Nach der Breakbar schiebst du den Kern.",
+     "kurz": "Mach Schaden, merk dir die Risse."
+    }
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "szenen": {
+      "dps": {
+       "satz": "Steh mit der Gruppe vor KC und greif ihn an. Verfolgt dich eine Projection, stell dich hinter KC und töte sie dort: Zwei getötete Projections öffnen die Breakbar. Bleib weg von der roten Masse.",
+       "kurz": "DPS auf KC, töte Projections hinter ihm, trag Bomben weg.",
+       "gefahr": [
+        "rand"
+       ],
+       "objekte": [
+        {
+         "art": "objekt",
+         "symbol": "statue",
+         "farbe": "grau",
+         "ort": "statue_lo",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "symbol": "statue",
+         "farbe": "grau",
+         "ort": "statue_lmu",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "symbol": "statue",
+         "farbe": "grau",
+         "ort": "statue_lu",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "symbol": "statue",
+         "farbe": "grau",
+         "ort": "statue_ro",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "symbol": "statue",
+         "farbe": "grau",
+         "ort": "statue_rm",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "symbol": "statue",
+         "farbe": "grau",
+         "ort": "statue_ru",
+         "rang": "neben"
+        },
+        {
+         "art": "keile",
+         "mechanik": "Pizza",
+         "ort": "kc_rechts_cm",
+         "zahl": 1,
+         "breite": 33.75,
+         "start": 22.5,
+         "r": 600,
+         "text": "Klinge: nicht darin stehen"
+        },
+        {
+         "art": "boss",
+         "ort": "kc_rechts_cm"
+        },
+        {
+         "art": "add",
+         "ort": "statue_lo",
+         "text": "Projection: an KC töten",
+         "silhouette": "geist",
+         "farbe": "weiss",
+         "mechanik": "Fixate",
+         "nach": "du"
+        },
+        {
+         "art": "pfeil",
+         "von": "du",
+         "nach": {
+          "x": -2950,
+          "y": 9200
+         },
+         "text": "Fixate: hinter KC"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "Bomb",
+         "ort": {
+          "winkel": 235,
+          "anteil": 0.62
+         },
+         "fuellung": "umriss",
+         "text": "Bombe: weg von allen",
+         "boden": "warnung"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_rechts_cm"
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Halt KC am rechten Rand bei den Statuen. Dort tötet die Gruppe die Projections an ihm.",
+       "kurz": "Halt KC rechts bei den Statuen.",
+       "gefahr": [
+        "rand"
+       ],
+       "objekte": [
+        {
+         "art": "objekt",
+         "symbol": "statue",
+         "farbe": "grau",
+         "ort": "statue_lo",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "symbol": "statue",
+         "farbe": "grau",
+         "ort": "statue_lmu",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "symbol": "statue",
+         "farbe": "grau",
+         "ort": "statue_lu",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "symbol": "statue",
+         "farbe": "grau",
+         "ort": "statue_ro",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "symbol": "statue",
+         "farbe": "grau",
+         "ort": "statue_rm",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "symbol": "statue",
+         "farbe": "grau",
+         "ort": "statue_ru",
+         "rang": "neben"
+        },
+        {
+         "art": "keile",
+         "mechanik": "Pizza",
+         "ort": "kc_rechts_cm",
+         "zahl": 1,
+         "breite": 33.75,
+         "start": 22.5,
+         "r": 600,
+         "text": "Klinge: nicht darin stehen"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "Jump",
+         "ort": "statue_rm",
+         "text": "Sprung: raus",
+         "boden": "warnung"
+        },
+        {
+         "art": "boss",
+         "ort": "kc_rechts_cm"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_rechts_cm",
+         "text": "Gruppe",
+         "begriff": "Gruppe vor KC"
+        },
+        {
+         "art": "du",
+         "ort": "tank_rechts_cm"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Bleib bei der Gruppe vor KC und heil nach Klingen und Sprung. Heil auch den Bombenträger am Rand.",
+       "kurz": "Heil die Gruppe und den Bombenträger."
+      },
+      "schieber": {
+       "satz": "Mach Schaden, merk dir die Risse am Boden. Nach der Breakbar schiebst du den Kern.",
+       "kurz": "Mach Schaden, merk dir die Risse."
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "kern",
+   "titel": "Kern frei: grüne Kreise und Risse",
+   "hp": "nach jeder Breakbar",
+   "ei_phasen": [],
+   "abschnitte": [
+    "Pause vor 66 %"
+   ],
+   "mechaniken": [
+    "Core Hit",
+    "Rift#"
+   ],
+   "was": "Nach der Breakbar liegt der Kern frei: Zuerst grüne Kreise, dann Risse.",
+   "szenen": {
+    "dps": {
+     "satz": "Lauf in den grünen Kreis oben (Pfeil), bleib darin, bis er verschwindet. Danach töte Projections, triff aber den Kern nicht.",
+     "kurz": "Steh im grünen Kreis oben (Pfeil), triff den Kern nicht.",
+     "gefahr": [
+      "rand"
+     ],
+     "objekte": [
+      {
+       "art": "kreis",
+       "mechanik": "gruene_kreise",
+       "ort": "kreis_pfeil",
+       "r": 180,
+       "fuellung": "umriss",
+       "text": "Pfeil: DPS",
+       "boden": "teilen"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "gruene_kreise",
+       "ort": "kreis_kreis",
+       "r": 180,
+       "fuellung": "umriss",
+       "text": "Kreis: Alacrity",
+       "boden": "teilen",
+       "rang": "neben"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "gruene_kreise",
+       "ort": "kreis_herz",
+       "r": 180,
+       "fuellung": "umriss",
+       "text": "Herz: Quickness",
+       "boden": "teilen",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "symbol": "portal",
+       "farbe": "lila",
+       "ort": "riss_1",
+       "text": "Riss: Kern hinein",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "symbol": "portal",
+       "farbe": "lila",
+       "ort": "riss_2",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "symbol": "portal",
+       "farbe": "lila",
+       "ort": "riss_3",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "symbol": "portal",
+       "farbe": "lila",
+       "ort": "riss_4",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "symbol": "portal",
+       "farbe": "lila",
+       "ort": "riss_5",
+       "rang": "neben"
+      },
+      {
+       "art": "kugel",
+       "mechanik": "kern",
+       "ort": "mitte",
+       "nach": "riss_1",
+       "text": "Kern"
+      },
+      {
+       "art": "du",
+       "ort": "kreis_pfeil"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Geh in den grünen Kreis deiner Aufgabe. Gibst du Alacrity, geh unten rechts (Kreis). Gibst du Quickness, geh unten links (Herz).",
+     "kurz": "Alacrity unten rechts, Quickness unten links.",
+     "gefahr": [
+      "rand"
+     ],
+     "objekte": [
+      {
+       "art": "kreis",
+       "mechanik": "gruene_kreise",
+       "ort": "kreis_pfeil",
+       "r": 180,
+       "fuellung": "umriss",
+       "text": "Pfeil: DPS",
+       "boden": "teilen",
+       "rang": "neben"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "gruene_kreise",
+       "ort": "kreis_kreis",
+       "r": 180,
+       "fuellung": "umriss",
+       "text": "Kreis: Alacrity",
+       "boden": "teilen"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "gruene_kreise",
+       "ort": "kreis_herz",
+       "r": 180,
+       "fuellung": "umriss",
+       "text": "Herz: Quickness",
+       "boden": "teilen"
+      },
+      {
+       "art": "objekt",
+       "symbol": "portal",
+       "farbe": "lila",
+       "ort": "riss_1",
+       "text": "Riss: Kern hinein",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "symbol": "portal",
+       "farbe": "lila",
+       "ort": "riss_2",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "symbol": "portal",
+       "farbe": "lila",
+       "ort": "riss_3",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "symbol": "portal",
+       "farbe": "lila",
+       "ort": "riss_4",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "symbol": "portal",
+       "farbe": "lila",
+       "ort": "riss_5",
+       "rang": "neben"
+      },
+      {
+       "art": "kugel",
+       "mechanik": "kern",
+       "ort": "mitte",
+       "nach": "riss_1",
+       "text": "Kern",
+       "rang": "neben"
+      },
+      {
+       "art": "du",
+       "ort": "kreis_kreis"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Geh in den grünen Kreis deiner Aufgabe: Alacrity unten rechts, Quickness unten links. Halt alle in den Kreisen am Leben.",
+     "kurz": "Geh in deinen Kreis, halt alle darin am Leben.",
+     "gefahr": [
+      "rand"
+     ],
+     "objekte": [
+      {
+       "art": "kreis",
+       "mechanik": "gruene_kreise",
+       "ort": "kreis_pfeil",
+       "r": 180,
+       "fuellung": "umriss",
+       "text": "Pfeil: DPS",
+       "boden": "teilen",
+       "rang": "neben"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "gruene_kreise",
+       "ort": "kreis_kreis",
+       "r": 180,
+       "fuellung": "umriss",
+       "text": "Kreis: Alacrity",
+       "boden": "teilen"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "gruene_kreise",
+       "ort": "kreis_herz",
+       "r": 180,
+       "fuellung": "umriss",
+       "text": "Herz: Quickness",
+       "boden": "teilen"
+      },
+      {
+       "art": "objekt",
+       "symbol": "portal",
+       "farbe": "lila",
+       "ort": "riss_1",
+       "text": "Riss: Kern hinein",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "symbol": "portal",
+       "farbe": "lila",
+       "ort": "riss_2",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "symbol": "portal",
+       "farbe": "lila",
+       "ort": "riss_3",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "symbol": "portal",
+       "farbe": "lila",
+       "ort": "riss_4",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "symbol": "portal",
+       "farbe": "lila",
+       "ort": "riss_5",
+       "rang": "neben"
+      },
+      {
+       "art": "kugel",
+       "mechanik": "kern",
+       "ort": "mitte",
+       "nach": "riss_1",
+       "text": "Kern",
+       "rang": "neben"
+      },
+      {
+       "art": "du",
+       "ort": "kreis_herz"
+      }
+     ]
+    },
+    "schieber": {
+     "satz": "Schieb den Kern mit Einzeltreffern nacheinander in die Risse. Mehr Risse bedeuten mehr Schaden im Burn. Halt den Kern weg von der roten Masse und von Retriever Projections.",
+     "kurz": "Schieb den Kern in Risse, weg von roter Masse und Projections.",
+     "gefahr": [
+      "rand"
+     ],
+     "objekte": [
+      {
+       "art": "objekt",
+       "symbol": "portal",
+       "farbe": "lila",
+       "ort": "riss_1",
+       "text": "Riss: Kern hinein"
+      },
+      {
+       "art": "objekt",
+       "symbol": "portal",
+       "farbe": "lila",
+       "ort": "riss_2"
+      },
+      {
+       "art": "objekt",
+       "symbol": "portal",
+       "farbe": "lila",
+       "ort": "riss_3"
+      },
+      {
+       "art": "objekt",
+       "symbol": "portal",
+       "farbe": "lila",
+       "ort": "riss_4"
+      },
+      {
+       "art": "objekt",
+       "symbol": "portal",
+       "farbe": "lila",
+       "ort": "riss_5"
+      },
+      {
+       "art": "kugel",
+       "mechanik": "kern",
+       "ort": "mitte",
+       "nach": "riss_1",
+       "text": "Kern"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 200,
+        "anteil": 0.12
+       },
+       "beispiel": true
+      }
+     ]
+    }
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "szenen": {
+      "dps": {
+       "satz": "Lauf in den grünen Kreis oben (Pfeil), bleib darin, bis er verschwindet. Danach töte Projections, triff aber den Kern nicht.",
+       "kurz": "Steh im grünen Kreis oben (Pfeil), triff den Kern nicht.",
+       "gefahr": [
+        "rand"
+       ],
+       "objekte": [
+        {
+         "art": "kreis",
+         "mechanik": "gruene_kreise",
+         "ort": "kreis_pfeil",
+         "r": 180,
+         "fuellung": "umriss",
+         "text": "Pfeil: DPS",
+         "boden": "teilen"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "gruene_kreise",
+         "ort": "kreis_kreis",
+         "r": 180,
+         "fuellung": "umriss",
+         "text": "Kreis: Alacrity",
+         "boden": "teilen",
+         "rang": "neben"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "gruene_kreise",
+         "ort": "kreis_herz",
+         "r": 180,
+         "fuellung": "umriss",
+         "text": "Herz: Quickness",
+         "boden": "teilen",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "symbol": "portal",
+         "farbe": "lila",
+         "ort": "riss_1",
+         "text": "Riss: Kern hinein",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "symbol": "portal",
+         "farbe": "lila",
+         "ort": "riss_2",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "symbol": "portal",
+         "farbe": "lila",
+         "ort": "riss_3",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "symbol": "portal",
+         "farbe": "lila",
+         "ort": "riss_4",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "symbol": "portal",
+         "farbe": "lila",
+         "ort": "riss_5",
+         "rang": "neben"
+        },
+        {
+         "art": "kugel",
+         "mechanik": "kern",
+         "ort": "mitte",
+         "nach": "riss_1",
+         "text": "Kern"
+        },
+        {
+         "art": "du",
+         "ort": "kreis_pfeil"
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Geh in den grünen Kreis deiner Aufgabe. Gibst du Alacrity, geh unten rechts (Kreis). Gibst du Quickness, geh unten links (Herz).",
+       "kurz": "Alacrity unten rechts, Quickness unten links.",
+       "gefahr": [
+        "rand"
+       ],
+       "objekte": [
+        {
+         "art": "kreis",
+         "mechanik": "gruene_kreise",
+         "ort": "kreis_pfeil",
+         "r": 180,
+         "fuellung": "umriss",
+         "text": "Pfeil: DPS",
+         "boden": "teilen",
+         "rang": "neben"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "gruene_kreise",
+         "ort": "kreis_kreis",
+         "r": 180,
+         "fuellung": "umriss",
+         "text": "Kreis: Alacrity",
+         "boden": "teilen"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "gruene_kreise",
+         "ort": "kreis_herz",
+         "r": 180,
+         "fuellung": "umriss",
+         "text": "Herz: Quickness",
+         "boden": "teilen"
+        },
+        {
+         "art": "objekt",
+         "symbol": "portal",
+         "farbe": "lila",
+         "ort": "riss_1",
+         "text": "Riss: Kern hinein",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "symbol": "portal",
+         "farbe": "lila",
+         "ort": "riss_2",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "symbol": "portal",
+         "farbe": "lila",
+         "ort": "riss_3",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "symbol": "portal",
+         "farbe": "lila",
+         "ort": "riss_4",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "symbol": "portal",
+         "farbe": "lila",
+         "ort": "riss_5",
+         "rang": "neben"
+        },
+        {
+         "art": "kugel",
+         "mechanik": "kern",
+         "ort": "mitte",
+         "nach": "riss_1",
+         "text": "Kern",
+         "rang": "neben"
+        },
+        {
+         "art": "du",
+         "ort": "kreis_kreis"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Geh in den grünen Kreis deiner Aufgabe: Alacrity unten rechts, Quickness unten links. Halt alle in den Kreisen am Leben.",
+       "kurz": "Geh in deinen Kreis, halt alle darin am Leben.",
+       "gefahr": [
+        "rand"
+       ],
+       "objekte": [
+        {
+         "art": "kreis",
+         "mechanik": "gruene_kreise",
+         "ort": "kreis_pfeil",
+         "r": 180,
+         "fuellung": "umriss",
+         "text": "Pfeil: DPS",
+         "boden": "teilen",
+         "rang": "neben"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "gruene_kreise",
+         "ort": "kreis_kreis",
+         "r": 180,
+         "fuellung": "umriss",
+         "text": "Kreis: Alacrity",
+         "boden": "teilen"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "gruene_kreise",
+         "ort": "kreis_herz",
+         "r": 180,
+         "fuellung": "umriss",
+         "text": "Herz: Quickness",
+         "boden": "teilen"
+        },
+        {
+         "art": "objekt",
+         "symbol": "portal",
+         "farbe": "lila",
+         "ort": "riss_1",
+         "text": "Riss: Kern hinein",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "symbol": "portal",
+         "farbe": "lila",
+         "ort": "riss_2",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "symbol": "portal",
+         "farbe": "lila",
+         "ort": "riss_3",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "symbol": "portal",
+         "farbe": "lila",
+         "ort": "riss_4",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "symbol": "portal",
+         "farbe": "lila",
+         "ort": "riss_5",
+         "rang": "neben"
+        },
+        {
+         "art": "kugel",
+         "mechanik": "kern",
+         "ort": "mitte",
+         "nach": "riss_1",
+         "text": "Kern",
+         "rang": "neben"
+        },
+        {
+         "art": "du",
+         "ort": "kreis_herz"
+        }
+       ]
+      },
+      "schieber": {
+       "satz": "Schieb den Kern mit Einzeltreffern nacheinander in die Risse. Mehr Risse bedeuten mehr Schaden im Burn. Halt den Kern weg von der roten Masse und von Retriever Projections.",
+       "kurz": "Schieb den Kern in Risse, weg von roter Masse und Projections.",
+       "gefahr": [
+        "rand"
+       ],
+       "objekte": [
+        {
+         "art": "objekt",
+         "symbol": "portal",
+         "farbe": "lila",
+         "ort": "riss_1",
+         "text": "Riss: Kern hinein"
+        },
+        {
+         "art": "objekt",
+         "symbol": "portal",
+         "farbe": "lila",
+         "ort": "riss_2"
+        },
+        {
+         "art": "objekt",
+         "symbol": "portal",
+         "farbe": "lila",
+         "ort": "riss_3"
+        },
+        {
+         "art": "objekt",
+         "symbol": "portal",
+         "farbe": "lila",
+         "ort": "riss_4"
+        },
+        {
+         "art": "objekt",
+         "symbol": "portal",
+         "farbe": "lila",
+         "ort": "riss_5"
+        },
+        {
+         "art": "kugel",
+         "mechanik": "kern",
+         "ort": "mitte",
+         "nach": "riss_1",
+         "text": "Kern"
+        },
+        {
+         "art": "du",
+         "ort": {
+          "winkel": 200,
+          "anteil": 0.12
+         },
+         "beispiel": true
+        }
+       ]
+      }
+     }
+    }
+   },
+   "alles": {
+    "satz": "Drei Rollen stehen in den grünen Kreisen. Der Kern-Schieber schiebt den Kern in die Risse.",
+    "objekte": [
+     {
+      "art": "kreis",
+      "mechanik": "gruene_kreise",
+      "ort": "kreis_pfeil",
+      "r": 180,
+      "fuellung": "umriss",
+      "text": "Pfeil: DPS",
+      "boden": "teilen"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "gruene_kreise",
+      "ort": "kreis_kreis",
+      "r": 180,
+      "fuellung": "umriss",
+      "text": "Kreis: Alacrity",
+      "boden": "teilen"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "gruene_kreise",
+      "ort": "kreis_herz",
+      "r": 180,
+      "fuellung": "umriss",
+      "text": "Herz: Quickness",
+      "boden": "teilen"
+     },
+     {
+      "art": "objekt",
+      "symbol": "portal",
+      "farbe": "lila",
+      "ort": "riss_1",
+      "text": "Riss: Kern hinein"
+     },
+     {
+      "art": "objekt",
+      "symbol": "portal",
+      "farbe": "lila",
+      "ort": "riss_2"
+     },
+     {
+      "art": "objekt",
+      "symbol": "portal",
+      "farbe": "lila",
+      "ort": "riss_3"
+     },
+     {
+      "art": "objekt",
+      "symbol": "portal",
+      "farbe": "lila",
+      "ort": "riss_4"
+     },
+     {
+      "art": "objekt",
+      "symbol": "portal",
+      "farbe": "lila",
+      "ort": "riss_5"
+     },
+     {
+      "art": "kugel",
+      "mechanik": "kern",
+      "ort": "mitte",
+      "nach": "riss_1",
+      "text": "Kern"
+     },
+     {
+      "art": "spieler",
+      "ort": "kreis_pfeil",
+      "text": "DPS",
+      "beispiel": true
+     },
+     {
+      "art": "spieler",
+      "ort": "kreis_kreis",
+      "text": "Tank",
+      "beispiel": true
+     },
+     {
+      "art": "spieler",
+      "ort": "kreis_herz",
+      "text": "Heiler",
+      "beispiel": true
+     },
+     {
+      "art": "spieler",
+      "ort": {
+       "winkel": 200,
+       "anteil": 0.12
+      },
+      "text": "Kern-Schieber",
+      "beispiel": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "burn",
+   "titel": "Burn: alle auf KC",
+   "hp": "nach dem Riss, etwa 20 s",
+   "ei_phasen": [
+    "Burn 1 (1 orbs)",
+    "Burn 2 (1 orbs)",
+    "Burn 3 (1 orbs)",
+    "Leftover 2",
+    "Leftover 3"
+   ],
+   "mechaniken": [],
+   "was": "KC baut sich in der Mitte auf und nimmt 20 s lang mehr Schaden.",
+   "szenen": {
+    "dps": {
+     "satz": "Lauf zu KC in die Mitte, mach so viel Schaden wie möglich. Heb dir starke Fähigkeiten dafür auf.",
+     "kurz": "Lauf in die Mitte, wirf alles rein.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "kc_mitte"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_burn"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Bleib an KC in der Mitte, mach Schaden. Steht er auf, zieh ihn an den rechten Rand.",
+     "kurz": "Bleib an KC, zieh ihn danach nach rechts."
+    },
+    "heiler": {
+     "satz": "Halt im Burn alle Boons oben, heil nur bei Bedarf. Jede Sekunde Schaden zählt.",
+     "kurz": "Halt Boons oben, heil nur bei Bedarf."
+    },
+    "schieber": {
+     "satz": "Mach Schaden auf KC wie alle anderen. Der Kern ist erst nach der nächsten Breakbar wieder deine Aufgabe.",
+     "kurz": "Mach mit allen Schaden auf KC."
+    }
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "szenen": {
+      "dps": {
+       "satz": "Lauf zu KC in die Mitte, mach so viel Schaden wie möglich. Heb dir starke Fähigkeiten dafür auf.",
+       "kurz": "Lauf in die Mitte, wirf alles rein.",
+       "gefahr": [
+        "rand"
+       ],
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "kc_mitte_cm"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_burn_cm"
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Bleib an KC in der Mitte, mach Schaden. Steht er auf, zieh ihn an den rechten Rand.",
+       "kurz": "Bleib an KC, zieh ihn danach nach rechts."
+      },
+      "heiler": {
+       "satz": "Halt im Burn alle Boons oben, heil nur bei Bedarf. Jede Sekunde Schaden zählt.",
+       "kurz": "Halt Boons oben, heil nur bei Bedarf."
+      },
+      "schieber": {
+       "satz": "Mach Schaden auf KC wie alle anderen. Der Kern ist erst nach der nächsten Breakbar wieder deine Aufgabe.",
+       "kurz": "Mach mit allen Schaden auf KC."
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "kugeln",
+   "titel": "Bei 66 und 33 %: Kugeln fangen",
+   "hp": "bei 66 und 33 %",
+   "ei_phasen": [],
+   "abschnitte": [
+    "Pause nach 66 %",
+    "Pause nach 33 %"
+   ],
+   "mechaniken": [
+    "GW.Orb",
+    "GR.Orb",
+    "BW.Orb",
+    "BR.Orb",
+    "M.B.# 66%",
+    "M.B.# 33%"
+   ],
+   "was": "Weiße und rote Kugeln fliegen auf KC zu: Jeder fängt nur die eigene Farbe.",
+   "szenen": {
+    "dps": {
+     "satz": "Fang die Kugeln deiner Farbe, bevor sie KC erreichen. Lass die anderen vorbei.",
+     "kurz": "Fang nur Kugeln deiner Farbe.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "kc_mitte"
+      },
+      {
+       "art": "kugel",
+       "mechanik": "GW.Orb",
+       "ort": {
+        "winkel": 140,
+        "anteil": 0.8
+       },
+       "nach": "kc_mitte",
+       "text": "Weiße Kugel: Weiße fangen"
+      },
+      {
+       "art": "kugel",
+       "mechanik": "GR.Orb",
+       "ort": {
+        "winkel": 20,
+        "anteil": 0.8
+       },
+       "nach": "kc_mitte",
+       "text": "Rote Kugel: Rote fangen"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "winkel": 140,
+        "anteil": 0.4
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Fang Kugeln deiner Farbe wie alle anderen. KC bleibt in dieser Zeit in der Mitte stehen.",
+     "kurz": "Fang Kugeln deiner Farbe."
+    },
+    "heiler": {
+     "satz": "Fang Kugeln deiner Farbe, heil danach alle mit falscher Kugel.",
+     "kurz": "Fang Kugeln, heil Getroffene."
+    },
+    "schieber": {
+     "satz": "Fang Kugeln deiner Farbe wie alle anderen.",
+     "kurz": "Fang Kugeln deiner Farbe."
+    }
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "szenen": {
+      "dps": {
+       "satz": "Fang die Kugeln deiner Farbe, bevor sie KC erreichen. Lass die anderen vorbei.",
+       "kurz": "Fang nur Kugeln deiner Farbe.",
+       "gefahr": [
+        "rand"
+       ],
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "kc_mitte_cm"
+        },
+        {
+         "art": "kugel",
+         "mechanik": "GW.Orb",
+         "ort": {
+          "winkel": 140,
+          "anteil": 0.8
+         },
+         "nach": "kc_mitte_cm",
+         "text": "Weiße Kugel: Weiße fangen"
+        },
+        {
+         "art": "kugel",
+         "mechanik": "GR.Orb",
+         "ort": {
+          "winkel": 20,
+          "anteil": 0.8
+         },
+         "nach": "kc_mitte_cm",
+         "text": "Rote Kugel: Rote fangen"
+        },
+        {
+         "art": "du",
+         "ort": {
+          "winkel": 140,
+          "anteil": 0.4
+         },
+         "beispiel": true
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Fang Kugeln deiner Farbe wie alle anderen. KC bleibt in dieser Zeit in der Mitte stehen.",
+       "kurz": "Fang Kugeln deiner Farbe."
+      },
+      "heiler": {
+       "satz": "Fang Kugeln deiner Farbe, heil danach alle mit falscher Kugel.",
+       "kurz": "Fang Kugeln, heil Getroffene."
+      },
+      "schieber": {
+       "satz": "Fang Kugeln deiner Farbe wie alle anderen.",
+       "kurz": "Fang Kugeln deiner Farbe."
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "spaet",
+   "titel": "Zweite und dritte Runde: Trümmer",
+   "hp": "66 bis 0 %",
+   "hp_bereich": [
+    66,
+    0
+   ],
+   "ei_phasen": [
+    "Phase 2",
+    "Pre-Burn 2",
+    "Keep Construct Breakbar 2",
+    "Phase 3",
+    "Pre-Burn 3",
+    "Keep Construct Breakbar 3"
+   ],
+   "mechaniken": [
+    "Fixate",
+    "Merge",
+    "Bomb",
+    "Pizza",
+    "Jump",
+    "Debris"
+   ],
+   "was": "Die Runde wiederholt sich, unter 33 % fallen Trümmer in orangen Kreisen.",
+   "szenen": {
+    "dps": {
+     "satz": "Spiel die Runde wie die erste. Unter 33 % geh aus den kleinen orangen Kreisen: Dort fallen Trümmer.",
+     "kurz": "Spiel wie Runde eins, geh aus Trümmerkreisen.",
+     "objekte": [
+      {
+       "art": "objekt",
+       "symbol": "statue",
+       "farbe": "grau",
+       "ort": "statue_lo",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "symbol": "statue",
+       "farbe": "grau",
+       "ort": "statue_lmu",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "symbol": "statue",
+       "farbe": "grau",
+       "ort": "statue_lu",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "symbol": "statue",
+       "farbe": "grau",
+       "ort": "statue_ro",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "symbol": "statue",
+       "farbe": "grau",
+       "ort": "statue_rm",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "symbol": "statue",
+       "farbe": "grau",
+       "ort": "statue_ru",
+       "rang": "neben"
+      },
+      {
+       "art": "keile",
+       "mechanik": "Pizza",
+       "ort": "kc_spaet",
+       "zahl": 3,
+       "breite": 33.75,
+       "start": 22.5,
+       "r": 1120,
+       "text": "Klingen: nicht darin stehen"
+      },
+      {
+       "art": "boss",
+       "ort": "kc_spaet"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Debris",
+       "ort": {
+        "winkel": 300,
+        "anteil": 0.3
+       },
+       "text": "Trümmer: raus",
+       "boden": "warnung"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Debris",
+       "ort": {
+        "winkel": 60,
+        "anteil": 0.45
+       },
+       "boden": "warnung"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Debris",
+       "ort": {
+        "winkel": 200,
+        "anteil": 0.5
+       },
+       "boden": "warnung"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_spaet"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Halt KC dort, wo die Gruppe Projections tötet. Weich Trümmerkreisen aus.",
+     "kurz": "Halt KC ruhig, weich Trümmern aus.",
+     "objekte": [
+      {
+       "art": "objekt",
+       "symbol": "statue",
+       "farbe": "grau",
+       "ort": "statue_lo",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "symbol": "statue",
+       "farbe": "grau",
+       "ort": "statue_lmu",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "symbol": "statue",
+       "farbe": "grau",
+       "ort": "statue_lu",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "symbol": "statue",
+       "farbe": "grau",
+       "ort": "statue_ro",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "symbol": "statue",
+       "farbe": "grau",
+       "ort": "statue_rm",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt",
+       "symbol": "statue",
+       "farbe": "grau",
+       "ort": "statue_ru",
+       "rang": "neben"
+      },
+      {
+       "art": "keile",
+       "mechanik": "Pizza",
+       "ort": "kc_spaet",
+       "zahl": 3,
+       "breite": 33.75,
+       "start": 22.5,
+       "r": 1120,
+       "text": "Klingen: nicht darin stehen"
+      },
+      {
+       "art": "boss",
+       "ort": "kc_spaet"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Debris",
+       "ort": {
+        "winkel": 300,
+        "anteil": 0.3
+       },
+       "text": "Trümmer: raus",
+       "boden": "warnung"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Debris",
+       "ort": {
+        "winkel": 60,
+        "anteil": 0.45
+       },
+       "boden": "warnung"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Debris",
+       "ort": {
+        "winkel": 200,
+        "anteil": 0.5
+       },
+       "boden": "warnung"
+      },
+      {
+       "art": "du",
+       "ort": "tank_spaet"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Heil nach jedem Trümmerregen und nach den Klingen. Unter 33 % kommt der meiste Schaden.",
+     "kurz": "Heil nach Trümmern und Klingen."
+    },
+    "schieber": {
+     "satz": "Schieb den Kern nach jeder Breakbar in einen Riss.",
+     "kurz": "Schieb den Kern in einen Riss."
+    }
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "szenen": {
+      "dps": {
+       "satz": "Spiel die Runde wie die erste. Unter 33 % geh aus den kleinen orangen Kreisen: Dort fallen Trümmer.",
+       "kurz": "Spiel wie Runde eins, geh aus Trümmerkreisen.",
+       "gefahr": [
+        "rand"
+       ],
+       "objekte": [
+        {
+         "art": "objekt",
+         "symbol": "statue",
+         "farbe": "grau",
+         "ort": "statue_lo",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "symbol": "statue",
+         "farbe": "grau",
+         "ort": "statue_lmu",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "symbol": "statue",
+         "farbe": "grau",
+         "ort": "statue_lu",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "symbol": "statue",
+         "farbe": "grau",
+         "ort": "statue_ro",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "symbol": "statue",
+         "farbe": "grau",
+         "ort": "statue_rm",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "symbol": "statue",
+         "farbe": "grau",
+         "ort": "statue_ru",
+         "rang": "neben"
+        },
+        {
+         "art": "keile",
+         "mechanik": "Pizza",
+         "ort": "kc_spaet_cm",
+         "zahl": 3,
+         "breite": 33.75,
+         "start": 22.5,
+         "r": 1120,
+         "text": "Klingen: nicht darin stehen"
+        },
+        {
+         "art": "boss",
+         "ort": "kc_spaet_cm"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "Debris",
+         "ort": {
+          "winkel": 300,
+          "anteil": 0.3
+         },
+         "text": "Trümmer: raus",
+         "boden": "warnung"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "Debris",
+         "ort": {
+          "winkel": 60,
+          "anteil": 0.45
+         },
+         "boden": "warnung"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "Debris",
+         "ort": {
+          "winkel": 200,
+          "anteil": 0.5
+         },
+         "boden": "warnung"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_spaet_cm"
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Halt KC dort, wo die Gruppe Projections tötet. Weich Trümmerkreisen aus.",
+       "kurz": "Halt KC ruhig, weich Trümmern aus.",
+       "gefahr": [
+        "rand"
+       ],
+       "objekte": [
+        {
+         "art": "objekt",
+         "symbol": "statue",
+         "farbe": "grau",
+         "ort": "statue_lo",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "symbol": "statue",
+         "farbe": "grau",
+         "ort": "statue_lmu",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "symbol": "statue",
+         "farbe": "grau",
+         "ort": "statue_lu",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "symbol": "statue",
+         "farbe": "grau",
+         "ort": "statue_ro",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "symbol": "statue",
+         "farbe": "grau",
+         "ort": "statue_rm",
+         "rang": "neben"
+        },
+        {
+         "art": "objekt",
+         "symbol": "statue",
+         "farbe": "grau",
+         "ort": "statue_ru",
+         "rang": "neben"
+        },
+        {
+         "art": "keile",
+         "mechanik": "Pizza",
+         "ort": "kc_spaet_cm",
+         "zahl": 3,
+         "breite": 33.75,
+         "start": 22.5,
+         "r": 1120,
+         "text": "Klingen: nicht darin stehen"
+        },
+        {
+         "art": "boss",
+         "ort": "kc_spaet_cm"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "Debris",
+         "ort": {
+          "winkel": 300,
+          "anteil": 0.3
+         },
+         "text": "Trümmer: raus",
+         "boden": "warnung"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "Debris",
+         "ort": {
+          "winkel": 60,
+          "anteil": 0.45
+         },
+         "boden": "warnung"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "Debris",
+         "ort": {
+          "winkel": 200,
+          "anteil": 0.5
+         },
+         "boden": "warnung"
+        },
+        {
+         "art": "du",
+         "ort": "tank_spaet_cm"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Heil nach jedem Trümmerregen und nach den Klingen. Unter 33 % kommt der meiste Schaden.",
+       "kurz": "Heil nach Trümmern und Klingen."
+      },
+      "schieber": {
+       "satz": "Schieb den Kern nach jeder Breakbar in einen Riss.",
+       "kurz": "Schieb den Kern in einen Riss."
+      }
+     }
+    }
+   }
+  }
+ ],
+ "mechaniken": [
+  {
+   "id": "kc",
+   "form": "boss",
+   "text": {
+    "name": "Keep Construct (KC)",
+    "was": "Steinkoloss. Er steht zu Beginn rechts, später in der Mitte."
+   },
+   "art": "wissen",
+   "info": "KC steht zu Beginn rechts und geht später in die Mitte.",
+   "tun": "Greif ihn mit der Gruppe an."
+  },
+  {
+   "id": "kern",
+   "form": "kugel",
+   "farbe": "rosa",
+   "text": {
+    "name": "Kern",
+    "was": "Nach den grünen Kreisen liegt der Kern frei in der Mitte. Er rollt, wenn man ihn trifft.",
+    "ausweichen": "Nur der Kern-Schieber trifft ihn, mit einzelnen Treffern Richtung Riss."
+   },
+   "art": "aufgabe",
+   "info": "Nach den grünen Kreisen liegt der Kern frei in der Mitte.",
+   "tun": "Triff ihn nur als Kern-Schieber, mit einzelnen Treffern.",
+   "verhalten": {
+    "art": "bewegt",
+    "beleg": "Der Kern rollt, wenn Spieler ihn treffen, und fällt in einen Riss (Elite Insights: Kern durch Risse geschoben).",
+    "quelle": "Q4"
+   }
+  },
+  {
+   "id": "gruene_kreise",
+   "form": "kreis",
+   "farbe": "gruen",
+   "text": {
+    "name": "Grüne Kreise",
+    "was": "Nach der Breakbar erscheinen drei grüne Kreise. Stehen in jedem mindestens zwei Spieler, erscheint nach 10 s der Kern.",
+    "ausweichen": "Bleib in deinem Kreis, bis er verschwindet."
+   },
+   "anzahl": {
+    "min": 2
+   },
+   "zuweisung": "gruppe",
+   "folge": "Stehen in einem Kreis weniger als zwei Spieler, wipt die Gruppe.",
+   "art": "teilen",
+   "info": "Drei grüne Kreise (Greens) brauchen je mindestens zwei Spieler.",
+   "tun": "Bleib in deinem Kreis, bis er verschwindet.",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Der grüne Kreis füllt sich in 8 Sekunden um Xera's Phantasm, dann ist er voll.",
+    "quelle": "Q4"
+   },
+   "r": 210,
+   "quelle": "Q4",
+   "zeit": {
+    "laedt": 8000,
+    "lebt": 8000,
+    "quelle": "Q4",
+    "beleg": "Elite Insights: der grüne Kreis um jeden Xera's Phantasm füllt sich in 8 s (Radius 210); Replay 42yj: drei Wellen, je 8,0 s."
+   }
+  },
+  {
+   "ei_name": "Fixate",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Eine Projection verfolgt dich.",
+   "tun": "Stell dich hinter KC und töte die Projection dort.",
+   "verhalten": {
+    "art": "folgt",
+    "beleg": "Die Projection hängt an einem Spieler und folgt ihm (Elite Insights zeichnet die Fessel).",
+    "quelle": "Q4"
+   }
+  },
+  {
+   "ei_name": "Merge",
+   "form": "add",
+   "art": "ausweichen",
+   "info": "Berühren sich zwei Projections, verschmelzen sie zu einer starken.",
+   "tun": "Töte Projections einzeln und schnell."
+  },
+  {
+   "ei_name": "Bomb",
+   "form": "kreis",
+   "r": 550,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "raus",
+   "info": "Jeder Spieler bekommt einen großen Kreis, der sich 10 s lang füllt.",
+   "tun": "Steh allein in deinem Kreis, jeder fremde Kreis kostet dich Leben.",
+   "symbol": "bombe",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Der Kreis liegt um jeden Spieler und füllt sich bis zur Explosion.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "laedt": 10000,
+    "lebt": 10000,
+    "quelle": "L5",
+    "beleg": "Xera's Fury in 12 Logs: 8 bis 10 Spieler zugleich, je 10,0 s. Verlust je Spieler: ein Kreis 19 %, zwei 35 %, drei 47 %, vier und mehr 59 % Leben (Median, mit Heilung)."
+   }
+  },
+  {
+   "ei_name": "Pizza",
+   "form": "keile",
+   "r": 1600,
+   "farbe": "rosa",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Unter 75 % Leben drehen sich Klingen bis zur Wand, unter 50 % zwei.",
+   "tun": "Bleib zwischen den Klingen, nie im Kreis unter KC.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Klinge steht 2 s still und springt dann jede Sekunde 45 Grad gegen den Uhrzeigersinn weiter, 9 Stellungen in 10 s.",
+    "quelle": "L5"
+   },
+   "breite": 33.75
+  },
+  {
+   "ei_name": "Jump",
+   "form": "kreis",
+   "r": 400,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "KC markiert einen Spieler mit rotem Strahl und springt auf dessen Platz.",
+   "tun": "Geh aus dem orangen Kreis, bevor KC landet.",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Der Landekreis liegt dort, wo der markierte Spieler bei Beginn des Sprungs stand, und füllt sich bis zur Landung.",
+    "quelle": "L5"
+   },
+   "zeit": {
+    "laedt": 2560,
+    "quelle": "L5",
+    "beleg": "Tower Drop in 12 Logs: Landung 2,54 bis 2,58 s nach Beginn des Sprungs; der Sprung beginnt 2,1 s nach dem roten Strahl (Incoming!, 2,5 s)."
+   }
+  },
+  {
+   "ei_name": "Core Hit",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Jeder Treffer auf den Kern verschiebt ihn.",
+   "tun": "Schieb den Kern gezielt Richtung Riss."
+  },
+  {
+   "ei_name": "Rift#",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Rollt der Kern in einen Riss, nimmt KC mehr Schaden.",
+   "tun": "Schieb den Kern weiter in die nächsten Risse."
+  },
+  {
+   "ei_name": "GW.Orb",
+   "form": "kugel",
+   "farbe": "weiss",
+   "anzahl": {
+    "min": 1,
+    "max": 1
+   },
+   "zuweisung": "frei",
+   "folge": "Fängt niemand die Kugel, trifft KCs Magic Blast stärker.",
+   "art": "aufgabe",
+   "info": "Weiße Kugeln fliegen vom Rand zu KC.",
+   "tun": "Fang sie, wenn deine Farbe weiß ist.",
+   "verhalten": {
+    "art": "bewegt",
+    "beleg": "Die weiße Kugel fliegt vom Rand geradeaus zu KC.",
+    "quelle": "Q4"
+   }
+  },
+  {
+   "ei_name": "GR.Orb",
+   "form": "kugel",
+   "farbe": "rot",
+   "anzahl": {
+    "min": 1,
+    "max": 1
+   },
+   "zuweisung": "frei",
+   "folge": "Fängt niemand die Kugel, trifft KCs Magic Blast stärker.",
+   "art": "aufgabe",
+   "info": "Rote Kugeln fliegen vom Rand zu KC.",
+   "tun": "Fang sie, wenn deine Farbe rot ist.",
+   "verhalten": {
+    "art": "bewegt",
+    "beleg": "Die rote Kugel fliegt vom Rand geradeaus zu KC.",
+    "quelle": "Q4"
+   }
+  },
+  {
+   "ei_name": "BW.Orb",
+   "form": "kugel",
+   "farbe": "weiss",
+   "art": "aufgabe",
+   "info": "Du hast eine weiße Kugel gefangen, die nicht deine Farbe hat.",
+   "tun": "Fang nur Kugeln deiner Farbe."
+  },
+  {
+   "ei_name": "BR.Orb",
+   "form": "kugel",
+   "farbe": "rot",
+   "art": "aufgabe",
+   "info": "Du hast eine rote Kugel gefangen, die nicht deine Farbe hat.",
+   "tun": "Fang nur Kugeln deiner Farbe."
+  },
+  {
+   "ei_name": "M.B.# 66%",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Bis 66 % hat KC ungefangene Kugeln gefressen.",
+   "tun": "Fang Kugeln deiner Farbe, damit keine KC erreicht."
+  },
+  {
+   "ei_name": "M.B.# 33%",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Bis 33 % hat KC ungefangene Kugeln gefressen.",
+   "tun": "Fang Kugeln deiner Farbe, damit keine KC erreicht."
+  },
+  {
+   "ei_name": "Debris",
+   "form": "kreis",
+   "r": 150,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Unter 33 % fallen Trümmer in kleinen Trümmerkreisen.",
+   "tun": "Geh aus den Trümmerkreisen.",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Die Trümmerkreise füllen sich 3 Sekunden, dann schlagen die Trümmer ein.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "laedt": 3000,
+    "lebt": 4000,
+    "quelle": "Q4",
+    "beleg": "Elite Insights: 3 s Warnung, dann 1 s Einschlag. Replay 42yj: 120 Kreise in 11 s, also etwa 11 neue je Sekunde."
+   }
+  }
+ ],
+ "geplant_gespielt": {
+  "geplant": "Gedacht: Der Kern geht durch möglichst viele der fünf Risse. Tank und Kern-Schieber haben feste Aufgaben.",
+  "quelle": "Q2",
+  "punkte": [
+   {
+    "thema": "Risse",
+    "heute": "Heute reicht meist ein Riss je Burn, so im Top-Log.",
+    "quelle": "L3",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Schwelle",
+    "heute": "Steht KC kurz vor 66 oder 33 %, drücken ihn starke Gruppen direkt darunter.",
+    "quelle": "Q1",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Gruppe",
+    "heute": "Heute spielen Gruppen Power-DPS und Supports, die tanken können. CM-Kämpfe in unseren Logs dauern im Median etwa 6 Minuten.",
+    "quelle": "L2",
+    "sicherheit": "wahrscheinlich"
+   }
+  ]
+ },
+ "cheese": [
+  {
+   "titel": "Nur so viele Risse wie nötig",
+   "text": "Mit viel Schaden reicht ein Riss: Der Kern-Schieber lässt den Kern danach liegen.",
+   "wer": "Stammgruppen mit hohem Schaden",
+   "risiko": "Reicht der Schaden nicht, dauert der Kampf eine Runde länger.",
+   "voraussetzungen": [
+    "Die Gruppe macht im Burn viel Schaden",
+    "Ein sicherer Kern-Schieber"
+   ],
+   "ausloeser": "Der Kern liegt frei, die nächste Schwelle ist nah.",
+   "abbruch": "Der Burn endet und KC steht noch über der Schwelle.",
+   "rueckfall": "Schieb in der nächsten Runde den Kern durch mehrere Risse.",
+   "quelle": "Q1"
+  },
+  {
+   "titel": "Breakbar knapp vor der Schwelle stehen lassen",
+   "text": "Lass die Breakbar stehen und drück KC knapp unter 66 oder 33 %.",
+   "wer": "Starke Gruppen",
+   "risiko": "Verfehlst du die Schwelle, beginnt die Runde neu.",
+   "voraussetzungen": [
+    "Viel Schaden",
+    "Klare Ansage, wann die Breakbar bricht"
+   ],
+   "ausloeser": "Die Breakbar erscheint kurz vor einer Schwelle.",
+   "abbruch": "Die Breakbar ist fast abgelaufen und die Schwelle ist noch nicht erreicht.",
+   "rueckfall": "Brich die Breakbar sofort, spiel den Kern wie gewohnt.",
+   "quelle": "Q1"
+  }
+ ],
+ "videos": [
+  {
+   "titel": "GW2 | Keep Construct CM | Heal Troubadour",
+   "kanal": "ValfynGaming",
+   "datum": "2026-09-03",
+   "url": "https://www.youtube.com/watch?v=CU09D5BvZE8",
+   "art": "pov",
+   "modus": "cm",
+   "zeitmarke_s": 0
+  },
+  {
+   "titel": "[GW2] 6-man Keep Construct | Druid PoV",
+   "kanal": "Sorra",
+   "datum": "2026-07-17",
+   "url": "https://www.youtube.com/watch?v=b-79fbdWkGk",
+   "art": "pov",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  },
+  {
+   "titel": "[GW2] Infallible Stronghold of the Faithful | Mesmer PoV",
+   "kanal": "Luthi",
+   "datum": "2026-04-13",
+   "url": "https://www.youtube.com/watch?v=yzxy2Q9fxAI",
+   "art": "rekord",
+   "modus": "normal",
+   "zeitmarke_s": 235
+  }
+ ],
+ "unklar": [
+  {
+   "id": "riss-lage",
+   "thema": "Lage der Risse",
+   "text": "Die Risse stammen aus einem Replay, alle drei Wellen am selben Ort. Zwei weitere Replays zeigen keine Risse. Ob sie in jedem Kampf dort liegen, ist offen.",
+   "quellen": [
+    "L5",
+    "Q7"
+   ],
+   "bezug": [
+    "schritt:kern"
+   ]
+  },
+  {
+   "id": "kreise-lage",
+   "thema": "Lage der grünen Kreise",
+   "text": "Die grünen Kreise lagen in allen drei Wellen am selben Ort. Welcher Marker zu welchem Kreis gehört, legt die Gruppe fest.",
+   "quellen": [
+    "L5",
+    "Q3",
+    "Q1"
+   ],
+   "bezug": [
+    "ort:kreis_pfeil",
+    "ort:kreis_kreis",
+    "ort:kreis_herz"
+   ]
+  },
+  {
+   "id": "magic-blast-stapel",
+   "thema": "Magic Blast: wie viele Stacks",
+   "text": "Snow Crows nennt 15 Stacks gefährlich, 30 tödlich. Hardstuck und GuildJen nennen über 20 Stacks einen wahrscheinlichen Wipe.",
+   "quellen": [
+    "Q3",
+    "Q1",
+    "Q2"
+   ],
+   "bezug": [
+    "schritt:kugeln"
+   ]
+  },
+  {
+   "id": "g_rand-breite",
+   "thema": "Breite der roten Masse",
+   "text": "Die Breite der roten Masse ist nicht belegt. Der Ring in der Skizze ist geschätzt.",
+   "quellen": [
+    "Q1"
+   ],
+   "bezug": [
+    "modus:cm",
+    "schritt:kern"
+   ]
+  },
+  {
+   "id": "g_klingen-farbe",
+   "thema": "Farbe der Klingen",
+   "text": "Snow Crows nennt die drehenden Streifen orange, Hardstuck und Elite Insights rosa. Die Skizze zeigt sie rosa.",
+   "quellen": [
+    "Q3",
+    "Q1",
+    "Q4"
+   ],
+   "bezug": [
+    "mechanik:Pizza"
+   ]
+  }
+ ],
+ "mechanik_liste": [
+  {
+   "id": "phantasmen",
+   "name": "Projections an KC töten",
+   "karten": [
+    "Fixate",
+    "Merge"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "tank": null
+    },
+    "schritte": [
+     "anfang",
+     "spaet"
+    ]
+   },
+   "szene": {
+    "dauer": 21000,
+    "zeitachse": {
+     "start": 15000
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "KC",
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ph_kc_1"
+       },
+       {
+        "t": 3000,
+        "ort": "ph_kc_1"
+       },
+       {
+        "t": 8000,
+        "ort": "ph_kc_2"
+       },
+       {
+        "t": 14600,
+        "ort": "ph_kc_2"
+       },
+       {
+        "t": 14700,
+        "ort": "ph_kc_3",
+        "art": "sprung"
+       }
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ph_gruppe_1"
+       },
+       {
+        "t": 3000,
+        "ort": "ph_gruppe_1"
+       },
+       {
+        "t": 8000,
+        "ort": "ph_gruppe_2"
+       },
+       {
+        "t": 17000,
+        "ort": "ph_gruppe_2"
+       },
+       {
+        "t": 19100,
+        "ort": "ph_gruppe_3"
+       }
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "geist",
+      "art": "add",
+      "text": "Projection",
+      "legende": "Projection",
+      "silhouette": "geist",
+      "quelle": "L5",
+      "nur_in": [
+       "hinter"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ph_geist_1"
+       },
+       {
+        "t": 8000,
+        "ort": "ph_geist_1"
+       },
+       {
+        "t": 12000,
+        "ort": "ph_geist_2"
+       },
+       {
+        "t": 14000,
+        "ort": "ph_geist_3"
+       },
+       {
+        "t": 19100,
+        "ort": "ph_geist_tod"
+       }
+      ],
+      "beispiel": true,
+      "bis": 19100,
+      "von": 5000
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "quelle": "L5",
+      "zeige_weg": true,
+      "nur_in": [
+       "hinter"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ph_du_1"
+       },
+       {
+        "t": 3000,
+        "ort": "ph_du_1"
+       },
+       {
+        "t": 8000,
+        "ort": "ph_du_2"
+       },
+       {
+        "t": 11000,
+        "ort": "ph_du_3"
+       },
+       {
+        "t": 17000,
+        "ort": "ph_du_3"
+       },
+       {
+        "t": 19100,
+        "ort": "ph_du_4"
+       }
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "geist_weg",
+      "art": "add",
+      "text": "Projection",
+      "legende": "Projection",
+      "silhouette": "geist",
+      "beispiel": true,
+      "quelle": "L5",
+      "nur_in": [
+       "entgegen"
+      ],
+      "weg": [{"t": 0, "ort": "ph_geist_1"}, {"t": 8000, "ort": "ph_geist_1"}, {"t": 11000, "ort": "ph_falsch_tod"}],
+      "bis": 19100,
+      "von": 5000
+     },
+     {
+      "id": "du_weg",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q1",
+      "zeige_weg": true,
+      "nur_in": [
+       "entgegen"
+      ],
+      "weg": [{"t": 0, "ort": "ph_du_1"}, {"t": 3000, "ort": "ph_du_1"}, {"t": 8000, "ort": "ph_du_2"}, {"t": 11000, "ort": "ph_falsch_du"}]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "licht",
+      "art": "kreis",
+      "von": 0,
+      "ort": "statue_lu",
+      "bis": 5000,
+      "r": 300,
+      "farbe": "blau",
+      "legende": "Statue leuchtet",
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights zeigt 5 s vorher einen hellblauen Kreis, Radius 300, an der Statue."
+      }
+     },
+     {
+      "id": "fixate",
+      "art": "marke",
+      "von": 6500,
+      "symbol": "stern",
+      "an": "du",
+      "bis": 19100,
+      "mechanik": "Fixate",
+      "legende": "Fixate: Projection folgt dir",
+      "nur_in": [
+       "hinter"
+      ],
+      "beleg": {
+       "quelle": "L5",
+       "satz": "Top-Log 42yj: Fixated am Spieler von 21,5 bis 34,1 s, bis die Projektion stirbt."
+      }
+     },
+     {
+      "id": "fixate_weg",
+      "art": "marke",
+      "von": 6500,
+      "symbol": "stern",
+      "an": "du_weg",
+      "bis": 19100,
+      "mechanik": "Fixate",
+      "legende": "Fixate: Projection folgt dir",
+      "nur_in": [
+       "entgegen"
+      ],
+      "beleg": {
+       "quelle": "L5",
+       "satz": "Top-Log 42yj: Fixated am Spieler von 21,5 bis 34,1 s, bis die Projektion stirbt."
+      }
+     },
+     {
+      "id": "fessel",
+      "art": "faden",
+      "an": "geist",
+      "zu": "du",
+      "von": 6500,
+      "bis": 19100,
+      "farbe": "rot",
+      "legende": "Fixate-Linie",
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights zeichnet die Fessel von der Projection zum Spieler."
+      },
+      "nur_in": [
+       "hinter"
+      ]
+     },
+     {
+      "id": "fessel_weg",
+      "art": "faden",
+      "an": "geist_weg",
+      "zu": "du_weg",
+      "von": 6500,
+      "bis": 19100,
+      "farbe": "rot",
+      "legende": "Fixate-Linie",
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights zeichnet die Fessel von der Projection zum Spieler."
+      },
+      "nur_in": [
+       "entgegen"
+      ]
+     },
+     {
+      "id": "tod",
+      "art": "kreis",
+      "von": 19100,
+      "ort": "ph_geist_tod",
+      "bis": 20100,
+      "r": 400,
+      "farbe": "gruen",
+      "legende": "Todeskreis",
+      "nur_in": [
+       "hinter"
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights zeichnet beim Tod 1 s einen grünen Kreis, Radius 400. Liegt KC darin, verliert er einen Stack."
+      }
+     },
+     {
+      "id": "tod_weg",
+      "art": "kreis",
+      "von": 19100,
+      "ort": "ph_falsch_tod",
+      "bis": 20100,
+      "r": 400,
+      "farbe": "gruen",
+      "legende": "Todeskreis",
+      "nur_in": [
+       "entgegen"
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights zeichnet beim Tod 1 s einen grünen Kreis, Radius 400. Liegt KC darin, verliert er einen Stack."
+      }
+     },
+     {
+      "id": "ziel_hinter_kc",
+      "art": "ziel",
+      "ort": "ph_du_3",
+      "von": 8000,
+      "bis": 11000,
+      "nur_in": [
+       "hinter"
+      ],
+      "beleg": {
+       "quelle": "L5",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "kc_behaelt",
+      "art": "marke",
+      "symbol": "gestaerkt",
+      "an": "boss",
+      "von": 19100,
+      "legende": "Behält den Schutz-Stack",
+      "nur_in": [
+       "entgegen"
+      ],
+      "beispiel": true,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights zeichnet beim Tod 1 s einen grünen Kreis, Radius 400. Liegt KC darin, verliert er einen Stack."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "leuchtet",
+      "t": 0,
+      "ansage": "Statue leuchtet",
+      "text": "Merk dir die Seite, dort kommt gleich eine Projection heraus.",
+      "befehl": "Bleib bei der Gruppe an KC."
+     },
+     {
+      "id": "erscheint",
+      "t": 5000,
+      "ansage": "Projection erscheint",
+      "text": "Sieh zu: Aus der Statue kommt eine Projection.",
+      "befehl": "Bleib bei der Gruppe an KC."
+     },
+     {
+      "id": "fixate",
+      "t": 6500,
+      "ansage": "Fixate auf dir",
+      "text": "Stell dich hinter KC, damit die Projection an ihm vorbeiläuft.",
+      "befehl": "Lauf hinter KC.",
+      "nur_in": [
+       "hinter"
+      ]
+     },
+     {
+      "id": "kommt",
+      "t": 11000,
+      "ansage": "Projection kommt",
+      "text": "Bleib hinter KC und halt sie weg von anderen Projections.",
+      "befehl": "Bleib hinter KC.",
+      "nur_in": [
+       "hinter"
+      ]
+     },
+     {
+      "id": "toeten",
+      "t": 14000,
+      "ansage": "An KC töten",
+      "text": "Greif sie erst an, wenn sie neben KC steht.",
+      "befehl": "Greif die Projection an KC an.",
+      "nur_in": [
+       "hinter"
+      ]
+     },
+     {
+      "id": "stack",
+      "t": 19100,
+      "ansage": "Todeskreis an KC",
+      "text": "Liegt KC in ihrem Todeskreis, verliert er einen Stack.",
+      "befehl": "Mach weiter Schaden auf KC.",
+      "nur_in": [
+       "hinter"
+      ]
+     },
+     {
+      "id": "fixate_weg",
+      "t": 6500,
+      "ansage": "Fixate auf dir",
+      "text": "Lauf der Projection nie entgegen.",
+      "befehl": "Lauf hinter KC.",
+      "nur_in": [
+       "entgegen"
+      ]
+     },
+     {
+      "id": "kommt_weg",
+      "t": 11000,
+      "ansage": "Weit weg von KC",
+      "text": "Bleib bei KC, sonst stirbt sie weit weg von ihm.",
+      "befehl": "Geh zurück zu KC.",
+      "nur_in": [
+       "entgegen"
+      ]
+     },
+     {
+      "id": "toeten_weg",
+      "t": 14000,
+      "ansage": "Allein weit weg",
+      "text": "Töte sie nie hier, ihr Todeskreis erreicht KC nicht.",
+      "befehl": "Zieh sie erst zu KC.",
+      "nur_in": [
+       "entgegen"
+      ]
+     },
+     {
+      "id": "stack_weg",
+      "t": 19100,
+      "ansage": "KC behält den Stack",
+      "text": "Bring die nächste Projection wieder zu KC.",
+      "befehl": "Bring die Projection zu KC.",
+      "nur_in": [
+       "entgegen"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "hinter",
+      "art": "richtig",
+      "name": "Hinter KC"
+     },
+     {
+      "id": "entgegen",
+      "art": "falsch",
+      "name": "Entgegenlaufen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bomben",
+   "name": "Bombe: allein stehen",
+   "karten": [
+    "Bomb"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "tank": null
+    },
+    "schritte": [
+     "anfang",
+     "spaet"
+    ]
+   },
+   "szene": {
+    "dauer": 11500,
+    "zeitachse": {
+     "start": 30000
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "KC",
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bo_kc_1"
+       },
+       {
+        "t": 2500,
+        "ort": "bo_kc_1"
+       },
+       {
+        "t": 2600,
+        "ort": "bo_kc_2",
+        "art": "sprung"
+       }
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "spieler_0",
+      "art": "spieler",
+      "quelle": "L5",
+      "nur_in": [
+       "verteilt"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bo_0_a"
+       },
+       {
+        "t": 500,
+        "ort": "bo_0_a"
+       },
+       {
+        "t": 6000,
+        "ort": "bo_0_b"
+       }
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "spieler_1",
+      "art": "spieler",
+      "quelle": "L5",
+      "nur_in": [
+       "verteilt"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bo_1_a"
+       },
+       {
+        "t": 500,
+        "ort": "bo_1_a"
+       },
+       {
+        "t": 6000,
+        "ort": "bo_1_b"
+       }
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "quelle": "L5",
+      "nur_in": [
+       "verteilt"
+      ],
+      "text": "Du",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bo_2_a"
+       },
+       {
+        "t": 500,
+        "ort": "bo_2_a"
+       },
+       {
+        "t": 6000,
+        "ort": "bo_2_b"
+       }
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "spieler_3",
+      "art": "spieler",
+      "quelle": "L5",
+      "nur_in": [
+       "verteilt"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bo_3_a"
+       },
+       {
+        "t": 500,
+        "ort": "bo_3_a"
+       },
+       {
+        "t": 6000,
+        "ort": "bo_3_frei"
+       }
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "spieler_4",
+      "art": "spieler",
+      "quelle": "L5",
+      "nur_in": [
+       "verteilt"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bo_4_a"
+       },
+       {
+        "t": 500,
+        "ort": "bo_4_a"
+       },
+       {
+        "t": 6000,
+        "ort": "bo_4_b"
+       }
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "spieler_5",
+      "art": "spieler",
+      "quelle": "L5",
+      "nur_in": [
+       "verteilt"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bo_5_a"
+       },
+       {
+        "t": 500,
+        "ort": "bo_5_a"
+       },
+       {
+        "t": 6000,
+        "ort": "bo_5_b"
+       }
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "spieler_6",
+      "art": "spieler",
+      "quelle": "L5",
+      "nur_in": [
+       "verteilt"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bo_6_a"
+       },
+       {
+        "t": 500,
+        "ort": "bo_6_a"
+       },
+       {
+        "t": 6000,
+        "ort": "bo_6_b"
+       }
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "spieler_7",
+      "art": "spieler",
+      "quelle": "L5",
+      "nur_in": [
+       "verteilt"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bo_7_a"
+       },
+       {
+        "t": 500,
+        "ort": "bo_7_a"
+       },
+       {
+        "t": 6000,
+        "ort": "bo_7_b"
+       }
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "spieler_8",
+      "art": "spieler",
+      "quelle": "L5",
+      "nur_in": [
+       "verteilt"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bo_8_a"
+       },
+       {
+        "t": 500,
+        "ort": "bo_8_a"
+       },
+       {
+        "t": 6000,
+        "ort": "bo_8_b"
+       }
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "spieler_9",
+      "art": "spieler",
+      "quelle": "L5",
+      "nur_in": [
+       "verteilt"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bo_9_a"
+       },
+       {
+        "t": 500,
+        "ort": "bo_9_a"
+       },
+       {
+        "t": 6000,
+        "ort": "bo_9_b"
+       }
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "gruppe_stack",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "Q5",
+      "nur_in": [
+       "stack"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bo_kc_1"
+       },
+       {
+        "t": 2600,
+        "ort": "bo_kc_1"
+       },
+       {
+        "t": 4600,
+        "ort": "bo_kc_2"
+       }
+      ]
+     },
+     {
+      "anzeige": [
+       {
+        "art": "stapel",
+        "von": 0,
+        "bis": 10000,
+        "wert": 10,
+        "legende": "Kreise auf dir",
+        "beleg": {
+         "quelle": "L5",
+         "satz": "Xera's Fury in 12 Logs: 8 bis 10 Spieler zugleich, im Stack liegen alle Kreise auf dir."
+        }
+       }
+      ],
+      "id": "du_stack",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q5",
+      "nur_in": [
+       "stack"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bo_kc_1"
+       },
+       {
+        "t": 2600,
+        "ort": "bo_kc_1"
+       },
+       {
+        "t": 4600,
+        "ort": "bo_kc_2"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "bombe_0",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "Bomb",
+      "an": "spieler_0",
+      "boden": "warnung",
+      "legende": "Bombe",
+      "nur_in": [
+       "verteilt"
+      ]
+     },
+     {
+      "id": "bombe_1",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "Bomb",
+      "an": "spieler_1",
+      "boden": "warnung",
+      "legende": "Bombe",
+      "nur_in": [
+       "verteilt"
+      ]
+     },
+     {
+      "id": "bombe_2",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "Bomb",
+      "an": "du",
+      "boden": "warnung",
+      "legende": "Bombe",
+      "nur_in": [
+       "verteilt"
+      ]
+     },
+     {
+      "id": "bombe_3",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "Bomb",
+      "an": "spieler_3",
+      "boden": "warnung",
+      "legende": "Bombe",
+      "nur_in": [
+       "verteilt"
+      ]
+     },
+     {
+      "id": "bombe_4",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "Bomb",
+      "an": "spieler_4",
+      "boden": "warnung",
+      "legende": "Bombe",
+      "nur_in": [
+       "verteilt"
+      ]
+     },
+     {
+      "id": "bombe_5",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "Bomb",
+      "an": "spieler_5",
+      "boden": "warnung",
+      "legende": "Bombe",
+      "nur_in": [
+       "verteilt"
+      ]
+     },
+     {
+      "id": "bombe_6",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "Bomb",
+      "an": "spieler_6",
+      "boden": "warnung",
+      "legende": "Bombe",
+      "nur_in": [
+       "verteilt"
+      ]
+     },
+     {
+      "id": "bombe_7",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "Bomb",
+      "an": "spieler_7",
+      "boden": "warnung",
+      "legende": "Bombe",
+      "nur_in": [
+       "verteilt"
+      ]
+     },
+     {
+      "id": "bombe_8",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "Bomb",
+      "an": "spieler_8",
+      "boden": "warnung",
+      "legende": "Bombe",
+      "nur_in": [
+       "verteilt"
+      ]
+     },
+     {
+      "id": "bombe_9",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "Bomb",
+      "an": "spieler_9",
+      "boden": "warnung",
+      "legende": "Bombe",
+      "nur_in": [
+       "verteilt"
+      ]
+     },
+     {
+      "id": "bombe_stack",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "Bomb",
+      "an": "gruppe_stack",
+      "boden": "warnung",
+      "legende": "Bombe",
+      "nur_in": [
+       "stack"
+      ]
+     },
+     {
+      "id": "bombe_du_stack",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "Bomb",
+      "an": "du_stack",
+      "boden": "warnung",
+      "legende": "Bombe",
+      "nur_in": [
+       "stack"
+      ]
+     },
+     {
+      "id": "ziel_allein",
+      "art": "ziel",
+      "ort": "bo_2_b",
+      "von": 500,
+      "bis": 6000,
+      "nur_in": [
+       "verteilt"
+      ],
+      "beleg": {
+       "quelle": "L5",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {"id": "stack_treffer", "art": "marke", "symbol": "getroffen", "legende": "Getroffen", "mechanik": "Bomb", "an": "du_stack", "von": 10000, "beispiel": true, "nur_in": ["stack"]}
+    ],
+    "schritte": [
+     {
+      "id": "alle",
+      "t": 0,
+      "ansage": "Bombe auf allen",
+      "text": "Lauf sofort weg von der Gruppe.",
+      "befehl": "Verteil dich von der Gruppe."
+     },
+     {
+      "id": "verteilen",
+      "t": 6000,
+      "ansage": "Allein stehen",
+      "text": "Bleib dort, wo in deinem Kreis niemand außer dir steht.",
+      "befehl": "Bleib allein in deinem Kreis.",
+      "nur_in": [
+       "verteilt"
+      ]
+     },
+     {
+      "id": "knall",
+      "t": 8500,
+      "ansage": "Knall nach 10 s",
+      "text": "Merk dir: Jeder Kreis, in dem du stehst, kostet etwa 20 % Leben.",
+      "befehl": "Halt Abstand zu anderen Kreisen.",
+      "nur_in": [
+       "verteilt"
+      ]
+     },
+     {
+      "id": "verteilen_stack",
+      "t": 6000,
+      "ansage": "Alle bleiben im Stack",
+      "text": "Bleib nie im Stack, dort stehst du in jedem Kreis.",
+      "befehl": "Lauf aus dem Stack.",
+      "nur_in": [
+       "stack"
+      ]
+     },
+     {
+      "bild": 9500,
+      "id": "knall_stack",
+      "t": 8500,
+      "ansage": "Zehn Kreise auf dir",
+      "text": "Sieh zu: Gleich knallen alle zehn Kreise auf dir.",
+      "befehl": "Lauf jetzt noch aus dem Stack.",
+      "nur_in": [
+       "stack"
+      ]
+     },
+     {
+      "id": "treffer_stack",
+      "t": 10000,
+      "ansage": "Knall trifft dich",
+      "text": "Merk dir: Vier Kreise kosten schon fast 60 % Leben.",
+      "befehl": "Verteil dich beim nächsten Mal.",
+      "nur_in": [
+       "stack"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "verteilt",
+      "art": "richtig",
+      "name": "Verteilt"
+     },
+     {
+      "id": "stack",
+      "art": "falsch",
+      "name": "Im Stack"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sprung",
+   "name": "Sprung: aus dem Kreis",
+   "karten": [
+    "Jump"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "tank": null
+    },
+    "schritte": [
+     "anfang",
+     "spaet"
+    ]
+   },
+   "szene": {
+    "dauer": 6800,
+    "zeitachse": {
+     "start": 24900
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "KC",
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sp_kc_1"
+       },
+       {
+        "t": 4600,
+        "ort": "sp_kc_1"
+       },
+       {
+        "t": 4700,
+        "ort": "sp_landung",
+        "art": "sprung"
+       }
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "Q5",
+      "nur_in": [
+       "raus"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sp_gruppe"
+       },
+       {
+        "t": 2100,
+        "ort": "sp_gruppe"
+       },
+       {
+        "t": 4200,
+        "ort": "sp_gruppe_raus"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q5",
+      "zeige_weg": true,
+      "nur_in": [
+       "raus"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sp_du_1"
+       },
+       {
+        "t": 2100,
+        "ort": "sp_du_2"
+       },
+       {
+        "t": 4200,
+        "ort": "sp_du_raus"
+       }
+      ]
+     },
+     {
+      "id": "gruppe_bleibt",
+      "art": "gruppe",
+      "quelle": "L5",
+      "nur_in": [
+       "bleiben"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sp_gruppe"
+       }
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "du_bleibt",
+      "art": "du",
+      "text": "Du",
+      "quelle": "L5",
+      "nur_in": [
+       "bleiben"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sp_du_1"
+       },
+       {
+        "t": 2100,
+        "ort": "sp_du_2"
+       }
+      ],
+      "beispiel": true
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "strahl",
+      "art": "faden",
+      "von": 0,
+      "an": "boss",
+      "bis": 2500,
+      "legende": "Roter Strahl",
+      "nur_in": [
+       "raus"
+      ],
+      "beleg": {
+       "quelle": "L5",
+       "satz": "Incoming! dauert in 12 Logs 2,5 s."
+      },
+      "zu": "du",
+      "farbe": "rot",
+      "bahn": "gefahr"
+     },
+     {
+      "id": "strahl_bleibt",
+      "art": "faden",
+      "von": 0,
+      "an": "boss",
+      "bis": 2500,
+      "legende": "Roter Strahl",
+      "nur_in": [
+       "bleiben"
+      ],
+      "beleg": {
+       "quelle": "L5",
+       "satz": "Incoming! dauert in 12 Logs 2,5 s."
+      },
+      "zu": "du_bleibt",
+      "farbe": "rot",
+      "bahn": "gefahr"
+     },
+     {
+      "id": "landung",
+      "art": "kreis",
+      "von": 2100,
+      "ort": "sp_landung",
+      "bis": 4700,
+      "mechanik": "Jump",
+      "boden": "warnung",
+      "legende": "Landung",
+      "beleg": {
+       "quelle": "L5",
+       "satz": "Top-Log 42yj: Sprung ab 27,0 s, Landung 2,56 s danach."
+      }
+     },
+     {
+      "id": "ziel_raus",
+      "art": "ziel",
+      "bis": 4700,
+      "ort": "sp_du_raus",
+      "von": 2100,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L5",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      },
+      "nur_in": [
+       "raus"
+      ]
+     },
+     {"id": "du_liegt", "art": "marke", "symbol": "niedergeschlagen", "legende": "Niedergeschlagen", "mechanik": "Jump", "an": "du_bleibt", "von": 4700, "beispiel": true, "nur_in": ["bleiben"]},
+     {"id": "gruppe_liegt", "art": "marke", "symbol": "niedergeschlagen", "legende": "Niedergeschlagen", "mechanik": "Jump", "an": "gruppe_bleibt", "von": 4700, "beispiel": true, "nur_in": ["bleiben"]}
+    ],
+    "schritte": [
+     {
+      "id": "strahl",
+      "t": 0,
+      "ansage": "Roter Strahl auf dir",
+      "text": "Merk dir: KC springt gleich auf deinen Platz.",
+      "befehl": "Mach dich bereit zum Rausgehen."
+     },
+     {
+      "id": "kreis",
+      "t": 2100,
+      "ansage": "Oranger Kreis: Landung",
+      "text": "Geh mit der Gruppe raus, bevor sich der Kreis füllt.",
+      "befehl": "Geh raus, bevor er voll ist.",
+      "nur_in": [
+       "raus"
+      ]
+     },
+     {
+      "id": "landet",
+      "t": 4700,
+      "ansage": "KC landet",
+      "text": "Geh zurück an KC, sobald er steht.",
+      "befehl": "Lauf zurück an KC.",
+      "nur_in": [
+       "raus"
+      ]
+     },
+     {
+      "id": "kreis_bleibt",
+      "t": 2100,
+      "ansage": "Alle bleiben stehen",
+      "text": "Bleib nie im orangen Kreis stehen.",
+      "befehl": "Geh aus dem Landekreis.",
+      "nur_in": [
+       "bleiben"
+      ]
+     },
+     {
+      "id": "landet_bleibt",
+      "t": 4700,
+      "ansage": "Alle liegen am Boden",
+      "text": "Weich aus oder geh raus, sonst wirft dich die Landung um.",
+      "befehl": "Geh nächstes Mal früher raus.",
+      "nur_in": [
+       "bleiben"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "raus",
+      "art": "richtig",
+      "name": "Raus"
+     },
+     {
+      "id": "bleiben",
+      "art": "falsch",
+      "name": "Stehen bleiben"
+     }
+    ]
+   }
+  },
+  {
+   "id": "klingen",
+   "name": "Klingen: mitdrehen",
+   "karten": [
+    "Pizza"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "tank": null
+    },
+    "schritte": [
+     "spaet"
+    ]
+   },
+   "szene": {
+    "dauer": 11500,
+    "zeitachse": {
+     "start": 237530
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "KC",
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kc_mitte"
+       }
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q1",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kl_du_0"
+       },
+       {
+        "t": 1000,
+        "ort": "kl_du_1"
+       },
+       {
+        "t": 2000,
+        "ort": "kl_du_2"
+       },
+       {
+        "t": 3000,
+        "ort": "kl_du_3"
+       },
+       {
+        "t": 4000,
+        "ort": "kl_du_4"
+       },
+       {
+        "t": 5000,
+        "ort": "kl_du_5"
+       },
+       {
+        "t": 6000,
+        "ort": "kl_du_6"
+       },
+       {
+        "t": 7000,
+        "ort": "kl_du_7"
+       },
+       {
+        "t": 8000,
+        "ort": "kl_du_8"
+       },
+       {
+        "t": 9000,
+        "ort": "kl_du_9"
+       },
+       {
+        "t": 10000,
+        "ort": "kl_du_10"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "pool",
+      "art": "kreis",
+      "von": 0,
+      "an": "boss",
+      "bis": 10000,
+      "r": 200,
+      "farbe": "rosa",
+      "legende": "Kreis unter KC",
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights zeichnet während der Klingen 10 s einen Kreis, Radius 200, unter KC."
+      }
+     },
+     {
+      "id": "klinge_1_0",
+      "art": "kegel",
+      "von": 0,
+      "ort": "kc_mitte",
+      "bis": 2000,
+      "richtung": 88.2,
+      "mechanik": "Pizza",
+      "legende": "Klinge",
+      "beleg": {
+       "quelle": "L5",
+       "satz": "Replays 42yj, XUGo und ko1F: erste Stellung 2 s, danach jede 1 s."
+      }
+     },
+     {
+      "id": "klinge_1",
+      "art": "kegel",
+      "von": 2000,
+      "ort": "kc_mitte",
+      "bis": 10000,
+      "richtung": 133.2,
+      "dreht": 45,
+      "takt": 1000,
+      "mechanik": "Pizza",
+      "legende": "Klinge",
+      "beleg": {
+       "quelle": "L5",
+       "satz": "Replays 42yj, XUGo und ko1F: ab 2 s je 1 s 45 Grad weiter."
+      }
+     },
+     {
+      "id": "klinge_2_0",
+      "art": "kegel",
+      "von": 0,
+      "ort": "kc_mitte",
+      "bis": 2000,
+      "richtung": -91.8,
+      "mechanik": "Pizza",
+      "legende": "Klinge",
+      "beleg": {
+       "quelle": "L5",
+       "satz": "Replays 42yj, XUGo und ko1F: erste Stellung 2 s, danach jede 1 s."
+      }
+     },
+     {
+      "id": "klinge_2",
+      "art": "kegel",
+      "von": 2000,
+      "ort": "kc_mitte",
+      "bis": 10000,
+      "richtung": -46.8,
+      "dreht": 45,
+      "takt": 1000,
+      "mechanik": "Pizza",
+      "legende": "Klinge",
+      "beleg": {
+       "quelle": "L5",
+       "satz": "Replays 42yj, XUGo und ko1F: ab 2 s je 1 s 45 Grad weiter."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "start",
+      "t": 0,
+      "ansage": "Zwei Klingen",
+      "text": "Stell dich zwischen die Klingen, nie in den Kreis unter KC.",
+      "befehl": "Stell dich in eine Lücke."
+     },
+     {
+      "id": "drehen",
+      "t": 2000,
+      "ansage": "Klingen drehen sich",
+      "text": "Geh gegen den Uhrzeigersinn mit, sie springen jede Sekunde weiter.",
+      "befehl": "Dreh gegen den Uhrzeigersinn mit."
+     },
+     {
+      "id": "runde",
+      "t": 6000,
+      "ansage": "Eine Runde in 8 s",
+      "text": "Bleib in der Lücke, bis die Klingen nach 10 s weg sind.",
+      "befehl": "Bleib in der Lücke."
+     },
+     {
+      "id": "weg",
+      "t": 10000,
+      "ansage": "Klingen weg",
+      "text": "Geh zurück an KC und mach Schaden.",
+      "befehl": "Greif KC wieder an."
+     }
+    ]
+   }
+  },
+  {
+   "id": "kreise",
+   "name": "Grüne Kreise besetzen",
+   "karten": [
+    "gruene_kreise"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "tank": null
+    },
+    "schritte": [
+     "kern"
+    ]
+   },
+   "szene": {
+    "dauer": 12000,
+    "zeitachse": {
+     "start": 41500
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "KC",
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gk_kc"
+       }
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "gruppe_pfeil",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gk_du_1"
+       },
+       {
+        "t": 1000,
+        "ort": "gk_du_1"
+       },
+       {
+        "t": 6000,
+        "ort": "kreis_pfeil"
+       }
+      ]
+     },
+     {
+      "id": "gruppe_kreis",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gk_du_1"
+       },
+       {
+        "t": 1000,
+        "ort": "gk_du_1"
+       },
+       {
+        "t": 3000,
+        "ort": "kreis_kreis"
+       }
+      ]
+     },
+     {
+      "id": "gruppe_herz",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gk_du_1"
+       },
+       {
+        "t": 1000,
+        "ort": "gk_du_1"
+       },
+       {
+        "t": 4500,
+        "ort": "kreis_herz"
+       }
+      ]
+     },
+     {
+      "id": "du_pfeil",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L5",
+      "zeige_weg": true,
+      "nur_in": [
+       "pfeil"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gk_du_1"
+       },
+       {
+        "t": 1000,
+        "ort": "gk_du_1"
+       },
+       {
+        "t": 6000,
+        "ort": "kreis_pfeil"
+       }
+      ]
+     },
+     {
+      "id": "du_kreis",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L5",
+      "zeige_weg": true,
+      "nur_in": [
+       "kreis"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gk_du_1"
+       },
+       {
+        "t": 1000,
+        "ort": "gk_du_1"
+       },
+       {
+        "t": 3000,
+        "ort": "kreis_kreis"
+       }
+      ]
+     },
+     {
+      "id": "du_herz",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L5",
+      "zeige_weg": true,
+      "nur_in": [
+       "herz"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gk_du_1"
+       },
+       {
+        "t": 1000,
+        "ort": "gk_du_1"
+       },
+       {
+        "t": 4500,
+        "ort": "kreis_herz"
+       }
+      ]
+     },
+     {
+      "id": "kern",
+      "art": "objekt",
+      "symbol": "kugel",
+      "text": "Kern",
+      "legende": "Kern",
+      "groesse": "gross",
+      "quelle": "L5",
+      "von": 11100,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ke_kern_1"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "gruen_pfeil",
+      "art": "kreis",
+      "von": 1000,
+      "ort": "kreis_pfeil",
+      "mechanik": "gruene_kreise",
+      "boden": "teilen",
+      "legende": "Grüner Kreis"
+     },
+     {
+      "id": "gruen_kreis",
+      "art": "kreis",
+      "von": 1000,
+      "ort": "kreis_kreis",
+      "mechanik": "gruene_kreise",
+      "boden": "teilen",
+      "legende": "Grüner Kreis"
+     },
+     {
+      "id": "gruen_herz",
+      "art": "kreis",
+      "von": 1000,
+      "ort": "kreis_herz",
+      "mechanik": "gruene_kreise",
+      "boden": "teilen",
+      "legende": "Grüner Kreis"
+     },
+     {
+      "id": "ziel_pfeil",
+      "art": "ziel",
+      "bis": 9000,
+      "ort": "kreis_pfeil",
+      "von": 1000,
+      "nur_in": [
+       "pfeil"
+      ],
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L5",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "ziel_kreis",
+      "art": "ziel",
+      "ort": "kreis_kreis",
+      "von": 1000,
+      "bis": 3000,
+      "nur_in": [
+       "kreis"
+      ],
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L5",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "ziel_herz",
+      "art": "ziel",
+      "bis": 9000,
+      "ort": "kreis_herz",
+      "von": 1000,
+      "nur_in": [
+       "herz"
+      ],
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L5",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {
+      "id": "marker_pfeil",
+      "art": "marker",
+      "zeichen": "pfeil",
+      "ort": "kreis_pfeil",
+      "von": 1000,
+      "beispiel": true
+     },
+     {
+      "id": "marker_kreis",
+      "art": "marker",
+      "zeichen": "kreis",
+      "ort": "kreis_kreis",
+      "von": 1000,
+      "beispiel": true
+     },
+     {
+      "id": "marker_herz",
+      "art": "marker",
+      "zeichen": "herz",
+      "ort": "kreis_herz",
+      "von": 1000,
+      "beispiel": true
+     },
+     {
+      "id": "kc_gebrochen",
+      "art": "marke",
+      "symbol": "gebrochen",
+      "an": "boss",
+      "von": 0,
+      "bis": 3000,
+      "legende": "Breakbar gebrochen",
+      "beispiel": true,
+      "beleg": {
+       "quelle": "Q5",
+       "satz": "Wiki: Ist die Breakbar gebrochen, kommt ihr an KCs Kern."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "bruch",
+      "t": 0,
+      "ansage": "Breakbar gebrochen",
+      "text": "Lauf sofort zu dem Kreis, den dein Lead dir gibt.",
+      "befehl": "Lauf zu deinem grünen Kreis."
+     },
+     {
+      "id": "teilen",
+      "t": 3000,
+      "ansage": "Mindestens zwei je Kreis",
+      "text": "Bleib in deinem Kreis, bis er voll ist.",
+      "befehl": "Bleib in deinem Kreis."
+     },
+     {
+      "id": "voll",
+      "t": 9000,
+      "ansage": "Kreise voll",
+      "text": "Bleib noch stehen, bis der Kern in der Mitte erscheint.",
+      "befehl": "Warte auf den Kern.",
+      "bild": 11500
+     }
+    ],
+    "varianten": [
+     {
+      "id": "pfeil",
+      "art": "wahl",
+      "name": "Pfeil-Marker oben"
+     },
+     {
+      "id": "kreis",
+      "art": "wahl",
+      "name": "Kreis-Marker unten rechts"
+     },
+     {
+      "id": "herz",
+      "art": "wahl",
+      "name": "Herz-Marker unten links"
+     }
+    ]
+   }
+  },
+  {
+   "id": "kern",
+   "name": "Kern in einen Riss schieben",
+   "karten": [
+    "kern",
+    "Core Hit",
+    "Rift#"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "schieber": null,
+     "dps": null
+    },
+    "schritte": [
+     "kern"
+    ]
+   },
+   "szene": {
+    "dauer": 8500,
+    "zeitachse": {
+     "start": 52600
+    },
+    "akteure": [
+     {
+      "id": "kern",
+      "art": "objekt",
+      "symbol": "kugel",
+      "text": "Kern",
+      "legende": "Kern",
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ke_kern_1"
+       },
+       {
+        "t": 1800,
+        "ort": "ke_kern_1"
+       },
+       {
+        "t": 2100,
+        "ort": "ke_kern_2"
+       },
+       {
+        "t": 3000,
+        "ort": "ke_kern_2"
+       },
+       {
+        "t": 3600,
+        "ort": "ke_kern_3"
+       },
+       {
+        "t": 3700,
+        "ort": "ke_kern_4"
+       },
+       {
+        "t": 3900,
+        "ort": "ke_kern_5"
+       },
+       {
+        "t": 5400,
+        "ort": "ke_kern_5"
+       },
+       {
+        "t": 5700,
+        "ort": "ke_kern_6"
+       }
+      ],
+      "beispiel": true,
+      "groesse": "gross"
+     },
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "KC",
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gk_kc"
+       }
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "rueckhol",
+      "art": "add",
+      "text": "Retriever Projection",
+      "legende": "Retriever Projection",
+      "silhouette": "geist",
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ke_rueck_1"
+       },
+       {
+        "t": 900,
+        "ort": "ke_rueck_1"
+       },
+       {
+        "t": 7200,
+        "ort": "ke_rueck_2"
+       }
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "quelle": "L5",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ke_du_1"
+       },
+       {
+        "t": 1800,
+        "ort": "ke_du_1"
+       },
+       {
+        "t": 3600,
+        "ort": "ke_du_2"
+       },
+       {
+        "t": 4500,
+        "ort": "ke_du_3"
+       }
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "riss_1",
+      "art": "objekt",
+      "legende": "Riss",
+      "symbol": "portal",
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "riss_1"
+       }
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "riss_2",
+      "art": "objekt",
+      "symbol": "portal",
+      "text": "Riss",
+      "legende": "Riss",
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "riss_2"
+       }
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "riss_3",
+      "art": "objekt",
+      "legende": "Riss",
+      "symbol": "portal",
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "riss_3"
+       }
+      ],
+      "beispiel": true,
+      "bis": 3700
+     },
+     {
+      "id": "riss_4",
+      "art": "objekt",
+      "legende": "Riss",
+      "symbol": "portal",
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "riss_4"
+       }
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "riss_5",
+      "art": "objekt",
+      "legende": "Riss",
+      "symbol": "portal",
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "riss_5"
+       }
+      ],
+      "beispiel": true
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "ziel_riss",
+      "art": "pfeil",
+      "bewegung": "stoss",
+      "mechanik": "Core Hit",
+      "legende": "Kern rollt zum Riss",
+      "ort": "ke_kern_2",
+      "nach": "riss_3",
+      "von": 1800,
+      "bis": 3700,
+      "beispiel": true
+     },
+     {
+      "id": "riss_zu",
+      "art": "marke",
+      "symbol": "erledigt",
+      "ort": "riss_3",
+      "von": 3700,
+      "bis": 8500,
+      "mechanik": "Rift#",
+      "legende": "Riss geschlossen",
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "frei",
+      "t": 0,
+      "ansage": "Kern liegt frei",
+      "text": "Triff den Kern nur als Kern-Schieber, alle anderen halten still.",
+      "befehl": "Halt still, außer als Kern-Schieber."
+     },
+     {
+      "id": "schieben",
+      "t": 1800,
+      "ansage": "Zum Riss schieben",
+      "text": "Schieb ihn mit einzelnen Treffern in den nächsten Riss, weg von der Retriever Projection.",
+      "befehl": "Triff ihn mit einzelnen Schlägen."
+     },
+     {
+      "id": "riss",
+      "t": 3700,
+      "ansage": "Riss zu: +75 %",
+      "text": "Merk dir: Jeder Riss gibt KC im Burn 75 % mehr Schaden.",
+      "befehl": "Schieb den Kern zum nächsten Riss."
+     },
+     {
+      "id": "rand",
+      "t": 5700,
+      "ansage": "Am Rand: Burn",
+      "text": "Schieb ihn nach dem letzten Riss an den Rand, dann beginnt der Burn.",
+      "befehl": "Schieb ihn bis an den Rand."
+     }
+    ]
+   }
+  },
+  {
+   "id": "kugeln",
+   "name": "Kugeln deiner Farbe fangen",
+   "karten": [
+    "GW.Orb",
+    "GR.Orb",
+    "BW.Orb",
+    "BR.Orb",
+    "M.B.# 66%",
+    "M.B.# 33%"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "tank": null
+    },
+    "schritte": [
+     "kugeln"
+    ]
+   },
+   "szene": {
+    "dauer": 7000,
+    "zeitachse": {
+     "start": 84000
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "KC",
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kc_mitte"
+       }
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "kugel_weiss",
+      "art": "objekt",
+      "symbol": "kugel",
+      "text": "Weiß",
+      "legende": "Weiße Kugel",
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ku_w1_a"
+       },
+       {
+        "t": 352,
+        "ort": "ku_w1_a"
+       },
+       {
+        "t": 4754,
+        "ort": "ku_w1_b",
+        "art": "flug"
+       }
+      ],
+      "beispiel": true,
+      "bis": {
+       "eigene": 4754
+      },
+      "farbe": "weiss"
+     },
+     {
+      "id": "kugel_rot",
+      "farbe": "rot",
+      "art": "objekt",
+      "symbol": "kugel",
+      "text": "Rot",
+      "legende": "Rote Kugel",
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ku_r1_a"
+       },
+       {
+        "t": 622,
+        "ort": "ku_r1_a"
+       },
+       {
+        "t": 4514,
+        "ort": "ku_r1_b",
+        "art": "flug"
+       }
+      ],
+      "beispiel": true,
+      "bis": 4514
+     },
+     {
+      "id": "spieler_rot",
+      "art": "spieler",
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ku_rot_spieler_a"
+       },
+       {
+        "t": 4514,
+        "ort": "ku_rot_spieler_b"
+       }
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "quelle": "L5",
+      "zeige_weg": true,
+      "nur_in": [
+       "eigene"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ku_du_0"
+       },
+       {
+        "t": 1000,
+        "ort": "ku_du_1"
+       },
+       {
+        "t": 2000,
+        "ort": "ku_du_2"
+       },
+       {
+        "t": 3000,
+        "ort": "ku_du_3"
+       },
+       {
+        "t": 4000,
+        "ort": "ku_du_4"
+       },
+       {
+        "t": 4754,
+        "ort": "ku_du_5"
+       }
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "du_falsch",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q3",
+      "zeige_weg": true,
+      "nur_in": [
+       "fremde"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ku_du_0"
+       },
+       {
+        "t": 1000,
+        "ort": "ku_du_1"
+       },
+       {
+        "t": 4300,
+        "ort": "ku_falsch_du"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "farbe_du",
+      "art": "marke",
+      "von": 0,
+      "symbol": "farbe",
+      "farbe": "weiss",
+      "an": "du",
+      "legende": "Deine Farbe",
+      "nur_in": [
+       "eigene"
+      ],
+      "beleg": {
+       "quelle": "L5",
+       "satz": "Top-Log 42yj: Jeder Spieler trägt in der Kugelphase eine Farbe (Radiant oder Crimson Attunement), 4 weiß und 4 rot."
+      }
+     },
+     {
+      "id": "farbe_du_falsch",
+      "art": "marke",
+      "von": 0,
+      "symbol": "farbe",
+      "farbe": "weiss",
+      "an": "du_falsch",
+      "legende": "Deine Farbe",
+      "nur_in": [
+       "fremde"
+      ],
+      "beleg": {
+       "quelle": "L5",
+       "satz": "Top-Log 42yj: Jeder Spieler trägt in der Kugelphase eine Farbe (Radiant oder Crimson Attunement), 4 weiß und 4 rot."
+      }
+     },
+     {
+      "id": "farbe_rot",
+      "art": "marke",
+      "von": 0,
+      "symbol": "farbe",
+      "farbe": "rot",
+      "an": "spieler_rot",
+      "legende": "Rote Farbe",
+      "beleg": {
+       "quelle": "L5",
+       "satz": "Top-Log 42yj: Jeder Spieler trägt in der Kugelphase eine Farbe (Radiant oder Crimson Attunement), 4 weiß und 4 rot."
+      }
+     },
+     {
+      "id": "ziel_fang",
+      "art": "ziel",
+      "ort": "ku_du_5",
+      "von": 1500,
+      "bis": 4754,
+      "nur_in": [
+       "eigene"
+      ],
+      "beleg": {
+       "quelle": "L5",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     },
+     {"id": "falsch_getroffen", "art": "marke", "symbol": "getroffen", "legende": "Getroffen", "mechanik": "BR.Orb", "an": "du_falsch", "von": 3820, "nur_in": ["fremde"], "beleg": {"quelle": "Q5", "satz": "Wiki: Die Kugel der anderen Farbe verletzt dich und fliegt weiter."}}
+    ],
+    "schritte": [
+     {
+      "id": "start",
+      "t": 0,
+      "ansage": "Kugeln fliegen zu KC",
+      "text": "Schau auf deine Farbe über dem Kopf, hier weiß.",
+      "befehl": "Merk dir deine Farbe."
+     },
+     {
+      "id": "fangen",
+      "t": 1500,
+      "ansage": "Weiße Kugel abfangen",
+      "text": "Stell dich zwischen KC und eine weiße Kugel.",
+      "befehl": "Stell dich der Kugel in den Weg.",
+      "nur_in": [
+       "eigene"
+      ]
+     },
+     {
+      "id": "gefangen",
+      "t": 4754,
+      "ansage": "Gefangen",
+      "text": "Fang so weiter, jede Kugel an KC macht seinen Magic Blast stärker.",
+      "befehl": "Fang die nächste Kugel.",
+      "nur_in": [
+       "eigene"
+      ]
+     },
+     {
+      "id": "fangen_falsch",
+      "t": 1500,
+      "ansage": "Rote Kugel abfangen",
+      "text": "Fang nie eine Kugel der anderen Farbe.",
+      "befehl": "Fang nur weiße Kugeln.",
+      "nur_in": [
+       "fremde"
+      ],
+      "bild": 3000
+     },
+     {
+      "id": "gefangen_falsch",
+      "t": 3820,
+      "ansage": "Falsche Farbe",
+      "text": "Lass sie dem roten Spieler, sonst zählt sie nicht.",
+      "befehl": "Fang nur deine Farbe.",
+      "nur_in": [
+       "fremde"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "eigene",
+      "art": "richtig",
+      "name": "Eigene Farbe"
+     },
+     {
+      "id": "fremde",
+      "art": "falsch",
+      "name": "Fremde Farbe"
+     }
+    ]
+   }
+  },
+  {
+   "id": "truemmer",
+   "name": "Trümmerkreisen ausweichen",
+   "karten": [
+    "Debris"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "tank": null
+    },
+    "schritte": [
+     "spaet"
+    ]
+   },
+   "szene": {
+    "dauer": 7000,
+    "zeitachse": {
+     "start": 261000
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "KC",
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "tr_kc"
+       }
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "quelle": "L5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "tr_gruppe"
+       }
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q4",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "tr_du_1"
+       },
+       {
+        "t": 2300,
+        "ort": "tr_du_1"
+       },
+       {
+        "t": 3600,
+        "ort": "tr_du_2"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "truemmer_0",
+      "art": "kreis",
+      "von": 28,
+      "ort": "tr_0",
+      "mechanik": "Debris",
+      "boden": "warnung",
+      "legende": "Trümmerkreis"
+     },
+     {
+      "id": "truemmer_1",
+      "art": "kreis",
+      "von": 228,
+      "ort": "tr_1",
+      "mechanik": "Debris",
+      "boden": "warnung",
+      "legende": "Trümmerkreis"
+     },
+     {
+      "id": "truemmer_2",
+      "art": "kreis",
+      "von": 432,
+      "ort": "tr_2",
+      "mechanik": "Debris",
+      "boden": "warnung",
+      "legende": "Trümmerkreis"
+     },
+     {
+      "id": "truemmer_3",
+      "art": "kreis",
+      "von": 618,
+      "ort": "tr_3",
+      "mechanik": "Debris",
+      "boden": "warnung",
+      "legende": "Trümmerkreis"
+     },
+     {
+      "id": "truemmer_4",
+      "art": "kreis",
+      "von": 824,
+      "ort": "tr_4",
+      "mechanik": "Debris",
+      "boden": "warnung",
+      "legende": "Trümmerkreis"
+     },
+     {
+      "id": "truemmer_5",
+      "art": "kreis",
+      "von": 1032,
+      "ort": "tr_5",
+      "mechanik": "Debris",
+      "boden": "warnung",
+      "legende": "Trümmerkreis"
+     },
+     {
+      "id": "truemmer_6",
+      "art": "kreis",
+      "von": 1032,
+      "ort": "tr_6",
+      "mechanik": "Debris",
+      "boden": "warnung",
+      "legende": "Trümmerkreis"
+     },
+     {
+      "id": "truemmer_7",
+      "art": "kreis",
+      "von": 1218,
+      "ort": "tr_7",
+      "mechanik": "Debris",
+      "boden": "warnung",
+      "legende": "Trümmerkreis"
+     },
+     {
+      "id": "truemmer_8",
+      "art": "kreis",
+      "von": 1218,
+      "ort": "tr_8",
+      "mechanik": "Debris",
+      "boden": "warnung",
+      "legende": "Trümmerkreis"
+     },
+     {
+      "id": "truemmer_9",
+      "art": "kreis",
+      "von": 1424,
+      "ort": "tr_9",
+      "mechanik": "Debris",
+      "boden": "warnung",
+      "legende": "Trümmerkreis"
+     },
+     {
+      "id": "truemmer_10",
+      "art": "kreis",
+      "von": 1424,
+      "ort": "tr_10",
+      "mechanik": "Debris",
+      "boden": "warnung",
+      "legende": "Trümmerkreis"
+     },
+     {
+      "id": "truemmer_11",
+      "art": "kreis",
+      "von": 1624,
+      "ort": "tr_11",
+      "mechanik": "Debris",
+      "boden": "warnung",
+      "legende": "Trümmerkreis"
+     },
+     {
+      "id": "truemmer_12",
+      "art": "kreis",
+      "von": 1624,
+      "ort": "tr_12",
+      "mechanik": "Debris",
+      "boden": "warnung",
+      "legende": "Trümmerkreis"
+     },
+     {
+      "id": "truemmer_13",
+      "art": "kreis",
+      "von": 1824,
+      "ort": "tr_13",
+      "mechanik": "Debris",
+      "boden": "warnung",
+      "legende": "Trümmerkreis"
+     },
+     {
+      "id": "truemmer_14",
+      "art": "kreis",
+      "von": 1824,
+      "ort": "tr_14",
+      "mechanik": "Debris",
+      "boden": "warnung",
+      "legende": "Trümmerkreis"
+     },
+     {
+      "id": "truemmer_15",
+      "art": "kreis",
+      "von": 2024,
+      "ort": "tr_15",
+      "mechanik": "Debris",
+      "boden": "warnung",
+      "legende": "Trümmerkreis"
+     },
+     {
+      "id": "truemmer_16",
+      "art": "kreis",
+      "von": 2024,
+      "ort": "tr_16",
+      "mechanik": "Debris",
+      "boden": "warnung",
+      "legende": "Trümmerkreis"
+     },
+     {
+      "id": "truemmer_17",
+      "art": "kreis",
+      "von": 2024,
+      "ort": "tr_17",
+      "mechanik": "Debris",
+      "boden": "warnung",
+      "legende": "Trümmerkreis"
+     },
+     {
+      "id": "truemmer_18",
+      "art": "kreis",
+      "von": 2224,
+      "ort": "tr_18",
+      "mechanik": "Debris",
+      "boden": "warnung",
+      "legende": "Trümmerkreis"
+     },
+     {
+      "id": "truemmer_19",
+      "art": "kreis",
+      "von": 2224,
+      "ort": "tr_19",
+      "mechanik": "Debris",
+      "boden": "warnung",
+      "legende": "Trümmerkreis"
+     },
+     {
+      "id": "truemmer_20",
+      "art": "kreis",
+      "von": 2224,
+      "ort": "tr_20",
+      "mechanik": "Debris",
+      "boden": "warnung",
+      "legende": "Trümmerkreis"
+     },
+     {
+      "id": "truemmer_21",
+      "art": "kreis",
+      "von": 2424,
+      "ort": "tr_21",
+      "mechanik": "Debris",
+      "boden": "warnung",
+      "legende": "Trümmerkreis"
+     },
+     {
+      "id": "truemmer_22",
+      "art": "kreis",
+      "von": 2424,
+      "ort": "tr_22",
+      "mechanik": "Debris",
+      "boden": "warnung",
+      "legende": "Trümmerkreis"
+     },
+     {
+      "id": "ziel_frei",
+      "art": "ziel",
+      "bis": 4500,
+      "ort": "tr_du_2",
+      "von": 2300,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L5",
+       "satz": "Das Ziel gilt bis zum Schrittende nach der gemessenen Ankunft."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "sprung",
+      "t": 0,
+      "ansage": "KC springt hoch",
+      "text": "Schau auf den Boden, überall fallen gleich Trümmer.",
+      "befehl": "Mach dich zum Ausweichen bereit."
+     },
+     {
+      "id": "raus",
+      "t": 2000,
+      "ansage": "Trümmerkreis unter dir",
+      "text": "Geh in 3 s aus dem Kreis, sonst bist du betäubt.",
+      "befehl": "Tritt aus dem Trümmerkreis."
+     },
+     {
+      "id": "weiter",
+      "t": 4500,
+      "ansage": "Elf neue je Sekunde",
+      "text": "Bleib in Bewegung, bis KC wieder landet.",
+      "befehl": "Bleib in Bewegung."
+     }
+    ]
+   }
+  }
+ ],
+ "ohne_szene": []
+}

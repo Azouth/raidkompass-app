@@ -1,0 +1,9375 @@
+{
+ "stand": 1,
+ "slug": "temple-of-febe",
+ "trigger_ids": [
+  25989
+ ],
+ "nr": 2,
+ "sicherheit": "entwurf",
+ "einleitung": "Cerus steht fest in der Mitte. Lernt seine feste Reihenfolge, dann seht ihr jeden Angriff kommen.",
+ "pruefung": {
+  "mess": {
+   "datum": "2026-12-22",
+   "beleg": "eigene Auswertung"
+  },
+  "sicht": {
+   "datum": "2026-12-22",
+   "beleg": "eigene Auswertung"
+  },
+  "fakten": {
+   "datum": "2026-12-20",
+   "beleg": "eigene Auswertung"
+  }
+ },
+ "spielbuild": {
+  "build": 211823,
+  "datum": "2026-12-17",
+  "quelle": "L3",
+  "hinweis": "Sechs öffentliche Logs der Spielstände 210914 bis 211823. Die zwei Logs für Legendary CM sind von 2024."
+ },
+ "quellen": {
+  "Q1": {
+   "titel": "Elite Insights: TempleOfFebe.cs (Karte, Radien, Zeiten)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidEncounters/SotO/Bosses/TempleOfFebe.cs",
+   "abruf": "2026-12-20"
+  },
+  "Q2": {
+   "titel": "Guild Wars 2 Wiki: Temple of Febe",
+   "url": "https://wiki.guildwars2.com/wiki/Temple_of_Febe",
+   "abruf": "2026-12-20"
+  },
+  "Q3": {
+   "titel": "Snow Crows: Temple of Febe",
+   "url": "https://snowcrows.com/guides/strikes/secrets-of-the-obscure/temple-of-febe",
+   "datum": "2024-08-16",
+   "abruf": "2026-12-22"
+  },
+  "Q4": {
+   "titel": "Snow Crows: Temple of Febe Extra Detail",
+   "url": "https://snowcrows.com/guides/strikes/secrets-of-the-obscure/temple-of-febe-extra-detail",
+   "datum": "2026-11-10",
+   "abruf": "2026-12-22"
+  },
+  "Q5": {
+   "titel": "Hardstuck: Temple of Febe",
+   "url": "https://hardstuck.gg/gw2/guides/secrets-of-the-obscure/temple-of-febe/",
+   "abruf": "2026-12-22"
+  },
+  "Q6": {
+   "titel": "GuildJen: Temple of Febe Raid Guide",
+   "url": "https://guildjen.com/temple-of-febe-raid-guide/",
+   "datum": "2026-05-30",
+   "abruf": "2026-12-22"
+  },
+  "Q7": {
+   "titel": "Silverhalf: Temple of Febe, Mechanics (CM und LCM)",
+   "url": "https://silverhalf.github.io/temple-of-febe/mechanics.html",
+   "datum": "2026-05-03",
+   "abruf": "2026-12-22"
+  },
+  "Q8": {
+   "titel": "Silverhalf: Temple of Febe, UNIT Strat (CM und LCM)",
+   "url": "https://silverhalf.github.io/temple-of-febe/unit.html",
+   "datum": "2026-05-03",
+   "abruf": "2026-12-22"
+  },
+  "Q9": {
+   "titel": "GW2 Wingman: Kampfzeiten November 2026",
+   "url": "https://gw2wingman.nevermindcreations.de/",
+   "abruf": "2026-12-20"
+  },
+  "Q10": {
+   "titel": "Elite Insights: Kartenbild (nur Lage abgelesen)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/ParserHelpers/Images/LogImages.cs",
+   "abruf": "2026-12-22"
+  },
+  "L1": {
+   "titel": "Messung Normal: 3 öffentliche Logs (Median)",
+   "log": "guide-messung/temple-of-febe.json",
+   "modus": "normal",
+   "abruf": "2026-12-22"
+  },
+  "L2": {
+   "titel": "Messung CM: 3 öffentliche Logs (Median)",
+   "log": "guide-messung/temple-of-febe.json",
+   "modus": "cm",
+   "abruf": "2026-12-22"
+  },
+  "L3": {
+   "titel": "Messung Szenen: 3 Logs Normal, 3 CM, 2 Legendary CM",
+   "log": "guide-messung/temple-of-febe-szenen.json",
+   "modus": "normal",
+   "abruf": "2026-12-22"
+  },
+  "L4": {
+   "titel": "Messung Legendary CM: 2 öffentliche Logs von 2024",
+   "log": "guide-messung/temple-of-febe.json",
+   "modus": "lcm",
+   "abruf": "2026-12-22"
+  }
+ },
+ "begriffe": [
+  {
+   "wort": "Green",
+   "erklaerung": "Ein grüner Kreis um einen Spieler. Es müssen genug Spieler darin stehen, wenn er abläuft."
+  },
+  {
+   "wort": "Slam",
+   "erklaerung": "Cry of Rage: Ein großer Kreis um Cerus füllt sich fünf Sekunden lang und trifft dann."
+  },
+  {
+   "wort": "Aspekt",
+   "erklaerung": "Eine von sechs Gestalten, in die Cerus zerfällt: Regret, Rage, Envy, Gluttony, Malice und Despair. Jede hat einen seiner Angriffe."
+  },
+  {
+   "wort": "Regret",
+   "erklaerung": "Der Aspekt rechts. Zu ihm gehört der Green."
+  },
+  {
+   "wort": "Rage",
+   "erklaerung": "Der Aspekt oben rechts. Zu ihm gehört der Slam."
+  },
+  {
+   "wort": "Envy",
+   "erklaerung": "Der Aspekt unten rechts. Zu ihm gehört die Wand."
+  },
+  {
+   "wort": "Gluttony",
+   "erklaerung": "Der Aspekt links. Zu ihm gehören die Kugeln."
+  },
+  {
+   "wort": "Malice",
+   "erklaerung": "Der Aspekt unten links. Zu ihm gehören Strang und Schatten."
+  },
+  {
+   "wort": "Despair",
+   "erklaerung": "Der Aspekt oben links. Zu ihm gehören orange Kreise und Pfützen."
+  },
+  {
+   "wort": "Schatten",
+   "erklaerung": "Malicious Shadow: Ein Gegner, der langsam zu Cerus läuft und ihn dort stärkt."
+  },
+  {
+   "wort": "Strang",
+   "erklaerung": "Eine Verbindung zwischen dir und Cerus. Wo du nach fünf Sekunden stehst, erscheint der Schatten."
+  },
+  {
+   "wort": "Empowered",
+   "erklaerung": "Die Stärke von Cerus. Je Stack macht er 5 % mehr Schaden, und zwar bis zum Ende des Kampfes."
+  },
+  {
+   "wort": "Insatiable",
+   "erklaerung": "Der Preis für eine gefangene große Kugel: Schaden jede Sekunde, je Stack mehr."
+  },
+  {
+   "wort": "Petrify",
+   "erklaerung": "Cerus versteinert alle, wenn ihr seine Breakbar bei 80, 50 oder 10 % nicht brecht."
+  },
+  {
+   "wort": "Enraged Smash",
+   "erklaerung": "Der Schlag der Endphase. Er trifft die ganze Plattform."
+  },
+  {
+   "wort": "Verkrüppelung",
+   "erklaerung": "Ein Zustand: Der Betroffene läuft nur halb so schnell."
+  },
+  {
+   "wort": "Kühle",
+   "erklaerung": "Ein Zustand: Der Betroffene läuft langsamer, seine Fähigkeiten laden langsamer."
+  },
+  {
+   "wort": "Portal",
+   "erklaerung": "Zwei verbundene Punkte eines Mesmers. Wer eins betritt, steht sofort am anderen."
+  },
+  {
+   "wort": "CC",
+   "erklaerung": "Crowd Control: Fähigkeiten wie Betäuben, Wegstoßen oder Umwerfen. Sie leeren die Breakbar."
+  }
+ ],
+ "arena": {
+  "gelaende": {
+   "art": "prozedural",
+   "stil": "festung",
+   "umgebung": "abgrund"
+  },
+  "rechteck": [
+   -2251,
+   -6287,
+   2249,
+   -1787
+  ],
+  "drehung": 0,
+  "r": 2100,
+  "r_quelle": "Q10",
+  "legende": "Norden ist oben, dort liegt die Rosette am Boden. Cerus steht in der Mitte, ihr landet unten.",
+  "formen": [
+   {
+    "art": "kreis",
+    "mitte": "mitte",
+    "r": 2100,
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "abgrund",
+    "material": "stein",
+    "quelle": "Q10"
+   },
+   {
+    "art": "ring",
+    "mitte": "mitte",
+    "r": 2100,
+    "r_innen": 1870,
+    "ebene": "boden",
+    "muster": "keins",
+    "farbe": "grau",
+    "legende": "Dunkler Rand",
+    "quelle": "Q10"
+   },
+   {
+    "art": "ring",
+    "mitte": "mitte",
+    "r": 1500,
+    "r_innen": 1440,
+    "ebene": "boden",
+    "muster": "keins",
+    "farbe": "grau",
+    "legende": "Bodenring",
+    "quelle": "Q10"
+   },
+   {
+    "art": "ring",
+    "mitte": "mitte",
+    "r": 365,
+    "r_innen": 335,
+    "ebene": "boden",
+    "muster": "keins",
+    "farbe": "grau",
+    "legende": "Innenkreis",
+    "quelle": "Q10"
+   }
+  ],
+  "orte": {
+   "mitte": {
+    "x": -1,
+    "y": -4037,
+    "quelle": "Q10"
+   },
+   "cerus": {
+    "x": -10,
+    "y": -3973,
+    "quelle": "L1",
+    "messung": "normal/alle/boss_start/Cerus"
+   },
+   "cerus_cm": {
+    "x": -10,
+    "y": -3973,
+    "quelle": "L2",
+    "messung": "cm/alle/boss_start/Cerus"
+   },
+   "cerus_lcm": {
+    "x": -10,
+    "y": -3973,
+    "quelle": "L4",
+    "messung": "lcm/alle/boss_start/Cerus"
+   },
+   "gruppe_1": {
+    "x": 6,
+    "y": -4115,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Phase 1/gruppe",
+    "beispiel": true
+   },
+   "gruppe_2": {
+    "x": 1,
+    "y": -3851,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Phase 2/gruppe",
+    "beispiel": true
+   },
+   "gruppe_3": {
+    "x": 107,
+    "y": -4097,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/50%-10%/gruppe",
+    "beispiel": true
+   },
+   "gruppe_4": {
+    "x": 65,
+    "y": -4125,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Enraged Smash/gruppe",
+    "beispiel": true
+   },
+   "gruppe_1_cm": {
+    "x": 6,
+    "y": -3975,
+    "quelle": "L2",
+    "messung": "cm/alle/phasen/Phase 1/gruppe",
+    "beispiel": true
+   },
+   "gruppe_2_cm": {
+    "x": 26,
+    "y": -4007,
+    "quelle": "L2",
+    "messung": "cm/alle/phasen/Phase 2/gruppe",
+    "beispiel": true
+   },
+   "gruppe_3_cm": {
+    "x": 54,
+    "y": -3950,
+    "quelle": "L2",
+    "messung": "cm/alle/phasen/50%-10%/gruppe",
+    "beispiel": true
+   },
+   "gruppe_4_cm": {
+    "x": -130,
+    "y": -4364,
+    "quelle": "L2",
+    "messung": "cm/alle/phasen/Enraged Smash/gruppe",
+    "beispiel": true
+   },
+   "gruppe_4_lcm": {
+    "x": -10,
+    "y": -4638,
+    "quelle": "L4",
+    "messung": "lcm/alle/phasen/Enraged Smash/gruppe",
+    "beispiel": true
+   },
+   "gruppe_1_lcm": {
+    "x": 2,
+    "y": -4128,
+    "quelle": "L4",
+    "messung": "lcm/alle/phasen/Phase 1/gruppe",
+    "beispiel": true
+   },
+   "gruppe_2_lcm": {
+    "x": -45,
+    "y": -4066,
+    "quelle": "L4",
+    "messung": "lcm/alle/phasen/Phase 2/gruppe",
+    "beispiel": true
+   },
+   "gruppe_3_lcm": {
+    "x": 33,
+    "y": -4042,
+    "quelle": "L4",
+    "messung": "lcm/alle/phasen/Phase 3/gruppe",
+    "beispiel": true
+   },
+   "aspekt_regret": {
+    "x": 900,
+    "y": -4069,
+    "quelle": "L3",
+    "messung": "normal/orte/aspekt_regret"
+   },
+   "aspekt_regret_cm": {
+    "x": 900,
+    "y": -4069,
+    "quelle": "L3",
+    "messung": "cm/orte/aspekt_regret"
+   },
+   "aspekt_regret_lcm": {
+    "x": 900,
+    "y": -4069,
+    "quelle": "L3",
+    "messung": "lcm/orte/aspekt_regret"
+   },
+   "aspekt_rage": {
+    "x": 461,
+    "y": -3385,
+    "quelle": "L3",
+    "messung": "normal/orte/aspekt_rage"
+   },
+   "aspekt_rage_cm": {
+    "x": 461,
+    "y": -3385,
+    "quelle": "L3",
+    "messung": "cm/orte/aspekt_rage"
+   },
+   "aspekt_rage_lcm": {
+    "x": 461,
+    "y": -3385,
+    "quelle": "L3",
+    "messung": "lcm/orte/aspekt_rage"
+   },
+   "aspekt_envy": {
+    "x": 382,
+    "y": -4830,
+    "quelle": "L3",
+    "messung": "normal/orte/aspekt_envy"
+   },
+   "aspekt_envy_cm": {
+    "x": 382,
+    "y": -4830,
+    "quelle": "L3",
+    "messung": "cm/orte/aspekt_envy"
+   },
+   "aspekt_envy_lcm": {
+    "x": 382,
+    "y": -4830,
+    "quelle": "L3",
+    "messung": "lcm/orte/aspekt_envy"
+   },
+   "aspekt_gluttony": {
+    "x": -809,
+    "y": -4054,
+    "quelle": "L3",
+    "messung": "normal/orte/aspekt_gluttony"
+   },
+   "aspekt_gluttony_cm": {
+    "x": -809,
+    "y": -4054,
+    "quelle": "L3",
+    "messung": "cm/orte/aspekt_gluttony"
+   },
+   "aspekt_gluttony_lcm": {
+    "x": -809,
+    "y": -4054,
+    "quelle": "L3",
+    "messung": "lcm/orte/aspekt_gluttony"
+   },
+   "aspekt_malice": {
+    "x": -446,
+    "y": -4793,
+    "quelle": "L3",
+    "messung": "normal/orte/aspekt_malice"
+   },
+   "aspekt_malice_cm": {
+    "x": -446,
+    "y": -4793,
+    "quelle": "L3",
+    "messung": "cm/orte/aspekt_malice"
+   },
+   "aspekt_malice_lcm": {
+    "x": -446,
+    "y": -4793,
+    "quelle": "L3",
+    "messung": "lcm/orte/aspekt_malice"
+   },
+   "aspekt_despair": {
+    "x": -492,
+    "y": -3413,
+    "quelle": "L3",
+    "messung": "normal/orte/aspekt_despair"
+   },
+   "aspekt_despair_cm": {
+    "x": -492,
+    "y": -3413,
+    "quelle": "L3",
+    "messung": "cm/orte/aspekt_despair"
+   },
+   "green_ziel": {
+    "x": 31,
+    "y": -4163,
+    "quelle": "L3",
+    "messung": "normal/orte/green_ziel"
+   },
+   "green_gruppe": {
+    "x": 7,
+    "y": -4099,
+    "quelle": "L3",
+    "messung": "normal/orte/green_gruppe",
+    "beispiel": true
+   },
+   "green_du_start": {
+    "x": -47,
+    "y": -3545,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "green_du": {
+    "x": -4,
+    "y": -4133,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "green_gruppe_weg": {
+    "x": -123,
+    "y": -3663,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "drei_1": {
+    "x": 60,
+    "y": -3890,
+    "quelle": "L3",
+    "messung": "normal/orte/drei_1"
+   },
+   "drei_2": {
+    "x": 125,
+    "y": -3959,
+    "quelle": "L3",
+    "messung": "normal/orte/drei_2"
+   },
+   "drei_3": {
+    "x": 84,
+    "y": -3924,
+    "quelle": "L3",
+    "messung": "normal/orte/drei_3"
+   },
+   "drei_gruppe": {
+    "x": 124,
+    "y": -3926,
+    "quelle": "L3",
+    "messung": "normal/orte/drei_gruppe",
+    "beispiel": true
+   },
+   "drei_du_start": {
+    "x": -367,
+    "y": -4103,
+    "quelle": "Q5",
+    "beispiel": true
+   },
+   "drei_du": {
+    "x": 152,
+    "y": -3920,
+    "quelle": "Q5",
+    "beispiel": true
+   },
+   "orange_1_start": {
+    "x": -36,
+    "y": -4114,
+    "quelle": "L3",
+    "messung": "normal/orte/orange_1_start"
+   },
+   "orange_1_fall": {
+    "x": -211,
+    "y": -3947,
+    "quelle": "L3",
+    "messung": "normal/orte/orange_1_fall"
+   },
+   "orange_1_nach": {
+    "x": -79,
+    "y": -4134,
+    "quelle": "L3",
+    "messung": "normal/orte/orange_1_nach"
+   },
+   "orange_2_start": {
+    "x": 31,
+    "y": -4163,
+    "quelle": "L3",
+    "messung": "normal/orte/orange_2_start"
+   },
+   "orange_2_fall": {
+    "x": -58,
+    "y": -4466,
+    "quelle": "L3",
+    "messung": "normal/orte/orange_2_fall"
+   },
+   "orange_2_nach": {
+    "x": -1,
+    "y": -4188,
+    "quelle": "L3",
+    "messung": "normal/orte/orange_2_nach"
+   },
+   "orange_3_start": {
+    "x": -10,
+    "y": -4101,
+    "quelle": "L3",
+    "messung": "normal/orte/orange_3_start"
+   },
+   "orange_3_fall": {
+    "x": -416,
+    "y": -4285,
+    "quelle": "L3",
+    "messung": "normal/orte/orange_3_fall"
+   },
+   "orange_3_nach": {
+    "x": -141,
+    "y": -4133,
+    "quelle": "L3",
+    "messung": "normal/orte/orange_3_nach"
+   },
+   "orange_4_start": {
+    "x": -11,
+    "y": -4053,
+    "quelle": "L3",
+    "messung": "normal/orte/orange_4_start"
+   },
+   "orange_4_fall": {
+    "x": 528,
+    "y": -4231,
+    "quelle": "L3",
+    "messung": "normal/orte/orange_4_fall"
+   },
+   "orange_4_nach": {
+    "x": 138,
+    "y": -4217,
+    "quelle": "L3",
+    "messung": "normal/orte/orange_4_nach"
+   },
+   "orange_5_start": {
+    "x": 13,
+    "y": -4049,
+    "quelle": "L3",
+    "messung": "normal/orte/orange_5_start"
+   },
+   "orange_5_fall": {
+    "x": 33,
+    "y": -4577,
+    "quelle": "L3",
+    "messung": "normal/orte/orange_5_fall"
+   },
+   "orange_5_nach": {
+    "x": 4,
+    "y": -4093,
+    "quelle": "L3",
+    "messung": "normal/orte/orange_5_nach"
+   },
+   "orange_6_start": {
+    "x": -4,
+    "y": -4057,
+    "quelle": "L3",
+    "messung": "normal/orte/orange_6_start"
+   },
+   "orange_6_fall": {
+    "x": 187,
+    "y": -4553,
+    "quelle": "L3",
+    "messung": "normal/orte/orange_6_fall"
+   },
+   "orange_6_nach": {
+    "x": 31,
+    "y": -4218,
+    "quelle": "L3",
+    "messung": "normal/orte/orange_6_nach"
+   },
+   "orange_7_start": {
+    "x": 46,
+    "y": -4114,
+    "quelle": "L3",
+    "messung": "normal/orte/orange_7_start"
+   },
+   "orange_7_fall": {
+    "x": -637,
+    "y": -4148,
+    "quelle": "L3",
+    "messung": "normal/orte/orange_7_fall"
+   },
+   "orange_7_nach": {
+    "x": -128,
+    "y": -4178,
+    "quelle": "L3",
+    "messung": "normal/orte/orange_7_nach"
+   },
+   "orange_8_start": {
+    "x": 28,
+    "y": -4138,
+    "quelle": "L3",
+    "messung": "normal/orte/orange_8_start"
+   },
+   "orange_8_fall": {
+    "x": -129,
+    "y": -4656,
+    "quelle": "L3",
+    "messung": "normal/orte/orange_8_fall"
+   },
+   "orange_8_nach": {
+    "x": -263,
+    "y": -4396,
+    "quelle": "L3",
+    "messung": "normal/orte/orange_8_nach"
+   },
+   "orange_9_start": {
+    "x": 32,
+    "y": -4503,
+    "quelle": "L3",
+    "messung": "normal/orte/orange_9_start"
+   },
+   "orange_9_fall": {
+    "x": 7,
+    "y": -4685,
+    "quelle": "L3",
+    "messung": "normal/orte/orange_9_fall"
+   },
+   "orange_9_nach": {
+    "x": -35,
+    "y": -4296,
+    "quelle": "L3",
+    "messung": "normal/orte/orange_9_nach"
+   },
+   "orange_10_start": {
+    "x": 8,
+    "y": -4096,
+    "quelle": "L3",
+    "messung": "normal/orte/orange_10_start"
+   },
+   "orange_10_fall": {
+    "x": -588,
+    "y": -4668,
+    "quelle": "L3",
+    "messung": "normal/orte/orange_10_fall"
+   },
+   "orange_10_nach": {
+    "x": -214,
+    "y": -4357,
+    "quelle": "L3",
+    "messung": "normal/orte/orange_10_nach"
+   },
+   "orange_falsch": {
+    "x": -23,
+    "y": -4122,
+    "quelle": "Q5",
+    "beispiel": true
+   },
+   "orange_raus": {
+    "x": -220,
+    "y": -4337,
+    "quelle": "Q5",
+    "beispiel": true
+   },
+   "gross_2_start": {
+    "x": 1234,
+    "y": -3683,
+    "quelle": "L3",
+    "messung": "cm/orte/gross_2_start"
+   },
+   "gross_2_fall": {
+    "x": 1164,
+    "y": -3711,
+    "quelle": "L3",
+    "messung": "cm/orte/gross_2_fall"
+   },
+   "gross_2_nach": {
+    "x": 831,
+    "y": -3774,
+    "quelle": "L3",
+    "messung": "cm/orte/gross_2_nach"
+   },
+   "gross_5_start": {
+    "x": 1188,
+    "y": -3727,
+    "quelle": "L3",
+    "messung": "cm/orte/gross_5_start"
+   },
+   "gross_5_fall": {
+    "x": 1181,
+    "y": -3713,
+    "quelle": "L3",
+    "messung": "cm/orte/gross_5_fall"
+   },
+   "gross_5_nach": {
+    "x": 805,
+    "y": -3747,
+    "quelle": "L3",
+    "messung": "cm/orte/gross_5_nach"
+   },
+   "gross_7_start": {
+    "x": 1147,
+    "y": -3432,
+    "quelle": "L3",
+    "messung": "cm/orte/gross_7_start"
+   },
+   "gross_7_fall": {
+    "x": 899,
+    "y": -3123,
+    "quelle": "L3",
+    "messung": "cm/orte/gross_7_fall"
+   },
+   "gross_7_nach": {
+    "x": 713,
+    "y": -3598,
+    "quelle": "L3",
+    "messung": "cm/orte/gross_7_nach"
+   },
+   "gross_10_start": {
+    "x": 1201,
+    "y": -3642,
+    "quelle": "L3",
+    "messung": "cm/orte/gross_10_start"
+   },
+   "gross_10_fall": {
+    "x": 1523,
+    "y": -3553,
+    "quelle": "L3",
+    "messung": "cm/orte/gross_10_fall"
+   },
+   "gross_10_nach": {
+    "x": 1214,
+    "y": -3247,
+    "quelle": "L3",
+    "messung": "cm/orte/gross_10_nach"
+   },
+   "wand_du_0": {
+    "x": 4,
+    "y": -4176,
+    "quelle": "L3",
+    "messung": "normal/orte/wand_du_0"
+   },
+   "wand_du_1": {
+    "x": -135,
+    "y": -4139,
+    "quelle": "L3",
+    "messung": "normal/orte/wand_du_1"
+   },
+   "wand_du_2": {
+    "x": -135,
+    "y": -4139,
+    "quelle": "L3",
+    "messung": "normal/orte/wand_du_2"
+   },
+   "wand_du_3": {
+    "x": -135,
+    "y": -4139,
+    "quelle": "L3",
+    "messung": "normal/orte/wand_du_3"
+   },
+   "wand_du_4": {
+    "x": -135,
+    "y": -4139,
+    "quelle": "L3",
+    "messung": "normal/orte/wand_du_4"
+   },
+   "wand_du_5": {
+    "x": -51,
+    "y": -4172,
+    "quelle": "L3",
+    "messung": "normal/orte/wand_du_5"
+   },
+   "wand_du_6": {
+    "x": 125,
+    "y": -4134,
+    "quelle": "L3",
+    "messung": "normal/orte/wand_du_6"
+   },
+   "wand_du_7": {
+    "x": 125,
+    "y": -4134,
+    "quelle": "L3",
+    "messung": "normal/orte/wand_du_7"
+   },
+   "wand_du_8": {
+    "x": 134,
+    "y": -4121,
+    "quelle": "L3",
+    "messung": "normal/orte/wand_du_8"
+   },
+   "wand_du_9": {
+    "x": 187,
+    "y": -3990,
+    "quelle": "L3",
+    "messung": "normal/orte/wand_du_9"
+   },
+   "wand_ende": {
+    "x": -180,
+    "y": -5916,
+    "quelle": "Q1"
+   },
+   "wand_falsch": {
+    "x": 95,
+    "y": -4155,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "wand_falsch_start": {
+    "x": 19,
+    "y": -4176,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "doppel_du_0": {
+    "x": -14,
+    "y": -4175,
+    "quelle": "L3",
+    "messung": "cm/orte/doppel_du_0"
+   },
+   "doppel_du_1": {
+    "x": 58,
+    "y": -4141,
+    "quelle": "L3",
+    "messung": "cm/orte/doppel_du_1"
+   },
+   "doppel_du_2": {
+    "x": 169,
+    "y": -4018,
+    "quelle": "L3",
+    "messung": "cm/orte/doppel_du_2"
+   },
+   "doppel_du_3": {
+    "x": 163,
+    "y": -3905,
+    "quelle": "L3",
+    "messung": "cm/orte/doppel_du_3"
+   },
+   "doppel_du_4": {
+    "x": 59,
+    "y": -3789,
+    "quelle": "L3",
+    "messung": "cm/orte/doppel_du_4"
+   },
+   "doppel_du_5": {
+    "x": -24,
+    "y": -3695,
+    "quelle": "L3",
+    "messung": "cm/orte/doppel_du_5"
+   },
+   "doppel_du_6": {
+    "x": -135,
+    "y": -3774,
+    "quelle": "L3",
+    "messung": "cm/orte/doppel_du_6"
+   },
+   "doppel_du_7": {
+    "x": -238,
+    "y": -3903,
+    "quelle": "L3",
+    "messung": "cm/orte/doppel_du_7"
+   },
+   "doppel_du_8": {
+    "x": -138,
+    "y": -4073,
+    "quelle": "L3",
+    "messung": "cm/orte/doppel_du_8"
+   },
+   "doppel_du_9": {
+    "x": 85,
+    "y": -4138,
+    "quelle": "L3",
+    "messung": "cm/orte/doppel_du_9"
+   },
+   "doppel_du_10": {
+    "x": 173,
+    "y": -4041,
+    "quelle": "L3",
+    "messung": "cm/orte/doppel_du_10"
+   },
+   "doppel_du_11": {
+    "x": 181,
+    "y": -4028,
+    "quelle": "L3",
+    "messung": "cm/orte/doppel_du_11"
+   },
+   "doppel_du_12": {
+    "x": 181,
+    "y": -4028,
+    "quelle": "L3",
+    "messung": "cm/orte/doppel_du_12"
+   },
+   "doppel_du_13": {
+    "x": 196,
+    "y": -3884,
+    "quelle": "L3",
+    "messung": "cm/orte/doppel_du_13"
+   },
+   "doppel_du_14": {
+    "x": 138,
+    "y": -3861,
+    "quelle": "L3",
+    "messung": "cm/orte/doppel_du_14"
+   },
+   "doppel_du_15": {
+    "x": 197,
+    "y": -3840,
+    "quelle": "L3",
+    "messung": "cm/orte/doppel_du_15"
+   },
+   "wand_langsam": {
+    "x": 190,
+    "y": -5913,
+    "quelle": "Q1"
+   },
+   "wand_schnell": {
+    "x": -210,
+    "y": -2033,
+    "quelle": "Q1"
+   },
+   "doppel_falsch": {
+    "x": -126,
+    "y": -4145,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "schatten_traeger_0": {
+    "x": 10,
+    "y": -3772,
+    "quelle": "L3",
+    "messung": "normal/orte/schatten_traeger_0"
+   },
+   "schatten_traeger_1": {
+    "x": 8,
+    "y": -3655,
+    "quelle": "L3",
+    "messung": "normal/orte/schatten_traeger_1"
+   },
+   "schatten_traeger_2": {
+    "x": 28,
+    "y": -3347,
+    "quelle": "L3",
+    "messung": "normal/orte/schatten_traeger_2"
+   },
+   "schatten_traeger_3": {
+    "x": 73,
+    "y": -3070,
+    "quelle": "L3",
+    "messung": "normal/orte/schatten_traeger_3"
+   },
+   "schatten_traeger_4": {
+    "x": 117,
+    "y": -2795,
+    "quelle": "L3",
+    "messung": "normal/orte/schatten_traeger_4"
+   },
+   "schatten_traeger_5": {
+    "x": 88,
+    "y": -2629,
+    "quelle": "L3",
+    "messung": "normal/orte/schatten_traeger_5"
+   },
+   "schatten_start": {
+    "x": 102,
+    "y": -2609,
+    "quelle": "L3",
+    "messung": "normal/orte/schatten_start"
+   },
+   "schatten_tot": {
+    "x": 47,
+    "y": -3275,
+    "quelle": "L3",
+    "messung": "normal/orte/schatten_tot"
+   },
+   "schatten_gruppe": {
+    "x": -45,
+    "y": -3772,
+    "quelle": "L3",
+    "messung": "normal/orte/schatten_gruppe",
+    "beispiel": true
+   },
+   "schatten_nah": {
+    "x": -25,
+    "y": -3828,
+    "quelle": "L3",
+    "messung": "normal/orte/schatten_nah"
+   },
+   "schatten_nah_ende": {
+    "x": -29,
+    "y": -3865,
+    "quelle": "L3",
+    "messung": "normal/orte/schatten_nah_ende"
+   },
+   "schatten_seite": {
+    "x": -145,
+    "y": -2690,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "schatten_hit": {
+    "x": -10,
+    "y": -3643,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "ds_du": {
+    "x": 75,
+    "y": -4120,
+    "quelle": "Q8",
+    "beispiel": true
+   },
+   "ds_a": {
+    "x": 159,
+    "y": -3911,
+    "quelle": "Q8",
+    "beispiel": true
+   },
+   "ds_b": {
+    "x": 163,
+    "y": -4073,
+    "quelle": "Q8",
+    "beispiel": true
+   },
+   "ds_1": {
+    "x": 1386,
+    "y": -4100,
+    "quelle": "L3",
+    "messung": "cm/orte/ds_1"
+   },
+   "ds_e1": {
+    "x": 758,
+    "y": -4029,
+    "quelle": "L3",
+    "messung": "cm/orte/ds_e1"
+   },
+   "ds_2": {
+    "x": 1381,
+    "y": -4098,
+    "quelle": "L3",
+    "messung": "cm/orte/ds_2"
+   },
+   "ds_e2": {
+    "x": 772,
+    "y": -4030,
+    "quelle": "L3",
+    "messung": "cm/orte/ds_e2"
+   },
+   "ds_3": {
+    "x": 1395,
+    "y": -4077,
+    "quelle": "L3",
+    "messung": "cm/orte/ds_3"
+   },
+   "ds_e3": {
+    "x": 837,
+    "y": -4024,
+    "quelle": "L3",
+    "messung": "cm/orte/ds_e3"
+   },
+   "ds_gruppe_start": {
+    "x": 137,
+    "y": -3944,
+    "quelle": "Q8",
+    "beispiel": true
+   },
+   "ds_gruppe": {
+    "x": 1125,
+    "y": -4058,
+    "quelle": "L3",
+    "messung": "cm/orte/ds_gruppe",
+    "beispiel": true
+   },
+   "ds_du_ende": {
+    "x": 884,
+    "y": -4229,
+    "quelle": "Q8",
+    "beispiel": true
+   },
+   "kugel_1": {
+    "x": -268,
+    "y": -4197,
+    "quelle": "L3",
+    "messung": "normal/orte/kugel_1"
+   },
+   "kugel_2": {
+    "x": 54,
+    "y": -3799,
+    "quelle": "L3",
+    "messung": "normal/orte/kugel_2"
+   },
+   "kugel_3": {
+    "x": -344,
+    "y": -4125,
+    "quelle": "L3",
+    "messung": "normal/orte/kugel_3"
+   },
+   "kugel_rand_1": {
+    "x": -1504,
+    "y": -5226,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "kugel_rand_2": {
+    "x": 689,
+    "y": -2153,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "kugel_rand_3": {
+    "x": -1791,
+    "y": -4766,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "kugel_du_start": {
+    "x": -27,
+    "y": -4172,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "kugel_verfehlt": {
+    "x": 100,
+    "y": -4164,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "cmk_1": {
+    "x": -245,
+    "y": -3685,
+    "quelle": "L3",
+    "messung": "cm/orte/kugel_1"
+   },
+   "cmk_2": {
+    "x": -159,
+    "y": -3746,
+    "quelle": "L3",
+    "messung": "cm/orte/kugel_2"
+   },
+   "cmk_3": {
+    "x": -104,
+    "y": -3797,
+    "quelle": "L3",
+    "messung": "cm/orte/kugel_3"
+   },
+   "gruppe_kugeln": {
+    "x": 136,
+    "y": -3942,
+    "quelle": "L3",
+    "messung": "cm/orte/gruppe_kugeln",
+    "beispiel": true
+   },
+   "cmk_rand": {
+    "x": -1263,
+    "y": -2479,
+    "quelle": "Q7",
+    "beispiel": true
+   },
+   "cmk_du_start": {
+    "x": 70,
+    "y": -3834,
+    "quelle": "Q7",
+    "beispiel": true
+   },
+   "cmk_a_start": {
+    "x": 128,
+    "y": -3857,
+    "quelle": "Q7",
+    "beispiel": true
+   },
+   "cmk_c_start": {
+    "x": 103,
+    "y": -3932,
+    "quelle": "Q7",
+    "beispiel": true
+   },
+   "slam_gruppe": {
+    "x": 116,
+    "y": -4073,
+    "quelle": "L3",
+    "messung": "normal/orte/slam_gruppe",
+    "beispiel": true
+   },
+   "slam_du": {
+    "x": 7,
+    "y": -4162,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "slam_cm_vorher": {
+    "x": -33,
+    "y": -4073,
+    "quelle": "L3",
+    "messung": "cm/orte/slam_cm_vorher"
+   },
+   "slam_cm_gruppe": {
+    "x": 1320,
+    "y": -4052,
+    "quelle": "L3",
+    "messung": "cm/orte/slam_cm_gruppe",
+    "beispiel": true
+   },
+   "slam_cm_du": {
+    "x": 138,
+    "y": -3999,
+    "quelle": "Q8",
+    "beispiel": true
+   },
+   "slam_cm_ziel": {
+    "x": 1359,
+    "y": -3925,
+    "quelle": "Q8",
+    "beispiel": true
+   },
+   "slam_cm_zurueck": {
+    "x": 810,
+    "y": -3944,
+    "quelle": "Q8",
+    "beispiel": true
+   },
+   "slam_cm_zurueck_gruppe": {
+    "x": 749,
+    "y": -4013,
+    "quelle": "Q8",
+    "beispiel": true
+   },
+   "slam_cm_spaet": {
+    "x": 679,
+    "y": -4095,
+    "quelle": "Q8",
+    "beispiel": true
+   },
+   "petrify_gruppe": {
+    "x": 83,
+    "y": -4134,
+    "quelle": "L3",
+    "messung": "normal/orte/petrify_gruppe",
+    "beispiel": true
+   },
+   "petrify_du": {
+    "x": -75,
+    "y": -4152,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "petrify_du_f": {
+    "x": -105,
+    "y": -3808,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "split1_gruppe_1": {
+    "x": 288,
+    "y": -4696,
+    "quelle": "L3",
+    "messung": "normal/orte/split1_gruppe_1",
+    "beispiel": true
+   },
+   "split2_gruppe_1": {
+    "x": -440,
+    "y": -3510,
+    "quelle": "L3",
+    "messung": "normal/orte/split2_gruppe_1",
+    "beispiel": true
+   },
+   "split_du": {
+    "x": 4,
+    "y": -4132,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "du_bei_envy": {
+    "x": 440,
+    "y": -4670,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "du_bei_rage": {
+    "x": 322,
+    "y": -3483,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "du_bei_despair": {
+    "x": -407,
+    "y": -3560,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "du_bei_malice": {
+    "x": -316,
+    "y": -4684,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "gruppe_bei_envy": {
+    "x": 236,
+    "y": -4708,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "gruppe_bei_rage": {
+    "x": 510,
+    "y": -3569,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "gruppe_bei_despair": {
+    "x": -305,
+    "y": -3380,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "gruppe_bei_malice": {
+    "x": -281,
+    "y": -4888,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "gruppe_split_start": {
+    "x": -70,
+    "y": -4195,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "du_zurueck_rage": {
+    "x": 130,
+    "y": -3766,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "du_zurueck_malice": {
+    "x": -109,
+    "y": -4203,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "gruppe_zurueck_rage": {
+    "x": 203,
+    "y": -3807,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "gruppe_zurueck_malice": {
+    "x": -87,
+    "y": -4232,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "split1_gruppe": {
+    "x": 727,
+    "y": -4108,
+    "quelle": "L3",
+    "messung": "cm/orte/split1_gruppe",
+    "beispiel": true
+   },
+   "split2_gruppe": {
+    "x": -641,
+    "y": -4016,
+    "quelle": "L3",
+    "messung": "cm/orte/split2_gruppe",
+    "beispiel": true
+   },
+   "split_cm_du": {
+    "x": 70,
+    "y": -4112,
+    "quelle": "Q8",
+    "beispiel": true
+   },
+   "du_bei_regret": {
+    "x": 727,
+    "y": -3969,
+    "quelle": "Q8",
+    "beispiel": true
+   },
+   "du_bei_gluttony": {
+    "x": -621,
+    "y": -3986,
+    "quelle": "Q8",
+    "beispiel": true
+   },
+   "du_zurueck_regret": {
+    "x": 240,
+    "y": -3972,
+    "quelle": "Q8",
+    "beispiel": true
+   },
+   "du_zurueck_gluttony": {
+    "x": -260,
+    "y": -3978,
+    "quelle": "Q8",
+    "beispiel": true
+   },
+   "split1_zurueck_gruppe": {
+    "x": 285,
+    "y": -4027,
+    "quelle": "Q8",
+    "beispiel": true
+   },
+   "split2_zurueck_gruppe": {
+    "x": -309,
+    "y": -3993,
+    "quelle": "Q8",
+    "beispiel": true
+   },
+   "split2_gruppe_lcm": {
+    "x": -903,
+    "y": -4018,
+    "quelle": "L3",
+    "messung": "lcm/orte/split2_gruppe",
+    "beispiel": true
+   },
+   "lcm_du": {
+    "x": -640,
+    "y": -4010,
+    "quelle": "Q8",
+    "beispiel": true
+   },
+   "lcm_rand_1": {
+    "x": -1500,
+    "y": -2900,
+    "quelle": "Q8",
+    "beispiel": true
+   },
+   "lcm_nah_1": {
+    "x": -840,
+    "y": -3990,
+    "quelle": "Q8",
+    "beispiel": true
+   },
+   "lcm_rand_2": {
+    "x": -1450,
+    "y": -5300,
+    "quelle": "Q8",
+    "beispiel": true
+   },
+   "lcm_nah_2": {
+    "x": -840,
+    "y": -4120,
+    "quelle": "Q8",
+    "beispiel": true
+   },
+   "einzeln_gruppe": {
+    "x": 166,
+    "y": -4121,
+    "quelle": "Q8",
+    "beispiel": true
+   },
+   "einzeln_du": {
+    "x": -25,
+    "y": -4142,
+    "quelle": "Q8",
+    "beispiel": true
+   },
+   "smash_du": {
+    "x": -10,
+    "y": -4123,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "r_du": {
+    "x": -34,
+    "y": -4141,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "r_du_green": {
+    "x": 108,
+    "y": -4297,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "r_green": {
+    "x": 120,
+    "y": -4198,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "r_orange": {
+    "x": -564,
+    "y": -4293,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "r_kugel": {
+    "x": 155,
+    "y": -3687,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "r_kugel_rand": {
+    "x": 540,
+    "y": -3020,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "r_aussen": {
+    "x": 103,
+    "y": -2678,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "r_wand": {
+    "x": 1587,
+    "y": -5091,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "r_gross": {
+    "x": 1164,
+    "y": -3724,
+    "quelle": "Q8",
+    "beispiel": true
+   },
+   "r_schatten": {
+    "x": 60,
+    "y": -3176,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "r_raus": {
+    "x": 1345,
+    "y": -4092,
+    "quelle": "Q8",
+    "beispiel": true
+   },
+   "r_split_du": {
+    "x": 140,
+    "y": -4233,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "r_split_du2": {
+    "x": -292,
+    "y": -4076,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "split1_gruppe_lcm": {
+    "x": 744,
+    "y": -4098,
+    "quelle": "L3",
+    "messung": "lcm/orte/split1_gruppe",
+    "beispiel": true
+   }
+  }
+ },
+ "rollen": [
+  {
+   "id": "dps",
+   "name": "DPS",
+   "kurz": "Mach Schaden und gib CC."
+  },
+  {
+   "id": "heiler",
+   "name": "Heiler",
+   "kurz": "Halt die Gruppe am Leben."
+  },
+  {
+   "id": "faenger",
+   "name": "Kugelfänger",
+   "kurz": "Fang die großen Kugeln ab.",
+   "aufgabe": "insatiable_application",
+   "ueber": "dps"
+  }
+ ],
+ "modi": {
+  "normal": {
+   "enrage_s": null,
+   "quelle": "Q2"
+  },
+  "cm": {
+   "enrage_s": 600,
+   "quelle": "Q2",
+   "unterschiede": [
+    "Neben Cerus erscheinen einzelne Aspekte und wirken ihren Angriff zusätzlich.",
+    "Im Split reicht ein toter Aspekt. Gruppen töten bei 80 % Regret und bei 50 % Gluttony.",
+    "Envy und Rage bleiben verstärkt: zwei Wände und ein größerer Slam.",
+    "Unter 50 % kommen große orange Kreise und drei Schatten zugleich dazu.",
+    "Jede große Kugel braucht drei Fänger.",
+    "Ein verfehlter Green schlägt alle down, eine volle Breakbar tötet alle.",
+    "Wer von der Plattform fällt, ist sofort tot."
+   ]
+  },
+  "lcm": {
+   "enrage_s": 600,
+   "quelle": "Q2",
+   "unterschiede": [
+    "Ein verfehlter Green tötet sofort alle.",
+    "Der Schaden aus gefangenen großen Kugeln bleibt bei verstärktem Gluttony für immer.",
+    "In der Endphase bekommt Cerus je Schlag drei statt zwei Stacks.",
+    "Die Schatten halten etwa die Hälfte mehr aus als im CM."
+   ],
+   "legende": "Norden ist oben, dort liegt die Rosette am Boden. Die Messung für den LCM stammt aus zwei Logs von 2024."
+  }
+ },
+ "sonderaufgaben": "Kugelfänger: Sprecht vor dem Pull ab, wer die großen Kugeln fängt.",
+ "schritte": [
+  {
+   "id": "anfang",
+   "titel": "Anfang: Green, Orange, Wand",
+   "hp": "100 bis 80 %",
+   "hp_bereich": [
+    100,
+    80
+   ],
+   "ei_phasen": [
+    "Phase 1"
+   ],
+   "mechaniken": [
+    "cerus",
+    "Green.A",
+    "WailDesp.H",
+    "PoolDesp.H",
+    "EnvGaz.H",
+    "MalInt.A",
+    "schatten",
+    "Ins.A",
+    "kleine_kugeln",
+    "Pet.C",
+    "Pet.F",
+    "Emp.A",
+    "kugeln_cm",
+    "aspekte_einzeln"
+   ],
+   "was": "Die Reihenfolge ist immer gleich: Green, orange Kreise, Wand, Schatten, Kugeln, Slam.",
+   "szenen": {
+    "dps": {
+     "satz": "Lauf zuerst in den Green. Trag danach deinen orangen Kreis nach außen. Dann lauf hinter der Wand her.",
+     "kurz": "Green, Kreis nach außen, dann hinter der Wand her.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "cerus",
+       "text": "Cerus"
+      },
+      {
+       "art": "kreis",
+       "ort": "r_green",
+       "mechanik": "Green.A",
+       "text": "Green: hinein"
+      },
+      {
+       "art": "kreis",
+       "ort": "r_orange",
+       "mechanik": "WailDesp.H",
+       "text": "Kreis: nach außen"
+      },
+      {
+       "art": "wand",
+       "von": "cerus",
+       "nach": "r_wand",
+       "mechanik": "EnvGaz.H",
+       "text": "Wand: dahinter bleiben"
+      },
+      {
+       "art": "du",
+       "ort": "r_du"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib bei der Gruppe dicht an Cerus. Heil vor allem nach dem Green und nach den orangen Kreisen.",
+     "kurz": "Heil die Gruppe nach Green und orangen Kreisen."
+    },
+    "faenger": {
+     "satz": "Mach Schaden, bis die Kugeln kommen. Dann stell dich vor eine große Kugel und fang sie.",
+     "kurz": "Fang die großen Kugeln vor Cerus ab.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "cerus",
+       "text": "Cerus"
+      },
+      {
+       "art": "objekt",
+       "ort": "r_kugel_rand",
+       "symbol": "kugel",
+       "text": "Große Kugel: fangen"
+      },
+      {
+       "art": "pfeil",
+       "von": "du",
+       "nach": "r_kugel"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_1",
+       "text": "Gruppe"
+      },
+      {
+       "art": "du",
+       "ort": "r_du"
+      }
+     ]
+    }
+   },
+   "alles": {
+    "satz": "Alle stehen dicht bei Cerus. Nur für Kreise und Kugeln laufen sie nach außen.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "cerus",
+      "text": "Cerus"
+     },
+     {
+      "art": "kreis",
+      "ort": "r_green",
+      "mechanik": "Green.A",
+      "text": "Green: hinein"
+     },
+     {
+      "art": "kreis",
+      "ort": "r_orange",
+      "mechanik": "WailDesp.H",
+      "text": "Kreis: nach außen"
+     },
+     {
+      "art": "wand",
+      "von": "cerus",
+      "nach": "r_wand",
+      "mechanik": "EnvGaz.H",
+      "text": "Wand: dahinter bleiben"
+     },
+     {
+      "art": "objekt",
+      "ort": "r_kugel_rand",
+      "symbol": "kugel",
+      "text": "Große Kugel: fangen"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_1",
+      "text": "Gruppe"
+     }
+    ]
+   },
+   "modi": {
+    "cm": {
+     "was": "Neben Cerus erscheint alle 30 Sekunden ein einzelner Aspekt mit eigenem Angriff.",
+     "szenen": {
+      "dps": {
+       "satz": "Spiel die Reihe wie im Normalmodus. Rechne zusätzlich mit Malice nach 19 und Despair nach 49 Sekunden.",
+       "kurz": "Gleiche Reihe, dazu einzelne Aspekte.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "cerus_cm",
+         "text": "Cerus"
+        },
+        {
+         "art": "kreis",
+         "ort": "r_green",
+         "mechanik": "Green.A",
+         "text": "Green: hinein"
+        },
+        {
+         "art": "kreis",
+         "ort": "r_orange",
+         "mechanik": "WailDesp.H",
+         "text": "Kreis: nach außen"
+        },
+        {
+         "art": "wand",
+         "von": "cerus_cm",
+         "nach": "r_wand",
+         "mechanik": "EnvGaz.H",
+         "text": "Wand: dahinter bleiben"
+        },
+        {
+         "art": "add",
+         "ort": "aspekt_malice_cm",
+         "text": "Malice nach 19 s",
+         "silhouette": "geist",
+         "mechanik": "aspekte_cm"
+        },
+        {
+         "art": "du",
+         "ort": "r_du"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Bleib bei der Gruppe dicht an Cerus. Alle zehn müssen in den Green, denn Fehler sind hier tödlich.",
+       "kurz": "Heil die Gruppe, halt alle im Green zusammen."
+      },
+      "faenger": {
+       "satz": "Fang jede große Kugel zu dritt. Stellt euch hintereinander in ihre Bahn.",
+       "kurz": "Fang große Kugeln immer zu dritt.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "cerus_cm",
+         "text": "Cerus"
+        },
+        {
+         "art": "objekt",
+         "ort": "r_kugel_rand",
+         "symbol": "kugel",
+         "text": "Große Kugel: fangen"
+        },
+        {
+         "art": "pfeil",
+         "von": "du",
+         "nach": "r_kugel"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_1_cm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "du",
+         "ort": "r_du"
+        }
+       ]
+      }
+     },
+     "alles": {
+      "satz": "Alle stehen dicht bei Cerus, Malice erscheint nach 19 Sekunden unten links.",
+      "objekte": [
+       {
+        "art": "boss",
+        "ort": "cerus_cm",
+        "text": "Cerus"
+       },
+       {
+        "art": "kreis",
+        "ort": "r_green",
+        "mechanik": "Green.A",
+        "text": "Green: hinein"
+       },
+       {
+        "art": "wand",
+        "von": "cerus_cm",
+        "nach": "r_wand",
+        "mechanik": "EnvGaz.H",
+        "text": "Wand: dahinter bleiben"
+       },
+       {
+        "art": "add",
+        "ort": "aspekt_malice_cm",
+        "text": "Malice nach 19 s",
+        "silhouette": "geist",
+        "mechanik": "aspekte_cm"
+       },
+       {
+        "art": "objekt",
+        "ort": "r_kugel_rand",
+        "symbol": "kugel",
+        "text": "Große Kugel: fangen"
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_1_cm",
+        "text": "Gruppe"
+       }
+      ]
+     }
+    },
+    "lcm": {
+     "erbt": "cm",
+     "szenen": {
+      "dps": {
+       "satz": "Spiel die Reihe wie im Normalmodus. Rechne zusätzlich mit Malice nach 19 und Despair nach 49 Sekunden.",
+       "kurz": "Gleiche Reihe, dazu einzelne Aspekte.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "cerus_lcm",
+         "text": "Cerus"
+        },
+        {
+         "art": "kreis",
+         "ort": "r_green",
+         "mechanik": "Green.A",
+         "text": "Green: hinein"
+        },
+        {
+         "art": "kreis",
+         "ort": "r_orange",
+         "mechanik": "WailDesp.H",
+         "text": "Kreis: nach außen"
+        },
+        {
+         "art": "wand",
+         "von": "cerus_lcm",
+         "nach": "r_wand",
+         "mechanik": "EnvGaz.H",
+         "text": "Wand: dahinter bleiben"
+        },
+        {
+         "art": "add",
+         "ort": "aspekt_malice_lcm",
+         "text": "Malice nach 19 s",
+         "silhouette": "geist",
+         "mechanik": "aspekte_cm"
+        },
+        {
+         "art": "du",
+         "ort": "r_du"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Bleib bei der Gruppe dicht an Cerus. Alle zehn müssen in den Green, denn Fehler sind hier tödlich.",
+       "kurz": "Heil die Gruppe, halt alle im Green zusammen."
+      },
+      "faenger": {
+       "satz": "Fang jede große Kugel zu dritt. Stellt euch hintereinander in ihre Bahn.",
+       "kurz": "Fang große Kugeln immer zu dritt.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "cerus_lcm",
+         "text": "Cerus"
+        },
+        {
+         "art": "objekt",
+         "ort": "r_kugel_rand",
+         "symbol": "kugel",
+         "text": "Große Kugel: fangen"
+        },
+        {
+         "art": "pfeil",
+         "von": "du",
+         "nach": "r_kugel"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_1_lcm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "du",
+         "ort": "r_du"
+        }
+       ]
+      }
+     },
+     "alles": {
+      "satz": "Alle stehen dicht bei Cerus, Malice erscheint nach 19 Sekunden unten links.",
+      "objekte": [
+       {
+        "art": "boss",
+        "ort": "cerus_lcm",
+        "text": "Cerus"
+       },
+       {
+        "art": "kreis",
+        "ort": "r_green",
+        "mechanik": "Green.A",
+        "text": "Green: hinein"
+       },
+       {
+        "art": "wand",
+        "von": "cerus_lcm",
+        "nach": "r_wand",
+        "mechanik": "EnvGaz.H",
+        "text": "Wand: dahinter bleiben"
+       },
+       {
+        "art": "add",
+        "ort": "aspekt_malice_lcm",
+        "text": "Malice nach 19 s",
+        "silhouette": "geist",
+        "mechanik": "aspekte_cm"
+       },
+       {
+        "art": "objekt",
+        "ort": "r_kugel_rand",
+        "symbol": "kugel",
+        "text": "Große Kugel: fangen"
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_1_lcm",
+        "text": "Gruppe"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "split_eins",
+   "titel": "Erster Split: große Aspekte rechts",
+   "hp": "bei 80 %",
+   "hp_bereich": [
+    80,
+    80
+   ],
+   "ei_phasen": [
+    "Split 1"
+   ],
+   "mechaniken": [
+    "aspekte",
+    "aspekte_cm",
+    "EnvGaz.H",
+    "WailDesp.H",
+    "Ins.A"
+   ],
+   "was": "Cerus zerfällt in sechs Aspekte, die großen stehen rechts.",
+   "szenen": {
+    "dps": {
+     "satz": "Lauf mit der Gruppe zu Envy unten rechts und töte ihn. Danach töte Rage oben rechts.",
+     "kurz": "Töte Envy, dann Rage.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "aspekt_envy",
+       "text": "Envy: zuerst töten",
+       "silhouette": "geist",
+       "mechanik": "aspekte",
+       "groesse": "gross"
+      },
+      {
+       "art": "add",
+       "ort": "aspekt_rage",
+       "text": "Rage: danach töten",
+       "silhouette": "geist",
+       "mechanik": "aspekte",
+       "groesse": "gross"
+      },
+      {
+       "art": "add",
+       "ort": "aspekt_regret",
+       "text": "Regret: leben lassen",
+       "silhouette": "geist",
+       "mechanik": "aspekte",
+       "groesse": "gross"
+      },
+      {
+       "art": "pfeil",
+       "von": "du",
+       "nach": "aspekt_envy"
+      },
+      {
+       "art": "du",
+       "ort": "r_split_du"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Geh mit der Gruppe zu Envy und dann zu Rage. Heil unterwegs, alle Aspekte greifen weiter an.",
+     "kurz": "Geh mit der Gruppe mit und heil sie."
+    },
+    "faenger": {
+     "satz": "Töte mit der Gruppe Envy und Rage. Fang Kugeln nur, wenn sie an dir vorbeikommen.",
+     "kurz": "Töte Envy und Rage, Kugeln nur nebenbei."
+    }
+   },
+   "alles": {
+    "satz": "Die Gruppe geht zusammen zu Envy und dann zu Rage.",
+    "objekte": [
+     {
+      "art": "add",
+      "ort": "aspekt_envy",
+      "text": "Envy: zuerst töten",
+      "silhouette": "geist",
+      "mechanik": "aspekte",
+      "groesse": "gross"
+     },
+     {
+      "art": "add",
+      "ort": "aspekt_rage",
+      "text": "Rage: danach töten",
+      "silhouette": "geist",
+      "mechanik": "aspekte",
+      "groesse": "gross"
+     },
+     {
+      "art": "add",
+      "ort": "aspekt_regret",
+      "text": "Regret: leben lassen",
+      "silhouette": "geist",
+      "mechanik": "aspekte",
+      "groesse": "gross"
+     },
+     {
+      "art": "gruppe",
+      "ort": "split1_gruppe_1",
+      "text": "Gruppe"
+     }
+    ]
+   },
+   "modi": {
+    "cm": {
+     "was": "Im CM reicht ein toter Aspekt, alle Gruppen im Log töteten Regret.",
+     "szenen": {
+      "dps": {
+       "satz": "Lauf nach rechts zu Regret und töte ihn. Damit gibt es später nie drei Greens.",
+       "kurz": "Töte nur Regret.",
+       "objekte": [
+        {
+         "art": "add",
+         "ort": "aspekt_regret_cm",
+         "text": "Regret: töten",
+         "silhouette": "geist",
+         "mechanik": "aspekte_cm",
+         "groesse": "gross"
+        },
+        {
+         "art": "add",
+         "ort": "aspekt_envy_cm",
+         "text": "Envy: leben lassen",
+         "silhouette": "geist",
+         "mechanik": "aspekte_cm",
+         "groesse": "gross"
+        },
+        {
+         "art": "add",
+         "ort": "aspekt_rage_cm",
+         "text": "Rage: leben lassen",
+         "silhouette": "geist",
+         "mechanik": "aspekte_cm",
+         "groesse": "gross"
+        },
+        {
+         "art": "pfeil",
+         "von": "du",
+         "nach": "aspekt_regret_cm"
+        },
+        {
+         "art": "du",
+         "ort": "r_split_du"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Geh mit der Gruppe zu Regret. Fang mit einem zweiten Spieler die Kugeln für Gluttony ab.",
+       "kurz": "Heil bei Regret und fang Kugeln ab."
+      },
+      "faenger": {
+       "satz": "Lauf nach links und fang die Kugeln für Gluttony ab. Die anderen töten Regret.",
+       "kurz": "Fang Kugeln bei Gluttony, die anderen töten Regret.",
+       "objekte": [
+        {
+         "art": "add",
+         "ort": "aspekt_regret_cm",
+         "text": "Regret: töten",
+         "silhouette": "geist",
+         "mechanik": "aspekte_cm",
+         "groesse": "gross"
+        },
+        {
+         "art": "add",
+         "ort": "aspekt_gluttony_cm",
+         "text": "Gluttony: Kugeln",
+         "silhouette": "geist",
+         "mechanik": "aspekte_cm"
+        },
+        {
+         "art": "pfeil",
+         "von": "du",
+         "nach": "aspekt_gluttony_cm"
+        },
+        {
+         "art": "gruppe",
+         "ort": "split1_gruppe",
+         "text": "Gruppe"
+        },
+        {
+         "art": "du",
+         "ort": "r_split_du"
+        }
+       ]
+      }
+     },
+     "alles": {
+      "satz": "Die Gruppe tötet Regret auf der rechten Seite.",
+      "objekte": [
+       {
+        "art": "add",
+        "ort": "aspekt_regret_cm",
+        "text": "Regret: töten",
+        "silhouette": "geist",
+        "mechanik": "aspekte_cm",
+        "groesse": "gross"
+       },
+       {
+        "art": "add",
+        "ort": "aspekt_envy_cm",
+        "text": "Envy: leben lassen",
+        "silhouette": "geist",
+        "mechanik": "aspekte_cm",
+        "groesse": "gross"
+       },
+       {
+        "art": "add",
+        "ort": "aspekt_rage_cm",
+        "text": "Rage: leben lassen",
+        "silhouette": "geist",
+        "mechanik": "aspekte_cm",
+        "groesse": "gross"
+       },
+       {
+        "art": "gruppe",
+        "ort": "split1_gruppe",
+        "text": "Gruppe"
+       }
+      ]
+     }
+    },
+    "lcm": {
+     "erbt": "cm",
+     "szenen": {
+      "dps": {
+       "satz": "Lauf nach rechts zu Regret und töte ihn. Damit gibt es später nie drei Greens.",
+       "kurz": "Töte nur Regret.",
+       "objekte": [
+        {
+         "art": "add",
+         "ort": "aspekt_regret_lcm",
+         "text": "Regret: töten",
+         "silhouette": "geist",
+         "mechanik": "aspekte_cm",
+         "groesse": "gross"
+        },
+        {
+         "art": "add",
+         "ort": "aspekt_envy_lcm",
+         "text": "Envy: leben lassen",
+         "silhouette": "geist",
+         "mechanik": "aspekte_cm",
+         "groesse": "gross"
+        },
+        {
+         "art": "add",
+         "ort": "aspekt_rage_lcm",
+         "text": "Rage: leben lassen",
+         "silhouette": "geist",
+         "mechanik": "aspekte_cm",
+         "groesse": "gross"
+        },
+        {
+         "art": "pfeil",
+         "von": "du",
+         "nach": "aspekt_regret_lcm"
+        },
+        {
+         "art": "du",
+         "ort": "r_split_du"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Geh mit der Gruppe zu Regret. Fang mit einem zweiten Spieler die Kugeln für Gluttony ab.",
+       "kurz": "Heil bei Regret und fang Kugeln ab."
+      },
+      "faenger": {
+       "satz": "Lauf nach links und fang die Kugeln für Gluttony ab. Die anderen töten Regret.",
+       "kurz": "Fang Kugeln bei Gluttony, die anderen töten Regret.",
+       "objekte": [
+        {
+         "art": "add",
+         "ort": "aspekt_regret_lcm",
+         "text": "Regret: töten",
+         "silhouette": "geist",
+         "mechanik": "aspekte_cm",
+         "groesse": "gross"
+        },
+        {
+         "art": "add",
+         "ort": "aspekt_gluttony_lcm",
+         "text": "Gluttony: Kugeln",
+         "silhouette": "geist",
+         "mechanik": "aspekte_cm"
+        },
+        {
+         "art": "pfeil",
+         "von": "du",
+         "nach": "aspekt_gluttony_lcm"
+        },
+        {
+         "art": "gruppe",
+         "ort": "split1_gruppe_lcm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "du",
+         "ort": "r_split_du"
+        }
+       ]
+      }
+     },
+     "alles": {
+      "satz": "Die Gruppe tötet Regret auf der rechten Seite.",
+      "objekte": [
+       {
+        "art": "add",
+        "ort": "aspekt_regret_lcm",
+        "text": "Regret: töten",
+        "silhouette": "geist",
+        "mechanik": "aspekte_cm",
+        "groesse": "gross"
+       },
+       {
+        "art": "add",
+        "ort": "aspekt_envy_lcm",
+        "text": "Envy: leben lassen",
+        "silhouette": "geist",
+        "mechanik": "aspekte_cm",
+        "groesse": "gross"
+       },
+       {
+        "art": "add",
+        "ort": "aspekt_rage_lcm",
+        "text": "Rage: leben lassen",
+        "silhouette": "geist",
+        "mechanik": "aspekte_cm",
+        "groesse": "gross"
+       },
+       {
+        "art": "gruppe",
+        "ort": "split1_gruppe_lcm",
+        "text": "Gruppe"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "mitte",
+   "titel": "Mitte: Greens und Slam",
+   "hp": "80 bis 50 %",
+   "hp_bereich": [
+    80,
+    50
+   ],
+   "ei_phasen": [
+    "Phase 2"
+   ],
+   "mechaniken": [
+    "cerus",
+    "Green.A",
+    "WailDesp.H",
+    "PoolDesp.H",
+    "EnvGaz.H",
+    "MalInt.A",
+    "schatten",
+    "Ins.A",
+    "kleine_kugeln",
+    "Pet.C",
+    "Pet.F",
+    "Emp.A",
+    "Emp.CrushReg.H",
+    "CryRage.H",
+    "Emp.EnvGaz.H",
+    "Emp.CryRage.H",
+    "kugeln_cm",
+    "aspekte_einzeln"
+   ],
+   "was": "Dieselbe Reihe wie am Anfang, aber jeder Green kommt dreifach.",
+   "szenen": {
+    "dps": {
+     "satz": "Bei drei Greens stehen alle auf einem Punkt. Kommt am Ende der Reihe der große Kreis, weich aus.",
+     "kurz": "Bei drei Greens zusammenstehen, beim Slam ausweichen.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "cerus",
+       "text": "Cerus"
+      },
+      {
+       "art": "kreis",
+       "ort": "r_green",
+       "mechanik": "Emp.CrushReg.H",
+       "text": "Drei Greens: ein Punkt"
+      },
+      {
+       "art": "du",
+       "ort": "r_du_green"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Halt alle bei den drei Greens auf einem Punkt. Heil danach sofort, denn jeder Green macht Schaden.",
+     "kurz": "Halt alle zusammen, heil nach den drei Greens."
+    },
+    "faenger": {
+     "satz": "Fang nach dem Schatten die großen Kugeln vor Cerus ab. Bleib sonst bei der Gruppe.",
+     "kurz": "Fang die großen Kugeln vor Cerus ab.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "cerus",
+       "text": "Cerus"
+      },
+      {
+       "art": "objekt",
+       "ort": "r_kugel_rand",
+       "symbol": "kugel",
+       "text": "Große Kugel: fangen"
+      },
+      {
+       "art": "pfeil",
+       "von": "du",
+       "nach": "r_kugel"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_2",
+       "text": "Gruppe"
+      },
+      {
+       "art": "du",
+       "ort": "r_du"
+      }
+     ]
+    }
+   },
+   "alles": {
+    "satz": "Alle stehen auf einem Punkt bei Cerus.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "cerus",
+      "text": "Cerus"
+     },
+     {
+      "art": "kreis",
+      "ort": "r_green",
+      "mechanik": "Emp.CrushReg.H",
+      "text": "Drei Greens: ein Punkt"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_2",
+      "text": "Gruppe"
+     }
+    ]
+   },
+   "modi": {
+    "cm": {
+     "was": "Envy und Rage sind verstärkt, alle 20 Sekunden kommt ein einzelner Aspekt.",
+     "szenen": {
+      "dps": {
+       "satz": "Lauf bei zwei Wänden zwischen ihnen mit. Beim großen Slam lauf sofort nach außen.",
+       "kurz": "Lauf zwischen zwei Wänden, raus beim großen Slam.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "cerus_cm",
+         "text": "Cerus"
+        },
+        {
+         "art": "kreis",
+         "ort": "cerus_cm",
+         "mechanik": "Emp.CryRage.H",
+         "text": "Großer Slam: raus"
+        },
+        {
+         "art": "pfeil",
+         "von": "du",
+         "nach": "r_raus"
+        },
+        {
+         "art": "du",
+         "ort": "r_du"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Sag den großen Slam früh an und lauf mit nach außen. Stell ein Portal, wenn du eins hast.",
+       "kurz": "Lauf beim Slam mit raus, stell ein Portal."
+      },
+      "faenger": {
+       "satz": "Fang die Kugeln wieder zu dritt. Achte auf Gluttony links, dort kommt eine zweite Welle.",
+       "kurz": "Fang Kugeln zu dritt, auch bei Gluttony links.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "cerus_cm",
+         "text": "Cerus"
+        },
+        {
+         "art": "objekt",
+         "ort": "r_kugel_rand",
+         "symbol": "kugel",
+         "text": "Große Kugel: fangen"
+        },
+        {
+         "art": "add",
+         "ort": "aspekt_gluttony_cm",
+         "text": "Gluttony: zweite Welle",
+         "silhouette": "geist",
+         "mechanik": "aspekte_cm"
+        },
+        {
+         "art": "pfeil",
+         "von": "du",
+         "nach": "r_kugel"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_2_cm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "du",
+         "ort": "r_du"
+        }
+       ]
+      }
+     },
+     "alles": {
+      "satz": "Beim großen Slam läuft die ganze Gruppe nach außen.",
+      "objekte": [
+       {
+        "art": "boss",
+        "ort": "cerus_cm",
+        "text": "Cerus"
+       },
+       {
+        "art": "kreis",
+        "ort": "cerus_cm",
+        "mechanik": "Emp.CryRage.H",
+        "text": "Großer Slam: raus"
+       },
+       {
+        "art": "pfeil",
+        "von": "gruppe_2_cm",
+        "nach": "r_raus"
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_2_cm",
+        "text": "Gruppe"
+       }
+      ]
+     }
+    },
+    "lcm": {
+     "erbt": "cm",
+     "szenen": {
+      "dps": {
+       "satz": "Lauf bei zwei Wänden zwischen ihnen mit. Beim großen Slam lauf sofort nach außen.",
+       "kurz": "Lauf zwischen zwei Wänden, raus beim großen Slam.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "cerus_lcm",
+         "text": "Cerus"
+        },
+        {
+         "art": "kreis",
+         "ort": "cerus_lcm",
+         "mechanik": "Emp.CryRage.H",
+         "text": "Großer Slam: raus"
+        },
+        {
+         "art": "pfeil",
+         "von": "du",
+         "nach": "r_raus"
+        },
+        {
+         "art": "du",
+         "ort": "r_du"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Sag den großen Slam früh an und lauf mit nach außen. Stell ein Portal, wenn du eins hast.",
+       "kurz": "Lauf beim Slam mit raus, stell ein Portal."
+      },
+      "faenger": {
+       "satz": "Fang die Kugeln wieder zu dritt. Achte auf Gluttony links, dort kommt eine zweite Welle.",
+       "kurz": "Fang Kugeln zu dritt, auch bei Gluttony links.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "cerus_lcm",
+         "text": "Cerus"
+        },
+        {
+         "art": "objekt",
+         "ort": "r_kugel_rand",
+         "symbol": "kugel",
+         "text": "Große Kugel: fangen"
+        },
+        {
+         "art": "add",
+         "ort": "aspekt_gluttony_lcm",
+         "text": "Gluttony: zweite Welle",
+         "silhouette": "geist",
+         "mechanik": "aspekte_cm"
+        },
+        {
+         "art": "pfeil",
+         "von": "du",
+         "nach": "r_kugel"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_2_lcm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "du",
+         "ort": "r_du"
+        }
+       ]
+      }
+     },
+     "alles": {
+      "satz": "Beim großen Slam läuft die ganze Gruppe nach außen.",
+      "objekte": [
+       {
+        "art": "boss",
+        "ort": "cerus_lcm",
+        "text": "Cerus"
+       },
+       {
+        "art": "kreis",
+        "ort": "cerus_lcm",
+        "mechanik": "Emp.CryRage.H",
+        "text": "Großer Slam: raus"
+       },
+       {
+        "art": "pfeil",
+        "von": "gruppe_2_lcm",
+        "nach": "r_raus"
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_2_lcm",
+        "text": "Gruppe"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "split_zwei",
+   "titel": "Zweiter Split: große Aspekte links",
+   "hp": "bei 50 %",
+   "hp_bereich": [
+    50,
+    50
+   ],
+   "ei_phasen": [
+    "Split 2"
+   ],
+   "mechaniken": [
+    "aspekte",
+    "aspekte_cm",
+    "split_lcm",
+    "EnvGaz.H",
+    "WailDesp.H",
+    "Ins.A"
+   ],
+   "was": "Jetzt stehen die drei großen Aspekte auf der linken Seite.",
+   "szenen": {
+    "dps": {
+     "satz": "Lauf mit der Gruppe zu Despair oben links und töte ihn. Danach töte Malice unten links.",
+     "kurz": "Töte Despair, dann Malice.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "aspekt_despair",
+       "text": "Despair: zuerst töten",
+       "silhouette": "geist",
+       "mechanik": "aspekte",
+       "groesse": "gross"
+      },
+      {
+       "art": "add",
+       "ort": "aspekt_malice",
+       "text": "Malice: danach töten",
+       "silhouette": "geist",
+       "mechanik": "aspekte",
+       "groesse": "gross"
+      },
+      {
+       "art": "add",
+       "ort": "aspekt_gluttony",
+       "text": "Gluttony: leben lassen",
+       "silhouette": "geist",
+       "mechanik": "aspekte",
+       "groesse": "gross"
+      },
+      {
+       "art": "pfeil",
+       "von": "du",
+       "nach": "aspekt_despair"
+      },
+      {
+       "art": "du",
+       "ort": "r_split_du2"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Geh mit der Gruppe zu Despair und dann zu Malice. Heil unterwegs weiter.",
+     "kurz": "Geh mit der Gruppe mit und heil sie."
+    },
+    "faenger": {
+     "satz": "Töte mit der Gruppe Despair und Malice. Fang nebenbei die Kugeln für Gluttony.",
+     "kurz": "Töte Despair und Malice, fang Kugeln nebenbei."
+    }
+   },
+   "alles": {
+    "satz": "Die Gruppe geht zusammen zu Despair und dann zu Malice.",
+    "objekte": [
+     {
+      "art": "add",
+      "ort": "aspekt_despair",
+      "text": "Despair: zuerst töten",
+      "silhouette": "geist",
+      "mechanik": "aspekte",
+      "groesse": "gross"
+     },
+     {
+      "art": "add",
+      "ort": "aspekt_malice",
+      "text": "Malice: danach töten",
+      "silhouette": "geist",
+      "mechanik": "aspekte",
+      "groesse": "gross"
+     },
+     {
+      "art": "add",
+      "ort": "aspekt_gluttony",
+      "text": "Gluttony: leben lassen",
+      "silhouette": "geist",
+      "mechanik": "aspekte",
+      "groesse": "gross"
+     },
+     {
+      "art": "gruppe",
+      "ort": "split2_gruppe_1",
+      "text": "Gruppe"
+     }
+    ]
+   },
+   "modi": {
+    "cm": {
+     "was": "Im CM tötet die Gruppe jetzt nur Gluttony.",
+     "szenen": {
+      "dps": {
+       "satz": "Lauf nach links zu Gluttony und töte ihn. Fang Kugeln nur, wenn du noch wenige Stacks hast.",
+       "kurz": "Töte nur Gluttony.",
+       "objekte": [
+        {
+         "art": "add",
+         "ort": "aspekt_gluttony_cm",
+         "text": "Gluttony: töten",
+         "silhouette": "geist",
+         "mechanik": "aspekte_cm",
+         "groesse": "gross"
+        },
+        {
+         "art": "add",
+         "ort": "aspekt_despair_cm",
+         "text": "Despair: leben lassen",
+         "silhouette": "geist",
+         "mechanik": "aspekte_cm",
+         "groesse": "gross"
+        },
+        {
+         "art": "add",
+         "ort": "aspekt_malice_cm",
+         "text": "Malice: leben lassen",
+         "silhouette": "geist",
+         "mechanik": "aspekte_cm",
+         "groesse": "gross"
+        },
+        {
+         "art": "pfeil",
+         "von": "du",
+         "nach": "aspekt_gluttony_cm"
+        },
+        {
+         "art": "du",
+         "ort": "r_split_du2"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Geh mit der Gruppe zu Gluttony. Heil dort alle, die Kugeln fangen.",
+       "kurz": "Heil bei Gluttony."
+      },
+      "faenger": {
+       "satz": "Fang bei Gluttony einige große Kugeln. Hör auf, wenn du drei Stacks hast.",
+       "kurz": "Fang Kugeln bei Gluttony, höchstens drei."
+      }
+     },
+     "alles": {
+      "satz": "Die Gruppe tötet Gluttony auf der linken Seite.",
+      "objekte": [
+       {
+        "art": "add",
+        "ort": "aspekt_gluttony_cm",
+        "text": "Gluttony: töten",
+        "silhouette": "geist",
+        "mechanik": "aspekte_cm",
+        "groesse": "gross"
+       },
+       {
+        "art": "add",
+        "ort": "aspekt_despair_cm",
+        "text": "Despair: leben lassen",
+        "silhouette": "geist",
+        "mechanik": "aspekte_cm",
+        "groesse": "gross"
+       },
+       {
+        "art": "add",
+        "ort": "aspekt_malice_cm",
+        "text": "Malice: leben lassen",
+        "silhouette": "geist",
+        "mechanik": "aspekte_cm",
+        "groesse": "gross"
+       },
+       {
+        "art": "gruppe",
+        "ort": "split2_gruppe",
+        "text": "Gruppe"
+       }
+      ]
+     }
+    },
+    "lcm": {
+     "erbt": "cm",
+     "was": "Im LCM tötet die Gruppe Gluttony und fängt dabei keine Kugeln.",
+     "szenen": {
+      "dps": {
+       "satz": "Lauf nach links zu Gluttony und töte ihn. Lass alle Kugeln durch, ihr Schaden bliebe dauerhaft.",
+       "kurz": "Töte Gluttony, fang keine Kugeln.",
+       "objekte": [
+        {
+         "art": "add",
+         "ort": "aspekt_gluttony_lcm",
+         "text": "Gluttony: töten",
+         "silhouette": "geist",
+         "mechanik": "aspekte_cm",
+         "groesse": "gross"
+        },
+        {
+         "art": "pfeil",
+         "von": "du",
+         "nach": "aspekt_gluttony_lcm"
+        },
+        {
+         "art": "du",
+         "ort": "r_split_du2"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Geh mit der Gruppe zu Gluttony. Fang auch als Heiler keine Kugel.",
+       "kurz": "Heil bei Gluttony, fang keine Kugel."
+      },
+      "faenger": {
+       "satz": "Fang hier keine Kugel und mach vollen Schaden an Gluttony.",
+       "kurz": "Fang keine Kugel, mach Schaden an Gluttony."
+      }
+     },
+     "alles": {
+      "satz": "Die Gruppe tötet Gluttony und lässt alle Kugeln durch.",
+      "objekte": [
+       {
+        "art": "add",
+        "ort": "aspekt_gluttony_lcm",
+        "text": "Gluttony: töten",
+        "silhouette": "geist",
+        "mechanik": "aspekte_cm",
+        "groesse": "gross"
+       },
+       {
+        "art": "gruppe",
+        "ort": "split2_gruppe_lcm",
+        "text": "Gruppe"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "spaet",
+   "titel": "Spät: neue Reihenfolge",
+   "hp": "50 bis 10 %",
+   "hp_bereich": [
+    50,
+    10
+   ],
+   "ei_phasen": [
+    "50%-10%",
+    "Phase 3"
+   ],
+   "mechaniken": [
+    "cerus",
+    "Green.A",
+    "WailDesp.H",
+    "PoolDesp.H",
+    "EnvGaz.H",
+    "MalInt.A",
+    "schatten",
+    "Ins.A",
+    "kleine_kugeln",
+    "Pet.C",
+    "Pet.F",
+    "Emp.A",
+    "Emp.CrushReg.H",
+    "CryRage.H",
+    "Emp.WailDesp.H",
+    "Emp.PoolDesp.H",
+    "Emp.EnvGaz.H",
+    "drei_schatten",
+    "Emp.CryRage.H",
+    "kugeln_cm",
+    "aspekte_einzeln"
+   ],
+   "was": "Neue Reihe: Greens, Wand, Kugeln, Slam, Schatten, orange Kreise.",
+   "szenen": {
+    "dps": {
+     "satz": "Nach den Greens kommt jetzt gleich die Wand. Bekommst du den Strang, lauf weit weg, sonst töte den Schatten.",
+     "kurz": "Nach dem Green sofort Wand, dann Kugeln und Slam.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "cerus",
+       "text": "Cerus"
+      },
+      {
+       "art": "add",
+       "ort": "r_schatten",
+       "text": "Schatten: töten",
+       "silhouette": "geist",
+       "mechanik": "schatten"
+      },
+      {
+       "art": "spieler",
+       "ort": "r_aussen",
+       "text": "Spieler mit Strang",
+       "beispiel": true
+      },
+      {
+       "art": "pfeil",
+       "von": "du",
+       "nach": "r_schatten"
+      },
+      {
+       "art": "du",
+       "ort": "r_du"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Halt alle bei den Greens zusammen und heil nach jedem Angriff. Cerus schlägt mit jedem Fehler härter zu.",
+     "kurz": "Heil nach jedem Angriff, halt alle zusammen."
+    },
+    "faenger": {
+     "satz": "Es kommen jetzt fünf große Kugeln statt drei. Verteilt sie, denn ihr Schaden hält viel länger.",
+     "kurz": "Verteilt fünf große Kugeln auf mehrere Fänger.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "cerus",
+       "text": "Cerus"
+      },
+      {
+       "art": "objekt",
+       "ort": "r_kugel_rand",
+       "symbol": "kugel",
+       "text": "Große Kugel: fangen"
+      },
+      {
+       "art": "pfeil",
+       "von": "du",
+       "nach": "r_kugel"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_3",
+       "text": "Gruppe"
+      },
+      {
+       "art": "du",
+       "ort": "r_du"
+      }
+     ]
+    }
+   },
+   "alles": {
+    "satz": "Die Gruppe steht bei Cerus und tötet jeden Schatten, bevor er ankommt.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "cerus",
+      "text": "Cerus"
+     },
+     {
+      "art": "add",
+      "ort": "r_schatten",
+      "text": "Schatten: töten",
+      "silhouette": "geist",
+      "mechanik": "schatten"
+     },
+     {
+      "art": "spieler",
+      "ort": "r_aussen",
+      "text": "Spieler mit Strang",
+      "beispiel": true
+     },
+     {
+      "art": "objekt",
+      "ort": "r_kugel_rand",
+      "symbol": "kugel",
+      "text": "Große Kugel: fangen"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_3",
+      "text": "Gruppe"
+     }
+    ]
+   },
+   "modi": {
+    "cm": {
+     "was": "Auch Despair und Malice sind verstärkt, alle 15 Sekunden kommt ein Aspekt.",
+     "szenen": {
+      "dps": {
+       "satz": "Leg große orange Kreise mit allen weit außen ab. Bei drei Strängen lauft ihr zum selben Platz.",
+       "kurz": "Große Kreise und Schatten gemeinsam weit außen.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "cerus_cm",
+         "text": "Cerus"
+        },
+        {
+         "art": "kreis",
+         "ort": "r_gross",
+         "mechanik": "Emp.WailDesp.H",
+         "text": "Große Kreise: hier ablegen"
+        },
+        {
+         "art": "pfeil",
+         "von": "du",
+         "nach": "r_gross"
+        },
+        {
+         "art": "du",
+         "ort": "r_du"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Lauf mit der Gruppe nach außen und wieder zurück. Heil alle, bevor der nächste Angriff kommt.",
+       "kurz": "Lauf mit der Gruppe mit und heil sie."
+      },
+      "faenger": {
+       "satz": "Es bleiben drei Fänger je Kugel. Wechselt euch ab, damit niemand zu viele Stacks sammelt.",
+       "kurz": "Fang Kugeln zu dritt und wechselt euch ab.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "cerus_cm",
+         "text": "Cerus"
+        },
+        {
+         "art": "objekt",
+         "ort": "r_kugel_rand",
+         "symbol": "kugel",
+         "text": "Große Kugel: fangen"
+        },
+        {
+         "art": "pfeil",
+         "von": "du",
+         "nach": "r_kugel"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_3_cm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "du",
+         "ort": "r_du"
+        }
+       ]
+      }
+     },
+     "alles": {
+      "satz": "Alle legen die großen Kreise gemeinsam außen ab.",
+      "objekte": [
+       {
+        "art": "boss",
+        "ort": "cerus_cm",
+        "text": "Cerus"
+       },
+       {
+        "art": "kreis",
+        "ort": "r_gross",
+        "mechanik": "Emp.WailDesp.H",
+        "text": "Große Kreise: hier ablegen"
+       },
+       {
+        "art": "pfeil",
+        "von": "gruppe_3_cm",
+        "nach": "r_gross"
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_3_cm",
+        "text": "Gruppe"
+       }
+      ]
+     }
+    },
+    "lcm": {
+     "erbt": "cm",
+     "was": "Wie im CM, aber ein verfehlter Green tötet sofort alle.",
+     "szenen": {
+      "dps": {
+       "satz": "Leg große orange Kreise mit allen weit außen ab. Bei drei Strängen lauft ihr zum selben Platz.",
+       "kurz": "Große Kreise und Schatten gemeinsam weit außen.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "cerus_lcm",
+         "text": "Cerus"
+        },
+        {
+         "art": "kreis",
+         "ort": "r_gross",
+         "mechanik": "Emp.WailDesp.H",
+         "text": "Große Kreise: hier ablegen"
+        },
+        {
+         "art": "pfeil",
+         "von": "du",
+         "nach": "r_gross"
+        },
+        {
+         "art": "du",
+         "ort": "r_du"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Lauf mit der Gruppe nach außen und wieder zurück. Heil alle, bevor der nächste Angriff kommt.",
+       "kurz": "Lauf mit der Gruppe mit und heil sie."
+      },
+      "faenger": {
+       "satz": "Es bleiben drei Fänger je Kugel. Wechselt euch ab, damit niemand zu viele Stacks sammelt.",
+       "kurz": "Fang Kugeln zu dritt und wechselt euch ab.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "cerus_lcm",
+         "text": "Cerus"
+        },
+        {
+         "art": "objekt",
+         "ort": "r_kugel_rand",
+         "symbol": "kugel",
+         "text": "Große Kugel: fangen"
+        },
+        {
+         "art": "pfeil",
+         "von": "du",
+         "nach": "r_kugel"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_3_lcm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "du",
+         "ort": "r_du"
+        }
+       ]
+      }
+     },
+     "alles": {
+      "satz": "Alle legen die großen Kreise gemeinsam außen ab.",
+      "objekte": [
+       {
+        "art": "boss",
+        "ort": "cerus_lcm",
+        "text": "Cerus"
+       },
+       {
+        "art": "kreis",
+        "ort": "r_gross",
+        "mechanik": "Emp.WailDesp.H",
+        "text": "Große Kreise: hier ablegen"
+       },
+       {
+        "art": "pfeil",
+        "von": "gruppe_3_lcm",
+        "nach": "r_gross"
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_3_lcm",
+        "text": "Gruppe"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "ende",
+   "titel": "Ende: Enraged Smash",
+   "hp": "10 bis 0 %",
+   "hp_bereich": [
+    10,
+    0
+   ],
+   "ei_phasen": [
+    "Enraged Smash"
+   ],
+   "mechaniken": [
+    "cerus",
+    "EnrSmash.H",
+    "Emp.A",
+    "Emp.WailDesp.H",
+    "Emp.EnvGaz.H",
+    "Emp.CryRage.H",
+    "drei_schatten",
+    "aspekte_einzeln"
+   ],
+   "was": "Cerus schlägt bis zum Schluss immer wieder auf die ganze Plattform.",
+   "szenen": {
+    "dps": {
+     "satz": "Mach vollen Schaden und bleib bei der Gruppe. Weich einem Schlag aus, wenn du wenig Leben hast.",
+     "kurz": "Mach vollen Schaden, weich zur Not aus.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "cerus",
+       "text": "Cerus"
+      },
+      {
+       "art": "kreis",
+       "ort": "cerus",
+       "mechanik": "EnrSmash.H",
+       "r": 2100,
+       "text": "Schlag: ganze Plattform"
+      },
+      {
+       "art": "du",
+       "ort": "r_du"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Heil ohne Pause und gib Protection. Je mehr Stacks Cerus hat, desto härter trifft jeder Schlag.",
+     "kurz": "Heil ohne Pause, gib Protection."
+    },
+    "faenger": {
+     "satz": "Mach vollen Schaden, Kugeln kommen im Normalmodus keine mehr.",
+     "kurz": "Mach vollen Schaden."
+    }
+   },
+   "alles": {
+    "satz": "Alle stehen zusammen und machen Schaden, bis Cerus fällt.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "cerus",
+      "text": "Cerus"
+     },
+     {
+      "art": "kreis",
+      "ort": "cerus",
+      "mechanik": "EnrSmash.H",
+      "r": 2100,
+      "text": "Schlag: ganze Plattform"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_4",
+      "text": "Gruppe"
+     }
+    ]
+   },
+   "modi": {
+    "cm": {
+     "was": "Jeder Schlag macht Cerus stärker, alle fünf Sekunden kommt ein Aspekt.",
+     "szenen": {
+      "dps": {
+       "satz": "Mach vollen Schaden und spiel jede Mechanik der Aspekte mit. Nach etwa einer Minute wird es zu viel.",
+       "kurz": "Voller Schaden, dazu alle Aspekte mitspielen.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "cerus_cm",
+         "text": "Cerus"
+        },
+        {
+         "art": "kreis",
+         "ort": "cerus_cm",
+         "mechanik": "EnrSmash.H",
+         "r": 2100,
+         "text": "Schlag: ganze Plattform"
+        },
+        {
+         "art": "du",
+         "ort": "r_du"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Heil ohne Pause, Cerus bekommt mit jedem Schlag zwei Stacks. Halt alle für die Greens zusammen.",
+       "kurz": "Heil ohne Pause, halt alle zusammen."
+      },
+      "faenger": {
+       "satz": "Fang die Kugeln bei Gluttony auch jetzt noch. Danach mach wieder Schaden.",
+       "kurz": "Fang auch jetzt Kugeln bei Gluttony.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "cerus_cm",
+         "text": "Cerus"
+        },
+        {
+         "art": "objekt",
+         "ort": "r_kugel_rand",
+         "symbol": "kugel",
+         "text": "Große Kugel: fangen"
+        },
+        {
+         "art": "pfeil",
+         "von": "du",
+         "nach": "r_kugel"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_4_cm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "du",
+         "ort": "r_du"
+        }
+       ]
+      }
+     },
+     "alles": {
+      "satz": "Die Gruppe bleibt zusammen und spielt jeden Aspekt mit.",
+      "objekte": [
+       {
+        "art": "boss",
+        "ort": "cerus_cm",
+        "text": "Cerus"
+       },
+       {
+        "art": "kreis",
+        "ort": "cerus_cm",
+        "mechanik": "EnrSmash.H",
+        "r": 2100,
+        "text": "Schlag: ganze Plattform"
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_4_cm",
+        "text": "Gruppe"
+       }
+      ]
+     }
+    },
+    "lcm": {
+     "erbt": "cm",
+     "was": "Im LCM bekommt Cerus mit jedem Schlag drei Stacks statt zwei.",
+     "szenen": {
+      "dps": {
+       "satz": "Heb deine stärksten Fähigkeiten für jetzt auf. Mit mehr als zehn Stacks am Anfang reicht die Zeit kaum.",
+       "kurz": "Heb alles für diese letzte Minute auf.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "cerus_lcm",
+         "text": "Cerus"
+        },
+        {
+         "art": "kreis",
+         "ort": "cerus_lcm",
+         "mechanik": "EnrSmash.H",
+         "r": 2100,
+         "text": "Schlag: ganze Plattform"
+        },
+        {
+         "art": "du",
+         "ort": "r_du"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Heil ohne Pause, Cerus bekommt mit jedem Schlag drei Stacks. Ihr habt etwa eine Minute.",
+       "kurz": "Heil ohne Pause, ihr habt etwa eine Minute."
+      },
+      "faenger": {
+       "satz": "Fang die Kugeln bei Gluttony auch jetzt noch. Danach mach wieder Schaden.",
+       "kurz": "Fang auch jetzt Kugeln bei Gluttony.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "cerus_lcm",
+         "text": "Cerus"
+        },
+        {
+         "art": "objekt",
+         "ort": "r_kugel_rand",
+         "symbol": "kugel",
+         "text": "Große Kugel: fangen"
+        },
+        {
+         "art": "pfeil",
+         "von": "du",
+         "nach": "r_kugel"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_4_lcm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "du",
+         "ort": "r_du"
+        }
+       ]
+      }
+     },
+     "alles": {
+      "satz": "Die Gruppe bleibt zusammen und spielt jeden Aspekt mit.",
+      "objekte": [
+       {
+        "art": "boss",
+        "ort": "cerus_lcm",
+        "text": "Cerus"
+       },
+       {
+        "art": "kreis",
+        "ort": "cerus_lcm",
+        "mechanik": "EnrSmash.H",
+        "r": 2100,
+        "text": "Schlag: ganze Plattform"
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_4_lcm",
+        "text": "Gruppe"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "mechaniken": [
+  {
+   "id": "cerus",
+   "form": "boss",
+   "text": {
+    "name": "Cerus",
+    "was": "Cerus steht fest in der Mitte und bewegt sich nie."
+   },
+   "art": "wissen",
+   "info": "Cerus steht fest in der Mitte, seine Angriffe haben eine feste Reihenfolge.",
+   "tun": "Steh dicht bei ihm und mach Schaden."
+  },
+  {
+   "ei_name": "Green.A",
+   "form": "kreis",
+   "r": 175,
+   "farbe": "gruen",
+   "quelle": "Q1",
+   "anzahl": {
+    "min": 5
+   },
+   "zuweisung": "zufall",
+   "folge": "Stehen zu wenige darin, trifft es alle und Cerus wird stärker. Im CM gehen alle down.",
+   "art": "teilen",
+   "info": "Ein Spieler bekommt einen Green, mindestens fünf müssen hinein.",
+   "tun": "Lauf zum Green und bleib darin, bis er abläuft.",
+   "legende": "Green",
+   "verhalten": {
+    "art": "folgt",
+    "beleg": "Der Green folgt dem Spieler und läuft in fünf Sekunden ab.",
+    "quelle": "Q1"
+   },
+   "zeit": {
+    "erstes": 10300,
+    "leert": 5000,
+    "lebt": 5000,
+    "quelle": "L3",
+    "beleg": "8 Logs: der erste bei 10,3 s, Ablauf nach 5,0 s."
+   }
+  },
+  {
+   "ei_name": "Emp.CrushReg.H",
+   "form": "kreis",
+   "r": 175,
+   "farbe": "gruen",
+   "quelle": "Q1",
+   "anzahl": {
+    "min": 3
+   },
+   "zuweisung": "zufall",
+   "folge": "Fehlen in einem Green Spieler, trifft es alle und Cerus wird stärker.",
+   "art": "teilen",
+   "info": "Lebt der große Regret noch, kommen drei Greens zugleich.",
+   "tun": "Bleib mit allen auf einem Punkt, dann zählt ihr in jedem Green.",
+   "legende": "Green",
+   "verhalten": {
+    "art": "folgt",
+    "beleg": "Jeder Green folgt seinem Spieler und läuft in fünf Sekunden ab.",
+    "quelle": "Q1"
+   },
+   "zeit": {
+    "leert": 5000,
+    "lebt": 5000,
+    "quelle": "L3",
+    "beleg": "Normal, 3 Logs: je drei Greens, Ablauf nach 5,0 s."
+   }
+  },
+  {
+   "ei_name": "WailDesp.H",
+   "form": "kreis",
+   "r": 120,
+   "farbe": "orange",
+   "quelle": "Q1",
+   "anzahl": "jeder",
+   "art": "raus",
+   "info": "Jeder Spieler bekommt einen orangen Kreis, daraus wird eine Pfütze.",
+   "tun": "Trag deinen Kreis weg von Cerus und weich dann nach innen aus.",
+   "legende": "Oranger Kreis",
+   "verhalten": {
+    "art": "folgt",
+    "beleg": "Der Kreis folgt dem Spieler und füllt sich fünf Sekunden lang.",
+    "quelle": "Q1"
+   },
+   "zeit": {
+    "erstes": 20300,
+    "laedt": 5000,
+    "lebt": 5000,
+    "quelle": "L3",
+    "beleg": "8 Logs: der erste bei 20,3 s, nach 5,0 s fällt er."
+   }
+  },
+  {
+   "ei_name": "PoolDesp.H",
+   "form": "kreis",
+   "r": 120,
+   "farbe": "rot",
+   "quelle": "Q1",
+   "art": "ausweichen",
+   "info": "Jede Pfütze bleibt lange liegen und macht Schaden.",
+   "tun": "Geh sofort aus jeder Pfütze.",
+   "legende": "Pfütze",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Pfütze bleibt dort liegen, wo der Kreis gefallen ist.",
+    "quelle": "Q1"
+   },
+   "zeit": {
+    "lebt": 60000,
+    "quelle": "Q1",
+    "beleg": "Elite Insights: 60 s im Normalmodus. In den Logs verschwinden sie spätestens mit der Phase."
+   }
+  },
+  {
+   "ei_name": "Emp.WailDesp.H",
+   "form": "kreis",
+   "r": 240,
+   "farbe": "orange",
+   "quelle": "Q1",
+   "anzahl": "jeder",
+   "art": "raus",
+   "info": "Verstärkt sind die orangen Kreise und Pfützen doppelt so groß.",
+   "tun": "Legt sie gemeinsam weit außen ab.",
+   "legende": "Großer oranger Kreis",
+   "verhalten": {
+    "art": "folgt",
+    "beleg": "Der Kreis folgt dem Spieler und füllt sich fünf Sekunden lang.",
+    "quelle": "Q1"
+   },
+   "zeit": {
+    "laedt": 5000,
+    "lebt": 5000,
+    "quelle": "L3",
+    "beleg": "CM und LCM unter 50 %: 5,0 s bis zum Fallen."
+   }
+  },
+  {
+   "ei_name": "Emp.PoolDesp.H",
+   "form": "kreis",
+   "r": 240,
+   "farbe": "rot",
+   "quelle": "Q1",
+   "art": "ausweichen",
+   "info": "Große Pfützen bleiben bis zum Ende der Phase liegen.",
+   "tun": "Bleib weg, auch Ausweichen schützt dort nicht.",
+   "legende": "Große Pfütze",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die große Pfütze bleibt bis zum Phasenende liegen.",
+    "quelle": "Q7"
+   },
+   "zeit": {
+    "lebt": 180000,
+    "quelle": "L3",
+    "beleg": "CM-Log VszM: Pfützen von 303 s lagen 186 s, bis Cerus unter 10 % fiel."
+   }
+  },
+  {
+   "ei_name": "EnvGaz.H",
+   "form": "strahl",
+   "breite": 100,
+   "farbe": "rot",
+   "quelle": "Q1",
+   "dreht": 36.7,
+   "art": "ausweichen",
+   "info": "Eine Wand dreht sich einmal gegen den Uhrzeigersinn um Cerus.",
+   "tun": "Geh auf ihre rechte Seite und lauf hinter ihr her.",
+   "legende": "Wand",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Wand reicht von Cerus bis zum Rand und dreht sich um ihn.",
+    "quelle": "Q1"
+   },
+   "zeit": {
+    "lebt": 9800,
+    "quelle": "L3",
+    "beleg": "Replays: 1,5 s Anzeige, Start 2,4 s nach Beginn, eine Runde in 9,8 s."
+   }
+  },
+  {
+   "ei_name": "Emp.EnvGaz.H",
+   "form": "strahl",
+   "breite": 100,
+   "farbe": "rot",
+   "quelle": "Q1",
+   "dreht": 36.7,
+   "art": "ausweichen",
+   "info": "Verstärkt kommt gegenüber eine zweite Wand, doppelt so schnell.",
+   "tun": "Lauf vor der langsamen Wand her, hinter der schnellen.",
+   "legende": "Wand",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Beide Wände reichen von Cerus bis zum Rand und drehen sich um ihn.",
+    "quelle": "Q1"
+   },
+   "zeit": {
+    "lebt": 9800,
+    "quelle": "L3",
+    "beleg": "Replays CM: langsame Wand 9,8 s je Runde, schnelle Wand 4,9 s."
+   }
+  },
+  {
+   "ei_name": "MalInt.A",
+   "form": "faden",
+   "farbe": "lila",
+   "quelle": "Q1",
+   "art": "raus",
+   "info": "Ein Strang verbindet einen Spieler mit Cerus, daraus entsteht ein Schatten.",
+   "tun": "Lauf fünf Sekunden lang weit weg von Cerus.",
+   "legende": "Strang",
+   "verhalten": {
+    "art": "folgt",
+    "beleg": "Der Strang hängt fünf Sekunden am Spieler.",
+    "quelle": "Q1"
+   },
+   "zeit": {
+    "lebt": 5000,
+    "quelle": "L3",
+    "beleg": "8 Logs: 5,0 s vom Strang bis zum Schatten."
+   }
+  },
+  {
+   "id": "schatten",
+   "form": "add",
+   "text": {
+    "name": "Malicious Shadow",
+    "was": "Der Schatten läuft langsam zu Cerus und stärkt ihn dort."
+   },
+   "art": "aufgabe",
+   "info": "Erreicht der Schatten Cerus, wird Cerus fünf Stufen stärker.",
+   "tun": "Töte den Schatten, bevor er Cerus erreicht.",
+   "legende": "Schatten",
+   "verhalten": {
+    "art": "folgt",
+    "beleg": "Der Schatten läuft geradewegs zu Cerus.",
+    "quelle": "Q2"
+   }
+  },
+  {
+   "id": "drei_schatten",
+   "form": "add",
+   "nur_cm": true,
+   "text": {
+    "name": "Drei Schatten",
+    "was": "Unter 50 % bekommen im CM drei Spieler zugleich einen Strang."
+   },
+   "art": "raus",
+   "info": "Unter 50 % bekommen drei Spieler zugleich einen Strang.",
+   "tun": "Lauf mit den anderen Markierten an denselben Platz außen.",
+   "legende": "Schatten",
+   "verhalten": {
+    "art": "folgt",
+    "beleg": "Die Schatten laufen geradewegs zu Cerus.",
+    "quelle": "Q7"
+   }
+  },
+  {
+   "ei_name": "Ins.A",
+   "form": "symbol",
+   "symbol": "kugel",
+   "art": "aufgabe",
+   "info": "Drei große Kugeln fliegen vom Rand zu Cerus und stärken ihn dort.",
+   "tun": "Stell dich in den Weg und fang sie mit deinem Körper.",
+   "legende": "Große Kugel"
+  },
+  {
+   "id": "kugeln_cm",
+   "form": "objekt",
+   "nur_cm": true,
+   "text": {
+    "name": "Kugeln im CM",
+    "was": "Im CM müssen drei Spieler nacheinander dieselbe große Kugel berühren."
+   },
+   "art": "aufgabe",
+   "info": "Im CM müssen drei Spieler nacheinander dieselbe Kugel berühren.",
+   "tun": "Stellt euch zu dritt hintereinander in ihre Bahn.",
+   "legende": "Große Kugel",
+   "symbol": "kugel"
+  },
+  {
+   "id": "kleine_kugeln",
+   "form": "geschosse",
+   "stueck": 40,
+   "r": 1950,
+   "r_ende": 120,
+   "farbe": "lila",
+   "quelle": "Q2",
+   "text": {
+    "name": "Kleine Kugeln",
+    "was": "Rund vierzig kleine Kugeln fliegen mit und geben Cerus einen Schild."
+   },
+   "art": "wissen",
+   "info": "Viele kleine Kugeln fliegen mit und geben Cerus einen Schild.",
+   "tun": "Zerstör sie mit Geschossabwehr, wenn du eine hast.",
+   "legende": "Kleine Kugeln",
+   "verhalten": {
+    "art": "bewegt",
+    "beleg": "Sie fliegen vom Rand gerade zu Cerus.",
+    "quelle": "Q2"
+   }
+  },
+  {
+   "ei_name": "CryRage.H",
+   "form": "kreis",
+   "r": 1000,
+   "farbe": "orange",
+   "quelle": "Q1",
+   "art": "ausweichen",
+   "info": "Ein großer Kreis um Cerus füllt sich und trifft dann alle darin.",
+   "tun": "Weich aus, wenn der Kreis voll ist.",
+   "legende": "Slam",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Der Kreis füllt sich gut fünf Sekunden lang.",
+    "quelle": "Q1"
+   },
+   "zeit": {
+    "laedt": 5500,
+    "lebt": 5500,
+    "quelle": "L3",
+    "beleg": "Alle 5 Einschläge in 3 Normal-Logs: 5,5 s nach Beginn."
+   }
+  },
+  {
+   "ei_name": "Emp.CryRage.H",
+   "form": "kreis",
+   "r": 1250,
+   "farbe": "orange",
+   "quelle": "Q1",
+   "art": "raus",
+   "info": "Verstärkt ist der Slam größer, und Ausweichen hilft nicht mehr.",
+   "tun": "Lauf sofort ganz aus dem Kreis.",
+   "legende": "Großer Slam",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Der Kreis füllt sich gut fünf Sekunden lang.",
+    "quelle": "Q1"
+   },
+   "zeit": {
+    "laedt": 5500,
+    "lebt": 5500,
+    "quelle": "L3",
+    "beleg": "CM-Logs: Einschlag 5,5 s nach Beginn."
+   }
+  },
+  {
+   "ei_name": "Pet.C",
+   "form": "symbol",
+   "art": "cc",
+   "info": "Bei 80, 50 und 10 % zeigt Cerus eine Breakbar.",
+   "tun": "Brich die Breakbar sofort mit CC."
+  },
+  {
+   "ei_name": "Pet.F",
+   "form": "symbol",
+   "art": "cc",
+   "info": "Bleibt die Breakbar stehen, betäubt Petrify alle und heilt Cerus.",
+   "tun": "Heb dir CC für 80, 50 und 10 % auf."
+  },
+  {
+   "id": "aspekte",
+   "form": "add",
+   "text": {
+    "name": "Aspekte im Split",
+    "was": "Bei 80 und 50 % zerfällt Cerus in sechs Aspekte, drei davon sind groß."
+   },
+   "art": "aufgabe",
+   "info": "Bei 80 und 50 % zerfällt Cerus in sechs Aspekte, drei davon groß.",
+   "tun": "Töte die zwei angesagten großen Aspekte.",
+   "legende": "Aspekt",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Jeder Aspekt steht immer an demselben Platz (8 Logs).",
+    "quelle": "L3"
+   }
+  },
+  {
+   "id": "aspekte_cm",
+   "form": "add",
+   "nur_cm": true,
+   "text": {
+    "name": "Aspekte im Split (CM)",
+    "was": "Im CM reicht ein toter Aspekt, dann kommt Cerus zurück."
+   },
+   "art": "aufgabe",
+   "info": "Im CM reicht ein toter Aspekt, dann kommt Cerus zurück.",
+   "tun": "Töte bei 80 % Regret und bei 50 % Gluttony.",
+   "legende": "Aspekt",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Jeder Aspekt steht immer an demselben Platz (8 Logs).",
+    "quelle": "L3"
+   }
+  },
+  {
+   "id": "aspekte_einzeln",
+   "form": "add",
+   "nur_cm": true,
+   "text": {
+    "name": "Einzelne Aspekte",
+    "was": "Im CM erscheint auch neben Cerus immer wieder ein Aspekt."
+   },
+   "art": "ausweichen",
+   "info": "Im CM wirken neben Cerus auch einzelne Aspekte ihre Angriffe.",
+   "tun": "Merk dir die Reihenfolge und schau, wer als Nächstes kommt.",
+   "legende": "Aspekt",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Er erscheint an seinem Platz, wirkt seinen Angriff und verschwindet.",
+    "quelle": "Q7"
+   }
+  },
+  {
+   "id": "split_lcm",
+   "form": "objekt",
+   "nur_cm": true,
+   "text": {
+    "name": "Kugeln im LCM",
+    "was": "Im zweiten Split des LCM fängt die Gruppe keine Kugeln."
+   },
+   "art": "wissen",
+   "info": "Im LCM bleibt der Schaden aus Kugeln im zweiten Split dauerhaft.",
+   "tun": "Lass die Kugeln durch und töte Gluttony schnell.",
+   "legende": "Große Kugel",
+   "symbol": "kugel"
+  },
+  {
+   "ei_name": "EnrSmash.H",
+   "form": "kreis",
+   "r": 2500,
+   "farbe": "rot",
+   "quelle": "Q1",
+   "art": "ausweichen",
+   "info": "Unter 10 % schlägt Cerus immer wieder auf die ganze Plattform.",
+   "tun": "Weich aus oder block, sonst mach vollen Schaden.",
+   "legende": "Enraged Smash",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Jeder Schlag trifft kurz die ganze Plattform.",
+    "quelle": "Q1"
+   },
+   "zeit": {
+    "takt": 3200,
+    "lebt": 250,
+    "quelle": "L3",
+    "beleg": "Normal alle 3,2 s (3 Logs), CM und LCM alle 4,2 s (5 Logs)."
+   }
+  },
+  {
+   "ei_name": "Emp.A",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Jeder Fehler gibt Cerus Stacks Empowered, je Stack 5 % mehr Schaden.",
+   "tun": "Mach die Mechaniken sauber, die Stacks bleiben bis zum Ende."
+  }
+ ],
+ "geplant_gespielt": {
+  "geplant": "Gedacht ist ein Kampf mit fester Reihenfolge. Jeder Fehler macht Cerus bis zum Ende stärker.",
+  "quelle": "Q2",
+  "punkte": [
+   {
+    "thema": "Split im Normalmodus",
+    "heute": "Gruppen töten bei 80 % Envy und Rage, bei 50 % Despair und Malice. Regret und Gluttony bleiben stehen.",
+    "quelle": "L3",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Split in CM und LCM",
+    "heute": "Alle fünf gemessenen Gruppen töteten bei 80 % Regret und bei 50 % Gluttony.",
+    "quelle": "L3",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Tempo",
+    "heute": "Im Normalmodus dauert der Kampf im Mittel 4:37 (Bestzeit 3:35), im CM 7:32 (Bestzeit 6:03).",
+    "quelle": "Q9",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Portale im CM",
+    "heute": "Viele Gruppen legen Schatten und große Kreise per Portal am Rand ab.",
+    "quelle": "Q8",
+    "sicherheit": "sicher"
+   }
+  ]
+ },
+ "cheese": [
+  {
+   "titel": "Orange Kreise gemeinsam ausweichen",
+   "text": "Alle bleiben zusammen und weichen im selben Moment aus.",
+   "wer": "Eingespielte Gruppen",
+   "risiko": "Wer den Moment verpasst, bekommt alle Kreise auf einmal ab.",
+   "voraussetzungen": [
+    "Jeder hat eine Ausweichrolle übrig",
+    "Eine Person sagt den Moment an"
+   ],
+   "ausloeser": "Die orangen Kreise sind fast voll.",
+   "abbruch": "Jemand hat keine Ausweichrolle mehr.",
+   "rueckfall": "Verteilt euch und legt die Pfützen außen ab.",
+   "quelle": "Q3",
+   "modus": "normal"
+  }
+ ],
+ "videos": [
+  {
+   "titel": "GW2 Angriffsmission \"Tempel von Febe\" im Überblick",
+   "kanal": "Painture",
+   "datum": "2025-07-07",
+   "url": "https://www.youtube.com/watch?v=hRSbDirxGzA",
+   "art": "erklaerung",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  },
+  {
+   "titel": "Quick Overview for Flower Strategy (Cerus CM)",
+   "kanal": "REMagic",
+   "datum": "2025-02-23",
+   "url": "https://www.youtube.com/watch?v=LqY6yV1mgzk",
+   "art": "erklaerung",
+   "modus": "cm",
+   "zeitmarke_s": 0
+  },
+  {
+   "titel": "Cerus Legendary EoS | DPS Ritualist PoV",
+   "kanal": "PixelCat",
+   "datum": "2026-08-19",
+   "url": "https://www.youtube.com/watch?v=pAeTUaXxsUw",
+   "art": "pov",
+   "modus": "lcm",
+   "zeitmarke_s": 0
+  }
+ ],
+ "unklar": [
+  {
+   "id": "g_green_radius",
+   "thema": "Größe des Greens",
+   "text": "Elite Insights zeichnet den Green mit Radius 175. Das Wiki nennt sichtbar 240 und gezählt 360 im Normalmodus. Der Guide zeigt den kleineren Kreis.",
+   "quellen": [
+    "Q1",
+    "Q2"
+   ],
+   "bezug": [
+    "mechanik:Green.A"
+   ]
+  },
+  {
+   "id": "g_split_seite",
+   "thema": "Seite der großen Aspekte",
+   "text": "Snow Crows und Hardstuck nennen die Seite im Normalmodus zufällig. In allen acht Logs standen die großen Aspekte zuerst rechts.",
+   "quellen": [
+    "Q3",
+    "Q5",
+    "L3"
+   ],
+   "bezug": [
+    "schritt:split_eins"
+   ]
+  },
+  {
+   "id": "g_kugel_bahn",
+   "thema": "Bahn der großen Kugeln",
+   "text": "Die Logs zeigen nur, wo Spieler die Kugeln fangen. Startpunkt und Tempo sind daraus gerechnet.",
+   "quellen": [
+    "L3"
+   ],
+   "bezug": [
+    "mechanik:Ins.A"
+   ]
+  },
+  {
+   "id": "g_pfuetze_cm",
+   "thema": "Dauer der Pfützen im CM",
+   "text": "Das Wiki nennt 90 Sekunden, Silverhalf und Elite Insights 120. In den Logs endeten sie mit der Phase.",
+   "quellen": [
+    "Q2",
+    "Q7",
+    "Q1"
+   ],
+   "bezug": [
+    "mechanik:PoolDesp.H"
+   ]
+  },
+  {
+   "id": "g_lcm_alt",
+   "thema": "Stand der LCM-Daten",
+   "text": "Neue Logs für den LCM lagen nicht vor. Die zwei gemessenen sind vom April und Mai 2024.",
+   "quellen": [
+    "L4"
+   ],
+   "bezug": [
+    "modus:lcm"
+   ]
+  }
+ ],
+ "geklaert": [
+  {
+   "id": "radius",
+   "text": "Radius 2100 um den Punkt (-1, -4037): Rand im Kartenbild von Elite Insights. Die weitesten Spieler standen je nach Richtung 2013 bis 2106 davon entfernt.",
+   "quellen": [
+    "Q10",
+    "L3"
+   ]
+  },
+  {
+   "id": "g_smash_takt",
+   "text": "Der Schlag der Endphase kommt im Normalmodus alle 3,2 Sekunden, in CM und LCM alle 4,2. Das Wiki nennt vier Sekunden.",
+   "quellen": [
+    "L3",
+    "Q2"
+   ]
+  },
+  {
+   "id": "g_kugel_cm",
+   "text": "Im CM fingen fast immer drei Spieler dicht nacheinander dieselbe Kugel, im Normalmodus nur einer.",
+   "quellen": [
+    "L3",
+    "Q7"
+   ]
+  }
+ ],
+ "mechanik_liste": [
+  {
+   "id": "green",
+   "name": "In den Green",
+   "karten": [
+    "Green.A"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": {
+      "variante": "drin"
+     },
+     "heiler": {
+      "variante": "drin"
+     },
+     "faenger": {
+      "variante": "drin"
+     }
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "spaet"
+    ]
+   },
+   "szene": {
+    "dauer": 7500,
+    "zeitachse": {
+     "start": 10300
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Cerus",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "cerus"
+       }
+      ]
+     },
+     {
+      "id": "ziel",
+      "art": "spieler",
+      "text": "Ziel",
+      "legende": "Spieler mit Green",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "green_ziel"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "quelle": "L3",
+      "nur_in": [
+       "drin"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "green_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "gruppe_weg",
+      "art": "gruppe",
+      "quelle": "Q3",
+      "nur_in": [
+       "leer"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "green_gruppe_weg"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q3",
+      "zeige_weg": true,
+      "nur_in": [
+       "drin"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "green_du_start"
+       },
+       {
+        "t": 300,
+        "ort": "green_du_start"
+       },
+       {
+        "t": 2600,
+        "ort": "green_du"
+       }
+      ]
+     },
+     {
+      "id": "du_weg",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q3",
+      "nur_in": [
+       "leer"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "green_du_start"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "green",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "Green.A",
+      "an": "ziel"
+     },
+     {
+      "id": "platz",
+      "art": "ziel",
+      "ort": "green_du",
+      "von": 0,
+      "bis": 2600,
+      "beispiel": true,
+      "nur_in": [
+       "drin"
+      ]
+     },
+     {
+      "id": "schutz",
+      "art": "marke",
+      "symbol": "geschuetzt",
+      "legende": "Geschützt",
+      "an": "gruppe",
+      "von": 5000,
+      "beispiel": true,
+      "nur_in": [
+       "drin"
+      ],
+      "mechanik": "Green.A"
+     },
+     {
+      "id": "staerker",
+      "art": "marke",
+      "symbol": "gestaerkt",
+      "legende": "Cerus stärker",
+      "an": "boss",
+      "von": 5000,
+      "beispiel": true,
+      "nur_in": [
+       "leer"
+      ],
+      "mechanik": "Green.A"
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "an": "du_weg",
+      "von": 5000,
+      "beispiel": true,
+      "nur_in": [
+       "leer"
+      ],
+      "mechanik": "Green.A"
+     },
+     {
+      "id": "treffer_g",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "an": "gruppe_weg",
+      "von": 5000,
+      "beispiel": true,
+      "nur_in": [
+       "leer"
+      ],
+      "mechanik": "Green.A"
+     }
+    ],
+    "schritte": [
+     {
+      "id": "hin",
+      "t": 0,
+      "ansage": "Grüner Kreis",
+      "text": "Stell dich mit der Gruppe zu dem Spieler.",
+      "befehl": "Lauf in den Green.",
+      "nur_in": [
+       "drin"
+      ],
+      "bild": 1300
+     },
+     {
+      "id": "stehen",
+      "t": 2600,
+      "ansage": "Mindestens fünf im Green",
+      "text": "Warte, bis der Kreis abgelaufen ist.",
+      "befehl": "Bleib im Green stehen.",
+      "nur_in": [
+       "drin"
+      ],
+      "bild": 4300
+     },
+     {
+      "id": "geschafft",
+      "t": 5000,
+      "ansage": "Geschafft",
+      "text": "Bleib danach dicht bei Cerus.",
+      "befehl": "Mach weiter Schaden.",
+      "nur_in": [
+       "drin"
+      ]
+     },
+     {
+      "id": "allein",
+      "t": 0,
+      "ansage": "Der Spieler steht allein",
+      "text": "Lass den Spieler nie allein im Green.",
+      "befehl": "Lauf in den Green.",
+      "nur_in": [
+       "leer"
+      ],
+      "bild": 4000
+     },
+     {
+      "id": "folge",
+      "t": 5000,
+      "ansage": "Alle bekommen Schaden",
+      "text": "Merk dir: Cerus wird fünf Stufen stärker.",
+      "befehl": "Lauf nächstes Mal sofort hin.",
+      "nur_in": [
+       "leer"
+      ],
+      "bild": 6000
+     }
+    ],
+    "varianten": [
+     {
+      "id": "drin",
+      "art": "richtig",
+      "name": "Alle im Green"
+     },
+     {
+      "id": "leer",
+      "art": "falsch",
+      "name": "Green bleibt leer"
+     }
+    ]
+   }
+  },
+  {
+   "id": "drei_greens",
+   "name": "Drei Greens: ein Punkt",
+   "karten": [
+    "Emp.CrushReg.H"
+   ],
+   "modi": [
+    "normal"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "mitte",
+     "spaet"
+    ]
+   },
+   "szene": {
+    "dauer": 7000,
+    "zeitachse": {
+     "start": 72500
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Cerus",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "cerus"
+       }
+      ]
+     },
+     {
+      "id": "traeger_1",
+      "art": "spieler",
+      "legende": "Spieler mit Green",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "drei_1"
+       }
+      ]
+     },
+     {
+      "id": "traeger_2",
+      "art": "spieler",
+      "legende": "Spieler mit Green",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "drei_2"
+       }
+      ]
+     },
+     {
+      "id": "traeger_3",
+      "art": "spieler",
+      "legende": "Spieler mit Green",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "drei_3"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "drei_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q5",
+      "zeige_weg": true,
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "drei_du_start"
+       },
+       {
+        "t": 300,
+        "ort": "drei_du_start"
+       },
+       {
+        "t": 2800,
+        "ort": "drei_du"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "green_1",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "Emp.CrushReg.H",
+      "an": "traeger_1",
+      "anzahl": "keine"
+     },
+     {
+      "id": "green_2",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "Emp.CrushReg.H",
+      "an": "traeger_2",
+      "anzahl": "keine"
+     },
+     {
+      "id": "green_3",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "Emp.CrushReg.H",
+      "an": "traeger_3",
+      "anzahl": "keine"
+     },
+     {
+      "id": "platz",
+      "art": "ziel",
+      "ort": "drei_du",
+      "von": 0,
+      "bis": 2800,
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "hin",
+      "t": 0,
+      "ansage": "Drei Greens zugleich",
+      "text": "Stell dich auf den Punkt, an dem alle stehen.",
+      "befehl": "Lauf zur Gruppe.",
+      "bild": 1400
+     },
+     {
+      "id": "stehen",
+      "t": 2800,
+      "ansage": "Jeder zählt in jedem Green",
+      "text": "Steh still, je Green zählen drei Spieler.",
+      "befehl": "Bleib auf dem Punkt.",
+      "bild": 4300
+     },
+     {
+      "id": "fertig",
+      "t": 5000,
+      "ansage": "Geschafft",
+      "text": "Bleib danach dicht bei Cerus.",
+      "befehl": "Mach weiter Schaden."
+     }
+    ]
+   }
+  },
+  {
+   "id": "orange",
+   "name": "Orange Kreise nach außen",
+   "karten": [
+    "WailDesp.H",
+    "PoolDesp.H"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": {
+      "variante": "aussen"
+     },
+     "heiler": {
+      "variante": "aussen"
+     },
+     "faenger": {
+      "variante": "aussen"
+     }
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "spaet"
+    ]
+   },
+   "szene": {
+    "dauer": 9000,
+    "zeitachse": {
+     "start": 20300
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Cerus",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "cerus"
+       }
+      ]
+     },
+     {
+      "id": "s1",
+      "art": "spieler",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "orange_1_start"
+       },
+       {
+        "t": 1200,
+        "ort": "orange_1_start"
+       },
+       {
+        "t": 4900,
+        "ort": "orange_1_fall"
+       },
+       {
+        "t": 6500,
+        "ort": "orange_1_nach"
+       }
+      ]
+     },
+     {
+      "id": "s2",
+      "art": "spieler",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "orange_2_start"
+       },
+       {
+        "t": 1200,
+        "ort": "orange_2_start"
+       },
+       {
+        "t": 4900,
+        "ort": "orange_2_fall"
+       },
+       {
+        "t": 6500,
+        "ort": "orange_2_nach"
+       }
+      ]
+     },
+     {
+      "id": "s3",
+      "art": "spieler",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "orange_3_start"
+       },
+       {
+        "t": 1200,
+        "ort": "orange_3_start"
+       },
+       {
+        "t": 4900,
+        "ort": "orange_3_fall"
+       },
+       {
+        "t": 6500,
+        "ort": "orange_3_nach"
+       }
+      ]
+     },
+     {
+      "id": "s4",
+      "art": "spieler",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "orange_4_start"
+       },
+       {
+        "t": 1200,
+        "ort": "orange_4_start"
+       },
+       {
+        "t": 4900,
+        "ort": "orange_4_fall"
+       },
+       {
+        "t": 6500,
+        "ort": "orange_4_nach"
+       }
+      ]
+     },
+     {
+      "id": "s5",
+      "art": "spieler",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "orange_5_start"
+       },
+       {
+        "t": 1200,
+        "ort": "orange_5_start"
+       },
+       {
+        "t": 4900,
+        "ort": "orange_5_fall"
+       },
+       {
+        "t": 6500,
+        "ort": "orange_5_nach"
+       }
+      ]
+     },
+     {
+      "id": "s6",
+      "art": "spieler",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "orange_6_start"
+       },
+       {
+        "t": 1200,
+        "ort": "orange_6_start"
+       },
+       {
+        "t": 4900,
+        "ort": "orange_6_fall"
+       },
+       {
+        "t": 6500,
+        "ort": "orange_6_nach"
+       }
+      ]
+     },
+     {
+      "id": "s7",
+      "art": "spieler",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "orange_7_start"
+       },
+       {
+        "t": 1200,
+        "ort": "orange_7_start"
+       },
+       {
+        "t": 4900,
+        "ort": "orange_7_fall"
+       },
+       {
+        "t": 6500,
+        "ort": "orange_7_nach"
+       }
+      ]
+     },
+     {
+      "id": "s9",
+      "art": "spieler",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "orange_9_start"
+       },
+       {
+        "t": 1200,
+        "ort": "orange_9_start"
+       },
+       {
+        "t": 4900,
+        "ort": "orange_9_fall"
+       },
+       {
+        "t": 6500,
+        "ort": "orange_9_nach"
+       }
+      ]
+     },
+     {
+      "id": "s10",
+      "art": "spieler",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "orange_10_start"
+       },
+       {
+        "t": 1200,
+        "ort": "orange_10_start"
+       },
+       {
+        "t": 4900,
+        "ort": "orange_10_fall"
+       },
+       {
+        "t": 6500,
+        "ort": "orange_10_nach"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "aussen"
+      ],
+      "anzeige": [
+       {
+        "art": "ausweichen",
+        "von": 4900,
+        "bis": 5800,
+        "legende": "Ausweichen"
+       }
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "orange_8_start"
+       },
+       {
+        "t": 600,
+        "ort": "orange_8_start"
+       },
+       {
+        "t": 3600,
+        "ort": "orange_8_fall"
+       },
+       {
+        "t": 5000,
+        "ort": "orange_8_fall"
+       },
+       {
+        "t": 6500,
+        "ort": "orange_8_nach"
+       }
+      ]
+     },
+     {
+      "id": "du_bleibt",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q5",
+      "nur_in": [
+       "innen"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "orange_8_start"
+       },
+       {
+        "t": 1000,
+        "ort": "orange_falsch"
+       },
+       {
+        "t": 6200,
+        "ort": "orange_falsch"
+       },
+       {
+        "t": 7600,
+        "ort": "orange_raus"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "kreis_1",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "WailDesp.H",
+      "an": "s1",
+      "anzahl": "keine"
+     },
+     {
+      "id": "kreis_2",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "WailDesp.H",
+      "an": "s2",
+      "anzahl": "keine"
+     },
+     {
+      "id": "kreis_3",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "WailDesp.H",
+      "an": "s3",
+      "anzahl": "keine"
+     },
+     {
+      "id": "kreis_4",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "WailDesp.H",
+      "an": "s4",
+      "anzahl": "keine"
+     },
+     {
+      "id": "kreis_5",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "WailDesp.H",
+      "an": "s5",
+      "anzahl": "keine"
+     },
+     {
+      "id": "kreis_6",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "WailDesp.H",
+      "an": "s6",
+      "anzahl": "keine"
+     },
+     {
+      "id": "kreis_7",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "WailDesp.H",
+      "an": "s7",
+      "anzahl": "keine"
+     },
+     {
+      "id": "kreis_9",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "WailDesp.H",
+      "an": "s9",
+      "anzahl": "keine"
+     },
+     {
+      "id": "kreis_10",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "WailDesp.H",
+      "an": "s10",
+      "anzahl": "keine"
+     },
+     {
+      "id": "kreis_du",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "WailDesp.H",
+      "an": "du",
+      "anzahl": "keine",
+      "nur_in": [
+       "aussen"
+      ]
+     },
+     {
+      "id": "kreis_bleibt",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "WailDesp.H",
+      "an": "du_bleibt",
+      "anzahl": "keine",
+      "nur_in": [
+       "innen"
+      ]
+     },
+     {
+      "id": "pfuetze_1",
+      "art": "kreis",
+      "von": 5000,
+      "mechanik": "PoolDesp.H",
+      "ort": "orange_1_fall",
+      "boden": "pfuetze"
+     },
+     {
+      "id": "pfuetze_2",
+      "art": "kreis",
+      "von": 5000,
+      "mechanik": "PoolDesp.H",
+      "ort": "orange_2_fall",
+      "boden": "pfuetze"
+     },
+     {
+      "id": "pfuetze_3",
+      "art": "kreis",
+      "von": 5000,
+      "mechanik": "PoolDesp.H",
+      "ort": "orange_3_fall",
+      "boden": "pfuetze"
+     },
+     {
+      "id": "pfuetze_4",
+      "art": "kreis",
+      "von": 5000,
+      "mechanik": "PoolDesp.H",
+      "ort": "orange_4_fall",
+      "boden": "pfuetze"
+     },
+     {
+      "id": "pfuetze_5",
+      "art": "kreis",
+      "von": 5000,
+      "mechanik": "PoolDesp.H",
+      "ort": "orange_5_fall",
+      "boden": "pfuetze"
+     },
+     {
+      "id": "pfuetze_6",
+      "art": "kreis",
+      "von": 5000,
+      "mechanik": "PoolDesp.H",
+      "ort": "orange_6_fall",
+      "boden": "pfuetze"
+     },
+     {
+      "id": "pfuetze_7",
+      "art": "kreis",
+      "von": 5000,
+      "mechanik": "PoolDesp.H",
+      "ort": "orange_7_fall",
+      "boden": "pfuetze"
+     },
+     {
+      "id": "pfuetze_9",
+      "art": "kreis",
+      "von": 5000,
+      "mechanik": "PoolDesp.H",
+      "ort": "orange_9_fall",
+      "boden": "pfuetze"
+     },
+     {
+      "id": "pfuetze_10",
+      "art": "kreis",
+      "von": 5000,
+      "mechanik": "PoolDesp.H",
+      "ort": "orange_10_fall",
+      "boden": "pfuetze"
+     },
+     {
+      "id": "pfuetze_du",
+      "art": "kreis",
+      "von": 5000,
+      "mechanik": "PoolDesp.H",
+      "ort": "orange_8_fall",
+      "boden": "pfuetze",
+      "nur_in": [
+       "aussen"
+      ]
+     },
+     {
+      "id": "pfuetze_innen",
+      "art": "kreis",
+      "von": 5000,
+      "mechanik": "PoolDesp.H",
+      "ort": "orange_falsch",
+      "boden": "pfuetze",
+      "nur_in": [
+       "innen"
+      ]
+     },
+     {
+      "id": "platz",
+      "art": "ziel",
+      "ort": "orange_8_fall",
+      "von": 0,
+      "bis": 3600,
+      "beispiel": true,
+      "nur_in": [
+       "aussen"
+      ]
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "an": "du_bleibt",
+      "von": 5000,
+      "beispiel": true,
+      "bis": 7000,
+      "nur_in": [
+       "innen"
+      ],
+      "mechanik": "PoolDesp.H"
+     }
+    ],
+    "schritte": [
+     {
+      "id": "weg",
+      "t": 0,
+      "ansage": "Oranger Kreis auf jedem",
+      "text": "Geh auf einen freien Platz, nicht zu anderen Kreisen.",
+      "befehl": "Lauf ein Stück von Cerus weg.",
+      "nur_in": [
+       "aussen"
+      ],
+      "bild": 2200
+     },
+     {
+      "id": "rein",
+      "t": 4000,
+      "ansage": "Kreis fällt: nach innen",
+      "text": "Roll nach innen, die Pfütze bleibt außen liegen.",
+      "befehl": "Weich zu Cerus hin aus.",
+      "nur_in": [
+       "aussen"
+      ],
+      "bild": 5400
+     },
+     {
+      "id": "innen",
+      "t": 6500,
+      "ansage": "Platz bei Cerus bleibt frei",
+      "text": "Bleib bei Cerus, gleich kommt die Wand.",
+      "befehl": "Mach weiter Schaden.",
+      "nur_in": [
+       "aussen"
+      ],
+      "bild": 8000
+     },
+     {
+      "id": "stehen",
+      "t": 0,
+      "ansage": "Du bleibst bei Cerus",
+      "text": "Bleib mit dem Kreis nie bei Cerus stehen.",
+      "befehl": "Lauf ein Stück von Cerus weg.",
+      "nur_in": [
+       "innen"
+      ],
+      "bild": 4000
+     },
+     {
+      "id": "pfuetze",
+      "t": 5000,
+      "ansage": "Pfütze mitten im Weg",
+      "text": "Merk dir: Die Pfütze blockiert den Weg vor der Wand.",
+      "befehl": "Trag sie nächstes Mal nach außen.",
+      "nur_in": [
+       "innen"
+      ],
+      "bild": 5700
+     }
+    ],
+    "varianten": [
+     {
+      "id": "aussen",
+      "art": "richtig",
+      "name": "Außen ablegen"
+     },
+     {
+      "id": "innen",
+      "art": "falsch",
+      "name": "Bei Cerus stehen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gross",
+   "name": "Große Kreise: alle außen",
+   "karten": [
+    "Emp.WailDesp.H",
+    "Emp.PoolDesp.H"
+   ],
+   "modi": [
+    "cm",
+    "lcm"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "spaet",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 9000,
+    "zeitachse": {
+     "start": 305600
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Cerus",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "cerus_cm"
+       }
+      ]
+     },
+     {
+      "id": "s2",
+      "art": "spieler",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gross_2_start"
+       },
+       {
+        "t": 1000,
+        "ort": "gross_2_start"
+       },
+       {
+        "t": 4900,
+        "ort": "gross_2_fall"
+       },
+       {
+        "t": 6500,
+        "ort": "gross_2_nach"
+       }
+      ]
+     },
+     {
+      "id": "s7",
+      "art": "spieler",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gross_7_start"
+       },
+       {
+        "t": 1000,
+        "ort": "gross_7_start"
+       },
+       {
+        "t": 4900,
+        "ort": "gross_7_fall"
+       },
+       {
+        "t": 6500,
+        "ort": "gross_7_nach"
+       }
+      ]
+     },
+     {
+      "id": "s10",
+      "art": "spieler",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gross_10_start"
+       },
+       {
+        "t": 1000,
+        "ort": "gross_10_start"
+       },
+       {
+        "t": 4900,
+        "ort": "gross_10_fall"
+       },
+       {
+        "t": 6500,
+        "ort": "gross_10_nach"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "quelle": "L3",
+      "zeige_weg": true,
+      "anzeige": [
+       {
+        "art": "ausweichen",
+        "von": 4900,
+        "bis": 5800,
+        "legende": "Ausweichen"
+       }
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gross_5_start"
+       },
+       {
+        "t": 4900,
+        "ort": "gross_5_fall"
+       },
+       {
+        "t": 5000,
+        "ort": "gross_5_fall"
+       },
+       {
+        "t": 6500,
+        "ort": "gross_5_nach"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "kreis_2",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "Emp.WailDesp.H",
+      "an": "s2",
+      "anzahl": "keine",
+      "hinein": true
+     },
+     {
+      "id": "kreis_7",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "Emp.WailDesp.H",
+      "an": "s7",
+      "anzahl": "keine",
+      "hinein": true
+     },
+     {
+      "id": "kreis_10",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "Emp.WailDesp.H",
+      "an": "s10",
+      "anzahl": "keine",
+      "hinein": true
+     },
+     {
+      "id": "kreis_du",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "Emp.WailDesp.H",
+      "an": "du",
+      "anzahl": "keine",
+      "hinein": true
+     },
+     {
+      "id": "pfuetze_2",
+      "art": "kreis",
+      "von": 5000,
+      "mechanik": "Emp.PoolDesp.H",
+      "ort": "gross_2_fall",
+      "boden": "pfuetze"
+     },
+     {
+      "id": "pfuetze_5",
+      "art": "kreis",
+      "von": 5000,
+      "mechanik": "Emp.PoolDesp.H",
+      "ort": "gross_5_fall",
+      "boden": "pfuetze"
+     },
+     {
+      "id": "pfuetze_7",
+      "art": "kreis",
+      "von": 5000,
+      "mechanik": "Emp.PoolDesp.H",
+      "ort": "gross_7_fall",
+      "boden": "pfuetze"
+     },
+     {
+      "id": "pfuetze_10",
+      "art": "kreis",
+      "von": 5000,
+      "mechanik": "Emp.PoolDesp.H",
+      "ort": "gross_10_fall",
+      "boden": "pfuetze"
+     }
+    ],
+    "schritte": [
+     {
+      "id": "draussen",
+      "t": 0,
+      "ansage": "Kreise doppelt so groß",
+      "text": "Leg ihn mit allen ab, weit weg von Cerus.",
+      "befehl": "Bleib mit der Gruppe weit außen.",
+      "bild": 3000
+     },
+     {
+      "id": "rein",
+      "t": 5000,
+      "ansage": "Alle zugleich nach innen",
+      "text": "Roll genau dann, wenn die Kreise voll sind.",
+      "befehl": "Weich zu Cerus hin aus.",
+      "bild": 5500
+     },
+     {
+      "id": "frei",
+      "t": 6700,
+      "ansage": "Pfützen liegen nur außen",
+      "text": "Bleib weg, sie liegen bis zum Phasenende.",
+      "befehl": "Lauf weiter zu Cerus.",
+      "bild": 8200
+     }
+    ]
+   }
+  },
+  {
+   "id": "wand",
+   "name": "Hinter der Wand her",
+   "karten": [
+    "EnvGaz.H"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": {
+      "variante": "hinter"
+     },
+     "heiler": {
+      "variante": "hinter"
+     },
+     "faenger": {
+      "variante": "hinter"
+     }
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "spaet"
+    ]
+   },
+   "szene": {
+    "dauer": 13000,
+    "zeitachse": {
+     "start": 28300
+    },
+    "ausschnitt": [
+     -900,
+     -4863,
+     880,
+     -3083
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Cerus",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "cerus"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "hinter"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wand_du_0"
+       },
+       {
+        "t": 1500,
+        "ort": "wand_du_1"
+       },
+       {
+        "t": 2400,
+        "ort": "wand_du_2"
+       },
+       {
+        "t": 3900,
+        "ort": "wand_du_3"
+       },
+       {
+        "t": 5400,
+        "ort": "wand_du_4"
+       },
+       {
+        "t": 6900,
+        "ort": "wand_du_5"
+       },
+       {
+        "t": 8400,
+        "ort": "wand_du_6"
+       },
+       {
+        "t": 9900,
+        "ort": "wand_du_7"
+       },
+       {
+        "t": 11400,
+        "ort": "wand_du_8"
+       },
+       {
+        "t": 12200,
+        "ort": "wand_du_9"
+       }
+      ]
+     },
+     {
+      "id": "du_vor",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q2",
+      "nur_in": [
+       "davor"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "wand_falsch_start"
+       },
+       {
+        "t": 1200,
+        "ort": "wand_falsch"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "anzeige",
+      "art": "strahl",
+      "von": 0,
+      "mechanik": "EnvGaz.H",
+      "ort": "cerus",
+      "nach": "wand_ende",
+      "bis": 2400,
+      "dreht": 0.001,
+      "farbe": "orange",
+      "legende": "Hier startet die Wand",
+      "bis_wand": true,
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Elite Insights: 1,5 s Anzeige, bevor die Wand losdreht."
+      }
+     },
+     {
+      "id": "wand",
+      "art": "strahl",
+      "von": 2400,
+      "mechanik": "EnvGaz.H",
+      "ort": "cerus",
+      "nach": "wand_ende",
+      "bis_wand": true
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "an": "du_vor",
+      "von": 3300,
+      "beispiel": true,
+      "bis": 6000,
+      "nur_in": [
+       "davor"
+      ],
+      "mechanik": "EnvGaz.H"
+     }
+    ],
+    "schritte": [
+     {
+      "id": "seite",
+      "t": 0,
+      "ansage": "Hier startet die Wand",
+      "text": "Stell dich im Uhrzeigersinn neben die Linie.",
+      "befehl": "Geh auf die rechte Seite.",
+      "nur_in": [
+       "hinter"
+      ],
+      "bild": 1800
+     },
+     {
+      "id": "warten",
+      "t": 2400,
+      "ansage": "Die Wand dreht weg von dir",
+      "text": "Warte, bis sie ein Stück weg ist.",
+      "befehl": "Bleib dicht bei Cerus.",
+      "nur_in": [
+       "hinter"
+      ],
+      "bild": 3800
+     },
+     {
+      "id": "hinterher",
+      "t": 5400,
+      "ansage": "Hinterherlaufen",
+      "text": "Folg der Wand, sonst holt sie dich von hinten ein.",
+      "befehl": "Lauf langsam hinter ihr her.",
+      "nur_in": [
+       "hinter"
+      ],
+      "bild": 8600
+     },
+     {
+      "id": "ende",
+      "t": 11000,
+      "ansage": "Eine Runde, dann weg",
+      "text": "Bleib stehen, sobald die Wand verschwindet.",
+      "befehl": "Mach weiter Schaden.",
+      "nur_in": [
+       "hinter"
+      ],
+      "bild": 12100
+     },
+     {
+      "id": "falsche_seite",
+      "t": 0,
+      "ansage": "Du stehst links der Linie",
+      "text": "Stell dich nie dorthin, wohin die Wand dreht.",
+      "befehl": "Geh auf die rechte Seite.",
+      "nur_in": [
+       "davor"
+      ],
+      "bild": 2200
+     },
+     {
+      "id": "trifft",
+      "t": 3000,
+      "ansage": "Die Wand trifft dich",
+      "text": "Merk dir: Sie nimmt dir auch deine Boons.",
+      "befehl": "Stell dich nächstes Mal rechts hin.",
+      "nur_in": [
+       "davor"
+      ],
+      "bild": 3450
+     }
+    ],
+    "varianten": [
+     {
+      "id": "hinter",
+      "art": "richtig",
+      "name": "Rechts der Linie"
+     },
+     {
+      "id": "davor",
+      "art": "falsch",
+      "name": "Links der Linie"
+     }
+    ]
+   }
+  },
+  {
+   "id": "zwei_waende",
+   "name": "Zwei Wände (CM)",
+   "karten": [
+    "Emp.EnvGaz.H"
+   ],
+   "modi": [
+    "cm",
+    "lcm"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": {
+      "variante": "dazwischen"
+     },
+     "heiler": {
+      "variante": "dazwischen"
+     },
+     "faenger": {
+      "variante": "dazwischen"
+     }
+    },
+    "schritte": [
+     "mitte",
+     "spaet",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 13000,
+    "zeitachse": {
+     "start": 122200
+    },
+    "ausschnitt": [
+     -900,
+     -4863,
+     880,
+     -3083
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Cerus",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "cerus_cm"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "dazwischen"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "doppel_du_0"
+       },
+       {
+        "t": 900,
+        "ort": "doppel_du_1"
+       },
+       {
+        "t": 1700,
+        "ort": "doppel_du_2"
+       },
+       {
+        "t": 2400,
+        "ort": "doppel_du_3"
+       },
+       {
+        "t": 3100,
+        "ort": "doppel_du_4"
+       },
+       {
+        "t": 3800,
+        "ort": "doppel_du_5"
+       },
+       {
+        "t": 4500,
+        "ort": "doppel_du_6"
+       },
+       {
+        "t": 5200,
+        "ort": "doppel_du_7"
+       },
+       {
+        "t": 6000,
+        "ort": "doppel_du_8"
+       },
+       {
+        "t": 6800,
+        "ort": "doppel_du_9"
+       },
+       {
+        "t": 7600,
+        "ort": "doppel_du_10"
+       },
+       {
+        "t": 8600,
+        "ort": "doppel_du_11"
+       },
+       {
+        "t": 9600,
+        "ort": "doppel_du_12"
+       },
+       {
+        "t": 10600,
+        "ort": "doppel_du_13"
+       },
+       {
+        "t": 11600,
+        "ort": "doppel_du_14"
+       },
+       {
+        "t": 12200,
+        "ort": "doppel_du_15"
+       }
+      ]
+     },
+     {
+      "id": "du_wartet",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q2",
+      "nur_in": [
+       "warten"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "doppel_falsch"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "anzeige_1",
+      "art": "strahl",
+      "von": 0,
+      "mechanik": "Emp.EnvGaz.H",
+      "ort": "cerus_cm",
+      "nach": "wand_langsam",
+      "bis": 2400,
+      "dreht": 0.001,
+      "farbe": "orange",
+      "legende": "Hier startet eine Wand",
+      "bis_wand": true,
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Elite Insights: 1,5 s Anzeige, bevor die Wand losdreht."
+      }
+     },
+     {
+      "id": "anzeige_2",
+      "art": "strahl",
+      "von": 0,
+      "mechanik": "Emp.EnvGaz.H",
+      "ort": "cerus_cm",
+      "nach": "wand_schnell",
+      "bis": 2400,
+      "dreht": 0.001,
+      "farbe": "orange",
+      "legende": "Hier startet eine Wand",
+      "bis_wand": true,
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Elite Insights: 1,5 s Anzeige, bevor die Wand losdreht."
+      }
+     },
+     {
+      "id": "langsam",
+      "art": "strahl",
+      "von": 2400,
+      "mechanik": "Emp.EnvGaz.H",
+      "ort": "cerus_cm",
+      "nach": "wand_langsam",
+      "bis_wand": true,
+      "legende": "Langsame Wand"
+     },
+     {
+      "id": "schnell",
+      "art": "strahl",
+      "von": 2400,
+      "mechanik": "Emp.EnvGaz.H",
+      "ort": "cerus_cm",
+      "nach": "wand_schnell",
+      "bis": 7300,
+      "dreht": 73.5,
+      "farbe": "gelb",
+      "bis_wand": true,
+      "legende": "Schnelle Wand",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replays CM: Die zweite Wand dreht eine Runde in 4,9 s."
+      }
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "an": "du_wartet",
+      "von": 4400,
+      "beispiel": true,
+      "bis": 7000,
+      "nur_in": [
+       "warten"
+      ],
+      "mechanik": "Emp.EnvGaz.H"
+     }
+    ],
+    "schritte": [
+     {
+      "id": "linien",
+      "t": 0,
+      "ansage": "Zwei Linien zeigen sich an",
+      "text": "Geh gegen den Uhrzeigersinn, dicht an Cerus.",
+      "befehl": "Lauf links an der ersten Linie los.",
+      "nur_in": [
+       "dazwischen"
+      ],
+      "bild": 1900
+     },
+     {
+      "id": "schnelle",
+      "t": 2400,
+      "ansage": "Hinter der schnellen Wand",
+      "text": "Bleib zwischen den Wänden, die langsame kommt hinter dir.",
+      "befehl": "Lauf der schnellen Wand nach.",
+      "nur_in": [
+       "dazwischen"
+      ],
+      "bild": 4000
+     },
+     {
+      "id": "allein",
+      "t": 7300,
+      "ansage": "Nur noch die langsame Wand",
+      "text": "Halt Abstand zu ihr, bis sie verschwindet.",
+      "befehl": "Lauf vor ihr weiter.",
+      "nur_in": [
+       "dazwischen"
+      ],
+      "bild": 8800
+     },
+     {
+      "id": "warten",
+      "t": 0,
+      "ansage": "Du wartest wie sonst",
+      "text": "Warte im CM nie hinter der langsamen Wand.",
+      "befehl": "Lauf links an der ersten Linie los.",
+      "nur_in": [
+       "warten"
+      ],
+      "bild": 2100
+     },
+     {
+      "id": "eingeholt",
+      "t": 4000,
+      "ansage": "Schnelle Wand trifft dich",
+      "text": "Merk dir: Sie dreht doppelt so schnell wie die erste.",
+      "befehl": "Lauf nächstes Mal sofort mit.",
+      "nur_in": [
+       "warten"
+      ],
+      "bild": 4600
+     }
+    ],
+    "varianten": [
+     {
+      "id": "dazwischen",
+      "art": "richtig",
+      "name": "Zwischen den Wänden"
+     },
+     {
+      "id": "warten",
+      "art": "falsch",
+      "name": "Stehen bleiben"
+     }
+    ]
+   }
+  },
+  {
+   "id": "schatten",
+   "name": "Schatten weit weg ablegen",
+   "karten": [
+    "MalInt.A",
+    "schatten"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": {
+      "variante": "weit"
+     },
+     "heiler": {
+      "variante": "weit"
+     },
+     "faenger": {
+      "variante": "weit"
+     }
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "spaet"
+    ]
+   },
+   "szene": {
+    "dauer": 14500,
+    "zeitachse": {
+     "start": 114000,
+     "raffung": [
+      {
+       "von": 6500,
+       "bis": 11800,
+       "faktor": 2.7
+      }
+     ]
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Cerus",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "cerus"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "schatten_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "weit"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "schatten_traeger_0"
+       },
+       {
+        "t": 1000,
+        "ort": "schatten_traeger_1"
+       },
+       {
+        "t": 2000,
+        "ort": "schatten_traeger_2"
+       },
+       {
+        "t": 3000,
+        "ort": "schatten_traeger_3"
+       },
+       {
+        "t": 4000,
+        "ort": "schatten_traeger_4"
+       },
+       {
+        "t": 5000,
+        "ort": "schatten_traeger_5"
+       },
+       {
+        "t": 6200,
+        "ort": "schatten_seite"
+       },
+       {
+        "t": 8000,
+        "ort": "schatten_seite"
+       },
+       {
+        "t": 11000,
+        "ort": "schatten_hit"
+       }
+      ]
+     },
+     {
+      "id": "schatten",
+      "art": "add",
+      "von": 5000,
+      "bis": 13300,
+      "silhouette": "geist",
+      "text": "Malicious Shadow",
+      "legende": "Schatten",
+      "quelle": "L3",
+      "beispiel": true,
+      "nur_in": [
+       "weit"
+      ],
+      "weg": [
+       {
+        "t": 5000,
+        "ort": "schatten_start"
+       },
+       {
+        "t": 6000,
+        "ort": "schatten_start"
+       },
+       {
+        "t": 11800,
+        "ort": "schatten_tot"
+       }
+      ]
+     },
+     {
+      "id": "du_nah",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q3",
+      "nur_in": [
+       "nah"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "schatten_traeger_0"
+       }
+      ]
+     },
+     {
+      "id": "schatten_nah",
+      "art": "add",
+      "von": 5000,
+      "bis": 8300,
+      "silhouette": "geist",
+      "text": "Malicious Shadow",
+      "legende": "Schatten",
+      "quelle": "L3",
+      "beispiel": true,
+      "nur_in": [
+       "nah"
+      ],
+      "weg": [
+       {
+        "t": 5000,
+        "ort": "schatten_nah"
+       },
+       {
+        "t": 5400,
+        "ort": "schatten_nah"
+       },
+       {
+        "t": 6200,
+        "ort": "schatten_nah_ende"
+       },
+       {
+        "t": 7600,
+        "ort": "schatten_nah_ende"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "strang",
+      "art": "faden",
+      "von": 0,
+      "mechanik": "MalInt.A",
+      "an": "boss",
+      "zu": "du",
+      "nur_in": [
+       "weit"
+      ]
+     },
+     {
+      "id": "strang_nah",
+      "art": "faden",
+      "von": 0,
+      "mechanik": "MalInt.A",
+      "an": "boss",
+      "zu": "du_nah",
+      "nur_in": [
+       "nah"
+      ]
+     },
+     {
+      "id": "tot",
+      "art": "marke",
+      "symbol": "erledigt",
+      "legende": "Erledigt",
+      "an": "schatten",
+      "von": 11800,
+      "beispiel": true,
+      "nur_in": [
+       "weit"
+      ],
+      "mechanik": "schatten",
+      "bis": 13300
+     },
+     {
+      "id": "staerker",
+      "art": "marke",
+      "symbol": "gestaerkt",
+      "legende": "Cerus stärker",
+      "an": "boss",
+      "von": 6300,
+      "beispiel": true,
+      "nur_in": [
+       "nah"
+      ],
+      "mechanik": "schatten"
+     }
+    ],
+    "schritte": [
+     {
+      "id": "lauf",
+      "t": 0,
+      "ansage": "Strang zu Cerus",
+      "text": "Lauf gerade nach außen, je weiter, desto besser.",
+      "befehl": "Lauf fünf Sekunden weit weg.",
+      "nur_in": [
+       "weit"
+      ],
+      "bild": 2800
+     },
+     {
+      "id": "schatten",
+      "t": 5000,
+      "ansage": "Der Schatten ist da",
+      "text": "Mach Platz, er läuft langsam zu Cerus.",
+      "befehl": "Geh ihm aus dem Weg.",
+      "nur_in": [
+       "weit"
+      ],
+      "bild": 6300
+     },
+     {
+      "id": "toeten",
+      "t": 7500,
+      "ansage": "Alle auf den Schatten",
+      "text": "Brems ihn mit Verkrüppelung oder Kühle.",
+      "befehl": "Töte den Schatten.",
+      "nur_in": [
+       "weit"
+      ],
+      "bild": 10500
+     },
+     {
+      "id": "geschafft",
+      "t": 11800,
+      "ansage": "Schatten tot",
+      "text": "Mach wieder Schaden an Cerus.",
+      "befehl": "Geh zurück zu Cerus.",
+      "nur_in": [
+       "weit"
+      ],
+      "bild": 12600
+     },
+     {
+      "id": "nah",
+      "t": 0,
+      "ansage": "Du bleibst bei Cerus",
+      "text": "Bleib mit dem Strang nie bei Cerus.",
+      "befehl": "Lauf fünf Sekunden weit weg.",
+      "nur_in": [
+       "nah"
+      ],
+      "bild": 3500
+     },
+     {
+      "id": "sofort_da",
+      "t": 5000,
+      "ansage": "Der Schatten ist sofort da",
+      "text": "Merk dir: So wird Cerus fünf Stufen stärker.",
+      "befehl": "Leg ihn nächstes Mal weit weg ab.",
+      "nur_in": [
+       "nah"
+      ],
+      "bild": 7500
+     }
+    ],
+    "varianten": [
+     {
+      "id": "weit",
+      "art": "richtig",
+      "name": "Weit draußen"
+     },
+     {
+      "id": "nah",
+      "art": "falsch",
+      "name": "Bei Cerus"
+     }
+    ]
+   }
+  },
+  {
+   "id": "drei_schatten",
+   "name": "Drei Schatten (CM)",
+   "karten": [
+    "drei_schatten"
+   ],
+   "modi": [
+    "cm",
+    "lcm"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "spaet",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 13500,
+    "zeitachse": {
+     "start": 283500,
+     "raffung": [
+      {
+       "von": 6500,
+       "bis": 11500,
+       "faktor": 2
+      }
+     ]
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Cerus",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "cerus_cm"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "quelle": "Q8",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ds_gruppe_start"
+       },
+       {
+        "t": 5500,
+        "ort": "ds_gruppe_start"
+       },
+       {
+        "t": 8000,
+        "ort": "ds_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q8",
+      "zeige_weg": true,
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ds_du"
+       },
+       {
+        "t": 300,
+        "ort": "ds_du"
+       },
+       {
+        "t": 4900,
+        "ort": "ds_1"
+       },
+       {
+        "t": 5200,
+        "ort": "ds_1"
+       },
+       {
+        "t": 7500,
+        "ort": "ds_du_ende"
+       }
+      ]
+     },
+     {
+      "id": "s_a",
+      "art": "spieler",
+      "bis": 6500,
+      "quelle": "Q8",
+      "legende": "Spieler mit Strang",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ds_a"
+       },
+       {
+        "t": 300,
+        "ort": "ds_a"
+       },
+       {
+        "t": 4900,
+        "ort": "ds_2"
+       }
+      ]
+     },
+     {
+      "id": "s_b",
+      "art": "spieler",
+      "bis": 6500,
+      "quelle": "Q8",
+      "legende": "Spieler mit Strang",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ds_b"
+       },
+       {
+        "t": 300,
+        "ort": "ds_b"
+       },
+       {
+        "t": 4900,
+        "ort": "ds_3"
+       }
+      ]
+     },
+     {
+      "id": "schatten_1",
+      "art": "add",
+      "von": 5000,
+      "silhouette": "geist",
+      "legende": "Schatten",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 5000,
+        "ort": "ds_1"
+       },
+       {
+        "t": 6000,
+        "ort": "ds_1"
+       },
+       {
+        "t": 11500,
+        "ort": "ds_e1"
+       }
+      ]
+     },
+     {
+      "id": "schatten_2",
+      "art": "add",
+      "von": 5000,
+      "silhouette": "geist",
+      "legende": "Schatten",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 5000,
+        "ort": "ds_2"
+       },
+       {
+        "t": 6000,
+        "ort": "ds_2"
+       },
+       {
+        "t": 11500,
+        "ort": "ds_e2"
+       }
+      ]
+     },
+     {
+      "id": "schatten_3",
+      "art": "add",
+      "von": 5000,
+      "silhouette": "geist",
+      "legende": "Schatten",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 5000,
+        "ort": "ds_3"
+       },
+       {
+        "t": 6000,
+        "ort": "ds_3"
+       },
+       {
+        "t": 11500,
+        "ort": "ds_e3"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "strang_du",
+      "art": "faden",
+      "von": 0,
+      "mechanik": "MalInt.A",
+      "an": "boss",
+      "zu": "du"
+     },
+     {
+      "id": "strang_a",
+      "art": "faden",
+      "von": 0,
+      "mechanik": "MalInt.A",
+      "an": "boss",
+      "zu": "s_a"
+     },
+     {
+      "id": "strang_b",
+      "art": "faden",
+      "von": 0,
+      "mechanik": "MalInt.A",
+      "an": "boss",
+      "zu": "s_b"
+     },
+     {
+      "id": "tot_1",
+      "art": "marke",
+      "symbol": "erledigt",
+      "legende": "Erledigt",
+      "an": "schatten_1",
+      "von": 11500,
+      "beispiel": true,
+      "mechanik": "drei_schatten"
+     },
+     {
+      "id": "tot_2",
+      "art": "marke",
+      "symbol": "erledigt",
+      "legende": "Erledigt",
+      "an": "schatten_2",
+      "von": 11500,
+      "beispiel": true,
+      "mechanik": "drei_schatten"
+     },
+     {
+      "id": "tot_3",
+      "art": "marke",
+      "symbol": "erledigt",
+      "legende": "Erledigt",
+      "an": "schatten_3",
+      "von": 11500,
+      "beispiel": true,
+      "mechanik": "drei_schatten"
+     }
+    ],
+    "schritte": [
+     {
+      "id": "zusammen",
+      "t": 0,
+      "ansage": "Drei Stränge",
+      "text": "Nehmt denselben Platz, dann stehen alle Schatten zusammen.",
+      "befehl": "Lauf mit den anderen nach außen.",
+      "bild": 3000
+     },
+     {
+      "id": "entstehen",
+      "t": 5000,
+      "ansage": "Drei Schatten, ein Platz",
+      "text": "Lauf zur Seite, die Gruppe kommt dazu.",
+      "befehl": "Geh ihnen aus dem Weg.",
+      "bild": 6300
+     },
+     {
+      "id": "toeten",
+      "t": 7500,
+      "ansage": "Alle auf die Schatten",
+      "text": "Brems sie mit Verkrüppelung oder Kühle.",
+      "befehl": "Töte sie mit Flächenschaden.",
+      "bild": 11900
+     }
+    ]
+   }
+  },
+  {
+   "id": "kugeln",
+   "name": "Große Kugeln fangen",
+   "karten": [
+    "Ins.A",
+    "kleine_kugeln"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": {
+      "variante": "fangen"
+     },
+     "heiler": {
+      "variante": "fangen"
+     },
+     "faenger": {
+      "variante": "fangen"
+     }
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "spaet"
+    ]
+   },
+   "szene": {
+    "dauer": 12000,
+    "zeitachse": {
+     "start": 112600
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Cerus",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "cerus"
+       }
+      ]
+     },
+     {
+      "id": "kugel_1",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "rot",
+      "legende": "Große Kugel",
+      "quelle": "L3",
+      "beispiel": true,
+      "bis": 7900,
+      "nur_in": [
+       "fangen"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kugel_rand_1"
+       },
+       {
+        "t": 7800,
+        "ort": "kugel_1"
+       }
+      ]
+     },
+     {
+      "id": "kugel_2",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "rot",
+      "legende": "Große Kugel",
+      "quelle": "L3",
+      "beispiel": true,
+      "bis": 9400,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kugel_rand_2"
+       },
+       {
+        "t": 9300,
+        "ort": "kugel_2"
+       }
+      ]
+     },
+     {
+      "id": "kugel_3",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "rot",
+      "legende": "Große Kugel",
+      "quelle": "L3",
+      "beispiel": true,
+      "bis": 9500,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kugel_rand_3"
+       },
+       {
+        "t": 9400,
+        "ort": "kugel_3"
+       }
+      ]
+     },
+     {
+      "id": "kugel_durch",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "rot",
+      "legende": "Große Kugel",
+      "quelle": "L3",
+      "beispiel": true,
+      "bis": 9900,
+      "nur_in": [
+       "durch"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kugel_rand_1"
+       },
+       {
+        "t": 7800,
+        "ort": "kugel_1"
+       },
+       {
+        "t": 9300,
+        "ort": "cerus"
+       }
+      ]
+     },
+     {
+      "id": "faenger_2",
+      "art": "spieler",
+      "text": "Fänger",
+      "legende": "Anderer Fänger",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kugel_2"
+       }
+      ]
+     },
+     {
+      "id": "faenger_3",
+      "art": "spieler",
+      "legende": "Anderer Fänger",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kugel_3"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "quelle": "L3",
+      "zeige_weg": true,
+      "nur_in": [
+       "fangen"
+      ],
+      "anzeige": [
+       {
+        "art": "stapel",
+        "von": 7900,
+        "bis": 12000,
+        "wert": 1,
+        "legende": "Insatiable",
+        "beleg": {
+         "quelle": "Q2",
+         "satz": "Jede gefangene große Kugel gibt einen Stack Insatiable."
+        }
+       }
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kugel_du_start"
+       },
+       {
+        "t": 3000,
+        "ort": "kugel_du_start"
+       },
+       {
+        "t": 4500,
+        "ort": "kugel_1"
+       }
+      ]
+     },
+     {
+      "id": "du_steht",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q2",
+      "nur_in": [
+       "durch"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kugel_verfehlt"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "kleine",
+      "art": "geschosse",
+      "von": 0,
+      "mechanik": "kleine_kugeln",
+      "an": "boss",
+      "bis": 9900,
+      "beispiel": true
+     },
+     {
+      "id": "platz",
+      "art": "ziel",
+      "ort": "kugel_1",
+      "von": 0,
+      "bis": 7800,
+      "beispiel": true,
+      "nur_in": [
+       "fangen"
+      ]
+     },
+     {
+      "id": "staerker",
+      "art": "marke",
+      "symbol": "gestaerkt",
+      "legende": "Cerus stärker",
+      "an": "boss",
+      "von": 9400,
+      "beispiel": true,
+      "nur_in": [
+       "durch"
+      ],
+      "mechanik": "Ins.A"
+     }
+    ],
+    "schritte": [
+     {
+      "id": "sehen",
+      "t": 0,
+      "ansage": "Drei große Kugeln vom Rand",
+      "text": "Dreh die Kamera, sie kommen aus verschiedenen Richtungen.",
+      "befehl": "Such eine große Kugel.",
+      "nur_in": [
+       "fangen"
+      ],
+      "bild": 2500
+     },
+     {
+      "id": "davor",
+      "t": 3200,
+      "ansage": "In die Bahn stellen",
+      "text": "Steh zwischen der Kugel und Cerus.",
+      "befehl": "Stell dich vor die Kugel.",
+      "nur_in": [
+       "fangen"
+      ],
+      "bild": 6000
+     },
+     {
+      "id": "gefangen",
+      "t": 7800,
+      "ansage": "Kugel gefangen",
+      "text": "Lass die nächste einem anderen, jede macht dir Schaden.",
+      "befehl": "Fang höchstens zwei Kugeln.",
+      "nur_in": [
+       "fangen"
+      ],
+      "bild": 8800
+     },
+     {
+      "id": "vorbei",
+      "t": 0,
+      "ansage": "Niemand steht in der Bahn",
+      "text": "Warte nicht darauf, dass es ein anderer macht.",
+      "befehl": "Stell dich vor die Kugel.",
+      "nur_in": [
+       "durch"
+      ],
+      "bild": 6000
+     },
+     {
+      "id": "erreicht",
+      "t": 8000,
+      "ansage": "Die Kugel erreicht Cerus",
+      "text": "Merk dir: Jede große Kugel macht Cerus stärker.",
+      "befehl": "Sprecht die Fänger vorher ab.",
+      "nur_in": [
+       "durch"
+      ],
+      "bild": 9700
+     }
+    ],
+    "varianten": [
+     {
+      "id": "fangen",
+      "art": "richtig",
+      "name": "Kugel gefangen"
+     },
+     {
+      "id": "durch",
+      "art": "falsch",
+      "name": "Kugel kommt durch"
+     }
+    ]
+   }
+  },
+  {
+   "id": "kugeln_cm",
+   "name": "Kugeln zu dritt fangen (CM)",
+   "karten": [
+    "kugeln_cm"
+   ],
+   "modi": [
+    "cm",
+    "lcm"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "faenger": null,
+     "dps": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "spaet"
+    ]
+   },
+   "szene": {
+    "dauer": 11000,
+    "zeitachse": {
+     "start": 50300
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Cerus",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "cerus_cm"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_kugeln"
+       }
+      ]
+     },
+     {
+      "id": "kugel",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "rot",
+      "text": "Große Kugel",
+      "legende": "Große Kugel",
+      "quelle": "L3",
+      "beispiel": true,
+      "bis": 8600,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "cmk_rand"
+       },
+       {
+        "t": 7500,
+        "ort": "cmk_1"
+       },
+       {
+        "t": 8100,
+        "ort": "cmk_2"
+       },
+       {
+        "t": 8500,
+        "ort": "cmk_3"
+       }
+      ]
+     },
+     {
+      "id": "erster",
+      "art": "spieler",
+      "legende": "Anderer Fänger",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "cmk_a_start"
+       },
+       {
+        "t": 2500,
+        "ort": "cmk_a_start"
+       },
+       {
+        "t": 5000,
+        "ort": "cmk_1"
+       }
+      ]
+     },
+     {
+      "id": "dritter",
+      "art": "spieler",
+      "legende": "Anderer Fänger",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "cmk_c_start"
+       },
+       {
+        "t": 2500,
+        "ort": "cmk_c_start"
+       },
+       {
+        "t": 5000,
+        "ort": "cmk_3"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "quelle": "L3",
+      "zeige_weg": true,
+      "anzeige": [
+       {
+        "art": "stapel",
+        "von": 8100,
+        "bis": 11000,
+        "wert": 1,
+        "legende": "Insatiable",
+        "beleg": {
+         "quelle": "L3",
+         "satz": "Je Kugel bekamen drei Spieler dicht nacheinander einen Stack."
+        }
+       }
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "cmk_du_start"
+       },
+       {
+        "t": 2500,
+        "ort": "cmk_du_start"
+       },
+       {
+        "t": 4500,
+        "ort": "cmk_2"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "platz",
+      "art": "ziel",
+      "ort": "cmk_2",
+      "von": 0,
+      "bis": 4500,
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "teilen",
+      "t": 0,
+      "ansage": "Eine Kugel, drei Fänger",
+      "text": "Sucht euch zusammen eine große Kugel aus.",
+      "befehl": "Lauf mit zwei anderen hin.",
+      "bild": 3500
+     },
+     {
+      "id": "reihe",
+      "t": 5000,
+      "ansage": "Hintereinander in der Bahn",
+      "text": "Steh so, dass die Kugel alle drei berührt.",
+      "befehl": "Bleib in der Reihe stehen.",
+      "bild": 6800
+     },
+     {
+      "id": "fertig",
+      "t": 8600,
+      "ansage": "Kugel aufgelöst",
+      "text": "Wechselt euch ab, die Stacks machen lange Schaden.",
+      "befehl": "Lauf zur nächsten Kugel.",
+      "bild": 10000
+     }
+    ]
+   }
+  },
+  {
+   "id": "slam",
+   "name": "Slam ausweichen",
+   "karten": [
+    "CryRage.H"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": {
+      "variante": "rolle"
+     },
+     "heiler": {
+      "variante": "rolle"
+     },
+     "faenger": {
+      "variante": "rolle"
+     }
+    },
+    "schritte": [
+     "mitte",
+     "spaet"
+    ]
+   },
+   "szene": {
+    "dauer": 8500,
+    "zeitachse": {
+     "start": 208900
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Cerus",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "cerus"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "slam_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q3",
+      "nur_in": [
+       "rolle"
+      ],
+      "anzeige": [
+       {
+        "art": "ausweichen",
+        "von": 5100,
+        "bis": 6300,
+        "legende": "Ausweichen"
+       }
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "slam_du"
+       }
+      ]
+     },
+     {
+      "id": "du_steht",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q3",
+      "nur_in": [
+       "steht"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "slam_du"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "slam",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "CryRage.H",
+      "an": "boss"
+     },
+     {
+      "id": "sicher",
+      "art": "marke",
+      "symbol": "geschuetzt",
+      "legende": "Geschützt",
+      "an": "du",
+      "von": 5600,
+      "beispiel": true,
+      "nur_in": [
+       "rolle"
+      ],
+      "mechanik": "CryRage.H"
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "an": "du_steht",
+      "von": 5500,
+      "beispiel": true,
+      "nur_in": [
+       "steht"
+      ],
+      "mechanik": "CryRage.H"
+     }
+    ],
+    "schritte": [
+     {
+      "id": "fuellt",
+      "t": 0,
+      "ansage": "Kreis voll: ausweichen",
+      "text": "Bleib stehen, spar die Rolle und schau auf den Rand.",
+      "befehl": "Roll, wenn der Kreis voll ist.",
+      "nur_in": [
+       "rolle"
+      ],
+      "bild": 5300
+     },
+     {
+      "id": "weiter",
+      "t": 5600,
+      "ansage": "Weiter Schaden machen",
+      "text": "Nutz die Zeit, Cerus beginnt seine Reihe von vorn.",
+      "befehl": "Mach weiter Schaden.",
+      "nur_in": [
+       "rolle"
+      ]
+     },
+     {
+      "id": "steht",
+      "t": 0,
+      "ansage": "Keine Rolle übrig",
+      "text": "Halt für diesen Angriff immer eine Rolle bereit.",
+      "befehl": "Spar deine Ausweichrolle.",
+      "nur_in": [
+       "steht"
+      ],
+      "bild": 3500
+     },
+     {
+      "id": "getroffen",
+      "t": 5500,
+      "ansage": "Der Slam trifft dich",
+      "text": "Merk dir: Danach nimmst du noch mehr Schaden.",
+      "befehl": "Lauf sonst rechtzeitig aus dem Kreis.",
+      "nur_in": [
+       "steht"
+      ],
+      "bild": 6200
+     }
+    ],
+    "varianten": [
+     {
+      "id": "rolle",
+      "art": "richtig",
+      "name": "Ausweichrolle"
+     },
+     {
+      "id": "steht",
+      "art": "falsch",
+      "name": "Stehen bleiben"
+     }
+    ]
+   }
+  },
+  {
+   "id": "slam_cm",
+   "name": "Raus aus dem Slam (CM)",
+   "karten": [
+    "Emp.CryRage.H"
+   ],
+   "modi": [
+    "cm",
+    "lcm"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": {
+      "variante": "raus"
+     },
+     "heiler": {
+      "variante": "raus"
+     },
+     "faenger": {
+      "variante": "raus"
+     }
+    },
+    "schritte": [
+     "mitte",
+     "spaet",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 8500,
+    "zeitachse": {
+     "start": 160200
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Cerus",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "cerus_cm"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "slam_cm_vorher"
+       },
+       {
+        "t": 100,
+        "ort": "slam_cm_vorher"
+       },
+       {
+        "t": 4850,
+        "ort": "slam_cm_gruppe"
+       },
+       {
+        "t": 6200,
+        "ort": "slam_cm_gruppe"
+       },
+       {
+        "t": 8400,
+        "ort": "slam_cm_zurueck_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q8",
+      "zeige_weg": true,
+      "nur_in": [
+       "raus"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "slam_cm_du"
+       },
+       {
+        "t": 200,
+        "ort": "slam_cm_du"
+       },
+       {
+        "t": 4900,
+        "ort": "slam_cm_ziel"
+       },
+       {
+        "t": 6200,
+        "ort": "slam_cm_ziel"
+       },
+       {
+        "t": 8400,
+        "ort": "slam_cm_zurueck"
+       }
+      ]
+     },
+     {
+      "id": "du_spaet",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q8",
+      "nur_in": [
+       "spaet"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "slam_cm_du"
+       },
+       {
+        "t": 3200,
+        "ort": "slam_cm_du"
+       },
+       {
+        "t": 5400,
+        "ort": "slam_cm_spaet"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "slam",
+      "art": "kreis",
+      "von": 0,
+      "mechanik": "Emp.CryRage.H",
+      "an": "boss"
+     },
+     {
+      "id": "platz",
+      "art": "ziel",
+      "ort": "slam_cm_ziel",
+      "von": 0,
+      "bis": 4900,
+      "beispiel": true,
+      "nur_in": [
+       "raus"
+      ]
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "an": "du_spaet",
+      "von": 5500,
+      "beispiel": true,
+      "nur_in": [
+       "spaet"
+      ],
+      "mechanik": "Emp.CryRage.H"
+     },
+     {
+      "id": "staerker",
+      "art": "marke",
+      "symbol": "gestaerkt",
+      "legende": "Cerus stärker",
+      "an": "boss",
+      "von": 5500,
+      "beispiel": true,
+      "nur_in": [
+       "spaet"
+      ],
+      "mechanik": "Emp.CryRage.H"
+     }
+    ],
+    "schritte": [
+     {
+      "id": "los",
+      "t": 0,
+      "ansage": "Großer Slam: sofort los",
+      "text": "Nimm ein Portal, wenn die Gruppe eins stellt.",
+      "befehl": "Lauf sofort aus dem Kreis.",
+      "nur_in": [
+       "raus"
+      ],
+      "bild": 2500
+     },
+     {
+      "id": "draussen",
+      "t": 4900,
+      "ansage": "Alle draußen",
+      "text": "Warte außerhalb, dann lauf zurück zu Cerus.",
+      "befehl": "Bleib draußen, bis er trifft.",
+      "nur_in": [
+       "raus"
+      ],
+      "bild": 5450
+     },
+     {
+      "id": "spaet",
+      "t": 0,
+      "ansage": "Du läufst zu spät los",
+      "text": "Warte nicht, der Weg dauert fast fünf Sekunden.",
+      "befehl": "Lauf sofort aus dem Kreis.",
+      "nur_in": [
+       "spaet"
+      ],
+      "bild": 3800
+     },
+     {
+      "id": "getroffen",
+      "t": 5500,
+      "ansage": "Der Slam trifft dich",
+      "text": "Merk dir: Cerus wird je Getroffenem stärker.",
+      "befehl": "Lauf nächstes Mal sofort los.",
+      "nur_in": [
+       "spaet"
+      ],
+      "bild": 6500
+     }
+    ],
+    "varianten": [
+     {
+      "id": "raus",
+      "art": "richtig",
+      "name": "Sofort raus"
+     },
+     {
+      "id": "spaet",
+      "art": "falsch",
+      "name": "Zu spät los"
+     }
+    ]
+   }
+  },
+  {
+   "id": "petrify",
+   "name": "Breakbar bei 80, 50, 10 %",
+   "karten": [
+    "Pet.C",
+    "Pet.F"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": {
+      "variante": "gebrochen"
+     },
+     "heiler": {
+      "variante": "gebrochen"
+     },
+     "faenger": {
+      "variante": "gebrochen"
+     }
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "spaet"
+    ]
+   },
+   "szene": {
+    "dauer": 8500,
+    "zeitachse": {
+     "start": 46000,
+     "raffung": [
+      {
+       "von": 2000,
+       "bis": 4600,
+       "faktor": 2
+      }
+     ]
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Cerus",
+      "nur_in": [
+       "gebrochen"
+      ],
+      "breakbar": {
+       "von": 0,
+       "bis": 3150,
+       "beleg": {
+        "quelle": "L3",
+        "satz": "24 von 25 Breakbars in 8 Logs nach 1,7 bis 6,5 s gebrochen, hier 4,3 s."
+       }
+      },
+      "weg": [
+       {
+        "t": 0,
+        "ort": "cerus"
+       }
+      ]
+     },
+     {
+      "id": "boss_f",
+      "art": "boss",
+      "text": "Cerus",
+      "nur_in": [
+       "voll"
+      ],
+      "breakbar": {
+       "von": 0,
+       "bis": 6500,
+       "ende": 0.4,
+       "beleg": {
+        "quelle": "L3",
+        "satz": "Log 7OoF: Breakbar nicht gebrochen, Einschlag nach 9,1 s."
+       }
+      },
+      "weg": [
+       {
+        "t": 0,
+        "ort": "cerus"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "petrify_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q2",
+      "nur_in": [
+       "gebrochen"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "petrify_du"
+       }
+      ]
+     },
+     {
+      "id": "du_f",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q2",
+      "nur_in": [
+       "voll"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "petrify_du_f"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "gebrochen",
+      "art": "marke",
+      "symbol": "gebrochen",
+      "legende": "Breakbar gebrochen",
+      "an": "boss",
+      "von": 3150,
+      "beispiel": true,
+      "nur_in": [
+       "gebrochen"
+      ],
+      "mechanik": "Pet.C"
+     },
+     {
+      "id": "starr",
+      "art": "marke",
+      "symbol": "betaeubt",
+      "legende": "Betäubt",
+      "an": "du_f",
+      "von": 6500,
+      "beispiel": true,
+      "nur_in": [
+       "voll"
+      ],
+      "mechanik": "Pet.F"
+     },
+     {
+      "id": "starr_g",
+      "art": "marke",
+      "symbol": "betaeubt",
+      "legende": "Betäubt",
+      "an": "gruppe",
+      "von": 6500,
+      "beispiel": true,
+      "nur_in": [
+       "voll"
+      ],
+      "mechanik": "Pet.F"
+     },
+     {
+      "id": "heilt",
+      "art": "marke",
+      "symbol": "gestaerkt",
+      "legende": "Cerus heilt sich",
+      "an": "boss_f",
+      "von": 6500,
+      "beispiel": true,
+      "nur_in": [
+       "voll"
+      ],
+      "mechanik": "Pet.F"
+     }
+    ],
+    "schritte": [
+     {
+      "id": "cc",
+      "t": 0,
+      "ansage": "Cerus zeigt eine Breakbar",
+      "text": "Nutz Betäuben, Umwerfen oder Wegstoßen.",
+      "befehl": "Setz sofort CC ein.",
+      "nur_in": [
+       "gebrochen"
+      ],
+      "bild": 1500
+     },
+     {
+      "id": "gebrochen",
+      "t": 3150,
+      "ansage": "Breakbar gebrochen",
+      "text": "Lauf bei 80 und 50 % zum ersten Aspekt.",
+      "befehl": "Schau, was als Nächstes kommt.",
+      "nur_in": [
+       "gebrochen"
+      ],
+      "bild": 5000
+     },
+     {
+      "id": "zu_langsam",
+      "t": 0,
+      "ansage": "Zu wenig CC",
+      "text": "Heb dir für 80, 50 und 10 % CC auf.",
+      "befehl": "Setz sofort CC ein.",
+      "nur_in": [
+       "voll"
+      ],
+      "bild": 4500
+     },
+     {
+      "id": "folge",
+      "t": 6500,
+      "ansage": "Alle betäubt, Cerus heilt",
+      "text": "Merk dir: Im CM und LCM sterben dabei alle.",
+      "befehl": "Heb dir nächstes Mal CC auf.",
+      "nur_in": [
+       "voll"
+      ],
+      "bild": 7500
+     }
+    ],
+    "varianten": [
+     {
+      "id": "gebrochen",
+      "art": "richtig",
+      "name": "Breakbar gebrochen"
+     },
+     {
+      "id": "voll",
+      "art": "falsch",
+      "name": "Zu wenig CC"
+     }
+    ]
+   }
+  },
+  {
+   "id": "split",
+   "name": "Split: welche zwei töten",
+   "karten": [
+    "aspekte"
+   ],
+   "modi": [
+    "normal"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "faenger": null
+    },
+    "schritte": [
+     "split_eins",
+     "split_zwei"
+    ]
+   },
+   "szene": {
+    "dauer": 13000,
+    "zeitachse": {
+     "raffung": [
+      {
+       "von": 1500,
+       "bis": 9500,
+       "faktor": 3
+      }
+     ]
+    },
+    "akteure": [
+     {
+      "id": "cerus_1",
+      "art": "boss",
+      "text": "Cerus",
+      "von": 8867,
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "eins"
+      ],
+      "weg": [
+       {
+        "t": 8867,
+        "ort": "cerus"
+       }
+      ]
+     },
+     {
+      "id": "cerus_2",
+      "art": "boss",
+      "text": "Cerus",
+      "von": 9333,
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "zwei"
+      ],
+      "weg": [
+       {
+        "t": 9333,
+        "ort": "cerus"
+       }
+      ]
+     },
+     {
+      "id": "e_envy",
+      "art": "add",
+      "text": "Envy",
+      "legende": "Großer Aspekt",
+      "silhouette": "geist",
+      "groesse": "gross",
+      "quelle": "L3",
+      "farbe": "rot",
+      "bis": 4933,
+      "nur_in": [
+       "eins"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "aspekt_envy"
+       }
+      ]
+     },
+     {
+      "id": "e_rage",
+      "art": "add",
+      "text": "Rage",
+      "legende": "Großer Aspekt",
+      "silhouette": "geist",
+      "groesse": "gross",
+      "quelle": "L3",
+      "farbe": "rot",
+      "bis": 8867,
+      "nur_in": [
+       "eins"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "aspekt_rage"
+       }
+      ]
+     },
+     {
+      "id": "e_regret",
+      "art": "add",
+      "text": "Regret",
+      "legende": "Großer Aspekt",
+      "silhouette": "geist",
+      "groesse": "gross",
+      "quelle": "L3",
+      "farbe": "rot",
+      "bis": 8867,
+      "nur_in": [
+       "eins"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "aspekt_regret"
+       }
+      ]
+     },
+     {
+      "id": "e_despair",
+      "art": "add",
+      "text": "Despair",
+      "legende": "Kleiner Aspekt",
+      "silhouette": "geist",
+      "groesse": "klein",
+      "quelle": "L3",
+      "bis": 8867,
+      "nur_in": [
+       "eins"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "aspekt_despair"
+       }
+      ]
+     },
+     {
+      "id": "e_malice",
+      "art": "add",
+      "text": "Malice",
+      "legende": "Kleiner Aspekt",
+      "silhouette": "geist",
+      "groesse": "klein",
+      "quelle": "L3",
+      "bis": 8867,
+      "nur_in": [
+       "eins"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "aspekt_malice"
+       }
+      ]
+     },
+     {
+      "id": "e_gluttony",
+      "art": "add",
+      "text": "Gluttony",
+      "legende": "Kleiner Aspekt",
+      "silhouette": "geist",
+      "groesse": "klein",
+      "quelle": "L3",
+      "bis": 8867,
+      "nur_in": [
+       "eins"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "aspekt_gluttony"
+       }
+      ]
+     },
+     {
+      "id": "z_despair",
+      "art": "add",
+      "text": "Despair",
+      "legende": "Großer Aspekt",
+      "silhouette": "geist",
+      "groesse": "gross",
+      "quelle": "L3",
+      "farbe": "rot",
+      "bis": 4767,
+      "nur_in": [
+       "zwei"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "aspekt_despair"
+       }
+      ]
+     },
+     {
+      "id": "z_malice",
+      "art": "add",
+      "text": "Malice",
+      "legende": "Großer Aspekt",
+      "silhouette": "geist",
+      "groesse": "gross",
+      "quelle": "L3",
+      "farbe": "rot",
+      "bis": 9333,
+      "nur_in": [
+       "zwei"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "aspekt_malice"
+       }
+      ]
+     },
+     {
+      "id": "z_gluttony",
+      "art": "add",
+      "text": "Gluttony",
+      "legende": "Großer Aspekt",
+      "silhouette": "geist",
+      "groesse": "gross",
+      "quelle": "L3",
+      "farbe": "rot",
+      "bis": 9333,
+      "nur_in": [
+       "zwei"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "aspekt_gluttony"
+       }
+      ]
+     },
+     {
+      "id": "z_envy",
+      "art": "add",
+      "text": "Envy",
+      "legende": "Kleiner Aspekt",
+      "silhouette": "geist",
+      "groesse": "klein",
+      "quelle": "L3",
+      "bis": 9333,
+      "nur_in": [
+       "zwei"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "aspekt_envy"
+       }
+      ]
+     },
+     {
+      "id": "z_rage",
+      "art": "add",
+      "text": "Rage",
+      "legende": "Kleiner Aspekt",
+      "silhouette": "geist",
+      "groesse": "klein",
+      "quelle": "L3",
+      "bis": 9333,
+      "nur_in": [
+       "zwei"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "aspekt_rage"
+       }
+      ]
+     },
+     {
+      "id": "z_regret",
+      "art": "add",
+      "text": "Regret",
+      "legende": "Kleiner Aspekt",
+      "silhouette": "geist",
+      "groesse": "klein",
+      "quelle": "L3",
+      "bis": 9333,
+      "nur_in": [
+       "zwei"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "aspekt_regret"
+       }
+      ]
+     },
+     {
+      "id": "du_1",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q3",
+      "zeige_weg": true,
+      "nur_in": [
+       "eins"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "split_du"
+       },
+       {
+        "t": 300,
+        "ort": "split_du"
+       },
+       {
+        "t": 2500,
+        "ort": "du_bei_envy"
+       },
+       {
+        "t": 4933,
+        "ort": "du_bei_envy"
+       },
+       {
+        "t": 6700,
+        "ort": "du_bei_rage"
+       },
+       {
+        "t": 9600,
+        "ort": "du_bei_rage"
+       },
+       {
+        "t": 10891,
+        "ort": "du_zurueck_rage"
+       }
+      ]
+     },
+     {
+      "id": "du_2",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q3",
+      "zeige_weg": true,
+      "nur_in": [
+       "zwei"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "split_du"
+       },
+       {
+        "t": 300,
+        "ort": "split_du"
+       },
+       {
+        "t": 2500,
+        "ort": "du_bei_despair"
+       },
+       {
+        "t": 4767,
+        "ort": "du_bei_despair"
+       },
+       {
+        "t": 6400,
+        "ort": "du_bei_malice"
+       },
+       {
+        "t": 9800,
+        "ort": "du_bei_malice"
+       },
+       {
+        "t": 11776,
+        "ort": "du_zurueck_malice"
+       }
+      ]
+     },
+     {
+      "id": "gruppe_1",
+      "art": "gruppe",
+      "quelle": "Q3",
+      "nur_in": [
+       "eins"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_split_start"
+       },
+       {
+        "t": 300,
+        "ort": "gruppe_split_start"
+       },
+       {
+        "t": 2700,
+        "ort": "gruppe_bei_envy"
+       },
+       {
+        "t": 4933,
+        "ort": "gruppe_bei_envy"
+       },
+       {
+        "t": 6900,
+        "ort": "gruppe_bei_rage"
+       },
+       {
+        "t": 9600,
+        "ort": "gruppe_bei_rage"
+       },
+       {
+        "t": 11066,
+        "ort": "gruppe_zurueck_rage"
+       }
+      ]
+     },
+     {
+      "id": "gruppe_2",
+      "art": "gruppe",
+      "quelle": "Q3",
+      "nur_in": [
+       "zwei"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_split_start"
+       },
+       {
+        "t": 300,
+        "ort": "gruppe_split_start"
+       },
+       {
+        "t": 2700,
+        "ort": "gruppe_bei_despair"
+       },
+       {
+        "t": 4767,
+        "ort": "gruppe_bei_despair"
+       },
+       {
+        "t": 6700,
+        "ort": "gruppe_bei_malice"
+       },
+       {
+        "t": 9800,
+        "ort": "gruppe_bei_malice"
+       },
+       {
+        "t": 12381,
+        "ort": "gruppe_zurueck_malice"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "ziel_envy",
+      "art": "ziel",
+      "ort": "du_bei_envy",
+      "von": 0,
+      "bis": 4933,
+      "beispiel": true,
+      "nur_in": [
+       "eins"
+      ]
+     },
+     {
+      "id": "ziel_rage",
+      "art": "ziel",
+      "ort": "du_bei_rage",
+      "von": 4933,
+      "bis": 8867,
+      "beispiel": true,
+      "nur_in": [
+       "eins"
+      ]
+     },
+     {
+      "id": "ziel_despair",
+      "art": "ziel",
+      "ort": "du_bei_despair",
+      "von": 0,
+      "bis": 4767,
+      "beispiel": true,
+      "nur_in": [
+       "zwei"
+      ]
+     },
+     {
+      "id": "ziel_malice",
+      "art": "ziel",
+      "ort": "du_bei_malice",
+      "von": 4767,
+      "bis": 9333,
+      "beispiel": true,
+      "nur_in": [
+       "zwei"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "envy",
+      "t": 0,
+      "ansage": "Zuerst Envy",
+      "text": "Geh nach unten rechts zum großen Envy.",
+      "befehl": "Lauf zu Envy und töte ihn.",
+      "nur_in": [
+       "eins"
+      ],
+      "bild": 3500
+     },
+     {
+      "id": "rage",
+      "t": 4933,
+      "ansage": "Dann Rage",
+      "text": "Geh nach oben rechts, lass Regret in Ruhe.",
+      "befehl": "Lauf zu Rage und töte ihn.",
+      "nur_in": [
+       "eins"
+      ],
+      "bild": 7800
+     },
+     {
+      "id": "zurueck",
+      "t": 8867,
+      "ansage": "Cerus kommt zurück",
+      "text": "Achte auf drei Greens, denn Regret lebt noch.",
+      "befehl": "Lauf zurück in die Mitte.",
+      "nur_in": [
+       "eins"
+      ],
+      "bild": 10500
+     },
+     {
+      "id": "despair",
+      "t": 0,
+      "ansage": "Zuerst Despair",
+      "text": "Geh nach oben links zum großen Despair.",
+      "befehl": "Lauf zu Despair und töte ihn.",
+      "nur_in": [
+       "zwei"
+      ],
+      "bild": 3500
+     },
+     {
+      "id": "malice",
+      "t": 4767,
+      "ansage": "Dann Malice",
+      "text": "Geh nach unten links, lass Gluttony in Ruhe.",
+      "befehl": "Lauf zu Malice und töte ihn.",
+      "nur_in": [
+       "zwei"
+      ],
+      "bild": 7800
+     },
+     {
+      "id": "zurueck_2",
+      "t": 9333,
+      "ansage": "Cerus kommt zurück",
+      "text": "Achte auf fünf große Kugeln, denn Gluttony lebt noch.",
+      "befehl": "Lauf zurück in die Mitte.",
+      "nur_in": [
+       "zwei"
+      ],
+      "bild": 10800
+     }
+    ],
+    "varianten": [
+     {
+      "id": "eins",
+      "art": "wahl",
+      "name": "Split bei 80 %"
+     },
+     {
+      "id": "zwei",
+      "art": "wahl",
+      "name": "Split bei 50 %"
+     }
+    ]
+   }
+  },
+  {
+   "id": "split_cm",
+   "name": "Split im CM: nur einer",
+   "karten": [
+    "aspekte_cm"
+   ],
+   "modi": [
+    "cm",
+    "lcm"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "faenger": null
+    },
+    "schritte": [
+     "split_eins",
+     "split_zwei"
+    ]
+   },
+   "szene": {
+    "dauer": 13000,
+    "zeitachse": {
+     "raffung": [
+      {
+       "von": 1500,
+       "bis": 9000,
+       "faktor": 3
+      }
+     ]
+    },
+    "akteure": [
+     {
+      "id": "cerus_1",
+      "art": "boss",
+      "text": "Cerus",
+      "von": 8100,
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "eins"
+      ],
+      "weg": [
+       {
+        "t": 8100,
+        "ort": "cerus_cm"
+       }
+      ]
+     },
+     {
+      "id": "cerus_2",
+      "art": "boss",
+      "text": "Cerus",
+      "von": 8567,
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "zwei"
+      ],
+      "weg": [
+       {
+        "t": 8567,
+        "ort": "cerus_cm"
+       }
+      ]
+     },
+     {
+      "id": "e_regret",
+      "art": "add",
+      "text": "Regret",
+      "legende": "Großer Aspekt",
+      "silhouette": "geist",
+      "groesse": "gross",
+      "quelle": "L3",
+      "farbe": "rot",
+      "bis": 8100,
+      "nur_in": [
+       "eins"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "aspekt_regret_cm"
+       }
+      ]
+     },
+     {
+      "id": "e_envy",
+      "art": "add",
+      "text": "Envy",
+      "legende": "Großer Aspekt",
+      "silhouette": "geist",
+      "groesse": "gross",
+      "quelle": "L3",
+      "farbe": "rot",
+      "bis": 8100,
+      "nur_in": [
+       "eins"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "aspekt_envy_cm"
+       }
+      ]
+     },
+     {
+      "id": "e_rage",
+      "art": "add",
+      "text": "Rage",
+      "legende": "Großer Aspekt",
+      "silhouette": "geist",
+      "groesse": "gross",
+      "quelle": "L3",
+      "farbe": "rot",
+      "bis": 8100,
+      "nur_in": [
+       "eins"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "aspekt_rage_cm"
+       }
+      ]
+     },
+     {
+      "id": "e_despair",
+      "art": "add",
+      "text": "Despair",
+      "legende": "Kleiner Aspekt",
+      "silhouette": "geist",
+      "groesse": "klein",
+      "quelle": "L3",
+      "bis": 8100,
+      "nur_in": [
+       "eins"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "aspekt_despair_cm"
+       }
+      ]
+     },
+     {
+      "id": "e_malice",
+      "art": "add",
+      "text": "Malice",
+      "legende": "Kleiner Aspekt",
+      "silhouette": "geist",
+      "groesse": "klein",
+      "quelle": "L3",
+      "bis": 8100,
+      "nur_in": [
+       "eins"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "aspekt_malice_cm"
+       }
+      ]
+     },
+     {
+      "id": "e_gluttony",
+      "art": "add",
+      "text": "Gluttony",
+      "legende": "Kleiner Aspekt",
+      "silhouette": "geist",
+      "groesse": "klein",
+      "quelle": "L3",
+      "bis": 8100,
+      "nur_in": [
+       "eins"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "aspekt_gluttony_cm"
+       }
+      ]
+     },
+     {
+      "id": "z_gluttony",
+      "art": "add",
+      "text": "Gluttony",
+      "legende": "Großer Aspekt",
+      "silhouette": "geist",
+      "groesse": "gross",
+      "quelle": "L3",
+      "farbe": "rot",
+      "bis": 8567,
+      "nur_in": [
+       "zwei"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "aspekt_gluttony_cm"
+       }
+      ]
+     },
+     {
+      "id": "z_despair",
+      "art": "add",
+      "text": "Despair",
+      "legende": "Großer Aspekt",
+      "silhouette": "geist",
+      "groesse": "gross",
+      "quelle": "L3",
+      "farbe": "rot",
+      "bis": 8567,
+      "nur_in": [
+       "zwei"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "aspekt_despair_cm"
+       }
+      ]
+     },
+     {
+      "id": "z_malice",
+      "art": "add",
+      "text": "Malice",
+      "legende": "Großer Aspekt",
+      "silhouette": "geist",
+      "groesse": "gross",
+      "quelle": "L3",
+      "farbe": "rot",
+      "bis": 8567,
+      "nur_in": [
+       "zwei"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "aspekt_malice_cm"
+       }
+      ]
+     },
+     {
+      "id": "z_envy",
+      "art": "add",
+      "text": "Envy",
+      "legende": "Kleiner Aspekt",
+      "silhouette": "geist",
+      "groesse": "klein",
+      "quelle": "L3",
+      "bis": 8567,
+      "nur_in": [
+       "zwei"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "aspekt_envy_cm"
+       }
+      ]
+     },
+     {
+      "id": "z_rage",
+      "art": "add",
+      "text": "Rage",
+      "legende": "Kleiner Aspekt",
+      "silhouette": "geist",
+      "groesse": "klein",
+      "quelle": "L3",
+      "bis": 8567,
+      "nur_in": [
+       "zwei"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "aspekt_rage_cm"
+       }
+      ]
+     },
+     {
+      "id": "z_regret",
+      "art": "add",
+      "text": "Regret",
+      "legende": "Kleiner Aspekt",
+      "silhouette": "geist",
+      "groesse": "klein",
+      "quelle": "L3",
+      "bis": 8567,
+      "nur_in": [
+       "zwei"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "aspekt_regret_cm"
+       }
+      ]
+     },
+     {
+      "id": "gruppe_1",
+      "art": "gruppe",
+      "von": 2600,
+      "quelle": "L3",
+      "nur_in": [
+       "eins"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 2600,
+        "ort": "split1_gruppe"
+       },
+       {
+        "t": 9100,
+        "ort": "split1_gruppe"
+       },
+       {
+        "t": 10796,
+        "ort": "split1_zurueck_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "gruppe_2",
+      "art": "gruppe",
+      "von": 2600,
+      "quelle": "L3",
+      "nur_in": [
+       "zwei"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 2600,
+        "ort": "split2_gruppe"
+       },
+       {
+        "t": 9100,
+        "ort": "split2_gruppe"
+       },
+       {
+        "t": 10356,
+        "ort": "split2_zurueck_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "du_1",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q8",
+      "zeige_weg": true,
+      "nur_in": [
+       "eins"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "split_cm_du"
+       },
+       {
+        "t": 300,
+        "ort": "split_cm_du"
+       },
+       {
+        "t": 2600,
+        "ort": "du_bei_regret"
+       },
+       {
+        "t": 9100,
+        "ort": "du_bei_regret"
+       },
+       {
+        "t": 10938,
+        "ort": "du_zurueck_regret"
+       }
+      ]
+     },
+     {
+      "id": "du_2",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q8",
+      "zeige_weg": true,
+      "nur_in": [
+       "zwei"
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "split_cm_du"
+       },
+       {
+        "t": 300,
+        "ort": "split_cm_du"
+       },
+       {
+        "t": 2600,
+        "ort": "du_bei_gluttony"
+       },
+       {
+        "t": 9100,
+        "ort": "du_bei_gluttony"
+       },
+       {
+        "t": 10463,
+        "ort": "du_zurueck_gluttony"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "ziel_1",
+      "art": "ziel",
+      "ort": "du_bei_regret",
+      "von": 0,
+      "bis": 2600,
+      "beispiel": true,
+      "nur_in": [
+       "eins"
+      ]
+     },
+     {
+      "id": "ziel_2",
+      "art": "ziel",
+      "ort": "du_bei_gluttony",
+      "von": 0,
+      "bis": 2600,
+      "beispiel": true,
+      "nur_in": [
+       "zwei"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "regret",
+      "t": 0,
+      "ansage": "80 %: Regret",
+      "text": "Geh zum großen Regret, alle zusammen.",
+      "befehl": "Lauf zu Regret nach rechts.",
+      "nur_in": [
+       "eins"
+      ],
+      "bild": 2300
+     },
+     {
+      "id": "schaden",
+      "t": 2600,
+      "ansage": "Voller Schaden",
+      "text": "Töte nur Regret, dann gibt es nie drei Greens.",
+      "befehl": "Mach sofort vollen Schaden.",
+      "nur_in": [
+       "eins"
+      ],
+      "bild": 5500
+     },
+     {
+      "id": "weiter",
+      "t": 8100,
+      "ansage": "Cerus kommt zurück",
+      "text": "Achte jetzt auf zwei Wände und den großen Slam.",
+      "befehl": "Lauf zurück in die Mitte.",
+      "nur_in": [
+       "eins"
+      ],
+      "bild": 10000
+     },
+     {
+      "id": "gluttony",
+      "t": 0,
+      "ansage": "50 %: Gluttony",
+      "text": "Geh zum großen Gluttony, alle zusammen.",
+      "befehl": "Lauf zu Gluttony nach links.",
+      "nur_in": [
+       "zwei"
+      ],
+      "bild": 2300
+     },
+     {
+      "id": "schaden_2",
+      "t": 2600,
+      "ansage": "Voller Schaden",
+      "text": "Töte nur Gluttony, dann bleiben es drei Kugeln.",
+      "befehl": "Mach sofort vollen Schaden.",
+      "nur_in": [
+       "zwei"
+      ],
+      "bild": 5500
+     },
+     {
+      "id": "weiter_2",
+      "t": 8567,
+      "ansage": "Cerus kommt zurück",
+      "text": "Achte jetzt auch auf große Kreise und drei Schatten.",
+      "befehl": "Lauf zurück in die Mitte.",
+      "nur_in": [
+       "zwei"
+      ],
+      "bild": 10200
+     }
+    ],
+    "varianten": [
+     {
+      "id": "eins",
+      "art": "wahl",
+      "name": "Split bei 80 %"
+     },
+     {
+      "id": "zwei",
+      "art": "wahl",
+      "name": "Split bei 50 %"
+     }
+    ]
+   }
+  },
+  {
+   "id": "split_lcm",
+   "name": "LCM: Kugeln durchlassen",
+   "karten": [
+    "split_lcm"
+   ],
+   "modi": [
+    "lcm"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "faenger": null
+    },
+    "schritte": [
+     "split_zwei"
+    ]
+   },
+   "szene": {
+    "dauer": 9500,
+    "zeitachse": {
+     "start": 274700
+    },
+    "akteure": [
+     {
+      "id": "gluttony",
+      "art": "add",
+      "text": "Gluttony",
+      "legende": "Großer Aspekt",
+      "silhouette": "geist",
+      "groesse": "gross",
+      "quelle": "L3",
+      "farbe": "rot",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "aspekt_gluttony_lcm"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "split2_gruppe_lcm"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q8",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "lcm_du"
+       }
+      ]
+     },
+     {
+      "id": "kugel_1",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "rot",
+      "legende": "Große Kugel",
+      "beispiel": true,
+      "quelle": "Q8",
+      "bis": 6300,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "lcm_rand_1"
+       },
+       {
+        "t": 6200,
+        "ort": "lcm_nah_1"
+       }
+      ]
+     },
+     {
+      "id": "kugel_2",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "rot",
+      "legende": "Große Kugel",
+      "beispiel": true,
+      "quelle": "Q8",
+      "bis": 6600,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "lcm_rand_2"
+       },
+       {
+        "t": 6500,
+        "ort": "lcm_nah_2"
+       }
+      ]
+     }
+    ],
+    "flaechen": [],
+    "schritte": [
+     {
+      "id": "sehen",
+      "t": 0,
+      "ansage": "Kugeln fliegen zu Gluttony",
+      "text": "Lauf den Kugeln hier nicht entgegen.",
+      "befehl": "Bleib bei Gluttony.",
+      "bild": 3500
+     },
+     {
+      "id": "lassen",
+      "t": 4500,
+      "ansage": "Lass sie durch",
+      "text": "Töte Gluttony, dann sind seine Stacks verloren.",
+      "befehl": "Mach weiter vollen Schaden.",
+      "bild": 6000
+     }
+    ]
+   }
+  },
+  {
+   "id": "einzeln",
+   "name": "Einzelne Aspekte (CM)",
+   "karten": [
+    "aspekte_einzeln"
+   ],
+   "modi": [
+    "cm",
+    "lcm"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "faenger": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "spaet",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 18000,
+    "zeitachse": {
+     "start": 111800,
+     "spruenge": [
+      {
+       "bei": 3000,
+       "ms": 17000
+      },
+      {
+       "bei": 6000,
+       "ms": 17000
+      },
+      {
+       "bei": 9000,
+       "ms": 17000
+      },
+      {
+       "bei": 12000,
+       "ms": 17000
+      },
+      {
+       "bei": 15000,
+       "ms": 17000
+      }
+     ]
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Cerus",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "cerus_cm"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "quelle": "L2",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "einzeln_gruppe"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q8",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "einzeln_du"
+       }
+      ]
+     },
+     {
+      "id": "a_rage",
+      "art": "add",
+      "von": 0,
+      "bis": 3000,
+      "text": "Rage",
+      "legende": "Aspekt",
+      "silhouette": "geist",
+      "groesse": "gross",
+      "farbe": "rot",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "aspekt_rage_cm"
+       }
+      ]
+     },
+     {
+      "id": "a_gluttony",
+      "art": "add",
+      "von": 3000,
+      "bis": 6000,
+      "text": "Gluttony",
+      "legende": "Aspekt",
+      "silhouette": "geist",
+      "groesse": "gross",
+      "farbe": "rot",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 3000,
+        "ort": "aspekt_gluttony_cm"
+       }
+      ]
+     },
+     {
+      "id": "a_malice",
+      "art": "add",
+      "von": 6000,
+      "bis": 9000,
+      "text": "Malice",
+      "legende": "Aspekt",
+      "silhouette": "geist",
+      "groesse": "gross",
+      "farbe": "rot",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 6000,
+        "ort": "aspekt_malice_cm"
+       }
+      ]
+     },
+     {
+      "id": "a_despair",
+      "art": "add",
+      "von": 9000,
+      "bis": 12000,
+      "text": "Despair",
+      "legende": "Aspekt",
+      "silhouette": "geist",
+      "groesse": "gross",
+      "farbe": "rot",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 9000,
+        "ort": "aspekt_despair_cm"
+       }
+      ]
+     },
+     {
+      "id": "a_envy",
+      "art": "add",
+      "von": 12000,
+      "bis": 15000,
+      "text": "Envy",
+      "legende": "Aspekt",
+      "silhouette": "geist",
+      "groesse": "gross",
+      "farbe": "rot",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 12000,
+        "ort": "aspekt_envy_cm"
+       }
+      ]
+     },
+     {
+      "id": "a_regret",
+      "art": "add",
+      "von": 15000,
+      "text": "Regret",
+      "legende": "Aspekt",
+      "silhouette": "geist",
+      "groesse": "gross",
+      "farbe": "rot",
+      "quelle": "L3",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 15000,
+        "ort": "aspekt_regret_cm"
+       }
+      ]
+     }
+    ],
+    "flaechen": [],
+    "schritte": [
+     {
+      "id": "rage",
+      "t": 0,
+      "ansage": "Rage erscheint",
+      "text": "Achte auf den Platz: Der Slam geht von Rage aus.",
+      "befehl": "Lauf aus seinem Kreis.",
+      "bild": 1500
+     },
+     {
+      "id": "gluttony",
+      "t": 3000,
+      "ansage": "Gluttony erscheint",
+      "text": "Lauf nach links, die Kugeln fliegen zu Gluttony.",
+      "befehl": "Fang seine Kugeln.",
+      "bild": 4500
+     },
+     {
+      "id": "malice",
+      "t": 6000,
+      "ansage": "Malice erscheint",
+      "text": "Zieh den Strang nach außen, der Schatten läuft zu Cerus.",
+      "befehl": "Lauf mit dem Strang weit weg.",
+      "bild": 7500
+     },
+     {
+      "id": "despair",
+      "t": 9000,
+      "ansage": "Despair erscheint",
+      "text": "Leg die Pfütze weit weg von Cerus ab.",
+      "befehl": "Trag deinen Kreis nach außen.",
+      "bild": 10500
+     },
+     {
+      "id": "envy",
+      "t": 12000,
+      "ansage": "Envy erscheint",
+      "text": "Schau nach unten rechts, dort dreht sich seine Wand.",
+      "befehl": "Lauf aus seiner Wand.",
+      "bild": 13500
+     },
+     {
+      "id": "regret",
+      "t": 15000,
+      "ansage": "Regret erscheint",
+      "text": "Stell dich mit allen zusammen in den Green.",
+      "befehl": "Lauf in den Green.",
+      "bild": 16500
+     }
+    ]
+   }
+  },
+  {
+   "id": "smash",
+   "name": "Ende: Enraged Smash",
+   "karten": [
+    "EnrSmash.H"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 10500,
+    "zeitachse": {
+     "start": 241700
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Cerus",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "cerus"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "quelle": "L1",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_4"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "quelle": "Q2",
+      "anzeige": [
+       {
+        "art": "ausweichen",
+        "von": 3700,
+        "bis": 4500,
+        "legende": "Ausweichen"
+       }
+      ],
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "smash_du"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "schlag_1",
+      "art": "kreis",
+      "von": 750,
+      "mechanik": "EnrSmash.H",
+      "an": "boss",
+      "bis_wand": true
+     },
+     {
+      "id": "schlag_2",
+      "art": "kreis",
+      "von": 3950,
+      "mechanik": "EnrSmash.H",
+      "an": "boss",
+      "bis_wand": true
+     },
+     {
+      "id": "schlag_3",
+      "art": "kreis",
+      "von": 7150,
+      "mechanik": "EnrSmash.H",
+      "an": "boss",
+      "bis_wand": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "schlag",
+      "t": 0,
+      "ansage": "Schlag auf die ganze Fläche",
+      "text": "Bleib zusammen, die Heiler halten euch oben.",
+      "befehl": "Mach vollen Schaden.",
+      "bild": 950
+     },
+     {
+      "id": "rolle",
+      "t": 3200,
+      "ansage": "Alle 3,2 Sekunden",
+      "text": "Nutz jede Rolle, wenn du wenig Leben hast.",
+      "befehl": "Weich aus oder block.",
+      "bild": 4100
+     },
+     {
+      "id": "durch",
+      "t": 6400,
+      "ansage": "Bis Cerus fällt",
+      "text": "Setz jetzt deine stärksten Fähigkeiten ein.",
+      "befehl": "Heb alles für diesen Moment auf.",
+      "bild": 7350
+     }
+    ]
+   }
+  }
+ ],
+ "ohne_szene": []
+}

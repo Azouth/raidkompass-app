@@ -1,0 +1,120 @@
+# Eingang des Raidkompass-Servers.
+# DOMAIN kommt aus der .env des Servers; ohne Schema holt Caddy das HTTPS-Zertifikat selbst und
+# leitet HTTP auf HTTPS um. Lokal (Probe ohne Docker): DOMAIN=http://127.0.0.1:8443, UPSTREAM=127.0.0.1:8080.
+{
+	# Keine Verwaltungsschnittstelle: Aenderungen kommen nur ueber ein neues Image.
+	admin off
+	# Kein Zugriffsprotokoll (keine `log`-Angabe im Block unten). Fehlerzeilen (z. B. 502 in
+	# http.log.error) nennen sonst Adresse und Kopfzeilen des Aufrufers: beides faellt hier weg
+	# (Datenschutzhinweis: IP-Adressen werden nicht gespeichert). Aus der Adresse der Anfrage fallen
+	# die Einmal-Geheimnisse der Anmeldung (`code` und `state` in /auth/* und /gilde/discord)
+	# und der Zustimmungslink einer Gilde (`link` in /gilde/zustimmen).
+	# Wegen der Ersatzseiten (handle_errors unten) stehen Fehler wie 502 nur noch auf Stufe DEBUG, also
+	# gar nicht im Protokoll; die Tests schalten DEBUG ein und pruefen den Filter weiter.
+	log default {
+		output stderr
+		format filter {
+			request>remote_ip delete
+			request>remote_port delete
+			request>client_ip delete
+			request>headers delete
+			request>uri query {
+				delete code
+				delete state
+				delete link
+			}
+		}
+	}
+	servers {
+		protocols h1 h2
+		# Gegen langsame Verbindungen (Slowloris), die sonst Plaetze des Servers festhalten.
+		timeouts {
+			read_header 10s
+			read_body 10s
+			idle 60s
+		}
+	}
+}
+
+(sicherheitskoepfe) {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+		X-Frame-Options "DENY"
+		-Server
+	}
+}
+
+# Ersatzseite aus dem Caddy-Image (Dockerfile.caddy), ohne die App: {args[0]} Datei, {args[1]} Status.
+# Lokal (Probe ohne Docker): FEHLERSEITEN=<repo>/server/fehlerseiten.
+(ersatzseite) {
+	header {
+		Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+		Cache-Control "no-store"
+	}
+	root * "{$FEHLERSEITEN:/srv/fehlerseiten}"
+	# "?" am Ende wirft die Abfrage weg: sonst stuenden Anmelde-Code und Link im DEBUG-Protokoll.
+	rewrite * /{args[0]}?
+	file_server {
+		status {args[1]}
+	}
+}
+
+{$DOMAIN} {
+	import sicherheitskoepfe
+	request_body {
+		max_size 64KB
+	}
+
+	# Nur diese Pfade erreichen den Server; das Testformular und der Lebenszeichen-Pfad nie.
+	# /discord/interaktion: Klicks auf die Discord-Knoepfe (signiert, prueft der Server).
+	# /datenschutz /nutzung /download: oeffentliche Seiten;
+	# /vereinbarung: Gilden-Vereinbarung (Art. 26 Abs. 2 DSGVO).
+	# /gilde/*: Gilde anmelden (Antrag, Zustimmung, Rueckweg von Discord).
+	@app path /v1/* /auth/login /auth/bestaetigen /auth/discord/callback /discord/interaktion /datenschutz /nutzung /vereinbarung /download /gilde/*
+	handle @app {
+		# Antworten der App komprimiert (Plaene und Abend-Stand sind JSON bis rund 500 KB). Caddy
+		# waehlt nach Accept-Encoding, laesst kleine Antworten (unter 512 Bytes) und fremde Typen
+		# unberuehrt; ein WebSocket (/v1/live) wird nicht komprimiert.
+		encode zstd gzip
+		reverse_proxy {$UPSTREAM:app:8080} {
+			# Beim Neustart der App (Aufspielen, etwa 5 bis 15 s) haelt Caddy die Anfrage fest und
+			# versucht es weiter, statt sofort 502 zu melden. Wiederholt wird nur, was die App nie
+			# erreicht hat: Kam keine Verbindung zustande, darf jede Anfrage neu (auch POST). Riss die
+			# Verbindung nach dem Senden ab, wiederholt `false` nichts, auch kein GET (Voreinstellung):
+			# sonst liefe ein Discord-Rueckweg (Einmal-Code) doppelt, und eine Anfrage, die die App zum
+			# Absturz bringt, kaeme 30 s lang wieder. Ein WebSocket (/v1/live) wird nach dem Aufbau nie
+			# wiederholt.
+			lb_try_duration {$PROXY_WARTEN:30s}
+			lb_try_interval 250ms
+			lb_retry_match expression false
+			# Erst die ganze Anfrage lesen (hoechstens 64 KB, siehe request_body): nur dann merkt Caddy,
+			# wenn der Aufrufer aufgibt (die App nach 5 s), und hoert auf. Sonst kaeme der POST nach dem
+			# Neustart doch noch an, und die App oder der Nutzer haetten ihn schon erneut geschickt.
+			request_buffers 64KB
+		}
+	}
+
+	# Velopack-Feed, statisch und nur lesend eingebunden.
+	handle_path /updates/* {
+		root * /srv/updates
+		file_server
+	}
+
+	# Alles andere beantwortet Caddy selbst, mit einer Seite statt leerer 404.
+	handle {
+		import ersatzseite 404.html 404
+	}
+
+	# App nicht erreichbar (auch nach der Wartezeit): Browser-Seiten bekommen eine Ersatzseite,
+	# die sich nach 20 s selbst neu laedt. /v1/* und /discord/interaktion bleiben ohne Inhalt,
+	# die App und Discord werten nur den Status aus.
+	handle_errors 502 503 504 {
+		@seite path /gilde/* /auth/* /datenschutz /nutzung /vereinbarung /download
+		handle @seite {
+			import sicherheitskoepfe
+			import ersatzseite nicht-erreichbar.html {err.status_code}
+		}
+	}
+}

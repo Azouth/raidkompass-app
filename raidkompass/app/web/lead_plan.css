@@ -1,0 +1,20 @@
+/* Lead-Plan im Boss-Guide (teile/lead_plan.js): Kopf beim Mitglied, Statuszeile unter der Karte, Marker des Leads
+   und Platz der Notizen. Notizen und Marker-Feld stehen in mitschauen.css. */
+
+.lp-leiste { display: flex; flex-direction: column; gap: 8px; margin: 0 0 10px; font-size: 15px; }
+.lp-kopf { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lp-kopf .knopf { padding: 6px 14px; font-size: 15px; }
+.lp-status { margin: 0; color: var(--text-gedaempft); font-size: 15px; }
+.lp-status:empty { display: none; }
+.lp-knoepfe { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+/* Marker des Leads: Ring in der Akzentfarbe, damit sie sich von den Markern des Guides abheben. */
+.teil-plan .marker-grund { stroke: var(--akzent-hell); stroke-width: 0.6; }
+.teil-plan.lp-gewaehlt .marker-grund { stroke: var(--gelb); stroke-width: 0.9; }
+.arena-svg.lp-bearbeiten { cursor: crosshair; }
+.arena-svg .teil-plan[data-plan-id] { cursor: pointer; }
+
+/* Platz einer Notiz im Plan eines Abends: ohne eigenen Kasten, leer unsichtbar. */
+.lp-platz { display: contents; }
+
+.lp-ohne-platz li .knopf { margin-top: 6px; padding: 6px 14px; font-size: 15px; }

@@ -1,0 +1,70 @@
+{
+  "_zweck": "Qual-Widerstand-Planer. Gelesen von raidkompass/qualwiderstand.py. Quelle: GW2-Wiki, Stand 2026-12-14. Preise in Kupfer (100 Kupfer = 1 Silber, 10000 Kupfer = 1 Gold); Live-Preise aus /v2/commerce/prices ersetzen die Richtwerte.",
+  "_formel": "Bedarf je Fraktalstufe s: 0 unter ab_stufe, sonst aufrunden((faktor * s - abzug) / teiler). Stimmt mit der Wiki-Tabelle; im Spiel kann die Anzeige um 1 abweichen. Der Bedarf der hoechststufe (150) gilt auch fuer Challenge Modes.",
+  "formel": {"ab_stufe": 20, "faktor": 2.136, "abzug": 34, "teiler": 1.2, "hoechststufe": 100},
+  "_ziel": "Standard: eigene Fraktalstufe + standard_plus. Ohne bekannte Fraktalstufe: Stufe, fuer die der Qual-Widerstand reicht, + standard_plus. konto_boni_hinweis_ab: ab dieser Fraktalstufe den Hinweis zeigen, dass Konto-Boni nicht eingerechnet sind.",
+  "ziel": {"standard_plus": 5, "min": 1, "max": 100, "konto_boni_hinweis_ab": 100},
+  "_infusionen": "Qual-Infusionen +1 bis +24 haben die Item-IDs erste_id bis letzte_id (Stufe = ID - erste_id + 1). Im Bestand zaehlen nur diese; angelegte Infusionen zaehlen mit ihrem Attribut AgonyResistance (auch Stat-Infusionen, Abschnitt 1.3).",
+  "infusionen": {"erste_id": 49424, "letzte_id": 49447, "attribut": "AgonyResistance", "platz_flag": "Infusion"},
+  "_plaetze": "Nur angelegte Teile zaehlen, vom Waffensatz nur der erste (A); der zweite (B) kommt als Zusatzzeile mit denselben Stufen. Unterwasser-Teile rechnen wir nicht ein. leer_bringt: so viele Infusionsplaetze bringt ein aufgestiegenes Teil auf einem leeren Platz oder statt eines Teils unter Aufgestiegen mindestens (Ruestung, Ruecken, Schmuck und Waffe haben mindestens einen; Ringe und Zweihandwaffen koennen mehr).",
+  "plaetze": {
+    "zaehlen": ["Helm", "Shoulders", "Coat", "Gloves", "Leggings", "Boots", "WeaponA1", "WeaponA2", "Backpack", "Accessory1", "Accessory2", "Ring1", "Ring2"],
+    "waffen_b": ["WeaponB1", "WeaponB2"],
+    "unterwasser": ["HelmAquatic", "WeaponAquaticA", "WeaponAquaticB"],
+    "leer_bringt": 1
+  },
+  "_empfehlung": "Der Hauptweg setzt nur Infusionen ab stufe ein, so viele wie fuer das Ziel noetig; eigene ab stufe zaehlen, niedrigere nicht. So muss spaeter nichts getauscht werden. Reicht stufe in allen Plaetzen nicht, kommen hoehere Stufen nach preise.teuer_ab und preise.nie_ab dazu. Die billigste Mischung aller Stufen steht klein darunter, wenn sie billiger ist. Niedrigere eigene Infusionen: zwei gleiche ergeben am Konstrukteur eine Stufe hoeher (Weg herstellen.weg).",
+  "empfehlung": {"stufe": 9},
+  "_preise": "Regeln 6.6: ab teuer_ab als teuer markieren, ab nie_ab nur aus eigenem Bestand, nie kaufen. Live nur Stufen mit mindestens min_angebote Verkaufsangeboten. richtwerte_kupfer: Sofortkauf am 2026-12-14 (Abschnitt 2), gilt, wenn ArenaNet keine Preise liefert.",
+  "preise": {
+    "teuer_ab": 10,
+    "nie_ab": 13,
+    "min_angebote": 20,
+    "richtwert_stand": "2026-12-14",
+    "richtwerte_kupfer": {"1": 19, "2": 260, "3": 628, "4": 1847, "5": 3598, "6": 4752, "7": 12473, "8": 25891, "9": 48797, "10": 104898, "11": 200598, "12": 428849}
+  },
+  "_kaufen": "Weg (id in wege.json) fuer den Schritt 'Infusionen kaufen und einsetzen'. Alle Weg-IDs des Planers stehen in dieser Datei (kaufen, herstellen, aktionen, entfernen); werkzeuge/wege_pruefen.py prueft, dass es sie in wege.json gibt.",
+  "kaufen": {"weg": "infusion_kaufen"},
+  "_herstellen": "Weg neben dem Kaufen: 2 Infusionen eine Stufe tiefer + 1 Thermokatalytisches Reagens beim Konstrukteur, Rezept ab Handwerksstufe 100. Reagens (Item 46747) beim Handwerksmeister-Haendler 1 Silber 50 Kupfer (14 Silber 96 Kupfer je 10). Ob die App Handwerk nutzen kann, weiss sie nicht; sie rechnet darum mit Kaufpreisen und zeigt Herstellen daneben.",
+  "herstellen": {"ab_stufe": 2, "reagens_kupfer": 150, "weg": "infusion_herstellen"},
+  "_aktionen": "Mehr Infusionsplaetze. zutaten: kupfer und relikte je Stueck beim Haendler; handel true = Live-Preis aus dem Handelsposten, wenn vorhanden; Zutaten im Bestand (Bank, Material, Inventar) kosten nichts. voraussetzungen: Schluessel aus meisterschaft.stufen. ruecken_infundieren ist standardmaessig aus (rund 50 Gold, lohnt sich als Standard nicht). Gabe des Aufstiegs bei KAUF-4373 fuer 500 Relikte und 25 Silber 20 Kupfer.",
+  "aktionen": {
+    "ring_einstimmen": {
+      "an": true,
+      "teil": "Ring",
+      "zutaten": [
+        {"id": 73381, "anzahl": 1, "kupfer": 2400, "relikte": 0},
+        {"id": 49424, "anzahl": 1, "kupfer": 19, "relikte": 0, "handel": true},
+        {"id": 20796, "anzahl": 1, "kupfer": 0, "relikte": 0}
+      ],
+      "voraussetzungen": ["qual_kanalisierer"],
+      "weg": "ring_einstimmen"
+    },
+    "ring_infundieren": {
+      "an": true,
+      "teil": "Ring",
+      "zutaten": [
+        {"id": 38014, "anzahl": 5, "kupfer": 3200, "relikte": 30},
+        {"id": 38023, "anzahl": 3, "kupfer": 9600, "relikte": 100},
+        {"id": 38024, "anzahl": 1, "kupfer": 28800, "relikte": 300}
+      ],
+      "voraussetzungen": ["rat_befolgen"],
+      "weg": "ring_infundieren"
+    },
+    "ruecken_infundieren": {
+      "an": false,
+      "teil": "Back",
+      "zutaten": [
+        {"id": 19721, "anzahl": 250, "kupfer": 1999, "relikte": 0, "handel": true},
+        {"id": 37070, "anzahl": 1, "kupfer": 2520, "relikte": 500},
+        {"id": 38023, "anzahl": 1, "kupfer": 9600, "relikte": 100}
+      ],
+      "voraussetzungen": ["rat_befolgen"],
+      "weg": "ruecken_infundieren"
+    }
+  },
+  "_entfernen": "Infusionsextraktionsgeraet (76409) bei INFUZ-5959, ein Geraet je Teil, holt alle Infusionen heraus. Lohnt sich nur, wenn der Plan die Infusionen danach wieder einsetzt und das billiger ist als neue; die App rechnet je Teil beides durch. Sonst gehen sie beim Verschmieden verloren und die App sagt das am Schritt. Die Voraussetzung (Rat befolgen) steht an den Schmiede-Aktionen, denn entfernt wird nur vor dem Verschmieden.",
+  "entfernen": {"kupfer": 2400, "weg": "infusionen_entfernen"},
+  "_meisterschaft": "Linie Fraktal-Einstimmung (id 5, /v2/masteries). account/masteries.level ist laut Wiki der 0-basierte Index der hoechsten gelernten Stufe: 0 = Rat befolgen, 1 = Qual-Kanalisierer. Fehlt die Linie in der Antwort, ist nichts davon gelernt.",
+  "meisterschaft": {"id": 5, "stufen": {"rat_befolgen": 0, "qual_kanalisierer": 1}}
+}

@@ -1,0 +1,6458 @@
+{
+ "stand": 1,
+ "slug": "freezie",
+ "trigger_ids": [
+  21333
+ ],
+ "nr": 1,
+ "sicherheit": "entwurf",
+ "einleitung": "Ein riesiger Schneemann am Wintertag. Erst bringt ihr ihn auf 0 %, dann heilt ihr sein Herz mit Schneebällen.",
+ "pruefung": {
+  "mess": {
+   "datum": "2026-12-22",
+   "beleg": "eigene Auswertung"
+  },
+  "sicht": {
+   "datum": "2026-12-22",
+   "beleg": "eigene Auswertung"
+  },
+  "fakten": {
+   "datum": "2026-12-20",
+   "beleg": "eigene Auswertung"
+  }
+ },
+ "spielbuild": {
+  "build": 211934,
+  "datum": "2026-12-19",
+  "quelle": "L1",
+  "hinweis": "Ein Log von 2026 und drei vom Wintertag 2025. Gleiche Gegnerplätze und gleiche Muster in allen vier."
+ },
+ "quellen": {
+  "Q1": {
+   "titel": "Guild Wars 2 Wiki: Secret Lair of the Snowmen, Freezie",
+   "url": "https://wiki.guildwars2.com/wiki/Secret_Lair_of_the_Snowmen",
+   "abruf": "2026-12-20"
+  },
+  "Q2": {
+   "titel": "Elite Insights: Freezie.cs (Radien, Zeiten)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidEncounters/Festival/Bosses/Freezie.cs",
+   "abruf": "2026-12-20"
+  },
+  "Q3": {
+   "titel": "Wingman: Kampfzeiten Freezie (Ära 26-11)",
+   "url": "https://gw2wingman.nevermindcreations.de/",
+   "abruf": "2026-12-20"
+  },
+  "L1": {
+   "titel": "Messung Freezie Normal: 3 öffentliche Logs (Median)",
+   "log": "guide-messung/freezie.json",
+   "modus": "normal",
+   "abruf": "2026-12-22"
+  },
+  "L2": {
+   "titel": "Messung Szenen: 4 öffentliche Logs mit Replay",
+   "log": "guide-messung/freezie-szenen.json",
+   "modus": "normal",
+   "abruf": "2026-12-22"
+  }
+ },
+ "begriffe": [
+  {
+   "wort": "Herz-Phase",
+   "erklaerung": "Freezie ist bei 0 % und unverwundbar. Ihr heilt sein Herz, während er sich selbst wieder hochheilt."
+  },
+  {
+   "wort": "Frozen Heart",
+   "erklaerung": "Freezies gefrorenes Herz (im deutschen Spiel: Frosties gefrorenes Herz). Ist es auf 100 %, habt ihr gewonnen."
+  },
+  {
+   "wort": "Schneeball-Haufen",
+   "erklaerung": "Weißer Haufen am Boden. Aufheben, dann hast du drei Schneebälle zum Werfen."
+  },
+  {
+   "wort": "Sonderaktion",
+   "erklaerung": "Eine eigene Taste (Special Action Key). Damit wirfst du Schneebälle, leg sie dir vorher bequem."
+  },
+  {
+   "wort": "Ice Stormer",
+   "erklaerung": "Kleiner Gegner (im deutschen Spiel: Eis-Stürmer). Er läuft zu Freezie und heilt ihn dort."
+  },
+  {
+   "wort": "Ice Spiker",
+   "erklaerung": "Fernkämpfer am Rand (im deutschen Spiel: Eis-Saboteur). Seine Geschosse heilen Freezie."
+  },
+  {
+   "wort": "Icy Protector",
+   "erklaerung": "Beschützer (im deutschen Spiel: Eisiger Beschützer). Solange er lebt, hält Freezie mehr aus."
+  },
+  {
+   "wort": "Riesenschneeball",
+   "erklaerung": "Giant Snowball: Er springt jede Sekunde ein Stück auf einen Spieler zu und trifft alle um den Aufschlag."
+  },
+  {
+   "wort": "Strahl",
+   "erklaerung": "Aurora Beam (im deutschen Spiel: Aurora-Strahl). Er zielt auf den Spieler, der am weitesten weg steht."
+  },
+  {
+   "wort": "Eislinien",
+   "erklaerung": "Frost Patch (im deutschen Spiel: Frost-Stelle): sechs Linien aus Eis, die sich unter Freezie treffen."
+  },
+  {
+   "wort": "Eisdornen",
+   "erklaerung": "Jutting Ice Spikes: Dornen aus dem Boden. Orange Kreise zeigen sie vorher an."
+  },
+  {
+   "wort": "Schneesturm",
+   "erklaerung": "Blizzard: Der Wind drückt alle nach außen, am Rand liegt ein Ring mit Schaden."
+  },
+  {
+   "wort": "CC",
+   "erklaerung": "Crowd Control: Fähigkeiten wie Betäuben, Wegstoßen oder Umwerfen. Sie leeren die Breakbar."
+  }
+ ],
+ "arena": {
+  "gelaende": {
+   "art": "prozedural",
+   "stil": "eis",
+   "umgebung": "fels"
+  },
+  "rechteck": [
+   -1090,
+   -1090,
+   1090,
+   1090
+  ],
+  "drehung": 0,
+  "r": 1000,
+  "r_quelle": "L2",
+  "legende": "Norden ist oben. Freezie steht immer in der Mitte, die Gegner kommen vom Rand.",
+  "formen": [
+   {
+    "art": "kreis",
+    "mitte": "mitte",
+    "r": 1000,
+    "ebene": "boden",
+    "material": "stein",
+    "rand": "wand",
+    "quelle": "L2"
+   }
+  ],
+  "objekte": [],
+  "orte": {
+   "mitte": {
+    "x": 0,
+    "y": 0,
+    "quelle": "L1",
+    "messung": "normal/alle/boss_start/Freezie"
+   },
+   "gruppe_1": {
+    "x": 57,
+    "y": -114,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Phase 1/gruppe",
+    "beispiel": true
+   },
+   "gruppe_2": {
+    "x": -116,
+    "y": -55,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Phase 2/gruppe",
+    "beispiel": true
+   },
+   "beschuetzer_platz": {
+    "x": 467,
+    "y": -327,
+    "quelle": "L2",
+    "messung": "beschuetzer/orte/platz"
+   },
+   "be_du_1": {
+    "x": -130,
+    "y": -75,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "be_du_2": {
+    "x": 370,
+    "y": -289,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "herz_herz": {
+    "x": 71,
+    "y": -160,
+    "quelle": "L2",
+    "messung": "herz/orte/herz"
+   },
+   "herz_du_1": {
+    "x": -780,
+    "y": 173,
+    "quelle": "L2",
+    "messung": "herz/orte/du_1",
+    "beispiel": true
+   },
+   "herz_du_2": {
+    "x": -783,
+    "y": 220,
+    "quelle": "L2",
+    "messung": "herz/orte/du_2",
+    "beispiel": true
+   },
+   "herz_du_3": {
+    "x": -703,
+    "y": -28,
+    "quelle": "L2",
+    "messung": "herz/orte/du_3",
+    "beispiel": true
+   },
+   "herz_du_4": {
+    "x": -634,
+    "y": -156,
+    "quelle": "L2",
+    "messung": "herz/orte/du_4",
+    "beispiel": true
+   },
+   "herz_du_5": {
+    "x": -552,
+    "y": -84,
+    "quelle": "L2",
+    "messung": "herz/orte/du_5",
+    "beispiel": true
+   },
+   "herz_du_6": {
+    "x": -529,
+    "y": -236,
+    "quelle": "L2",
+    "messung": "herz/orte/du_6",
+    "beispiel": true
+   },
+   "herz_du_7": {
+    "x": -488,
+    "y": -359,
+    "quelle": "L2",
+    "messung": "herz/orte/du_7",
+    "beispiel": true
+   },
+   "herz_du_8": {
+    "x": -581,
+    "y": -404,
+    "quelle": "L2",
+    "messung": "herz/orte/du_8",
+    "beispiel": true
+   },
+   "herz_du_9": {
+    "x": -552,
+    "y": -393,
+    "quelle": "L2",
+    "messung": "herz/orte/du_9",
+    "beispiel": true
+   },
+   "herz_du_10": {
+    "x": -528,
+    "y": -461,
+    "quelle": "L2",
+    "messung": "herz/orte/du_10",
+    "beispiel": true
+   },
+   "herz_du_11": {
+    "x": -627,
+    "y": -432,
+    "quelle": "L2",
+    "messung": "herz/orte/du_11",
+    "beispiel": true
+   },
+   "herz_haufen_2": {
+    "x": -528,
+    "y": -418,
+    "quelle": "L2",
+    "messung": "herz/orte/haufen_2"
+   },
+   "herz_haufen_3": {
+    "x": 133,
+    "y": -746,
+    "quelle": "L2",
+    "messung": "herz/orte/haufen_3"
+   },
+   "herz_haufen_4": {
+    "x": -562,
+    "y": -234,
+    "quelle": "L2",
+    "messung": "herz/orte/haufen_4"
+   },
+   "herz_haufen_5": {
+    "x": -634,
+    "y": -336,
+    "quelle": "L2",
+    "messung": "herz/orte/haufen_5"
+   },
+   "herz_haufen_6": {
+    "x": -766,
+    "y": 275,
+    "quelle": "L2",
+    "messung": "herz/orte/haufen_6"
+   },
+   "herz_haufen_7": {
+    "x": 251,
+    "y": 762,
+    "quelle": "L2",
+    "messung": "herz/orte/haufen_7"
+   },
+   "herz_haufen_8": {
+    "x": -728,
+    "y": -411,
+    "quelle": "L2",
+    "messung": "herz/orte/haufen_8"
+   },
+   "herz_haufen_9": {
+    "x": 94,
+    "y": -818,
+    "quelle": "L2",
+    "messung": "herz/orte/haufen_9"
+   },
+   "herz_haufen_11": {
+    "x": -246,
+    "y": -747,
+    "quelle": "L2",
+    "messung": "herz/orte/haufen_11"
+   },
+   "herz_haufen_12": {
+    "x": -688,
+    "y": -451,
+    "quelle": "L2",
+    "messung": "herz/orte/haufen_12"
+   },
+   "herz_haufen_14": {
+    "x": 88,
+    "y": 323,
+    "quelle": "L2",
+    "messung": "herz/orte/haufen_14"
+   },
+   "he_du_falsch": {
+    "x": -130,
+    "y": 109,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "wellen_stuermer_1_1": {
+    "x": -821,
+    "y": -380,
+    "quelle": "L2",
+    "messung": "wellen/orte/stuermer_1_1"
+   },
+   "wellen_stuermer_1_2": {
+    "x": -634,
+    "y": -336,
+    "quelle": "L2",
+    "messung": "wellen/orte/stuermer_1_2"
+   },
+   "wellen_stuermer_2_1": {
+    "x": -536,
+    "y": -747,
+    "quelle": "L2",
+    "messung": "wellen/orte/stuermer_2_1"
+   },
+   "wellen_stuermer_2_2": {
+    "x": -545,
+    "y": -431,
+    "quelle": "L2",
+    "messung": "wellen/orte/stuermer_2_2"
+   },
+   "wellen_stuermer_3_1": {
+    "x": 155,
+    "y": -870,
+    "quelle": "L2",
+    "messung": "wellen/orte/stuermer_3_1"
+   },
+   "wellen_stuermer_3_2": {
+    "x": 136,
+    "y": -761,
+    "quelle": "L2",
+    "messung": "wellen/orte/stuermer_3_2"
+   },
+   "wellen_stuermer_4_1": {
+    "x": 575,
+    "y": -641,
+    "quelle": "L2",
+    "messung": "wellen/orte/stuermer_4_1"
+   },
+   "wellen_stuermer_4_2": {
+    "x": 532,
+    "y": -594,
+    "quelle": "L2",
+    "messung": "wellen/orte/stuermer_4_2"
+   },
+   "wellen_stuermer_5_1": {
+    "x": 880,
+    "y": 104,
+    "quelle": "L2",
+    "messung": "wellen/orte/stuermer_5_1"
+   },
+   "wellen_stuermer_5_2": {
+    "x": 828,
+    "y": 98,
+    "quelle": "L2",
+    "messung": "wellen/orte/stuermer_5_2"
+   },
+   "wellen_stuermer_6_1": {
+    "x": 228,
+    "y": 863,
+    "quelle": "L2",
+    "messung": "wellen/orte/stuermer_6_1"
+   },
+   "wellen_stuermer_6_2": {
+    "x": 95,
+    "y": 349,
+    "quelle": "L2",
+    "messung": "wellen/orte/stuermer_6_2"
+   },
+   "wellen_stuermer_7_1": {
+    "x": -497,
+    "y": 753,
+    "quelle": "L2",
+    "messung": "wellen/orte/stuermer_7_1"
+   },
+   "wellen_stuermer_7_2": {
+    "x": -461,
+    "y": 699,
+    "quelle": "L2",
+    "messung": "wellen/orte/stuermer_7_2"
+   },
+   "wellen_stuermer_8_1": {
+    "x": -778,
+    "y": 406,
+    "quelle": "L2",
+    "messung": "wellen/orte/stuermer_8_1"
+   },
+   "wellen_stuermer_8_2": {
+    "x": -562,
+    "y": -234,
+    "quelle": "L2",
+    "messung": "wellen/orte/stuermer_8_2"
+   },
+   "wellen_saboteur_1": {
+    "x": 832,
+    "y": 291,
+    "quelle": "L2",
+    "messung": "wellen/orte/saboteur_1"
+   },
+   "wellen_saboteur_2": {
+    "x": 376,
+    "y": -777,
+    "quelle": "L2",
+    "messung": "wellen/orte/saboteur_2"
+   },
+   "wellen_saboteur_3": {
+    "x": -879,
+    "y": 150,
+    "quelle": "L2",
+    "messung": "wellen/orte/saboteur_3"
+   },
+   "we_du_1": {
+    "x": 0,
+    "y": -150,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "we_du_2": {
+    "x": 120,
+    "y": -680,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "we_du_3": {
+    "x": 537,
+    "y": -310,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "we_du_4": {
+    "x": 199,
+    "y": 426,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "dornen_satz1_1": {
+    "x": -899,
+    "y": -79,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz1_1"
+   },
+   "dornen_satz1_2": {
+    "x": -739,
+    "y": 131,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz1_2"
+   },
+   "dornen_satz1_3": {
+    "x": -539,
+    "y": 251,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz1_3"
+   },
+   "dornen_satz1_4": {
+    "x": -409,
+    "y": -439,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz1_4"
+   },
+   "dornen_satz1_5": {
+    "x": -379,
+    "y": -239,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz1_5"
+   },
+   "dornen_satz1_6": {
+    "x": -359,
+    "y": -659,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz1_6"
+   },
+   "dornen_satz1_7": {
+    "x": -339,
+    "y": 291,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz1_7"
+   },
+   "dornen_satz1_8": {
+    "x": -339,
+    "y": 832,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz1_8"
+   },
+   "dornen_satz1_9": {
+    "x": -289,
+    "y": -89,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz1_9"
+   },
+   "dornen_satz1_10": {
+    "x": -209,
+    "y": -879,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz1_10"
+   },
+   "dornen_satz1_11": {
+    "x": -169,
+    "y": 241,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz1_11"
+   },
+   "dornen_satz1_12": {
+    "x": -99,
+    "y": 742,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz1_12"
+   },
+   "dornen_satz1_13": {
+    "x": -9,
+    "y": -299,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz1_13"
+   },
+   "dornen_satz1_14": {
+    "x": 81,
+    "y": 591,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz1_14"
+   },
+   "dornen_satz1_15": {
+    "x": 111,
+    "y": -439,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz1_15"
+   },
+   "dornen_satz1_16": {
+    "x": 171,
+    "y": 411,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz1_16"
+   },
+   "dornen_satz1_17": {
+    "x": 181,
+    "y": 231,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz1_17"
+   },
+   "dornen_satz1_18": {
+    "x": 281,
+    "y": -99,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz1_18"
+   },
+   "dornen_satz1_19": {
+    "x": 291,
+    "y": -529,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz1_19"
+   },
+   "dornen_satz1_20": {
+    "x": 451,
+    "y": -39,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz1_20"
+   },
+   "dornen_satz1_21": {
+    "x": 521,
+    "y": -549,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz1_21"
+   },
+   "dornen_satz1_22": {
+    "x": 592,
+    "y": 101,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz1_22"
+   },
+   "dornen_satz1_23": {
+    "x": 682,
+    "y": 321,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz1_23"
+   },
+   "dornen_satz1_24": {
+    "x": 692,
+    "y": 581,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz1_24"
+   },
+   "dornen_satz1_25": {
+    "x": 772,
+    "y": -469,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz1_25"
+   },
+   "dornen_satz2_1": {
+    "x": -809,
+    "y": 381,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz2_1"
+   },
+   "dornen_satz2_2": {
+    "x": -639,
+    "y": -399,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz2_2"
+   },
+   "dornen_satz2_3": {
+    "x": -619,
+    "y": -659,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz2_3"
+   },
+   "dornen_satz2_4": {
+    "x": -569,
+    "y": -179,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz2_4"
+   },
+   "dornen_satz2_5": {
+    "x": -569,
+    "y": 481,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz2_5"
+   },
+   "dornen_satz2_6": {
+    "x": -449,
+    "y": -19,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz2_6"
+   },
+   "dornen_satz2_7": {
+    "x": -339,
+    "y": 491,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz2_7"
+   },
+   "dornen_satz2_8": {
+    "x": -289,
+    "y": 71,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz2_8"
+   },
+   "dornen_satz2_9": {
+    "x": -159,
+    "y": -259,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz2_9"
+   },
+   "dornen_satz2_10": {
+    "x": -149,
+    "y": 421,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz2_10"
+   },
+   "dornen_satz2_11": {
+    "x": -129,
+    "y": -439,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz2_11"
+   },
+   "dornen_satz2_12": {
+    "x": -19,
+    "y": 291,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz2_12"
+   },
+   "dornen_satz2_13": {
+    "x": -9,
+    "y": -599,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz2_13"
+   },
+   "dornen_satz2_14": {
+    "x": 121,
+    "y": 892,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz2_14"
+   },
+   "dornen_satz2_15": {
+    "x": 181,
+    "y": -729,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz2_15"
+   },
+   "dornen_satz2_16": {
+    "x": 201,
+    "y": -229,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz2_16"
+   },
+   "dornen_satz2_17": {
+    "x": 281,
+    "y": 111,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz2_17"
+   },
+   "dornen_satz2_18": {
+    "x": 291,
+    "y": 692,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz2_18"
+   },
+   "dornen_satz2_19": {
+    "x": 361,
+    "y": 271,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz2_19"
+   },
+   "dornen_satz2_20": {
+    "x": 371,
+    "y": -259,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz2_20"
+   },
+   "dornen_satz2_21": {
+    "x": 371,
+    "y": 471,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz2_21"
+   },
+   "dornen_satz2_22": {
+    "x": 431,
+    "y": -799,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz2_22"
+   },
+   "dornen_satz2_23": {
+    "x": 572,
+    "y": -199,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz2_23"
+   },
+   "dornen_satz2_24": {
+    "x": 752,
+    "y": -59,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz2_24"
+   },
+   "dornen_satz2_25": {
+    "x": 892,
+    "y": 161,
+    "quelle": "L2",
+    "messung": "dornen/orte/satz2_25"
+   },
+   "do_du_1": {
+    "x": -340,
+    "y": 100,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "do_du_2": {
+    "x": -440,
+    "y": 160,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "sb_1": {
+    "x": 319,
+    "y": 553,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "sb_2": {
+    "x": 163,
+    "y": 519,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "sb_3": {
+    "x": 14,
+    "y": 460,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "sb_4": {
+    "x": -119,
+    "y": 371,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "sb_5": {
+    "x": -230,
+    "y": 255,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "sb_6": {
+    "x": -309,
+    "y": 116,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "sb_7": {
+    "x": -345,
+    "y": -40,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "sb_8": {
+    "x": -332,
+    "y": -199,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "sb_9": {
+    "x": -267,
+    "y": -346,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "sb_10": {
+    "x": -152,
+    "y": -457,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "sb_11": {
+    "x": -5,
+    "y": -519,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "sb_du_1": {
+    "x": -148,
+    "y": 26,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "sb_du_2": {
+    "x": -438,
+    "y": 438,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "sb_du_3": {
+    "x": -529,
+    "y": 444,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "sb_du_4": {
+    "x": -663,
+    "y": 190,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "sb_du_5": {
+    "x": -683,
+    "y": -96,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "sb_du_6": {
+    "x": -585,
+    "y": -366,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "sb_du_7": {
+    "x": -386,
+    "y": -572,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "sb_du_8": {
+    "x": -120,
+    "y": -680,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "sb_du_9": {
+    "x": 167,
+    "y": -670,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "sb_du_10": {
+    "x": 425,
+    "y": -544,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "sb_du_steht": {
+    "x": 49,
+    "y": -276,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "sf_2": {
+    "x": 269,
+    "y": 400,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "sf_3": {
+    "x": 220,
+    "y": 248,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "sf_4": {
+    "x": 170,
+    "y": 96,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "sf_5": {
+    "x": 120,
+    "y": -56,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "sf_6": {
+    "x": 71,
+    "y": -208,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "frost_stueck_1": {
+    "x": -79,
+    "y": -49,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_1"
+   },
+   "frost_stueck_2": {
+    "x": -79,
+    "y": 51,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_2"
+   },
+   "frost_stueck_3": {
+    "x": 1,
+    "y": -99,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_3"
+   },
+   "frost_stueck_4": {
+    "x": 1,
+    "y": 91,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_4"
+   },
+   "frost_stueck_5": {
+    "x": 81,
+    "y": -49,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_5"
+   },
+   "frost_stueck_6": {
+    "x": 81,
+    "y": 51,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_6"
+   },
+   "frost_stueck_7": {
+    "x": -249,
+    "y": -139,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_7"
+   },
+   "frost_stueck_8": {
+    "x": -249,
+    "y": 141,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_8"
+   },
+   "frost_stueck_9": {
+    "x": 1,
+    "y": -289,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_9"
+   },
+   "frost_stueck_10": {
+    "x": 1,
+    "y": 281,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_10"
+   },
+   "frost_stueck_11": {
+    "x": 241,
+    "y": -149,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_11"
+   },
+   "frost_stueck_12": {
+    "x": 251,
+    "y": 141,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_12"
+   },
+   "frost_stueck_13": {
+    "x": -419,
+    "y": -229,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_13"
+   },
+   "frost_stueck_14": {
+    "x": -409,
+    "y": 241,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_14"
+   },
+   "frost_stueck_15": {
+    "x": -9,
+    "y": -479,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_15"
+   },
+   "frost_stueck_16": {
+    "x": 1,
+    "y": 471,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_16"
+   },
+   "frost_stueck_17": {
+    "x": 411,
+    "y": -239,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_17"
+   },
+   "frost_stueck_18": {
+    "x": 411,
+    "y": 231,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_18"
+   },
+   "frost_stueck_19": {
+    "x": -579,
+    "y": -229,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_19"
+   },
+   "frost_stueck_20": {
+    "x": -569,
+    "y": 241,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_20"
+   },
+   "frost_stueck_21": {
+    "x": -499,
+    "y": -379,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_21"
+   },
+   "frost_stueck_22": {
+    "x": -489,
+    "y": 381,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_22"
+   },
+   "frost_stueck_23": {
+    "x": -89,
+    "y": -619,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_23"
+   },
+   "frost_stueck_24": {
+    "x": -79,
+    "y": 621,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_24"
+   },
+   "frost_stueck_25": {
+    "x": 71,
+    "y": -619,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_25"
+   },
+   "frost_stueck_26": {
+    "x": 91,
+    "y": 621,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_26"
+   },
+   "frost_stueck_27": {
+    "x": 491,
+    "y": -389,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_27"
+   },
+   "frost_stueck_28": {
+    "x": 501,
+    "y": 371,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_28"
+   },
+   "frost_stueck_29": {
+    "x": 571,
+    "y": -249,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_29"
+   },
+   "frost_stueck_30": {
+    "x": 581,
+    "y": 231,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_30"
+   },
+   "frost_stueck_31": {
+    "x": -739,
+    "y": -139,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_31"
+   },
+   "frost_stueck_32": {
+    "x": -739,
+    "y": 151,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_32"
+   },
+   "frost_stueck_33": {
+    "x": -499,
+    "y": -569,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_33"
+   },
+   "frost_stueck_34": {
+    "x": -489,
+    "y": 571,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_34"
+   },
+   "frost_stueck_35": {
+    "x": -259,
+    "y": -709,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_35"
+   },
+   "frost_stueck_36": {
+    "x": -239,
+    "y": 711,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_36"
+   },
+   "frost_stueck_37": {
+    "x": 241,
+    "y": -719,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_37"
+   },
+   "frost_stueck_38": {
+    "x": 251,
+    "y": 711,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_38"
+   },
+   "frost_stueck_39": {
+    "x": 491,
+    "y": -579,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_39"
+   },
+   "frost_stueck_40": {
+    "x": 501,
+    "y": 561,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_40"
+   },
+   "frost_stueck_41": {
+    "x": 741,
+    "y": -149,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_41"
+   },
+   "frost_stueck_42": {
+    "x": 741,
+    "y": 131,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_42"
+   },
+   "frost_stueck_43": {
+    "x": -909,
+    "y": -39,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_43"
+   },
+   "frost_stueck_44": {
+    "x": -909,
+    "y": 61,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_44"
+   },
+   "frost_stueck_45": {
+    "x": -499,
+    "y": -759,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_45"
+   },
+   "frost_stueck_46": {
+    "x": -489,
+    "y": 761,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_46"
+   },
+   "frost_stueck_47": {
+    "x": -419,
+    "y": -799,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_47"
+   },
+   "frost_stueck_48": {
+    "x": -399,
+    "y": 811,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_48"
+   },
+   "frost_stueck_49": {
+    "x": 401,
+    "y": -809,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_49"
+   },
+   "frost_stueck_50": {
+    "x": 421,
+    "y": 801,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_50"
+   },
+   "frost_stueck_51": {
+    "x": 481,
+    "y": -769,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_51"
+   },
+   "frost_stueck_52": {
+    "x": 501,
+    "y": 751,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_52"
+   },
+   "frost_stueck_53": {
+    "x": 901,
+    "y": -59,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_53"
+   },
+   "frost_stueck_54": {
+    "x": 901,
+    "y": 41,
+    "quelle": "L2",
+    "messung": "frost/orte/stueck_54"
+   },
+   "fr_du_1": {
+    "x": 4,
+    "y": 110,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "fr_du_2": {
+    "x": 130,
+    "y": 225,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "fr_du_mitte": {
+    "x": 39,
+    "y": 22,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "aurora_du_1": {
+    "x": 544,
+    "y": -499,
+    "quelle": "L2",
+    "messung": "aurora/orte/du_1",
+    "beispiel": true
+   },
+   "aurora_du_2": {
+    "x": 437,
+    "y": -530,
+    "quelle": "L2",
+    "messung": "aurora/orte/du_2",
+    "beispiel": true
+   },
+   "aurora_du_3": {
+    "x": 300,
+    "y": -494,
+    "quelle": "L2",
+    "messung": "aurora/orte/du_3",
+    "beispiel": true
+   },
+   "aurora_du_4": {
+    "x": 128,
+    "y": -354,
+    "quelle": "L2",
+    "messung": "aurora/orte/du_4",
+    "beispiel": true
+   },
+   "aurora_du_5": {
+    "x": -42,
+    "y": -179,
+    "quelle": "L2",
+    "messung": "aurora/orte/du_5",
+    "beispiel": true
+   },
+   "aurora_du_6": {
+    "x": -139,
+    "y": -60,
+    "quelle": "L2",
+    "messung": "aurora/orte/du_6",
+    "beispiel": true
+   },
+   "aurora_du_7": {
+    "x": -125,
+    "y": 91,
+    "quelle": "L2",
+    "messung": "aurora/orte/du_7",
+    "beispiel": true
+   },
+   "aurora_du_8": {
+    "x": -68,
+    "y": 157,
+    "quelle": "L2",
+    "messung": "aurora/orte/du_8",
+    "beispiel": true
+   },
+   "aurora_du_9": {
+    "x": -111,
+    "y": 135,
+    "quelle": "L2",
+    "messung": "aurora/orte/du_9",
+    "beispiel": true
+   },
+   "aurora_du_10": {
+    "x": -194,
+    "y": -17,
+    "quelle": "L2",
+    "messung": "aurora/orte/du_10",
+    "beispiel": true
+   },
+   "aurora_du_11": {
+    "x": -171,
+    "y": 44,
+    "quelle": "L2",
+    "messung": "aurora/orte/du_11",
+    "beispiel": true
+   },
+   "aurora_du_12": {
+    "x": -83,
+    "y": 133,
+    "quelle": "L2",
+    "messung": "aurora/orte/du_12",
+    "beispiel": true
+   },
+   "aurora_du_13": {
+    "x": -179,
+    "y": 44,
+    "quelle": "L2",
+    "messung": "aurora/orte/du_13",
+    "beispiel": true
+   },
+   "au_ende": {
+    "x": 724,
+    "y": -675,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "au_du_steht": {
+    "x": 351,
+    "y": -327,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "blizzard_kreis_1": {
+    "x": -249,
+    "y": 1,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_1"
+   },
+   "blizzard_kreis_2": {
+    "x": -119,
+    "y": -219,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_2"
+   },
+   "blizzard_kreis_3": {
+    "x": -119,
+    "y": 211,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_3"
+   },
+   "blizzard_kreis_4": {
+    "x": 131,
+    "y": -219,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_4"
+   },
+   "blizzard_kreis_5": {
+    "x": 131,
+    "y": 211,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_5"
+   },
+   "blizzard_kreis_6": {
+    "x": 251,
+    "y": 1,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_6"
+   },
+   "blizzard_kreis_7": {
+    "x": -429,
+    "y": -129,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_7"
+   },
+   "blizzard_kreis_8": {
+    "x": -429,
+    "y": 121,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_8"
+   },
+   "blizzard_kreis_9": {
+    "x": -289,
+    "y": -339,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_9"
+   },
+   "blizzard_kreis_10": {
+    "x": -289,
+    "y": 341,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_10"
+   },
+   "blizzard_kreis_11": {
+    "x": -59,
+    "y": -449,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_11"
+   },
+   "blizzard_kreis_12": {
+    "x": -59,
+    "y": 441,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_12"
+   },
+   "blizzard_kreis_13": {
+    "x": 191,
+    "y": -409,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_13"
+   },
+   "blizzard_kreis_14": {
+    "x": 191,
+    "y": 401,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_14"
+   },
+   "blizzard_kreis_15": {
+    "x": 381,
+    "y": -249,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_15"
+   },
+   "blizzard_kreis_16": {
+    "x": 381,
+    "y": 241,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_16"
+   },
+   "blizzard_kreis_17": {
+    "x": 451,
+    "y": 1,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_17"
+   },
+   "blizzard_kreis_18": {
+    "x": -639,
+    "y": -119,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_18"
+   },
+   "blizzard_kreis_19": {
+    "x": -639,
+    "y": 111,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_19"
+   },
+   "blizzard_kreis_20": {
+    "x": -549,
+    "y": -349,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_20"
+   },
+   "blizzard_kreis_21": {
+    "x": -549,
+    "y": 341,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_21"
+   },
+   "blizzard_kreis_22": {
+    "x": -389,
+    "y": -519,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_22"
+   },
+   "blizzard_kreis_23": {
+    "x": -389,
+    "y": 511,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_23"
+   },
+   "blizzard_kreis_24": {
+    "x": -179,
+    "y": -629,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_24"
+   },
+   "blizzard_kreis_25": {
+    "x": -179,
+    "y": 621,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_25"
+   },
+   "blizzard_kreis_26": {
+    "x": 61,
+    "y": -649,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_26"
+   },
+   "blizzard_kreis_27": {
+    "x": 61,
+    "y": 641,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_27"
+   },
+   "blizzard_kreis_28": {
+    "x": 291,
+    "y": -589,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_28"
+   },
+   "blizzard_kreis_29": {
+    "x": 291,
+    "y": 581,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_29"
+   },
+   "blizzard_kreis_30": {
+    "x": 481,
+    "y": -439,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_30"
+   },
+   "blizzard_kreis_31": {
+    "x": 481,
+    "y": 431,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_31"
+   },
+   "blizzard_kreis_32": {
+    "x": 611,
+    "y": -239,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_32"
+   },
+   "blizzard_kreis_33": {
+    "x": 611,
+    "y": 231,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_33"
+   },
+   "blizzard_kreis_34": {
+    "x": 651,
+    "y": 1,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_34"
+   },
+   "blizzard_kreis_35": {
+    "x": -249,
+    "y": 1,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_35"
+   },
+   "blizzard_kreis_36": {
+    "x": -119,
+    "y": -219,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_36"
+   },
+   "blizzard_kreis_37": {
+    "x": -119,
+    "y": 211,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_37"
+   },
+   "blizzard_kreis_38": {
+    "x": 131,
+    "y": -219,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_38"
+   },
+   "blizzard_kreis_39": {
+    "x": 131,
+    "y": 211,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_39"
+   },
+   "blizzard_kreis_40": {
+    "x": 251,
+    "y": 1,
+    "quelle": "L2",
+    "messung": "blizzard/orte/kreis_40"
+   },
+   "bl_du_1": {
+    "x": 17,
+    "y": -98,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "bl_du_2": {
+    "x": 42,
+    "y": -236,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "bl_du_3": {
+    "x": 47,
+    "y": -266,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "bl_du_4": {
+    "x": 73,
+    "y": -414,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "bl_du_5": {
+    "x": 76,
+    "y": -433,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "bl_du_f1": {
+    "x": 49,
+    "y": -276,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "bl_du_f2": {
+    "x": 52,
+    "y": -295,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "bl_du_f3": {
+    "x": 87,
+    "y": -492,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "bl_du_f4": {
+    "x": 142,
+    "y": -808,
+    "quelle": "Q2",
+    "beispiel": true
+   },
+   "bl_wind_0": {
+    "x": 295,
+    "y": 52,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "bl_wind_0_e": {
+    "x": 611,
+    "y": 108,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "bl_wind_90": {
+    "x": -52,
+    "y": 295,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "bl_wind_90_e": {
+    "x": -108,
+    "y": 611,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "bl_wind_180": {
+    "x": -295,
+    "y": -52,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "bl_wind_180_e": {
+    "x": -611,
+    "y": -108,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "bl_wind_270": {
+    "x": 52,
+    "y": -295,
+    "quelle": "Q1",
+    "beispiel": true
+   },
+   "bl_wind_270_e": {
+    "x": 108,
+    "y": -611,
+    "quelle": "Q1",
+    "beispiel": true
+   }
+  }
+ },
+ "rollen": [
+  {
+   "id": "dps",
+   "name": "DPS",
+   "kurz": "Mach Schaden, dann wirf Schneebälle."
+  },
+  {
+   "id": "heiler",
+   "name": "Heiler",
+   "kurz": "Halt die Gruppe am Leben und wirf mit."
+  }
+ ],
+ "modi": {
+  "normal": {
+   "enrage_s": 600,
+   "quelle": "Q1"
+  }
+ },
+ "sonderaufgaben": "Feste Sonderrollen gibt es hier nicht, aber alle müssen Schneebälle werfen.",
+ "schritte": [
+  {
+   "id": "runde_1",
+   "titel": "Freezie auf 0 % bringen",
+   "hp": "ab Runde 1",
+   "ei_phasen": [
+    "Phase 1"
+   ],
+   "mechaniken": [
+    "GiantSnowball.C",
+    "GiantSnowball.T",
+    "GiantSnowball.H",
+    "schneeball_kreis",
+    "beschuetzer",
+    "IcyBarrier.A"
+   ],
+   "was": "Alle greifen Freezie an, nach rund 17 Sekunden kommt der erste Riesenschneeball.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh mit der Gruppe dicht an Freezie und mach vollen Schaden. Erscheint ein Beschützer, töte ihn zuerst.",
+     "kurz": "Steh dicht an Freezie, töte Beschützer zuerst.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "mitte",
+       "text": "Freezie"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_1",
+       "text": "Gruppe"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": -58,
+        "y": -160
+       },
+       "beispiel": true
+      },
+      {
+       "art": "add",
+       "silhouette": "konstrukt",
+       "ort": {
+        "x": 467,
+        "y": -327
+       },
+       "text": "Icy Protector: zuerst töten",
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Heil die Gruppe an Freezie. Seine Aura trifft alle zehn Sekunden jeden. Gib vor dem Riesenschneeball etwas Schutz.",
+     "kurz": "Heil durch, die Aura trifft alle zehn Sekunden."
+    }
+   }
+  },
+  {
+   "id": "herz",
+   "titel": "Schneebälle aufs Herz werfen",
+   "hp": "Herz-Phase",
+   "ei_phasen": [
+    "Heal 1",
+    "Heal 2",
+    "Heal 3"
+   ],
+   "mechaniken": [
+    "herz",
+    "Snowball.C",
+    "haufen",
+    "stuermer",
+    "saboteure",
+    "IceSpike.H",
+    "dornen_warnung"
+   ],
+   "was": "Das Herz ist frei, und Gegner vom Rand wollen Freezie wieder hochheilen.",
+   "szenen": {
+    "dps": {
+     "satz": "Töte Stormer und Spiker am Rand, heb ihre Schneeball-Haufen auf. Wirf sie mit der Sonderaktion aufs Herz. Achte auf orange Kreise.",
+     "kurz": "Töte Gegner am Rand, heb Schnee auf, wirf ihn aufs Herz.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "mitte",
+       "text": "Freezie",
+       "rang": "neben"
+      },
+      {
+       "art": "objekt", "symbol": "herz", "farbe": "blau",
+       "ort": {
+        "x": -150,
+        "y": -55
+       },
+       "text": "Frozen Heart: hierhin werfen",
+       "beispiel": true
+      },
+      {
+       "art": "add",
+       "silhouette": "klein",
+       "ort": {
+        "x": -536,
+        "y": -450
+       },
+       "text": "Ice Stormer",
+       "nach": {
+        "x": -329,
+        "y": -276
+       },
+       "mechanik": "stuermer",
+       "beispiel": true
+      },
+      {
+       "art": "objekt",
+       "symbol": "schneehaufen",
+       "ort": {
+        "x": -64,
+        "y": -737
+       },
+       "text": "Schneeball-Haufen",
+       "mechanik": "haufen",
+       "beispiel": true
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": -168,
+        "y": -628
+       },
+       "beispiel": true
+      },
+      {
+       "art": "add",
+       "silhouette": "humanoid",
+       "ort": {
+        "x": -857,
+        "y": 151
+       },
+       "text": "Ice Spiker",
+       "mechanik": "saboteure",
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Wirf genauso Schneebälle wie alle anderen. Heilfähigkeiten helfen dem Herz nicht. Hilf Spielern auf, die am Boden liegen.",
+     "kurz": "Wirf mit, deine Heilung wirkt nicht aufs Herz."
+    }
+   }
+  },
+  {
+   "id": "runde_2",
+   "titel": "Strahl und Eislinien",
+   "hp": "ab Runde 2",
+   "ei_phasen": [
+    "Phase 2"
+   ],
+   "mechaniken": [
+    "AuroraBeam.C",
+    "AuroraBeam.T",
+    "AuroraBeam.H",
+    "FrostPatch.C",
+    "FrostPatch.H",
+    "GiantSnowball.C",
+    "GiantSnowball.T",
+    "GiantSnowball.H",
+    "schneeball_kreis",
+    "beschuetzer",
+    "IcyBarrier.A"
+   ],
+   "was": "Freezie ist wieder voll und beginnt gleich mit dem Strahl, später kommen Eislinien.",
+   "szenen": {
+    "dps": {
+     "satz": "Lauf sofort nah an Freezie, der Strahl trifft den entferntesten Spieler. Hast du das lila Zeichen, lauf durch Freezie hindurch.",
+     "kurz": "Steh nah an Freezie, lauf beim lila Zeichen durch ihn.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "mitte",
+       "text": "Freezie"
+      },
+      {
+       "art": "strahl",
+       "mechanik": "AuroraBeam.H",
+       "von": "mitte",
+       "nach": {
+        "x": 658,
+        "y": -614
+       },
+       "text": "Strahl"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_2",
+       "text": "Gruppe"
+      },
+      {
+       "art": "pfeil",
+       "von": {
+        "x": 307,
+        "y": -286
+       },
+       "nach": {
+        "x": -146,
+        "y": 122
+       }
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": -146,
+        "y": 122
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Steh auch du nah an Freezie, sonst zielt der Strahl auf dich. Stell dich bei Eislinien zwischen zwei Linien.",
+     "kurz": "Steh nah an Freezie, sonst zielt der Strahl auf dich."
+    }
+   }
+  },
+  {
+   "id": "runde_3",
+   "titel": "Schneesturm",
+   "hp": "ab Runde 3",
+   "ei_phasen": [
+    "Phase 3"
+   ],
+   "mechaniken": [
+    "Blizzard.H",
+    "dornen_warnung",
+    "IceSpike.H",
+    "AuroraBeam.C",
+    "AuroraBeam.T",
+    "AuroraBeam.H",
+    "FrostPatch.C",
+    "FrostPatch.H",
+    "GiantSnowball.C",
+    "GiantSnowball.T",
+    "GiantSnowball.H",
+    "schneeball_kreis",
+    "beschuetzer",
+    "IcyBarrier.A"
+   ],
+   "was": "Alles aus Runde 2, dazu drückt der Schneesturm alle nach außen.",
+   "szenen": {
+    "dps": {
+     "satz": "Lauf im Schneesturm gegen den Wind. Am Rand liegt ein Ring mit Schaden. Weich dabei den orangen Kreisen aus.",
+     "kurz": "Lauf gegen den Wind, bleib weg vom Rand.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "mitte",
+       "text": "Freezie"
+      },
+      {
+       "art": "ring",
+       "mechanik": "Blizzard.H",
+       "ort": "mitte",
+       "r": 1000,
+       "r_innen": 760,
+       "text": "Sturmring: nie hinein"
+      },
+      {
+       "art": "gruppe",
+       "ort": {
+        "x": -208,
+        "y": -97
+       },
+       "text": "Gruppe",
+       "beispiel": true
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": 73,
+        "y": -414
+       },
+       "beispiel": true
+      },
+      {
+       "art": "pfeil",
+       "von": {
+        "x": 73,
+        "y": -414
+       },
+       "nach": {
+        "x": 35,
+        "y": -197
+       }
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib im Schneesturm bei den anderen in der Mitte. Heil Spieler, die der Wind an den Rand gedrückt hat.",
+     "kurz": "Bleib in der Mitte, heil Spieler am Rand."
+    }
+   }
+  }
+ ],
+ "mechaniken": [
+  {
+   "id": "freezie",
+   "form": "boss",
+   "text": {
+    "name": "Freezie",
+    "was": "Ein riesiger Schneemann. Er steht den ganzen Kampf fest in der Mitte."
+   },
+   "verhalten": {
+    "art": "fest",
+    "beleg": "In vier Logs bewegt er sich nie.",
+    "quelle": "L2"
+   },
+   "art": "wissen",
+   "info": "Freezie steht den ganzen Kampf in der Mitte.",
+   "tun": "Steh dicht an ihm, aber nicht unter ihm."
+  },
+  {
+   "id": "herz",
+   "form": "add",
+   "text": {
+    "name": "Frozen Heart",
+    "was": "Freezies gefrorenes Herz. Bei 100 % habt ihr gewonnen.",
+    "ausweichen": "Wirf Schneebälle darauf. Heilfähigkeiten helfen nicht."
+   },
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Das Herz steht in jeder Herz-Phase still, höchstens 175 neben Freezie.",
+    "quelle": "L2"
+   },
+   "art": "aufgabe",
+   "info": "Bei 0 % kommt sein gefrorenes Herz heraus, das ihr heilen müsst.",
+   "tun": "Wirf Schneebälle darauf, bis es voll ist."
+  },
+  {
+   "ei_name": "Snowball.C",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Jeder Schneeball heilt das Herz ein kleines Stück.",
+   "tun": "Wirf mit der Sonderaktion, bis deine Hände leer sind."
+  },
+  {
+   "id": "haufen",
+   "form": "objekt",
+   "text": {
+    "name": "Schneeball-Haufen",
+    "was": "Weiße Haufen am Boden. Einer reicht für drei Würfe.",
+    "ausweichen": "Lauf hin und drück die Interaktionstaste."
+   },
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Haufen liegen, wo die Gegner sterben, meist 600 bis 850 von Freezie.",
+    "quelle": "L2"
+   },
+   "art": "aufgabe",
+   "info": "Wo ein Gegner stirbt, bleibt oft ein Schneeball-Haufen liegen.",
+   "tun": "Heb ihn auf und wirf alle drei Schneebälle."
+  },
+  {
+   "id": "stuermer",
+   "form": "add",
+   "text": {
+    "name": "Ice Stormer",
+    "was": "Acht kleine Gegner je Welle. Sie laufen langsam zu Freezie, und wer ankommt, heilt ihn.",
+    "ausweichen": "Töte sie, bevor sie ihn erreichen."
+   },
+   "verhalten": {
+    "art": "bewegt",
+    "beleg": "Sie laufen in vier Logs gerade auf Freezie zu, rund 50 Einheiten je Sekunde.",
+    "quelle": "L2"
+   },
+   "art": "aufgabe",
+   "info": "Kleine Gegner laufen vom Rand gerade zu Freezie und heilen ihn dort.",
+   "tun": "Töte sie auf dem Weg."
+  },
+  {
+   "id": "saboteure",
+   "form": "add",
+   "text": {
+    "name": "Ice Spiker",
+    "was": "Drei Fernkämpfer je Herz-Phase. Sie bleiben am Rand und heilen Freezie mit ihren Geschossen.",
+    "ausweichen": "Lauf hin und töte sie."
+   },
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die meisten bleiben in vier Logs außen stehen, wo sie erscheinen.",
+    "quelle": "L2"
+   },
+   "art": "aufgabe",
+   "info": "Fernkämpfer am Rand heilen Freezie mit ihren Geschossen.",
+   "tun": "Töte sie, sobald keine Stormer mehr laufen."
+  },
+  {
+   "ei_name": "IceSpike.H",
+   "form": "symbol",
+   "zeit": {
+    "takt": 5000,
+    "quelle": "L2",
+    "beleg": "Vier Logs: ab 3,8 s nach Beginn der Herz-Phase alle 5,0 s ein Satz."
+   },
+   "art": "ausweichen",
+   "info": "Eisdornen treffen dich und werfen dich um.",
+   "tun": "Achte auf orange Kreise und geh in eine Lücke."
+  },
+  {
+   "id": "dornen_warnung",
+   "form": "kreis",
+   "text": {
+    "name": "Warnung vor den Eisdornen",
+    "was": "Orange Kreise rund um Freezie. Nach knapp drei Sekunden kommen dort Dornen aus dem Boden.",
+    "ausweichen": "Geh in eine Lücke zwischen den Kreisen."
+   },
+   "r": 120,
+   "farbe": "orange",
+   "quelle": "Q2",
+   "legende": "Hier kommen Eisdornen",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Der Kreis bleibt stehen und füllt sich bis zum Einschlag.",
+    "quelle": "Q2"
+   },
+   "zeit": {
+    "laedt": 2700,
+    "lebt": 2700,
+    "quelle": "Q2",
+    "beleg": "Elite Insights: Radius 120, 2700 ms bis zum Einschlag."
+   },
+   "art": "ausweichen",
+   "info": "Orange Kreise zeigen knapp drei Sekunden vorher, wo Dornen kommen.",
+   "tun": "Geh in eine Lücke."
+  },
+  {
+   "ei_name": "GiantSnowball.T",
+   "form": "symbol",
+   "anzahl": {
+    "min": 1,
+    "max": 1
+   },
+   "zuweisung": "zufall",
+   "zeit": {
+    "erstes": 17500,
+    "lebt": 15000,
+    "quelle": "L2",
+    "beleg": "Vier Logs: erstes Zeichen nach 17,5 bis 18,4 s, Dauer 15,0 s."
+   },
+   "art": "ausweichen",
+   "info": "Ein gelbes Zeichen über dir heißt: Der Riesenschneeball kommt zu dir.",
+   "tun": "Lauf außen im Kreis, fern von der Gruppe."
+  },
+  {
+   "ei_name": "GiantSnowball.H",
+   "form": "kreis",
+   "r": 295,
+   "farbe": "rot",
+   "quelle": "L2",
+   "legende": "So weit trifft er",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "105 von 108 Treffern lagen höchstens 295 vom Aufschlag entfernt.",
+    "quelle": "L2"
+   },
+   "zeit": {
+    "lebt": 1200,
+    "quelle": "L2",
+    "beleg": "Ein Aufschlag je Sekunde, jeweils 1,0 s nach dem Kreis."
+   },
+   "art": "ausweichen",
+   "info": "Jeder Aufschlag trifft viel weiter, als der orange Kreis zeigt.",
+   "tun": "Halt viel Abstand zum Schneeball."
+  },
+  {
+   "id": "schneeball_kreis",
+   "form": "kreis",
+   "text": {
+    "name": "Kreis vor dem Riesenschneeball",
+    "was": "Zeigt eine Sekunde vorher, wo der Riesenschneeball aufschlägt. Er trifft aber viel weiter.",
+    "ausweichen": "Halt viel mehr Abstand, als der Kreis zeigt."
+   },
+   "r": 120,
+   "farbe": "orange",
+   "quelle": "Q2",
+   "legende": "Nächster Aufschlag",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Der Kreis füllt sich in einer Sekunde bis zum Aufschlag.",
+    "quelle": "Q2"
+   },
+   "zeit": {
+    "laedt": 1000,
+    "lebt": 1000,
+    "quelle": "Q2",
+    "beleg": "Elite Insights: Radius 120, 1000 ms."
+   },
+   "art": "ausweichen",
+   "info": "Ein oranger Kreis zeigt eine Sekunde vorher die Mitte des Aufschlags.",
+   "tun": "Lauf weit davon weg."
+  },
+  {
+   "ei_name": "IcyBarrier.A",
+   "form": "faden",
+   "farbe": "blau",
+   "legende": "Schutz für Freezie",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Linie steht, bis der Beschützer tot ist.",
+    "quelle": "Q2"
+   },
+   "art": "aufgabe",
+   "info": "Eine blaue Linie zu Freezie zeigt: Der Beschützer lebt, Freezie hält mehr aus.",
+   "tun": "Töte zuerst den Beschützer."
+  },
+  {
+   "id": "beschuetzer",
+   "form": "add",
+   "text": {
+    "name": "Icy Protector",
+    "was": "Er erscheint etwa alle 30 Sekunden und schützt Freezie. Kurz vor dem Tod bekommt er eine Breakbar.",
+    "ausweichen": "Töte ihn und brich dann die Breakbar mit CC."
+   },
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Alle 14 Beschützer in vier Logs bleiben stehen, wo sie erscheinen.",
+    "quelle": "L2"
+   },
+   "art": "aufgabe",
+   "info": "Ein großer Gegner erscheint an wechselnder Stelle und schützt Freezie.",
+   "tun": "Lauf hin, töte ihn und brich seine Breakbar."
+  },
+  {
+   "ei_name": "AuroraBeam.T",
+   "form": "symbol",
+   "anzahl": {
+    "min": 1,
+    "max": 1
+   },
+   "zeit": {
+    "lebt": 21000,
+    "quelle": "L2",
+    "beleg": "Elf Strahlen in vier Logs, höchstens 21,0 s."
+   },
+   "art": "ausweichen",
+   "info": "Ein lila Zeichen trifft den Spieler, der am weitesten weg steht.",
+   "tun": "Lauf durch Freezie auf die andere Seite."
+  },
+  {
+   "ei_name": "AuroraBeam.H",
+   "form": "strahl",
+   "breite": 120,
+   "farbe": "lila",
+   "quelle": "L2",
+   "legende": "Aurora-Strahl",
+   "verhalten": {
+    "art": "folgt",
+    "beleg": "Der Strahl dreht dem Ziel langsam hinterher.",
+    "quelle": "Q1"
+   },
+   "zeit": {
+    "lebt": 17500,
+    "quelle": "L2",
+    "beleg": "Erste Treffer 3,6 s nach dem Zeichen, letzte nach 20,7 s."
+   },
+   "art": "ausweichen",
+   "info": "Ein Strahl aus Freezie dreht langsam seinem Ziel hinterher.",
+   "tun": "Steh nie in der Linie zwischen Freezie und Ziel."
+  },
+  {
+   "ei_name": "AuroraBeam.C",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Die zweite Runde beginnt gleich mit dem Strahl.",
+   "tun": "Steh am Anfang der Runde nah an ihm."
+  },
+  {
+   "ei_name": "GiantSnowball.C",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Freezie wirft gleich einen Riesenschneeball.",
+   "tun": "Achte auf das Zeichen über deinem Kopf."
+  },
+  {
+   "ei_name": "FrostPatch.H",
+   "form": "rechteck",
+   "rechteck": [
+    190,
+    50
+   ],
+   "farbe": "weiss",
+   "quelle": "Q2",
+   "legende": "Eislinie",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Linien liegen 30,0 s an derselben Stelle.",
+    "quelle": "L2"
+   },
+   "zeit": {
+    "lebt": 30000,
+    "quelle": "Q2",
+    "beleg": "Elite Insights: Stücke 190 lang und 50 breit, bis 30000 ms."
+   },
+   "art": "ausweichen",
+   "info": "Sechs Eislinien liegen 30 Sekunden lang wie eine Schneeflocke am Boden.",
+   "tun": "Steh zwischen zwei Linien, nie unter Freezie."
+  },
+  {
+   "ei_name": "FrostPatch.C",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Freezie zieht gleich Eislinien über den Boden.",
+   "tun": "Geh ein Stück von ihm weg."
+  },
+  {
+   "ei_name": "Blizzard.H",
+   "form": "ring",
+   "r": 1000,
+   "r_innen": 760,
+   "farbe": "orange",
+   "quelle": "Q2",
+   "legende": "Sturmring",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Der Ring liegt 10 s fest am Rand.",
+    "quelle": "Q2"
+   },
+   "zeit": {
+    "lebt": 10000,
+    "quelle": "Q2",
+    "beleg": "Elite Insights: Ring 760 bis 1000, 10000 ms."
+   },
+   "art": "ausweichen",
+   "info": "Der Wind drückt alle nach außen in einen Ring am Rand.",
+   "tun": "Lauf gegen den Wind und bleib in der Mitte."
+  }
+ ],
+ "geplant_gespielt": {
+  "geplant": "Der Kampf ist als Einstieg gedacht. Ihr wechselt zwischen Schaden an Freezie und Heilung für sein Herz.",
+  "quelle": "Q1",
+  "punkte": [
+   {
+    "thema": "Runden",
+    "heute": "Schnelle Gruppen brauchen zwei bis drei Runden. Ein Zweierteam brauchte im Log drei, aber acht Minuten.",
+    "quelle": "L2",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Beschützer",
+    "heute": "Schnelle Gruppen sehen ihn oft erst am Rundenende und lassen ihn stehen. Dauert die Runde länger, müsst ihr ihn töten.",
+    "quelle": "L2",
+    "sicherheit": "wahrscheinlich"
+   },
+   {
+    "thema": "Tempo",
+    "heute": "Der Kampf dauert im Mittel 3:20, die Bestzeit liegt bei 1:49.",
+    "quelle": "Q3",
+    "sicherheit": "sicher"
+   }
+  ]
+ },
+ "cheese": [],
+ "videos": [],
+ "unklar": [
+  {
+   "id": "arena-rand",
+   "thema": "Rand der Arena",
+   "text": "Elite Insights hat hier keine Karte. Spieler standen höchstens 980 von Freezie, der Sturmring endet bei 1000. Gezeichnet ist ein Kreis mit 1000.",
+   "quellen": [
+    "L2",
+    "Q2"
+   ],
+   "bezug": [
+    "kopf"
+   ]
+  },
+  {
+   "id": "strahl-breite",
+   "thema": "Breite und Tempo des Strahls",
+   "text": "Kein Log zeichnet den Strahl. Aus gleichzeitigen Treffern folgt eine Breite von mindestens 120. Das Tempo passt in einem Log zu 9 Grad je Sekunde.",
+   "quellen": [
+    "L2",
+    "Q1"
+   ],
+   "bezug": [
+    "mechanik:AuroraBeam.H"
+   ]
+  },
+  {
+   "id": "beschuetzer-tod",
+   "thema": "Beschützer töten",
+   "text": "In den vier Logs lebte jeder Beschützer bis zum Ende der Runde. Der Ablauf mit Breakbar stammt nur aus dem Wiki.",
+   "quellen": [
+    "Q1",
+    "L2"
+   ],
+   "bezug": [
+    "mechanik:beschuetzer"
+   ]
+  },
+  {
+   "id": "schneeball-flaeche",
+   "thema": "Treffer weit neben dem Kreis",
+   "text": "Der orange Kreis hat Radius 120. Getroffen hat es Spieler bis 295 weit weg. Ob das am Aufschlag liegt oder an der Spur, sagt keine Quelle.",
+   "quellen": [
+    "Q2",
+    "L2",
+    "Q1"
+   ],
+   "bezug": [
+    "mechanik:GiantSnowball.H"
+   ]
+  },
+  {
+   "id": "alte-logs",
+   "thema": "Logs aus dem Vorjahr",
+   "text": "Der Kampf läuft nur am Wintertag. Drei der vier Logs sind vom Dezember 2025, eins ist vom Dezember 2026.",
+   "quellen": [
+    "L2"
+   ],
+   "bezug": [
+    "kopf"
+   ]
+  }
+ ],
+ "geklaert": [
+  {
+   "id": "freezie-steht",
+   "text": "Freezie steht in allen vier Logs den ganzen Kampf auf demselben Punkt. Gegner erscheinen in allen Logs an denselben 24 Plätzen.",
+   "quellen": [
+    "L2"
+   ]
+  },
+  {
+   "id": "strahl-ziel",
+   "text": "Der Strahl trifft immer den Spieler, der beim Beginn am weitesten weg steht: elf von elf Fällen.",
+   "quellen": [
+    "L2",
+    "Q1"
+   ]
+  },
+  {
+   "id": "haufen-wuerfe",
+   "text": "Ein Haufen reicht für drei Würfe: 144 Serien aus genau drei Würfen in vier Logs.",
+   "quellen": [
+    "L2"
+   ]
+  }
+ ],
+ "mechanik_liste": [
+  {
+   "id": "schneeball",
+   "name": "Riesenschneeball weglaufen",
+   "karten": [
+    "GiantSnowball.T",
+    "GiantSnowball.H",
+    "schneeball_kreis"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "runde_1",
+     "runde_2",
+     "runde_3"
+    ]
+   },
+   "szene": {
+    "dauer": 14500,
+    "zeitachse": {
+     "start": 17500
+    },
+    "ausschnitt": [
+     -900,
+     -900,
+     900,
+     900
+    ],
+    "varianten": [
+     {
+      "id": "aussen",
+      "art": "richtig",
+      "name": "Außen herum laufen"
+     },
+     {
+      "id": "gruppe",
+      "art": "falsch",
+      "name": "Bei der Gruppe bleiben"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Freezie",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mitte"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_1"
+       }
+      ]
+     },
+     {
+      "id": "ball",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "weiss",
+      "groesse": "gross",
+      "legende": "Riesenschneeball",
+      "beispiel": true,
+      "quelle": "L2",
+      "von": 3900,
+      "weg": [
+       {
+        "t": 3900,
+        "ort": "sb_1"
+       },
+       {
+        "t": 5000,
+        "ort": "sb_2",
+        "art": "flug"
+       },
+       {
+        "t": 6000,
+        "ort": "sb_3",
+        "art": "flug"
+       },
+       {
+        "t": 7000,
+        "ort": "sb_4",
+        "art": "flug"
+       },
+       {
+        "t": 8000,
+        "ort": "sb_5",
+        "art": "flug"
+       },
+       {
+        "t": 9000,
+        "ort": "sb_6",
+        "art": "flug"
+       },
+       {
+        "t": 10000,
+        "ort": "sb_7",
+        "art": "flug"
+       },
+       {
+        "t": 11000,
+        "ort": "sb_8",
+        "art": "flug"
+       },
+       {
+        "t": 12000,
+        "ort": "sb_9",
+        "art": "flug"
+       },
+       {
+        "t": 13000,
+        "ort": "sb_10",
+        "art": "flug"
+       },
+       {
+        "t": 14000,
+        "ort": "sb_11",
+        "art": "flug"
+       }
+      ],
+      "nur_in": [
+       "aussen"
+      ]
+     },
+     {
+      "id": "ball_f",
+      "art": "objekt",
+      "symbol": "kugel",
+      "farbe": "weiss",
+      "groesse": "gross",
+      "legende": "Riesenschneeball",
+      "beispiel": true,
+      "quelle": "L2",
+      "von": 3900,
+      "weg": [
+       {
+        "t": 3900,
+        "ort": "sb_1"
+       },
+       {
+        "t": 5000,
+        "ort": "sf_2",
+        "art": "flug"
+       },
+       {
+        "t": 6000,
+        "ort": "sf_3",
+        "art": "flug"
+       },
+       {
+        "t": 7000,
+        "ort": "sf_4",
+        "art": "flug"
+       },
+       {
+        "t": 8000,
+        "ort": "sf_5",
+        "art": "flug"
+       },
+       {
+        "t": 9000,
+        "ort": "sf_6",
+        "art": "flug"
+       }
+      ],
+      "nur_in": [
+       "gruppe"
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q1",
+      "nur_in": [
+       "aussen"
+      ],
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sb_du_1"
+       },
+       {
+        "t": 2600,
+        "ort": "sb_du_2"
+       },
+       {
+        "t": 3500,
+        "ort": "sb_du_3"
+       },
+       {
+        "t": 5000,
+        "ort": "sb_du_4"
+       },
+       {
+        "t": 6500,
+        "ort": "sb_du_5"
+       },
+       {
+        "t": 8000,
+        "ort": "sb_du_6"
+       },
+       {
+        "t": 9500,
+        "ort": "sb_du_7"
+       },
+       {
+        "t": 11000,
+        "ort": "sb_du_8"
+       },
+       {
+        "t": 12500,
+        "ort": "sb_du_9"
+       },
+       {
+        "t": 14000,
+        "ort": "sb_du_10"
+       }
+      ]
+     },
+     {
+      "id": "du_steht",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q1",
+      "nur_in": [
+       "gruppe"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sb_du_steht"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "ziel",
+      "art": "marke",
+      "symbol": "auge",
+      "legende": "Der Schneeball verfolgt dich",
+      "an": "du",
+      "von": 0,
+      "beispiel": true,
+      "mechanik": "GiantSnowball.T",
+      "bis": 14500,
+      "nur_in": [
+       "aussen"
+      ],
+      "farbe": "gelb"
+     },
+     {
+      "id": "ziel_f",
+      "art": "marke",
+      "symbol": "auge",
+      "legende": "Der Schneeball verfolgt dich",
+      "an": "du_steht",
+      "von": 0,
+      "beispiel": true,
+      "mechanik": "GiantSnowball.T",
+      "bis": 8000,
+      "nur_in": [
+       "gruppe"
+      ],
+      "farbe": "gelb"
+     },
+     {
+      "id": "a_warn_1",
+      "art": "kreis",
+      "mechanik": "schneeball_kreis",
+      "ort": "sb_1",
+      "von": 3000,
+      "nur_in": [
+       "aussen"
+      ]
+     },
+     {
+      "id": "a_schlag_1",
+      "art": "kreis",
+      "mechanik": "GiantSnowball.H",
+      "ort": "sb_1",
+      "von": 3000,
+      "nur_in": [
+       "aussen"
+      ],
+      "fuellung": "umriss"
+     },
+     {
+      "id": "a_warn_2",
+      "art": "kreis",
+      "mechanik": "schneeball_kreis",
+      "ort": "sb_2",
+      "von": 4000,
+      "nur_in": [
+       "aussen"
+      ]
+     },
+     {
+      "id": "a_schlag_2",
+      "art": "kreis",
+      "mechanik": "GiantSnowball.H",
+      "ort": "sb_2",
+      "von": 4000,
+      "nur_in": [
+       "aussen"
+      ],
+      "fuellung": "umriss"
+     },
+     {
+      "id": "a_warn_3",
+      "art": "kreis",
+      "mechanik": "schneeball_kreis",
+      "ort": "sb_3",
+      "von": 5000,
+      "nur_in": [
+       "aussen"
+      ]
+     },
+     {
+      "id": "a_schlag_3",
+      "art": "kreis",
+      "mechanik": "GiantSnowball.H",
+      "ort": "sb_3",
+      "von": 5000,
+      "nur_in": [
+       "aussen"
+      ],
+      "fuellung": "umriss"
+     },
+     {
+      "id": "a_warn_4",
+      "art": "kreis",
+      "mechanik": "schneeball_kreis",
+      "ort": "sb_4",
+      "von": 6000,
+      "nur_in": [
+       "aussen"
+      ]
+     },
+     {
+      "id": "a_schlag_4",
+      "art": "kreis",
+      "mechanik": "GiantSnowball.H",
+      "ort": "sb_4",
+      "von": 6000,
+      "nur_in": [
+       "aussen"
+      ],
+      "fuellung": "umriss"
+     },
+     {
+      "id": "a_warn_5",
+      "art": "kreis",
+      "mechanik": "schneeball_kreis",
+      "ort": "sb_5",
+      "von": 7000,
+      "nur_in": [
+       "aussen"
+      ]
+     },
+     {
+      "id": "a_schlag_5",
+      "art": "kreis",
+      "mechanik": "GiantSnowball.H",
+      "ort": "sb_5",
+      "von": 7000,
+      "nur_in": [
+       "aussen"
+      ],
+      "fuellung": "umriss"
+     },
+     {
+      "id": "a_warn_6",
+      "art": "kreis",
+      "mechanik": "schneeball_kreis",
+      "ort": "sb_6",
+      "von": 8000,
+      "nur_in": [
+       "aussen"
+      ]
+     },
+     {
+      "id": "a_schlag_6",
+      "art": "kreis",
+      "mechanik": "GiantSnowball.H",
+      "ort": "sb_6",
+      "von": 8000,
+      "nur_in": [
+       "aussen"
+      ],
+      "fuellung": "umriss"
+     },
+     {
+      "id": "a_warn_7",
+      "art": "kreis",
+      "mechanik": "schneeball_kreis",
+      "ort": "sb_7",
+      "von": 9000,
+      "nur_in": [
+       "aussen"
+      ]
+     },
+     {
+      "id": "a_schlag_7",
+      "art": "kreis",
+      "mechanik": "GiantSnowball.H",
+      "ort": "sb_7",
+      "von": 9000,
+      "nur_in": [
+       "aussen"
+      ],
+      "fuellung": "umriss"
+     },
+     {
+      "id": "a_warn_8",
+      "art": "kreis",
+      "mechanik": "schneeball_kreis",
+      "ort": "sb_8",
+      "von": 10000,
+      "nur_in": [
+       "aussen"
+      ]
+     },
+     {
+      "id": "a_schlag_8",
+      "art": "kreis",
+      "mechanik": "GiantSnowball.H",
+      "ort": "sb_8",
+      "von": 10000,
+      "nur_in": [
+       "aussen"
+      ],
+      "fuellung": "umriss"
+     },
+     {
+      "id": "a_warn_9",
+      "art": "kreis",
+      "mechanik": "schneeball_kreis",
+      "ort": "sb_9",
+      "von": 11000,
+      "nur_in": [
+       "aussen"
+      ]
+     },
+     {
+      "id": "a_schlag_9",
+      "art": "kreis",
+      "mechanik": "GiantSnowball.H",
+      "ort": "sb_9",
+      "von": 11000,
+      "nur_in": [
+       "aussen"
+      ],
+      "fuellung": "umriss"
+     },
+     {
+      "id": "a_warn_10",
+      "art": "kreis",
+      "mechanik": "schneeball_kreis",
+      "ort": "sb_10",
+      "von": 12000,
+      "nur_in": [
+       "aussen"
+      ]
+     },
+     {
+      "id": "a_schlag_10",
+      "art": "kreis",
+      "mechanik": "GiantSnowball.H",
+      "ort": "sb_10",
+      "von": 12000,
+      "nur_in": [
+       "aussen"
+      ],
+      "fuellung": "umriss"
+     },
+     {
+      "id": "a_warn_11",
+      "art": "kreis",
+      "mechanik": "schneeball_kreis",
+      "ort": "sb_11",
+      "von": 13000,
+      "nur_in": [
+       "aussen"
+      ]
+     },
+     {
+      "id": "a_schlag_11",
+      "art": "kreis",
+      "mechanik": "GiantSnowball.H",
+      "ort": "sb_11",
+      "von": 13000,
+      "nur_in": [
+       "aussen"
+      ],
+      "fuellung": "umriss"
+     },
+     {
+      "id": "f_warn_1",
+      "art": "kreis",
+      "mechanik": "schneeball_kreis",
+      "ort": "sb_1",
+      "von": 3000,
+      "nur_in": [
+       "gruppe"
+      ]
+     },
+     {
+      "id": "f_schlag_1",
+      "art": "kreis",
+      "mechanik": "GiantSnowball.H",
+      "ort": "sb_1",
+      "von": 3000,
+      "nur_in": [
+       "gruppe"
+      ],
+      "fuellung": "umriss"
+     },
+     {
+      "id": "f_warn_2",
+      "art": "kreis",
+      "mechanik": "schneeball_kreis",
+      "ort": "sf_2",
+      "von": 4000,
+      "nur_in": [
+       "gruppe"
+      ]
+     },
+     {
+      "id": "f_schlag_2",
+      "art": "kreis",
+      "mechanik": "GiantSnowball.H",
+      "ort": "sf_2",
+      "von": 4000,
+      "nur_in": [
+       "gruppe"
+      ],
+      "fuellung": "umriss"
+     },
+     {
+      "id": "f_warn_3",
+      "art": "kreis",
+      "mechanik": "schneeball_kreis",
+      "ort": "sf_3",
+      "von": 5000,
+      "nur_in": [
+       "gruppe"
+      ]
+     },
+     {
+      "id": "f_schlag_3",
+      "art": "kreis",
+      "mechanik": "GiantSnowball.H",
+      "ort": "sf_3",
+      "von": 5000,
+      "nur_in": [
+       "gruppe"
+      ],
+      "fuellung": "umriss"
+     },
+     {
+      "id": "f_warn_4",
+      "art": "kreis",
+      "mechanik": "schneeball_kreis",
+      "ort": "sf_4",
+      "von": 6000,
+      "nur_in": [
+       "gruppe"
+      ]
+     },
+     {
+      "id": "f_schlag_4",
+      "art": "kreis",
+      "mechanik": "GiantSnowball.H",
+      "ort": "sf_4",
+      "von": 6000,
+      "nur_in": [
+       "gruppe"
+      ],
+      "fuellung": "umriss"
+     },
+     {
+      "id": "f_warn_5",
+      "art": "kreis",
+      "mechanik": "schneeball_kreis",
+      "ort": "sf_5",
+      "von": 7000,
+      "nur_in": [
+       "gruppe"
+      ]
+     },
+     {
+      "id": "f_schlag_5",
+      "art": "kreis",
+      "mechanik": "GiantSnowball.H",
+      "ort": "sf_5",
+      "von": 7000,
+      "nur_in": [
+       "gruppe"
+      ],
+      "fuellung": "umriss"
+     },
+     {
+      "id": "f_warn_6",
+      "art": "kreis",
+      "mechanik": "schneeball_kreis",
+      "ort": "sf_6",
+      "von": 8000,
+      "nur_in": [
+       "gruppe"
+      ]
+     },
+     {
+      "id": "f_schlag_6",
+      "art": "kreis",
+      "mechanik": "GiantSnowball.H",
+      "ort": "sf_6",
+      "von": 8000,
+      "nur_in": [
+       "gruppe"
+      ],
+      "fuellung": "umriss"
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Vom Schneeball getroffen",
+      "an": "du_steht",
+      "von": 8000,
+      "beispiel": true,
+      "bis": 14500,
+      "nur_in": [
+       "gruppe"
+      ],
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Treffer bis 295 vom Aufschlag."
+      }
+     },
+     {
+      "id": "treffer_gruppe",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Vom Schneeball getroffen",
+      "an": "gruppe",
+      "von": 8000,
+      "beispiel": true,
+      "bis": 14500,
+      "nur_in": [
+       "gruppe"
+      ],
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Treffer bis 295 vom Aufschlag."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "zeichen",
+      "t": 0,
+      "ansage": "Zeichen über dir",
+      "text": "Achte auf den Ton und das gelbe Zeichen über deinem Kopf.",
+      "befehl": "Lauf weg von der Gruppe.",
+      "bild": 2000
+     },
+     {
+      "id": "landet",
+      "t": 3000,
+      "ansage": "Schneeball landet außen",
+      "text": "Schau, auf welcher Seite er aufschlägt.",
+      "befehl": "Geh auf die andere Seite.",
+      "bild": 4500,
+      "nur_in": [
+       "aussen"
+      ]
+     },
+     {
+      "id": "kreis",
+      "t": 6000,
+      "ansage": "Er springt dir hinterher",
+      "text": "Halt viel Abstand, er trifft bis zum roten Ring.",
+      "befehl": "Lauf außen im Kreis.",
+      "bild": 9500,
+      "nur_in": [
+       "aussen"
+      ]
+     },
+     {
+      "id": "vorbei",
+      "t": 11500,
+      "ansage": "Nach 15 s ist Ruhe",
+      "text": "Bleib außen, bis das Zeichen weg ist.",
+      "befehl": "Lauf noch ein Stück weiter.",
+      "bild": 13500,
+      "nur_in": [
+       "aussen"
+      ]
+     },
+     {
+      "id": "kommt",
+      "t": 3000,
+      "ansage": "Er kommt zur Gruppe",
+      "text": "Zieh ihn weg, solange er noch weit draußen ist.",
+      "befehl": "Lauf jetzt los.",
+      "bild": 5500,
+      "nur_in": [
+       "gruppe"
+      ]
+     },
+     {
+      "id": "trifft",
+      "t": 7900,
+      "ansage": "Er trifft die ganze Gruppe",
+      "text": "Merk dir: Jeder Aufschlag trifft alle um dich herum.",
+      "befehl": "Lauf sofort nach außen.",
+      "bild": 8400,
+      "nur_in": [
+       "gruppe"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "beschuetzer",
+   "name": "Beschützer töten",
+   "karten": [
+    "IcyBarrier.A",
+    "beschuetzer"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "runde_1",
+     "runde_2",
+     "runde_3"
+    ]
+   },
+   "szene": {
+    "dauer": 10500,
+    "zeitachse": {
+     "start": 72400
+    },
+    "ausschnitt": [
+     -430,
+     -750,
+     720,
+     400
+    ],
+    "varianten": [
+     {
+      "id": "toeten",
+      "art": "richtig",
+      "name": "Sofort hinlaufen"
+     },
+     {
+      "id": "lassen",
+      "art": "falsch",
+      "name": "Auf Freezie bleiben"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Freezie",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mitte"
+       }
+      ]
+     },
+     {
+      "id": "schutz",
+      "art": "add",
+      "text": "Icy Protector",
+      "legende": "Icy Protector",
+      "silhouette": "konstrukt",
+      "farbe": "blau",
+      "quelle": "L2",
+      "von": 990,
+      "bis": {
+       "toeten": 8200
+      },
+      "weg": [
+       {
+        "t": 990,
+        "ort": "beschuetzer_platz"
+       }
+      ],
+      "nur_in": [
+       "toeten"
+      ],
+      "breakbar": {
+       "von": 6200,
+       "bis": 8200,
+       "beleg": {
+        "quelle": "Q1",
+        "satz": "Bei 1 % Leben bekommt er eine Breakbar, erst danach stirbt er."
+       }
+      }
+     },
+     {
+      "id": "schutz_lebt",
+      "art": "add",
+      "text": "Icy Protector",
+      "legende": "Icy Protector",
+      "silhouette": "konstrukt",
+      "farbe": "blau",
+      "quelle": "L2",
+      "von": 990,
+      "weg": [
+       {
+        "t": 990,
+        "ort": "beschuetzer_platz"
+       }
+      ],
+      "nur_in": [
+       "lassen"
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q1",
+      "nur_in": [
+       "toeten"
+      ],
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "be_du_1"
+       },
+       {
+        "t": 1700,
+        "ort": "be_du_1"
+       },
+       {
+        "t": 4500,
+        "ort": "be_du_2"
+       }
+      ]
+     },
+     {
+      "id": "du_bleibt",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q1",
+      "nur_in": [
+       "lassen"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "be_du_1"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "band",
+      "art": "faden",
+      "mechanik": "IcyBarrier.A",
+      "an": "schutz",
+      "zu": "boss",
+      "von": 4790,
+      "bis": 8200,
+      "beispiel": true,
+      "nur_in": [
+       "toeten"
+      ],
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Elf Fälle: 3,8 s nach dem Erscheinen liegt der Schutz auf Freezie."
+      }
+     },
+     {
+      "id": "band_lebt",
+      "art": "faden",
+      "mechanik": "IcyBarrier.A",
+      "an": "schutz_lebt",
+      "zu": "boss",
+      "von": 4790,
+      "nur_in": [
+       "lassen"
+      ],
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Elf Fälle: 3,8 s nach dem Erscheinen liegt der Schutz auf Freezie."
+      }
+     },
+     {
+      "id": "schild",
+      "art": "marke",
+      "symbol": "gestaerkt",
+      "legende": "Freezie hält mehr aus",
+      "an": "boss",
+      "von": 4790,
+      "beispiel": true,
+      "mechanik": "IcyBarrier.A",
+      "bis": 8200,
+      "nur_in": [
+       "toeten"
+      ]
+     },
+     {
+      "id": "schild_lebt",
+      "art": "marke",
+      "symbol": "gestaerkt",
+      "legende": "Freezie hält mehr aus",
+      "an": "boss",
+      "von": 4790,
+      "beispiel": true,
+      "mechanik": "IcyBarrier.A",
+      "nur_in": [
+       "lassen"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "erscheint",
+      "t": 0,
+      "ansage": "Ein Beschützer erscheint",
+      "text": "Dreh die Kamera, er kann auf jeder Seite stehen.",
+      "befehl": "Such den Icy Protector.",
+      "bild": 1800
+     },
+     {
+      "id": "hin",
+      "t": 2300,
+      "ansage": "Zum Beschützer",
+      "text": "Beeil dich, nach vier Sekunden schützt er Freezie.",
+      "befehl": "Lauf zu ihm und greif ihn an.",
+      "bild": 5400,
+      "nur_in": [
+       "toeten"
+      ]
+     },
+     {
+      "id": "brechen",
+      "t": 6200,
+      "ansage": "Fast tot: Breakbar",
+      "text": "Brich sie mit CC, erst dann stirbt er.",
+      "befehl": "Brich seine Breakbar.",
+      "bild": 7300,
+      "nur_in": [
+       "toeten"
+      ]
+     },
+     {
+      "id": "frei",
+      "t": 8200,
+      "ansage": "Schutz weg",
+      "text": "Lauf gleich wieder zu Freezie.",
+      "befehl": "Mach wieder Schaden an Freezie.",
+      "bild": 9200,
+      "nur_in": [
+       "toeten"
+      ]
+     },
+     {
+      "id": "bleibt",
+      "t": 2300,
+      "ansage": "Alle bleiben an Freezie",
+      "text": "Achte auf die Linie von ihm zu Freezie.",
+      "befehl": "Geh zum Beschützer.",
+      "bild": 4500,
+      "nur_in": [
+       "lassen"
+      ]
+     },
+     {
+      "id": "zaeh",
+      "t": 4790,
+      "ansage": "Freezie hält mehr aus",
+      "text": "Merk dir: Jeder weitere Beschützer macht ihn noch zäher.",
+      "befehl": "Töte zuerst den Beschützer.",
+      "bild": 7000,
+      "nur_in": [
+       "lassen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "herz",
+   "name": "Herz heilen: Schneebälle",
+   "karten": [
+    "Snowball.C",
+    "haufen",
+    "herz"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "herz"
+    ]
+   },
+   "szene": {
+    "dauer": 11400,
+    "zeitachse": {
+     "start": 36600
+    },
+    "ausschnitt": [
+     -930,
+     -700,
+     530,
+     760
+    ],
+    "varianten": [
+     {
+      "id": "werfen",
+      "art": "richtig",
+      "name": "Schneebälle werfen"
+     },
+     {
+      "id": "freezie",
+      "art": "falsch",
+      "name": "Weiter auf Freezie"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Freezie",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mitte"
+       }
+      ]
+     },
+     {
+      "id": "herz",
+      "art": "objekt", "text": "Frozen Heart",
+      "symbol": "herz", "farbe": "blau",
+      "legende": "Frozen Heart: heilen",
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "herz_herz"
+       }
+      ]
+     },
+     {
+      "id": "haufen_2",
+      "art": "objekt",
+      "symbol": "schneehaufen",
+      "farbe": "weiss",
+      "groesse": "klein",
+      "legende": "Schneeball-Haufen",
+      "quelle": "L2",
+      "von": 0,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "herz_haufen_2"
+       }
+      ],
+      "bis": 421
+     },
+     {
+      "id": "haufen_3",
+      "art": "objekt",
+      "symbol": "schneehaufen",
+      "farbe": "weiss",
+      "groesse": "klein",
+      "legende": "Schneeball-Haufen",
+      "quelle": "L2",
+      "von": 0,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "herz_haufen_3"
+       }
+      ],
+      "bis": 5104
+     },
+     {
+      "id": "haufen_4",
+      "art": "objekt",
+      "symbol": "schneehaufen",
+      "farbe": "weiss",
+      "groesse": "klein",
+      "legende": "Schneeball-Haufen",
+      "quelle": "L2",
+      "von": 0,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "herz_haufen_4"
+       }
+      ],
+      "bis": 2869
+     },
+     {
+      "id": "haufen_5",
+      "art": "objekt",
+      "symbol": "schneehaufen",
+      "farbe": "weiss",
+      "groesse": "klein",
+      "legende": "Schneeball-Haufen",
+      "quelle": "L2",
+      "von": 0,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "herz_haufen_5"
+       }
+      ],
+      "bis": 7840
+     },
+     {
+      "id": "haufen_6",
+      "art": "objekt",
+      "symbol": "schneehaufen",
+      "farbe": "weiss",
+      "groesse": "klein",
+      "legende": "Schneeball-Haufen",
+      "quelle": "L2",
+      "von": 0,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "herz_haufen_6"
+       }
+      ],
+      "bis": 787
+     },
+     {
+      "id": "haufen_7",
+      "art": "objekt",
+      "symbol": "schneehaufen",
+      "farbe": "weiss",
+      "groesse": "klein",
+      "legende": "Schneeball-Haufen",
+      "quelle": "L2",
+      "von": 0,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "herz_haufen_7"
+       }
+      ],
+      "bis": 1937
+     },
+     {
+      "id": "haufen_8",
+      "art": "objekt",
+      "symbol": "schneehaufen",
+      "farbe": "weiss",
+      "groesse": "klein",
+      "legende": "Schneeball-Haufen",
+      "quelle": "L2",
+      "von": 0,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "herz_haufen_8"
+       }
+      ]
+     },
+     {
+      "id": "haufen_9",
+      "art": "objekt",
+      "symbol": "schneehaufen",
+      "farbe": "weiss",
+      "groesse": "klein",
+      "legende": "Schneeball-Haufen",
+      "quelle": "L2",
+      "von": 0,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "herz_haufen_9"
+       }
+      ],
+      "bis": 9074
+     },
+     {
+      "id": "haufen_11",
+      "art": "objekt",
+      "symbol": "schneehaufen",
+      "farbe": "weiss",
+      "groesse": "klein",
+      "legende": "Schneeball-Haufen",
+      "quelle": "L2",
+      "von": 0,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "herz_haufen_11"
+       }
+      ],
+      "bis": 521
+     },
+     {
+      "id": "haufen_12",
+      "art": "objekt",
+      "symbol": "schneehaufen",
+      "farbe": "weiss",
+      "groesse": "klein",
+      "legende": "Schneeball-Haufen",
+      "quelle": "L2",
+      "von": 0,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "herz_haufen_12"
+       }
+      ],
+      "bis": 8874
+     },
+     {
+      "id": "haufen_14",
+      "art": "objekt",
+      "symbol": "schneehaufen",
+      "farbe": "weiss",
+      "groesse": "klein",
+      "legende": "Schneeball-Haufen",
+      "quelle": "L2",
+      "von": 6136,
+      "weg": [
+       {
+        "t": 6136,
+        "ort": "herz_haufen_14"
+       }
+      ],
+      "bis": 7674
+     },
+     {
+      "id": "wurf_1",
+      "art": "objekt",
+      "symbol": "kugel",
+      "legende": "Schneeball",
+      "beispiel": true,
+      "quelle": "L2",
+      "nur_in": [
+       "werfen"
+      ],
+      "von": 4603,
+      "bis": 5203,
+      "weg": [
+       {
+        "t": 4603,
+        "an": "du"
+       },
+       {
+        "t": 5203,
+        "ort": "herz_herz",
+        "art": "flug"
+       }
+      ]
+     },
+     {
+      "id": "wurf_2",
+      "art": "objekt",
+      "symbol": "kugel",
+      "legende": "Schneeball",
+      "beispiel": true,
+      "quelle": "L2",
+      "nur_in": [
+       "werfen"
+      ],
+      "von": 5270,
+      "bis": 5870,
+      "weg": [
+       {
+        "t": 5270,
+        "an": "du"
+       },
+       {
+        "t": 5870,
+        "ort": "herz_herz",
+        "art": "flug"
+       }
+      ]
+     },
+     {
+      "id": "wurf_3",
+      "art": "objekt",
+      "symbol": "kugel",
+      "legende": "Schneeball",
+      "beispiel": true,
+      "quelle": "L2",
+      "nur_in": [
+       "werfen"
+      ],
+      "von": 5936,
+      "bis": 6536,
+      "weg": [
+       {
+        "t": 5936,
+        "an": "du"
+       },
+       {
+        "t": 6536,
+        "ort": "herz_herz",
+        "art": "flug"
+       }
+      ]
+     },
+     {
+      "id": "wurf_4",
+      "art": "objekt",
+      "symbol": "kugel",
+      "legende": "Schneeball",
+      "beispiel": true,
+      "quelle": "L2",
+      "nur_in": [
+       "werfen"
+      ],
+      "von": 8975,
+      "bis": 9575,
+      "weg": [
+       {
+        "t": 8975,
+        "an": "du"
+       },
+       {
+        "t": 9575,
+        "ort": "herz_herz",
+        "art": "flug"
+       }
+      ]
+     },
+     {
+      "id": "wurf_5",
+      "art": "objekt",
+      "symbol": "kugel",
+      "legende": "Schneeball",
+      "beispiel": true,
+      "quelle": "L2",
+      "nur_in": [
+       "werfen"
+      ],
+      "von": 9666,
+      "bis": 10266,
+      "weg": [
+       {
+        "t": 9666,
+        "an": "du"
+       },
+       {
+        "t": 10266,
+        "ort": "herz_herz",
+        "art": "flug"
+       }
+      ]
+     },
+     {
+      "id": "wurf_6",
+      "art": "objekt",
+      "symbol": "kugel",
+      "legende": "Schneeball",
+      "beispiel": true,
+      "quelle": "L2",
+      "nur_in": [
+       "werfen"
+      ],
+      "von": 10333,
+      "bis": 10933,
+      "weg": [
+       {
+        "t": 10333,
+        "an": "du"
+       },
+       {
+        "t": 10933,
+        "ort": "herz_herz",
+        "art": "flug"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "nur_in": [
+       "werfen"
+      ],
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "herz_du_1"
+       },
+       {
+        "t": 1000,
+        "ort": "herz_du_2"
+       },
+       {
+        "t": 2300,
+        "ort": "herz_du_3"
+       },
+       {
+        "t": 2869,
+        "ort": "herz_du_4"
+       },
+       {
+        "t": 4603,
+        "ort": "herz_du_5"
+       },
+       {
+        "t": 5936,
+        "ort": "herz_du_6"
+       },
+       {
+        "t": 6700,
+        "ort": "herz_du_7"
+       },
+       {
+        "t": 7840,
+        "ort": "herz_du_8"
+       },
+       {
+        "t": 8975,
+        "ort": "herz_du_9"
+       },
+       {
+        "t": 10333,
+        "ort": "herz_du_10"
+       },
+       {
+        "t": 11400,
+        "ort": "herz_du_11"
+       }
+      ]
+     },
+     {
+      "id": "du_freezie",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q1",
+      "nur_in": [
+       "freezie"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "he_du_falsch"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "unverwundbar",
+      "art": "marke",
+      "symbol": "geschuetzt",
+      "legende": "Freezie ist unverwundbar",
+      "an": "boss",
+      "von": 0,
+      "beispiel": true,
+      "nur_in": [
+       "werfen"
+      ],
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Bei 0 % ist Freezie unverwundbar, bis er sich hochgeheilt hat."
+      }
+     },
+     {
+      "id": "unverwundbar_f",
+      "art": "marke",
+      "symbol": "geschuetzt",
+      "legende": "Freezie ist unverwundbar",
+      "an": "boss",
+      "von": 0,
+      "beispiel": true,
+      "bis": 5200,
+      "nur_in": [
+       "freezie"
+      ],
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Bei 0 % ist Freezie unverwundbar, bis er sich hochgeheilt hat."
+      }
+     },
+     {
+      "id": "heilt",
+      "art": "marke",
+      "symbol": "gestaerkt",
+      "legende": "Freezie heilt sich",
+      "an": "boss",
+      "von": 5200,
+      "beispiel": true,
+      "nur_in": [
+       "freezie"
+      ],
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Gegner, die Freezie erreichen, heilen ihn."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "frei",
+      "t": 0,
+      "ansage": "Freezie auf 0 %: Herz frei",
+      "text": "Lass Freezie in Ruhe, er ist jetzt unverwundbar.",
+      "befehl": "Such einen Schneeball-Haufen.",
+      "bild": 1500
+     },
+     {
+      "id": "holen",
+      "t": 2000,
+      "ansage": "Haufen aufheben",
+      "text": "Drück am Haufen die Interaktionstaste, dann hast du drei Schneebälle.",
+      "befehl": "Lauf zum nächsten Haufen.",
+      "bild": 4000,
+      "nur_in": [
+       "werfen"
+      ]
+     },
+     {
+      "id": "werfen",
+      "t": 4503,
+      "ansage": "Dreimal aufs Herz werfen",
+      "text": "Wirf mit der Sonderaktion, bis deine Hände leer sind.",
+      "befehl": "Wirf alle drei aufs Herz.",
+      "bild": 5570,
+      "nur_in": [
+       "werfen"
+      ]
+     },
+     {
+      "id": "naechster",
+      "t": 6636,
+      "ansage": "Nächsten Haufen holen",
+      "text": "Bleib außen, dort liegen die meisten.",
+      "befehl": "Lauf zum nächsten Haufen.",
+      "bild": 9275,
+      "nur_in": [
+       "werfen"
+      ]
+     },
+     {
+      "id": "falsch",
+      "t": 2000,
+      "ansage": "Du greifst weiter Freezie an",
+      "text": "Spar dir das, er nimmt keinen Schaden.",
+      "befehl": "Lass von Freezie ab.",
+      "bild": 3500,
+      "nur_in": [
+       "freezie"
+      ]
+     },
+     {
+      "id": "heilt",
+      "t": 5200,
+      "ansage": "Freezie heilt sich",
+      "text": "Merk dir: Bei 100 % verschwindet das Herz, und alles beginnt von vorn.",
+      "befehl": "Hol dir Schneebälle.",
+      "bild": 7000,
+      "nur_in": [
+       "freezie"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wellen",
+   "name": "Stormer und Spiker töten",
+   "karten": [
+    "stuermer",
+    "saboteure"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "herz"
+    ]
+   },
+   "szene": {
+    "dauer": 9500,
+    "zeitachse": {
+     "start": 29500,
+     "raffung": [
+      {
+       "von": 4500,
+       "bis": 9500,
+       "faktor": 2
+      }
+     ]
+    },
+    "ausschnitt": [
+     -1000,
+     -1000,
+     1000,
+     1000
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Freezie",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mitte"
+       }
+      ]
+     },
+     {
+      "id": "stuermer_1",
+      "art": "add",
+      "legende": "Ice Stormer",
+      "silhouette": "klein",
+      "farbe": "rot",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L2",
+      "von": 410,
+      "weg": [
+       {
+        "t": 410,
+        "ort": "wellen_stuermer_1_1"
+       },
+       {
+        "t": 2250,
+        "ort": "wellen_stuermer_1_1"
+       },
+       {
+        "t": 4750,
+        "ort": "wellen_stuermer_1_2"
+       }
+      ],
+      "bis": 4750
+     },
+     {
+      "id": "stuermer_2",
+      "art": "add",
+      "legende": "Ice Stormer",
+      "silhouette": "klein",
+      "farbe": "rot",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L2",
+      "von": 410,
+      "weg": [
+       {
+        "t": 410,
+        "ort": "wellen_stuermer_2_1"
+       },
+       {
+        "t": 2250,
+        "ort": "wellen_stuermer_2_1"
+       },
+       {
+        "t": 4900,
+        "ort": "wellen_stuermer_2_2"
+       }
+      ],
+      "bis": 4900
+     },
+     {
+      "id": "stuermer_3",
+      "art": "add",
+      "legende": "Ice Stormer",
+      "silhouette": "klein",
+      "farbe": "rot",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L2",
+      "von": 410,
+      "weg": [
+       {
+        "t": 410,
+        "ort": "wellen_stuermer_3_1"
+       },
+       {
+        "t": 2250,
+        "ort": "wellen_stuermer_3_1"
+       },
+       {
+        "t": 4600,
+        "ort": "wellen_stuermer_3_2"
+       }
+      ],
+      "bis": 4600
+     },
+     {
+      "id": "stuermer_4",
+      "art": "add",
+      "legende": "Ice Stormer",
+      "silhouette": "klein",
+      "farbe": "rot",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L2",
+      "von": 410,
+      "weg": [
+       {
+        "t": 410,
+        "ort": "wellen_stuermer_4_1"
+       },
+       {
+        "t": 2250,
+        "ort": "wellen_stuermer_4_1"
+       },
+       {
+        "t": 3500,
+        "ort": "wellen_stuermer_4_2"
+       }
+      ],
+      "bis": 3500
+     },
+     {
+      "id": "stuermer_5",
+      "art": "add",
+      "legende": "Ice Stormer",
+      "silhouette": "klein",
+      "farbe": "rot",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L2",
+      "von": 410,
+      "weg": [
+       {
+        "t": 410,
+        "ort": "wellen_stuermer_5_1"
+       },
+       {
+        "t": 2250,
+        "ort": "wellen_stuermer_5_1"
+       },
+       {
+        "t": 3800,
+        "ort": "wellen_stuermer_5_2"
+       }
+      ],
+      "bis": 3800
+     },
+     {
+      "id": "stuermer_6",
+      "art": "add",
+      "legende": "Ice Stormer",
+      "silhouette": "klein",
+      "farbe": "rot",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L2",
+      "von": 410,
+      "weg": [
+       {
+        "t": 410,
+        "ort": "wellen_stuermer_6_1"
+       },
+       {
+        "t": 2250,
+        "ort": "wellen_stuermer_6_1"
+       },
+       {
+        "t": 8950,
+        "ort": "wellen_stuermer_6_2"
+       }
+      ],
+      "bis": 8950,
+      "text": "Ice Stormer"
+     },
+     {
+      "id": "stuermer_7",
+      "art": "add",
+      "legende": "Ice Stormer",
+      "silhouette": "klein",
+      "farbe": "rot",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L2",
+      "von": 410,
+      "weg": [
+       {
+        "t": 410,
+        "ort": "wellen_stuermer_7_1"
+       },
+       {
+        "t": 2250,
+        "ort": "wellen_stuermer_7_1"
+       },
+       {
+        "t": 3500,
+        "ort": "wellen_stuermer_7_2"
+       }
+      ],
+      "bis": 3500
+     },
+     {
+      "id": "stuermer_8",
+      "art": "add",
+      "legende": "Ice Stormer",
+      "silhouette": "klein",
+      "farbe": "rot",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L2",
+      "von": 410,
+      "weg": [
+       {
+        "t": 410,
+        "ort": "wellen_stuermer_8_1"
+       },
+       {
+        "t": 2250,
+        "ort": "wellen_stuermer_8_1"
+       },
+       {
+        "t": 4900,
+        "ort": "wellen_stuermer_8_2"
+       }
+      ],
+      "bis": 4900
+     },
+     {
+      "id": "saboteur_1",
+      "art": "add",
+      "legende": "Ice Spiker",
+      "silhouette": "humanoid",
+      "farbe": "lila",
+      "groesse": "klein",
+      "quelle": "L2",
+      "von": 410,
+      "weg": [
+       {
+        "t": 410,
+        "ort": "wellen_saboteur_1"
+       }
+      ],
+      "text": "Ice Spiker"
+     },
+     {
+      "id": "saboteur_2",
+      "art": "add",
+      "legende": "Ice Spiker",
+      "silhouette": "humanoid",
+      "farbe": "lila",
+      "groesse": "klein",
+      "quelle": "L2",
+      "von": 410,
+      "weg": [
+       {
+        "t": 410,
+        "ort": "wellen_saboteur_2"
+       }
+      ]
+     },
+     {
+      "id": "saboteur_3",
+      "art": "add",
+      "legende": "Ice Spiker",
+      "silhouette": "humanoid",
+      "farbe": "lila",
+      "groesse": "klein",
+      "quelle": "L2",
+      "von": 410,
+      "weg": [
+       {
+        "t": 410,
+        "ort": "wellen_saboteur_3"
+       }
+      ]
+     },
+     {
+      "id": "haufen_2",
+      "art": "objekt",
+      "symbol": "schneehaufen",
+      "farbe": "weiss",
+      "groesse": "klein",
+      "legende": "Schneeball-Haufen",
+      "quelle": "L2",
+      "von": 4454,
+      "bis": 6010,
+      "weg": [
+       {
+        "t": 4454,
+        "ort": "herz_haufen_2"
+       }
+      ]
+     },
+     {
+      "id": "haufen_3",
+      "art": "objekt",
+      "symbol": "schneehaufen",
+      "farbe": "weiss",
+      "groesse": "klein",
+      "legende": "Schneeball-Haufen",
+      "quelle": "L2",
+      "von": 4560,
+      "bis": 8352,
+      "weg": [
+       {
+        "t": 4560,
+        "ort": "herz_haufen_3"
+       }
+      ]
+     },
+     {
+      "id": "haufen_4",
+      "art": "objekt",
+      "symbol": "schneehaufen",
+      "farbe": "weiss",
+      "groesse": "klein",
+      "legende": "Schneeball-Haufen",
+      "quelle": "L2",
+      "von": 4678,
+      "bis": 7234,
+      "weg": [
+       {
+        "t": 4678,
+        "ort": "herz_haufen_4"
+       }
+      ]
+     },
+     {
+      "id": "haufen_5",
+      "art": "objekt",
+      "symbol": "schneehaufen",
+      "farbe": "weiss",
+      "groesse": "klein",
+      "legende": "Schneeball-Haufen",
+      "quelle": "L2",
+      "von": 4678,
+      "weg": [
+       {
+        "t": 4678,
+        "ort": "herz_haufen_5"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q1",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "we_du_1"
+       },
+       {
+        "t": 600,
+        "ort": "we_du_1"
+       },
+       {
+        "t": 3300,
+        "ort": "we_du_2"
+       },
+       {
+        "t": 5600,
+        "ort": "we_du_2"
+       },
+       {
+        "t": 6900,
+        "ort": "we_du_3"
+       },
+       {
+        "t": 9200,
+        "ort": "we_du_4"
+       }
+      ]
+     }
+    ],
+    "flaechen": [],
+    "schritte": [
+     {
+      "id": "welle",
+      "t": 0,
+      "ansage": "Gegner kommen vom Rand",
+      "text": "Achte auf acht Stormer und drei Spiker rundherum.",
+      "befehl": "Lauf zu den nächsten Gegnern.",
+      "bild": 1500
+     },
+     {
+      "id": "toeten",
+      "t": 2250,
+      "ansage": "Stormer laufen zu Freezie",
+      "text": "Halt sie auf, bei Freezie heilen sie ihn.",
+      "befehl": "Töte sie auf dem Weg.",
+      "bild": 4000
+     },
+     {
+      "id": "schnee",
+      "t": 4800,
+      "ansage": "Tote Gegner lassen Schnee",
+      "text": "Merk dir die weißen Haufen, daraus werden Schneebälle.",
+      "befehl": "Heb gleich einen Haufen auf.",
+      "bild": 5600
+     },
+     {
+      "id": "rest",
+      "t": 7000,
+      "ansage": "Einer läuft noch",
+      "text": "Schau dich um, keiner darf durchkommen.",
+      "befehl": "Fang den letzten Stormer ab.",
+      "bild": 9200
+     }
+    ]
+   }
+  },
+  {
+   "id": "dornen",
+   "name": "Eisdornen: in die Lücken",
+   "karten": [
+    "IceSpike.H",
+    "dornen_warnung"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "herz"
+    ]
+   },
+   "szene": {
+    "dauer": 9600,
+    "zeitachse": {
+     "start": 35000
+    },
+    "ausschnitt": [
+     -830,
+     -830,
+     830,
+     830
+    ],
+    "varianten": [
+     {
+      "id": "luecke",
+      "art": "richtig",
+      "name": "In die Lücke gehen"
+     },
+     {
+      "id": "stehen",
+      "art": "falsch",
+      "name": "Stehen bleiben"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Freezie",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mitte"
+       }
+      ]
+     },
+     {
+      "id": "herz",
+      "art": "objekt", "text": "Frozen Heart",
+      "symbol": "herz", "farbe": "blau",
+      "legende": "Frozen Heart: heilen",
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "herz_herz"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q2",
+      "nur_in": [
+       "luecke"
+      ],
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "do_du_1"
+       },
+       {
+        "t": 6200,
+        "ort": "do_du_1"
+       },
+       {
+        "t": 7400,
+        "ort": "do_du_2"
+       }
+      ]
+     },
+     {
+      "id": "du_steht",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q2",
+      "nur_in": [
+       "stehen"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "do_du_1"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "satz1_1",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz1_1",
+      "von": 954
+     },
+     {
+      "id": "satz1_2",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz1_2",
+      "von": 954
+     },
+     {
+      "id": "satz1_3",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz1_3",
+      "von": 954
+     },
+     {
+      "id": "satz1_4",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz1_4",
+      "von": 954
+     },
+     {
+      "id": "satz1_5",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz1_5",
+      "von": 954
+     },
+     {
+      "id": "satz1_6",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz1_6",
+      "von": 954
+     },
+     {
+      "id": "satz1_7",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz1_7",
+      "von": 954
+     },
+     {
+      "id": "satz1_8",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz1_8",
+      "von": 954
+     },
+     {
+      "id": "satz1_9",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz1_9",
+      "von": 954
+     },
+     {
+      "id": "satz1_10",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz1_10",
+      "von": 954
+     },
+     {
+      "id": "satz1_11",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz1_11",
+      "von": 954
+     },
+     {
+      "id": "satz1_12",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz1_12",
+      "von": 954
+     },
+     {
+      "id": "satz1_13",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz1_13",
+      "von": 954
+     },
+     {
+      "id": "satz1_14",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz1_14",
+      "von": 954
+     },
+     {
+      "id": "satz1_15",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz1_15",
+      "von": 954
+     },
+     {
+      "id": "satz1_16",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz1_16",
+      "von": 954
+     },
+     {
+      "id": "satz1_17",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz1_17",
+      "von": 954
+     },
+     {
+      "id": "satz1_18",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz1_18",
+      "von": 954
+     },
+     {
+      "id": "satz1_19",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz1_19",
+      "von": 954
+     },
+     {
+      "id": "satz1_20",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz1_20",
+      "von": 954
+     },
+     {
+      "id": "satz1_21",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz1_21",
+      "von": 954
+     },
+     {
+      "id": "satz1_22",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz1_22",
+      "von": 954
+     },
+     {
+      "id": "satz1_23",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz1_23",
+      "von": 954
+     },
+     {
+      "id": "satz1_24",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz1_24",
+      "von": 954
+     },
+     {
+      "id": "satz1_25",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz1_25",
+      "von": 954
+     },
+     {
+      "id": "satz2_1",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz2_1",
+      "von": 5935
+     },
+     {
+      "id": "satz2_2",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz2_2",
+      "von": 5935
+     },
+     {
+      "id": "satz2_3",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz2_3",
+      "von": 5935
+     },
+     {
+      "id": "satz2_4",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz2_4",
+      "von": 5935
+     },
+     {
+      "id": "satz2_5",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz2_5",
+      "von": 5935
+     },
+     {
+      "id": "satz2_6",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz2_6",
+      "von": 5935
+     },
+     {
+      "id": "satz2_7",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz2_7",
+      "von": 5935
+     },
+     {
+      "id": "satz2_8",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz2_8",
+      "von": 5935
+     },
+     {
+      "id": "satz2_9",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz2_9",
+      "von": 5935
+     },
+     {
+      "id": "satz2_10",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz2_10",
+      "von": 5935
+     },
+     {
+      "id": "satz2_11",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz2_11",
+      "von": 5935
+     },
+     {
+      "id": "satz2_12",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz2_12",
+      "von": 5935
+     },
+     {
+      "id": "satz2_13",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz2_13",
+      "von": 5935
+     },
+     {
+      "id": "satz2_14",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz2_14",
+      "von": 5935
+     },
+     {
+      "id": "satz2_15",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz2_15",
+      "von": 5935
+     },
+     {
+      "id": "satz2_16",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz2_16",
+      "von": 5935
+     },
+     {
+      "id": "satz2_17",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz2_17",
+      "von": 5935
+     },
+     {
+      "id": "satz2_18",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz2_18",
+      "von": 5935
+     },
+     {
+      "id": "satz2_19",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz2_19",
+      "von": 5935
+     },
+     {
+      "id": "satz2_20",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz2_20",
+      "von": 5935
+     },
+     {
+      "id": "satz2_21",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz2_21",
+      "von": 5935
+     },
+     {
+      "id": "satz2_22",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz2_22",
+      "von": 5935
+     },
+     {
+      "id": "satz2_23",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz2_23",
+      "von": 5935
+     },
+     {
+      "id": "satz2_24",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz2_24",
+      "von": 5935
+     },
+     {
+      "id": "satz2_25",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "dornen_satz2_25",
+      "von": 5935
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "niedergeschlagen",
+      "legende": "Umgeworfen",
+      "an": "du_steht",
+      "von": 8635,
+      "beispiel": true,
+      "mechanik": "IceSpike.H",
+      "nur_in": [
+       "stehen"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "satz_1",
+      "t": 0,
+      "ansage": "Orange Kreise überall",
+      "text": "Schau auf den Boden, bevor du wirfst.",
+      "befehl": "Such eine Lücke zwischen den Kreisen.",
+      "bild": 2800
+     },
+     {
+      "id": "weiter",
+      "t": 3700,
+      "ansage": "Alle fünf Sekunden neu",
+      "text": "Bleib nicht stehen, das nächste Muster liegt anders.",
+      "befehl": "Wirf weiter und achte auf den Boden.",
+      "bild": 5000
+     },
+     {
+      "id": "satz_2",
+      "t": 5935,
+      "ansage": "Kreis unter dir",
+      "text": "Nimm dir Zeit, du hast zweieinhalb Sekunden.",
+      "befehl": "Geh in die nächste Lücke.",
+      "bild": 7500,
+      "nur_in": [
+       "luecke"
+      ]
+     },
+     {
+      "id": "bleibt",
+      "t": 5935,
+      "ansage": "Du bleibst im Kreis stehen",
+      "text": "Lauf los, sobald der Kreis erscheint.",
+      "befehl": "Geh aus dem Kreis.",
+      "bild": 7500,
+      "nur_in": [
+       "stehen"
+      ]
+     },
+     {
+      "id": "um",
+      "t": 8100,
+      "ansage": "Dornen werfen dich um",
+      "text": "Merk dir: Am Boden kannst du keine Schneebälle werfen.",
+      "befehl": "Steh auf und lauf weiter.",
+      "bild": 9200,
+      "nur_in": [
+       "stehen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "aurora",
+   "name": "Strahl: durch Freezie laufen",
+   "karten": [
+    "AuroraBeam.T",
+    "AuroraBeam.H"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "runde_2",
+     "runde_3"
+    ]
+   },
+   "szene": {
+    "dauer": 13000,
+    "zeitachse": {
+     "start": 45474
+    },
+    "ausschnitt": [
+     -800,
+     -900,
+     900,
+     800
+    ],
+    "varianten": [
+     {
+      "id": "durch",
+      "art": "richtig",
+      "name": "Durch Freezie laufen"
+     },
+     {
+      "id": "steht",
+      "art": "falsch",
+      "name": "Stehen bleiben"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Freezie",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mitte"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "nur_in": [
+       "durch"
+      ],
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "aurora_du_1"
+       },
+       {
+        "t": 500,
+        "ort": "aurora_du_2"
+       },
+       {
+        "t": 1000,
+        "ort": "aurora_du_3"
+       },
+       {
+        "t": 1700,
+        "ort": "aurora_du_4"
+       },
+       {
+        "t": 2500,
+        "ort": "aurora_du_5"
+       },
+       {
+        "t": 3000,
+        "ort": "aurora_du_6"
+       },
+       {
+        "t": 3600,
+        "ort": "aurora_du_7"
+       },
+       {
+        "t": 4500,
+        "ort": "aurora_du_8"
+       },
+       {
+        "t": 6000,
+        "ort": "aurora_du_9"
+       },
+       {
+        "t": 7500,
+        "ort": "aurora_du_10"
+       },
+       {
+        "t": 9000,
+        "ort": "aurora_du_11"
+       },
+       {
+        "t": 10500,
+        "ort": "aurora_du_12"
+       },
+       {
+        "t": 12000,
+        "ort": "aurora_du_13"
+       }
+      ]
+     },
+     {
+      "id": "du_steht",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q1",
+      "nur_in": [
+       "steht"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "au_du_steht"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "ziel",
+      "art": "marke",
+      "symbol": "auge",
+      "legende": "Der Strahl zielt auf dich",
+      "an": "du",
+      "von": 0,
+      "beispiel": true,
+      "mechanik": "AuroraBeam.T",
+      "bis": 13000,
+      "nur_in": [
+       "durch"
+      ],
+      "farbe": "lila"
+     },
+     {
+      "id": "ziel_f",
+      "art": "marke",
+      "symbol": "auge",
+      "legende": "Der Strahl zielt auf dich",
+      "an": "du_steht",
+      "von": 0,
+      "beispiel": true,
+      "mechanik": "AuroraBeam.T",
+      "bis": 3500,
+      "nur_in": [
+       "steht"
+      ],
+      "farbe": "lila"
+     },
+     {
+      "id": "strahl",
+      "art": "strahl",
+      "mechanik": "AuroraBeam.H",
+      "ort": "mitte",
+      "nach": "au_ende",
+      "von": 3500,
+      "dreht": -9,
+      "beispiel": true,
+      "nur_in": [
+       "durch"
+      ],
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Log C: In 14 s etwa 130 Grad weiter, also rund 9 Grad je Sekunde."
+      }
+     },
+     {
+      "id": "strahl_f",
+      "art": "strahl",
+      "mechanik": "AuroraBeam.H",
+      "ort": "mitte",
+      "nach": "au_ende",
+      "von": 3500,
+      "beispiel": true,
+      "nur_in": [
+       "steht"
+      ]
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Vom Strahl getroffen",
+      "an": "du_steht",
+      "von": 3600,
+      "beispiel": true,
+      "mechanik": "AuroraBeam.H",
+      "bis": 13000,
+      "nur_in": [
+       "steht"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "zeichen",
+      "t": 0,
+      "ansage": "Lila Zeichen über dir",
+      "text": "Merk dir: Es trifft den Spieler, der am weitesten weg steht.",
+      "befehl": "Lauf sofort zu Freezie.",
+      "bild": 1200
+     },
+     {
+      "id": "durch",
+      "t": 2300,
+      "ansage": "Durch Freezie hindurch",
+      "text": "Lauf auf die Seite gegenüber, bevor der Strahl kommt.",
+      "befehl": "Geh auf die andere Seite.",
+      "bild": 4000,
+      "nur_in": [
+       "durch"
+      ]
+     },
+     {
+      "id": "folgt",
+      "t": 5000,
+      "ansage": "Der Strahl dreht langsam mit",
+      "text": "Weich weiter aus, wenn er näher kommt.",
+      "befehl": "Lauf dicht um Freezie herum.",
+      "bild": 8500,
+      "nur_in": [
+       "durch"
+      ]
+     },
+     {
+      "id": "steht",
+      "t": 2300,
+      "ansage": "Du bleibst weit draußen",
+      "text": "Beeil dich, nach gut drei Sekunden kommt der Strahl.",
+      "befehl": "Lauf los, Richtung Freezie.",
+      "bild": 3750,
+      "nur_in": [
+       "steht"
+      ]
+     },
+     {
+      "id": "trifft",
+      "t": 3900,
+      "ansage": "Der Strahl trifft dich",
+      "text": "Merk dir: Er bleibt auf dir, bis du dich bewegst.",
+      "befehl": "Lauf durch Freezie hindurch.",
+      "bild": 6000,
+      "nur_in": [
+       "steht"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "frost",
+   "name": "Eislinien: dazwischen stehen",
+   "karten": [
+    "FrostPatch.H"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "runde_2",
+     "runde_3"
+    ]
+   },
+   "szene": {
+    "dauer": 9000,
+    "zeitachse": {
+     "start": 168400
+    },
+    "ausschnitt": [
+     -830,
+     -830,
+     830,
+     830
+    ],
+    "varianten": [
+     {
+      "id": "luecke",
+      "art": "richtig",
+      "name": "Zwischen die Linien"
+     },
+     {
+      "id": "mitte",
+      "art": "falsch",
+      "name": "Unter Freezie bleiben"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Freezie",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mitte"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q1",
+      "nur_in": [
+       "luecke"
+      ],
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fr_du_1"
+       },
+       {
+        "t": 1700,
+        "ort": "fr_du_1"
+       },
+       {
+        "t": 2700,
+        "ort": "fr_du_2"
+       }
+      ]
+     },
+     {
+      "id": "du_mitte",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q1",
+      "nur_in": [
+       "mitte"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fr_du_mitte"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "linie_1",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_1",
+      "von": 1508,
+      "richtung": -150.6
+     },
+     {
+      "id": "linie_2",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_2",
+      "von": 1508,
+      "richtung": 149.4
+     },
+     {
+      "id": "linie_3",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_3",
+      "von": 1508,
+      "richtung": -90.7
+     },
+     {
+      "id": "linie_4",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_4",
+      "von": 1508,
+      "richtung": 89.4
+     },
+     {
+      "id": "linie_5",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_5",
+      "von": 1508,
+      "richtung": -30.7
+     },
+     {
+      "id": "linie_6",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_6",
+      "von": 1508,
+      "richtung": 29.4
+     },
+     {
+      "id": "linie_7",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_7",
+      "von": 1790,
+      "richtung": -150.6
+     },
+     {
+      "id": "linie_8",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_8",
+      "von": 1790,
+      "richtung": 149.4
+     },
+     {
+      "id": "linie_9",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_9",
+      "von": 1790,
+      "richtung": -90.7
+     },
+     {
+      "id": "linie_10",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_10",
+      "von": 1790,
+      "richtung": 89.4
+     },
+     {
+      "id": "linie_11",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_11",
+      "von": 1790,
+      "richtung": -30.7
+     },
+     {
+      "id": "linie_12",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_12",
+      "von": 1790,
+      "richtung": 29.4
+     },
+     {
+      "id": "linie_13",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_13",
+      "von": 2062,
+      "richtung": -150.6
+     },
+     {
+      "id": "linie_14",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_14",
+      "von": 2062,
+      "richtung": 149.4
+     },
+     {
+      "id": "linie_15",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_15",
+      "von": 2062,
+      "richtung": -90.7
+     },
+     {
+      "id": "linie_16",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_16",
+      "von": 2062,
+      "richtung": 89.4
+     },
+     {
+      "id": "linie_17",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_17",
+      "von": 2062,
+      "richtung": -30.7
+     },
+     {
+      "id": "linie_18",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_18",
+      "von": 2062,
+      "richtung": 29.4
+     },
+     {
+      "id": "linie_19",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_19",
+      "von": 2344,
+      "richtung": -210.6
+     },
+     {
+      "id": "linie_20",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_20",
+      "von": 2344,
+      "richtung": 209.3
+     },
+     {
+      "id": "linie_21",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_21",
+      "von": 2344,
+      "richtung": -90.7
+     },
+     {
+      "id": "linie_22",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_22",
+      "von": 2344,
+      "richtung": 89.4
+     },
+     {
+      "id": "linie_23",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_23",
+      "von": 2344,
+      "richtung": -150.6
+     },
+     {
+      "id": "linie_24",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_24",
+      "von": 2344,
+      "richtung": 149.4
+     },
+     {
+      "id": "linie_25",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_25",
+      "von": 2344,
+      "richtung": -30.7
+     },
+     {
+      "id": "linie_26",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_26",
+      "von": 2344,
+      "richtung": 29.4
+     },
+     {
+      "id": "linie_27",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_27",
+      "von": 2344,
+      "richtung": -90.7
+     },
+     {
+      "id": "linie_28",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_28",
+      "von": 2344,
+      "richtung": 89.4
+     },
+     {
+      "id": "linie_29",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_29",
+      "von": 2344,
+      "richtung": 29.4
+     },
+     {
+      "id": "linie_30",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_30",
+      "von": 2344,
+      "richtung": -30.7
+     },
+     {
+      "id": "linie_31",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_31",
+      "von": 2623,
+      "richtung": -210.6
+     },
+     {
+      "id": "linie_32",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_32",
+      "von": 2623,
+      "richtung": 209.3
+     },
+     {
+      "id": "linie_33",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_33",
+      "von": 2623,
+      "richtung": -90.7
+     },
+     {
+      "id": "linie_34",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_34",
+      "von": 2623,
+      "richtung": 89.4
+     },
+     {
+      "id": "linie_35",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_35",
+      "von": 2623,
+      "richtung": -150.6
+     },
+     {
+      "id": "linie_36",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_36",
+      "von": 2623,
+      "richtung": 149.4
+     },
+     {
+      "id": "linie_37",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_37",
+      "von": 2623,
+      "richtung": -30.7
+     },
+     {
+      "id": "linie_38",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_38",
+      "von": 2623,
+      "richtung": 29.4
+     },
+     {
+      "id": "linie_39",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_39",
+      "von": 2623,
+      "richtung": -90.7
+     },
+     {
+      "id": "linie_40",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_40",
+      "von": 2623,
+      "richtung": 89.4
+     },
+     {
+      "id": "linie_41",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_41",
+      "von": 2623,
+      "richtung": 29.4
+     },
+     {
+      "id": "linie_42",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_42",
+      "von": 2623,
+      "richtung": -30.7
+     },
+     {
+      "id": "linie_43",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_43",
+      "von": 2909,
+      "richtung": -210.6
+     },
+     {
+      "id": "linie_44",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_44",
+      "von": 2909,
+      "richtung": 209.3
+     },
+     {
+      "id": "linie_45",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_45",
+      "von": 2909,
+      "richtung": -90.7
+     },
+     {
+      "id": "linie_46",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_46",
+      "von": 2909,
+      "richtung": 89.4
+     },
+     {
+      "id": "linie_47",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_47",
+      "von": 2909,
+      "richtung": -150.6
+     },
+     {
+      "id": "linie_48",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_48",
+      "von": 2909,
+      "richtung": 149.4
+     },
+     {
+      "id": "linie_49",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_49",
+      "von": 2909,
+      "richtung": -30.7
+     },
+     {
+      "id": "linie_50",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_50",
+      "von": 2909,
+      "richtung": 29.4
+     },
+     {
+      "id": "linie_51",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_51",
+      "von": 2909,
+      "richtung": -90.7
+     },
+     {
+      "id": "linie_52",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_52",
+      "von": 2909,
+      "richtung": 89.4
+     },
+     {
+      "id": "linie_53",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_53",
+      "von": 2909,
+      "richtung": 29.4
+     },
+     {
+      "id": "linie_54",
+      "art": "rechteck",
+      "mechanik": "FrostPatch.H",
+      "ort": "frost_stueck_54",
+      "von": 2909,
+      "richtung": -30.7
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Auf den Eislinien",
+      "an": "du_mitte",
+      "von": 1600,
+      "beispiel": true,
+      "mechanik": "FrostPatch.H",
+      "bis": 9000,
+      "nur_in": [
+       "mitte"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "linien",
+      "t": 0,
+      "ansage": "Eislinien aus der Mitte",
+      "text": "Achte auf den Boden, sechs Linien wachsen nach außen.",
+      "befehl": "Geh von der Linie herunter.",
+      "bild": 2950,
+      "nur_in": [
+       "luecke"
+      ]
+     },
+     {
+      "id": "dazwischen",
+      "t": 3000,
+      "ansage": "Platz zwischen den Linien",
+      "text": "Greif von hier weiter an, die Linien liegen 30 Sekunden.",
+      "befehl": "Bleib zwischen zwei Linien.",
+      "bild": 5000,
+      "nur_in": [
+       "luecke"
+      ]
+     },
+     {
+      "id": "darunter",
+      "t": 0,
+      "ansage": "Du stehst unter Freezie",
+      "text": "Merk dir: Unter ihm treffen sich alle sechs Linien.",
+      "befehl": "Geh ein Stück nach außen.",
+      "bild": 2950,
+      "nur_in": [
+       "mitte"
+      ]
+     },
+     {
+      "id": "schaden",
+      "t": 3000,
+      "ansage": "Hier trifft dich jede Linie",
+      "text": "Stell dich zwischen zwei Linien, dort ist nichts.",
+      "befehl": "Geh jetzt heraus.",
+      "bild": 5000,
+      "nur_in": [
+       "mitte"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "blizzard",
+   "name": "Schneesturm: Mitte halten",
+   "karten": [
+    "Blizzard.H"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "runde_3"
+    ]
+   },
+   "szene": {
+    "dauer": 14500,
+    "zeitachse": {
+     "start": 338600
+    },
+    "ausschnitt": [
+     -1020,
+     -1020,
+     1020,
+     1020
+    ],
+    "varianten": [
+     {
+      "id": "gegen",
+      "art": "richtig",
+      "name": "Gegen den Wind laufen"
+     },
+     {
+      "id": "treiben",
+      "art": "falsch",
+      "name": "Treiben lassen"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "text": "Freezie",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mitte"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q1",
+      "nur_in": [
+       "gegen"
+      ],
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bl_du_1"
+       },
+       {
+        "t": 4800,
+        "ort": "bl_du_1"
+       },
+       {
+        "t": 5900,
+        "ort": "bl_du_2"
+       },
+       {
+        "t": 8100,
+        "ort": "bl_du_3"
+       },
+       {
+        "t": 9600,
+        "ort": "bl_du_4"
+       },
+       {
+        "t": 13800,
+        "ort": "bl_du_5"
+       }
+      ]
+     },
+     {
+      "id": "du_treibt",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q1",
+      "nur_in": [
+       "treiben"
+      ],
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bl_du_1"
+       },
+       {
+        "t": 3900,
+        "ort": "bl_du_1"
+       },
+       {
+        "t": 5900,
+        "ort": "bl_du_f1"
+       },
+       {
+        "t": 7800,
+        "ort": "bl_du_f2"
+       },
+       {
+        "t": 10700,
+        "ort": "bl_du_f3"
+       },
+       {
+        "t": 12200,
+        "ort": "bl_du_f4"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "ring",
+      "art": "ring",
+      "mechanik": "Blizzard.H",
+      "ort": "mitte",
+      "von": 3811
+     },
+     {
+      "id": "kreis_1",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_1",
+      "von": 2096
+     },
+     {
+      "id": "kreis_2",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_2",
+      "von": 2096
+     },
+     {
+      "id": "kreis_3",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_3",
+      "von": 2096
+     },
+     {
+      "id": "kreis_4",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_4",
+      "von": 2096
+     },
+     {
+      "id": "kreis_5",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_5",
+      "von": 2096
+     },
+     {
+      "id": "kreis_6",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_6",
+      "von": 2096
+     },
+     {
+      "id": "kreis_7",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_7",
+      "von": 5094
+     },
+     {
+      "id": "kreis_8",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_8",
+      "von": 5094
+     },
+     {
+      "id": "kreis_9",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_9",
+      "von": 5094
+     },
+     {
+      "id": "kreis_10",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_10",
+      "von": 5094
+     },
+     {
+      "id": "kreis_11",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_11",
+      "von": 5094
+     },
+     {
+      "id": "kreis_12",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_12",
+      "von": 5094
+     },
+     {
+      "id": "kreis_13",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_13",
+      "von": 5094
+     },
+     {
+      "id": "kreis_14",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_14",
+      "von": 5094
+     },
+     {
+      "id": "kreis_15",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_15",
+      "von": 5094
+     },
+     {
+      "id": "kreis_16",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_16",
+      "von": 5094
+     },
+     {
+      "id": "kreis_17",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_17",
+      "von": 5094
+     },
+     {
+      "id": "kreis_18",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_18",
+      "von": 8096
+     },
+     {
+      "id": "kreis_19",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_19",
+      "von": 8096
+     },
+     {
+      "id": "kreis_20",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_20",
+      "von": 8096
+     },
+     {
+      "id": "kreis_21",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_21",
+      "von": 8096
+     },
+     {
+      "id": "kreis_22",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_22",
+      "von": 8096
+     },
+     {
+      "id": "kreis_23",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_23",
+      "von": 8096
+     },
+     {
+      "id": "kreis_24",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_24",
+      "von": 8096
+     },
+     {
+      "id": "kreis_25",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_25",
+      "von": 8096
+     },
+     {
+      "id": "kreis_26",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_26",
+      "von": 8096
+     },
+     {
+      "id": "kreis_27",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_27",
+      "von": 8096
+     },
+     {
+      "id": "kreis_28",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_28",
+      "von": 8096
+     },
+     {
+      "id": "kreis_29",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_29",
+      "von": 8096
+     },
+     {
+      "id": "kreis_30",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_30",
+      "von": 8096
+     },
+     {
+      "id": "kreis_31",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_31",
+      "von": 8096
+     },
+     {
+      "id": "kreis_32",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_32",
+      "von": 8096
+     },
+     {
+      "id": "kreis_33",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_33",
+      "von": 8096
+     },
+     {
+      "id": "kreis_34",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_34",
+      "von": 8096
+     },
+     {
+      "id": "kreis_35",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_35",
+      "von": 11091
+     },
+     {
+      "id": "kreis_36",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_36",
+      "von": 11091
+     },
+     {
+      "id": "kreis_37",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_37",
+      "von": 11091
+     },
+     {
+      "id": "kreis_38",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_38",
+      "von": 11091
+     },
+     {
+      "id": "kreis_39",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_39",
+      "von": 11091
+     },
+     {
+      "id": "kreis_40",
+      "art": "kreis",
+      "mechanik": "dornen_warnung",
+      "ort": "blizzard_kreis_40",
+      "von": 11091
+     },
+     {
+      "id": "wind_0",
+      "art": "pfeil",
+      "bewegung": "stoss",
+      "mechanik": "Blizzard.H",
+      "ort": "bl_wind_0",
+      "nach": "bl_wind_0_e",
+      "von": 3811,
+      "bis": 13811,
+      "legende": "Wind drückt nach außen",
+      "beispiel": true
+     },
+     {
+      "id": "wind_90",
+      "art": "pfeil",
+      "bewegung": "stoss",
+      "mechanik": "Blizzard.H",
+      "ort": "bl_wind_90",
+      "nach": "bl_wind_90_e",
+      "von": 3811,
+      "bis": 13811,
+      "legende": "Wind drückt nach außen",
+      "beispiel": true
+     },
+     {
+      "id": "wind_180",
+      "art": "pfeil",
+      "bewegung": "stoss",
+      "mechanik": "Blizzard.H",
+      "ort": "bl_wind_180",
+      "nach": "bl_wind_180_e",
+      "von": 3811,
+      "bis": 13811,
+      "legende": "Wind drückt nach außen",
+      "beispiel": true
+     },
+     {
+      "id": "wind_270",
+      "art": "pfeil",
+      "bewegung": "stoss",
+      "mechanik": "Blizzard.H",
+      "ort": "bl_wind_270",
+      "nach": "bl_wind_270_e",
+      "von": 3811,
+      "bis": 13811,
+      "legende": "Wind drückt nach außen",
+      "beispiel": true
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Im Sturmring",
+      "an": "du_treibt",
+      "von": 11900,
+      "beispiel": true,
+      "mechanik": "Blizzard.H",
+      "bis": 13811,
+      "nur_in": [
+       "treiben"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "nah",
+      "t": 0,
+      "ansage": "Schneesturm kommt",
+      "text": "Geh dicht an Freezie, der erste Ring liegt um ihn herum.",
+      "befehl": "Lauf zu Freezie.",
+      "bild": 3000
+     },
+     {
+      "id": "wind",
+      "t": 3811,
+      "ansage": "Wind drückt nach außen",
+      "text": "Weich dabei den orangen Kreisen aus, sie wandern nach außen.",
+      "befehl": "Lauf gegen den Wind.",
+      "bild": 6800,
+      "nur_in": [
+       "gegen"
+      ]
+     },
+     {
+      "id": "halten",
+      "t": 8096,
+      "ansage": "Mittleren Abstand halten",
+      "text": "Bleib weg vom äußeren Ring, er liegt zehn Sekunden.",
+      "befehl": "Lauf weiter Richtung Freezie.",
+      "bild": 10000,
+      "nur_in": [
+       "gegen"
+      ]
+     },
+     {
+      "id": "treibt",
+      "t": 3811,
+      "ansage": "Du lässt dich treiben",
+      "text": "Dreh dich zu Freezie und lauf.",
+      "befehl": "Lauf gegen den Wind.",
+      "bild": 6800,
+      "nur_in": [
+       "treiben"
+      ]
+     },
+     {
+      "id": "ring",
+      "t": 10900,
+      "ansage": "Der Wind drückt dich hinein",
+      "text": "Merk dir: Im Ring am Rand trifft es dich immer wieder.",
+      "befehl": "Lauf zurück zur Mitte.",
+      "bild": 12800,
+      "nur_in": [
+       "treiben"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "ohne_szene": []
+}

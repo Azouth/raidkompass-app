@@ -1,0 +1,269 @@
+{
+ "id": "ranger-untamed-hammer",
+ "klasse": "Ranger",
+ "spezialisierung": "Untamed",
+ "anzeige_name": "Hammer Untamed",
+ "rolle": "power_dps",
+ "nur_bosse": [],
+ "einsteiger": false,
+ "empfohlen": false,
+ "schwierigkeit": 1,
+ "leicht": "wenig_tasten",
+ "chatcode": "[&DQQIFx45SDd5AAAAtQAAAJoAAACsAQAADxsAAC8AAAAAAAAAAAAAAAAAAAABMwAA]",
+ "build": {
+  "spez": [
+   {
+    "id": 8,
+    "wahl": [
+     3,
+     1,
+     1
+    ],
+    "traits": [
+     986,
+     1001,
+     996
+    ]
+   },
+   {
+    "id": 30,
+    "wahl": [
+     1,
+     2,
+     3
+    ],
+    "traits": [
+     1069,
+     1700,
+     1888
+    ]
+   },
+   {
+    "id": 72,
+    "wahl": [
+     3,
+     1,
+     3
+    ],
+    "traits": [
+     2301,
+     2263,
+     2274
+    ]
+   }
+  ],
+  "heal": 31914,
+  "utilities": [
+   12492,
+   12542,
+   12491
+  ],
+  "elite": 63163,
+  "legenden": [],
+  "tiere": [
+   47
+  ],
+  "waffen": [
+   {
+    "satz": 1,
+    "haupt": "Hammer",
+    "neben": null
+   }
+  ]
+ },
+ "pflicht": {
+  "traits": [],
+  "skills": [],
+  "waffen": []
+ },
+ "alternativen": {},
+ "ausruestung": {
+  "werte": [
+   {
+    "plaetze": [
+     "Helm",
+     "Shoulders",
+     "Coat",
+     "Gloves",
+     "Leggings",
+     "Boots",
+     "Backpack",
+     "Amulet",
+     "Accessory1",
+     "Accessory2",
+     "Ring1",
+     "Ring2",
+     "WeaponA1",
+     "WeaponA2",
+     "WeaponB1",
+     "WeaponB2"
+    ],
+    "erlaubt": [
+     1077
+    ]
+   }
+  ],
+  "rune": [
+   24836
+  ],
+  "sigille": [
+   {
+    "satz": 1,
+    "erlaubt": [
+     24615,
+     24554
+    ]
+   }
+  ],
+  "relikt": [
+   104241
+  ],
+  "infusionen": [
+   39620
+  ],
+  "essen": [
+   41569
+  ],
+  "verbrauch": [
+   77569
+  ]
+ },
+ "anzeige": {
+  "item:104241": {
+   "name": "Relikt des Adlers",
+   "icon": "https://render.guildwars2.com/file/DFF4EB43AD0803F60D105658052321A0BE1AF02C/3592832.png"
+  },
+  "item:24554": {
+   "name": "Überlegenes Sigill der Luft",
+   "icon": "https://render.guildwars2.com/file/C337CC61DF2F5EE44B7D053EFF33059111024444/220676.png"
+  },
+  "item:24615": {
+   "name": "Überlegenes Sigill der Heftigkeit",
+   "icon": "https://render.guildwars2.com/file/D7420E430D002E07382035EF0D0F77370C4EE6B8/220662.png"
+  },
+  "item:24836": {
+   "name": "Überlegene Rune des Gelehrten",
+   "icon": "https://render.guildwars2.com/file/4378ABC0415950DAC6A05C76920392D72E242EC2/220736.png"
+  },
+  "item:39620": {
+   "name": "Mächtige +5 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/1B18A669E1900107755B12ABAA7DD2071E974C53/511835.png"
+  },
+  "item:41569": {
+   "name": "Schüssel mit süßer scharfer Butternusskürbissuppe",
+   "icon": "https://render.guildwars2.com/file/FD0A2497B8C711A73AE9A6020118A895091E68E5/561719.png"
+  },
+  "item:77569": {
+   "name": "Kuchenform mit Früchtekuchen",
+   "icon": "https://render.guildwars2.com/file/0740D7B130A25DC9A1910F4A02B892F53E6B1EDB/1322539.png"
+  },
+  "skill:12491": {
+   "name": "Siegel der Wildnis",
+   "icon": "https://render.guildwars2.com/file/C5C6F15A60FA590B2810DE5023E7402964190496/103542.png"
+  },
+  "skill:12492": {
+   "name": "Frostfalle",
+   "icon": "https://render.guildwars2.com/file/016A1099CAC468ADEE056A30551C33C74101E5D3/103074.png"
+  },
+  "skill:12542": {
+   "name": "Siegel der Jagd",
+   "icon": "https://render.guildwars2.com/file/4008F219B5DA1B0BF059EA7CF6CD3157C8ED76F8/104005.png"
+  },
+  "skill:31914": {
+   "name": "\"Wir heilen gemeinsam!\"",
+   "icon": "https://render.guildwars2.com/file/9658B6ACBC0CF618FDEF0C221C9352CA26ED33E2/103175.png"
+  },
+  "skill:63163": {
+   "name": "Stärkung des Waldes",
+   "icon": "https://render.guildwars2.com/file/387423FEEF4639CFF0A4532C06CBCB5701933331/2503712.png"
+  },
+  "spez:30": {
+   "name": "Gefechtsbeherrschung",
+   "icon": "https://render.guildwars2.com/file/A026F49FF905C0F8AFAC6EDFDE281AABE1912459/1012016.png"
+  },
+  "spez:72": {
+   "name": "Ungezähmter",
+   "icon": "https://render.guildwars2.com/file/D219A813B5312BA9D1D10A74C10E9E5F3F54936B/2503609.png"
+  },
+  "spez:8": {
+   "name": "Schießkunst",
+   "icon": "https://render.guildwars2.com/file/80FEB75663DAE60BAC59495671261C206C0BAFC3/1012014.png"
+  },
+  "trait:1001": {
+   "name": "Wolfslied",
+   "icon": "https://render.guildwars2.com/file/55D102432B71E1E26280DF6118AE5663650FEAA3/3613094.png"
+  },
+  "trait:1069": {
+   "name": "Gewetzte Schneiden",
+   "icon": "https://render.guildwars2.com/file/C83DA0F5287448140599AC20E02756149234D05B/1012642.png"
+  },
+  "trait:1700": {
+   "name": "Schreiter-Stärke",
+   "icon": "https://render.guildwars2.com/file/E0FC234BC4FF7C9AEB39DF2C9B9E57CA01D81C25/1012646.png"
+  },
+  "trait:1888": {
+   "name": "Wehrhafte Beute",
+   "icon": "https://render.guildwars2.com/file/CC4B0609160EC9B92A96CAF81023AD0C5E18B65A/1012650.png"
+  },
+  "trait:2263": {
+   "name": "Verbessernder Einschlag",
+   "icon": "https://render.guildwars2.com/file/E772E5E89C0DE45293FE6437A574702BA3672775/2503635.png"
+  },
+  "trait:2274": {
+   "name": "Wilde Symbiose",
+   "icon": "https://render.guildwars2.com/file/B367DF25F5F07C51CE5BD280C35A0E7BB19B98A3/2503640.png"
+  },
+  "trait:2301": {
+   "name": "Blendender Ausbruch",
+   "icon": "https://render.guildwars2.com/file/AD425360631C67A415F53C06FAD4027FA505474C/2503634.png"
+  },
+  "trait:986": {
+   "name": "Schützender Bund",
+   "icon": "https://render.guildwars2.com/file/38A957BBB30F1F4E346E35C75B911F23AB0E6A37/1012620.png"
+  },
+  "trait:996": {
+   "name": "Ansturm des Raubtiers",
+   "icon": "https://render.guildwars2.com/file/0771B76DEC42B44A579725E0C0C2A07F2058B65A/1012624.png"
+  },
+  "werte:1077": {
+   "name": "Berserkerhafter",
+   "attribute": [
+    "Power",
+    "Precision",
+    "CritDamage"
+   ]
+  }
+ },
+ "texte": {
+  "kurz": "Du machst Power-Schaden mit dem Hammer und brauchst dafür drei Tasten.",
+  "so_spielst_du": [
+   "Halt Strg und klick mit rechts auf die Tier-Fertigkeiten, dann kämpft dein Tier von selbst.",
+   "Bleib im entfesselten Modus, also nicht dein Tier entfesseln.",
+   "Setz Frostfalle, Waffenfertigkeit 4 und 2 ein, sobald sie bereit sind.",
+   "Lass den Auto-Angriff zwischen den Tasten bis zum Ende durchlaufen.",
+   "Für die Breakbar entfesselst du kurz dein Tier und nutzt Fertigkeit 3 und 5."
+  ],
+  "ueben": "Üb am Golem, bis du die Tasten nicht mehr suchen musst. Achte dann auf den Boss statt auf deine Leiste."
+ },
+ "links": {
+  "rotation": "https://www.youtube.com/watch?v=EVXe4FJ9Scc",
+  "weitere": [
+   "https://en.gw2skills.net/editor/?POSAIlZwuYZsNmLOuK5x7REG-DSIYRUwXGtlAVUA2en4IhxG4tExyGA-e"
+  ]
+ },
+ "quelle": {
+  "art": "video",
+  "ersteller": "Nick The Infamous",
+  "url": "https://www.youtube.com/watch?v=EVXe4FJ9Scc",
+  "abgerufen": "2026-12-23",
+  "stand_quelle": "Video vom 2026-06-09, Build-Link der Videobeschreibung",
+  "lizenz": null
+ },
+ "balance_stand": "2026-04-14",
+ "pruefung": {
+  "datum": "2026-12-23",
+  "status": "quelle_alt",
+  "faktencheck": "faktencheck-builds-li.md#ranger-untamed-hammer"
+ },
+ "richtwert": null
+}

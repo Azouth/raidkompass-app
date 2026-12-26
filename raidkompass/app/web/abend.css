@@ -1,0 +1,156 @@
+/* Raid-Abend (seiten/abend.js, teile/abend_leisten.js, teile/abend_lage.js): Lage-Kasten, Sprungleiste,
+   Boss-Leben-Leisten, Breakbar-Fenster. Farben nur ueber theme.css. Schrift mindestens 14 px. Farbe nur mit
+   Bedeutung: Akzent = du, Rot nur fuer Tod. */
+
+.ab-boss { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.ab-boss > .karte, .ab-boss > div > .karte { margin: 0; }
+/* Die Sprungleiste steht oben fest; Abschnitte halten Abstand, damit ihr Titel nicht unter der Leiste liegt */
+.ab-boss .karte { scroll-margin-top: 64px; }
+
+.ab-sprung {
+  position: sticky;
+  top: calc(-1 * var(--inhalt-oben));
+  z-index: 5;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  /* Haengt wie eine Lasche vom oberen Rand, oben buendig und unten rund. Deckend, sonst schimmert der darunter
+     rollende Text zwischen den Knoepfen durch. */
+  padding: var(--abstand-zeilen) var(--abstand-kacheln);
+  background: var(--panel);
+  border: 1px solid var(--karte-rand);
+  border-top: none;
+  border-radius: 0 0 var(--radius-kachel) var(--radius-kachel);
+  box-shadow: var(--schatten);
+}
+.ab-sprung-ziel {
+  font: inherit;
+  font-size: 14px;
+  color: var(--text-gedaempft);
+  background: transparent;
+  padding: 6px 12px;
+  border-radius: var(--radius-klein);
+  border: 1px solid var(--border-strong);
+  cursor: pointer;
+}
+.ab-sprung-ziel:hover, .ab-sprung-ziel.an { color: var(--text); border-color: var(--akzent); }
+
+.ab-kopf-zeile { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ab-kopf-zeile h2 { margin: 0 6px 0 0; font-size: 22px; font-weight: 600; color: var(--text); }
+.ab-hinweis { margin: 10px 0 0; color: var(--text-gedaempft); }
+.ab-legende { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; color: var(--text-gedaempft); margin-top: 10px; }
+.ab-legende > span { display: inline-flex; gap: 6px; align-items: center; }
+.ab-v { font-family: var(--schrift-mono); font-size: 14px; color: var(--text-gedaempft); }
+
+/* Versuche: je Versuch eine Leiste Boss-Leben 100 -> 0 (gefuellt = geschafft) */
+.ab-va { display: grid; grid-template-columns: 34px minmax(0, 1fr) minmax(150px, max-content); gap: 20px 14px; align-items: center; margin-top: 18px; }
+.ab-va-kopf { position: relative; height: 20px; font-size: 14px; color: var(--label); }
+.ab-va-kopf span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.ab-va-kopf .links { left: 0; transform: none; }
+.ab-va-kopf .rechts { right: 0; left: auto; transform: none; }
+.ab-leiste { position: relative; height: 12px; border-radius: 6px; background: var(--spur); }
+.ab-weg { position: absolute; inset: 0 auto 0 0; border-radius: 6px; background: var(--verlauf); }
+.ab-strich { position: absolute; top: -5px; bottom: -5px; width: 3px; margin-left: -1px; background: var(--text); border-radius: 1px; }
+/* Erster Tod: Kreuz in einem Kreis mit eigenem Grund und rotem Rand. Als blosses rotes Zeichen auf dem Farbverlauf
+   der Leiste war es kaum zu sehen (Kontrast 1,0 bis 3,1, Glas-Nacharbeit). */
+.ab-tod {
+  position: absolute; top: -6px; transform: translateX(-50%); display: grid; place-items: center; box-sizing: border-box;
+  width: 24px; height: 24px; border-radius: 50%; background: var(--panel); border: 2px solid var(--rot);
+  color: var(--rot); font-size: 14px; line-height: 1;
+}
+.ab-ende { font-size: 15px; color: var(--text); }
+.ab-ende small { display: block; white-space: nowrap; color: var(--text-gedaempft); font-size: 14px; margin-top: 2px; }
+.ab-rot { color: var(--rot); }
+.lg-weg { display: inline-block; width: 22px; height: 8px; border-radius: 4px; background: var(--verlauf); }
+.lg-strich { display: inline-block; width: 3px; height: 16px; background: var(--text); border-radius: 1px; }
+
+/* Versuchswahl im Titel der Zeitleiste und der Boons */
+.ab-chips .chip { font: inherit; font-size: 14px; }
+.ab-fuss { display: flex; justify-content: flex-end; margin-top: 10px; }
+
+/* Breakbar je Versuch auf gemeinsamer Zeitachse: gefuellt gebrochen, hohl nicht, gestrichelt unbekannt */
+.ab-cc { display: grid; grid-template-columns: 34px minmax(0, 1fr) 80px; gap: 10px 14px; align-items: center; }
+.ab-cc-leiste { position: relative; height: 18px; border-bottom: 1px solid var(--border-strong); }
+.ab-cc-summe { font-size: 14px; color: var(--text); white-space: nowrap; }
+.ab-bb { display: inline-block; height: 14px; border-radius: 3px; }
+.ab-cc-leiste .ab-bb { position: absolute; top: 1px; }
+.ab-legende .ab-bb { width: 16px; }
+.ab-bb.gebrochen { background: var(--text-gedaempft); }
+.ab-bb.verpasst { border: 2px solid var(--text-gedaempft); background: transparent; }
+.ab-bb.unbekannt { border: 2px dashed var(--label); background: transparent; }
+.ab-cc-achse { position: relative; height: 20px; font-family: var(--schrift-mono); font-size: 14px; color: var(--label); }
+.ab-cc-achse span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.ab-cc-achse span:first-child { transform: none; }
+
+.ab-details { margin-top: 14px; }
+.ab-details > summary { cursor: pointer; width: max-content; max-width: 100%; color: var(--text); font-weight: 600; }
+.ab-details > summary:hover { color: var(--akzent-hell); }
+.grafik-tabelle.ab-cc-tabelle { width: 100%; }
+
+/* Boss- und Versuchs-Chips sind echte Knoepfe (Tastatur), sehen aber aus wie die Chips aus theme.css */
+.ab-bosse .chip { font: inherit; font-size: 14px; }
+.ab-bosse { min-width: 0; flex: 1 1 360px; }
+/* Die Abend-Auswahl nennt Bosse und Versuche; im kleinen Fenster kuerzt sie statt die Seite quer zu schieben */
+.ab-feld-abend { min-width: 0; max-width: 100%; }
+.ab-feld-abend select { max-width: 100%; text-overflow: ellipsis; }
+
+@media (max-width: 1100px) {
+  .ab-va { grid-template-columns: 30px minmax(0, 1fr) max-content; gap: 18px 10px; }
+  .ab-cc { grid-template-columns: 30px minmax(0, 1fr) 64px; gap: 10px 10px; }
+}
+
+/* Plaetze fuer Raid-Abend live (Steuerleiste, Lage-Kasten): leer ohne Inhalt, damit das Gitter keine Luecke zeigt. */
+[data-platz="abend-steuer"]:empty, [data-platz="abend-lage"]:empty { display: none; }
+/* Steuerkarte und, waehrend der Abend laeuft, die Leiste des Leads (mitschauen.css) im Abstand des Rasters. */
+[data-platz="abend-steuer"] { display: flex; flex-direction: column; gap: 14px; }
+
+/* Lage-Kasten (teile/abend_lage.js): hoechstens drei Saetze mit Namen-Chips und Belegen je Versuch, darunter der
+   Satz fuer die Ansage ohne Namen. Der Akzent-Rand sagt "das ist neu nach dem letzten Versuch". */
+.la-kasten { border-left: 3px solid var(--akzent); }
+.la-liste { margin: 0; padding-left: 22px; display: grid; gap: 14px; }
+.la-punkt::marker { color: var(--text-gedaempft); font-weight: 600; }
+.la-satz { margin: 0; font-size: 16px; line-height: 1.45; color: var(--text); }
+.la-namen { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+.la-namen-titel { color: var(--text-gedaempft); margin-right: 2px; }
+.la-beleg { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 0; color: var(--text-gedaempft); }
+.la-beleg b { font-family: var(--schrift-mono); font-weight: 500; color: var(--text); }
+.la-beleg .neu b { color: var(--akzent-hell); font-weight: 700; }
+/* Guide-Link rechts in der Beleg-Zeile: spart eine Zeile je Satz. */
+.la-link { margin-left: auto; }
+.la-ansage { margin-top: 18px; padding: 12px 14px; border: 1px dashed var(--border-strong); border-radius: var(--radius-klein); }
+.la-ansage-text { margin: 6px 0 10px; font-size: 15px; line-height: 1.45; color: var(--text); }
+.la-ansage .knoepfe { align-items: center; }
+.la-ruhig { margin: 4px 0 0; color: var(--text-gedaempft); }
+.ab-haken-zeile { display: flex; align-items: center; gap: 4px; }
+
+/* Klappbare Karten (seiten/abend.js, KLAPPEN): zugeklappt bleibt nur der Titel, auch die Versuchswahl darin geht weg */
+/* Knopf links wie bei einem Aufklapp-Dreieck, Titel daneben; die Versuchswahl bleibt rechts.
+   `.inhalt` davor, weil kern die Kartentitel mit `.rumpf .inhalt .karte-titel` auseinanderzieht. */
+.ab-klappe > .karte-titel, .ab-klappe > :has(> .karte-titel) > .karte-titel { cursor: pointer; }
+.inhalt .ab-klappe .karte-titel { justify-content: flex-start; gap: 10px; }
+.ab-klappe .karte-titel > .chips { margin-left: auto; }
+.ab-zu > :not(.karte-titel):not(:has(> .karte-titel)),
+.ab-zu > :has(> .karte-titel) > :not(.karte-titel),
+.ab-zu .karte-titel .chips { display: none; }
+.ab-zu .karte-titel { margin-bottom: 0; }
+.ab-klapp {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: -4px 6px -4px -6px;
+  padding: 0;
+  font: inherit;
+  color: var(--text-gedaempft);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-klein);
+  cursor: pointer;
+}
+.ab-klapp::before { content: "▾"; font-size: 16px; line-height: 1; }
+.ab-zu .ab-klapp::before { content: "▸"; }
+.ab-klapp:hover, .ab-klapp:focus-visible { color: var(--text); border-color: var(--border-strong); }
+
+/* Mitglieder ohne Leadrolle: laufende Abende */
+.ab-laufend { margin: 0 0 12px; padding-left: 20px; font-size: 15px; color: var(--text); }
+.ab-laufend li + li { margin-top: 6px; }

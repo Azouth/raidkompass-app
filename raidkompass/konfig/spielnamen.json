@@ -1,0 +1,3177 @@
+{
+ "_zweck": "Gepruefte Spielnamen fuer guide_pruefen (namen_pruefen). Jedes Wort in begriffe[].wort, mechaniken[].text.name und Akteur-Texten muss aus einem Namen hier (im_guide oder en) oder aus woerter stammen. Neuer Name: erst belegen (Sprachlink im GW2-Wiki, GW2-API /v2/skills?lang=de), dann eintragen. de_amtlich null heisst: kein deutscher Name belegt. Nie selbst uebersetzen (Lesson 2026-12-15).",
+ "_woerter": "Allgemeine deutsche Woerter, Rollen und Community-Begriffe ohne Spielnamen-Anspruch. Ein Wort, das wie ein Eigenname aussieht (Zerstoerer fuer einen bestimmten Gegner), gehoert nicht hierher.",
+ "namen": [
+  {
+   "im_guide": "Abomination",
+   "en": "Abomination",
+   "de_amtlich": "Abscheulichkeit",
+   "quelle": "https://wiki.guildwars2.com/wiki/Abomination",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Adina",
+   "en": "Cardinal Adina",
+   "de_amtlich": "Kardinal Adina",
+   "quelle": "https://wiki.guildwars2.com/wiki/Cardinal_Adina",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Aegis",
+   "en": "Aegis",
+   "de_amtlich": "Aegis",
+   "quelle": "https://wiki.guildwars2.com/wiki/Aegis",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Agony",
+   "en": "Agony",
+   "de_amtlich": "Qual",
+   "quelle": "https://wiki.guildwars2.com/wiki/Agony",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Alacrity",
+   "en": "Alacrity",
+   "de_amtlich": "Tatendrang",
+   "quelle": "https://wiki.guildwars2.com/wiki/Alacrity",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Ambush",
+   "en": "Ambush",
+   "de_amtlich": "Überfall",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=79507&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Ankka",
+   "en": "Ankka",
+   "de_amtlich": "Ankka",
+   "quelle": "https://wiki.guildwars2.com/wiki/Ankka",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Annihilating Orb",
+   "en": "Annihilating Orb",
+   "de_amtlich": "Vernichtende Kugel",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=81238&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Aquatic Domain",
+   "en": "Aquatic Domain",
+   "de_amtlich": "Aquatische Domäne",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=52374&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Arsenite",
+   "en": "Prototype Arsenite",
+   "de_amtlich": "Prototyp Arsenit",
+   "quelle": "https://wiki.guildwars2.com/wiki/Prototype_Arsenite",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Arsonist",
+   "en": "Bandit Arsonist",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Bandit_Arsonist",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Ascension",
+   "en": "Ascension",
+   "de_amtlich": "Aufstieg",
+   "quelle": "https://api.guildwars2.com/v2/achievements?ids=9414&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Ascension's Sacrifice",
+   "en": "Ascension's Sacrifice",
+   "de_amtlich": "Opfer des Aufstiegs",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=81076&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Aspect of the Spear",
+   "en": "Aspect of the Spear",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Nexus_of_Eternity",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Aspect of the Staff",
+   "en": "Aspect of the Staff",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Nexus_of_Eternity",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Aspect of the Sword",
+   "en": "Aspect of the Sword",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Nexus_of_Eternity",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Aufseher",
+   "en": "Mursaat Overseer",
+   "de_amtlich": "Mursaat-Aufseher",
+   "quelle": "https://wiki.guildwars2.com/wiki/Mursaat_Overseer",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Aufwind",
+   "en": "Updraft",
+   "de_amtlich": "Aufwind",
+   "quelle": "https://wiki-de.guildwars2.com/wiki/Aufwind",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Aurora Beam",
+   "en": "Aurora Beam",
+   "de_amtlich": "Aurora-Strahl",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=53549&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Barriere",
+   "en": "Barrier",
+   "de_amtlich": "Barriere",
+   "quelle": "https://wiki-de.guildwars2.com/wiki/Barriere",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Berg",
+   "en": "Berg",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Berg",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Biting Swarm",
+   "en": "Biting Swarm",
+   "de_amtlich": "Beißender Schwarm",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=79513&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Blauer Wächter",
+   "en": "Blue Guardian",
+   "de_amtlich": "Blauer Wächter",
+   "quelle": "https://wiki-de.guildwars2.com/wiki/Blauer_Wächter",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Blizzard",
+   "en": "Blizzard",
+   "de_amtlich": "Schneesturm",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=53464&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Blob",
+   "en": "Blob of Blight",
+   "de_amtlich": "Klumpen der Pestilenz",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=75089&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Blood Shards",
+   "en": "Blood Shards",
+   "de_amtlich": "Blutscherben",
+   "quelle": "https://wiki.guildwars2.com/wiki/Blood_Shards",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Blood Shield",
+   "en": "Blood Shield",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Blood_Shield",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Bloodstone Fragment",
+   "en": "Bloodstone Fragment (Xera)",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Bloodstone_Fragment_(Xera)",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Boiling Aether",
+   "en": "Boiling Aether",
+   "de_amtlich": "Kochender Äther",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=68483&lang=de",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Bombardier",
+   "en": "Bandit Bombardier",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Bandit_Bombardier",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Boneskinner",
+   "en": "Boneskinner",
+   "de_amtlich": "Knochenhäuter",
+   "quelle": "https://wiki.guildwars2.com/api.php?action=query&prop=langlinks&lllang=de&titles=Boneskinner&format=json",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Boon",
+   "en": "Boon",
+   "de_amtlich": "Segen",
+   "quelle": "https://wiki.guildwars2.com/wiki/Boon",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Brandbomber",
+   "en": "Elite Void Brandbomber",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Harvest_Temple",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Broken King",
+   "en": "Broken King",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Broken_King",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Brutalize",
+   "en": "Brutalize",
+   "de_amtlich": "Brutal angehen",
+   "quelle": "https://wiki.guildwars2.com/wiki/Brutalize",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Cairn",
+   "en": "Cairn the Indomitable",
+   "de_amtlich": "Cairn der Unbeugsame",
+   "quelle": "https://wiki.guildwars2.com/wiki/Cairn_the_Indomitable",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Cardinal Adina",
+   "en": "Cardinal Adina",
+   "de_amtlich": "Kardinal Adina",
+   "quelle": "https://wiki.guildwars2.com/wiki/Cardinal_Adina",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Cardinal Sabir",
+   "en": "Cardinal Sabir",
+   "de_amtlich": "Kardinal Sabir",
+   "quelle": "https://wiki.guildwars2.com/wiki/Cardinal_Sabir",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Cascade",
+   "en": "Cascade",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Boneskinner",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Celestial Dash",
+   "en": "Celestial Dash",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Celestial_Dash",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Cerus",
+   "en": "Cerus",
+   "de_amtlich": "Cerus",
+   "quelle": "https://api.guildwars2.com/v2/achievements?ids=7819&lang=de",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Chains of Frost",
+   "en": "Chains of Frost",
+   "de_amtlich": "Ketten aus Frost",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=59159&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Champion",
+   "en": "Champion",
+   "de_amtlich": "Champion",
+   "quelle": "https://wiki-de.guildwars2.com/wiki/Champion",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Champion The Tormented",
+   "en": "Champion The Tormented",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Cosmic_Observatory",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Charged Soul",
+   "en": "Charged Soul",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Charged_Soul",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Claim",
+   "en": "Claim",
+   "de_amtlich": "Beanspruchen",
+   "quelle": "https://wiki.guildwars2.com/wiki/Claim",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Claw",
+   "en": "Claw of the Fallen",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Claw_of_the_Fallen",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Claw Slam",
+   "en": "Claw Slam",
+   "de_amtlich": "Scherenschlag",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=79486&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Conduit",
+   "en": "Conduit",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Decima,_the_Stormsinger",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Conjured Amalgamate",
+   "en": "Conjured Amalgamate",
+   "de_amtlich": "Beschworene Verschmelzung",
+   "quelle": "https://wiki.guildwars2.com/wiki/Conjured_Amalgamate",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Conjured Shield",
+   "en": "Conjured Shield",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Conjured_Shield",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Conjured Warrior",
+   "en": "Conjured Warrior",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Conjured_Warrior",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Construct",
+   "en": "Icebrood Construct (Sanctum Arena)",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Icebrood_Construct_(Sanctum_Arena)",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Corruption",
+   "en": "Corruption (Matthias Gabrel effect)",
+   "de_amtlich": "Verderbnis",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=34473&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Cosmic Bulwark",
+   "en": "Cosmic Bulwark",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Nexus_of_Eternity",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Cosmic Charge",
+   "en": "Cosmic Charge",
+   "de_amtlich": "Kosmische Ladung",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=80512&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Cosmic Piercer",
+   "en": "Cosmic Piercer",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Nexus_of_Eternity",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Cosmic Sunderer",
+   "en": "Cosmic Sunderer",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Nexus_of_Eternity",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Countdown",
+   "en": "Countdown",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Countdown",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Crackling Wind",
+   "en": "Crackling Wind",
+   "de_amtlich": "Knisternder Wind",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=68510&lang=de",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Crocodilian Razortooth",
+   "en": "Crocodilian Razortooth",
+   "de_amtlich": "Scharfzahn-Panzerechse",
+   "quelle": "https://api.guildwars2.com/v2/achievements?ids=9214&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Crushing Cruelty",
+   "en": "Crushing Cruelty",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Boneskinner",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Cry of Rage",
+   "en": "Cry of Rage",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Temple_of_Febe",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Cursed Artifact",
+   "en": "Cursed Artifact",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Guardian%27s_Glade",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Dagda",
+   "en": "Dagda",
+   "de_amtlich": "Dagda",
+   "quelle": "https://wiki.guildwars2.com/api.php?action=query&prop=langlinks&lllang=de&redirects=1&titles=Dagda&format=json",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Dagger Strike",
+   "en": "Dagger Strike",
+   "de_amtlich": "Dolch-Schlag",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=58489&lang=de",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Deadly Synergy",
+   "en": "Deadly Synergy",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Voice_of_the_Fallen_and_Claw_of_the_Fallen",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Death Bloom",
+   "en": "Death Bloom",
+   "de_amtlich": "Todesblüte",
+   "quelle": "https://wiki.guildwars2.com/wiki/Death_Bloom",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Death Mark",
+   "en": "Death Mark",
+   "de_amtlich": "Todeszeichen",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=48176&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Death Wind",
+   "en": "Death Wind",
+   "de_amtlich": "Todeswind",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=58546&lang=de",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Death's Embrace",
+   "en": "Death's Embrace",
+   "de_amtlich": "Umarmung des Todes",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=67160&lang=de",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Death's Hand",
+   "en": "Death's Hand",
+   "de_amtlich": "Hand des Todes",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=66564&lang=de",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Decima",
+   "en": "Decima, the Stormsinger",
+   "de_amtlich": "Decima, die Sturmsängerin",
+   "quelle": "https://wiki.guildwars2.com/wiki/Decima,_the_Stormsinger",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Deimos",
+   "en": "Deimos",
+   "de_amtlich": "Deimos",
+   "quelle": "https://wiki.guildwars2.com/wiki/Deimos",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Demonic Aura",
+   "en": "Demonic Aura (Dagda)",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Cosmic_Observatory",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Demonic Blast",
+   "en": "Demonic Blast",
+   "de_amtlich": "Dämonische Entladung",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=71082&lang=de",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Demonic Pools",
+   "en": "Demonic Pools",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Cosmic_Observatory",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Desmina",
+   "en": "Desmina",
+   "de_amtlich": "Desmina",
+   "quelle": "https://wiki.guildwars2.com/wiki/Desmina",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Despair",
+   "en": "Embodiment of Despair",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Temple_of_Febe",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Destroyer",
+   "en": "Apocalypse Bringer",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Apocalypse_Bringer",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Devouring Void",
+   "en": "Devouring Void",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Devouring_Void",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Dhuum",
+   "en": "Dhuum",
+   "de_amtlich": "Dhuum",
+   "quelle": "https://wiki.guildwars2.com/wiki/Dhuum",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Dispel",
+   "en": "Dispel",
+   "de_amtlich": "Bannen",
+   "quelle": "https://wiki.guildwars2.com/wiki/Dispel",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Distortion",
+   "en": "Entropic Distortion",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Entropic_Distortion",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Division Eternal",
+   "en": "Division Eternal",
+   "de_amtlich": "Ewige Division",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=80483&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Doppelgänger",
+   "en": "Veteran Rimewhisper Doppelganger",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Whisper_of_Jormag",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Doubled Deluge",
+   "en": "Doubled Deluge",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Voice_of_the_Fallen_and_Claw_of_the_Fallen",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Douse in Darkness",
+   "en": "Douse in Darkness",
+   "de_amtlich": "In Dunkelheit getaucht",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=58809&lang=de",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Dragonvoid",
+   "en": "The Dragonvoid",
+   "de_amtlich": "Die Drachenleere",
+   "quelle": "https://wiki.guildwars2.com/api.php?action=query&prop=langlinks&lllang=de&redirects=1&titles=The%20Dragonvoid&format=json",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Drunkard",
+   "en": "Drunkard",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Deimos",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Dual Horizon",
+   "en": "Dual Horizon",
+   "de_amtlich": "Doppelhorizont",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=68336&lang=de",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Dysapoptosis",
+   "en": "Dysapoptosis",
+   "de_amtlich": "Dysapoptose",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=68514&lang=de",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Eater of Souls",
+   "en": "Eater of Souls",
+   "de_amtlich": "Seelenverzehrer",
+   "quelle": "https://wiki.guildwars2.com/wiki/Eater_of_Souls",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Echo of Scarlet Briar",
+   "en": "Echo of Scarlet Briar",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Echo_of_Scarlet_Briar",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Echoing Blade",
+   "en": "Echoing Blade",
+   "de_amtlich": "Echoklinge",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=81271&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Elementaratem",
+   "en": "Elemental Breath",
+   "de_amtlich": "Elementaratem",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=52520&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Empowered",
+   "en": "Empowered",
+   "de_amtlich": "Gestärkt",
+   "quelle": "https://api.guildwars2.com/v2/achievements?ids=9398&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Empowering Beast",
+   "en": "Elite Empowering Beast",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Elite_Empowering_Beast",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Ender's Echo",
+   "en": "Ender's Echo",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Ender's_Echo",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Enervator",
+   "en": "Enervator",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Enervator",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Enforcer",
+   "en": "Dhuum's Enforcer",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Dhuum's_Enforcer",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Enraged Smash",
+   "en": "Enraged Smash",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Temple_of_Febe",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Envy",
+   "en": "Embodiment of Envy",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Temple_of_Febe",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Ereg",
+   "en": "Ereg, the Enabler",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Ereg,_the_Enabler",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Escort",
+   "en": "Escort",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Stronghold_of_the_Faithful",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Eternal Reflection",
+   "en": "Eternal Reflection",
+   "de_amtlich": "Ewige Reflexion",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=81209&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Ether Strikes",
+   "en": "Ether Strikes",
+   "de_amtlich": "Ätherschläge",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=56078&lang=de",
+   "datum": "2026-12-21"
+  },
+  {
+   "im_guide": "Excision Extremis",
+   "en": "Excision Extremis",
+   "de_amtlich": "Exzision Extremis",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=81053&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Executor of Waves",
+   "en": "Executor of Waves",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Guardian%27s_Glade",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Exhaust Plume",
+   "en": "Exhaust Plume",
+   "de_amtlich": "Rückstoßwolke",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=68316&lang=de",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Exposed",
+   "en": "Exposed (player)",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Exposed_(player)",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Eye of Fate",
+   "en": "Eye of Fate",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Eye_of_Fate",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Eye of Judgment",
+   "en": "Eye of Judgment",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Eye_of_Judgment",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Falling Ice",
+   "en": "Falling Ice",
+   "de_amtlich": "Eisschlag",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=59192&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Ferrous Bomb",
+   "en": "Ferrous Bomb",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Ferrous_Bomb",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Feuerodem",
+   "en": "Fire Breath",
+   "de_amtlich": "Feuerodem",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=52726&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Fixate",
+   "en": "Fixate",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Fixate",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Flak",
+   "en": "Flak Shot",
+   "de_amtlich": "Flakgeschoss",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=31544&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Flammenwand",
+   "en": "Flamewall",
+   "de_amtlich": "Flammenwand",
+   "quelle": "https://wiki.guildwars2.com/wiki/Flamewall",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Flammenwelle",
+   "en": "Flame Wave",
+   "de_amtlich": "Flammenwelle",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=52814&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Flare of Ice",
+   "en": "Flare of Ice",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Fraenir_of_Jormag",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Flash Discharge",
+   "en": "Flash Discharge",
+   "de_amtlich": "Blitzentladung",
+   "quelle": "https://wiki.guildwars2.com/wiki/Flash_Discharge",
+   "datum": "2026-12-21"
+  },
+  {
+   "im_guide": "Fleischwurm",
+   "en": "Flesh Wurm",
+   "de_amtlich": "Fleischwurm",
+   "quelle": "https://wiki-de.guildwars2.com/wiki/Fleischwurm",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Flux",
+   "en": "Flux Disruptor",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Flux_Disruptor:_Activate",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Flux Nova",
+   "en": "Flux Nova",
+   "de_amtlich": "Flux-Nova",
+   "quelle": "https://wiki.guildwars2.com/wiki/Flux_Nova",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Focused Fluxlance",
+   "en": "Focused Fluxlance",
+   "de_amtlich": "Fokussierte Fluxlanze",
+   "quelle": "https://wiki.guildwars2.com/wiki/Focused_Fluxlance",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Fractured",
+   "en": "Fractured (effect)",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Fractured_(effect)",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Fraenir",
+   "en": "Fraenir of Jormag",
+   "de_amtlich": "Fraenir Jormags",
+   "quelle": "https://wiki.guildwars2.com/api.php?action=query&prop=langlinks&lllang=de&titles=Fraenir_of_Jormag&format=json",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Freezie",
+   "en": "Freezie",
+   "de_amtlich": "Frostie",
+   "quelle": "https://wiki.guildwars2.com/api.php?action=query&prop=langlinks&lllang=de&titles=Freezie&format=json",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Frigid Fusillade",
+   "en": "Frigid Fusillade",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Fraenir_of_Jormag",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Frigid Vortex",
+   "en": "Frigid Vortex",
+   "de_amtlich": "Eisiger Vortex",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=59213&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Frost Patch",
+   "en": "Frost Patch",
+   "de_amtlich": "Frost-Stelle",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=53446&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Frostbite Aura",
+   "en": "Frostbite Aura",
+   "de_amtlich": "Erfrierungsaura",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=57593&lang=de",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Frozen Heart",
+   "en": "Freezie's Frozen Heart",
+   "de_amtlich": "Frosties gefrorenes Herz",
+   "quelle": "https://wiki.guildwars2.com/api.php?action=query&prop=langlinks&lllang=de&titles=Freezie%27s_Frozen_Heart&format=json",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Frozen Missile",
+   "en": "Frozen Missile",
+   "de_amtlich": "Gefrorenes Geschoss",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=58520&lang=de",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Frozen Wind",
+   "en": "Frozen Wind",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Frozen_Wind",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Fumaroller",
+   "en": "Fumaroller",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Fumaroller",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Furcht",
+   "en": "Fear",
+   "de_amtlich": "Furcht",
+   "quelle": "https://wiki-de.guildwars2.com/wiki/Furcht",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Fusillade",
+   "en": "Frigid Fusillade",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Fraenir_of_Jormag",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Gambler",
+   "en": "Gambler",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Deimos",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Geister-Horde",
+   "en": "Spirit Horde",
+   "de_amtlich": "Geister-Horde",
+   "quelle": "https://wiki.guildwars2.com/wiki/Spirit_Horde",
+   "datum": "2026-12-21"
+  },
+  {
+   "im_guide": "Ghastly Rampage",
+   "en": "Ghastly Rampage",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Ghastly_Rampage",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Ghostly Barrage",
+   "en": "Ghostly Barrage",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Voice_of_the_Fallen_and_Claw_of_the_Fallen",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Ghostly Grasp",
+   "en": "Ghostly Grasp",
+   "de_amtlich": "Geisterhafter Griff",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=58262&lang=de",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Giant Snowball",
+   "en": "Giant Snowball",
+   "de_amtlich": "Riesenschneeball",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=53514&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Gift",
+   "en": "Poisoned",
+   "de_amtlich": "Gift",
+   "quelle": "https://wiki-de.guildwars2.com/wiki/Gift",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Glenna",
+   "en": "Scholar Glenna",
+   "de_amtlich": "Gelehrte Glenna",
+   "quelle": "https://wiki.guildwars2.com/wiki/Scholar_Glenna",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Gluttony",
+   "en": "Embodiment of Gluttony",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Temple_of_Febe",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Goliath",
+   "en": "Champion Void Goliath",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Harvest_Temple",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Gorseval",
+   "en": "Gorseval the Multifarious",
+   "de_amtlich": "Gorseval der Facettenreiche",
+   "quelle": "https://wiki.guildwars2.com/wiki/Gorseval_the_Multifarious",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Grasp",
+   "en": "Grasp",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Boneskinner",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Grasping Horror",
+   "en": "Grasping Horror",
+   "de_amtlich": "Zupackendes Grauen",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=66246&lang=de",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Gravitational Wave",
+   "en": "Gravitational Wave",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Old_Lion's_Court",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Gravity Hammer",
+   "en": "Gravity Hammer",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Old_Lion's_Court",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Gree",
+   "en": "Gree, the Bringer",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Gree,_the_Bringer",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Greed",
+   "en": "Greed",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Greed",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Greer",
+   "en": "Greer, the Blightbringer",
+   "de_amtlich": "Greer, der Pestilenzbringer",
+   "quelle": "https://wiki.guildwars2.com/wiki/Greer,_the_Blightbringer",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Groundshaker",
+   "en": "Groundshaker",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Voice_of_the_Fallen_and_Claw_of_the_Fallen",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Grüner Wächter",
+   "en": "Green Guardian",
+   "de_amtlich": "Grüner Wächter",
+   "quelle": "https://wiki-de.guildwars2.com/wiki/Grüner_Wächter",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Guldhem",
+   "en": "Guldhem",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Guldhem",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Hammer Lunge",
+   "en": "Hammer Lunge",
+   "de_amtlich": "Hammer-Ausfall",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=58497&lang=de",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Hammer Spin",
+   "en": "Hammer Spin",
+   "de_amtlich": "Hammer-Drehschlag",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=58132&lang=de",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Hand of Erosion",
+   "en": "Hand of Erosion",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Hand_of_Erosion",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Hand of Eruption",
+   "en": "Hand of Eruption",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Hand_of_Eruption",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Heaven's Palm",
+   "en": "Heaven's Palm",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Kaineng_Overlook",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Hollowed Bomber",
+   "en": "Hollowed Bomber",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Hollowed_Bomber",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Hydra",
+   "en": "Ancient Invoked Hydra",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Ancient_Invoked_Hydra",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Ice Arm Swing",
+   "en": "Ice Arm Swing",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Shiverpeaks_Pass",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Ice Flail",
+   "en": "Ice Flail",
+   "de_amtlich": "Eisflegel",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=58501&lang=de",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Ice Shatter",
+   "en": "Ice Shatter",
+   "de_amtlich": "Eis zerschmettern",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=59078&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Ice Shock Wave",
+   "en": "Ice Shock Wave",
+   "de_amtlich": "Eisstoßwelle",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=58184,58230,58740&lang=de",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Ice Spiker",
+   "en": "Ice Spiker",
+   "de_amtlich": "Eis-Saboteur",
+   "quelle": "https://wiki.guildwars2.com/api.php?action=query&prop=langlinks&lllang=de&titles=Ice_Spiker&format=json",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Ice Stormer",
+   "en": "Ice Stormer",
+   "de_amtlich": "Eis-Stürmer",
+   "quelle": "https://wiki.guildwars2.com/api.php?action=query&prop=langlinks&lllang=de&titles=Ice_Stormer&format=json",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Ice Tempest",
+   "en": "Ice Tempest",
+   "de_amtlich": "Eis-Sturmwind",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=59255&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Icebrood Construct",
+   "en": "Icebrood Construct",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Icebrood_Construct",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Icebrood Elemental",
+   "en": "Veteran Icebrood Elemental",
+   "de_amtlich": "Veteran Eisbrut-Elementar",
+   "quelle": "https://wiki.guildwars2.com/api.php?action=query&prop=langlinks&lllang=de&titles=Veteran_Icebrood_Elemental&format=json",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Icequake",
+   "en": "Icequake",
+   "de_amtlich": "Eisbeben",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=58811&lang=de",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Icy Barrier",
+   "en": "Icy Barrier",
+   "de_amtlich": "Eisige Barriere",
+   "quelle": "https://wiki.guildwars2.com/api.php?action=query&prop=langlinks&lllang=de&titles=Icy_Barrier&format=json",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Icy Protector",
+   "en": "Icy Protector",
+   "de_amtlich": "Eisiger Beschützer",
+   "quelle": "https://wiki.guildwars2.com/api.php?action=query&prop=langlinks&lllang=de&titles=Icy_Protector&format=json",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Icy Slash",
+   "en": "Icy Slash",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Whisper_of_Jormag",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Icy Slice",
+   "en": "Icy Slice",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Whisper_of_Jormag",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Imminent Death",
+   "en": "Imminent Death",
+   "de_amtlich": "Unmittelbarer Tod",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=67859&lang=de",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Immobilisieren",
+   "en": "Immobile",
+   "de_amtlich": "Immobilisieren",
+   "quelle": "https://wiki.guildwars2.com/wiki/Immobile",
+   "datum": "2026-12-21"
+  },
+  {
+   "im_guide": "Indigo",
+   "en": "Prototype Indigo",
+   "de_amtlich": "Prototyp Indigo",
+   "quelle": "https://wiki.guildwars2.com/wiki/Prototype_Indigo",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Influence of the Void",
+   "en": "Influence of the Void",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Harvest_Temple",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Insatiable",
+   "en": "Insatiable",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Temple_of_Febe",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Insidious Projection",
+   "en": "Insidious Projection",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Insidious_Projection",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Intervention",
+   "en": "Intervention",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Intervention",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Ion Shield",
+   "en": "Ion Shield",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Ion_Shield",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Issue Challenge",
+   "en": "Issue Challenge",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Issue_Challenge",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Jackal",
+   "en": "Jackal",
+   "de_amtlich": "Schakal",
+   "quelle": "https://wiki.guildwars2.com/wiki/Jackal",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Jade Lob",
+   "en": "Jade Lob",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Kaineng_Overlook",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Jade Scout",
+   "en": "Jade Scout",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Jade_Scout",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Jade Soldier",
+   "en": "Jade Soldier",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Jade_Soldier",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Jolly Donny",
+   "en": "Jolly Donny",
+   "de_amtlich": "Fröhlicher Donny",
+   "quelle": "https://wiki.guildwars2.com/api.php?action=query&prop=langlinks&lllang=de&titles=Jolly_Donny&format=json",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Jormag",
+   "en": "Jormag",
+   "de_amtlich": "Jormag",
+   "quelle": "https://wiki.guildwars2.com/api.php?action=query&prop=langlinks&lllang=de&redirects=1&titles=Jormag&format=json",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Judgment of Eternity",
+   "en": "Judgment of Eternity",
+   "de_amtlich": "Urteil der Ewigkeit",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=80629&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Jutting Ice Spikes",
+   "en": "Jutting Ice Spikes",
+   "de_amtlich": "Hervorstehende Eisdornen",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=53475&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Karde",
+   "en": "Karde",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Karde",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "KC",
+   "en": "Keep Construct",
+   "de_amtlich": "Festenkonstrukt",
+   "quelle": "https://wiki.guildwars2.com/wiki/Keep_Construct",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Keep Construct",
+   "en": "Keep Construct",
+   "de_amtlich": "Festenkonstrukt",
+   "quelle": "https://wiki.guildwars2.com/wiki/Keep_Construct",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Kela",
+   "en": "Kela, Seneschal of Waves",
+   "de_amtlich": "Kela",
+   "quelle": "https://api.guildwars2.com/v2/achievements?ids=9214&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Kenut",
+   "en": "Kenut",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Kenut",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Kernan",
+   "en": "Kernan",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Kernan",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Knuckles",
+   "en": "\"Knuckles\"",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/\"Knuckles\"",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Konfusion",
+   "en": "Confusion",
+   "de_amtlich": "Konfusion",
+   "quelle": "https://wiki-de.guildwars2.com/wiki/Konfusion",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Krait",
+   "en": "Krait",
+   "de_amtlich": "Krait",
+   "quelle": "https://wiki.guildwars2.com/wiki/Krait",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Kralkatorrik",
+   "en": "Kralkatorrik",
+   "de_amtlich": "Kralkatorrik",
+   "quelle": "https://wiki.guildwars2.com/api.php?action=query&prop=langlinks&lllang=de&redirects=1&titles=Kralkatorrik&format=json",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Kühle",
+   "en": "Chilled",
+   "de_amtlich": "Kühle",
+   "quelle": "https://wiki.guildwars2.com/wiki/Chilled",
+   "datum": "2026-12-21"
+  },
+  {
+   "im_guide": "Langsamkeit",
+   "en": "Slow",
+   "de_amtlich": "Langsamkeit",
+   "quelle": "https://wiki-de.guildwars2.com/wiki/Langsamkeit",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Launch Pad",
+   "en": "Launch Pad",
+   "de_amtlich": "Startrampe",
+   "quelle": "https://wiki.guildwars2.com/wiki/Launch_Pad",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Lava Elemental",
+   "en": "Lava Elemental",
+   "de_amtlich": "Lava-Elementar",
+   "quelle": "https://wiki.guildwars2.com/wiki/Lava_Elemental",
+   "datum": "2026-12-21"
+  },
+  {
+   "im_guide": "Legendary Icebrood Construct",
+   "en": "Legendary Icebrood Construct",
+   "de_amtlich": "Legende Eisbrut-Konstrukt",
+   "quelle": "https://wiki.guildwars2.com/api.php?action=query&prop=langlinks&lllang=de&titles=Legendary_Icebrood_Construct&format=json",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Lethal Coalescence",
+   "en": "Lethal Coalescence",
+   "de_amtlich": "Tödliche Koaleszenz",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=59441&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Li",
+   "en": "Minister Li",
+   "de_amtlich": "Minister Li",
+   "quelle": "https://wiki.guildwars2.com/wiki/Minister_Li",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Lich",
+   "en": "Lich",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Lich",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Light Thief",
+   "en": "Light Thief",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Light_Thief",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Light Thieves",
+   "en": "Light Thief",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Light_Thief",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Lightning Strike",
+   "en": "Lightning Strike",
+   "de_amtlich": "Blitzschlag",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=79448&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Loose Sand",
+   "en": "Loose Sand",
+   "de_amtlich": null,
+   "quelle": "https://api.guildwars2.com/v2/achievements?ids=9202&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Lost Spirit",
+   "en": "Lost Spirit (Hall of Chains)",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Lost_Spirit_(Hall_of_Chains)",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Madness",
+   "en": "Madness",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Madness",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Magic Blast",
+   "en": "Magic Blast",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Magic_Blast",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Magic Storm",
+   "en": "Magic Storm",
+   "de_amtlich": "Magie-Sturm",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=31419&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Mai Trin",
+   "en": "Captain Mai Trin",
+   "de_amtlich": "Kapitän Mai Trin",
+   "quelle": "https://wiki.guildwars2.com/wiki/Captain_Mai_Trin",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Malice",
+   "en": "Embodiment of Malice",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Temple_of_Febe",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Malicious Shadow",
+   "en": "Malicious Shadow",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Temple_of_Febe",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Matriarch",
+   "en": "Wyvern Matriarch",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Wyvern_Matriarch",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Matthias",
+   "en": "Matthias Gabrel",
+   "de_amtlich": "Matthias Gabrel",
+   "quelle": "https://wiki.guildwars2.com/wiki/Matthias_Gabrel",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "McLeod the Silent",
+   "en": "McLeod the Silent",
+   "de_amtlich": "McLeod der Stille",
+   "quelle": "https://wiki.guildwars2.com/wiki/McLeod_the_Silent",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Mech Rider",
+   "en": "The Mech Rider",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Kaineng_Overlook",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Messenger",
+   "en": "Dhuum's Messenger",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Dhuum's_Messenger",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Mind Crush",
+   "en": "Mind Crush",
+   "de_amtlich": "Geist zerschlagen",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=37613&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Mindblade",
+   "en": "The Mindblade",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Kaineng_Overlook",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Minister Li",
+   "en": "Minister Li",
+   "de_amtlich": "Minister Li",
+   "quelle": "https://wiki.guildwars2.com/wiki/Minister_Li",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Minotaurus",
+   "en": "Minotaur",
+   "de_amtlich": "Minotaurus",
+   "quelle": "https://wiki-de.guildwars2.com/wiki/Minotaurus",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Mordremoth",
+   "en": "Mordremoth",
+   "de_amtlich": "Mordremoth",
+   "quelle": "https://wiki.guildwars2.com/api.php?action=query&prop=langlinks&lllang=de&redirects=1&titles=Mordremoth&format=json",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Narella",
+   "en": "Narella",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Narella",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Necromancer",
+   "en": "Necromancer",
+   "de_amtlich": "Nekromant",
+   "quelle": "https://wiki.guildwars2.com/api.php?action=query&prop=langlinks&lllang=de&titles=Necromancer&format=json",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Necrosis",
+   "en": "Necrosis",
+   "de_amtlich": "Nekrose",
+   "quelle": "https://wiki.guildwars2.com/wiki/Necrosis",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Necrotic Ritual",
+   "en": "Necrotic Ritual",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Necrotic_Ritual",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Nikare",
+   "en": "Nikare",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Nikare",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Noxious Vapor Blade",
+   "en": "Noxious Vapor Blade",
+   "de_amtlich": "Schädliche Dampfklinge",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=68346&lang=de",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Nuhoch-Enttarnung",
+   "en": "Nuhoch Stealth Detection",
+   "de_amtlich": "Nuhoch-Enttarnung",
+   "quelle": "https://wiki.guildwars2.com/wiki/Nuhoch_Stealth_Detection",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Obliterator",
+   "en": "Champion Void Obliterator",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Harvest_Temple",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Obliterators",
+   "en": "Champion Void Obliterator",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Harvest_Temple",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Over Here",
+   "en": "Over Here!",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Over_Here!",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Patriarch",
+   "en": "Wyvern Patriarch",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Wyvern_Patriarch",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Pernicious Vortex",
+   "en": "Pernicious Vortex",
+   "de_amtlich": "Bösartiger Vortex",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=68505&lang=de",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Petrify",
+   "en": "Petrify",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Temple_of_Febe",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Photon Saturation",
+   "en": "Photon Saturation",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Photon_Saturation",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Planet Crash",
+   "en": "Planet Crash",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Cosmic_Observatory",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Power of the Void",
+   "en": "Power of the Void",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Power_of_the_Void",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Power Transfer",
+   "en": "Power Transfer",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Old_Lion's_Court",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Pride",
+   "en": "Pride (NPC)",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Pride_(NPC)",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Primordus",
+   "en": "Primordus",
+   "de_amtlich": "Primordus",
+   "quelle": "https://wiki.guildwars2.com/api.php?action=query&prop=langlinks&lllang=de&redirects=1&titles=Primordus&format=json",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Probability Distribution",
+   "en": "Probability Distribution",
+   "de_amtlich": "Wahrscheinlichkeitsverteilung",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=80809&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Protect",
+   "en": "Protect",
+   "de_amtlich": "Beschützen",
+   "quelle": "https://wiki.guildwars2.com/wiki/Protect",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Protection",
+   "en": "Protection",
+   "de_amtlich": "Schutz",
+   "quelle": "https://wiki.guildwars2.com/wiki/Protection",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Proto-Greerling",
+   "en": "Champion Proto-Greerling",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Champion_Proto-Greerling",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Purifying Light",
+   "en": "Purifying Light",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Cosmic_Observatory",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Pylon",
+   "en": "Pylon",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Pylon",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Pyre Guardian",
+   "en": "Pyre Guardian",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Pyre_Guardian",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Qadim",
+   "en": "Qadim",
+   "de_amtlich": "Qadim",
+   "quelle": "https://wiki.guildwars2.com/wiki/Qadim",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Qadim the Peerless",
+   "en": "Qadim the Peerless",
+   "de_amtlich": "Qadim der Unvergleichliche",
+   "quelle": "https://wiki.guildwars2.com/wiki/Qadim_the_Peerless",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Quaggan",
+   "en": "Quaggan",
+   "de_amtlich": "Quaggan",
+   "quelle": "https://wiki.guildwars2.com/wiki/Quaggan",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Quickness",
+   "en": "Quickness",
+   "de_amtlich": "Schnelligkeit",
+   "quelle": "https://wiki.guildwars2.com/wiki/Quickness",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Rage",
+   "en": "Embodiment of Rage",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Temple_of_Febe",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Raging Storm",
+   "en": "Raging Storm",
+   "de_amtlich": "Tobender Sturm",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=80810&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Rain of Blades",
+   "en": "Rain of Blades",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Kaineng_Overlook",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Rain of Comets",
+   "en": "Rain of Comets",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Cosmic_Observatory",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Raven Leap",
+   "en": "Raven Leap",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Fraenir_of_Jormag",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Reanimated Antipathy",
+   "en": "Reanimated Antipathy",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Reanimated_Antipathy",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Reanimated Hatred",
+   "en": "Reanimated Hatred",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Reanimated_Hatred",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Reanimated Malice",
+   "en": "Reanimated Malice",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Reanimated_Malice",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Reanimated Spite",
+   "en": "Reanimated Spite",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Reanimated_Spite",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Reaper",
+   "en": "Reaper of Flesh",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Reaper_of_Flesh",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Reeg",
+   "en": "Reeg, the Blighter",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Reeg,_the_Blighter",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Reflexion",
+   "en": "Reflect",
+   "de_amtlich": "Reflexion",
+   "quelle": "https://wiki-de.guildwars2.com/wiki/Reflexion",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Regret",
+   "en": "Embodiment of Regret",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Temple_of_Febe",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Rend Asunder",
+   "en": "Rend Asunder",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Guardian%27s_Glade",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Residual Anxiety",
+   "en": "Residual Anxiety",
+   "de_amtlich": null,
+   "quelle": "https://api.guildwars2.com/v2/achievements?ids=7833&lang=de",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Resolution",
+   "en": "Resolution",
+   "de_amtlich": "Entschlossenheit",
+   "quelle": "https://wiki.guildwars2.com/wiki/Resolution",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Retriever Projection",
+   "en": "Retriever Projection",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Retriever_Projection",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Riesenschneeball",
+   "en": "Giant Snowball",
+   "de_amtlich": "Riesenschneeball",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=53514&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Rigom",
+   "en": "Rigom",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Rigom",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Ritualist",
+   "en": "The Ritualist",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Kaineng_Overlook",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Roter Wächter",
+   "en": "Red Guardian",
+   "de_amtlich": "Roter Wächter",
+   "quelle": "https://wiki-de.guildwars2.com/wiki/Roter_Wächter",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Rupture",
+   "en": "Rupture",
+   "de_amtlich": "Riss",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=68420&lang=de",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Sabetha",
+   "en": "Sabetha the Saboteur",
+   "de_amtlich": "Sabetha die Saboteurin",
+   "quelle": "https://wiki.guildwars2.com/wiki/Sabetha_the_Saboteur",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Sabir",
+   "en": "Cardinal Sabir",
+   "de_amtlich": "Kardinal Sabir",
+   "quelle": "https://wiki.guildwars2.com/wiki/Cardinal_Sabir",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Saboteur",
+   "en": "Bandit Saboteur",
+   "de_amtlich": "Banditen-Saboteur",
+   "quelle": "https://wiki.guildwars2.com/wiki/Bandit_Saboteur",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Saltspray Dragon",
+   "en": "Champion Void Saltspray Dragon",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Harvest_Temple",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Samarog",
+   "en": "Samarog",
+   "de_amtlich": "Samarog",
+   "quelle": "https://wiki.guildwars2.com/wiki/Samarog",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Sanctuary Prism",
+   "en": "Sanctuary Prism",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Sanctuary_Prism",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Sapper",
+   "en": "Bandit Sapper",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Bandit_Sapper",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Sapper Bomb",
+   "en": "Sapper Bomb",
+   "de_amtlich": "Pionierbombe",
+   "quelle": "https://wiki.guildwars2.com/wiki/Sapper_Bomb",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Saul",
+   "en": "Saul D'Alessio",
+   "de_amtlich": "Saul D'Alessio",
+   "quelle": "https://wiki.guildwars2.com/wiki/Saul_D'Alessio",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Scalding Wave",
+   "en": "Scalding Wave",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Guardian%27s_Glade",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Scarlet Phantom",
+   "en": "Scarlet Phantom",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Scarlet_Phantom",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Schakal",
+   "en": "Jackal",
+   "de_amtlich": "Schakal",
+   "quelle": "https://wiki-de.guildwars2.com/wiki/Schakal",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Seeker",
+   "en": "Seeker",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Seeker",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Seismic Crush",
+   "en": "Seismic Crush",
+   "de_amtlich": "Seismischer Schlag",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=58518&lang=de",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Shatter Arm",
+   "en": "Shatter Arm",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Shiverpeaks_Pass",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Shiverpeaks Pass",
+   "en": "Shiverpeaks Pass",
+   "de_amtlich": "Zittergipfel-Pass",
+   "quelle": "https://wiki.guildwars2.com/api.php?action=query&prop=langlinks&lllang=de&titles=Shiverpeaks_Pass&format=json",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Shooting Stars",
+   "en": "Shooting Stars",
+   "de_amtlich": "Sternschnuppen",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=69560&lang=de",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Signet",
+   "en": "Unnatural Signet",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Unnatural_Signet",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Skullpiercer",
+   "en": "Void Skullpiercer",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Harvest_Temple",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Slice Through Reality",
+   "en": "Slice Through Reality",
+   "de_amtlich": "Die Realität zerschlitzen",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=80585&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Slithering Rime",
+   "en": "Slithering Rime",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Whisper_of_Jormag",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Slothasor",
+   "en": "Slothasor",
+   "de_amtlich": "Faultierion",
+   "quelle": "https://wiki.guildwars2.com/wiki/Slothasor",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Slubling",
+   "en": "Slubling",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Slubling",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Sniper",
+   "en": "The Sniper",
+   "de_amtlich": "Scharfschütze",
+   "quelle": "https://api.guildwars2.com/v2/achievements?ids=6546&lang=de",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Snowblind",
+   "en": "Snowblind",
+   "de_amtlich": "Schneeblind",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=58276&lang=de",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Soo-Won",
+   "en": "Soo-Won",
+   "de_amtlich": "Soo-Won",
+   "quelle": "https://wiki.guildwars2.com/api.php?action=query&prop=langlinks&lllang=de&redirects=1&titles=Soo-Won&format=json",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Soul Feast",
+   "en": "Soul Feast",
+   "de_amtlich": "Seelenschmaus",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=70567&lang=de",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Soul Rift",
+   "en": "Soul Rift",
+   "de_amtlich": "Seelenriss",
+   "quelle": "https://wiki.guildwars2.com/wiki/Soul_Rift",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Soulless Horror",
+   "en": "Soulless Horror",
+   "de_amtlich": "Seelenloser Schrecken",
+   "quelle": "https://wiki.guildwars2.com/wiki/Soulless_Horror",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Soulless Torrent",
+   "en": "Soulless Torrent",
+   "de_amtlich": "Seelenlose Flut",
+   "quelle": "https://wiki.guildwars2.com/wiki/Soulless_Torrent",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Spaghettification",
+   "en": "Spaghettification",
+   "de_amtlich": "Spaghettifizierung",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=68530&lang=de",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Spinning Nebula",
+   "en": "Spinning Nebula",
+   "de_amtlich": "Kreisender Nebel",
+   "quelle": "https://api.guildwars2.com/v2/achievements?ids=7794&lang=de",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Spreading Ice",
+   "en": "Spreading Ice",
+   "de_amtlich": "Sich ausbreitendes Eis",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=59102&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Stability",
+   "en": "Stability",
+   "de_amtlich": "Stabilität",
+   "quelle": "https://wiki.guildwars2.com/wiki/Stability",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Stomp",
+   "en": "Stomp",
+   "de_amtlich": "Stampfen",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=79456&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Sulfuric Geyser",
+   "en": "Sulfuric Geyser",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Sulfuric_Geyser",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Superspeed",
+   "en": "Superspeed",
+   "de_amtlich": "Supergeschwindigkeit",
+   "quelle": "https://wiki.guildwars2.com/wiki/Superspeed",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Surrounding Curse",
+   "en": "Surrounding Curse",
+   "de_amtlich": "Umzingelnder Fluch",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=81230&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Surveilled",
+   "en": "Surveilled",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Surveilled",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Swiftness",
+   "en": "Swiftness",
+   "de_amtlich": "Eile",
+   "quelle": "https://wiki.guildwars2.com/wiki/Swiftness",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Tantrum",
+   "en": "Tantrum",
+   "de_amtlich": "Tobsuchtsanfall",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=79398&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "The Tormented",
+   "en": "The Tormented",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Cosmic_Observatory",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "The Voice and the Claw",
+   "en": "The Voice and the Claw",
+   "de_amtlich": "Die Stimme und die Klaue",
+   "quelle": "https://wiki-de.guildwars2.com/api.php?action=query&prop=langlinks&lllang=en&titles=Die_Stimme_und_die_Klaue&format=json",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Thief",
+   "en": "Thief",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Deimos",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Thousand Strikes",
+   "en": "Thousand Strikes",
+   "de_amtlich": "Tausend Schläge",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=80555&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Thug",
+   "en": "Bandit Thug",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Bandit_Thug",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Thunderclap",
+   "en": "Thunderclap",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Thunderclap_(Conjured_Amalgamate)",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Thundering Ultimatum",
+   "en": "Thundering Ultimatum",
+   "de_amtlich": "Donnerndes Ultimatum",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=68393&lang=de",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Titan",
+   "en": "Titan",
+   "de_amtlich": "Titan",
+   "quelle": "https://wiki.guildwars2.com/wiki/Titan",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Titanspawn",
+   "en": "Titanspawn",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Titanspawn",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Titanspawn Geyser",
+   "en": "Titanspawn Geyser",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Titanspawn_Geyser",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Tormented Dead",
+   "en": "Tormented Dead",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Tormented_Dead",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Torrent of Ice",
+   "en": "Torrent of Ice",
+   "de_amtlich": "Eisstrom",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=58199&lang=de",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Toxic Geyser",
+   "en": "Toxic Geyser",
+   "de_amtlich": "Toxischer Geysir",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=75149&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Transcendent Boulder",
+   "en": "Transcendent Boulder",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Transcendent_Boulder",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Tri-Bolt",
+   "en": "Tri-Bolt",
+   "de_amtlich": "Dreierblitz",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=68494&lang=de",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Tribocharge",
+   "en": "Tribocharge",
+   "de_amtlich": "Dreierblitzladung",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=68362&lang=de",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Twisted Spirit",
+   "en": "Twisted Spirit",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Twisted_Spirit",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Unbalanced",
+   "en": "Unbalanced",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Unbalanced",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Ura",
+   "en": "Ura",
+   "de_amtlich": "Ura, die Dampfkreischerin",
+   "quelle": "https://wiki.guildwars2.com/wiki/Ura",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Vale Guardian",
+   "en": "Vale Guardian",
+   "de_amtlich": "Tal-Wächter",
+   "quelle": "https://wiki.guildwars2.com/wiki/Vale_Guardian",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Vapor Rush",
+   "en": "Vapor Rush",
+   "de_amtlich": "Dunstansturm",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=52876&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Ventshot",
+   "en": "Ventshot",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Ventshot",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Verkrüppelung",
+   "en": "Crippled",
+   "de_amtlich": "Verkrüppelung",
+   "quelle": "https://wiki.guildwars2.com/wiki/Crippled",
+   "datum": "2026-12-21"
+  },
+  {
+   "im_guide": "Vermilion",
+   "en": "Prototype Vermilion",
+   "de_amtlich": "Prototyp Vermillion",
+   "quelle": "https://wiki.guildwars2.com/wiki/Prototype_Vermilion",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Vicious Slam",
+   "en": "Vicious Slam",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Whisper_of_Jormag",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Visions of Eternity",
+   "en": "Visions of Eternity",
+   "de_amtlich": "Visionen der Ewigkeit",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=81017&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Vloxx",
+   "en": "Vloxx",
+   "de_amtlich": "Vloxx",
+   "quelle": "https://api.guildwars2.com/v2/achievements?ids=9387&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Voice",
+   "en": "Voice of the Fallen",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Voice_of_the_Fallen",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Void Amalgamate",
+   "en": "Void Amalgamate",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Harvest_Temple",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Void Melter",
+   "en": "Veteran Void Melter",
+   "de_amtlich": "Veteran Schmelzer der Leere",
+   "quelle": "https://wiki.guildwars2.com/api.php?action=query&prop=langlinks&lllang=de&redirects=1&titles=Veteran%20Void%20Melter&format=json",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Void Time Caster",
+   "en": "Champion Void Time Caster",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Harvest_Temple",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Wail of Despair",
+   "en": "Wail of Despair",
+   "de_amtlich": "Verzweifeltes Gejammer",
+   "quelle": "https://api.guildwars2.com/v2/achievements?ids=7819&lang=de",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Warg",
+   "en": "Warg",
+   "de_amtlich": "Warg",
+   "quelle": "https://wiki.guildwars2.com/wiki/Warg",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Warg Bloodhound",
+   "en": "Warg Bloodhound",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Warg_Bloodhound",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Watchknight",
+   "en": "Watchknight",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Watchknight",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Waterlogged",
+   "en": "Waterlogged",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Waterlogged",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Whisper",
+   "en": "Whisper of Jormag",
+   "de_amtlich": "Geflüster des Jormag",
+   "quelle": "https://wiki.guildwars2.com/api.php?action=query&prop=langlinks&lllang=de&titles=Whisper_of_Jormag&format=json",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Whisper of Jormag",
+   "en": "Whisper of Jormag",
+   "de_amtlich": "Geflüster des Jormag",
+   "quelle": "https://wiki.guildwars2.com/api.php?action=query&prop=langlinks&lllang=de&titles=Whisper_of_Jormag&format=json",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "White Mantle Seeker",
+   "en": "White Mantle Seeker",
+   "de_amtlich": "Sucher des Weißen Mantels",
+   "quelle": "https://wiki.guildwars2.com/wiki/White_Mantle_Seeker",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Wintertag",
+   "en": "Wintersday",
+   "de_amtlich": "Wintertag",
+   "quelle": "https://wiki.guildwars2.com/api.php?action=query&prop=langlinks&lllang=de&titles=Wintersday&format=json",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Wisp",
+   "en": "Voltaic Wisp",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Voltaic_Wisp",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "World Eater",
+   "en": "World Eater",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/World_Eater",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Worldpiercer",
+   "en": "Worldpiercer",
+   "de_amtlich": "Weltdurchbohrer",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=80916&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Wyvern",
+   "en": "Wyvern",
+   "de_amtlich": "Wyvern",
+   "quelle": "https://wiki.guildwars2.com/wiki/Wyvern",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Xera",
+   "en": "Xera",
+   "de_amtlich": "Xera",
+   "quelle": "https://wiki.guildwars2.com/wiki/Xera",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Zane",
+   "en": "Zane",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Zane",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Zeitbombe",
+   "en": "Time Bomb",
+   "de_amtlich": "Zeitbombe",
+   "quelle": "https://api.guildwars2.com/v2/skills?ids=31324&lang=de",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Zhaitan",
+   "en": "Zhaitan",
+   "de_amtlich": "Zhaitan",
+   "quelle": "https://wiki.guildwars2.com/api.php?action=query&prop=langlinks&lllang=de&redirects=1&titles=Zhaitan&format=json",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Zhaitan's Reach",
+   "en": "Zhaitan's Reach",
+   "de_amtlich": null,
+   "quelle": "https://wiki.guildwars2.com/wiki/Zhaitan's_Reach",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Zip Line",
+   "en": "Zip Line",
+   "de_amtlich": "Seilrutsche",
+   "quelle": "https://wiki.guildwars2.com/wiki/Zip_Line",
+   "datum": "2026-12-22"
+  },
+  {
+   "im_guide": "Zustandsschaden",
+   "en": "Condition Damage",
+   "de_amtlich": "Zustandsschaden",
+   "quelle": "https://wiki-de.guildwars2.com/wiki/Zustandsschaden",
+   "datum": "2026-12-20"
+  },
+  {
+   "im_guide": "Zähigkeit",
+   "en": "Toughness",
+   "de_amtlich": "Zähigkeit",
+   "quelle": "https://wiki-de.guildwars2.com/wiki/Zähigkeit",
+   "datum": "2026-12-20"
+  }
+ ],
+ "woerter": [
+  "ab",
+  "Ablageplatz",
+  "Abwurfplatz",
+  "Add",
+  "Altar",
+  "am",
+  "an",
+  "Ansturm",
+  "Arm",
+  "Armschlag",
+  "Atem",
+  "Auge",
+  "Ausgang",
+  "Außenplattform",
+  "Banner",
+  "Befreite",
+  "Begleitung",
+  "bei",
+  "beim",
+  "Betäuber",
+  "Bienenkorb",
+  "Blase",
+  "Blasen",
+  "blaue",
+  "blauen",
+  "Blieb",
+  "Boss",
+  "Breakbar",
+  "Brecher",
+  "Brunnen",
+  "Burn",
+  "CC",
+  "Cleave",
+  "Dein",
+  "Der",
+  "Direktschaden",
+  "Domino",
+  "Dominos",
+  "Donner",
+  "Donut",
+  "DPS",
+  "draußen",
+  "Drehung",
+  "Dreieck",
+  "Dreiecke",
+  "Druck",
+  "Du",
+  "dunklen",
+  "Dämonische",
+  "Ebene",
+  "Effekt",
+  "Ei",
+  "Einsatz",
+  "Einstimmung",
+  "Eisflächen",
+  "Eisriss",
+  "Energiekugel",
+  "Esser",
+  "Explosion",
+  "Fackeln",
+  "Falsches",
+  "Fels",
+  "Felsbrocken",
+  "Felsen",
+  "Fernkampf",
+  "Fernkämpfer",
+  "Fernpfeil",
+  "Fernwaffe",
+  "Festgehalten",
+  "Feuer",
+  "Feueratem",
+  "Feuerflächen",
+  "Feuertornado",
+  "Feuerwand",
+  "Feuerwirbel",
+  "Float",
+  "Fluss",
+  "Fläche",
+  "Fontäne",
+  "Fuge",
+  "Funke",
+  "Fächer",
+  "Fäulnis",
+  "Geclaimte",
+  "Gegner",
+  "Geist",
+  "Geister",
+  "geopfert",
+  "Gewitterwolken",
+  "Geysir",
+  "Giftpilze",
+  "Gleiten",
+  "Glocke",
+  "Gold",
+  "goldenen",
+  "Grat",
+  "große",
+  "Großer",
+  "Gruppe",
+  "Grün",
+  "Grüne",
+  "grünen",
+  "Hammer",
+  "Hammerschlag",
+  "Handkiter",
+  "Hauptgruppe",
+  "Heiler",
+  "Hoch",
+  "Hälfte",
+  "Hände",
+  "im",
+  "in",
+  "ins",
+  "je",
+  "Kachel",
+  "Kanone",
+  "Kegel",
+  "Kern",
+  "Kette",
+  "Kite",
+  "Kiter",
+  "Kleine",
+  "kleinen",
+  "kleiner",
+  "Klingen",
+  "Klon",
+  "Knopf",
+  "Kopien",
+  "Kotze",
+  "Kreatur",
+  "Kreis",
+  "Kreise",
+  "Kristalle",
+  "Kugel",
+  "Kuppel",
+  "Käfig",
+  "König",
+  "Ladung",
+  "Lager",
+  "Lampe",
+  "Lampengeher",
+  "Laser",
+  "Lead",
+  "Leben",
+  "leuchtende",
+  "Leuchtender",
+  "Ley-Linie",
+  "Licht",
+  "Lichtkugel",
+  "Lichtkugeln",
+  "Lichtstrahl",
+  "Lichtsäule",
+  "Linien",
+  "Linker",
+  "Magma",
+  "Marionette",
+  "Marker",
+  "Markiert",
+  "Masse",
+  "Mine",
+  "Mitspieler",
+  "Mitte",
+  "Mittelkachel",
+  "Mittlerer",
+  "Mörser",
+  "Nahkampf",
+  "Nische",
+  "oben",
+  "ohne",
+  "Opfer",
+  "Orange",
+  "Orb",
+  "Partner",
+  "Pfeil",
+  "Pilz",
+  "Plattform",
+  "Plattformwechsel",
+  "Port",
+  "Portal",
+  "Portalkreis",
+  "Pull",
+  "Puls",
+  "Push",
+  "Rechter",
+  "Reflektor",
+  "reinige",
+  "Ring",
+  "Ringe",
+  "Riss",
+  "Rot",
+  "rote",
+  "Rune",
+  "Rückstoß",
+  "Sandwand",
+  "Schieber",
+  "Schild",
+  "Schildschutz",
+  "Schlag",
+  "Schleim",
+  "Schockwelle",
+  "Schrottkugel",
+  "Schrottwand",
+  "Schutzblase",
+  "schwere",
+  "Schwerkraft",
+  "Schwert",
+  "Schwung",
+  "Sechs",
+  "Seele",
+  "Seelenkugel",
+  "seine",
+  "Sektor",
+  "Sense",
+  "Sichtlinie",
+  "Siegel",
+  "Skip",
+  "Soak",
+  "Sog",
+  "Sonderaktion",
+  "Sondertaste",
+  "Soulsplit",
+  "Spawn",
+  "Speer",
+  "Speerwand",
+  "Speerwände",
+  "Spinne",
+  "Spinnennetz",
+  "Split",
+  "Splitter",
+  "Sporen",
+  "Springer",
+  "Sprung",
+  "Sprungkugeln",
+  "Sprungrätsel",
+  "Squad",
+  "Stacheln",
+  "Stack",
+  "Stampf",
+  "Stampfen",
+  "Statue",
+  "stehen",
+  "Strahl",
+  "Strip",
+  "Sturm",
+  "Stärkungs",
+  "Support",
+  "Säule",
+  "Säulenplatz",
+  "Säure",
+  "Tank",
+  "Team",
+  "Teil",
+  "Teilgruppe",
+  "Teppich",
+  "Thron",
+  "Todes",
+  "Tornado",
+  "Treibsand",
+  "Träger",
+  "Trümmer",
+  "Turm",
+  "um",
+  "und",
+  "unsichtbar",
+  "unten",
+  "verdorben",
+  "Verfolgt",
+  "Verfolgter",
+  "Versteinerung",
+  "Vierergruppe",
+  "vor",
+  "Vorgruppe",
+  "Wasserfläche",
+  "Wegbrechende",
+  "Weiß",
+  "Welle",
+  "Wellen",
+  "Werfer",
+  "Wipe",
+  "Wirbel",
+  "Wutanfall",
+  "Zeit",
+  "Zieher",
+  "Ziel",
+  "Zurück",
+  "Zustände",
+  "Zweiter",
+  "Öl",
+  "Ölfass",
+  "Ölfleck",
+  "Ölfässer",
+  "Klauen",
+  "Fackel",
+  "Schadensfeld",
+  "Stunbreak",
+  "Flächenschaden",
+  "Falle",
+  "Fallen",
+  "Projektilabwehr",
+  "Viertel",
+  "Verschmelzung",
+  "verschmolzen",
+  "Hammerkette",
+  "Arena",
+  "Feld",
+  "Felder",
+  "Aspekt",
+  "Aspekte",
+  "CM",
+  "drei",
+  "Einzelne",
+  "Endphase",
+  "Feast",
+  "Fänger",
+  "fünf",
+  "großen",
+  "großer",
+  "Kugeln",
+  "langsame",
+  "Langsame",
+  "LCM",
+  "Nebelkreis",
+  "Pfütze",
+  "Pfützen",
+  "Phantome",
+  "Randkreis",
+  "Schatten",
+  "schnelle",
+  "Schnelle",
+  "Schütze",
+  "Slam",
+  "Strang",
+  "Wand",
+  "Wände",
+  "Zahl",
+  "Zwei",
+  "Zweite",
+  "zweite",
+  "Alter",
+  "Artefakt",
+  "Bienen",
+  "Champion",
+  "Drehschlag",
+  "Elite",
+  "Fixiert",
+  "Fixierter",
+  "Fluchkreis",
+  "Fluchkreise",
+  "Halbkreis",
+  "Halbkreise",
+  "Krabbe",
+  "Krabben",
+  "Krokodil",
+  "Krokodile",
+  "Mittelstreifen",
+  "Portale",
+  "Schwerter",
+  "Stab",
+  "Gerades",
+  "Giftfeld",
+  "Halluzination",
+  "Halluzinationen",
+  "Hand",
+  "heller",
+  "Heller",
+  "Kopf",
+  "Kristall",
+  "Laserkreuz",
+  "Leiste",
+  "links",
+  "oranger",
+  "Phantom",
+  "Rand",
+  "rechts",
+  "Schlangenkopf",
+  "Schräges",
+  "Schutzkreis",
+  "Sekunden",
+  "Sicherer",
+  "Spiralen",
+  "Vier",
+  "vom",
+  "Übergang",
+  "Eiskugel",
+  "Eiskugeln",
+  "Kreisel",
+  "Platte",
+  "Platten",
+  "Eisplatte",
+  "Eisplatten",
+  "Einschlag",
+  "auf",
+  "die",
+  "rechte",
+  "linke",
+  "Eisflut",
+  "Eisblock",
+  "Eisblöcke",
+  "Elementar",
+  "Elementare",
+  "Golem",
+  "Rakete",
+  "Eisrakete",
+  "Armschwung",
+  "Eingefroren",
+  "Linie",
+  "Salve",
+  "Salven",
+  "Eisgeschoss",
+  "Spread",
+  "Eisfelder",
+  "Eisregen",
+  "Reihen",
+  "Warnung",
+  "Eisstachel",
+  "nach",
+  "dem",
+  "den",
+  "Anfang",
+  "Anzeige",
+  "gleiten",
+  "Green-Träger",
+  "wartet",
+  "Hieb",
+  "Vortex",
+  "aus",
+  "Herz",
+  "Schneebälle",
+  "Schneeball-Haufen",
+  "Eislinien",
+  "Eisdornen",
+  "Beschützer",
+  "Haufen",
+  "Schneesturm",
+  "Stormer",
+  "Spiker",
+  "Phase",
+  "Ziffer",
+  "Ziffern",
+  "II",
+  "III",
+  "Seilrutsche",
+  "lila",
+  "Mech",
+  "Mechs",
+  "Stoß",
+  "Sturz",
+  "Laserbahn",
+  "Klingensturm",
+  "Klingenfeld",
+  "Blitzkreise",
+  "mit",
+  "von",
+  "für",
+  "alle",
+  "Ritter",
+  "roter",
+  "grüner",
+  "blauer",
+  "Roter",
+  "Grüner",
+  "Blauer",
+  "Becken",
+  "sicherer",
+  "Bereich",
+  "Puzzle",
+  "Reihenfolge",
+  "landen",
+  "Weißer",
+  "Schluss",
+  "blau",
+  "Leere",
+  "Herzens",
+  "Riese",
+  "Cleanse",
+  "Drachenkugel",
+  "Drachenkugeln",
+  "Eisfeld",
+  "Zweites",
+  "Portalgeschosse",
+  "Schwarms",
+  "Schutz",
+  "Schrei",
+  "fällt",
+  "Schlangen",
+  "Eisbahnen",
+  "Prankenschlag",
+  "Dunkle",
+  "Schwanz",
+  "Boden",
+  "des",
+  "der",
+  "Biss",
+  "kurzen",
+  "Szenen"
+ ]
+}

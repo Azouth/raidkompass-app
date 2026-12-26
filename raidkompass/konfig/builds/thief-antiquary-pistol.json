@@ -1,0 +1,266 @@
+{
+ "id": "thief-antiquary-pistol",
+ "klasse": "Thief",
+ "spezialisierung": "Antiquary",
+ "anzeige_name": "Pistol Antiquary",
+ "rolle": "power_dps",
+ "nur_bosse": [],
+ "einsteiger": false,
+ "empfohlen": false,
+ "schwierigkeit": 1,
+ "leicht": "wenig_tasten",
+ "chatcode": "[&DQUcPSMfTT6FAAAAWAEAAFcBAAAzAQAAfB0AAAAAAAAAAAAAAAAAAAAAAAABNgAA]",
+ "build": {
+  "spez": [
+   {
+    "id": 28,
+    "wahl": [
+     1,
+     3,
+     3
+    ],
+    "traits": [
+     1245,
+     1704,
+     1269
+    ]
+   },
+   {
+    "id": 35,
+    "wahl": [
+     3,
+     3,
+     1
+    ],
+    "traits": [
+     1268,
+     1299,
+     1904
+    ]
+   },
+   {
+    "id": 77,
+    "wahl": [
+     2,
+     3,
+     3
+    ],
+    "traits": [
+     2365,
+     2350,
+     2348
+    ]
+   }
+  ],
+  "heal": 13050,
+  "utilities": [
+   13064,
+   13062,
+   13046
+  ],
+  "elite": 77255,
+  "legenden": [],
+  "tiere": [],
+  "waffen": [
+   {
+    "satz": 1,
+    "haupt": "Pistol",
+    "neben": "Pistol"
+   }
+  ]
+ },
+ "pflicht": {
+  "traits": [],
+  "skills": [],
+  "waffen": []
+ },
+ "alternativen": {},
+ "ausruestung": {
+  "werte": [
+   {
+    "plaetze": [
+     "Helm",
+     "Shoulders",
+     "Coat",
+     "Gloves",
+     "Leggings",
+     "Boots",
+     "Backpack",
+     "Amulet",
+     "Accessory1",
+     "Accessory2",
+     "Ring1",
+     "Ring2",
+     "WeaponA1",
+     "WeaponA2",
+     "WeaponB1",
+     "WeaponB2"
+    ],
+    "erlaubt": [
+     1077
+    ]
+   }
+  ],
+  "rune": [
+   74978
+  ],
+  "sigille": [
+   {
+    "satz": 1,
+    "erlaubt": [
+     24615,
+     24868
+    ]
+   }
+  ],
+  "relikt": [
+   100916
+  ],
+  "infusionen": [
+   39620
+  ],
+  "essen": [
+   41569
+  ],
+  "verbrauch": [
+   77569
+  ]
+ },
+ "anzeige": {
+  "item:100916": {
+   "name": "Relikt des Diebes",
+   "icon": "https://render.guildwars2.com/file/3523AC08EB04347CF371E9A91F4B985D12FB4ED3/3122371.png"
+  },
+  "item:24615": {
+   "name": "Überlegenes Sigill der Heftigkeit",
+   "icon": "https://render.guildwars2.com/file/D7420E430D002E07382035EF0D0F77370C4EE6B8/220662.png"
+  },
+  "item:24868": {
+   "name": "Überlegenes Sigill des Einschlags",
+   "icon": "https://render.guildwars2.com/file/D9ACA0C94D90A76B1C500D5DE6D62B6820FEDAE2/221170.png"
+  },
+  "item:39620": {
+   "name": "Mächtige +5 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/1B18A669E1900107755B12ABAA7DD2071E974C53/511835.png"
+  },
+  "item:41569": {
+   "name": "Schüssel mit süßer scharfer Butternusskürbissuppe",
+   "icon": "https://render.guildwars2.com/file/FD0A2497B8C711A73AE9A6020118A895091E68E5/561719.png"
+  },
+  "item:74978": {
+   "name": "Überlegene Rune des Drachenjägers",
+   "icon": "https://render.guildwars2.com/file/E698E699D9A75AC90CA47A3FBA0259216C29041D/1201528.png"
+  },
+  "item:77569": {
+   "name": "Kuchenform mit Früchtekuchen",
+   "icon": "https://render.guildwars2.com/file/0740D7B130A25DC9A1910F4A02B892F53E6B1EDB/1322539.png"
+  },
+  "skill:13046": {
+   "name": "Assassinen-Siegel",
+   "icon": "https://render.guildwars2.com/file/16BAE223E268B19ABFE66040F11706B7BC00EF79/104076.png"
+  },
+  "skill:13050": {
+   "name": "Siegel der Bosheit",
+   "icon": "https://render.guildwars2.com/file/D6640348CA7573A86818B9B4B00F0C0CC2FF5FDF/104077.png"
+  },
+  "skill:13062": {
+   "name": "Siegel der Beweglichkeit",
+   "icon": "https://render.guildwars2.com/file/EBE194955CE4A25AD7B9D85EA6260CF8FD54ED0C/104081.png"
+  },
+  "skill:13064": {
+   "name": "Siegel des Infiltrators",
+   "icon": "https://render.guildwars2.com/file/1348ADE06365503C356713C2C9A3E61BB17CCFD0/103712.png"
+  },
+  "skill:77255": {
+   "name": "Skritt-Rangelei",
+   "icon": "https://render.guildwars2.com/file/697095D59F91E5085007FE240105CAFF64BD0B2A/3680206.png"
+  },
+  "spez:28": {
+   "name": "Tödliche Künste",
+   "icon": "https://render.guildwars2.com/file/38F6FA9A5D04CEC605AF6E5D994119281A38A9FA/1012026.png"
+  },
+  "spez:35": {
+   "name": "Kritische Schläge",
+   "icon": "https://render.guildwars2.com/file/1CDB2736E6CAF79A1B549B06CDED717B3418F7B1/1012024.png"
+  },
+  "spez:77": {
+   "name": "Antiquar",
+   "icon": "https://render.guildwars2.com/file/569D3C9A9E7121939844809F0D05E81480C8F6F8/3679903.png"
+  },
+  "trait:1245": {
+   "name": "Dolchausbildung",
+   "icon": "https://render.guildwars2.com/file/16A01B18FBA9F8AE4878CD00DC422827A5344F75/1012738.png"
+  },
+  "trait:1268": {
+   "name": "Doppelfangzähne",
+   "icon": "https://render.guildwars2.com/file/02B7C80EE8BECD4CA7935FD980D9D555BF776001/1012728.png"
+  },
+  "trait:1269": {
+   "name": "Henker",
+   "icon": "https://render.guildwars2.com/file/C44E0FC7EC5B1870214E24AD4144C55E110AD9C2/1012746.png"
+  },
+  "trait:1299": {
+   "name": "Tödliche Zielkunst",
+   "icon": "https://render.guildwars2.com/file/C401C322D2F5174B37E646C2380692F467FD5012/1012731.png"
+  },
+  "trait:1704": {
+   "name": "Enthülltes Training",
+   "icon": "https://render.guildwars2.com/file/774712F5EDE9F5D4105E7D75241CB15505269304/1012743.png"
+  },
+  "trait:1904": {
+   "name": "Kein Pardon",
+   "icon": "https://render.guildwars2.com/file/B25D2C7A39F5E8EEEA384ABD41C017DA1CED72A8/1012732.png"
+  },
+  "trait:2348": {
+   "name": "Kampf-Hoch",
+   "icon": "https://render.guildwars2.com/file/EDF09834A4A650256C98A3680C2DF4A4C5339BAC/3680023.png"
+  },
+  "trait:2350": {
+   "name": "Belebende Ephemera",
+   "icon": "https://render.guildwars2.com/file/08475BFD2DA578D96933C0D42FB33770AF68A454/3680020.png"
+  },
+  "trait:2365": {
+   "name": "Wiederholungstäter",
+   "icon": "https://render.guildwars2.com/file/6AEAF7E01D590A0DB654B1B3B591919819DFB296/3680016.png"
+  },
+  "werte:1077": {
+   "name": "Berserkerhafter",
+   "attribute": [
+    "Power",
+    "Precision",
+    "CritDamage"
+   ]
+  }
+ },
+ "texte": {
+  "kurz": "Du machst Power-Schaden mit zwei Pistolen und brauchst dafür drei Tasten.",
+  "so_spielst_du": [
+   "Halt Strg und klick mit rechts auf Waffenfertigkeit 3, dann schießt du von selbst weiter.",
+   "Drück F1, um Artefakte zu holen, und F2, um sie einzusetzen.",
+   "Setz Skritt-Rangelei ein, sobald es bereit ist, das bringt weitere Artefakte.",
+   "Setz ein Artefakt erst ein, bevor du das nächste holst."
+  ],
+  "ueben": "Üb am Golem, bis du die Tasten nicht mehr suchen musst. Achte dann auf den Boss statt auf deine Leiste."
+ },
+ "links": {
+  "rotation": "https://www.youtube.com/watch?v=AdR46fAA8a8",
+  "weitere": [
+   "https://en.gw2skills.net/editor/?PaiAoqlZwyYXMM2MO6LfTfA-DSIYR0wfG1KBqQBIzzCHJM2AvlIW2AA-e"
+  ]
+ },
+ "quelle": {
+  "art": "video",
+  "ersteller": "Nick The Infamous",
+  "url": "https://www.youtube.com/watch?v=AdR46fAA8a8",
+  "abgerufen": "2026-12-23",
+  "stand_quelle": "Video vom 2026-06-22, Build-Link der Videobeschreibung",
+  "lizenz": null
+ },
+ "balance_stand": "2026-04-14",
+ "pruefung": {
+  "datum": "2026-12-23",
+  "status": "quelle_alt",
+  "faktencheck": "faktencheck-builds-li.md#thief-antiquary-pistol"
+ },
+ "richtwert": null
+}

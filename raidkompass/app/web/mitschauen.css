@@ -1,0 +1,162 @@
+/* Gruppe schaut mit, Notizen mit Stand, Senden, Melden und Meldungen. Nur Variablen aus kern theme.css, keine
+   eigenen Farben: Schatten und getoente Flaechen mischen theme-Farben (color-mix). */
+
+/* ---------- Schalter (role="switch") ---------- */
+.ms-schalter { display: inline-flex; align-items: center; gap: 10px; background: none; border: 0; padding: 4px 0;
+  color: var(--text); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.ms-spur { position: relative; width: 42px; height: 24px; border-radius: 999px; background: var(--spur);
+  border: 1px solid var(--border-strong); flex: none; transition: background var(--anim-dauer); }
+.ms-spur::after { content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--text-gedaempft); transition: transform var(--anim-dauer); }
+.ms-schalter[aria-checked="true"] .ms-spur { background: var(--akzent); border-color: var(--akzent-hell); }
+.ms-schalter[aria-checked="true"] .ms-spur::after { transform: translateX(18px); background: var(--text); }
+.ms-schalter[disabled] { opacity: 0.55; cursor: default; }
+.ms-schalter .ms-wort { font-size: 14px; font-weight: 600; color: var(--label); }
+.ms-schalter[aria-checked="true"] .ms-wort { color: var(--akzent-hell); }
+.ms-schalter:focus-visible { outline: 2px solid var(--akzent-hell); outline-offset: 3px; border-radius: var(--radius-klein); }
+
+/* ---------- Leiste des Leads oben im Guide ---------- */
+.ms-leiste { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px;
+  padding: 14px 20px; }
+.ms-leiste-links, .ms-leiste-rechts { display: flex; flex-direction: column; gap: 4px; }
+.ms-leiste-rechts { align-items: flex-end; text-align: right; }
+.ms-zeile { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ms-klein { font-size: 14px; color: var(--label); margin: 0; }
+.ms-offen { font-size: 14px; color: var(--text-gedaempft); margin: 0; }
+.ms-offen b { color: var(--gelb); font-weight: 600; }
+.ms-meldung-satz { font-size: 14px; color: var(--text-gedaempft); margin: 0; }
+
+/* ---------- Notiz mit Stand (nur der Lead sieht Entwurf/Geaendert/Gesendet/Entfernt) ---------- */
+.ms-notiz { border-left: 3px solid var(--akzent); background: var(--panel-hover); border-radius: var(--radius-klein);
+  padding: 10px 14px; margin-top: 10px; }
+.ms-notiz.ms-neu, .ms-notiz.ms-geaendert { border-left-color: var(--gelb); border-left-style: dashed; }
+.ms-notiz.ms-entfernt { border-left-color: var(--rot); }
+.ms-notiz-kopf { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; font-size: 14px; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--label); }
+.ms-notiz-kopf .ms-rechts { margin-left: auto; text-transform: none; letter-spacing: 0; display: flex; gap: 12px; }
+.ms-notiz p { margin: 0; font-size: 14.5px; line-height: 1.45; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ms-notiz .ms-alt { margin-top: 4px; font-size: 14px; color: var(--label); }
+.ms-stand { display: inline-flex; align-items: center; gap: 6px; text-transform: none; letter-spacing: 0; font-size: 14px;
+  font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+.ms-stand::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.ms-stand.ms-neu, .ms-stand.ms-geaendert { color: var(--gelb); background: var(--gelb-bg); }
+.ms-stand.ms-entfernt { color: var(--rot); background: var(--rot-bg); }
+.ms-stand.ms-gesendet { color: var(--label); background: transparent; padding-left: 0; }
+.ms-stand.ms-gesendet::before { content: "\2713"; width: auto; height: auto; background: none; font-size: 14px; }
+/* Direkt schreiben: das Feld sieht ohne Fokus wie Text aus und waechst mit dem Inhalt (field-sizing). */
+.ms-notiz textarea { display: block; width: 100%; box-sizing: border-box; field-sizing: content; min-height: 2.6em;
+  resize: none; background: transparent; color: var(--text); border: 1px solid transparent;
+  border-radius: var(--radius-klein); padding: 6px 8px; margin: 0 -8px; width: calc(100% + 16px); font: inherit;
+  font-size: 14.5px; line-height: 1.45; }
+.ms-notiz textarea:hover { border-color: var(--border-strong); }
+.ms-notiz textarea:focus { background: var(--input); border-color: var(--akzent); outline: 2px solid var(--akzent-glow); }
+.ms-notiz-fuss { display: none; justify-content: space-between; gap: 12px; margin-top: 6px; font-size: 14px; color: var(--label); }
+.ms-notiz:focus-within .ms-notiz-fuss { display: flex; }
+.ms-plus { display: inline-block; align-self: flex-start; width: auto; margin-top: 8px; background: none;
+  border: 1px dashed var(--border-strong); border-radius: var(--radius-klein); color: var(--label); font: inherit;
+  font-size: 14px; padding: 4px 10px; cursor: pointer; }
+.ms-plus:hover, .ms-plus:focus-visible { color: var(--akzent-hell); border-color: var(--akzent); }
+.ms-melden { background: none; border: 0; padding: 0; font: inherit; font-size: 14px; color: var(--label);
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.ms-melden:hover, .ms-melden:focus-visible { color: var(--text); }
+.ms-x { background: none; border: 0; color: var(--label); font-size: 16px; line-height: 1; cursor: pointer; padding: 0 2px; }
+.ms-x:hover, .ms-x:focus-visible { color: var(--text); }
+.ms-beschriftungen { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 8px 0 0; font-size: 14px; color: var(--label); }
+.ms-beschriftungen span { display: inline-flex; gap: 8px; align-items: baseline; }
+
+/* ---------- Stempel-Leiste ueber der Karte und Feld am Marker ---------- */
+.ms-stempel { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.ms-stempel .label { margin: 0 4px 0 0; }
+.ms-stempel .chip { padding: 4px; width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; }
+.ms-stempel .chip svg { width: 24px; height: 24px; }
+.ms-stempel-satz { flex-basis: 100%; font-size: 14px; color: var(--label); margin: 0; }
+.ms-stempel-satz.ms-scharf { color: var(--akzent-hell); }
+.ms-kartenplatz { position: relative; }
+.ms-popover { position: absolute; z-index: 5; width: 250px; padding: 12px 14px; background: var(--panel);
+  border: 1px solid var(--akzent); border-radius: var(--radius);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--bg) 70%, transparent); }
+.ms-popover .ms-notiz-kopf { margin-bottom: 8px; }
+.ms-popover input[type="text"] { width: 100%; box-sizing: border-box; background: var(--input); color: var(--text);
+  border: 1px solid var(--border-strong); border-radius: var(--radius-klein); padding: 7px 9px; font: inherit; font-size: 14px; }
+.ms-popover label { display: flex; align-items: center; gap: 8px; margin: 8px 0; font-size: 14px; color: var(--text-gedaempft); }
+.ms-popover .ms-knoepfe { display: flex; justify-content: space-between; gap: 8px; }
+.ms-popover .knopf { padding: 6px 12px; font-size: 14px; }
+.ms-popover .ms-alt { margin: 6px 0 0; font-size: 14px; color: var(--label); }
+.teil-plan.ms-marker-entwurf .marker-grund { stroke: var(--gelb); stroke-dasharray: 3 2; stroke-width: 2.2; }
+svg.lp-bearbeiten { cursor: crosshair; }
+
+/* ---------- Dialog (natives <dialog>) ---------- */
+.ms-dialog { width: min(520px, calc(100vw - 48px)); padding: 24px 26px; background: var(--panel); color: var(--text);
+  border: 1px solid var(--border-strong); border-radius: var(--radius);
+  box-shadow: 0 20px 60px color-mix(in srgb, var(--bg) 80%, transparent); }
+.ms-dialog::backdrop { background: color-mix(in srgb, var(--bg) 70%, transparent); }
+.ms-dialog h2 { margin: 0 0 10px; font-size: 19px; }
+.ms-dialog p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.5; color: var(--text-gedaempft); }
+.ms-dialog ul { margin: 0 0 14px; padding: 10px 14px 10px 30px; background: var(--panel-hover); border-radius: var(--radius-klein);
+  font-size: 14px; line-height: 1.6; }
+.ms-dialog .ms-haken { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; margin: 6px 0 8px; }
+.ms-dialog .ms-haken input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--akzent); }
+.ms-dialog .ms-knoepfe { display: flex; justify-content: flex-end; align-items: center; gap: 10px; }
+.ms-dialog .knopf { white-space: nowrap; }
+.ms-dialog .ms-fehler { color: var(--rot); }
+.ms-wahl { display: flex; flex-direction: column; gap: 8px; margin: 0 0 12px; font-size: 14.5px; border: 0; padding: 0; }
+.ms-wahl label { display: flex; gap: 10px; align-items: center; }
+.ms-dialog textarea, .ms-m-feld { width: 100%; box-sizing: border-box; field-sizing: content; min-height: 3em; background: var(--input);
+  color: var(--text); border: 1px solid var(--border-strong); border-radius: var(--radius-klein); padding: 8px 10px; font: inherit;
+  font-size: 14px; margin-bottom: 12px; }
+.ms-zitat { border-left: 3px solid var(--akzent); padding: 6px 12px; margin: 0 0 14px; background: var(--panel-hover);
+  border-radius: var(--radius-klein); font-size: 14px; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* ---------- Mitschau-Karte (Reiter Raid-Abend) ---------- */
+.ms-karte { display: flex; flex-direction: column; gap: 14px; }
+/* Platz im Reiter Raid-Abend: ohne Karte (kein Abend gewaehlt, Spiegel) kein Abstand im Raster. */
+[data-platz="mitschauen"]:empty, [data-platz="mitschauen"]:has(> .ms-karte[hidden]) { display: none; }
+.ms-kopf { display: flex; align-items: center; justify-content: space-between; gap: 16px 28px; flex-wrap: wrap; padding: 16px 22px; }
+.ms-kopf-titel { margin: 0; font-size: 20px; font-weight: 700; }
+.ms-kopf-titel .ms-boss { color: var(--akzent-hell); }
+.ms-kopf-unter { margin: 4px 0 0; font-size: 14.5px; color: var(--text-gedaempft); }
+.ms-kopf-rechts { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; font-size: 14px; color: var(--label); }
+.ms-live { display: inline-flex; align-items: center; gap: 6px; }
+.ms-live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.ms-kopf.ms-still .ms-kopf-titel .ms-boss { color: var(--text); }
+.ms-hinweis { flex-basis: 100%; display: flex; align-items: center; gap: 10px; margin: 12px 0 0; padding: 9px 14px; border-radius: var(--radius-klein);
+  background: color-mix(in srgb, var(--akzent) 17%, transparent); border: 1px solid color-mix(in srgb, var(--akzent) 55%, transparent);
+  font-size: 14.5px; font-weight: 600; flex-basis: 100%; }
+.ms-hinweis .ms-pfeil { color: var(--akzent-hell); font-size: 18px; }
+.ms-hinweis.ms-neutral { background: var(--panel-hover); border-color: var(--border-strong); font-weight: 500; }
+.ms-hinweis .knopf { margin-left: auto; }
+.ms-guide { margin-top: 4px; }
+
+/* Schmales Fenster: die rechte Haelfte rutscht unter die linke und steht dann links buendig. */
+@media (max-width: 1180px) {
+  .ms-leiste-rechts { align-items: flex-start; text-align: left; }
+  .ms-kopf-rechts { align-items: flex-start; }
+}
+
+/* Klappen: zugeklappt eine Zeile mit fester Hoehe, damit ein Wechsel des Leads nichts verschiebt. */
+.ms-klapp { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; font-size: 14px; }
+.ms-winkel { font-size: 14px; line-height: 1; color: var(--text-gedaempft); }
+.ms-kopf.ms-zu { min-height: 56px; height: 56px; box-sizing: border-box; padding: 0 16px 0 22px; flex-wrap: nowrap; }
+.ms-zu-text { margin: 0; min-width: 0; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ms-zu-text .ms-boss { color: var(--akzent-hell); }
+.ms-zu-schritt { color: var(--text-gedaempft); }
+.ms-kopf.ms-zu .ms-zeile { flex-wrap: nowrap; flex: none; }
+.ms-kopf-rechts .ms-zeile { justify-content: flex-end; }
+
+/* ---------- Meldungen (Leitstand) und eigene Meldungen ---------- */
+.ms-meldung { padding: 18px 22px; margin-bottom: 14px; }
+.ms-m-kopf { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+.ms-m-kopf .ms-klein { margin-left: auto; }
+.ms-m-meta { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0 0 14px; font-size: 14px; }
+.ms-m-meta dt { color: var(--label); }
+.ms-m-meta dd { margin: 0; overflow-wrap: anywhere; }
+.ms-m-form { margin-top: 14px; padding: 14px 16px; border: 1px solid var(--akzent); border-radius: var(--radius-klein);
+  background: var(--panel-hover); }
+.ms-m-titel { margin: 0 0 8px; font-weight: 600; }
+.ms-m-form .ms-klein { margin-bottom: 12px; line-height: 1.45; }
+.ms-m-form select { background: var(--input); color: var(--text); border: 1px solid var(--border-strong);
+  border-radius: var(--radius-klein); padding: 7px 9px; font: inherit; font-size: 14px; }
+.ms-bogen-titel { font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--label); margin: 22px 0 8px; }
+.ms-eigene { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.ms-eigene li { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.ms-eigene-begruendung { flex-basis: 100%; color: var(--text-gedaempft); }

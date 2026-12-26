@@ -1,0 +1,267 @@
+{
+ "id": "engineer-mechanist-spear",
+ "klasse": "Engineer",
+ "spezialisierung": "Mechanist",
+ "anzeige_name": "Spear Mechanist",
+ "rolle": "condi_dps",
+ "nur_bosse": [],
+ "einsteiger": false,
+ "empfohlen": false,
+ "schwierigkeit": 1,
+ "leicht": "wenig_tasten",
+ "chatcode": "[&DQMGOyY5RhUNGwAAEBsAABobAAAOGwAACRsAAAAAAAAAAAAAAAAAAAAAAAABCQEA]",
+ "build": {
+  "spez": [
+   {
+    "id": 6,
+    "wahl": [
+     3,
+     2,
+     3
+    ],
+    "traits": [
+     1882,
+     1892,
+     1947
+    ]
+   },
+   {
+    "id": 38,
+    "wahl": [
+     1,
+     2,
+     3
+    ],
+    "traits": [
+     1878,
+     2006,
+     433
+    ]
+   },
+   {
+    "id": 70,
+    "wahl": [
+     1,
+     1,
+     1
+    ],
+    "traits": [
+     2282,
+     2270,
+     2292
+    ]
+   }
+  ],
+  "heal": 63049,
+  "utilities": [
+   63111,
+   63253,
+   63113
+  ],
+  "elite": 63095,
+  "legenden": [],
+  "tiere": [],
+  "waffen": [
+   {
+    "satz": 1,
+    "haupt": "Spear",
+    "neben": null
+   }
+  ]
+ },
+ "pflicht": {
+  "traits": [],
+  "skills": [],
+  "waffen": []
+ },
+ "alternativen": {},
+ "ausruestung": {
+  "werte": [
+   {
+    "plaetze": [
+     "Helm",
+     "Shoulders",
+     "Coat",
+     "Gloves",
+     "Leggings",
+     "Boots",
+     "Backpack",
+     "Amulet",
+     "Accessory1",
+     "Accessory2",
+     "Ring1",
+     "Ring2",
+     "WeaponA1",
+     "WeaponA2",
+     "WeaponB1",
+     "WeaponB2"
+    ],
+    "erlaubt": [
+     1268
+    ]
+   }
+  ],
+  "rune": [
+   67339
+  ],
+  "sigille": [
+   {
+    "satz": 1,
+    "erlaubt": [
+     24560,
+     48911
+    ]
+   }
+  ],
+  "relikt": [
+   100153
+  ],
+  "infusionen": [
+   39619
+  ],
+  "essen": [
+   84550
+  ],
+  "verbrauch": [
+   48917
+  ]
+ },
+ "anzeige": {
+  "item:100153": {
+   "name": "Relikt des Fraktals",
+   "icon": "https://render.guildwars2.com/file/B2D409644147BF18935A95A52505ABCB9EECE142/3122351.png"
+  },
+  "item:24560": {
+   "name": "Überlegenes Sigill der Erde",
+   "icon": "https://render.guildwars2.com/file/251EE3B8B5ADB8D7F7A35DBAEFABA35AEACDF51B/220677.png"
+  },
+  "item:39619": {
+   "name": "Unheilvolle +5 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/110F6F3CCE9129BEA23E0D44754630BCECC90838/511850.png"
+  },
+  "item:48911": {
+   "name": "Überlegenes Sigill der Pein",
+   "icon": "https://render.guildwars2.com/file/E42EB6198022E5B4D71C5EE41465DD4EB84A0465/665778.png"
+  },
+  "item:48917": {
+   "name": "Toxischer Abstimmkristall",
+   "icon": "https://render.guildwars2.com/file/CAE216F71766AD4407ECD8C70894792DE41B0366/665781.png"
+  },
+  "item:67339": {
+   "name": "Überlegene Rune des Fallenstellers",
+   "icon": "https://render.guildwars2.com/file/4A322301EDD61898193B9B94A0A6A1F1DC06BF24/866844.png"
+  },
+  "item:84550": {
+   "name": "Saobosa mit roten Linsen",
+   "icon": "https://render.guildwars2.com/file/2B3EC23CDF996009130F1AA762A10C500863FF9D/1766617.png"
+  },
+  "skill:63049": {
+   "name": "Gleichrichter-Siegel",
+   "icon": "https://render.guildwars2.com/file/C1060E52F505962C04A32B0267CA0C75475D1105/2503669.png"
+  },
+  "skill:63095": {
+   "name": "Übertaktungs-Siegel",
+   "icon": "https://render.guildwars2.com/file/A82F0980D5ED24F305FA57F3A929C1E90D26327F/2503668.png"
+  },
+  "skill:63111": {
+   "name": "Verschiebungs-Siegel",
+   "icon": "https://render.guildwars2.com/file/EB1BBD04D00E70E40117034CE91F5DC2A9E3C334/2503689.png"
+  },
+  "skill:63113": {
+   "name": "Supraleitendes Siegel",
+   "icon": "https://render.guildwars2.com/file/99C42595B3D1FA7C96C3703B66F241792F08B107/2503691.png"
+  },
+  "skill:63253": {
+   "name": "Wucht-Siegel",
+   "icon": "https://render.guildwars2.com/file/C540CA603AE4BDE57698082CE62396075699DD63/2503690.png"
+  },
+  "spez:38": {
+   "name": "Schusswaffen",
+   "icon": "https://render.guildwars2.com/file/67A2C92B59BC94EDD3D857C2DD18E1A02A631F98/1011990.png"
+  },
+  "spez:6": {
+   "name": "Sprengstoff",
+   "icon": "https://render.guildwars2.com/file/7DCC0CC4CE0E550C36F37F65469FF3103E2F2DA5/1011989.png"
+  },
+  "spez:70": {
+   "name": "Mech-Lenker",
+   "icon": "https://render.guildwars2.com/file/F86CDF34404C0B5A01CD0CBB9D7D0DC1D8CC48CF/2503608.png"
+  },
+  "trait:1878": {
+   "name": "Chemische Munition",
+   "icon": "https://render.guildwars2.com/file/954B6424697BCA5574FE781C46A0954E0B9F6AE9/1012354.png"
+  },
+  "trait:1882": {
+   "name": "Glaskanone",
+   "icon": "https://render.guildwars2.com/file/63B2BD4FCDA047EA740E5DEA0EBF593308320713/1012344.png"
+  },
+  "trait:1892": {
+   "name": "Explosives Temperament",
+   "icon": "https://render.guildwars2.com/file/273E26303F072C3EEEF0DA25D5ACC1E59AECACF6/2261504.png"
+  },
+  "trait:1947": {
+   "name": "Großer Knaller",
+   "icon": "https://render.guildwars2.com/file/0122FE72473C12BA0661EABA18F5B83022066EDB/2261506.png"
+  },
+  "trait:2006": {
+   "name": "Wärmebild-Sicht",
+   "icon": "https://render.guildwars2.com/file/F806ACB6130CED2DACC9DD804E4303327073385A/1012358.png"
+  },
+  "trait:2270": {
+   "name": "Mech-Rahmen: Leitfähige Legierungen",
+   "icon": "https://render.guildwars2.com/file/F45967B8DC5F20476780D493FB79B4991822CF5E/2503623.png"
+  },
+  "trait:2282": {
+   "name": "Mech-Arme: Einseitige Schneidwerkzeuge",
+   "icon": "https://render.guildwars2.com/file/F035B89A374E0754AC089BC7C1E90F68A2F0EEEC/2503620.png"
+  },
+  "trait:2292": {
+   "name": "Mech-Kern: Jade-Dynamo",
+   "icon": "https://render.guildwars2.com/file/521FEBAE995F2BFB38F9EF3176DBDCFC075173F4/2503626.png"
+  },
+  "trait:433": {
+   "name": "Brandpulver",
+   "icon": "https://render.guildwars2.com/file/0D467BCA43AF4EFF9EE7CDAAB1A15696CE5B54AF/1012362.png"
+  },
+  "werte:1268": {
+   "name": "Viperhafter",
+   "attribute": [
+    "Power",
+    "Precision",
+    "ConditionDamage",
+    "ConditionDuration"
+   ]
+  }
+ },
+ "texte": {
+  "kurz": "Du machst Condi-Schaden mit dem Speer und brauchst zwei bis vier Tasten.",
+  "so_spielst_du": [
+   "Halt Strg und klick mit rechts auf F1 bis F3, dann greift dein Mech von selbst an.",
+   "Setz Waffenfertigkeit 3 und direkt danach 2 ein, sobald sie bereit sind.",
+   "Willst du mehr Schaden, nimm Waffenfertigkeit 5 und Übertaktungs-Siegel dazu.",
+   "Heb dir Waffenfertigkeit 4 für die Breakbar auf."
+  ],
+  "ueben": "Üb am Golem, bis du die Tasten nicht mehr suchen musst. Achte dann auf den Boss statt auf deine Leiste."
+ },
+ "links": {
+  "rotation": "https://www.youtube.com/watch?v=FLMtV3sjrsA",
+  "weitere": [
+   "https://en.gw2skills.net/editor/?PeSEQLjl5yeZwsYcsXyjVA-DSJYmRB/ZEnCIXJgCPGckgYD8W09sCA-e"
+  ]
+ },
+ "quelle": {
+  "art": "video",
+  "ersteller": "Nick The Infamous",
+  "url": "https://www.youtube.com/watch?v=FLMtV3sjrsA",
+  "abgerufen": "2026-12-23",
+  "stand_quelle": "Video vom 2026-05-24, Build-Link der Videobeschreibung",
+  "lizenz": null
+ },
+ "balance_stand": "2026-04-14",
+ "pruefung": {
+  "datum": "2026-12-23",
+  "status": "quelle_alt",
+  "faktencheck": "faktencheck-builds-li.md#engineer-mechanist-spear"
+ },
+ "richtwert": null
+}

@@ -1,0 +1,4253 @@
+{
+ "stand": 1,
+ "slug": "fraenir-of-jormag",
+ "trigger_ids": [
+  22492
+ ],
+ "nr": 1,
+ "sicherheit": "entwurf",
+ "einleitung": "Ein Schamane mit Eisflut und danach ein Golem aus Eis. Wer am richtigen Platz steht, friert nie ein.",
+ "pruefung": {
+  "mess": {
+   "datum": "2026-12-22",
+   "beleg": "eigene Auswertung"
+  },
+  "sicht": {
+   "datum": "2026-12-22",
+   "beleg": "eigene Auswertung"
+  },
+  "fakten": {
+   "datum": "2026-12-20",
+   "beleg": "eigene Auswertung"
+  }
+ },
+ "spielbuild": {
+  "build": 210914,
+  "datum": "2026-11-28",
+  "quelle": "L1",
+  "hinweis": "Positionen aus 4 öffentlichen Logs der Spielstände 210361 bis 210914; das ist der neueste."
+ },
+ "quellen": {
+  "Q1": {
+   "titel": "Hardstuck: Fraenir of Jormag",
+   "url": "https://hardstuck.gg/gw2/guides/icebrood-saga/fraenir-of-jormag/",
+   "abruf": "2026-12-22"
+  },
+  "Q2": {
+   "titel": "GuildJen: Fraenir of Jormag Raid Guide",
+   "url": "https://guildjen.com/fraenir-of-jormag-raid-guide/",
+   "datum": "2026-04-07",
+   "abruf": "2026-12-22"
+  },
+  "Q3": {
+   "titel": "Elite Insights: FraenirOfJormag.cs",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidEncounters/IcebroodSaga/Bjora/Bosses/FraenirOfJormag.cs",
+   "abruf": "2026-12-22"
+  },
+  "Q4": {
+   "titel": "MetaBattle: Fraenir of Jormag Strategy Guide",
+   "url": "https://metabattle.com/wiki/Guide:Fraenir_of_Jormag_Raid_Encounter_Strategy_Guide",
+   "datum": "2026-06-07",
+   "abruf": "2026-12-22"
+  },
+  "Q5": {
+   "titel": "Guild Wars 2 Wiki: Fraenir of Jormag",
+   "url": "https://wiki.guildwars2.com/wiki/Fraenir_of_Jormag",
+   "abruf": "2026-12-20"
+  },
+  "Q6": {
+   "titel": "Elite Insights: IcebroodConstruct.cs (gleicher Angriff)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidEncounters/IcebroodSaga/Grothmar/Bosses/IcebroodConstruct.cs",
+   "abruf": "2026-12-22"
+  },
+  "L1": {
+   "titel": "Messung Fraenir: 4 öffentliche Logs (Median)",
+   "log": "guide-messung/fraenir-of-jormag.json",
+   "modus": "normal",
+   "abruf": "2026-12-22"
+  },
+  "L2": {
+   "titel": "Messung Szenen: 4 öffentliche Logs mit Replay",
+   "log": "guide-messung/fraenir-of-jormag-szenen.json",
+   "modus": "normal",
+   "abruf": "2026-12-22"
+  },
+  "L3": {
+   "titel": "Messung Voice und Claw (gleiche Arena)",
+   "log": "guide-messung/super-kodan-brothers-szenen.json",
+   "modus": "normal",
+   "abruf": "2026-12-22"
+  }
+ },
+ "begriffe": [
+  {
+   "wort": "Fraenir",
+   "erklaerung": "Fraenir of Jormag (im deutschen Spiel: Fraenir Jormags), ein Schamane des Eisdrachen."
+  },
+  {
+   "wort": "Eisflut",
+   "erklaerung": "Torrent of Ice: orange Kreise in der ganzen Arena (im deutschen Spiel: Eisstrom). Treffer frieren dich ein."
+  },
+  {
+   "wort": "Eingefroren",
+   "erklaerung": "Du steckst in einem Eisblock und kannst nur Taste 1 drücken. Mitspieler können den Block zerschlagen."
+  },
+  {
+   "wort": "Icequake",
+   "erklaerung": "Fraenir springt vom Rand zurück und löst eine Welle aus (im deutschen Spiel: Eisbeben)."
+  },
+  {
+   "wort": "Welle",
+   "erklaerung": "Ein Ring, der über den Boden nach außen läuft. Er wirft dich um, wenn du nicht springst."
+  },
+  {
+   "wort": "Eisrakete",
+   "erklaerung": "Frozen Missile (im deutschen Spiel: Gefrorenes Geschoss). Sie wirft jeden auf ihrer Linie hoch."
+  },
+  {
+   "wort": "Construct",
+   "erklaerung": "Icebrood Construct: ein großer Golem aus Eis. Er steht in der Mitte und dreht sich nur."
+  },
+  {
+   "wort": "Armschwung",
+   "erklaerung": "Ice Arm Swing: Der Arm fegt über die halbe Arena, auf der rechten Seite des Construct."
+  },
+  {
+   "wort": "Schwung",
+   "erklaerung": "Ice Flail ab 70 % (im deutschen Spiel: Eisflegel). Wieder trifft er nur die rechte Seite."
+  },
+  {
+   "wort": "Fusillade",
+   "erklaerung": "Frigid Fusillade: drei Salven Eisgeschosse auf alle, die links vom Construct stehen."
+  },
+  {
+   "wort": "Salve",
+   "erklaerung": "Mehrere Eisgeschosse zugleich. Unter jedem Ziel erscheint ein oranger Kreis."
+  },
+  {
+   "wort": "Salven",
+   "erklaerung": "Mehrere Eisgeschosse zugleich. Unter jedem Ziel erscheint ein oranger Kreis."
+  },
+  {
+   "wort": "Elementar",
+   "erklaerung": "Veteran Icebrood Elemental (im deutschen Spiel: Eisbrut-Elementar). Es schlüpft aus einem Eisblock."
+  },
+  {
+   "wort": "Elementare",
+   "erklaerung": "Veteran Icebrood Elementals (im deutschen Spiel: Eisbrut-Elementar). Sie schlüpfen aus Eisblöcken."
+  },
+  {
+   "wort": "Sonderaktion",
+   "erklaerung": "Eine eigene Taste (Special Action Key). Sie wirkt hier wie CC, also bei der Breakbar nicht benutzen."
+  },
+  {
+   "wort": "Breakbar",
+   "erklaerung": "Leiste unter dem Lebensbalken. Hier brecht ihr sie nicht, sonst dauert die Pause bei 70 % länger."
+  },
+  {
+   "wort": "CC",
+   "erklaerung": "Crowd Control: Fähigkeiten wie Betäuben, Wegstoßen oder Umwerfen. Sie leeren die Breakbar."
+  },
+  {
+   "wort": "Stunbreak",
+   "erklaerung": "Eine Fähigkeit, die eine Betäubung oder ein Umwerfen sofort beendet."
+  }
+ ],
+ "arena": {
+  "gelaende": {
+   "art": "prozedural",
+   "stil": "eis",
+   "umgebung": "fels"
+  },
+  "rechteck": [
+   -540,
+   -1329,
+   1900,
+   1111
+  ],
+  "drehung": 0,
+  "r": 1080,
+  "r_quelle": "L3",
+  "legende": "Norden ist oben. Fraenir startet in der Mitte und landet später links daneben.",
+  "formen": [
+   {
+    "art": "kreis",
+    "mitte": "arena_mitte",
+    "r": 1080,
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "wand",
+    "material": "stein",
+    "quelle": "L3"
+   }
+  ],
+  "objekte": [],
+  "orte": {
+   "feste_mitte": {
+    "x": 787,
+    "y": -85,
+    "quelle": "L2",
+    "messung": "feste/orte/mitte"
+   },
+   "feste_landeplatz": {
+    "x": 665,
+    "y": -95,
+    "quelle": "L2",
+    "messung": "feste/orte/landeplatz"
+   },
+   "feste_sprungziel": {
+    "x": 373,
+    "y": 722,
+    "quelle": "L2",
+    "messung": "feste/orte/sprungziel"
+   },
+   "feste_warteplatz": {
+    "x": 358,
+    "y": 715,
+    "quelle": "L2",
+    "messung": "feste/orte/warteplatz"
+   },
+   "eisflut_kreis_a": {
+    "x": 775,
+    "y": -330,
+    "quelle": "L2",
+    "messung": "eisflut/orte/kreis_a"
+   },
+   "eisflut_kreis_b": {
+    "x": 545,
+    "y": -255,
+    "quelle": "L2",
+    "messung": "eisflut/orte/kreis_b"
+   },
+   "eisflut_kreis_e": {
+    "x": 823,
+    "y": -150,
+    "quelle": "L2",
+    "messung": "eisflut/orte/kreis_e"
+   },
+   "eisflut_kreis_f": {
+    "x": 430,
+    "y": -60,
+    "quelle": "L2",
+    "messung": "eisflut/orte/kreis_f"
+   },
+   "eisflut_du_1": {
+    "x": 763,
+    "y": -827,
+    "quelle": "L2",
+    "messung": "eisflut/orte/du_1",
+    "beispiel": true
+   },
+   "eisflut_du_2": {
+    "x": 773,
+    "y": -684,
+    "quelle": "L2",
+    "messung": "eisflut/orte/du_2",
+    "beispiel": true
+   },
+   "eisflut_du_3": {
+    "x": 768,
+    "y": -508,
+    "quelle": "L2",
+    "messung": "eisflut/orte/du_3",
+    "beispiel": true
+   },
+   "eisflut_du_4": {
+    "x": 757,
+    "y": -292,
+    "quelle": "L2",
+    "messung": "eisflut/orte/du_4",
+    "beispiel": true
+   },
+   "eisflut_du_5": {
+    "x": 655,
+    "y": -106,
+    "quelle": "L2",
+    "messung": "eisflut/orte/du_5",
+    "beispiel": true
+   },
+   "eisflut_unten_1": {
+    "x": 997,
+    "y": -1006,
+    "quelle": "L2",
+    "messung": "eisflut/orte/unten_1",
+    "beispiel": true
+   },
+   "eisflut_unten_2": {
+    "x": 922,
+    "y": -844,
+    "quelle": "L2",
+    "messung": "eisflut/orte/unten_2",
+    "beispiel": true
+   },
+   "eisflut_unten_3": {
+    "x": 853,
+    "y": -691,
+    "quelle": "L2",
+    "messung": "eisflut/orte/unten_3",
+    "beispiel": true
+   },
+   "eisflut_unten_4": {
+    "x": 790,
+    "y": -536,
+    "quelle": "L2",
+    "messung": "eisflut/orte/unten_4",
+    "beispiel": true
+   },
+   "eisflut_unten_5": {
+    "x": 737,
+    "y": -363,
+    "quelle": "L2",
+    "messung": "eisflut/orte/unten_5",
+    "beispiel": true
+   },
+   "eisflut_mitte_1": {
+    "x": 901,
+    "y": -250,
+    "quelle": "L2",
+    "messung": "eisflut/orte/mitte_1",
+    "beispiel": true
+   },
+   "eisflut_mitte_2": {
+    "x": 798,
+    "y": -107,
+    "quelle": "L2",
+    "messung": "eisflut/orte/mitte_2",
+    "beispiel": true
+   },
+   "eisflut_rechts_1": {
+    "x": 891,
+    "y": -581,
+    "quelle": "L2",
+    "messung": "eisflut/orte/rechts_1",
+    "beispiel": true
+   },
+   "eisflut_rechts_2": {
+    "x": 905,
+    "y": -409,
+    "quelle": "L2",
+    "messung": "eisflut/orte/rechts_2",
+    "beispiel": true
+   },
+   "eisflut_rechts_3": {
+    "x": 931,
+    "y": -276,
+    "quelle": "L2",
+    "messung": "eisflut/orte/rechts_3",
+    "beispiel": true
+   },
+   "eisflut_rechts_4": {
+    "x": 832,
+    "y": -227,
+    "quelle": "L2",
+    "messung": "eisflut/orte/rechts_4",
+    "beispiel": true
+   },
+   "eisflut_rechts_5": {
+    "x": 882,
+    "y": -230,
+    "quelle": "L2",
+    "messung": "eisflut/orte/rechts_5",
+    "beispiel": true
+   },
+   "eisflut_frei": {
+    "x": 660,
+    "y": -107,
+    "quelle": "L2",
+    "messung": "eisflut/orte/frei"
+   },
+   "eisflut_flug": {
+    "x": 482,
+    "y": 509,
+    "quelle": "L2",
+    "messung": "eisflut/orte/flug"
+   },
+   "eingefroren_du_1": {
+    "x": 737,
+    "y": -363,
+    "quelle": "L2",
+    "messung": "eingefroren/orte/du_1",
+    "beispiel": true
+   },
+   "eingefroren_du_2": {
+    "x": 737,
+    "y": -345,
+    "quelle": "L2",
+    "messung": "eingefroren/orte/du_2",
+    "beispiel": true
+   },
+   "eingefroren_du_3": {
+    "x": 754,
+    "y": -294,
+    "quelle": "L2",
+    "messung": "eingefroren/orte/du_3",
+    "beispiel": true
+   },
+   "eingefroren_du_5": {
+    "x": 744,
+    "y": -310,
+    "quelle": "L2",
+    "messung": "eingefroren/orte/du_5",
+    "beispiel": true
+   },
+   "eingefroren_du_6": {
+    "x": 722,
+    "y": -327,
+    "quelle": "L2",
+    "messung": "eingefroren/orte/du_6",
+    "beispiel": true
+   },
+   "eingefroren_gruppe_1": {
+    "x": 686,
+    "y": -145,
+    "quelle": "L2",
+    "messung": "eingefroren/orte/gruppe_1",
+    "beispiel": true
+   },
+   "eingefroren_gruppe_2": {
+    "x": 585,
+    "y": -94,
+    "quelle": "L2",
+    "messung": "eingefroren/orte/gruppe_2",
+    "beispiel": true
+   },
+   "eingefroren_gruppe_3": {
+    "x": 636,
+    "y": -99,
+    "quelle": "L2",
+    "messung": "eingefroren/orte/gruppe_3",
+    "beispiel": true
+   },
+   "icequake_du_1": {
+    "x": 802,
+    "y": -357,
+    "quelle": "L2",
+    "messung": "icequake/orte/du_1",
+    "beispiel": true
+   },
+   "icequake_du_2": {
+    "x": 745,
+    "y": -249,
+    "quelle": "L2",
+    "messung": "icequake/orte/du_2",
+    "beispiel": true
+   },
+   "icequake_du_3": {
+    "x": 761,
+    "y": -292,
+    "quelle": "L2",
+    "messung": "icequake/orte/du_3",
+    "beispiel": true
+   },
+   "icequake_du_4": {
+    "x": 701,
+    "y": -268,
+    "quelle": "L2",
+    "messung": "icequake/orte/du_4",
+    "beispiel": true
+   },
+   "icequake_steht_1": {
+    "x": 673,
+    "y": -290,
+    "quelle": "L2",
+    "messung": "icequake/orte/steht_1",
+    "beispiel": true
+   },
+   "icequake_steht_2": {
+    "x": 643,
+    "y": -289,
+    "quelle": "L2",
+    "messung": "icequake/orte/steht_2",
+    "beispiel": true
+   },
+   "icequake_steht_3": {
+    "x": 547,
+    "y": -267,
+    "quelle": "L2",
+    "messung": "icequake/orte/steht_3",
+    "beispiel": true
+   },
+   "icequake_gruppe_1": {
+    "x": 608,
+    "y": -150,
+    "quelle": "L2",
+    "messung": "icequake/orte/gruppe_1",
+    "beispiel": true
+   },
+   "icequake_gruppe_2": {
+    "x": 643,
+    "y": -148,
+    "quelle": "L2",
+    "messung": "icequake/orte/gruppe_2",
+    "beispiel": true
+   },
+   "missile_ziel_unten": {
+    "x": 685,
+    "y": -313,
+    "quelle": "L2",
+    "messung": "missile/orte/ziel_unten",
+    "beispiel": true
+   },
+   "missile_ziel_links": {
+    "x": 332,
+    "y": -94,
+    "quelle": "L2",
+    "messung": "missile/orte/ziel_links",
+    "beispiel": true
+   },
+   "missile_gruppe_1": {
+    "x": 574,
+    "y": -103,
+    "quelle": "L2",
+    "messung": "missile/orte/gruppe_1",
+    "beispiel": true
+   },
+   "missile_gruppe_2": {
+    "x": 547,
+    "y": -132,
+    "quelle": "L2",
+    "messung": "missile/orte/gruppe_2",
+    "beispiel": true
+   },
+   "missile_gruppe_links": {
+    "x": 463,
+    "y": -108,
+    "quelle": "L2",
+    "messung": "missile/orte/gruppe_links",
+    "beispiel": true
+   },
+   "missile_start": {
+    "x": 610,
+    "y": -190,
+    "quelle": "Q5",
+    "beispiel": true
+   },
+   "construct_start_einschlag": {
+    "x": 1482,
+    "y": -85,
+    "quelle": "L2",
+    "messung": "construct_start/orte/einschlag"
+   },
+   "construct_start_du_1": {
+    "x": 450,
+    "y": -83,
+    "quelle": "L2",
+    "messung": "construct_start/orte/du_1",
+    "beispiel": true
+   },
+   "construct_start_du_2": {
+    "x": 463,
+    "y": -34,
+    "quelle": "L2",
+    "messung": "construct_start/orte/du_2",
+    "beispiel": true
+   },
+   "construct_start_du_3": {
+    "x": 479,
+    "y": 29,
+    "quelle": "L2",
+    "messung": "construct_start/orte/du_3",
+    "beispiel": true
+   },
+   "construct_start_du_4": {
+    "x": 475,
+    "y": 12,
+    "quelle": "L2",
+    "messung": "construct_start/orte/du_4",
+    "beispiel": true
+   },
+   "construct_start_s1_1": {
+    "x": 456,
+    "y": -97,
+    "quelle": "L2",
+    "messung": "construct_start/orte/s1_1",
+    "beispiel": true
+   },
+   "construct_start_s2_1": {
+    "x": 469,
+    "y": -204,
+    "quelle": "L2",
+    "messung": "construct_start/orte/s2_1",
+    "beispiel": true
+   },
+   "construct_start_s2_3": {
+    "x": 442,
+    "y": -153,
+    "quelle": "L2",
+    "messung": "construct_start/orte/s2_3",
+    "beispiel": true
+   },
+   "construct_start_rechts_1": {
+    "x": 608,
+    "y": -331,
+    "quelle": "L2",
+    "messung": "construct_start/orte/rechts_1",
+    "beispiel": true
+   },
+   "construct_start_rechts_danach": {
+    "x": 549,
+    "y": -411,
+    "quelle": "L2",
+    "messung": "construct_start/orte/rechts_danach",
+    "beispiel": true
+   },
+   "breakbar_du_1": {
+    "x": 496,
+    "y": 5,
+    "quelle": "L2",
+    "messung": "breakbar/orte/du_1",
+    "beispiel": true
+   },
+   "breakbar_gruppe_1": {
+    "x": 424,
+    "y": -115,
+    "quelle": "L2",
+    "messung": "breakbar/orte/gruppe_1",
+    "beispiel": true
+   },
+   "fusillade_gruppe_1": {
+    "x": 278,
+    "y": -197,
+    "quelle": "L2",
+    "messung": "fusillade/orte/gruppe_1",
+    "beispiel": true
+   },
+   "fusillade_gruppe_2": {
+    "x": 386,
+    "y": -190,
+    "quelle": "L2",
+    "messung": "fusillade/orte/gruppe_2",
+    "beispiel": true
+   },
+   "fusillade_gruppe_3": {
+    "x": 422,
+    "y": -152,
+    "quelle": "L2",
+    "messung": "fusillade/orte/gruppe_3",
+    "beispiel": true
+   },
+   "fusillade_gruppe_4": {
+    "x": 462,
+    "y": -152,
+    "quelle": "L2",
+    "messung": "fusillade/orte/gruppe_4",
+    "beispiel": true
+   },
+   "fusillade_du_rechts": {
+    "x": 527,
+    "y": -332,
+    "quelle": "L2",
+    "messung": "fusillade/orte/du_rechts",
+    "beispiel": true
+   },
+   "fusillade_links": {
+    "x": 496,
+    "y": 70,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "fusillade_bogen": {
+    "x": 357,
+    "y": -100,
+    "quelle": "Q4",
+    "beispiel": true
+   },
+   "fusillade_links_1_1": {
+    "x": 471,
+    "y": -34,
+    "quelle": "L2",
+    "messung": "fusillade/orte/links_1_1",
+    "beispiel": true
+   },
+   "fusillade_links_1_2": {
+    "x": 472,
+    "y": 1,
+    "quelle": "L2",
+    "messung": "fusillade/orte/links_1_2",
+    "beispiel": true
+   },
+   "fusillade_links_2_1": {
+    "x": 459,
+    "y": 4,
+    "quelle": "L2",
+    "messung": "fusillade/orte/links_2_1",
+    "beispiel": true
+   },
+   "fusillade_links_2_2": {
+    "x": 443,
+    "y": 10,
+    "quelle": "L2",
+    "messung": "fusillade/orte/links_2_2",
+    "beispiel": true
+   },
+   "fusillade_links_2_3": {
+    "x": 473,
+    "y": 58,
+    "quelle": "L2",
+    "messung": "fusillade/orte/links_2_3",
+    "beispiel": true
+   },
+   "fusillade_links_3_1": {
+    "x": 370,
+    "y": 0,
+    "quelle": "L2",
+    "messung": "fusillade/orte/links_3_1",
+    "beispiel": true
+   },
+   "fusillade_links_3_2": {
+    "x": 344,
+    "y": 53,
+    "quelle": "L2",
+    "messung": "fusillade/orte/links_3_2",
+    "beispiel": true
+   },
+   "fusillade_links_3_3": {
+    "x": 455,
+    "y": -50,
+    "quelle": "L2",
+    "messung": "fusillade/orte/links_3_3",
+    "beispiel": true
+   },
+   "fusillade_du_links_1": {
+    "x": 430,
+    "y": 27,
+    "quelle": "L2",
+    "messung": "fusillade/orte/du_links_1",
+    "beispiel": true
+   },
+   "fusillade_du_links_2": {
+    "x": 494,
+    "y": 7,
+    "quelle": "L2",
+    "messung": "fusillade/orte/du_links_2",
+    "beispiel": true
+   },
+   "fusillade_ziel_links_1_1": {
+    "x": 472,
+    "y": 1,
+    "quelle": "L2",
+    "messung": "fusillade/orte/ziel_links_1_1",
+    "beispiel": true
+   },
+   "fusillade_ziel_links_1_2": {
+    "x": 472,
+    "y": 1,
+    "quelle": "L2",
+    "messung": "fusillade/orte/ziel_links_1_2",
+    "beispiel": true
+   },
+   "fusillade_ziel_links_2_1": {
+    "x": 443,
+    "y": 10,
+    "quelle": "L2",
+    "messung": "fusillade/orte/ziel_links_2_1",
+    "beispiel": true
+   },
+   "fusillade_ziel_links_2_2": {
+    "x": 471,
+    "y": 2,
+    "quelle": "L2",
+    "messung": "fusillade/orte/ziel_links_2_2",
+    "beispiel": true
+   },
+   "fusillade_ziel_links_3_1": {
+    "x": 340,
+    "y": 28,
+    "quelle": "L2",
+    "messung": "fusillade/orte/ziel_links_3_1",
+    "beispiel": true
+   },
+   "fusillade_ziel_links_3_2": {
+    "x": 449,
+    "y": 9,
+    "quelle": "L2",
+    "messung": "fusillade/orte/ziel_links_3_2",
+    "beispiel": true
+   },
+   "fusillade_ziel_du_links_1": {
+    "x": 494,
+    "y": 7,
+    "quelle": "L2",
+    "messung": "fusillade/orte/ziel_du_links_1",
+    "beispiel": true
+   },
+   "fusillade_ziel_du_links_2": {
+    "x": 494,
+    "y": 7,
+    "quelle": "L2",
+    "messung": "fusillade/orte/ziel_du_links_2",
+    "beispiel": true
+   },
+   "eisbloecke_gruppe_1": {
+    "x": 521,
+    "y": -254,
+    "quelle": "L2",
+    "messung": "eisbloecke/orte/gruppe_1",
+    "beispiel": true
+   },
+   "eisbloecke_gruppe_2": {
+    "x": 508,
+    "y": -254,
+    "quelle": "L2",
+    "messung": "eisbloecke/orte/gruppe_2",
+    "beispiel": true
+   },
+   "eisbloecke_gruppe_4": {
+    "x": 493,
+    "y": -256,
+    "quelle": "L2",
+    "messung": "eisbloecke/orte/gruppe_4",
+    "beispiel": true
+   },
+   "eisbloecke_du_1": {
+    "x": 449,
+    "y": -94,
+    "quelle": "L2",
+    "messung": "eisbloecke/orte/du_1",
+    "beispiel": true
+   },
+   "eisbloecke_du_2": {
+    "x": 465,
+    "y": -152,
+    "quelle": "L2",
+    "messung": "eisbloecke/orte/du_2",
+    "beispiel": true
+   },
+   "eisbloecke_du_4": {
+    "x": 436,
+    "y": -123,
+    "quelle": "L2",
+    "messung": "eisbloecke/orte/du_4",
+    "beispiel": true
+   },
+   "eisbloecke_block_1": {
+    "x": 1211,
+    "y": 308,
+    "quelle": "L2",
+    "messung": "eisbloecke/orte/block_1"
+   },
+   "eisbloecke_block_2": {
+    "x": 883,
+    "y": 425,
+    "quelle": "L2",
+    "messung": "eisbloecke/orte/block_2"
+   },
+   "eisbloecke_block_3": {
+    "x": 1017,
+    "y": 601,
+    "quelle": "L2",
+    "messung": "eisbloecke/orte/block_3"
+   },
+   "eisbloecke_block_4": {
+    "x": 438,
+    "y": 431,
+    "quelle": "L2",
+    "messung": "eisbloecke/orte/block_4"
+   },
+   "eisbloecke_block_5": {
+    "x": 153,
+    "y": 241,
+    "quelle": "L2",
+    "messung": "eisbloecke/orte/block_5"
+   },
+   "eisbloecke_elementar_1_1": {
+    "x": 883,
+    "y": 425,
+    "quelle": "L2",
+    "messung": "eisbloecke/orte/elementar_1_1"
+   },
+   "eisbloecke_elementar_1_2": {
+    "x": 883,
+    "y": 425,
+    "quelle": "L2",
+    "messung": "eisbloecke/orte/elementar_1_2"
+   },
+   "eisbloecke_elementar_1_3": {
+    "x": 883,
+    "y": 425,
+    "quelle": "L2",
+    "messung": "eisbloecke/orte/elementar_1_3"
+   },
+   "eisbloecke_elementar_1_4": {
+    "x": 883,
+    "y": 425,
+    "quelle": "L2",
+    "messung": "eisbloecke/orte/elementar_1_4"
+   },
+   "eisbloecke_elementar_1_5": {
+    "x": 883,
+    "y": 425,
+    "quelle": "L2",
+    "messung": "eisbloecke/orte/elementar_1_5"
+   },
+   "eisbloecke_elementar_1_6": {
+    "x": 725,
+    "y": 412,
+    "quelle": "L2",
+    "messung": "eisbloecke/orte/elementar_1_6"
+   },
+   "eisbloecke_elementar_1_7": {
+    "x": 720,
+    "y": 308,
+    "quelle": "L2",
+    "messung": "eisbloecke/orte/elementar_1_7"
+   },
+   "eisbloecke_elementar_2_1": {
+    "x": 1017,
+    "y": 601,
+    "quelle": "L2",
+    "messung": "eisbloecke/orte/elementar_2_1"
+   },
+   "eisbloecke_elementar_2_2": {
+    "x": 1017,
+    "y": 601,
+    "quelle": "L2",
+    "messung": "eisbloecke/orte/elementar_2_2"
+   },
+   "eisbloecke_elementar_2_3": {
+    "x": 1017,
+    "y": 601,
+    "quelle": "L2",
+    "messung": "eisbloecke/orte/elementar_2_3"
+   },
+   "eisbloecke_elementar_2_4": {
+    "x": 1017,
+    "y": 601,
+    "quelle": "L2",
+    "messung": "eisbloecke/orte/elementar_2_4"
+   },
+   "eisbloecke_elementar_2_5": {
+    "x": 1017,
+    "y": 601,
+    "quelle": "L2",
+    "messung": "eisbloecke/orte/elementar_2_5"
+   },
+   "eisbloecke_elementar_2_6": {
+    "x": 922,
+    "y": 446,
+    "quelle": "L2",
+    "messung": "eisbloecke/orte/elementar_2_6"
+   },
+   "eisbloecke_elementar_2_7": {
+    "x": 768,
+    "y": 191,
+    "quelle": "L2",
+    "messung": "eisbloecke/orte/elementar_2_7"
+   },
+   "gruppe_1": {
+    "x": 658,
+    "y": -190,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Fraenir 100-75%/gruppe",
+    "beispiel": true
+   },
+   "boss_1": {
+    "x": 665,
+    "y": -95,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Fraenir 100-75%/boss/Fraenir of Jormag"
+   },
+   "gruppe_2": {
+    "x": 458,
+    "y": -155,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Construct Intact/gruppe",
+    "beispiel": true
+   },
+   "gruppe_3": {
+    "x": 434,
+    "y": -93,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Damaged Construct & Fraenir/gruppe",
+    "beispiel": true
+   },
+   "gruppe_4": {
+    "x": 506,
+    "y": -112,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Fraenir 25-0%/gruppe",
+    "beispiel": true
+   },
+   "boss_4": {
+    "x": 665,
+    "y": -95,
+    "quelle": "L1",
+    "messung": "normal/alle/phasen/Fraenir 25-0%/boss/Fraenir of Jormag"
+   },
+   "mitte": {
+    "x": 787,
+    "y": -85,
+    "quelle": "L1",
+    "messung": "normal/alle/boss_start/Fraenir of Jormag"
+   },
+   "arena_mitte": {
+    "x": 680,
+    "y": -109,
+    "quelle": "L3",
+    "messung": "arena/orte/mitte"
+   }
+  }
+ },
+ "rollen": [
+  {
+   "id": "dps",
+   "name": "DPS",
+   "kurz": "Mach Schaden."
+  },
+  {
+   "id": "heiler",
+   "name": "Heiler",
+   "kurz": "Halt die Gruppe am Leben."
+  }
+ ],
+ "modi": {
+  "normal": {
+   "enrage_s": "unbekannt",
+   "quelle": "Q1"
+  }
+ },
+ "sonderaufgaben": "Feste Sonderrollen gibt es hier nicht, sprecht nur ab, wer Stability gibt.",
+ "schritte": [
+  {
+   "id": "anfang",
+   "titel": "Anfang: Eisflut und Icequake",
+   "hp": "100 bis 75 %",
+   "hp_bereich": [
+    100,
+    75
+   ],
+   "ei_phasen": [
+    "Fraenir 100-75%"
+   ],
+   "mechaniken": [
+    "fraenir",
+    "eiskreise",
+    "Frozen",
+    "Unfrozen",
+    "Icequake",
+    "FrozenMissile.CC",
+    "Frozen Missile",
+    "nahkampf",
+    "raven_leap",
+    "aura"
+   ],
+   "was": "Der Kampf beginnt, sobald jemand die Arena betritt.",
+   "szenen": {
+    "dps": {
+     "satz": "Lauf sofort links neben Fraenir. Bleib dort, bis die Eisflut vorbei ist. Springt er zum Rand, warte auf ihn und spring über seine Welle.",
+     "kurz": "Steh links neben der Mitte, spring über die Welle.",
+     "objekte": [
+      {
+       "art": "kreis",
+       "mechanik": "eiskreise",
+       "ort": {
+        "x": 775,
+        "y": -330
+       },
+       "beispiel": true,
+       "text": "Eisflut"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "eiskreise",
+       "ort": {
+        "x": 823,
+        "y": -150
+       },
+       "beispiel": true
+      },
+      {
+       "art": "kreis",
+       "mechanik": "eiskreise",
+       "ort": {
+        "x": 545,
+        "y": -255
+       },
+       "beispiel": true
+      },
+      {
+       "art": "boss",
+       "ort": "mitte"
+      },
+      {
+       "art": "gruppe",
+       "ort": {
+        "x": 640,
+        "y": -45
+       },
+       "text": "Gruppe",
+       "beispiel": true
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": 655,
+        "y": -125
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Steh mit der Gruppe links neben der Mitte. Heil alle, die im Eis stecken, bevor Icequake kommt.",
+     "kurz": "Heil Eingefrorene vor Icequake."
+    }
+   }
+  },
+  {
+   "id": "construct",
+   "titel": "Construct: Welle, Schwung, Breakbar",
+   "hp": "Construct 100 bis 70 %",
+   "ei_phasen": [
+    "Icebrood Construct",
+    "Construct Intact",
+    "Icebrood Construct Breakbar 1"
+   ],
+   "mechaniken": [
+    "construct",
+    "Ice Shock Wave",
+    "einschlag",
+    "IceArmSwing.CC",
+    "Seismic Crush (Breakbar)",
+    "SeismicCrush.CC",
+    "arm_bricht",
+    "aura"
+   ],
+   "was": "Fraenir verschwindet, in der Mitte steht jetzt das Construct.",
+   "szenen": {
+    "dps": {
+     "satz": "Stell dich links hinter das Construct. Spring über die Welle, dann fegt sein Arm über die rechte Seite. Benutz bei der Breakbar kein CC.",
+     "kurz": "Steh links hinter ihm, lass die Breakbar stehen.",
+     "objekte": [
+      {
+       "art": "kegel",
+       "mechanik": "IceArmSwing.CC",
+       "ort": {
+        "x": 787,
+        "y": -85
+       },
+       "richtung": -82.5,
+       "breite": 195,
+       "r": 970,
+       "text": "Armschwung"
+      },
+      {
+       "art": "add",
+       "mechanik": "construct",
+       "ort": {
+        "x": 787,
+        "y": -85
+       },
+       "text": "Construct",
+       "marke": "icebrood-construct",
+       "groesse": "gross"
+      },
+      {
+       "art": "gruppe",
+       "ort": {
+        "x": 470,
+        "y": 90
+       },
+       "text": "Gruppe",
+       "beispiel": true
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": 560,
+        "y": 170
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Gib Stability vor der Welle und noch einmal vor dem Schwung. Heil in der Pause bei 70 % alle voll.",
+     "kurz": "Gib Stability vor Welle und Schwung."
+    }
+   }
+  },
+  {
+   "id": "fusillade",
+   "titel": "Ab 70 %: Fraenir schießt mit",
+   "hp": "Construct 70 bis 0 %",
+   "ei_phasen": [
+    "Damaged Construct & Fraenir"
+   ],
+   "mechaniken": [
+    "construct",
+    "ice_flail",
+    "FrigidFusillade.H",
+    "Frigid Fusillade",
+    "eisbloecke",
+    "Snowblind",
+    "aura"
+   ],
+   "was": "Erst fegt der Arm über rechts, dann schießt Fraenir dreimal nach links.",
+   "szenen": {
+    "dps": {
+     "satz": "Warte beim Schwung links hinter dem Construct. Lauf danach sofort auf seine rechte Seite, dort schießt Fraenir nicht hin. Zerschlag Eisblöcke in deiner Nähe.",
+     "kurz": "Steh beim Schwung links, danach rechts von ihm.",
+     "objekte": [
+      {
+       "art": "kreis",
+       "mechanik": "FrigidFusillade.H",
+       "ort": {
+        "x": 460,
+        "y": 30
+       },
+       "text": "Fusillade",
+       "beispiel": true
+      },
+      {
+       "art": "kreis",
+       "mechanik": "FrigidFusillade.H",
+       "ort": {
+        "x": 400,
+        "y": 130
+       },
+       "beispiel": true
+      },
+      {
+       "art": "add",
+       "mechanik": "construct",
+       "ort": {
+        "x": 787,
+        "y": -85
+       },
+       "text": "Construct",
+       "marke": "icebrood-construct",
+       "groesse": "gross"
+      },
+      {
+       "art": "gruppe",
+       "ort": {
+        "x": 520,
+        "y": -254
+       },
+       "text": "Gruppe",
+       "beispiel": true
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": 600,
+        "y": -350
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Geh nach dem Schwung mit nach rechts. Halt eine starke Heilung für die drei Salven bereit.",
+     "kurz": "Geh mit nach rechts, spar Heilung für die Salven."
+    }
+   }
+  },
+  {
+   "id": "ende",
+   "titel": "Ende: Fraenir kommt zurück",
+   "hp": "25 bis 0 %",
+   "hp_bereich": [
+    25,
+    0
+   ],
+   "ei_phasen": [
+    "Fraenir 25-0%"
+   ],
+   "mechaniken": [
+    "fraenir",
+    "eiskreise",
+    "Frozen",
+    "Unfrozen",
+    "Icequake",
+    "FrozenMissile.CC",
+    "Frozen Missile",
+    "nahkampf",
+    "raven_leap",
+    "aura"
+   ],
+   "was": "Er springt mit einer Welle zurück, dann kommt die nächste Eisflut.",
+   "szenen": {
+    "dps": {
+     "satz": "Spring über die erste Welle. Steh wieder links neben der Mitte, dort trifft die Eisflut nicht. Mach vollen Schaden.",
+     "kurz": "Spring über die Welle, steh links neben der Mitte.",
+     "objekte": [
+      {
+       "art": "kreis",
+       "mechanik": "eiskreise",
+       "ort": {
+        "x": 430,
+        "y": -60
+       },
+       "beispiel": true,
+       "text": "Eisflut"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "eiskreise",
+       "ort": {
+        "x": 545,
+        "y": -255
+       },
+       "beispiel": true
+      },
+      {
+       "art": "kreis",
+       "mechanik": "eiskreise",
+       "ort": {
+        "x": 775,
+        "y": -330
+       },
+       "beispiel": true
+      },
+      {
+       "art": "boss",
+       "ort": "boss_4"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": 595,
+        "y": -95
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Gib Stability, wenn Fraenir zurückkommt. Heil Eingefrorene zuerst.",
+     "kurz": "Gib Stability zur ersten Welle, heil Eingefrorene."
+    }
+   }
+  }
+ ],
+ "mechaniken": [
+  {
+   "id": "fraenir",
+   "form": "boss",
+   "art": "wissen",
+   "info": "Fraenir kämpft links neben der Mitte und springt oft weg.",
+   "tun": "Lauf ihm nicht nach, er kommt zurück.",
+   "text": {
+    "name": "Fraenir",
+    "was": "Ein Schamane des Eisdrachen. Er springt zum Rand und wieder zurück zur Gruppe."
+   },
+   "verhalten": {
+    "art": "fest",
+    "beleg": "In vier Logs landet er jedes Mal auf demselben Platz links der Mitte.",
+    "quelle": "L2"
+   }
+  },
+  {
+   "id": "eiskreise",
+   "form": "kreis",
+   "art": "ausweichen",
+   "info": "Orange Kreise schlagen in der ganzen Arena ein.",
+   "tun": "Steh links neben der Mitte.",
+   "r": 100,
+   "farbe": "orange",
+   "quelle": "L2",
+   "legende": "Eisflut",
+   "text": {
+    "name": "Eisflut",
+    "was": "Torrent of Ice: Überall erscheinen orange Kreise. Ein Treffer friert dich ein.",
+    "ausweichen": "Links neben der Arenamitte schlägt nichts ein."
+   },
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Die Kreise bleiben liegen und schlagen nach gut anderthalb Sekunden ein.",
+    "quelle": "L2"
+   },
+   "zeit": {
+    "erstes": 1000,
+    "laedt": 1600,
+    "lebt": 1600,
+    "quelle": "L2",
+    "beleg": "Acht Fluten: Cast 1,55 s, eingefroren ab 0,04 s danach."
+   }
+  },
+  {
+   "ei_name": "Frozen",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Ein Treffer schließt dich in einen Eisblock ein.",
+   "tun": "Drück immer wieder Taste 1."
+  },
+  {
+   "ei_name": "Unfrozen",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Das Log merkt sich, wann du wieder frei bist.",
+   "tun": "Lauf dann sofort zurück zur Gruppe."
+  },
+  {
+   "ei_name": "Icequake",
+   "form": "kreis",
+   "art": "ausweichen",
+   "info": "Er springt zurück zur Mitte, von dort läuft eine Welle.",
+   "tun": "Spring über die Welle.",
+   "r": 60,
+   "r_ende": 600,
+   "farbe": "blau",
+   "quelle": "L2",
+   "legende": "Welle",
+   "verhalten": {
+    "art": "waechst",
+    "beleg": "Hardstuck: Beim Aufprall läuft eine Welle los und wirft um.",
+    "quelle": "Q1"
+   },
+   "zeit": {
+    "erstes": 10558,
+    "waechst": 1250,
+    "lebt": 1250,
+    "quelle": "L2",
+    "beleg": "38 Treffer: Einschlag 3,4 s nach Cast-Beginn, dann 480 E/s."
+   }
+  },
+  {
+   "ei_name": "FrozenMissile.CC",
+   "form": "strahl",
+   "art": "raus",
+   "info": "Ein Spieler bekommt einen roten Pfeil, dann fliegt eine Eisrakete.",
+   "tun": "Dreh die Linie von der Gruppe weg.",
+   "breite": 90,
+   "laenge": 1100,
+   "farbe": "rot",
+   "quelle": "Q1",
+   "legende": "Linie der Rakete",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Die Linie folgt dem Ziel zwei Sekunden, dann fliegt die Rakete.",
+    "quelle": "L2"
+   },
+   "zeit": {
+    "erstes": 14576,
+    "laedt": 2000,
+    "lebt": 2000,
+    "quelle": "L2",
+    "beleg": "Zehn Casts: Fraenir schaut zum Ziel, Treffer nach 2,2 s."
+   }
+  },
+  {
+   "ei_name": "Frozen Missile",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Die Rakete kommt etwa alle zehn Sekunden.",
+   "tun": "Achte auf den Pfeil über deinem Kopf."
+  },
+  {
+   "id": "nahkampf",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Aus der Nähe trifft er mit Dolch und kleinen Eiskreisen.",
+   "tun": "Steh neben ihm, nicht vor ihm.",
+   "text": {
+    "name": "Dagger Strike und Flare of Ice",
+    "was": "Der Dolch trifft vor ihm. Bei Flare of Ice erscheinen dreimal vier Kreise um ihn."
+   }
+  },
+  {
+   "id": "raven_leap",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Steht jemand weit weg, springt er zu ihm.",
+   "tun": "Bleib bei der Gruppe.",
+   "text": {
+    "name": "Raven Leap",
+    "was": "Er springt auf einen Spieler, der weit weg steht. Die Landung macht viel Schaden."
+   }
+  },
+  {
+   "id": "aura",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Alle drei Sekunden verliert ihr alle etwas Leben.",
+   "tun": "Bleib bei den Heilern.",
+   "text": {
+    "name": "Frostbite Aura",
+    "was": "Alle drei Sekunden nehmen alle etwas Schaden, egal wo sie stehen."
+   }
+  },
+  {
+   "id": "construct",
+   "form": "add",
+   "art": "wissen",
+   "info": "Das Construct steht in der Mitte und dreht sich nur.",
+   "tun": "Steh links hinter ihm.",
+   "text": {
+    "name": "Construct",
+    "was": "Ein großer Golem aus Eis. Ab 70 % sitzt Fraenir in ihm und schießt mit."
+   },
+   "verhalten": {
+    "art": "fest",
+    "beleg": "In vier Logs steht es immer genau in der Mitte.",
+    "quelle": "L2"
+   }
+  },
+  {
+   "ei_name": "Ice Shock Wave",
+   "form": "kreis",
+   "art": "ausweichen",
+   "info": "Das Construct schlägt vor sich auf, dann läuft eine Welle.",
+   "tun": "Spring über die Welle.",
+   "r": 60,
+   "r_ende": 1200,
+   "farbe": "blau",
+   "quelle": "L2",
+   "legende": "Welle",
+   "verhalten": {
+    "art": "waechst",
+    "beleg": "Schaden in Logs: Wer weiter vom Einschlag steht, wird später getroffen.",
+    "quelle": "L2"
+   },
+   "zeit": {
+    "waechst": 2400,
+    "lebt": 2400,
+    "quelle": "L2",
+    "beleg": "16 Treffer: Start 1,5 s nach Cast-Beginn, 500 E/s."
+   }
+  },
+  {
+   "id": "einschlag",
+   "form": "kreis",
+   "art": "ausweichen",
+   "info": "Dort trifft der Arm auf den Boden.",
+   "tun": "Bleib hinter dem Construct.",
+   "r": 200,
+   "farbe": "orange",
+   "quelle": "Q6",
+   "legende": "Einschlag",
+   "text": {
+    "name": "Einschlag",
+    "was": "Der Arm trifft den Boden vor dem Construct. Von dort startet die Welle."
+   },
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Der Arm trifft nach 1,5 s, dort beginnt die Welle.",
+    "quelle": "L2"
+   },
+   "zeit": {
+    "laedt": 1500,
+    "lebt": 1500,
+    "quelle": "L2",
+    "beleg": "Die Welle startet 1,5 s nach Cast-Beginn."
+   }
+  },
+  {
+   "ei_name": "IceArmSwing.CC",
+   "form": "kegel",
+   "art": "ausweichen",
+   "info": "Direkt danach fegt der Arm über seine rechte Seite.",
+   "tun": "Steh links hinter ihm.",
+   "r": 1080,
+   "breite": 195,
+   "farbe": "orange",
+   "quelle": "L2",
+   "legende": "Armschwung",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Der Arm fegt von hinten über die rechte Seite nach vorn.",
+    "quelle": "L2"
+   },
+   "zeit": {
+    "laedt": 1500,
+    "lebt": 2100,
+    "quelle": "L2",
+    "beleg": "Neun Umgeworfene, 1,5 bis 1,8 s nach Cast-Beginn."
+   }
+  },
+  {
+   "ei_name": "Seismic Crush (Breakbar)",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Nach dem Schwung bekommt das Construct eine Breakbar.",
+   "tun": "Lass sie stehen, benutz kein CC."
+  },
+  {
+   "ei_name": "SeismicCrush.CC",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Bleibt die Leiste stehen, schlägt es auf den Boden.",
+   "tun": "Spring, wenn die Welle bei dir ist."
+  },
+  {
+   "id": "arm_bricht",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Bei 70 % bricht ein Arm, dann stößt es alle weg.",
+   "tun": "Benutz Stability kurz vor dem Ende der Pause.",
+   "text": {
+    "name": "Shatter Arm",
+    "was": "Das Construct nimmt zehn Sekunden keinen Schaden. Kurz vor dem Ende stößt es alle weg.",
+    "ausweichen": "Stability verhindert den Stoß."
+   },
+   "zeit": {
+    "quelle": "L2",
+    "beleg": "Vier Logs: Der Stoß kommt 9,7 s nach Beginn der Pause."
+   }
+  },
+  {
+   "id": "ice_flail",
+   "form": "kegel",
+   "art": "ausweichen",
+   "info": "Ab 70 % fegt der Arm wieder über seine rechte Seite.",
+   "tun": "Warte links hinter ihm.",
+   "r": 1080,
+   "breite": 195,
+   "farbe": "orange",
+   "quelle": "L2",
+   "legende": "Schwung",
+   "text": {
+    "name": "Ice Flail",
+    "was": "Der Schwung ab 70 %. Dabei fallen Eisblöcke in die Arena.",
+    "ausweichen": "Bleib auf seiner linken Seite, bis der Arm vorbei ist."
+   },
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "MetaBattle: Der rechte Arm fegt über die halbe Arena.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "laedt": 1500,
+    "lebt": 2100,
+    "quelle": "L2",
+    "beleg": "Fünf Weggestoßene, alle 1,6 s nach Cast-Beginn."
+   }
+  },
+  {
+   "ei_name": "FrigidFusillade.H",
+   "form": "kreis",
+   "art": "ausweichen",
+   "info": "Fraenir schießt dreimal auf alle links vom Construct.",
+   "tun": "Lauf nach dem Schwung sofort auf seine rechte Seite.",
+   "r": 120,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "legende": "Eisgeschoss",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Hardstuck: Unter Spielern erscheinen orange Kreise mit einer Uhr.",
+    "quelle": "Q1"
+   },
+   "zeit": {
+    "laedt": 2000,
+    "lebt": 2000,
+    "quelle": "L2",
+    "beleg": "Treffer nach 4,0, 6,4 und 8,7 s. Vorlauf von 2 s geschätzt."
+   }
+  },
+  {
+   "ei_name": "Frigid Fusillade",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "So heißen die drei Salven im Log.",
+   "tun": "Merk dir: Sie kommen nach jedem Schwung."
+  },
+  {
+   "id": "eisbloecke",
+   "form": "kreis",
+   "art": "aufgabe",
+   "info": "Mit dem Schwung fallen Eisblöcke in die Arena.",
+   "tun": "Zerschlag die Eisblöcke, bevor der Arm sie trifft.",
+   "r": 60,
+   "farbe": "tuerkis",
+   "quelle": "L2",
+   "legende": "Eisblock",
+   "text": {
+    "name": "Eisblöcke",
+    "was": "Trifft der nächste Schwung einen Block, kommt ein Elementar heraus.",
+    "ausweichen": "Zerschlag die Blöcke oder zieh die Elementare an das Construct."
+   },
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Die Blöcke bleiben liegen, bis jemand sie zerschlägt oder der Arm trifft.",
+    "quelle": "L2"
+   },
+   "zeit": {
+    "lebt": 17000,
+    "quelle": "L2",
+    "beleg": "32 Blöcke in vier Logs, sie liegen bis zum nächsten Schwung."
+   }
+  },
+  {
+   "ei_name": "Snowblind",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Zerfällt das Construct, nimmt dir Schnee kurz die Sicht.",
+   "tun": "Bleib links neben der Mitte."
+  }
+ ],
+ "geplant_gespielt": {
+  "geplant": "Ihr brecht die Breakbar und weicht jeder Eisflut einzeln aus.",
+  "quelle": "Q5",
+  "punkte": [
+   {
+    "thema": "Breakbar",
+    "heute": "Erfahrene Gruppen lassen sie stehen. In einem Log kostete das Brechen sechs Sekunden.",
+    "quelle": "Q1",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Eisflut",
+    "heute": "Die Gruppe läuft beim Start sofort links neben die Mitte.",
+    "quelle": "L2",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Eisblöcke",
+    "heute": "Schnelle Gruppen beachten sie kaum, das Construct zerfällt vorher.",
+    "quelle": "Q4",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Tempo",
+    "heute": "Vier öffentliche Kills dauerten 90 bis 140 Sekunden.",
+    "quelle": "L2",
+    "sicherheit": "sicher"
+   }
+  ]
+ },
+ "cheese": [],
+ "videos": [
+  {
+   "titel": "Fraenir of Jormag Raid Training - Guild Wars 2 TL;DR",
+   "kanal": "ProjektDyad",
+   "datum": "2026-05-10",
+   "url": "https://www.youtube.com/watch?v=x_4wFMfZl1A",
+   "art": "erklaerung",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  }
+ ],
+ "unklar": [
+  {
+   "id": "enrage",
+   "thema": "Zeitlimit",
+   "text": "Das Wiki nennt 10 Minuten, Hardstuck 12 Minuten. Alle vier gemessenen Kämpfe waren nach gut zwei Minuten vorbei.",
+   "quellen": [
+    "Q5",
+    "Q1"
+   ],
+   "bezug": [
+    "kopf"
+   ]
+  },
+  {
+   "id": "g_eisflut-lage",
+   "thema": "Lage aller Eisflut-Kreise",
+   "text": "Elite Insights zeichnet die Kreise nicht. Vier Kreise stammen aus den Orten der Eingefrorenen, ihre Größe ist geschätzt. Weitere Kreise fehlen in der Szene.",
+   "quellen": [
+    "Q3",
+    "L2"
+   ],
+   "bezug": [
+    "mechanik:eiskreise"
+   ]
+  },
+  {
+   "id": "g_sicherer-platz",
+   "thema": "Freier Platz bei der Eisflut",
+   "text": "Hardstuck und Wiki raten zur Mitte. In Logs froren genau dort drei Spieler ein, links daneben fast niemand.",
+   "quellen": [
+    "Q1",
+    "Q5",
+    "L2"
+   ],
+   "bezug": [
+    "mechanik:eiskreise",
+    "ort:eisflut_frei"
+   ]
+  },
+  {
+   "id": "g_rakete-breite",
+   "thema": "Breite der Raketenlinie",
+   "text": "Keine Quelle nennt die Breite. Zwei Getroffene standen genau auf der Linie. Die Szene zeigt sie schmal, geschätzt.",
+   "quellen": [
+    "Q1",
+    "L2"
+   ],
+   "bezug": [
+    "mechanik:FrozenMissile.CC"
+   ]
+  },
+  {
+   "id": "g_seismic-lage",
+   "thema": "Seismic Crush: Lage der Welle",
+   "text": "Wo Seismic Crush einschlägt, ist nicht gemessen. Darum fehlt die Welle in der Szene zur Breakbar.",
+   "quellen": [
+    "Q4",
+    "L2"
+   ],
+   "bezug": [
+    "mechanik:SeismicCrush.CC"
+   ]
+  },
+  {
+   "id": "g_fusillade-groesse",
+   "thema": "Größe der Eisgeschosse",
+   "text": "Radius und Vorlauf der Kreise nennt keine Quelle, beides ist geschätzt. Die Zeiten der Treffer sind gemessen.",
+   "quellen": [
+    "Q4",
+    "L2"
+   ],
+   "bezug": [
+    "mechanik:FrigidFusillade.H"
+   ]
+  },
+  {
+   "id": "g_elementar-angriff",
+   "thema": "Gemeinsamer Angriff der Elementare",
+   "text": "GuildJen warnt vor einem gemeinsamen Angriff vieler Elementare. In vier Logs kamen höchstens fünf, niemand ging davon down.",
+   "quellen": [
+    "Q2",
+    "L2"
+   ],
+   "bezug": [
+    "mechanik:eisbloecke"
+   ]
+  }
+ ],
+ "geklaert": [
+  {
+   "id": "g_construct-blick",
+   "text": "Das Construct schaut am Anfang nach rechts, nach dem ersten Durchgang ab 70 % nach oben. In vier Logs gleich.",
+   "quellen": [
+    "L2",
+    "Q4"
+   ]
+  },
+  {
+   "id": "g_fraenir-platz",
+   "text": "Fraenir landet nach jedem Sprung auf demselben Platz, 122 links von der Mitte.",
+   "quellen": [
+    "L2"
+   ]
+  },
+  {
+   "id": "g_arenarand",
+   "text": "Der Kampf spielt in derselben Arena wie Voice und Claw. Der Rand ist dort gemessen.",
+   "quellen": [
+    "L3"
+   ]
+  }
+ ],
+ "mechanik_liste": [
+  {
+   "id": "eisflut",
+   "name": "Eisflut: links neben ihn",
+   "karten": [
+    "eiskreise"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "anfang",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 7200,
+    "zeitachse": {
+     "start": 0,
+     "raffung": [
+      {
+       "von": 0,
+       "bis": 5800,
+       "faktor": 0.5
+      }
+     ]
+    },
+    "ausschnitt": [
+     130,
+     -1050,
+     1280,
+     100
+    ],
+    "varianten": [
+     {
+      "id": "links",
+      "art": "richtig",
+      "name": "Links neben die Mitte"
+     },
+     {
+      "id": "unten",
+      "art": "falsch",
+      "name": "Zu weit weg"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "fraenir",
+      "art": "boss",
+      "text": "Fraenir",
+      "quelle": "L2",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "feste_mitte"
+       },
+       {
+        "t": 6300,
+        "ort": "feste_mitte"
+       },
+       {
+        "t": 7100,
+        "ort": "eisflut_flug",
+        "art": "flug"
+       }
+      ]
+     },
+     {
+      "id": "spieler_mitte",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 3600,
+        "ort": "eisflut_mitte_1"
+       },
+       {
+        "t": 5200,
+        "ort": "eisflut_mitte_2"
+       }
+      ]
+     },
+     {
+      "id": "spieler_rechts",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "eisflut_rechts_1"
+       },
+       {
+        "t": 1200,
+        "ort": "eisflut_rechts_2"
+       },
+       {
+        "t": 2400,
+        "ort": "eisflut_rechts_3"
+       },
+       {
+        "t": 3600,
+        "ort": "eisflut_rechts_4"
+       },
+       {
+        "t": 5200,
+        "ort": "eisflut_rechts_5"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "eisflut_du_1"
+       },
+       {
+        "t": 1200,
+        "ort": "eisflut_du_2"
+       },
+       {
+        "t": 2400,
+        "ort": "eisflut_du_3"
+       },
+       {
+        "t": 3600,
+        "ort": "eisflut_du_4"
+       },
+       {
+        "t": 5200,
+        "ort": "eisflut_du_5"
+       }
+      ],
+      "nur_in": [
+       "links"
+      ]
+     },
+     {
+      "id": "du_unten",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "eisflut_unten_1"
+       },
+       {
+        "t": 1200,
+        "ort": "eisflut_unten_2"
+       },
+       {
+        "t": 2400,
+        "ort": "eisflut_unten_3"
+       },
+       {
+        "t": 3600,
+        "ort": "eisflut_unten_4"
+       },
+       {
+        "t": 5200,
+        "ort": "eisflut_unten_5"
+       }
+      ],
+      "nur_in": [
+       "unten"
+      ]
+     },
+     {
+      "id": "spieler_links",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "eisflut_du_1"
+       },
+       {
+        "t": 1200,
+        "ort": "eisflut_du_2"
+       },
+       {
+        "t": 2400,
+        "ort": "eisflut_du_3"
+       },
+       {
+        "t": 3600,
+        "ort": "eisflut_du_4"
+       },
+       {
+        "t": 5200,
+        "ort": "eisflut_du_5"
+       }
+      ],
+      "nur_in": [
+       "unten"
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "eis_a",
+      "art": "kreis",
+      "mechanik": "eiskreise",
+      "ort": "eisflut_kreis_a",
+      "von": 2000,
+      "r": 100,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Lage aus den Orten der Eingefrorenen in acht Fluten."
+      }
+     },
+     {
+      "id": "eis_b",
+      "art": "kreis",
+      "mechanik": "eiskreise",
+      "ort": "eisflut_kreis_b",
+      "von": 2000,
+      "r": 100,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Lage aus den Orten der Eingefrorenen in acht Fluten."
+      }
+     },
+     {
+      "id": "eis_e",
+      "art": "kreis",
+      "mechanik": "eiskreise",
+      "ort": "eisflut_kreis_e",
+      "von": 2240,
+      "r": 100,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Lage aus den Orten der Eingefrorenen in acht Fluten."
+      }
+     },
+     {
+      "id": "eis_f",
+      "art": "kreis",
+      "mechanik": "eiskreise",
+      "ort": "eisflut_kreis_f",
+      "von": 2740,
+      "r": 160,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Lage aus den Orten der Eingefrorenen in acht Fluten."
+      }
+     },
+     {
+      "id": "platz",
+      "art": "ziel",
+      "ort": "eisflut_frei",
+      "von": 0,
+      "bis": 5200
+     },
+     {
+      "id": "eis_mitte",
+      "art": "marke",
+      "symbol": "eingefroren",
+      "legende": "Eingefroren",
+      "an": "spieler_mitte",
+      "von": 5444,
+      "beispiel": true,
+      "mechanik": "Frozen"
+     },
+     {
+      "id": "eis_rechts",
+      "art": "marke",
+      "symbol": "eingefroren",
+      "legende": "Eingefroren",
+      "an": "spieler_rechts",
+      "von": 5444,
+      "beispiel": true,
+      "mechanik": "Frozen"
+     },
+     {
+      "id": "eis_du",
+      "art": "marke",
+      "symbol": "eingefroren",
+      "legende": "Eingefroren",
+      "an": "du_unten",
+      "von": 5216,
+      "beispiel": true,
+      "mechanik": "Frozen",
+      "nur_in": [
+       "unten"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "lauf",
+      "t": 0,
+      "bild": 1700,
+      "ansage": "Sofort nach links",
+      "text": "Weich danach nicht aus, sonst hängst du im Eis fest.",
+      "befehl": "Lauf links neben Fraenir.",
+      "nur_in": [
+       "links"
+      ]
+     },
+     {
+      "id": "kreise",
+      "t": 2000,
+      "bild": 4900,
+      "ansage": "Überall orange Kreise",
+      "text": "Rechne überall mit Kreisen, hier siehst du nur vier.",
+      "befehl": "Bleib auf dem freien Platz.",
+      "nur_in": [
+       "links"
+      ]
+     },
+     {
+      "id": "frei",
+      "t": 5240,
+      "bild": 6950,
+      "ansage": "Du bist frei, andere nicht",
+      "text": "Lauf Fraenir nicht nach, er kommt gleich zurück.",
+      "befehl": "Befrei die anderen aus dem Eis.",
+      "nur_in": [
+       "links"
+      ]
+     },
+     {
+      "id": "spaet",
+      "t": 0,
+      "bild": 1700,
+      "ansage": "Du läufst zu langsam",
+      "text": "Nimm den direkten Weg, sobald der Kampf beginnt.",
+      "befehl": "Lauf ohne Halt zur Mitte.",
+      "nur_in": [
+       "unten"
+      ]
+     },
+     {
+      "id": "im_kreis",
+      "t": 2000,
+      "bild": 5160,
+      "ansage": "Du stehst in einem Kreis",
+      "text": "Weich nicht aus, lauf einfach heraus.",
+      "befehl": "Geh aus dem orangen Kreis.",
+      "nur_in": [
+       "unten"
+      ]
+     },
+     {
+      "id": "eingefroren",
+      "t": 5240,
+      "bild": 6950,
+      "ansage": "Du bist eingefroren",
+      "text": "Merk dir: Der freie Platz ist immer links neben der Mitte.",
+      "befehl": "Drück schnell Taste 1.",
+      "nur_in": [
+       "unten"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "eingefroren",
+   "name": "Eingefroren: Taste 1",
+   "karten": [
+    "Frozen",
+    "Unfrozen"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "anfang",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 7750,
+    "zeitachse": {
+     "start": 2300,
+     "raffung": [
+      {
+       "von": 3400,
+       "bis": 5350,
+       "faktor": 2
+      }
+     ]
+    },
+    "ausschnitt": [
+     20,
+     -530,
+     1410,
+     860
+    ],
+    "akteure": [
+     {
+      "id": "fraenir",
+      "art": "boss",
+      "text": "Fraenir",
+      "quelle": "L2",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "feste_mitte"
+       },
+       {
+        "t": 1100,
+        "ort": "feste_mitte"
+       },
+       {
+        "t": 2500,
+        "ort": "feste_sprungziel",
+        "art": "flug"
+       },
+       {
+        "t": 4114,
+        "ort": "feste_sprungziel"
+       },
+       {
+        "t": 6308,
+        "ort": "feste_landeplatz",
+        "art": "flug"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 300,
+        "ort": "eingefroren_gruppe_1"
+       },
+       {
+        "t": 4800,
+        "ort": "eingefroren_gruppe_2"
+       },
+       {
+        "t": 6350,
+        "ort": "eingefroren_gruppe_3"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 300,
+        "ort": "eingefroren_du_1"
+       },
+       {
+        "t": 3100,
+        "ort": "eingefroren_du_2"
+       },
+       {
+        "t": 4050,
+        "ort": "eingefroren_du_3"
+       },
+       {
+        "t": 4800,
+        "ort": "eingefroren_du_3"
+       },
+       {
+        "t": 5750,
+        "ort": "eingefroren_du_5"
+       },
+       {
+        "t": 7050,
+        "ort": "eingefroren_du_6"
+       }
+      ],
+      "anzeige": [
+       {
+        "art": "zeit",
+        "von": 400,
+        "bis": 6308,
+        "legende": "Sekunden bis zur Welle",
+        "beleg": {
+         "quelle": "L2",
+         "satz": "Log T2: Eisflut trifft bei 2,6 s, Einschlag bei 10,6 s."
+        }
+       },
+       {
+        "art": "springen",
+        "von": 6506,
+        "bis": 7156,
+        "legende": "Springen",
+        "beleg": {
+         "quelle": "Q1",
+         "satz": "Hardstuck: Über die Welle kannst du springen."
+        }
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "eis_du",
+      "art": "marke",
+      "symbol": "eingefroren",
+      "legende": "Eingefroren",
+      "an": "du",
+      "von": 308,
+      "beispiel": true,
+      "mechanik": "Frozen",
+      "bis": 3140
+     },
+     {
+      "id": "welle",
+      "art": "welle",
+      "mechanik": "Icequake",
+      "ort": "feste_landeplatz",
+      "von": 6308,
+      "bis_wand": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "fest",
+      "t": 0,
+      "bild": 2500,
+      "ansage": "Eingefroren: Taste 1",
+      "text": "Ruf kurz, die anderen können den Eisblock mit angreifen.",
+      "befehl": "Drück immer wieder Taste 1."
+     },
+     {
+      "id": "frei",
+      "t": 3150,
+      "bild": 4850,
+      "ansage": "Frei: zurück zur Gruppe",
+      "text": "Beeil dich, gleich zerspringen alle Eisblöcke.",
+      "befehl": "Lauf zu den anderen."
+     },
+     {
+      "id": "welle",
+      "t": 5350,
+      "bild": 6776,
+      "ansage": "Er landet: springen",
+      "text": "Merk dir: Wer noch im Eis steckt, bekommt viel Schaden.",
+      "befehl": "Spring über die Welle."
+     }
+    ]
+   }
+  },
+  {
+   "id": "icequake",
+   "name": "Icequake: Welle springen",
+   "karten": [
+    "Icequake"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "anfang",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 7200,
+    "zeitachse": {
+     "start": 5400
+    },
+    "ausschnitt": [
+     80,
+     -470,
+     1290,
+     740
+    ],
+    "varianten": [
+     {
+      "id": "springen",
+      "art": "richtig",
+      "name": "Springen"
+     },
+     {
+      "id": "stehen",
+      "art": "falsch",
+      "name": "Stehen bleiben"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "fraenir",
+      "art": "boss",
+      "text": "Fraenir",
+      "quelle": "L2",
+      "beispiel": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "feste_sprungziel"
+       },
+       {
+        "t": 1728,
+        "ort": "feste_sprungziel"
+       },
+       {
+        "t": 5158,
+        "ort": "feste_landeplatz",
+        "art": "flug"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "icequake_gruppe_1"
+       },
+       {
+        "t": 5200,
+        "ort": "icequake_gruppe_2"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "icequake_du_1"
+       },
+       {
+        "t": 1600,
+        "ort": "icequake_du_2"
+       },
+       {
+        "t": 3100,
+        "ort": "icequake_du_3"
+       },
+       {
+        "t": 4600,
+        "ort": "icequake_du_4"
+       }
+      ],
+      "anzeige": [
+       {
+        "art": "springen",
+        "von": 5226,
+        "bis": 5876,
+        "legende": "Springen",
+        "beleg": {
+         "quelle": "Q1",
+         "satz": "Hardstuck: Über die Welle kannst du springen."
+        }
+       }
+      ],
+      "nur_in": [
+       "springen"
+      ]
+     },
+     {
+      "id": "du_steht",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "icequake_steht_1"
+       },
+       {
+        "t": 1600,
+        "ort": "icequake_steht_2"
+       },
+       {
+        "t": 3100,
+        "ort": "icequake_steht_3"
+       }
+      ],
+      "nur_in": [
+       "stehen"
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "welle",
+      "art": "welle",
+      "mechanik": "Icequake",
+      "ort": "feste_landeplatz",
+      "von": 5158,
+      "bis_wand": true
+     },
+     {
+      "id": "um",
+      "art": "marke",
+      "symbol": "niedergeschlagen",
+      "legende": "Umgeworfen",
+      "an": "du_steht",
+      "von": 5680,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "38 Treffer in vier Logs, alle warfen Spieler ohne Stability um."
+      },
+      "nur_in": [
+       "stehen"
+      ],
+      "bis": 7200
+     }
+    ],
+    "schritte": [
+     {
+      "id": "weg",
+      "t": 0,
+      "bild": 1600,
+      "ansage": "Er steht oben links am Rand",
+      "text": "Lauf ihm nicht nach, er kommt sofort zurück.",
+      "befehl": "Bleib in der Mitte."
+     },
+     {
+      "id": "kommt",
+      "t": 1730,
+      "bild": 4200,
+      "ansage": "Er springt zurück",
+      "text": "Halt dich zum Springen bereit, dort landet er.",
+      "befehl": "Schau auf den Platz links der Mitte."
+     },
+     {
+      "id": "springen",
+      "t": 4858,
+      "bild": 5496,
+      "ansage": "Gelandet: springen",
+      "text": "Stell dich danach wieder dicht zu ihm.",
+      "befehl": "Spring über die Welle.",
+      "nur_in": [
+       "springen"
+      ]
+     },
+     {
+      "id": "umgeworfen",
+      "t": 4858,
+      "bild": 6180,
+      "ansage": "Die Welle wirft dich um",
+      "text": "Merk dir: Stability hilft auch, wenn du nicht springst.",
+      "befehl": "Benutz einen Stunbreak.",
+      "nur_in": [
+       "stehen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "missile",
+   "name": "Roter Pfeil: wegdrehen",
+   "karten": [
+    "FrozenMissile.CC",
+    "Frozen Missile"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "anfang",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 4800,
+    "zeitachse": {
+     "start": 13600
+    },
+    "ausschnitt": [
+     150,
+     -640,
+     1050,
+     260
+    ],
+    "varianten": [
+     {
+      "id": "weg",
+      "art": "richtig",
+      "name": "Linie wegdrehen"
+     },
+     {
+      "id": "drin",
+      "art": "falsch",
+      "name": "Hinter der Gruppe"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "fraenir",
+      "art": "boss",
+      "text": "Fraenir",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "feste_landeplatz"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "missile_gruppe_1"
+       },
+       {
+        "t": 3400,
+        "ort": "missile_gruppe_2"
+       }
+      ],
+      "nur_in": [
+       "weg"
+      ]
+     },
+     {
+      "id": "gruppe_links",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "missile_gruppe_links"
+       }
+      ],
+      "nur_in": [
+       "drin"
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "missile_start"
+       },
+       {
+        "t": 1226,
+        "ort": "missile_start"
+       },
+       {
+        "t": 1976,
+        "ort": "missile_ziel_unten"
+       }
+      ],
+      "anzeige": [
+       {
+        "art": "ausweichen",
+        "von": 2926,
+        "bis": 3676,
+        "legende": "Ausweichen",
+        "beleg": {
+         "quelle": "Q1",
+         "satz": "Hardstuck: Der Spieler mit dem Pfeil kann ausweichen oder blocken."
+        }
+       }
+      ],
+      "nur_in": [
+       "weg"
+      ]
+     },
+     {
+      "id": "du_drin",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "missile_ziel_links"
+       }
+      ],
+      "nur_in": [
+       "drin"
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "linie",
+      "art": "strahl",
+      "mechanik": "FrozenMissile.CC",
+      "ort": "feste_landeplatz",
+      "zu": "du",
+      "von": 976,
+      "nur_in": [
+       "weg"
+      ]
+     },
+     {
+      "id": "linie_drin",
+      "art": "strahl",
+      "mechanik": "FrozenMissile.CC",
+      "ort": "feste_landeplatz",
+      "zu": "du_drin",
+      "von": 976,
+      "nur_in": [
+       "drin"
+      ]
+     },
+     {
+      "id": "rakete",
+      "art": "geschosse",
+      "mechanik": "FrozenMissile.CC",
+      "ort": "feste_landeplatz",
+      "blick": "du",
+      "von": 2976,
+      "bis": 4076,
+      "stueck": 1,
+      "r_ende": 1050,
+      "farbe": "weiss",
+      "legende": "Eisrakete",
+      "nur_in": [
+       "weg"
+      ],
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Log T4: Die Rakete fliegt 2,0 s nach dem Zielen los, 960 E/s."
+      }
+     },
+     {
+      "id": "rakete_drin",
+      "art": "geschosse",
+      "mechanik": "FrozenMissile.CC",
+      "ort": "feste_landeplatz",
+      "blick": "du_drin",
+      "von": 2976,
+      "bis": 4076,
+      "stueck": 1,
+      "r_ende": 1050,
+      "farbe": "weiss",
+      "legende": "Eisrakete",
+      "nur_in": [
+       "drin"
+      ],
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Log T4: Die Rakete fliegt 2,0 s nach dem Zielen los, 960 E/s."
+      }
+     },
+     {
+      "id": "pfeil_du",
+      "art": "marke",
+      "symbol": "stern",
+      "farbe": "rot",
+      "legende": "Roter Pfeil über dir",
+      "an": "du",
+      "von": 976,
+      "bis": 2976,
+      "beispiel": true,
+      "nur_in": [
+       "weg"
+      ],
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Hardstuck: Ein großer roter Pfeil markiert das Ziel."
+      }
+     },
+     {
+      "id": "pfeil_drin",
+      "art": "marke",
+      "symbol": "stern",
+      "farbe": "rot",
+      "legende": "Roter Pfeil über dir",
+      "an": "du_drin",
+      "von": 976,
+      "bis": 2976,
+      "beispiel": true,
+      "nur_in": [
+       "drin"
+      ],
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Hardstuck: Ein großer roter Pfeil markiert das Ziel."
+      }
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "an": "gruppe_links",
+      "von": 3176,
+      "beispiel": true,
+      "mechanik": "FrozenMissile.CC",
+      "nur_in": [
+       "drin"
+      ],
+      "bis": 4800
+     }
+    ],
+    "schritte": [
+     {
+      "id": "pfeil",
+      "t": 0,
+      "bild": 2276,
+      "ansage": "Roter Pfeil: weg da",
+      "text": "Achte auf die Linie, sie folgt dir.",
+      "befehl": "Geh auf die Seite ohne Mitspieler.",
+      "nur_in": [
+       "weg"
+      ]
+     },
+     {
+      "id": "fliegt",
+      "t": 2876,
+      "bild": 3396,
+      "ansage": "Die Rakete fliegt",
+      "text": "Lauf danach zurück zur Gruppe.",
+      "befehl": "Weich aus oder blocke.",
+      "nur_in": [
+       "weg"
+      ]
+     },
+     {
+      "id": "durch",
+      "t": 0,
+      "bild": 2276,
+      "ansage": "Die Gruppe steht dazwischen",
+      "text": "Achte auf die Linie, sie geht durch alle anderen.",
+      "befehl": "Geh zur Seite.",
+      "nur_in": [
+       "drin"
+      ]
+     },
+     {
+      "id": "trifft",
+      "t": 2876,
+      "bild": 3676,
+      "ansage": "Die Rakete trifft alle",
+      "text": "Merk dir: Sie wirft jeden auf der Linie hoch.",
+      "befehl": "Dreh die Linie beim nächsten Mal weg.",
+      "nur_in": [
+       "drin"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "construct_start",
+   "name": "Construct: links hinten",
+   "karten": [
+    "Ice Shock Wave",
+    "einschlag",
+    "IceArmSwing.CC"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "construct"
+    ]
+   },
+   "szene": {
+    "dauer": 9500,
+    "zeitachse": {
+     "start": 33700
+    },
+    "ausschnitt": [
+     -110,
+     -900,
+     1690,
+     900
+    ],
+    "varianten": [
+     {
+      "id": "links",
+      "art": "richtig",
+      "name": "Links hinten"
+     },
+     {
+      "id": "rechts",
+      "art": "falsch",
+      "name": "Rechts hinten"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "construct",
+      "art": "add",
+      "text": "Construct",
+      "legende": "Construct",
+      "marke": "icebrood-construct",
+      "groesse": "gross",
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "feste_mitte"
+       }
+      ],
+      "blick": 0
+     },
+     {
+      "id": "spieler_1",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "construct_start_s1_1"
+       }
+      ]
+     },
+     {
+      "id": "spieler_2",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "construct_start_s2_1"
+       },
+       {
+        "t": 3300,
+        "ort": "construct_start_s2_1"
+       },
+       {
+        "t": 4800,
+        "ort": "construct_start_s2_3"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "construct_start_du_1"
+       },
+       {
+        "t": 4100,
+        "ort": "construct_start_du_2"
+       },
+       {
+        "t": 6300,
+        "ort": "construct_start_du_3"
+       },
+       {
+        "t": 7300,
+        "ort": "construct_start_du_4"
+       }
+      ],
+      "anzeige": [
+       {
+        "art": "springen",
+        "von": 3770,
+        "bis": 4420,
+        "legende": "Springen",
+        "beleg": {
+         "quelle": "Q1",
+         "satz": "Hardstuck: Über die Welle kannst du springen."
+        }
+       }
+      ],
+      "nur_in": [
+       "links"
+      ]
+     },
+     {
+      "id": "du_rechts",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "construct_start_rechts_1"
+       },
+       {
+        "t": 6098,
+        "ort": "construct_start_rechts_1"
+       },
+       {
+        "t": 6798,
+        "ort": "construct_start_rechts_danach",
+        "art": "flug"
+       }
+      ],
+      "nur_in": [
+       "rechts"
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "schlag",
+      "art": "kreis",
+      "mechanik": "einschlag",
+      "ort": "construct_start_einschlag",
+      "von": 506
+     },
+     {
+      "id": "welle",
+      "art": "welle",
+      "mechanik": "Ice Shock Wave",
+      "ort": "construct_start_einschlag",
+      "von": 2006,
+      "bis_wand": true
+     },
+     {
+      "id": "arm",
+      "art": "kegel",
+      "mechanik": "IceArmSwing.CC",
+      "ort": "feste_mitte",
+      "richtung": -82.5,
+      "von": 4498,
+      "bis_wand": true
+     },
+     {
+      "id": "stabil_1",
+      "art": "kreis",
+      "an": "spieler_1",
+      "r": 95,
+      "farbe": "gelb",
+      "effekt": "stabilitaet",
+      "hinein": true,
+      "legende": "Stability",
+      "von": 4498,
+      "bis": 6598,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Hardstuck: Viele Angriffe werfen um, Stability und Stunbreaks helfen."
+      }
+     },
+     {
+      "id": "stabil_2",
+      "art": "kreis",
+      "an": "spieler_2",
+      "r": 95,
+      "farbe": "gelb",
+      "effekt": "stabilitaet",
+      "hinein": true,
+      "legende": "Stability",
+      "von": 4498,
+      "bis": 6598,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Hardstuck: Viele Angriffe werfen um, Stability und Stunbreaks helfen."
+      }
+     },
+     {
+      "id": "um_1",
+      "art": "marke",
+      "symbol": "niedergeschlagen",
+      "legende": "Umgeworfen",
+      "an": "du_rechts",
+      "von": 3866,
+      "beispiel": true,
+      "mechanik": "Ice Shock Wave",
+      "nur_in": [
+       "rechts"
+      ],
+      "bis": 5366
+     },
+     {
+      "id": "um_2",
+      "art": "marke",
+      "symbol": "niedergeschlagen",
+      "legende": "Umgeworfen",
+      "an": "du_rechts",
+      "von": 6338,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Log T1: Der Arm warf vier Spieler ohne Stability um."
+      },
+      "nur_in": [
+       "rechts"
+      ],
+      "bis": 9500
+     }
+    ],
+    "schritte": [
+     {
+      "id": "schlag",
+      "t": 0,
+      "bild": 1906,
+      "ansage": "Construct schlägt vor sich",
+      "text": "Schau auf den Kreis, dort beginnt die Welle.",
+      "befehl": "Steh links hinter ihm.",
+      "nur_in": [
+       "links"
+      ]
+     },
+     {
+      "id": "welle",
+      "t": 2006,
+      "bild": 4040,
+      "ansage": "Welle kommt zu dir",
+      "text": "Bleib danach stehen, gleich schwingt der Arm.",
+      "befehl": "Spring über die Welle.",
+      "nur_in": [
+       "links"
+      ]
+     },
+     {
+      "id": "arm",
+      "t": 4498,
+      "bild": 5948,
+      "ansage": "Arm fegt über rechts",
+      "text": "Benutz Stability, wenn du es nicht nach links schaffst.",
+      "befehl": "Bleib links hinter ihm.",
+      "nur_in": [
+       "links"
+      ]
+     },
+     {
+      "id": "rechts",
+      "t": 0,
+      "bild": 1906,
+      "ansage": "Du stehst rechts hinter ihm",
+      "text": "Rechne gleich mit zwei Angriffen.",
+      "befehl": "Geh auf seine linke Seite.",
+      "nur_in": [
+       "rechts"
+      ]
+     },
+     {
+      "id": "erste",
+      "t": 2006,
+      "bild": 4266,
+      "ansage": "Die Welle wirft dich um",
+      "text": "Spring beim nächsten Mal, sobald sie bei dir ist.",
+      "befehl": "Benutz einen Stunbreak.",
+      "nur_in": [
+       "rechts"
+      ]
+     },
+     {
+      "id": "zweite",
+      "t": 4498,
+      "bild": 6548,
+      "ansage": "Der Arm wirft dich weg",
+      "text": "Merk dir: Seine rechte Seite trifft der Arm immer.",
+      "befehl": "Lauf auf seine linke Seite.",
+      "nur_in": [
+       "rechts"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "breakbar",
+   "name": "Breakbar stehen lassen",
+   "karten": [
+    "Seismic Crush (Breakbar)",
+    "SeismicCrush.CC",
+    "arm_bricht"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "construct"
+    ]
+   },
+   "szene": {
+    "dauer": 14500,
+    "zeitachse": {
+     "start": 42600,
+     "raffung": [
+      {
+       "von": 7000,
+       "bis": 8200,
+       "faktor": 4
+      },
+      {
+       "von": 10400,
+       "bis": 11900,
+       "faktor": 8
+      }
+     ]
+    },
+    "ausschnitt": [
+     190,
+     -690,
+     1390,
+     510
+    ],
+    "varianten": [
+     {
+      "id": "stehen",
+      "art": "richtig",
+      "name": "Leiste stehen lassen"
+     },
+     {
+      "id": "brechen",
+      "art": "falsch",
+      "name": "Leiste brechen"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "construct",
+      "art": "add",
+      "text": "Construct",
+      "legende": "Construct",
+      "marke": "icebrood-construct",
+      "groesse": "gross",
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "feste_mitte"
+       }
+      ],
+      "blick": 0,
+      "nur_in": [
+       "stehen"
+      ],
+      "breakbar": {
+       "von": 612,
+       "bis": 2808,
+       "ende": 0.4,
+       "beleg": {
+        "quelle": "L2",
+        "satz": "Log T2: noch 40 % voll, als die Pause begann."
+       }
+      },
+      "anzeige": [
+       {
+        "art": "zeit",
+        "von": 2808,
+        "bis": 9208,
+        "legende": "Unverwundbar: Sekunden",
+        "beleg": {
+         "quelle": "L2",
+         "satz": "Drei Logs: genau 10,0 s Pause."
+        }
+       }
+      ]
+     },
+     {
+      "id": "construct_gebrochen",
+      "art": "add",
+      "text": "Construct",
+      "legende": "Construct",
+      "marke": "icebrood-construct",
+      "groesse": "gross",
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "feste_mitte"
+       }
+      ],
+      "blick": 0,
+      "nur_in": [
+       "brechen"
+      ],
+      "breakbar": {
+       "von": 612,
+       "bis": 6084,
+       "ende": 0,
+       "beleg": {
+        "quelle": "L2",
+        "satz": "Log T4: Die Leiste war nach 5,5 s leer."
+       }
+      },
+      "anzeige": [
+       {
+        "art": "zeit",
+        "von": 7982,
+        "bis": 12986,
+        "legende": "Unverwundbar: Sekunden",
+        "beleg": {
+         "quelle": "L2",
+         "satz": "Log T4: 16,2 s ohne Schaden."
+        }
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "breakbar_gruppe_1"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "breakbar_du_1"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "gebrochen",
+      "art": "marke",
+      "symbol": "gebrochen",
+      "legende": "Breakbar gebrochen",
+      "an": "construct_gebrochen",
+      "von": 6084,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Log T4: danach 4,8 s betäubt."
+      },
+      "nur_in": [
+       "brechen"
+      ],
+      "bis": 7950
+     },
+     {
+      "id": "stabil",
+      "art": "kreis",
+      "an": "du",
+      "r": 95,
+      "farbe": "gelb",
+      "effekt": "stabilitaet",
+      "hinein": true,
+      "legende": "Stability",
+      "von": 8300,
+      "bis": 9700,
+      "beispiel": true,
+      "nur_in": [
+       "stehen"
+      ],
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Zehn Spieler ohne Stability flogen weg, mit Stability keiner."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "leiste",
+      "t": 0,
+      "bild": 2200,
+      "ansage": "Breakbar: stehen lassen",
+      "text": "Mach nur Schaden, bis 70 % fehlt nicht viel.",
+      "befehl": "Benutz kein CC.",
+      "nur_in": [
+       "stehen"
+      ]
+     },
+     {
+      "id": "pause",
+      "t": 2900,
+      "bild": 6200,
+      "ansage": "70 %: zehn Sekunden Pause",
+      "text": "Heb dir Stability für das Ende der Pause auf.",
+      "befehl": "Warte, bis er wieder Schaden nimmt.",
+      "nur_in": [
+       "stehen"
+      ]
+     },
+     {
+      "id": "stoss",
+      "t": 8200,
+      "bild": 8900,
+      "ansage": "Kurz vor Ende: Stoß",
+      "text": "Mach danach sofort wieder Schaden.",
+      "befehl": "Benutz jetzt Stability.",
+      "nur_in": [
+       "stehen"
+      ]
+     },
+     {
+      "id": "weiter",
+      "t": 10400,
+      "bild": 10950,
+      "ansage": "Pause vorbei: voller Schaden",
+      "text": "Achte auf seinen Arm, gleich kommt der nächste Schwung.",
+      "befehl": "Greif sofort wieder an.",
+      "nur_in": [
+       "stehen"
+      ]
+     },
+     {
+      "id": "cc",
+      "t": 0,
+      "bild": 3900,
+      "ansage": "Ihr brecht die Leiste",
+      "text": "Spar dir auch die Sonderaktion.",
+      "befehl": "Hör mit CC auf.",
+      "nur_in": [
+       "brechen"
+      ]
+     },
+     {
+      "id": "von_vorn",
+      "t": 6100,
+      "bild": 6900,
+      "ansage": "Er beginnt von vorn",
+      "text": "Rechne wieder mit Welle und Armschwung.",
+      "befehl": "Mach Schaden, solange er betäubt ist.",
+      "nur_in": [
+       "brechen"
+      ]
+     },
+     {
+      "id": "lange",
+      "t": 8200,
+      "bild": 12500,
+      "ansage": "Lange kein Schaden",
+      "text": "Merk dir: Ohne CC dauert die Pause nur zehn Sekunden.",
+      "befehl": "Warte auf das Ende der Pause.",
+      "nur_in": [
+       "brechen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fusillade",
+   "name": "Fusillade: nach rechts",
+   "karten": [
+    "FrigidFusillade.H",
+    "Frigid Fusillade",
+    "ice_flail"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "fusillade"
+    ]
+   },
+   "szene": {
+    "dauer": 10950,
+    "zeitachse": {
+     "start": 66600,
+     "raffung": [
+      {
+       "von": 3400,
+       "bis": 4850,
+       "faktor": 2
+      }
+     ]
+    },
+    "ausschnitt": [
+     100,
+     -640,
+     1180,
+     440
+    ],
+    "varianten": [
+     {
+      "id": "rechts",
+      "art": "richtig",
+      "name": "Nach rechts wechseln"
+     },
+     {
+      "id": "links",
+      "art": "falsch",
+      "name": "Links bleiben"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "construct",
+      "art": "add",
+      "text": "Construct",
+      "legende": "Construct",
+      "marke": "icebrood-construct",
+      "groesse": "gross",
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "feste_mitte"
+       }
+      ],
+      "blick": 0
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fusillade_gruppe_1"
+       },
+       {
+        "t": 1900,
+        "ort": "fusillade_gruppe_2"
+       },
+       {
+        "t": 4150,
+        "ort": "fusillade_gruppe_3"
+       },
+       {
+        "t": 7650,
+        "ort": "fusillade_gruppe_4"
+       }
+      ]
+     },
+     {
+      "id": "links_1",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fusillade_links_1_1"
+       },
+       {
+        "t": 7198,
+        "ort": "fusillade_links_1_2"
+       }
+      ]
+     },
+     {
+      "id": "links_2",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fusillade_links_2_1"
+       },
+       {
+        "t": 7198,
+        "ort": "fusillade_links_2_2"
+       },
+       {
+        "t": 9998,
+        "ort": "fusillade_links_2_3"
+       }
+      ]
+     },
+     {
+      "id": "links_3",
+      "art": "spieler",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fusillade_links_3_1"
+       },
+       {
+        "t": 7198,
+        "ort": "fusillade_links_3_2"
+       },
+       {
+        "t": 9998,
+        "ort": "fusillade_links_3_3"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fusillade_links"
+       },
+       {
+        "t": 3050,
+        "ort": "fusillade_links"
+       },
+       {
+        "t": 3750,
+        "ort": "fusillade_bogen"
+       },
+       {
+        "t": 4450,
+        "ort": "fusillade_du_rechts"
+       }
+      ],
+      "nur_in": [
+       "rechts"
+      ]
+     },
+     {
+      "id": "du_links",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fusillade_du_links_1"
+       },
+       {
+        "t": 7198,
+        "ort": "fusillade_du_links_2"
+       }
+      ],
+      "nur_in": [
+       "links"
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "arm",
+      "art": "kegel",
+      "mechanik": "ice_flail",
+      "ort": "feste_mitte",
+      "richtung": -82.5,
+      "von": 750,
+      "bis_wand": true
+     },
+     {
+      "id": "stabil_g",
+      "art": "kreis",
+      "an": "gruppe",
+      "r": 95,
+      "farbe": "gelb",
+      "effekt": "stabilitaet",
+      "hinein": true,
+      "legende": "Stability",
+      "von": 750,
+      "bis": 2850,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "Q1",
+       "satz": "Hardstuck: Viele Angriffe werfen um, Stability und Stunbreaks helfen."
+      }
+     },
+     {
+      "id": "salve_links_1_1",
+      "art": "kreis",
+      "mechanik": "FrigidFusillade.H",
+      "ort": "fusillade_ziel_links_1_1",
+      "von": 5298,
+      "beispiel": true
+     },
+     {
+      "id": "salve_links_1_2",
+      "art": "kreis",
+      "mechanik": "FrigidFusillade.H",
+      "ort": "fusillade_ziel_links_1_2",
+      "von": 7998,
+      "beispiel": true
+     },
+     {
+      "id": "salve_links_2_1",
+      "art": "kreis",
+      "mechanik": "FrigidFusillade.H",
+      "ort": "fusillade_ziel_links_2_1",
+      "von": 5298,
+      "beispiel": true
+     },
+     {
+      "id": "salve_links_2_2",
+      "art": "kreis",
+      "mechanik": "FrigidFusillade.H",
+      "ort": "fusillade_ziel_links_2_2",
+      "von": 7998,
+      "beispiel": true
+     },
+     {
+      "id": "salve_links_3_1",
+      "art": "kreis",
+      "mechanik": "FrigidFusillade.H",
+      "ort": "fusillade_ziel_links_3_1",
+      "von": 5298,
+      "beispiel": true
+     },
+     {
+      "id": "salve_links_3_2",
+      "art": "kreis",
+      "mechanik": "FrigidFusillade.H",
+      "ort": "fusillade_ziel_links_3_2",
+      "von": 7998,
+      "beispiel": true
+     },
+     {
+      "id": "salve_du_links_1",
+      "art": "kreis",
+      "mechanik": "FrigidFusillade.H",
+      "ort": "fusillade_ziel_du_links_1",
+      "von": 5298,
+      "beispiel": true,
+      "nur_in": [
+       "links"
+      ]
+     },
+     {
+      "id": "salve_du_links_2",
+      "art": "kreis",
+      "mechanik": "FrigidFusillade.H",
+      "ort": "fusillade_ziel_du_links_2",
+      "von": 7998,
+      "beispiel": true,
+      "nur_in": [
+       "links"
+      ]
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "an": "du_links",
+      "von": 7166,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Log T4: bis zu sieben Treffer je Salve und Spieler."
+      },
+      "nur_in": [
+       "links"
+      ],
+      "bis": 10950
+     }
+    ],
+    "schritte": [
+     {
+      "id": "arm",
+      "t": 0,
+      "bild": 2200,
+      "ansage": "Arm fegt über rechts",
+      "text": "Geh erst los, wenn der Arm vorbei ist.",
+      "befehl": "Warte links hinter ihm.",
+      "nur_in": [
+       "rechts"
+      ]
+     },
+     {
+      "id": "wechsel",
+      "t": 2900,
+      "bild": 3650,
+      "ansage": "Jetzt schnell nach rechts",
+      "text": "Beeil dich, gleich kommen die Kreise links.",
+      "befehl": "Lauf auf seine rechte Seite.",
+      "nur_in": [
+       "rechts"
+      ]
+     },
+     {
+      "id": "salven",
+      "t": 5150,
+      "bild": 7050,
+      "ansage": "Kreise nur auf der linken",
+      "text": "Mach hier in Ruhe weiter Schaden.",
+      "befehl": "Bleib auf seiner rechten Seite.",
+      "nur_in": [
+       "rechts"
+      ]
+     },
+     {
+      "id": "zweite",
+      "t": 7950,
+      "bild": 9850,
+      "ansage": "Zweite Salve, gleiche Seite",
+      "text": "Warte noch die dritte Salve ab.",
+      "befehl": "Bleib rechts stehen.",
+      "nur_in": [
+       "rechts"
+      ]
+     },
+     {
+      "id": "links",
+      "t": 0,
+      "bild": 2200,
+      "ansage": "Du wartest links",
+      "text": "Plan danach den Wechsel nach rechts ein.",
+      "befehl": "Bleib nur bis zum Schwung hier.",
+      "nur_in": [
+       "links"
+      ]
+     },
+     {
+      "id": "bleibt",
+      "t": 2900,
+      "bild": 4150,
+      "ansage": "Du bleibst links stehen",
+      "text": "Beeil dich, Fraenir zielt auf alle links.",
+      "befehl": "Lauf auf seine rechte Seite.",
+      "nur_in": [
+       "links"
+      ]
+     },
+     {
+      "id": "getroffen",
+      "t": 5150,
+      "bild": 7248,
+      "ansage": "Mehrere Kreise auf einmal",
+      "text": "Merk dir: Jeder Kreis über dir macht einzeln Schaden.",
+      "befehl": "Geh aus den orangen Kreisen.",
+      "nur_in": [
+       "links"
+      ]
+     },
+     {
+      "id": "nochmal",
+      "t": 7950,
+      "bild": 9850,
+      "ansage": "Zweite Salve trifft wieder",
+      "text": "Beeil dich, es kommt noch eine dritte Salve.",
+      "befehl": "Lauf jetzt nach rechts.",
+      "nur_in": [
+       "links"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "eisbloecke",
+   "name": "Eisblöcke zerschlagen",
+   "karten": [
+    "eisbloecke"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "fusillade"
+    ]
+   },
+   "szene": {
+    "dauer": 11267,
+    "zeitachse": {
+     "start": 69000,
+     "raffung": [
+      {
+       "von": 2000,
+       "bis": 4267,
+       "faktor": 6
+      },
+      {
+       "von": 8267,
+       "bis": 11267,
+       "faktor": 3
+      }
+     ]
+    },
+    "ausschnitt": [
+     60,
+     -520,
+     1360,
+     780
+    ],
+    "akteure": [
+     {
+      "id": "construct",
+      "art": "add",
+      "text": "Construct",
+      "legende": "Construct",
+      "marke": "icebrood-construct",
+      "groesse": "gross",
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "feste_mitte",
+        "blick": 0
+       },
+       {
+        "t": 4083,
+        "ort": "feste_mitte",
+        "blick": 90
+       }
+      ],
+      "blick": 0
+     },
+     {
+      "id": "elementar_1",
+      "art": "add",
+      "text": "Elementar",
+      "legende": "Elementar",
+      "silhouette": "golem",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L2",
+      "von": 6707,
+      "weg": [
+       {
+        "t": 6707,
+        "ort": "eisbloecke_elementar_1_1"
+       },
+       {
+        "t": 8267,
+        "ort": "eisbloecke_elementar_1_2"
+       },
+       {
+        "t": 8867,
+        "ort": "eisbloecke_elementar_1_3"
+       },
+       {
+        "t": 9467,
+        "ort": "eisbloecke_elementar_1_4"
+       },
+       {
+        "t": 10067,
+        "ort": "eisbloecke_elementar_1_5"
+       },
+       {
+        "t": 10667,
+        "ort": "eisbloecke_elementar_1_6"
+       },
+       {
+        "t": 11267,
+        "ort": "eisbloecke_elementar_1_7"
+       }
+      ]
+     },
+     {
+      "id": "elementar_2",
+      "art": "add",
+      "text": "Elementar",
+      "legende": "Elementar",
+      "silhouette": "golem",
+      "groesse": "klein",
+      "beispiel": true,
+      "quelle": "L2",
+      "von": 6897,
+      "weg": [
+       {
+        "t": 6897,
+        "ort": "eisbloecke_elementar_2_1"
+       },
+       {
+        "t": 8267,
+        "ort": "eisbloecke_elementar_2_2"
+       },
+       {
+        "t": 8867,
+        "ort": "eisbloecke_elementar_2_3"
+       },
+       {
+        "t": 9467,
+        "ort": "eisbloecke_elementar_2_4"
+       },
+       {
+        "t": 10067,
+        "ort": "eisbloecke_elementar_2_5"
+       },
+       {
+        "t": 10667,
+        "ort": "eisbloecke_elementar_2_6"
+       },
+       {
+        "t": 11267,
+        "ort": "eisbloecke_elementar_2_7"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "eisbloecke_gruppe_1"
+       },
+       {
+        "t": 2750,
+        "ort": "eisbloecke_gruppe_2"
+       },
+       {
+        "t": 4667,
+        "ort": "eisbloecke_gruppe_2"
+       },
+       {
+        "t": 9733,
+        "ort": "eisbloecke_gruppe_4"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L2",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "eisbloecke_du_1"
+       },
+       {
+        "t": 2167,
+        "ort": "eisbloecke_du_2"
+       },
+       {
+        "t": 4667,
+        "ort": "eisbloecke_du_2"
+       },
+       {
+        "t": 11067,
+        "ort": "eisbloecke_du_4"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "block_1",
+      "art": "kreis",
+      "mechanik": "eisbloecke",
+      "ort": "eisbloecke_block_1",
+      "von": 948,
+      "bis": 2732,
+      "effekt": "eisbrocken",
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Replay T1: Block 1 von 69,9 bis 75,4 s."
+      }
+     },
+     {
+      "id": "block_2",
+      "art": "kreis",
+      "mechanik": "eisbloecke",
+      "ort": "eisbloecke_block_2",
+      "von": 1114,
+      "bis": 6707,
+      "effekt": "eisbrocken",
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Replay T1: Block 2 von 70,1 bis 87,0 s."
+      }
+     },
+     {
+      "id": "block_3",
+      "art": "kreis",
+      "mechanik": "eisbloecke",
+      "ort": "eisbloecke_block_3",
+      "von": 1240,
+      "bis": 6897,
+      "effekt": "eisbrocken",
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Replay T1: Block 3 von 70,2 bis 87,2 s."
+      }
+     },
+     {
+      "id": "block_4",
+      "art": "kreis",
+      "mechanik": "eisbloecke",
+      "ort": "eisbloecke_block_4",
+      "von": 1364,
+      "bis": 3448,
+      "effekt": "eisbrocken",
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Replay T1: Block 4 von 70,4 bis 79,7 s."
+      }
+     },
+     {
+      "id": "block_5",
+      "art": "kreis",
+      "mechanik": "eisbloecke",
+      "ort": "eisbloecke_block_5",
+      "von": 1610,
+      "bis": 2948,
+      "effekt": "eisbrocken",
+      "beleg": {
+       "quelle": "L2",
+       "satz": "Replay T1: Block 5 von 70,6 bis 76,7 s."
+      }
+     },
+     {
+      "id": "arm",
+      "art": "kegel",
+      "mechanik": "ice_flail",
+      "ort": "feste_mitte",
+      "richtung": 7.5,
+      "von": 4694,
+      "bis_wand": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "bloecke",
+      "t": 0,
+      "bild": 1800,
+      "ansage": "Eisblöcke fallen herunter",
+      "text": "Benutz Angriffe, die auch weit weg treffen.",
+      "befehl": "Greif die nächsten Eisblöcke an."
+     },
+     {
+      "id": "zerschlagen",
+      "t": 2000,
+      "bild": 2583,
+      "ansage": "Vor dem nächsten Schwung",
+      "text": "Bleib dabei auf seiner rechten Seite.",
+      "befehl": "Zerschlag so viele wie möglich."
+     },
+     {
+      "id": "schwung",
+      "t": 4267,
+      "bild": 6144,
+      "ansage": "Er dreht sich und schwingt",
+      "text": "Rechne mit einem Elementar aus jedem getroffenen Block.",
+      "befehl": "Halt dich von seiner rechten Seite fern."
+     },
+     {
+      "id": "elementare",
+      "t": 7044,
+      "bild": 9900,
+      "ansage": "Elementare laufen zu euch",
+      "text": "Triff sie dort zusammen mit dem Construct.",
+      "befehl": "Zieh sie an das Construct."
+     }
+    ]
+   }
+  },
+  {
+   "id": "nah",
+   "name": "Nah beisammen bleiben",
+   "karten": [
+    "raven_leap",
+    "nahkampf"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "anfang",
+     "ende"
+    ]
+   }
+  },
+  {
+   "id": "aura",
+   "name": "Dauerschaden: heilen",
+   "karten": [
+    "aura"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "anfang",
+     "construct",
+     "fusillade",
+     "ende"
+    ]
+   }
+  }
+ ],
+ "ohne_szene": []
+}

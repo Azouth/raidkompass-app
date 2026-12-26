@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raidkompass.schema/dps_vergleich.schema.json",
+  "title": "DPS-Vergleich mit Wingman",
+  "description": "Ergebnis von dps_vergleich.vergleich(kampf, bericht, d_eigen, mit_top). 'ok' nur bei gleichem Boss, Modus, Era, Power/Condi-Block, Rolle dps und plausibler Mitte; sonst kein_vergleich mit Grund. 'ok' mit Grund top_unklar: Vergleich steht, der Top-Spieler war im Top-Log nicht eindeutig (top bleibt null). grund 'fehler' nur bei nicht_erreichbar; aus (ohne Grund) nur, wenn es keine Quelle gibt (die Werte kommen ueber unseren Server). ich ist der DPS wie Wingman ihn rechnet (wingman_dps im Bericht: Gesamt-DPS auf den Hauptboss plus feste Zusatzziele), ich_gesamt der Boss-DPS aller Ziele zum Anzeigen. boss_ungeprueft: kein wingman_dps im Bericht, weil nicht nachgewiesen ist, wie Wingman bei diesem Boss rechnet (Boss mit weiteren Zielen ohne Eintrag in wingman.json, oder die Startphase fehlt im Log). grob: Wipe, Wingman-Werte stammen aus Kills, deshalb Zahlen ohne Note. median und bestwert stammen aus dem Bezugsblock bezug_block: dem Wingman-Block (power oder condi) mit dem hoeheren Bestwert der Spec, unabhaengig vom eigenen Build art (beide Bloecke messen den Gesamt-DPS); bezug_anders heisst, er weicht vom eigenen Build ab. top_grund sagt, warum der Referenzspieler fehlt. Gruende sind Beobachtungen, nie Fehler; es gibt sie nur mit mit_top und Opt-in.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "grund", "spez", "art", "era", "stand", "ich", "median", "bestwert", "note",
+               "bezug_block", "bezug_anders", "ich_gesamt", "grob", "zu_lange_tot", "grenzen_dps", "naechste", "top_grund", "gruende", "top", "eigene_waffen",
+               "snowcrows"],
+  "properties": {
+    "status": {"enum": ["ok", "kein_vergleich", "laedt", "nicht_erreichbar", "aus"]},
+    "grund": {"enum": ["rolle", "spec", "modus", "era", "median", "boss_ungeprueft", "top_unklar", "fehler", null]},
+    "spez": {"type": ["string", "null"]},
+    "art": {"enum": ["power", "condi", null]},
+    "bezug_block": {"enum": ["power", "condi", null], "description": "Wingman-Block von median und bestwert; nur bei ok."},
+    "bezug_anders": {"type": "boolean", "description": "bezug_block weicht vom eigenen Build art ab."},
+    "era": {"type": ["string", "null"], "description": "Wingman-Era-ID des Logs."},
+    "stand": {"type": ["string", "null"], "description": "lastUpdated der Wingman-Statistik."},
+    "ich": {"type": ["number", "null"], "minimum": 0},
+    "median": {"type": ["number", "null"], "minimum": 0},
+    "bestwert": {"type": ["number", "null"], "minimum": 0},
+    "note": {"$ref": "kampfbericht.schema.json#/$defs/note_oder_null"},
+    "ich_gesamt": {"type": ["number", "null"], "minimum": 0},
+    "grob": {"type": "boolean"},
+    "zu_lange_tot": {"type": "boolean", "description": "Mehr als noten.schaden.tot_max_anteil des Kampfes tot: keine Note."},
+    "grenzen_dps": {
+      "description": "Notengrenzen S bis C als Schaden je Sekunde.",
+      "anyOf": [
+        {"type": "null"},
+        {"type": "array", "minItems": 4, "maxItems": 4, "description": "Von S abwaerts; darunter D.",
+         "items": {"type": "object", "additionalProperties": false, "required": ["stufe", "ab_dps"],
+                   "properties": {"stufe": {"enum": ["S", "A", "B", "C"]}, "ab_dps": {"type": "number"}}}}
+      ]
+    },
+    "naechste": {
+      "description": "Naechstbessere Stufe und wie viel Schaden je Sekunde dorthin fehlt; null ab S, bei grob und ohne Note.",
+      "anyOf": [
+        {"type": "null"},
+        {"type": "object", "additionalProperties": false, "required": ["stufe", "fehlt_dps"],
+         "properties": {"stufe": {"enum": ["S", "A", "B", "C"]}, "fehlt_dps": {"type": "number", "minimum": 0}}}
+      ]
+    },
+    "top_grund": {"enum": [null, "ok", "kein_link", "anderer_block", "nicht_eindeutig", "top_fehlt", "nicht_erreichbar"],
+                  "description": "Nur mit mit_top: ok (Referenzspieler da), kein_link (Wingman nennt fuer die Spec kein Log), anderer_block (Wingman nennt den Link zu einem anderen Bestwert als dem des Bezugsblocks), nicht_eindeutig (im Top-Log nicht eindeutig), top_fehlt (Log bei Wingman weg), nicht_erreichbar."},
+    "gruende": {"type": "array", "items": {"$ref": "#/$defs/grund"}},
+    "top": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/top"}]},
+    "eigene_waffen": {"$ref": "#/$defs/waffen"},
+    "snowcrows": {"type": "boolean", "description": "Es gibt eine Snow-Crows-Adresse fuer Spec und Art."}
+  },
+  "allOf": [
+    {"if": {"properties": {"status": {"const": "ok"}}},
+     "then": {"properties": {"grund": {"enum": [null, "top_unklar"]}, "ich": {"type": "number"}, "median": {"type": "number"},
+                             "bezug_block": {"enum": ["power", "condi"]},
+                             "bestwert": {"type": "number"}, "ich_gesamt": {"type": "number"},
+                             "grenzen_dps": {"type": "array"}}},
+     "else": {"properties": {"note": {"type": "null"}, "grob": {"const": false}, "naechste": {"type": "null"},
+                             "gruende": {"maxItems": 0}, "top": {"type": "null"}}}},
+    {"if": {"properties": {"status": {"const": "ok"}, "grob": {"const": false}, "zu_lange_tot": {"const": false}},
+           "required": ["status", "grob", "zu_lange_tot"]},
+     "then": {"properties": {"note": {"$ref": "kampfbericht.schema.json#/$defs/note"}}}},
+    {"if": {"properties": {"grob": {"const": true}}, "required": ["grob"]},
+     "then": {"properties": {"note": {"type": "null"}, "naechste": {"type": "null"}}}},
+    {"if": {"properties": {"zu_lange_tot": {"const": true}}, "required": ["zu_lange_tot"]},
+     "then": {"properties": {"note": {"type": "null"}, "naechste": {"type": "null"}}}},
+    {"if": {"properties": {"status": {"const": "kein_vergleich"}}},
+     "then": {"properties": {"grund": {"enum": ["rolle", "spec", "modus", "era", "median", "boss_ungeprueft"]}}}},
+    {"if": {"properties": {"status": {"enum": ["laedt", "nicht_erreichbar"]}}},
+     "then": {"properties": {"grund": {"enum": [null, "fehler"]}}}},
+    {"if": {"properties": {"status": {"const": "aus"}}},
+     "then": {"properties": {"grund": {"enum": [null]}}}}
+  ],
+  "$defs": {
+    "waffen": {
+      "type": "array",
+      "description": "Waffensets, je Set die Waffen (z. B. [[\"Sword\",\"Dagger\"],[\"Greatsword\"]]).",
+      "items": {"type": "array", "items": {"type": "string"}}
+    },
+    "grund": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["art", "wert", "vergleich", "einheit", "phase"],
+      "properties": {
+        "art": {"enum": ["abbrueche", "zeit_tot", "zeit_down", "weit_weg", "phase", "eroeffnung"]},
+        "wert": {"type": "number"},
+        "vergleich": {"type": ["number", "null"]},
+        "einheit": {"enum": ["anzahl", "ms", "dps", "schaden"]},
+        "phase": {"type": ["string", "null"]}
+      }
+    },
+    "top": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["waffen", "skills", "rotation"],
+      "properties": {
+        "waffen": {"$ref": "#/$defs/waffen"},
+        "skills": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "name"],
+            "properties": {"id": {"type": "integer"}, "name": {"type": "string"}}
+          }
+        },
+        "rotation": {"$ref": "rotation.schema.json"},
+        "phasen_dps": {"type": "object", "additionalProperties": {"type": "number"}}
+      }
+    }
+  }
+}

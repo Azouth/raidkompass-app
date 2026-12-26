@@ -1,0 +1,45 @@
+{
+  "id": 1,
+  "art": "support",
+  "gilde_id": null,
+  "mitglied_id": 2,
+  "name": "Anna",
+  "status": "in_arbeit",
+  "live_status": "beantwortet",
+  "live_bis": "2026-12-11T20:10:00Z",
+  "erstellt": "2026-12-11T20:00:00Z",
+  "aktualisiert": "2026-12-11T20:00:00Z",
+  "kontext": {
+    "version": "0.1.0",
+    "reiter": "Start",
+    "ampel": "gelb"
+  },
+  "ungelesen": 1,
+  "vorschau": "Antwort",
+  "nachrichten": [
+    {
+      "id": 1,
+      "von": "mitglied",
+      "autor": "Anna",
+      "text": "Hilfe",
+      "zeit": "2026-12-11T20:00:00Z",
+      "gelesen": 0,
+      "entfernt": null,
+      "satz": null,
+      "eigen": false,
+      "rolle": null
+    },
+    {
+      "id": 2,
+      "von": "team",
+      "autor": "Betreiber",
+      "text": "Antwort",
+      "zeit": "2026-12-11T20:00:00Z",
+      "gelesen": 0,
+      "entfernt": null,
+      "satz": null,
+      "eigen": true,
+      "rolle": null
+    }
+  ]
+}

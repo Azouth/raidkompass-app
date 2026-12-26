@@ -1,0 +1,105 @@
+{
+ "_zweck": "Schwellen und Grenzen der Bewertung.",
+ "episoden": {
+  "_zweck": "Treffer derselben Mechanik im Abstand unter luecke_ms sind eine Episode.",
+  "luecke_ms": 2000
+ },
+ "ursache": {
+  "_zweck": "Ursache 'mechanik' nur, wenn ein Katalog-Eintrag mit folge 'down' desselben Spielers hoechstens fenster_ms vor oder nach dem Down oder Tod liegt, der naechste gewinnt (EI stempelt Mechanik und Down nicht immer gleich).",
+  "fenster_ms": 1000
+ },
+ "folgetod": {
+  "_zweck": "Folgetod im Wipe: mindestens ausgefallen_anteil der Squad (andere Spieler, aufgerundet) ist schon down oder tot, oder die Episode liegt in den letzten ende_s Sekunden und hat keine Mechanik-Ursache.",
+  "ausgefallen_anteil": 0.5,
+  "ende_s": 10
+ },
+ "boss_rest": {
+  "_zweck": "Bosse mit mehreren Haupt-Zielen (triggerID -> Ziel-IDs): der Bericht nennt das Rest-Leben je Ziel, boss_rest ist ihr Mittel (Twin Largos: Nikare 21105, Kenut 21089).",
+  "ziele": {"21105": [21105, 21089]}
+ },
+ "boss_leben": {
+  "_zweck": "Duenner Lebensverlauf des Bosses im Bericht (Guide-Link: Treffer -> Kampfabschnitt). Ein Punkt je Aenderung um mindestens schritt_prozent.",
+  "schritt_prozent": 1
+ },
+ "gruppenthema": {
+  "_zweck": "Eine Mechanik, die mindestens diesen Anteil der Squad trifft, ist Gruppenthema und zaehlt nicht persoenlich. Der Hinweis dazu nennt hoechstens namen_max Namen, den Rest als Zahl.",
+  "anteil": 0.8,
+  "namen_max": 4
+ },
+ "aufgaben": {
+  "_zweck": "Kiter ueber Positionen je triggerID: genau ein Spieler, dessen Abstand zum Median der anderen lebenden Spieler mindestens zeit_anteil_min der Zeit ueber abstand_inch liegt; mit mechanik_top muss er dort auch die meisten Treffer haben, sonst keine Rolle. Mit mechanik_faktor ist zusaetzlich Kiter, wer mechanik_top mindestens mechanik_min-mal und mindestens mechanik_faktor-mal so oft hat wie der Zweite (Sabetha: Position allein 22 von 45, Pruefung an echten Logs). Ein Zeitpunkt zaehlt nur mit mindestens andere_min anderen lebenden Spielern (sonst gibt es keine Gruppe). Ein Down oder Tod ohne Mechanik-Ursache ist nur beim Kiter Folge seiner Aufgabe; kurze Katalog-Aufgaben (Fixate, Greens, Teleport) entschuldigen keine Episode.",
+  "andere_min": 2,
+  "kiter": {
+   "17154": {"boss": "Deimos", "abstand_inch": 900, "zeit_anteil_min": 0.4, "mechanik_top": null},
+   "15375": {"boss": "Sabetha", "abstand_inch": 450, "zeit_anteil_min": 0.5, "mechanik_top": "Flak", "mechanik_faktor": 1.5, "mechanik_min": 5}
+  }
+ },
+ "verbrauch": {
+  "_zweck": "Essen und Utility ueber consumables und die buffMap-Klassen. 'nein' nur, wenn im Log fuer mindestens andere_min andere Spieler Verbrauchsgueter erfasst sind, sonst 'unbekannt'. ausgenommen: Buff-IDs mit dieser Klasse, die das Gegenteil bedeuten (Malnourished 46587, Diminished 46668 erscheinen erst nach Ablauf von Essen bzw. Utility, GW2-Wiki).",
+  "essen": ["Nourishment"],
+  "utility": ["Enhancement"],
+  "ausgenommen": [46587, 46668],
+  "andere_min": 1
+ },
+ "noten": {
+  "_zweck": "Grenzen je Bereich fuer S, A, B, C, darunter D. besser 'hoch': Wert >= Grenze; 'niedrig': Wert <= Grenze. schaden: Wert ist der eigene DPS in Prozent der Wingman-Mitte der Spec (Bezugsblock), grenzen in Prozent davon; als DPS hoechstens der Bestwert (S-Deckel). nur_kill true heisst Note S-D nur bei Kills, Wipes zeigen die Zahlen mit Kennzeichen 'grob' (Wingman-Werte stammen aus Kills). Wer mehr als tot_max_anteil der Kampfzeit tot war, bekommt keine Schaden-Note (das bewertet Ueberleben). boons: Skala bis hoechst 100 ('x % von 100'), Stufen fest fuer Quickness und Alacrity, grosszuegig (an 409 Kill-Werten S 69 %, A 15 %, B 12 %, C 3 %); stufen_je_boss nur, wo die Spielmechanik es erzwingt (Slothasor gemessen: Median 82/87, Max 94,9; Xera und Deimos wie Slothasor bis zur eigenen Messung). Messung unveraendert (433 von 433 gleich der EI-Zeitleiste). ueberleben: Down punkte.down, Tod punkte.tod; ein Down, der im Tod endet, zaehlt nur als Tod; wer ab lange_tot.ab_anteil der Kampfzeit (bis Wipe-Beginn, sonst Kampfende) tot war, bekommt lange_tot.punkte dazu; Downs und Tode hoechstens gruppen_fail_fenster_ms von einem eigenen Treffer einer Katalog-Mechanik mit gruppen_fail zaehlen nicht (EI stempelt den Fail auf den Tod), auch nicht der Down davor; Folgetode und Aufgaben zaehlen nicht. mechaniken: je Fehler-Treffer (Episode) bis zum Wipe-Beginn; folgt 0 bis folge.fenster_ms danach ein eigener Down (folge.down) oder Tod (folge.tod, auch Down mit Tod), kostet jede fruehere schwere Folge derselben Mechanik folge.je_frueheres_mal mehr; Katalog-folge gruppe ohne eigene Folge folge.gruppe; sonst leicht: die ersten leicht.frei im Kampf frei, dann leicht.punkte, dieselbe Mechanik ab dem leicht.dieselbe_ab-ten Treffer leicht.dieselbe_punkte. Gruppenthemen und gruppen_fail zaehlen nicht. Kosten und Reihenfolge der Fehler (Kampfseite, Raid-Abend, Merkzettel, Verlauf-Trends) nutzen dieselben Punkte, es gibt keine eigenen Gewichte. nach_wipe_zaehlt false: Episoden ab dem geschaetzten Wipe-Beginn (erster Folgetod) zaehlen nicht.",
+  "schaden": {"besser": "hoch", "grenzen": {"S": 110, "A": 80, "B": 55, "C": 30}, "nur_kill": true, "tot_max_anteil": 0.2},
+  "boons": {
+   "besser": "hoch",
+   "hoechst": 100,
+   "stufen": {"S": 93, "A": 88, "B": 80, "C": 70},
+   "stufen_je_boss": {
+    "16123": {"boss": "Slothasor", "stufen": {"S": 85, "A": 80, "B": 72, "C": 62}},
+    "16246": {"boss": "Xera", "stufen": {"S": 85, "A": 80, "B": 72, "C": 62}},
+    "17154": {"boss": "Deimos", "stufen": {"S": 85, "A": 80, "B": 72, "C": 62}}
+   }
+  },
+  "ueberleben": {
+   "besser": "niedrig",
+   "punkte": {"tod": 3, "down": 1},
+   "lange_tot": {"ab_anteil": 0.5, "punkte": 2},
+   "gruppen_fail_fenster_ms": 1000,
+   "grenzen": {"S": 0, "A": 1, "B": 2, "C": 4}
+  },
+  "mechaniken": {
+   "besser": "niedrig",
+   "folge": {"fenster_ms": 1500, "down": 2, "tod": 3, "gruppe": 2, "je_frueheres_mal": 1},
+   "leicht": {"frei": 1, "punkte": 0.5, "dieselbe_ab": 3, "dieselbe_punkte": 1},
+   "grenzen": {"S": 0.5, "A": 3, "B": 5, "C": 8},
+   "nach_wipe_zaehlt": false
+  }
+ },
+ "kampfseite": {
+  "_zweck": "Spieler-Kampfseite: eroeffnung_s = Sekunden ab Beginn der ersten Phase fuer den Eroeffnungsvergleich der Rotation; hinweise_offen = so viele Hinweise stehen offen da, der Rest hinter 'Mehr zeigen'.",
+  "eroeffnung_s": 20,
+  "hinweise_offen": 3
+ },
+ "breakbar": {
+  "_zweck": "Ergebnis je Breakbar-Fenster. EI beendet das Fenster, wenn die Leiste gebrochen ist oder die Zeit ablaeuft; Ereignisse aus gebrochen oder verpasst hoechstens toleranz_ms vom Fensterende entscheiden. Hat der Boss eine verpasst-Mechanik im Katalog und kam sie nicht, gilt das Fenster als gebrochen (Samarog meldet nur das Verpassen). Endet das Fenster mit dem Kampf, bleibt es unbekannt. Gemessen an Gorseval, Samarog und Deimos: Ereignis und Fensterende liegen bis 0,3 s auseinander.",
+  "toleranz_ms": 1500,
+  "gebrochen": ["CCed.VG", "CCed.G", "CCed.K", "CCed.Slth", "CCed.X", "CCed.SH", "CCed.L", "Thief CCed", "TP CCed", "Q.CCed", "H.CCed", "D.CCed", "W.CCed", "Reg.Breakbar Brkn", "Rot.Breakbar Brkn"],
+  "verpasst": ["CC.VG Fail", "CC.G End", "CC.K Fail", "CC.Slth Fail", "CC.X Fail", "CC.SH Fail", "CC.Sam Fail", "Thief CC Fail", "TP CC Fail", "Q.CC Fail", "H.CC Fail", "D.CC Fail", "Wyv CC Fail"]
+ },
+ "abend": {
+  "_zweck": "Abend = lokales Datum nach Verschiebung um grenze_h Stunden (Raids ueber Mitternacht). Kosten einer Mechanik = Punkte wie in der Mechanik-Note (noten.punkte_je_mechanik); der Merkzettel zeigt die merkzettel teuersten Fehler-Mechaniken (den Ausweich-Tipp nur, wenn weniger als merkzettel_gleich_ab seiner Wortstaemme schon im Lead-Satz stehen), die Seite Raid-Abend die top_mechaniken teuersten offen (Rest hinter Alle zeigen). Kaempfe derselben Kategorie aus ohne_kategorien gehoeren zu keinem Abend. Zwei Aufzeichnungen desselben Bosses, deren Zeitraeume sich bis auf doppelt_toleranz_s beruehren, sind ein Versuch (zwei Spieler haben ihn aufgezeichnet). Trend: der letzte Versuch gegen den Schnitt davor. Kill vor Wipe (Kill nach Wipes besser, Wipe nach Kill schlechter); zwei Kills vergleichen nur Fehler je Minute mit den Kills davor. Bei Wipes zuerst die erreichte Phase (ab phase_stufen Phasen Unterschied), dann das verbrannte Boss-Leben (ab fortschritt_punkte Prozentpunkten), sonst Fehlerpunkte je Minute gewerteter Zeit (Tode und Downs wie noten.ueberleben.punkte, Fehler mal fehler), bis gleich_anteil davon gilt gleich.",
+  "grenze_h": 6,
+  "merkzettel": 3,
+  "merkzettel_gleich_ab": 0.4,
+  "top_mechaniken": 5,
+  "ohne_kategorien": ["Golem"],
+  "doppelt_toleranz_s": 5,
+  "trend": {"fehler": 1, "phase_stufen": 1, "fortschritt_punkte": 5, "gleich_anteil": 0.15},
+  "lage": {
+   "_zweck": "Lage-Kasten je Boss (abend_lage.py): hoechstens max_saetze Aussagen, nur wenn im neuesten und mindestens einem weiteren Versuch gesehen (min_versuche), Trend erst ab trend_ab Versuchen, Breakbar-Aussage ab breakbar_laenger_s Sekunden laenger als im Vorversuch. min_versuche zaehlt den neuesten Versuch mit. Fortschritt: der neueste Wipe mindestens fortschritt_punkte Prozentpunkte unter (besser) oder ueber (schlechter) allen davor, sonst gleich. Downs und Tode: Aussage, wenn der neueste und weitere Versuche je mindestens downs_ab vor dem Wipe hatten. Erster Tod: Folgen = Downs und Tode anderer in den folge_s Sekunden danach. Je Aussage hoechstens namen_max Namen. Gruppenthemen (treffen fast alle) haben das Gewicht gruppenthema statt mechanik_wiederholt. Bei mehr Kandidaten als max_saetze gewinnt das hoehere Gewicht, bei gleichem die feste Reihenfolge der Arten.",
+   "max_saetze": 3,
+   "min_versuche": 2,
+   "trend_ab": 3,
+   "breakbar_laenger_s": 2,
+   "fortschritt_punkte": 5,
+   "downs_ab": 4,
+   "folge_s": 15,
+   "namen_max": 3,
+   "gewichte": {"mechanik_wiederholt": 3, "breakbar_dauer": 2, "erster_tod": 2, "downs_tode": 1, "fortschritt": 1, "gruppenthema": 1}
+  }
+ }
+}

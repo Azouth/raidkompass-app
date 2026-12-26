@@ -1,0 +1,77 @@
+{
+  "eintraege": [
+    {
+      "id": 7,
+      "mitglied_id": 4,
+      "zeit": "2026-12-11T20:00:00Z",
+      "art": "anmeldung",
+      "sv": 1,
+      "daten": {}
+    },
+    {
+      "id": 6,
+      "mitglied_id": 3,
+      "zeit": "2026-12-11T20:00:00Z",
+      "art": "admin:freigabe",
+      "sv": 1,
+      "daten": {
+        "rolle": "raidlead",
+        "durch": "leitstand",
+        "admin_id": 1,
+        "gilde_id": 1
+      }
+    },
+    {
+      "id": 5,
+      "mitglied_id": 3,
+      "zeit": "2026-12-11T20:00:00Z",
+      "art": "admin:rolle",
+      "sv": 1,
+      "daten": {
+        "rolle": "raidlead",
+        "durch": "leitstand",
+        "admin_id": 1,
+        "gilde_id": 1
+      }
+    },
+    {
+      "id": 4,
+      "mitglied_id": 2,
+      "zeit": "2026-12-11T20:00:00Z",
+      "art": "admin:freigabe",
+      "sv": 1,
+      "daten": {
+        "rolle": "mitglied",
+        "durch": "leitstand",
+        "admin_id": 1,
+        "gilde_id": 1
+      }
+    },
+    {
+      "id": 3,
+      "mitglied_id": 3,
+      "zeit": "2026-12-11T20:00:00Z",
+      "art": "anmeldung",
+      "sv": 1,
+      "daten": {}
+    },
+    {
+      "id": 2,
+      "mitglied_id": 2,
+      "zeit": "2026-12-11T20:00:00Z",
+      "art": "anmeldung",
+      "sv": 1,
+      "daten": {}
+    },
+    {
+      "id": 1,
+      "mitglied_id": 1,
+      "zeit": "2026-12-11T20:00:00Z",
+      "art": "anmeldung",
+      "sv": 1,
+      "daten": {}
+    }
+  ],
+  "gesamt": 7,
+  "seite": 0
+}

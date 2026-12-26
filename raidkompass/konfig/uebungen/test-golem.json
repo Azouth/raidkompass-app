@@ -1,0 +1,299 @@
+{
+ "stand": 4,
+ "slug": "test-golem",
+ "titel": "Test-Golem",
+ "einleitung": "Teste deinen Schaden allein am Golem, ohne Gruppe.",
+ "quellen": {
+  "Q1": {
+   "titel": "Guild Wars 2 API: Karte Flugplatz von Löwenstein",
+   "url": "https://api.guildwars2.com/v2/continents/1/floors/1/regions/4/maps/1155?lang=de",
+   "abruf": "2026-12-13"
+  },
+  "Q2": {
+   "titel": "Guild Wars 2 API: Karte Löwenstein",
+   "url": "https://api.guildwars2.com/v2/continents/1/floors/1/regions/4/maps/50?lang=de",
+   "abruf": "2026-12-13"
+  },
+  "Q3": {
+   "titel": "Snow Crows: Special Forces Training Area",
+   "url": "https://snowcrows.com/guides/getting-started/special-forces-area",
+   "abruf": "2026-12-13"
+  },
+  "Q4": {
+   "titel": "Hardstuck: Guide to 10-player content",
+   "url": "https://hardstuck.gg/gw2/guides/strike-missions/guide-to-10-player-content/",
+   "abruf": "2026-12-13"
+  },
+  "Q5": {
+   "titel": "Guild Wars 2 Wiki (deutsch): Gift",
+   "url": "https://wiki-de.guildwars2.com/wiki/Gift",
+   "abruf": "2026-12-18"
+  },
+  "Q6": {
+   "titel": "Guild Wars 2 Wiki (deutsch): Langsamkeit",
+   "url": "https://wiki-de.guildwars2.com/wiki/Langsamkeit",
+   "abruf": "2026-12-18"
+  }
+ },
+ "begriffe": [
+  {
+   "wort": "Wegmarke",
+   "erklaerung": "Kopier den Code, füg ihn in den Chat ein und klick darauf."
+  },
+  {
+   "wort": "Portal",
+   "erklaerung": "Führt ins Übungsgelände. Dort stehen Golem und Konsole."
+  },
+  {
+   "wort": "Arena-Konsole",
+   "erklaerung": "Steht im Übungsgelände. Dort setzt du deine Boons."
+  },
+  {
+   "wort": "Golem-Hervorbringer",
+   "erklaerung": "Steht neben der Konsole. Dort holst du den Golem und setzt seine Zustände."
+  },
+  {
+   "wort": "Boon",
+   "erklaerung": "Eine Verstärkung für dich, zum Beispiel Alacrity oder Quickness."
+  },
+  {
+   "wort": "Zustand",
+   "erklaerung": "Ein Schadens- oder Schwächeeffekt auf dem Golem, zum Beispiel Bleeding."
+  },
+  {
+   "wort": "Stapel",
+   "erklaerung": "Wie oft ein Effekt gleichzeitig wirkt. Might und Vulnerability brauchen 25."
+  },
+  {
+   "wort": "Average",
+   "erklaerung": "Mittlere Golem-Größe wie bei den meisten Raid-Bossen. Im deutschen Spiel kann der Name abweichen."
+  },
+  {
+   "wort": "Utility",
+   "erklaerung": "Ein Verbrauchsgegenstand neben dem Essen, den deine Klasse im Raid nutzt."
+  }
+ ],
+ "wegmarken": [
+  {
+   "name": "Wegmarke Flugplatz",
+   "code": "[&BCAJAAA=]",
+   "quelle": "Q1"
+  },
+  {
+   "name": "Wegmarke Blutküste-Bezirk",
+   "code": "[&BA4EAAA=]",
+   "quelle": "Q2",
+   "hinweis": "Geh von dort nach Westen zum Eingang des Flugplatzes."
+  }
+ ],
+ "weg": {
+  "satz": "Das Portal zum Übungsgelände steht im Flugplatz neben der Bank.",
+  "quelle": "Q4"
+ },
+ "schritte": [
+  {
+   "id": "hin",
+   "titel": "Zum Flugplatz",
+   "text": "Kopier den Code der Wegmarke. Füg ihn in den Chat ein und klick darauf."
+  },
+  {
+   "id": "portal",
+   "titel": "Durchs Portal",
+   "text": "Geh durch das Portal ins Übungsgelände der Spezialkräfte."
+  },
+  {
+   "id": "konsole",
+   "titel": "Zur Arena-Konsole",
+   "text": "Geh zur Arena-Konsole (Arena Console). Wähl Adjust Self, dann Add boons."
+  },
+  {
+   "id": "boons",
+   "titel": "10 Boons setzen",
+   "text": "Setz alle 10 Boons: Might (25 Stapel), Fury, Protection, Resolution, Aegis. Dazu Alacrity, Quickness, Regeneration, Swiftness, Vigor.",
+   "liste": [
+    {
+     "id": 740,
+     "name": "Might",
+     "de": "Macht",
+     "stapel": 25,
+     "icon": "https://render.guildwars2.com/file/2FA9DF9D6BC17839BBEA14723F1C53D645DDB5E1/102852.png"
+    },
+    {
+     "id": 725,
+     "name": "Fury",
+     "de": "Wut",
+     "icon": "https://render.guildwars2.com/file/96D90DF84CAFE008233DD1C2606A12C1A0E68048/102842.png"
+    },
+    {
+     "id": 1187,
+     "name": "Quickness",
+     "de": "Schnelligkeit",
+     "icon": "https://render.guildwars2.com/file/D4AB6401A6D6917C3D4F230764452BCCE1035B0D/1012835.png"
+    },
+    {
+     "id": 30328,
+     "name": "Alacrity",
+     "de": "Tatendrang",
+     "icon": "https://render.guildwars2.com/file/4FDAC2113B500104121753EF7E026E45C141E94D/1938787.png"
+    },
+    {
+     "id": 717,
+     "name": "Protection",
+     "de": "Schutz",
+     "icon": "https://render.guildwars2.com/file/CD77D1FAB7B270223538A8F8ECDA1CFB044D65F4/102834.png"
+    },
+    {
+     "id": 873,
+     "name": "Resolution",
+     "de": "Entschlossenheit",
+     "icon": "https://render.guildwars2.com/file/D104A6B9344A2E2096424A3C300E46BC2926E4D7/2440718.png"
+    },
+    {
+     "id": 743,
+     "name": "Aegis",
+     "icon": "https://render.guildwars2.com/file/DFB4D1B50AE4D6A275B349E15B179261EE3EB0AF/102854.png"
+    },
+    {
+     "id": 718,
+     "name": "Regeneration",
+     "icon": "https://render.guildwars2.com/file/F69996772B9E18FD18AD0AABAB25D7E3FC42F261/102835.png"
+    },
+    {
+     "id": 719,
+     "name": "Swiftness",
+     "de": "Eile",
+     "icon": "https://render.guildwars2.com/file/20CFC14967E67F7A3FD4A4B8722B4CF5B8565E11/102836.png"
+    },
+    {
+     "id": 726,
+     "name": "Vigor",
+     "de": "Elan",
+     "icon": "https://render.guildwars2.com/file/58E92EBAF0DB4DA7C4AC04D9B22BCA5ECF0100DE/102843.png"
+    }
+   ]
+  },
+  {
+   "id": "golem",
+   "titel": "Golem holen",
+   "text": "Geh zum Golem-Hervorbringer (Golem Spawner). Wähl Spawn a golem, dann Average mit 4.000.000 Leben."
+  },
+  {
+   "id": "zustaende",
+   "titel": "10 Zustände setzen",
+   "text": "Öffne Additional Options, dann Add Conditions. Setz Bleeding, Burning, Confusion, Poison, Torment, Chill, Cripple und Slow. Setz Vulnerability mit 25 Stapeln und Weakness einmal.",
+   "liste": [
+    {
+     "id": 738,
+     "name": "Vulnerability",
+     "de": "Verwundbarkeit",
+     "stapel": 25,
+     "icon": "https://render.guildwars2.com/file/3A394C1A0A3257EB27A44842DDEEF0DF000E1241/102850.png"
+    },
+    {
+     "id": 742,
+     "name": "Weakness",
+     "de": "Schwäche",
+     "icon": "https://render.guildwars2.com/file/6CB0E64AF9AA292E332A38C1770CE577E2CDE0E8/102853.png"
+    },
+    {
+     "id": 736,
+     "name": "Bleeding",
+     "de": "Blutung",
+     "icon": "https://render.guildwars2.com/file/79FF0046A5F9ADA3B4C4EC19ADB4CB124D5F0021/102848.png"
+    },
+    {
+     "id": 737,
+     "name": "Burning",
+     "de": "Brennen",
+     "icon": "https://render.guildwars2.com/file/B47BF5803FED2718D7474EAF9617629AD068EE10/102849.png"
+    },
+    {
+     "id": 861,
+     "name": "Confusion",
+     "de": "Konfusion",
+     "icon": "https://render.guildwars2.com/file/289AA0A4644F0E044DED3D3F39CED958E1DDFF53/102880.png"
+    },
+    {
+     "id": 723,
+     "name": "Poison",
+     "de": "Gift",
+     "icon": "https://render.guildwars2.com/file/559B0AF9FB5E1243D2649FAAE660CCB338AACC19/102840.png"
+    },
+    {
+     "id": 19426,
+     "name": "Torment",
+     "de": "Pein",
+     "icon": "https://render.guildwars2.com/file/10BABF2708CA3575730AC662A2E72EC292565B08/598887.png"
+    },
+    {
+     "id": 722,
+     "name": "Chill",
+     "de": "Kühle",
+     "icon": "https://render.guildwars2.com/file/28C4EC547A3516AF0242E826772DA43A5EAC3DF3/102839.png"
+    },
+    {
+     "id": 721,
+     "name": "Cripple",
+     "de": "Verkrüppelung",
+     "icon": "https://render.guildwars2.com/file/070325E519C178D502A8160523766070D30C0C19/102838.png"
+    },
+    {
+     "id": 26766,
+     "name": "Slow",
+     "de": "Langsamkeit",
+     "icon": "https://render.guildwars2.com/file/F60D1EF5271D7B9319610855676D320CD25F01C6/961397.png"
+    }
+   ]
+  },
+  {
+   "id": "essen",
+   "titel": "Essen und Utility",
+   "text": "Iss dein Essen und nutz dein Utility wie im Raid. Die Konsole setzt beides nicht."
+  },
+  {
+   "id": "kampf",
+   "titel": "Schaden machen",
+   "text": "Spiel deine Rotation wie im Raid, bis der Golem tot ist. Greif erst an, wenn alles gesetzt ist. Ein Kill dauert etwa 1,5 bis 3 Minuten."
+  },
+  {
+   "id": "ergebnis",
+   "titel": "Schaden ablesen",
+   "text": "Lies im Chat nach je 20 % Golem-Leben deinen DPS ab. Nach dem Kill speichert arcdps das Log. Es erscheint danach in Raidkompass."
+  },
+  {
+   "id": "neustart",
+   "titel": "Noch einmal",
+   "text": "Wähl Remove current golem, dann Respawn my previous golem incarnation. So kommt derselbe Golem mit denselben Zuständen zurück."
+  }
+ ],
+ "fehler": [
+  {
+   "titel": "Zu früh im Kampf",
+   "text": "Greif erst an, wenn Boons und Golem bereit sind."
+  },
+  {
+   "titel": "Boons fehlen",
+   "text": "Setz an der Arena-Konsole alle 10 Boons, bevor du anfängst."
+  },
+  {
+   "titel": "Boons abgelaufen",
+   "text": "Setz die Boons nach einer langen Pause neu."
+  },
+  {
+   "titel": "Zustände fehlen",
+   "text": "Setz alle 10 Zustände, vor allem Slow und Weakness."
+  },
+  {
+   "titel": "Falsche Golem-Größe",
+   "text": "Wähl Average mit 4.000.000 Leben, nicht Large oder Huge."
+  },
+  {
+   "titel": "Essen vergessen",
+   "text": "Iss dein Essen und nutz dein Utility vor dem Kampf."
+  },
+  {
+   "titel": "Zu früh aufgehört",
+   "text": "Mach Schaden, bis der Golem umfällt: arcdps verwirft Logs unter 10 Sekunden."
+  }
+ ]
+}

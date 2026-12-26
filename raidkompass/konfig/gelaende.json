@@ -1,0 +1,370 @@
+{
+ "_zweck": "Gelaende der Guide-Szenen (teile/gelaende.js). guide_ansicht.arena reicht je Arena `allgemein` plus den Stil aus `arena.gelaende.stil` als `gelaende.werte` an die Seite (flach gemischt: ein Feld des Stils ersetzt das gleichnamige aus `allgemein` ganz).",
+ "_regel": "Uebersicht vor Tiefe: der Boden bleibt ruhig und mitteldunkel, wenig gesaettigt, damit Figuren, Flaechen in den Telegraphenfarben und weisse Schrift darueber lesbar bleiben, auch mit Deuteranopie. Kein Gruen, Rot oder Gelb als grosse Flaeche (das sind Mechanik-Farben).",
+ "_felder": {
+  "referenz_px_je_einheit": "Pixel je Spieleinheit, fuer die alle Groessen im Code gewaehlt sind (Faktor k = tatsaechlich / referenz).",
+  "gang_breite": "Breite eines Gangs am Eingang (Spieleinheiten).",
+  "rand": "Was am Bodenrand steht: fels (Brocken und Farne), mauer (Mauerkrone, `mauer`), kante (Plattformkante ohne Aufbau).",
+  "aussen": "Was hinter dem Rand liegt: fels (Felsbrocken), tiefe (Abgrund mit Nebel, `tiefe` Einheiten unter dem Boden), wasser.",
+  "kante_rauh": "1 = natuerlich ausgefranster Rand (Hoehle), nahe 0 = gerade gebaute Kante.",
+  "dunkel": "Dunkelheit ausserhalb des Bodens: hoechstens `max`, von `von` bis `bis` Pixel (bei k = 1) hinter dem Rand ansteigend.",
+  "boden": "Anteile im Grundbild: fleck (dunkle Flecken), feucht, moos, kies (am Wandfuss), hang (Geroellhang, Hoehe), korn (feine Helligkeit), verdeckung (Abdunkeln am Wandfuss).",
+  "teile": "Mengen der gemalten Bodenteile (1 = wie die Hoehle, 0 = keine): pfuetzen, risse, korn, moos, kruemel, kiesel.",
+  "tupfen": "RGBA der Tupfen: drei Moostoene, dunkle Kruemel, helle Kruemel.",
+  "platten": "Steinplatten oder null: zelle (Groesse), deckung (1 = dichter Steinboden), rand_frei (Abstand zum Rand ohne Platten), fuge (bei deckung 1), kontrast (Helligkeitsstreuung), kanten (Schatten und Kantenlicht), moos.",
+  "platte_min_px": "Kleinste Plattengroesse in Pixeln (allgemein): in weitlaeufigen Arenen werden Platten sonst zu unruhigem Korn.",
+  "detail_k_min": "Kleinster Massstab fuer feine Teile der Platten (Poren, Kantenstuecke), allgemein: darunter waeren sie kleiner als ein Pixel.",
+  "mauer": "Bei rand mauer: breite und hoehe der Mauerkrone.",
+  "farbe": "RGB je Rolle; mauer, tiefe, nebel, wasser, wasserHell, gischt nur, wo rand oder aussen sie brauchen.",
+  "farn": "Farbtoene der Farne (nur rand fels).",
+  "sporen": "Farbe der Leuchtsporen auf dem Fels draussen oder null."
+ },
+ "pruefung": {
+  "_text": "Fuer tests/app/test_gelaende_stile.py: Jedes Gelaende wird in `px` Breite gemalt; Weiss muss gegen das hellste Hundertstel seiner Pixel (`quantil`) mindestens `weiss_kontrast_min` erreichen (WCAG-Kontrast; Schrift hat dazu noch einen dunklen Rand).",
+  "px": 320,
+  "quantil": 0.99,
+  "weiss_kontrast_min": 7
+ },
+ "allgemein": {
+  "breite_stufe_px": 50,
+  "breite_max_px": 2400,
+  "webp_qualitaet": 0.85,
+  "platte_min_px": 30,
+  "detail_k_min": 0.5,
+  "gift": {"dunkel": [38, 74, 30], "hell": [96, 150, 48], "schaum": [176, 214, 92]}
+ },
+ "stile": {
+  "hoehle": {
+   "_text": "Natuerliche Hoehle, dunkel und wenig gesaettigt, damit Gift, Spieler, Pilze, Boss und Schrift darueber herausstechen (Gelaende-Vergleich 2026-12-20).",
+   "referenz_px_je_einheit": 0.60606,
+   "gang_breite": 228,
+   "rand": "fels",
+   "aussen": "fels",
+   "kante_rauh": 1,
+   "dunkel": {"max": 0.93, "von": 40, "bis": 380},
+   "boden": {"fleck": 0.75, "feucht": 0.5, "moos": 0.7, "kies": 0.5, "hang": 28, "korn": 0.06, "verdeckung": 0.38},
+   "teile": {"pfuetzen": 1, "risse": 1, "korn": 1, "moos": 1, "kruemel": 1, "kiesel": 1},
+   "tupfen": [[50, 60, 36, 0.55], [74, 88, 50, 0.6], [116, 130, 78, 0.5], [20, 17, 14, 0.3], [196, 184, 160, 0.14]],
+   "platten": {"zelle": 64, "deckung": 0, "rand_frei": 40, "fuge": 3, "kontrast": 1, "kanten": 1, "moos": 1},
+   "farbe": {
+    "erde": [88, 81, 73], "erdeDunkel": [64, 59, 53], "feucht": [46, 50, 53], "moos": [72, 80, 54], "kies": [100, 97, 92],
+    "platte": [98, 95, 90], "fels": [66, 68, 72], "felsWarm": [76, 69, 61], "felsMoos": [66, 78, 54], "nacht": [10, 9, 14]
+   },
+   "farn": [[48, 78, 54], [58, 90, 60], [68, 100, 62], [80, 104, 64], [42, 68, 52]],
+   "sporen": [236, 204, 128]
+  },
+  "halle": {
+   "_text": "Gebaute Halle mit Mauern: dunkler, leicht gruenstichiger Steinboden aus grossen Platten, Mauerkrone am Rand, dahinter Dunkelheit (Dhuum: dunkelgruene gotische Halle).",
+   "referenz_px_je_einheit": 0.60606,
+   "gang_breite": 228,
+   "rand": "mauer",
+   "aussen": "tiefe",
+   "kante_rauh": 0.08,
+   "tiefe": 40,
+   "mauer": {"breite": 26, "hoehe": 34},
+   "dunkel": {"max": 0.9, "von": 30, "bis": 200},
+   "boden": {"fleck": 0.35, "feucht": 0, "moos": 0.15, "kies": 0, "hang": 0, "korn": 0.03, "verdeckung": 0.22},
+   "teile": {"pfuetzen": 0, "risse": 0.25, "korn": 0.6, "moos": 0, "kruemel": 0.3, "kiesel": 0},
+   "tupfen": [[50, 60, 36, 0.55], [74, 88, 50, 0.6], [116, 130, 78, 0.5], [20, 17, 14, 0.3], [196, 184, 160, 0.14]],
+   "platten": {"zelle": 150, "deckung": 1, "rand_frei": -200, "fuge": 2.2, "kontrast": 0.45, "kanten": 0.45, "moos": 0},
+   "farbe": {
+    "erde": [66, 72, 69], "erdeDunkel": [54, 60, 58], "feucht": [50, 56, 56], "moos": [62, 74, 62], "kies": [84, 88, 84],
+    "platte": [80, 86, 82], "fels": [70, 74, 73], "felsWarm": [76, 78, 72], "felsMoos": [64, 74, 64], "nacht": [8, 10, 10],
+    "mauer": [86, 92, 89], "tiefe": [16, 19, 20], "nebel": [28, 34, 33]
+   },
+   "farn": [],
+   "sporen": null
+  },
+  "festung": {
+   "_text": "Steinplattform einer Festung ueber dem Abgrund: graue Steinfliesen, gerade Kante, darunter Tiefe mit Dunst (Sabetha: achteckige Plattform aus grauen Steinfliesen).",
+   "referenz_px_je_einheit": 0.60606,
+   "gang_breite": 228,
+   "rand": "kante",
+   "aussen": "tiefe",
+   "kante_rauh": 0.08,
+   "tiefe": 90,
+   "dunkel": {"max": 0.86, "von": 0, "bis": 150},
+   "boden": {"fleck": 0.3, "feucht": 0, "moos": 0, "kies": 0, "hang": 0, "korn": 0.03, "verdeckung": 0.12},
+   "teile": {"pfuetzen": 0, "risse": 0.3, "korn": 0.6, "moos": 0, "kruemel": 0.3, "kiesel": 0},
+   "tupfen": [[50, 60, 36, 0.55], [74, 88, 50, 0.6], [116, 130, 78, 0.5], [20, 17, 14, 0.3], [196, 184, 160, 0.14]],
+   "platten": {"zelle": 120, "deckung": 1, "rand_frei": -200, "fuge": 2.2, "kontrast": 0.5, "kanten": 0.5, "moos": 0},
+   "farbe": {
+    "erde": [84, 84, 84], "erdeDunkel": [70, 70, 72], "feucht": [60, 62, 66], "moos": [72, 80, 54], "kies": [100, 100, 100],
+    "platte": [100, 100, 100], "fels": [88, 90, 94], "felsWarm": [96, 92, 86], "felsMoos": [66, 78, 54], "nacht": [12, 14, 20],
+    "tiefe": [20, 23, 30], "nebel": [46, 52, 62]
+   },
+   "farn": [],
+   "sporen": null
+  },
+  "wasser": {
+   "_text": "Sandsteinplattformen im Wasser (Twin Largos: Plattformen sandfarben, Wasser dunkelblau). Sand gedaempft, damit gelbe Flaechen darauf lesbar bleiben.",
+   "referenz_px_je_einheit": 0.60606,
+   "gang_breite": 228,
+   "rand": "kante",
+   "aussen": "wasser",
+   "kante_rauh": 0.08,
+   "dunkel": {"max": 0.3, "von": 60, "bis": 900},
+   "boden": {"fleck": 0.35, "feucht": 0, "moos": 0, "kies": 0, "hang": 0, "korn": 0.04, "verdeckung": 0.1},
+   "teile": {"pfuetzen": 0, "risse": 0.2, "korn": 0.7, "moos": 0, "kruemel": 0.4, "kiesel": 0},
+   "tupfen": [[50, 60, 36, 0.55], [74, 88, 50, 0.6], [116, 130, 78, 0.5], [30, 24, 16, 0.3], [210, 196, 160, 0.14]],
+   "platten": {"zelle": 110, "deckung": 1, "rand_frei": -200, "fuge": 2, "kontrast": 0.4, "kanten": 0.45, "moos": 0},
+   "farbe": {
+    "erde": [100, 93, 81], "erdeDunkel": [86, 79, 68], "feucht": [70, 70, 67], "moos": [72, 80, 54], "kies": [116, 109, 97],
+    "platte": [108, 101, 89], "fels": [98, 94, 87], "felsWarm": [108, 99, 85], "felsMoos": [66, 78, 54], "nacht": [10, 16, 26],
+    "wasser": [22, 40, 58], "wasserHell": [38, 62, 82], "gischt": [120, 140, 150]
+   },
+   "farn": [],
+   "sporen": null
+  },
+  "glas": {
+   "_text": "Plattformen aus blauem Glas ueber der Tiefe (Qadim: Plattformen aus blauem Glas mit goldenen Rahmen, darunter Tiefe, kein Lavaboden, auch Sabir und Qadim the Peerless: hellblaue Plattformen und blaues Sternmosaik). Blau stark entsaettigt, damit cyanfarbene Flaechen darauf lesbar bleiben.",
+   "referenz_px_je_einheit": 0.60606,
+   "gang_breite": 228,
+   "rand": "kante",
+   "aussen": "tiefe",
+   "kante_rauh": 0.05,
+   "tiefe": 120,
+   "dunkel": {"max": 0.86, "von": 0, "bis": 150},
+   "boden": {"fleck": 0.4, "feucht": 0, "moos": 0, "kies": 0, "hang": 0, "korn": 0.02, "verdeckung": 0.08},
+   "teile": {"pfuetzen": 0, "risse": 0.15, "korn": 0.3, "moos": 0, "kruemel": 0, "kiesel": 0},
+   "tupfen": [[50, 60, 36, 0.55], [74, 88, 50, 0.6], [116, 130, 78, 0.5], [20, 17, 14, 0.3], [196, 184, 160, 0.14]],
+   "platten": null,
+   "farbe": {
+    "erde": [68, 78, 96], "erdeDunkel": [58, 66, 84], "feucht": [60, 66, 80], "moos": [72, 80, 54], "kies": [90, 98, 112],
+    "platte": [80, 90, 108], "fels": [70, 76, 90], "felsWarm": [84, 82, 80], "felsMoos": [66, 78, 54], "nacht": [10, 10, 18],
+    "tiefe": [18, 18, 30], "nebel": [52, 46, 60]
+   },
+   "farn": [],
+   "sporen": null
+  },
+  "eis": {
+   "_text": "Gefrorene Plattform: Schnee und Eis, kuehl blaugrau und so dunkel, dass weisse Schrift den Mindestkontrast haelt, ueber eisiger Tiefe (Statue of Ice in den Eiswuesten, Wiki 'Statue of Ice'; Aussehen nicht im Standbild belegt).",
+   "referenz_px_je_einheit": 0.60606,
+   "gang_breite": 228,
+   "rand": "kante",
+   "aussen": "tiefe",
+   "kante_rauh": 0.6,
+   "tiefe": 90,
+   "dunkel": {"max": 0.86, "von": 0, "bis": 150},
+   "boden": {"fleck": 0.4, "feucht": 0.3, "moos": 0, "kies": 0, "hang": 0, "korn": 0.03, "verdeckung": 0.15},
+   "teile": {"pfuetzen": 0, "risse": 0.6, "korn": 0.4, "moos": 0, "kruemel": 0, "kiesel": 0},
+   "tupfen": [[50, 60, 36, 0.55], [74, 88, 50, 0.6], [116, 130, 78, 0.5], [20, 17, 14, 0.3], [196, 184, 160, 0.14]],
+   "platten": null,
+   "farbe": {
+    "erde": [78, 87, 98], "erdeDunkel": [69, 77, 88], "feucht": [63, 75, 88], "moos": [72, 80, 54], "kies": [83, 90, 99],
+    "platte": [80, 87, 95], "fels": [67, 74, 82], "felsWarm": [104, 108, 112], "felsMoos": [66, 78, 54], "nacht": [10, 14, 22],
+    "tiefe": [16, 20, 28], "nebel": [40, 48, 60]
+   },
+   "farn": [],
+   "sporen": null
+  },
+  "basalt": {
+   "_text": "Rotbrauner Basaltboden in der Wueste (Cardinal Adina: 'Basalt Arena', Boden rotbraune Felder mit hellen Fugen). Unregelmaessige Platten statt Sechsecken: die echten Saeulen stehen nicht in den Daten, ein erfundenes Raster laege daneben.",
+   "referenz_px_je_einheit": 0.60606,
+   "gang_breite": 228,
+   "rand": "kante",
+   "aussen": "tiefe",
+   "kante_rauh": 0.1,
+   "tiefe": 90,
+   "dunkel": {"max": 0.86, "von": 0, "bis": 150},
+   "boden": {"fleck": 0.35, "feucht": 0, "moos": 0, "kies": 0, "hang": 0, "korn": 0.04, "verdeckung": 0.1},
+   "teile": {"pfuetzen": 0, "risse": 0.3, "korn": 0.7, "moos": 0, "kruemel": 0.5, "kiesel": 0},
+   "tupfen": [[50, 60, 36, 0.55], [74, 88, 50, 0.6], [116, 130, 78, 0.5], [30, 20, 14, 0.3], [214, 190, 150, 0.16]],
+   "platten": {"zelle": 130, "deckung": 1, "rand_frei": -200, "fuge": 2, "kontrast": 0.4, "kanten": 0.4, "moos": 0},
+   "farbe": {
+    "erde": [93, 79, 70], "erdeDunkel": [79, 67, 60], "feucht": [68, 61, 58], "moos": [72, 80, 54], "kies": [114, 100, 88],
+    "platte": [98, 83, 75], "fels": [83, 73, 69], "felsWarm": [103, 87, 74], "felsMoos": [66, 78, 54], "nacht": [16, 12, 12],
+    "tiefe": [22, 19, 19], "nebel": [44, 37, 33]
+   },
+   "farn": [],
+   "sporen": null
+  },
+  "saal": {
+   "_text": "Gebauter Raum mit Mauern: grauer Steinboden aus grossen Platten, Mauerkrone am Rand, dahinter Dunkelheit (Keep Construct: heller Stein, Waende; Matthias: runde Steinarena; Samarog und Conjured Amalgamate: grauer Stein; Mursaat Overseer: dunkle Steinkacheln). Heller Stein gedaempft auf den Mindestkontrast.",
+   "referenz_px_je_einheit": 0.60606,
+   "gang_breite": 228,
+   "rand": "mauer",
+   "aussen": "tiefe",
+   "kante_rauh": 0.08,
+   "tiefe": 40,
+   "mauer": {"breite": 26, "hoehe": 34},
+   "dunkel": {"max": 0.9, "von": 30, "bis": 200},
+   "boden": {"fleck": 0.3, "feucht": 0, "moos": 0, "kies": 0, "hang": 0, "korn": 0.03, "verdeckung": 0.2},
+   "teile": {"pfuetzen": 0, "risse": 0.25, "korn": 0.6, "moos": 0, "kruemel": 0.3, "kiesel": 0},
+   "tupfen": [[50, 60, 36, 0.55], [74, 88, 50, 0.6], [116, 130, 78, 0.5], [20, 17, 14, 0.3], [196, 184, 160, 0.14]],
+   "platten": {"zelle": 140, "deckung": 1, "rand_frei": -200, "fuge": 2.2, "kontrast": 0.45, "kanten": 0.45, "moos": 0},
+   "farbe": {
+    "erde": [84, 82, 79], "erdeDunkel": [70, 68, 66], "feucht": [62, 62, 62], "moos": [72, 80, 54], "kies": [96, 94, 90],
+    "platte": [96, 94, 90], "fels": [80, 80, 80], "felsWarm": [90, 86, 80], "felsMoos": [66, 78, 54], "nacht": [10, 10, 12],
+    "mauer": [96, 94, 92], "tiefe": [16, 16, 18], "nebel": [30, 30, 33]
+   },
+   "farn": [],
+   "sporen": null
+  },
+  "ruine": {
+   "_text": "Alte Steinplattform mit etwas Moos ueber dem Abgrund (Vale Guardian: grauer bemooster Stein auf einer Felsinsel, Gorseval: gruengraue Gras- und Steinflaeche). Moos nur als Tupfen, nicht als gruene Flaeche.",
+   "referenz_px_je_einheit": 0.60606,
+   "gang_breite": 228,
+   "rand": "kante",
+   "aussen": "tiefe",
+   "kante_rauh": 0.5,
+   "tiefe": 90,
+   "dunkel": {"max": 0.86, "von": 0, "bis": 150},
+   "boden": {"fleck": 0.45, "feucht": 0.2, "moos": 0.35, "kies": 0, "hang": 0, "korn": 0.04, "verdeckung": 0.15},
+   "teile": {"pfuetzen": 0, "risse": 0.4, "korn": 0.7, "moos": 0.5, "kruemel": 0.4, "kiesel": 0},
+   "tupfen": [[50, 60, 36, 0.55], [74, 88, 50, 0.6], [116, 130, 78, 0.5], [20, 17, 14, 0.3], [196, 184, 160, 0.14]],
+   "platten": {"zelle": 120, "deckung": 1, "rand_frei": -200, "fuge": 2.2, "kontrast": 0.45, "kanten": 0.45, "moos": 0.4},
+   "farbe": {
+    "erde": [80, 82, 78], "erdeDunkel": [66, 68, 64], "feucht": [58, 62, 60], "moos": [70, 78, 58], "kies": [92, 94, 90],
+    "platte": [92, 94, 90], "fels": [80, 82, 82], "felsWarm": [88, 86, 80], "felsMoos": [66, 76, 58], "nacht": [10, 12, 14],
+    "tiefe": [18, 21, 24], "nebel": [42, 48, 50]
+   },
+   "farn": [],
+   "sporen": null
+  },
+  "wolken": {
+   "_text": "Steinplattform hoch ueber Wolken (Deimos: graue Steinplattform ueber weissem Nebel; Xera: blaugraue Steinscheibe ueber weissen Wolken). Wolken stark gedaempft, damit Schrift neben der Plattform lesbar bleibt.",
+   "referenz_px_je_einheit": 0.60606,
+   "gang_breite": 228,
+   "rand": "kante",
+   "aussen": "tiefe",
+   "kante_rauh": 0.08,
+   "tiefe": 150,
+   "dunkel": {"max": 0.55, "von": 0, "bis": 200},
+   "boden": {"fleck": 0.3, "feucht": 0, "moos": 0, "kies": 0, "hang": 0, "korn": 0.03, "verdeckung": 0.1},
+   "teile": {"pfuetzen": 0, "risse": 0.25, "korn": 0.6, "moos": 0, "kruemel": 0.3, "kiesel": 0},
+   "tupfen": [[50, 60, 36, 0.55], [74, 88, 50, 0.6], [116, 130, 78, 0.5], [20, 17, 14, 0.3], [196, 184, 160, 0.14]],
+   "platten": {"zelle": 120, "deckung": 1, "rand_frei": -200, "fuge": 2.2, "kontrast": 0.45, "kanten": 0.45, "moos": 0},
+   "farbe": {
+    "erde": [80, 84, 92], "erdeDunkel": [68, 72, 80], "feucht": [62, 66, 74], "moos": [72, 80, 54], "kies": [92, 96, 104],
+    "platte": [92, 96, 104], "fels": [82, 86, 94], "felsWarm": [90, 88, 86], "felsMoos": [66, 78, 54], "nacht": [12, 14, 20],
+    "tiefe": [28, 31, 38], "nebel": [62, 66, 76]
+   },
+   "farn": [],
+   "sporen": null
+  },
+  "dunkelstein": {
+   "_text": "Dunkle Steinplattform in dunklem Raum (Soulless Horror: dunkle Plattform im dunklen Raum; Eater of Souls: runde dunkle Steinarena). Auch der ruhige Stil fuer dunkle Arenen ohne Standbild (Statue of Darkness).",
+   "referenz_px_je_einheit": 0.60606,
+   "gang_breite": 228,
+   "rand": "kante",
+   "aussen": "tiefe",
+   "kante_rauh": 0.08,
+   "tiefe": 90,
+   "dunkel": {"max": 0.9, "von": 0, "bis": 150},
+   "boden": {"fleck": 0.3, "feucht": 0, "moos": 0, "kies": 0, "hang": 0, "korn": 0.03, "verdeckung": 0.1},
+   "teile": {"pfuetzen": 0, "risse": 0.25, "korn": 0.5, "moos": 0, "kruemel": 0.3, "kiesel": 0},
+   "tupfen": [[50, 60, 36, 0.55], [74, 88, 50, 0.6], [116, 130, 78, 0.5], [20, 17, 14, 0.3], [196, 184, 160, 0.14]],
+   "platten": {"zelle": 130, "deckung": 1, "rand_frei": -200, "fuge": 2, "kontrast": 0.45, "kanten": 0.5, "moos": 0},
+   "farbe": {
+    "erde": [58, 59, 66], "erdeDunkel": [48, 49, 56], "feucht": [44, 46, 54], "moos": [72, 80, 54], "kies": [68, 70, 78],
+    "platte": [66, 68, 76], "fels": [56, 58, 66], "felsWarm": [64, 62, 62], "felsMoos": [66, 78, 54], "nacht": [6, 6, 10],
+    "tiefe": [8, 8, 12], "nebel": [22, 22, 30]
+   },
+   "farn": [],
+   "sporen": null
+  },
+  "eisschlucht": {
+   "_text": "Vereiste Schlucht: Eis wie beim Stil eis, am Rand dunkle Felswaende statt Tiefe (River of Souls: Eisstrom zwischen dunklen Felswaenden).",
+   "referenz_px_je_einheit": 0.60606,
+   "gang_breite": 228,
+   "rand": "fels",
+   "aussen": "fels",
+   "kante_rauh": 0.8,
+   "dunkel": {"max": 0.86, "von": 30, "bis": 380},
+   "boden": {"fleck": 0.4, "feucht": 0.3, "moos": 0, "kies": 0.3, "hang": 20, "korn": 0.03, "verdeckung": 0.3},
+   "teile": {"pfuetzen": 0, "risse": 0.6, "korn": 0.4, "moos": 0, "kruemel": 0, "kiesel": 0.3},
+   "tupfen": [[50, 60, 36, 0.55], [74, 88, 50, 0.6], [116, 130, 78, 0.5], [20, 17, 14, 0.3], [196, 184, 160, 0.14]],
+   "platten": null,
+   "farbe": {
+    "erde": [78, 87, 98], "erdeDunkel": [69, 77, 88], "feucht": [63, 75, 88], "moos": [72, 80, 54], "kies": [83, 90, 99],
+    "platte": [80, 87, 95], "fels": [52, 58, 68], "felsWarm": [62, 64, 70], "felsMoos": [56, 64, 66], "nacht": [8, 10, 16]
+   },
+   "farn": [],
+   "sporen": null
+  },
+  "staub": {
+   "_text": "Staubiger Fels zwischen Felswaenden (Greer: orange-brauner Staub und Fels, Ura: EI-Karte heller Stein). Orange stark gedaempft, damit gelbe und rote Flaechen lesbar bleiben.",
+   "referenz_px_je_einheit": 0.60606,
+   "gang_breite": 228,
+   "rand": "fels",
+   "aussen": "fels",
+   "kante_rauh": 0.9,
+   "dunkel": {"max": 0.88, "von": 30, "bis": 380},
+   "boden": {"fleck": 0.5, "feucht": 0, "moos": 0, "kies": 0.5, "hang": 24, "korn": 0.05, "verdeckung": 0.3},
+   "teile": {"pfuetzen": 0, "risse": 0.6, "korn": 0.9, "moos": 0, "kruemel": 0.6, "kiesel": 0.6},
+   "tupfen": [[50, 60, 36, 0.55], [74, 88, 50, 0.6], [116, 130, 78, 0.5], [28, 20, 14, 0.3], [200, 180, 150, 0.12]],
+   "platten": null,
+   "farbe": {
+    "erde": [86, 80, 72], "erdeDunkel": [72, 66, 60], "feucht": [63, 60, 57], "moos": [72, 80, 54], "kies": [93, 88, 81],
+    "platte": [91, 86, 79], "fels": [71, 68, 65], "felsWarm": [81, 74, 67], "felsMoos": [80, 72, 62], "nacht": [10, 8, 8]
+   },
+   "farn": [],
+   "sporen": null
+  },
+  "plateau": {
+   "_text": "Felsplateau mit natuerlicher Kante ueber der Tiefe: heller, gedaempfter Fels in flachen Platten ohne Linienmuster, warmgrau und kaum gesaettigt, damit orange Flaechen sich abheben (Decima: Felsplateau, EI-Karte heller Fels, Greer im selben Gebirge, EI-Karte beige; Fixrunde 3 ersetzt den Sand-Belag mit Wellen).",
+   "referenz_px_je_einheit": 0.60606,
+   "gang_breite": 228,
+   "rand": "kante",
+   "aussen": "tiefe",
+   "kante_rauh": 0.7,
+   "tiefe": 120,
+   "dunkel": {"max": 0.86, "von": 0, "bis": 150},
+   "boden": {"fleck": 0.6, "feucht": 0, "moos": 0, "kies": 0, "hang": 0, "korn": 0.05, "verdeckung": 0.15},
+   "teile": {"pfuetzen": 0, "risse": 0.35, "korn": 0.9, "moos": 0, "kruemel": 0.5, "kiesel": 0},
+   "tupfen": [[120, 108, 92, 0.3], [130, 118, 100, 0.3], [92, 82, 70, 0.3], [44, 36, 30, 0.3], [170, 158, 136, 0.1]],
+   "platten": {"zelle": 170, "deckung": 1, "rand_frei": -200, "fuge": 1.8, "kontrast": 0.5, "kanten": 0.4, "moos": 0},
+   "farbe": {
+    "erde": [116, 104, 88], "erdeDunkel": [98, 88, 76], "feucht": [63, 60, 57], "moos": [72, 80, 54], "kies": [118, 108, 94],
+    "platte": [124, 112, 96], "fels": [71, 68, 65], "felsWarm": [81, 74, 67], "felsMoos": [80, 72, 62], "nacht": [10, 8, 8],
+    "tiefe": [20, 17, 16], "nebel": [46, 40, 36]
+   },
+   "farn": [],
+   "sporen": null
+  },
+  "lager": {
+   "_text": "Lager hinter einer Holzpalisade: heller Sandboden mit etwas Gras, Palisade als Mauerkrone (Bandit Trio: Holzpalisaden, Boden aus hellem Sand und Gras). Sand gedaempft.",
+   "referenz_px_je_einheit": 0.60606,
+   "gang_breite": 228,
+   "rand": "mauer",
+   "aussen": "tiefe",
+   "kante_rauh": 0.15,
+   "tiefe": 10,
+   "mauer": {"breite": 30, "hoehe": 40},
+   "dunkel": {"max": 0.75, "von": 30, "bis": 300},
+   "boden": {"fleck": 0.5, "feucht": 0, "moos": 0.3, "kies": 0, "hang": 0, "korn": 0.05, "verdeckung": 0.25},
+   "teile": {"pfuetzen": 0, "risse": 0, "korn": 0.9, "moos": 0.4, "kruemel": 0.6, "kiesel": 0.4},
+   "tupfen": [[50, 60, 36, 0.55], [74, 88, 50, 0.6], [116, 130, 78, 0.5], [20, 17, 14, 0.3], [196, 184, 160, 0.14]],
+   "platten": null,
+   "farbe": {
+    "erde": [88, 83, 74], "erdeDunkel": [74, 70, 62], "feucht": [65, 62, 58], "moos": [70, 76, 57], "kies": [92, 88, 82],
+    "platte": [90, 86, 78], "fels": [78, 76, 72], "felsWarm": [86, 81, 74], "felsMoos": [68, 76, 58], "nacht": [10, 9, 8],
+    "mauer": [86, 70, 52], "tiefe": [22, 20, 16], "nebel": [40, 38, 30]
+   },
+   "farn": [],
+   "sporen": null
+  },
+  "wiese": {
+   "_text": "Erdweg durch eine Wiese: der Weg ist der Boden, daneben gedaempftes Gras (Escort: draussen, gruene Landschaft mit hellem Weg, EI-Karte). Gras dunkel und grau, damit gruene Flaechen lesbar bleiben.",
+   "referenz_px_je_einheit": 0.60606,
+   "gang_breite": 228,
+   "rand": "kante",
+   "aussen": "tiefe",
+   "kante_rauh": 0.6,
+   "tiefe": 4,
+   "dunkel": {"max": 0.45, "von": 20, "bis": 300},
+   "boden": {"fleck": 0.5, "feucht": 0, "moos": 0.2, "kies": 0, "hang": 0, "korn": 0.05, "verdeckung": 0.05},
+   "teile": {"pfuetzen": 0, "risse": 0, "korn": 0.9, "moos": 0.3, "kruemel": 0.6, "kiesel": 0.3},
+   "tupfen": [[50, 60, 36, 0.55], [74, 88, 50, 0.6], [116, 130, 78, 0.5], [20, 17, 14, 0.3], [196, 184, 160, 0.14]],
+   "platten": null,
+   "farbe": {
+    "erde": [92, 84, 70], "erdeDunkel": [78, 72, 60], "feucht": [66, 64, 56], "moos": [70, 76, 58], "kies": [98, 92, 80],
+    "platte": [96, 90, 78], "fels": [78, 76, 70], "felsWarm": [88, 80, 68], "felsMoos": [64, 72, 56], "nacht": [10, 12, 10],
+    "tiefe": [34, 40, 32], "nebel": [52, 58, 46]
+   },
+   "farn": [],
+   "sporen": null
+  }
+ }
+}

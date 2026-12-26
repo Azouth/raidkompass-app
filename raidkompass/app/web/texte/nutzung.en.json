@@ -1,0 +1,175 @@
+{
+ "_quelle": {
+  "version": 4,
+  "pruefsumme": "932d5153dbd0",
+  "stand": {
+   "titel": "df6700c4be0c",
+   "stand": "c99d4692c331",
+   "abschnitte[0].titel": "8aee8d5cc241",
+   "abschnitte[0].absaetze[0]": "ca9a2ddacb6d",
+   "abschnitte[1].titel": "1160dd7f8fc2",
+   "abschnitte[1].absaetze[0]": "611a02d86911",
+   "abschnitte[1].absaetze[1]": "da7749c8d575",
+   "abschnitte[1].absaetze[2]": "2b10760c8ff8",
+   "abschnitte[1].absaetze[3]": "80c3862febd6",
+   "abschnitte[1].absaetze[4]": "7c3a40ba7b4e",
+   "abschnitte[2].titel": "4c6abeb07695",
+   "abschnitte[2].absaetze[0]": "5743da4455f8",
+   "abschnitte[2].punkte[0]": "3071e0dccc76",
+   "abschnitte[2].punkte[1]": "f00d706e2015",
+   "abschnitte[2].punkte[2]": "a7fa7570cf22",
+   "abschnitte[2].punkte[3]": "616bec499a6e",
+   "abschnitte[2].punkte[4]": "f52f7d64c68f",
+   "abschnitte[2].punkte[5]": "606ac241051a",
+   "abschnitte[2].punkte[6]": "fac34522fe97",
+   "abschnitte[2].punkte[7]": "c7746284d223",
+   "abschnitte[2].punkte[8]": "107d3ff39705",
+   "abschnitte[2].punkte[9]": "e0c1c82bc056",
+   "abschnitte[3].titel": "31a4ed0b4c77",
+   "abschnitte[3].absaetze[0]": "c17936713b12",
+   "abschnitte[3].absaetze[1]": "78a98ebb650a",
+   "abschnitte[3].absaetze[2]": "9f5eefd3cd3d",
+   "abschnitte[3].absaetze[3]": "6e164fc04615",
+   "abschnitte[3].absaetze[4]": "77026c11d4d0",
+   "abschnitte[3].absaetze[5]": "3d3078ba1a07",
+   "abschnitte[3].absaetze[6]": "190189099f1d",
+   "abschnitte[3].absaetze[7]": "20e86ea30418",
+   "abschnitte[4].titel": "99382ed4659c",
+   "abschnitte[4].absaetze[0]": "dc9ed3f86850",
+   "abschnitte[4].absaetze[1]": "944a3c632667",
+   "abschnitte[4].absaetze[2]": "be601827e586",
+   "abschnitte[4].absaetze[3]": "6b4bae8e9199",
+   "abschnitte[4].absaetze[4]": "d8411a094c25",
+   "abschnitte[4].absaetze[5]": "d2064d9921ba",
+   "abschnitte[4].absaetze[6]": "9b819e8997c6",
+   "abschnitte[5].titel": "7aa8c6d8c847",
+   "abschnitte[5].absaetze[0]": "06dce5abf9a8",
+   "abschnitte[6].titel": "7b72c0fb1a4b",
+   "abschnitte[6].absaetze[0]": "7227a3acc057",
+   "abschnitte[6].absaetze[1]": "04ce9012aac7",
+   "abschnitte[6].absaetze[2]": "72701d0bba96",
+   "abschnitte[6].absaetze[3]": "8a64d5de4d26",
+   "abschnitte[7].titel": "2e2c9e3c5af0",
+   "abschnitte[7].absaetze[0]": "85b987256059",
+   "abschnitte[7].absaetze[1]": "7946ceb0e3ec",
+   "abschnitte[7].absaetze[2]": "60f91c45844f",
+   "abschnitte[7].absaetze[3]": "e3641e7b2087",
+   "abschnitte[7].absaetze[4]": "af6b1e8c3288",
+   "abschnitte[8].titel": "e5603df8085a",
+   "abschnitte[8].absaetze[0]": "fe497b5516b9",
+   "abschnitte[8].absaetze[1]": "a91298ba125e",
+   "abschnitte[8].absaetze[2]": "586993879fb6",
+   "abschnitte[8].absaetze[3]": "8ae6ad73129b",
+   "abschnitte[9].titel": "5c9fd078faba",
+   "abschnitte[9].absaetze[0]": "715131a0c690",
+   "abschnitte[9].absaetze[1]": "f75ee8eca3d2",
+   "abschnitte[9].absaetze[2]": "1fa427b989ad"
+  }
+ },
+ "hinweis": "Nutzungsbedingungen der App und der Server-Seite /nutzung. Inhaltliche Aenderungen brauchen eine neue Fassung und eine neue Zustimmung (betrieb.json gilden.bedingungen_mindestens).",
+ "titel": "Terms of use",
+ "stand": "Last updated: {stand}",
+ "abschnitte": [
+  {
+   "titel": "What this is about",
+   "absaetze": [
+    "Raidkompass is an unofficial, free fan project for Guild Wars 2, not affiliated with ArenaNet or NCSOFT. You may use it if you are 18 or older. By signing in with Discord, you enter into a free contract under these terms. Your contracting party is the operator of Raidkompass. The operator's name and address are in the legal notice."
+   ]
+  },
+  {
+   "titel": "On your own or with a guild",
+   "absaetze": [
+    "Without a guild, you can use everything that only concerns you. Squad features are only available with a guild.",
+    "The operator can close new registrations without a guild at any time. Existing accounts remain.",
+    "Anyone on a guild's Discord server can request the guild. The owner or an admin of the server must agree. In doing so, they accept the guild agreement on behalf of the guild. The operator then reviews the guild and can also turn it down.",
+    "The guild decides who belongs to it. It also appoints raid leads and guild managers (the guild leadership).",
+    "If you leave the guild or the guild ends, your access to its features ends. Your account remains."
+   ]
+  },
+  {
+   "titel": "Rules for guild managers and raid leads",
+   "absaetze": [
+    "In the app, guild managers and raid leads accept the rules for their role. Guild managers accept the guild agreement; their obligations are in Part C. The following applies:"
+   ],
+   "punkte": [
+    "If the agreement changes, guild manager features are only available again once you have accepted it. If the guild does not accept a new version within 30 days, the guild features pause until it does.",
+    "Guild managers comply with the guild's obligations under the agreement. They make sure that raid leads do too.",
+    "Guild managers only approve people who belong to the guild.",
+    "If a guild manager gives up the task, their role ends. This also applies if they leave the guild. A Discord admin or the operator appoints a new one.",
+    "Questions to the raid leads are confidential. Use them only to help. Do not pass anything on, not even screenshots.",
+    "The people asking see that you have read their question.",
+    "Guild managers and raid leads must live in the EU, Norway, Iceland, Liechtenstein or Switzerland. Raid leads confirm this themselves in the app. If you move away, give up the role in the app.",
+    "Use data from Raidkompass only for the guild. Do not ask about anything unrelated to the game.",
+    "Guild managers review reported notes, drawings and questions objectively. They do not try to find out who reported them.",
+    "If you pause a permission or remove a note or drawing, give a factual reason. The person reads it in their notifications."
+   ]
+  },
+  {
+   "titel": "What you share",
+   "absaetze": [
+    "You are responsible for everything you write or draw in Raidkompass. That includes notes, drawings, questions, replies, messages and raid events.",
+    "Do not write or draw other players' names in notes and drawings to the squad. Do not write or draw anything offensive or illegal.",
+    "Even if it is not a crime: no hate speech against people because of their origin, skin color, religion, gender, disability or sexual orientation. No glorification of National Socialism or of violence. No symbols of banned organizations. This rule does not ban other political opinions.",
+    "You report a note in the app with “Report note”, and drawings with “Report” below the scene. You can always report by email to {email}, even without an account. Say where the content is and why it breaks a rule or the law.",
+    "The guild leadership and the operator review the report. They remove the note or drawing or leave it up. Whoever reported it sees the result and the reasons.",
+    "Whoever wrote the note, drawing or message is told the reasons: which rule, what was removed, how long any block on sending lasts and how they can object. They are also told whether the guild leadership or the operator decided. They are never told who reported it.",
+    "You report questions to the raid leads and replies to them with “Report” on the message. The same applies as for notes. The operator only sees the reported message.",
+    "If something of yours was removed and you think that was wrong, write to {email}. A person reviews it again and replies to you. If the decision was wrong, we reverse it. If the raid night is still running, you may then send the note or drawing again. You still have your notes and drawings on your PC. On request, we send you back the text of a question or reply, up to 30 days after the decision. The same applies if you reported something and it was left up. You can also go to court."
+   ]
+  },
+  {
+   "titel": "Bans and pauses",
+   "absaetze": [
+    "If you break these rules seriously or repeatedly, the operator can ban your account. This also applies if you attack the technology or get around a ban.",
+    "Before that, the operator tells you in the app the reason and the planned duration. You then have 7 days to reply. After that, the operator decides again and gives reasons.",
+    "The operator only bans you right away in three cases: an attack on technology or accounts, criminal content, or if the law requires it. You can then reply afterwards, and the operator decides again.",
+    "The guild leadership can ban someone from using Raidkompass with its guild, for at most one year.",
+    "The guild leadership and the operator can pause individual permissions, such as “Send notes and drawings”. This requires a reason. The pause lasts until a date or until it is lifted.",
+    "You see the pause and the reason in your notifications (bell at the top right).",
+    "A person always decides this, never a program. If you think it is a mistake, write to us."
+   ]
+  },
+  {
+   "titel": "Play fair",
+   "absaetze": [
+    "Numbers with other players' names are only for you and your squad. Do not share them publicly, and do not use them to shame anyone."
+   ]
+  },
+  {
+   "titel": "Ending your use",
+   "absaetze": [
+    "You can stop at any time, without a reason. Delete your account under “My account”, and the contract ends. If you are banned, an email to {email} is enough.",
+    "If you do not connect for 12 months, the server deletes your account. This also ends the contract. You can sign in again at any time.",
+    "If there is an objective reason, the operator can end the contract with 30 days' notice. The operator tells you the reason. For violations, the rules under “Bans and pauses” apply.",
+    "The operator can shut Raidkompass down. The operator announces this in the app at least 30 days in advance. Until then, you can download your data. It can only be shorter if a law, an authority, ArenaNet or Discord requires it or your data is at risk."
+   ]
+  },
+  {
+   "titel": "No guarantee",
+   "absaetze": [
+    "Analyses and tips can be wrong. The server can also go down sometimes.",
+    "The operator may change or remove features if there is a good reason. These are security, laws, bugs, too much effort, or changes to Guild Wars 2, Discord or arcdps. The app tells you in advance about anything important to you.",
+    "Some updates are mandatory. Without them, the app stops working.",
+    "arcdps, Healing Stats and Boon Table come from other developers, not from ArenaNet and not from the operator. Their own rules apply to them. The operator cannot promise that ArenaNet will keep tolerating such programs.",
+    "The operator is liable for intent and gross negligence. For slight negligence, the operator is only liable if they breach an essential obligation. That is an obligation you may rely on in order to use Raidkompass. In that case, the operator is only liable for the typical, foreseeable damage. Liability for injury to life, body or health, for intent and gross negligence, and under the German Product Liability Act remains unaffected. Claims under data protection law and claims for anything fraudulently concealed also remain unaffected. All of this also applies to the Raidkompass team, that is, the people who help the operator."
+   ]
+  },
+  {
+   "titel": "Changes and contact",
+   "absaetze": [
+    "If the content of these terms changes, the app shows you the changes at the next start. Once you click “Accept”, they apply to you. Until then, the old ones continue to apply, and you can only use what concerns you alone, without guild features. The app does not separately show mere corrections of spelling or typing errors that add no new rule.",
+    "If you do not want that, you can delete your account under “My account”.",
+    "German law applies. If mandatory law in the country you live in protects you better, you keep that protection. The German version of these terms is the binding one. If the English version is more favorable to you, you can rely on it.",
+    "Please send questions to {email}. The legal notice says who runs the app."
+   ]
+  },
+  {
+   "titel": "Trademarks and rights",
+   "absaetze": [
+    "You may install and use the app on your PCs free of charge. If the operator publishes the source code under a free license, that license applies to it. Programs and data from others have their own licenses; you find them in the settings under “Licenses”.",
+    "Your texts and drawings remain yours. You only allow Raidkompass to store them and to show them to the people you send them to. If a member copies your plan, they may keep it for their raids.",
+    "{arenanet}"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,126 @@
+{
+  "mitglieder": [
+    {
+      "id": 2,
+      "name": "Anna",
+      "status": "frei",
+      "rolle": "anfaenger",
+      "konto_status": "aktiv",
+      "ohne_gilde": false,
+      "gilden": [
+        {
+          "gilde_id": 1,
+          "status": "frei",
+          "rolle": "mitglied"
+        }
+      ],
+      "version": null,
+      "online": false,
+      "einrichtung": null,
+      "aktiv": false,
+      "online_seit": null,
+      "erstellt": "2026-12-11T20:00:00Z",
+      "zuletzt_online": null,
+      "zuletzt_aktiv": null,
+      "letzter_kampf": null,
+      "letzter_fehler": null,
+      "tickets_offen": 0,
+      "hilfe": null,
+      "stand": 15
+    },
+    {
+      "id": 1,
+      "name": "Betreiber",
+      "status": "frei",
+      "rolle": "admin",
+      "konto_status": "aktiv",
+      "ohne_gilde": false,
+      "gilden": [
+        {
+          "gilde_id": 1,
+          "status": "frei",
+          "rolle": "verwalter"
+        }
+      ],
+      "version": null,
+      "online": false,
+      "einrichtung": null,
+      "aktiv": false,
+      "online_seit": null,
+      "erstellt": "2026-12-11T20:00:00Z",
+      "zuletzt_online": null,
+      "zuletzt_aktiv": null,
+      "letzter_kampf": null,
+      "letzter_fehler": null,
+      "tickets_offen": 0,
+      "hilfe": null,
+      "stand": 15
+    },
+    {
+      "id": 3,
+      "name": "Lars",
+      "status": "frei",
+      "rolle": "raidlead",
+      "konto_status": "aktiv",
+      "ohne_gilde": false,
+      "gilden": [
+        {
+          "gilde_id": 1,
+          "status": "frei",
+          "rolle": "raidlead"
+        }
+      ],
+      "version": null,
+      "online": false,
+      "einrichtung": null,
+      "aktiv": false,
+      "online_seit": null,
+      "erstellt": "2026-12-11T20:00:00Z",
+      "zuletzt_online": null,
+      "zuletzt_aktiv": null,
+      "letzter_kampf": null,
+      "letzter_fehler": null,
+      "tickets_offen": 0,
+      "hilfe": null,
+      "stand": 15
+    },
+    {
+      "id": 4,
+      "name": "Neu",
+      "status": "wartet",
+      "rolle": "anfaenger",
+      "konto_status": "aktiv",
+      "ohne_gilde": false,
+      "gilden": [
+        {
+          "gilde_id": 1,
+          "status": "wartet",
+          "rolle": "mitglied"
+        }
+      ],
+      "version": null,
+      "online": false,
+      "einrichtung": null,
+      "aktiv": null,
+      "online_seit": null,
+      "erstellt": "2026-12-11T20:00:00Z",
+      "zuletzt_online": null,
+      "zuletzt_aktiv": null,
+      "letzter_kampf": null,
+      "letzter_fehler": null,
+      "tickets_offen": 0,
+      "hilfe": null,
+      "stand": 15
+    }
+  ],
+  "stand": 15,
+  "gilden": [
+    {
+      "id": 1,
+      "name": "Beispielgilde",
+      "status": "aktiv",
+      "ohne_bot": true
+    }
+  ],
+  "ohne_bot_tage": 7
+}

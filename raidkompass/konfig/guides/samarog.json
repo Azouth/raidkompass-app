@@ -1,0 +1,5686 @@
+{
+ "stand": 14,
+ "slug": "samarog",
+ "trigger_ids": [
+  17188
+ ],
+ "nr": 3,
+ "sicherheit": "entwurf",
+ "pruefung": {
+  "mess": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "sicht": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "fakten": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  }
+ },
+ "einleitung": "Du hältst Samarog in der Mitte und brichst seine Breakbars.",
+ "spielbuild": {
+  "build": 210545,
+  "datum": "2026-11-19",
+  "quelle": "L1",
+  "hinweis": "Positionen aus 10 eigenen Logs der Spielstände 203989 bis 210545, CM aus einem Top-Log (205780)."
+ },
+ "quellen": {
+  "Q1": {
+   "titel": "Hardstuck: Samarog",
+   "url": "https://hardstuck.gg/gw2/guides/w4-bastion-of-the-penitent/samarog/",
+   "abruf": "2026-12-13"
+  },
+  "Q2": {
+   "titel": "GuildJen: Bastion of the Penitent (Wing 4) Raid Guide",
+   "url": "https://guildjen.com/bastion-of-the-penitent-wing-4-raid-guide/",
+   "datum": "2025-08-24",
+   "abruf": "2026-12-13"
+  },
+  "Q3": {
+   "titel": "Snow Crows: Samarog",
+   "url": "https://snowcrows.com/guides/raids/bastion-penitent/samarog",
+   "datum": "2023-06-14",
+   "abruf": "2026-12-13"
+  },
+  "Q4": {
+   "titel": "Elite Insights: Samarog.cs (Speere, grüne Kreise)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidWings/W4/Bosses/Samarog.cs",
+   "abruf": "2026-12-12"
+  },
+  "Q5": {
+   "titel": "Guild Wars 2 Wiki: Samarog",
+   "url": "https://wiki.guildwars2.com/wiki/Samarog",
+   "abruf": "2026-12-12"
+  },
+  "Q6": {
+   "titel": "Elite Insights: Kartenbild Samarog (Arena, Nische)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/ParserHelpers/Images/LogImages.cs",
+   "abruf": "2026-12-17"
+  },
+  "L1": {
+   "titel": "Messung Samarog Normal: 10 eigene Logs (Median)",
+   "log": "guide-messung/samarog.json",
+   "modus": "normal",
+   "abruf": "2026-12-17"
+  },
+  "L2": {
+   "titel": "Top-Log CM (3:24), nach Top-Gruppen gemessen",
+   "log": "dps.report (Log ohne Link)",
+   "modus": "cm",
+   "datum": "2026-08-25",
+   "abruf": "2026-12-13"
+  },
+  "L3": {
+   "titel": "Messung Szenen: 11 Logs und 1 Replay",
+   "log": "guide-messung/samarog-szenen.json",
+   "modus": "normal",
+   "abruf": "2026-12-20"
+  },
+  "L4": {
+   "titel": "Messung Szenen CM: Top-Log und Replay eQjQ (Speer-Rückruf)",
+   "log": "guide-messung/samarog-szenen.json",
+   "modus": "cm",
+   "datum": "2026-08-25",
+   "abruf": "2026-12-21"
+  }
+ },
+ "begriffe": [
+  {
+   "wort": "Breakbar",
+   "erklaerung": "Balken unter Samarogs Leben. Betäuben, Wegstoßen und Ähnliches leeren ihn."
+  },
+  {
+   "wort": "Brutalize",
+   "erklaerung": "Samarog springt auf jemanden und hält ihn fest, bis die Breakbar bricht. Bricht sie nicht schnell, stirbt der Spieler. Nehmt Betäuben und Wegstoßen; neue Zustände wirken währenddessen nicht."
+  },
+  {
+   "wort": "Nische",
+   "erklaerung": "Die Ausbuchtung links in der Arena. Dorthin stürmt Samarog bei 66 und 33 %."
+  },
+  {
+   "wort": "Guldhem",
+   "erklaerung": "Der Riese unter den beiden Gefangenen. Er wird bei der Gruppe getötet."
+  },
+  {
+   "wort": "Rigom",
+   "erklaerung": "Der Mensch unter den beiden Gefangenen. Er wird in die Nische zu Samarog gestoßen."
+  },
+  {
+   "wort": "Stability",
+   "erklaerung": "Ein Boon (im deutschen Spiel: Stabilität), der vor Wegstoßen, Umwerfen und Betäuben schützt."
+  },
+  {
+   "wort": "Boon",
+   "erklaerung": "Eine Verstärkung, die Spieler sich gegenseitig geben, zum Beispiel Stability."
+  },
+  {
+   "wort": "Speer",
+   "erklaerung": "Ein Speer schlägt in einem Kreis ein und steckt dann im Boden. Er pulst Schaden um sich, halt Abstand."
+  },
+  {
+   "wort": "Welle",
+   "erklaerung": "Ein Ring, der von Samarog nach außen läuft, wenn er die Speere in den Boden rammt. Spring darüber."
+  },
+  {
+   "wort": "Schwung",
+   "erklaerung": "Ein Fächer vor Samarog, der hin und zurück schwingt. Wer davor steht, fliegt weg, oft in die Speerwand."
+  },
+  {
+   "wort": "Schlag",
+   "erklaerung": "Ein breiter Fächer vor Samarog, wenn er nach vorn schlägt. Er trifft hart; steh seitlich oder hinter ihm."
+  },
+  {
+   "wort": "Gruppe bei Samarog",
+   "erklaerung": "Alle ohne Sonderaufgabe, dicht beisammen hinter Samarog."
+  },
+  {
+   "wort": "Großer Kreis",
+   "erklaerung": "Ein großer Kreis um einen Spieler (im Spiel orange). Er füllt sich in 6 Sekunden und explodiert dann. Ohne den Partner (kleiner Kreis) in der Mitte kostet das rund 80 % Leben."
+  },
+  {
+   "wort": "kleiner Kreis",
+   "erklaerung": "Ein kleiner Kreis um einen zweiten Spieler (im Spiel grün). Sein Träger läuft als Partner in die Mitte des großen Kreises."
+  }
+ ],
+ "arena": {
+  "gelaende": {"art": "prozedural", "stil": "saal", "umgebung": "halle"},
+  "rechteck": [
+   -6700,
+   1300,
+   -2100,
+   5000
+  ],
+  "drehung": 0,
+  "r": 2050,
+  "r_quelle": "Q6",
+  "legende": "Norden ist oben, ihr kommt rechts durch die Tür. Der Rand der Arena ist aus Speeren. Links liegt die Nische, dorthin stürmt Samarog.",
+  "formen": [
+   {
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": -4905,
+      "y": 4851
+     },
+     {
+      "x": -2731,
+      "y": 4769
+     },
+     {
+      "x": -2854,
+      "y": 1521
+     },
+     {
+      "x": -5028,
+      "y": 1615
+     }
+    ],
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "dornen",
+    "quelle": "Q6",
+    "rand_breite": 200
+   },
+   {
+    "art": "vieleck",
+    "punkte": [
+     {
+      "x": -4990,
+      "y": 2400
+     },
+     {
+      "x": -5960,
+      "y": 2450
+     },
+     {
+      "x": -6300,
+      "y": 2590
+     },
+     {
+      "x": -6440,
+      "y": 2730
+     },
+     {
+      "x": -6510,
+      "y": 2910
+     },
+     {
+      "x": -6520,
+      "y": 3150
+     },
+     {
+      "x": -6460,
+      "y": 3380
+     },
+     {
+      "x": -6260,
+      "y": 3590
+     },
+     {
+      "x": -5980,
+      "y": 3690
+     },
+     {
+      "x": -4950,
+      "y": 3650
+     }
+    ],
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "kante",
+    "anschluss": true,
+    "quelle": "Q6",
+    "titel": "Nische",
+    "legende": "Nische"
+   }
+  ],
+  "orte": {
+   "mitte": {
+    "x": -3880,
+    "y": 3190,
+    "quelle": "Q6"
+   },
+   "boss_a": {
+    "x": -3780,
+    "y": 3013,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 66 %/boss/Samarog"
+   },
+   "gruppe_a": {
+    "x": -3640,
+    "y": 3002,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 66 %/gruppe"
+   },
+   "tank_a": {
+    "x": -3950,
+    "y": 3060,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 66 %/rollen/tank"
+   },
+   "boss_b": {
+    "x": -5435,
+    "y": 3033,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Pause nach 66 %/boss/Samarog"
+   },
+   "gruppe_b": {
+    "x": -4862,
+    "y": 3066,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Pause nach 66 %/gruppe"
+   },
+   "tank_b": {
+    "x": -4650,
+    "y": 3090,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Pause nach 66 %/rollen/tank"
+   },
+   "boss_c": {
+    "x": -3950,
+    "y": 3028,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 66 bis 33 %/boss/Samarog"
+   },
+   "gruppe_c": {
+    "x": -3790,
+    "y": 3054,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 66 bis 33 %/gruppe"
+   },
+   "tank_c": {
+    "x": -4060,
+    "y": 3005,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 66 bis 33 %/rollen/tank"
+   },
+   "boss_d": {
+    "x": -5435,
+    "y": 3024,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Pause nach 33 %/boss/Samarog"
+   },
+   "gruppe_d": {
+    "x": -4804,
+    "y": 3065,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Pause nach 33 %/gruppe"
+   },
+   "tank_d": {
+    "x": -4720,
+    "y": 3180,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Pause nach 33 %/rollen/tank"
+   },
+   "boss_e": {
+    "x": -3874,
+    "y": 2875,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 33 bis 0 %/boss/Samarog"
+   },
+   "gruppe_e": {
+    "x": -3770,
+    "y": 2958,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 33 bis 0 %/gruppe"
+   },
+   "tank_e": {
+    "x": -4010,
+    "y": 2900,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 33 bis 0 %/rollen/tank"
+   },
+   "boss_a_cm": {
+    "x": -4198,
+    "y": 2974,
+    "quelle": "L2",
+    "messung": "cm/top/phasen/Leben 100 bis 66 %/boss/Samarog"
+   },
+   "gruppe_a_cm": {
+    "x": -4110,
+    "y": 2960,
+    "quelle": "L2",
+    "messung": "cm/top/phasen/Leben 100 bis 66 %/gruppe"
+   },
+   "boss_b_cm": {
+    "x": -5374,
+    "y": 3052,
+    "quelle": "L2",
+    "messung": "cm/top/phasen/Pause nach 66 %/boss/Samarog"
+   },
+   "gruppe_b_cm": {
+    "x": -5009,
+    "y": 2799,
+    "quelle": "L2",
+    "messung": "cm/top/phasen/Pause nach 66 %/gruppe"
+   },
+   "boss_c_cm": {
+    "x": -4963,
+    "y": 3087,
+    "quelle": "L2",
+    "messung": "cm/top/phasen/Leben 66 bis 33 %/boss/Samarog"
+   },
+   "gruppe_c_cm": {
+    "x": -4763,
+    "y": 3137,
+    "quelle": "L2",
+    "messung": "cm/top/phasen/Leben 66 bis 33 %/gruppe"
+   },
+   "boss_d_cm": {
+    "x": -5435,
+    "y": 3034,
+    "quelle": "L2",
+    "messung": "cm/top/phasen/Pause nach 33 %/boss/Samarog"
+   },
+   "gruppe_d_cm": {
+    "x": -4915,
+    "y": 2826,
+    "quelle": "L2",
+    "messung": "cm/top/phasen/Pause nach 33 %/gruppe"
+   },
+   "boss_e_cm": {
+    "x": -4385,
+    "y": 3142,
+    "quelle": "L2",
+    "messung": "cm/top/phasen/Leben 33 bis 0 %/boss/Samarog"
+   },
+   "gruppe_e_cm": {
+    "x": -4330,
+    "y": 3150,
+    "quelle": "L2",
+    "messung": "cm/top/phasen/Leben 33 bis 0 %/gruppe"
+   },
+   "tank_a_cm": {
+    "x": -4330,
+    "y": 2974,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "tank_b_cm": {
+    "x": -4900,
+    "y": 2950,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "tank_c_cm": {
+    "x": -5090,
+    "y": 3087,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "tank_d_cm": {
+    "x": -4800,
+    "y": 2950,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "tank_e_cm": {
+    "x": -4510,
+    "y": 3142,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "rigom": {
+    "x": -5300,
+    "y": 3300,
+    "quelle": "geschaetzt"
+   },
+   "guldhem": {
+    "x": -4550,
+    "y": 3300,
+    "quelle": "geschaetzt"
+   },
+   "schieber": {
+    "x": -4700,
+    "y": 3650,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "gruen_weg": {
+    "x": -3420,
+    "y": 2600,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "speer_1": {
+    "x": -3350,
+    "y": 3600,
+    "quelle": "geschaetzt"
+   },
+   "speer_2": {
+    "x": -4500,
+    "y": 2150,
+    "quelle": "geschaetzt"
+   },
+   "tuer": {
+    "x": -2790,
+    "y": 3090,
+    "quelle": "L1",
+    "messung": "normal/eigen/start"
+   },
+   "fuehren_boss": {
+    "x": -3633,
+    "y": 2968,
+    "quelle": "L3",
+    "messung": "fuehren/orte/boss"
+   },
+   "fuehren_tank_1": {
+    "x": -3507,
+    "y": 2995,
+    "quelle": "L3",
+    "messung": "fuehren/orte/tank_1"
+   },
+   "fuehren_tank_2": {
+    "x": -3732,
+    "y": 2862,
+    "quelle": "L3",
+    "messung": "fuehren/orte/tank_2"
+   },
+   "fuehren_gruppe_1": {
+    "x": -3355,
+    "y": 3210,
+    "quelle": "L3",
+    "messung": "fuehren/orte/gruppe_1"
+   },
+   "fuehren_gruppe_2": {
+    "x": -3487,
+    "y": 3268,
+    "quelle": "L3",
+    "messung": "fuehren/orte/gruppe_2"
+   },
+   "breakbar_boss_1": {
+    "x": -3661,
+    "y": 2832,
+    "quelle": "L3",
+    "messung": "breakbar/orte/boss_1"
+   },
+   "breakbar_boss_2": {
+    "x": -3807,
+    "y": 2733,
+    "quelle": "L3",
+    "messung": "breakbar/orte/boss_2"
+   },
+   "breakbar_opfer": {
+    "x": -3804,
+    "y": 2657,
+    "quelle": "L3",
+    "messung": "breakbar/orte/opfer"
+   },
+   "breakbar_gruppe_1": {
+    "x": -3530,
+    "y": 3000,
+    "quelle": "L3",
+    "messung": "breakbar/orte/gruppe_1"
+   },
+   "breakbar_gruppe_2": {
+    "x": -3564,
+    "y": 2888,
+    "quelle": "L3",
+    "messung": "breakbar/orte/gruppe_2"
+   },
+   "breakbar_gruppe_3": {
+    "x": -3660,
+    "y": 2885,
+    "quelle": "L3",
+    "messung": "breakbar/orte/gruppe_3"
+   },
+   "kreise_boss_1": {
+    "x": -3550,
+    "y": 3284,
+    "quelle": "L3",
+    "messung": "kreise/orte/boss_1"
+   },
+   "kreise_boss_2": {
+    "x": -3458,
+    "y": 3260,
+    "quelle": "L3",
+    "messung": "kreise/orte/boss_2"
+   },
+   "kreise_gross_1": {
+    "x": -3712,
+    "y": 3305,
+    "quelle": "L3",
+    "messung": "kreise/orte/gross_1"
+   },
+   "kreise_gross_2": {
+    "x": -3452,
+    "y": 3392,
+    "quelle": "L3",
+    "messung": "kreise/orte/gross_2"
+   },
+   "kreise_gross_3": {
+    "x": -3284,
+    "y": 3604,
+    "quelle": "L3",
+    "messung": "kreise/orte/gross_3"
+   },
+   "kreise_gross_4": {
+    "x": -3353,
+    "y": 3641,
+    "quelle": "L3",
+    "messung": "kreise/orte/gross_4"
+   },
+   "kreise_klein_1": {
+    "x": -3748,
+    "y": 3369,
+    "quelle": "L3",
+    "messung": "kreise/orte/klein_1"
+   },
+   "kreise_klein_2": {
+    "x": -3659,
+    "y": 3431,
+    "quelle": "L3",
+    "messung": "kreise/orte/klein_2"
+   },
+   "kreise_klein_3": {
+    "x": -3539,
+    "y": 3504,
+    "quelle": "L3",
+    "messung": "kreise/orte/klein_3"
+   },
+   "kreise_klein_4": {
+    "x": -3413,
+    "y": 3609,
+    "quelle": "L3",
+    "messung": "kreise/orte/klein_4"
+   },
+   "kreise_klein_5": {
+    "x": -3327,
+    "y": 3634,
+    "quelle": "L3",
+    "messung": "kreise/orte/klein_5"
+   },
+   "kreise_gruppe_1": {
+    "x": -3742,
+    "y": 3189,
+    "quelle": "L3",
+    "messung": "kreise/orte/gruppe_1"
+   },
+   "kreise_gruppe_2": {
+    "x": -3544,
+    "y": 3251,
+    "quelle": "L3",
+    "messung": "kreise/orte/gruppe_2"
+   },
+   "kreise_gruppe_3": {
+    "x": -3359,
+    "y": 3261,
+    "quelle": "L3",
+    "messung": "kreise/orte/gruppe_3"
+   },
+   "kreise_gruppe_4": {
+    "x": -3444,
+    "y": 3257,
+    "quelle": "L3",
+    "messung": "kreise/orte/gruppe_4"
+   },
+   "speere_boss_1": {
+    "x": -3489,
+    "y": 3096,
+    "quelle": "L3",
+    "messung": "speere/orte/boss_1"
+   },
+   "speere_gruppe_1": {
+    "x": -3477,
+    "y": 3073,
+    "quelle": "L3",
+    "messung": "speere/orte/gruppe_1"
+   },
+   "speere_speer_1": {
+    "x": -3390,
+    "y": 2579,
+    "quelle": "L3",
+    "messung": "speere/orte/speer_1"
+   },
+   "speere_boss_2": {
+    "x": -3566,
+    "y": 3089,
+    "quelle": "L3",
+    "messung": "speere/orte/boss_2"
+   },
+   "speere_gruppe_2": {
+    "x": -3538,
+    "y": 3086,
+    "quelle": "L3",
+    "messung": "speere/orte/gruppe_2"
+   },
+   "speere_speer_2": {
+    "x": -4005,
+    "y": 3042,
+    "quelle": "L3",
+    "messung": "speere/orte/speer_2"
+   },
+   "welle_boss": {
+    "x": -3493,
+    "y": 3045,
+    "quelle": "L3",
+    "messung": "welle/orte/boss"
+   },
+   "welle_mitte": {
+    "x": -3804,
+    "y": 2908,
+    "quelle": "L3",
+    "messung": "welle/orte/mitte"
+   },
+   "welle_gruppe": {
+    "x": -3352,
+    "y": 3066,
+    "quelle": "L3",
+    "messung": "welle/orte/gruppe"
+   },
+   "schwung_boss": {
+    "x": -3493,
+    "y": 3045,
+    "quelle": "L3",
+    "messung": "schwung/orte/boss"
+   },
+   "schwung_gruppe": {
+    "x": -3346,
+    "y": 3060,
+    "quelle": "L3",
+    "messung": "schwung/orte/gruppe"
+   },
+   "schlag_boss": {
+    "x": -4442,
+    "y": 2671,
+    "quelle": "L3",
+    "messung": "schlag/orte/boss"
+   },
+   "schlag_gruppe": {
+    "x": -4360,
+    "y": 2815,
+    "quelle": "L3",
+    "messung": "schlag/orte/gruppe"
+   },
+   "sturm_boss_1": {
+    "x": -3550,
+    "y": 2916,
+    "quelle": "L3",
+    "messung": "sturm/orte/boss_1"
+   },
+   "sturm_boss_2": {
+    "x": -4199,
+    "y": 2948,
+    "quelle": "L3",
+    "messung": "sturm/orte/boss_2"
+   },
+   "sturm_boss_3": {
+    "x": -5073,
+    "y": 2990,
+    "quelle": "L3",
+    "messung": "sturm/orte/boss_3"
+   },
+   "sturm_nische": {
+    "x": -5435,
+    "y": 3007,
+    "quelle": "L3",
+    "messung": "sturm/orte/nische"
+   },
+   "sturm_gruppe_1": {
+    "x": -3592,
+    "y": 3220,
+    "quelle": "L3",
+    "messung": "sturm/orte/gruppe_1"
+   },
+   "sturm_gruppe_2": {
+    "x": -3872,
+    "y": 3353,
+    "quelle": "L3",
+    "messung": "sturm/orte/gruppe_2"
+   },
+   "pause_boss": {
+    "x": -5435,
+    "y": 3007,
+    "quelle": "L3",
+    "messung": "pause/orte/boss"
+   },
+   "pause_rigom_1": {
+    "x": -4487,
+    "y": 3833,
+    "quelle": "L3",
+    "messung": "pause/orte/rigom_1"
+   },
+   "pause_rigom_2": {
+    "x": -4865,
+    "y": 3051,
+    "quelle": "L3",
+    "messung": "pause/orte/rigom_2"
+   },
+   "pause_rigom_3": {
+    "x": -5020,
+    "y": 2775,
+    "quelle": "L3",
+    "messung": "pause/orte/rigom_3"
+   },
+   "pause_rigom_4": {
+    "x": -5108,
+    "y": 2688,
+    "quelle": "L3",
+    "messung": "pause/orte/rigom_4"
+   },
+   "pause_rigom_5": {
+    "x": -5467,
+    "y": 2959,
+    "quelle": "L3",
+    "messung": "pause/orte/rigom_5"
+   },
+   "pause_guldhem_1": {
+    "x": -4383,
+    "y": 2099,
+    "quelle": "L3",
+    "messung": "pause/orte/guldhem_1"
+   },
+   "pause_guldhem_2": {
+    "x": -4773,
+    "y": 3039,
+    "quelle": "L3",
+    "messung": "pause/orte/guldhem_2"
+   },
+   "pause_gruppe_1": {
+    "x": -4862,
+    "y": 3058,
+    "quelle": "L3",
+    "messung": "pause/orte/gruppe_1"
+   },
+   "pause_gruppe_2": {
+    "x": -4930,
+    "y": 3063,
+    "quelle": "L3",
+    "messung": "pause/orte/gruppe_2"
+   },
+   "pause_gruppe_3": {
+    "x": -4917,
+    "y": 3026,
+    "quelle": "L3",
+    "messung": "pause/orte/gruppe_3"
+   },
+   "pause_schieber_1": {
+    "x": -5019,
+    "y": 2766,
+    "quelle": "L3",
+    "messung": "pause/orte/schieber_1"
+   },
+   "pause_schieber_2": {
+    "x": -5003,
+    "y": 2610,
+    "quelle": "L3",
+    "messung": "pause/orte/schieber_2"
+   },
+   "welle_vorn": {
+    "x": -3740,
+    "y": 2935,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "schwung_hinten": {
+    "x": -3687,
+    "y": 3202,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "schlag_vorn": {
+    "x": -4054,
+    "y": 2768,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "sturm_weg": {
+    "x": -3850,
+    "y": 2930,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "sturm_seite": {
+    "x": -3870,
+    "y": 3250,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "schwung_gestossen": {
+    "x": -2778,
+    "y": 3118,
+    "quelle": "L3",
+    "messung": "schwung/orte/gestossen"
+   },
+   "rueckruf_boss_0": {
+    "x": -4312,
+    "y": 3087,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/boss_0"
+   },
+   "rueckruf_boss_1": {
+    "x": -4400,
+    "y": 3083,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/boss_1"
+   },
+   "rueckruf_boss_2": {
+    "x": -4885,
+    "y": 3056,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/boss_2"
+   },
+   "rueckruf_boss_3": {
+    "x": -5389,
+    "y": 3036,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/boss_3"
+   },
+   "rueckruf_boss_4": {
+    "x": -5435,
+    "y": 3034,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/boss_4"
+   },
+   "rueckruf_du_0": {
+    "x": -4035,
+    "y": 3084,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/du_0"
+   },
+   "rueckruf_falsch_0": {
+    "x": -3898,
+    "y": 3090,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/falsch_0"
+   },
+   "rueckruf_gruppe_0": {
+    "x": -4013,
+    "y": 3054,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/gruppe_0"
+   },
+   "rueckruf_du_1": {
+    "x": -4035,
+    "y": 3084,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/du_1"
+   },
+   "rueckruf_falsch_1": {
+    "x": -3915,
+    "y": 3070,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/falsch_1"
+   },
+   "rueckruf_gruppe_1": {
+    "x": -4190,
+    "y": 2932,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/gruppe_1"
+   },
+   "rueckruf_du_2": {
+    "x": -4036,
+    "y": 3073,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/du_2"
+   },
+   "rueckruf_falsch_2": {
+    "x": -4058,
+    "y": 2984,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/falsch_2"
+   },
+   "rueckruf_gruppe_2": {
+    "x": -4308,
+    "y": 2814,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/gruppe_2"
+   },
+   "rueckruf_du_3": {
+    "x": -4007,
+    "y": 3067,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/du_3"
+   },
+   "rueckruf_falsch_3": {
+    "x": -4214,
+    "y": 2821,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/falsch_3"
+   },
+   "rueckruf_gruppe_3": {
+    "x": -4328,
+    "y": 2692,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/gruppe_3"
+   },
+   "rueckruf_du_4": {
+    "x": -4052,
+    "y": 3049,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/du_4"
+   },
+   "rueckruf_falsch_4": {
+    "x": -4350,
+    "y": 2576,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/falsch_4"
+   },
+   "rueckruf_gruppe_4": {
+    "x": -4473,
+    "y": 2472,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/gruppe_4"
+   },
+   "rueckruf_du_5": {
+    "x": -4196,
+    "y": 3080,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/du_5"
+   },
+   "rueckruf_falsch_5": {
+    "x": -4523,
+    "y": 2554,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/falsch_5"
+   },
+   "rueckruf_gruppe_5": {
+    "x": -4622,
+    "y": 2498,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/gruppe_5"
+   },
+   "rueckruf_du_6": {
+    "x": -4347,
+    "y": 3109,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/du_6"
+   },
+   "rueckruf_falsch_6": {
+    "x": -4711,
+    "y": 2574,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/falsch_6"
+   },
+   "rueckruf_gruppe_6": {
+    "x": -4797,
+    "y": 2557,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/gruppe_6"
+   },
+   "rueckruf_du_7": {
+    "x": -4500,
+    "y": 3129,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/du_7"
+   },
+   "rueckruf_falsch_7": {
+    "x": -4901,
+    "y": 2554,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/falsch_7"
+   },
+   "rueckruf_gruppe_7": {
+    "x": -4952,
+    "y": 2597,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/gruppe_7"
+   },
+   "rueckruf_du_8": {
+    "x": -4523,
+    "y": 3161,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/du_8"
+   },
+   "rueckruf_falsch_8": {
+    "x": -4982,
+    "y": 2568,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/falsch_8"
+   },
+   "rueckruf_gruppe_8": {
+    "x": -4976,
+    "y": 2608,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/gruppe_8"
+   },
+   "rueckruf_speer_01": {
+    "x": -3901,
+    "y": 4258,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/speer_01"
+   },
+   "rueckruf_speer_02": {
+    "x": -3934,
+    "y": 3477,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/speer_02"
+   },
+   "rueckruf_speer_03": {
+    "x": -5000,
+    "y": 2822,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/speer_03"
+   },
+   "rueckruf_speer_04": {
+    "x": -3936,
+    "y": 2677,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/speer_04"
+   },
+   "rueckruf_speer_05": {
+    "x": -3945,
+    "y": 1869,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/speer_05"
+   },
+   "rueckruf_speer_06": {
+    "x": -4704,
+    "y": 1829,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/speer_06"
+   },
+   "rueckruf_speer_07": {
+    "x": -4697,
+    "y": 2671,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/speer_07"
+   },
+   "rueckruf_speer_08": {
+    "x": -4693,
+    "y": 3483,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/speer_08"
+   },
+   "rueckruf_speer_09": {
+    "x": -4965,
+    "y": 3264,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/speer_09"
+   },
+   "rueckruf_speer_10": {
+    "x": -4661,
+    "y": 4273,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/speer_10"
+   },
+   "rueckruf_speer_11": {
+    "x": -3138,
+    "y": 4181,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/speer_11"
+   },
+   "rueckruf_speer_12": {
+    "x": -3156,
+    "y": 3435,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/speer_12"
+   },
+   "rueckruf_speer_13": {
+    "x": -4545,
+    "y": 3047,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/speer_13"
+   },
+   "rueckruf_speer_14": {
+    "x": -3184,
+    "y": 2687,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/speer_14"
+   },
+   "rueckruf_speer_15": {
+    "x": -3216,
+    "y": 1913,
+    "quelle": "L4",
+    "messung": "rueckruf/orte/speer_15"
+   },
+   "kreise_gross_5": {
+    "x": -3465,
+    "y": 3377,
+    "quelle": "L3",
+    "messung": "kreise/orte/gross_5"
+   },
+   "kreise_klein_6": {
+    "x": -3442,
+    "y": 3527,
+    "quelle": "L3",
+    "messung": "kreise/orte/klein_6"
+   },
+   "kreise_klein_7": {
+    "x": -3599,
+    "y": 3408,
+    "quelle": "L3",
+    "messung": "kreise/orte/klein_7"
+   },
+   "kreise_gruppe_5": {
+    "x": -3499,
+    "y": 3207,
+    "quelle": "L3",
+    "messung": "kreise/orte/gruppe_5"
+   },
+   "sturm_gruppe_3": {
+    "x": -4098,
+    "y": 3244,
+    "quelle": "L3",
+    "messung": "sturm/orte/gruppe_3"
+   },
+   "sturm_gruppe_4": {
+    "x": -4506,
+    "y": 3064,
+    "quelle": "L3",
+    "messung": "sturm/orte/gruppe_4"
+   },
+   "welle_gestossen": {
+    "x": -4014,
+    "y": 2813,
+    "quelle": "Q3",
+    "beispiel": true
+   }
+  },
+  "orientierung": {
+   "eingang": {
+    "ort": "tuer",
+    "richtung": 0,
+    "text": "Eingang durch die Tür",
+    "quelle": "L1"
+   }
+  }
+ },
+ "rollen": [
+  {
+   "id": "dps",
+   "name": "DPS",
+   "kurz": "Mach Schaden."
+  },
+  {
+   "id": "tank",
+   "name": "Tank",
+   "kurz": "Halt Samarog in der Mitte.",
+   "aufgabe": "fixate_samarog"
+  },
+  {
+   "id": "heiler",
+   "name": "Heiler",
+   "kurz": "Halt die Gruppe am Leben."
+  },
+  {
+   "id": "gruen",
+   "name": "Großer Kreis",
+   "kurz": "Geh mit dem großen Kreis abseits.",
+   "aufgabe": "big_green",
+   "ueber": "dps"
+  },
+  {
+   "id": "schieber",
+   "name": "Rigom-Schieber",
+   "kurz": "Stoß Rigom in die Nische.",
+   "ueber": "dps"
+  }
+ ],
+ "modi": {
+  "normal": {
+   "enrage_s": 660,
+   "quelle": "Q5"
+  },
+  "cm": {
+   "enrage_s": 660,
+   "quelle": "Q5",
+   "unterschiede": [
+    "Kreise gibt es schon ab Kampfbeginn, der große hält dich fest.",
+    "Die Speere kommen schneller in festen Mustern und bleiben liegen: Die Gruppe zieht ständig weiter. Gebt allen Stability."
+   ]
+  }
+ },
+ "sonderaufgaben": "Sprich vorher ab, wer tankt und wer Rigom stößt.",
+ "schritte": [
+  {
+   "id": "p1",
+   "titel": "Bis 66 %: Speere, Welle und Breakbars",
+   "hp": "100 bis 66 %",
+   "hp_bereich": [
+    100,
+    66
+   ],
+   "ei_phasen": [
+    "Phase 1"
+   ],
+   "mechaniken": [
+    "S.Fix",
+    "Brtlzd",
+    "CC.Sam",
+    "CC.Sam End",
+    "CC.Sam Fail",
+    "B.Gr",
+    "S.Gr",
+    "Gr.Fl",
+    "S.Spwn",
+    "S.Pls",
+    "S.Rt",
+    "Wall",
+    "Shck.Wv Ctr",
+    "Schk.Wv",
+    "Swp"
+   ],
+   "was": "Der Tank hält Samarog in der Mitte, alle anderen stehen hinter ihm.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh hinter Samarog, nie vor ihm. Rammt er die Speere in den Boden, spring über die Welle. Brich jede Breakbar sofort mit Betäuben und Wegstoßen.",
+     "kurz": "Steh hinter Samarog, spring über die Welle, brich Breakbars.",
+     "objekte": [
+      {
+       "art": "ring",
+       "ort": "boss_a",
+       "r": 450,
+       "r_innen": 350,
+       "mechanik": "Schk.Wv",
+       "text": "Welle: drüberspringen"
+      },
+      {
+       "art": "kegel",
+       "ort": "boss_a",
+       "richtung": 165,
+       "breite": 90,
+       "r": 450,
+       "mechanik": "Swp",
+       "text": "Schwung: nicht davor"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "S.Pls",
+       "ort": "speer_1",
+       "text": "Speer: aus dem Kreis",
+       "boden": "leuchtend"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "S.Pls",
+       "ort": "speer_2",
+       "boden": "leuchtend"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_a"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_a"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Halt Samarog in der Mitte und dreh ihn von der Gruppe weg. Steh oberhalb oder unterhalb von ihm. So werfen dich Stöße nicht in die Speerwand.",
+     "kurz": "Halt Samarog mittig und dreh ihn von der Gruppe weg.",
+     "objekte": [
+      {
+       "art": "kreis",
+       "mechanik": "S.Pls",
+       "ort": "speer_1",
+       "text": "Speer: aus dem Kreis",
+       "boden": "leuchtend"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "S.Pls",
+       "ort": "speer_2",
+       "boden": "leuchtend"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_a"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_a",
+       "text": "Gruppe",
+       "begriff": "Gruppe bei Samarog"
+      },
+      {
+       "art": "du",
+       "ort": "tank_a"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Steh hinter Samarog und gib Stability vor Welle und Schwung. Heil den Festgehaltenen, bis die Breakbar bricht.",
+     "kurz": "Gib Stability vor Welle und Schwung, heil Festgehaltene."
+    },
+    "gruen": {
+     "satz": "Kreise gibt es im Normalmodus erst ab 66 %. Bis dahin machst du Schaden.",
+     "kurz": "Noch keine Kreise, mach Schaden."
+    },
+    "schieber": {
+     "satz": "Mach Schaden, spar Wegstoßen und Ziehen für Rigom in der nächsten Pause.",
+     "kurz": "Mach Schaden, heb Stöße für Rigom auf."
+    }
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "was": "Im CM gibt es Kreise ab Kampfbeginn, der große hält dich fest.",
+     "szenen": {
+      "dps": {
+       "satz": "Steh hinter Samarog, nie vor ihm. Rammt er die Speere in den Boden, spring über die Welle. Brich jede Breakbar sofort mit Betäuben und Wegstoßen.",
+       "kurz": "Steh hinter Samarog, spring über die Welle, brich Breakbars.",
+       "objekte": [
+        {
+         "art": "kreis",
+         "mechanik": "S.Pls",
+         "ort": "speer_1",
+         "text": "Speer: aus dem Kreis",
+         "boden": "leuchtend"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "S.Pls",
+         "ort": "speer_2",
+         "boden": "leuchtend"
+        },
+        {
+         "art": "boss",
+         "ort": "boss_a_cm"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_a_cm"
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Zieh Samarog nach jedem großen Kreis auf freie Fläche weiter. Die Speere bleiben liegen. Dreh ihn von der Gruppe weg.",
+       "kurz": "Zieh Samarog auf freie Fläche weiter.",
+       "objekte": [
+        {
+         "art": "kreis",
+         "mechanik": "S.Pls",
+         "ort": "speer_1",
+         "text": "Speer: aus dem Kreis",
+         "boden": "leuchtend"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "S.Pls",
+         "ort": "speer_2",
+         "boden": "leuchtend"
+        },
+        {
+         "art": "boss",
+         "ort": "boss_a_cm"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_a_cm",
+         "text": "Gruppe",
+         "begriff": "Gruppe bei Samarog"
+        },
+        {
+         "art": "du",
+         "ort": "tank_a_cm"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Steh hinter Samarog und gib Stability vor Welle und Schwung. Heil den Festgehaltenen, bis die Breakbar bricht.",
+       "kurz": "Gib Stability vor Welle und Schwung, heil Festgehaltene."
+      },
+      "gruen": {
+       "satz": "Mit dem großen Kreis bist du festgehalten. Bleib stehen, dein Partner kommt in deine Mitte. Alle anderen gehen raus.",
+       "kurz": "Bleib stehen, dein Partner kommt in deine Mitte.",
+       "objekte": [
+        {
+         "art": "kreis",
+         "mechanik": "S.Pls",
+         "ort": "speer_1",
+         "text": "Speer: aus dem Kreis",
+         "boden": "leuchtend"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "S.Pls",
+         "ort": "speer_2",
+         "boden": "leuchtend"
+        },
+        {
+         "art": "boss",
+         "ort": "boss_a_cm"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_a_cm",
+         "text": "Gruppe",
+         "begriff": "Gruppe bei Samarog"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "B.Gr",
+         "ort": "gruen_weg",
+         "text": "Großer Kreis",
+         "boden": "warnung"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "S.Gr",
+         "ort": "gruen_weg",
+         "boden": "teilen"
+        },
+        {
+         "art": "du",
+         "ort": "gruen_weg"
+        }
+       ]
+      },
+      "schieber": {
+       "satz": "Mach Schaden, spar Wegstoßen und Ziehen für Rigom in der nächsten Pause.",
+       "kurz": "Mach Schaden, heb Stöße für Rigom auf."
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "split1",
+   "titel": "Bei 66 %: Guldhem und Rigom",
+   "hp": "bei 66 %",
+   "hp_bereich": [
+    66,
+    66
+   ],
+   "ei_phasen": [
+    "Split 1"
+   ],
+   "mechaniken": [
+    "Trpl",
+    "G.Fix",
+    "R.Fix",
+    "G.Str",
+    "R.Str",
+    "Stun",
+    "B.Gr",
+    "S.Gr",
+    "Gr.Fl"
+   ],
+   "was": "Samarog stürmt in seine Nische, Guldhem und Rigom erscheinen.",
+   "szenen": {
+    "dps": {
+     "satz": "Greif Guldhem erst an, wenn Rigom unter Samarog festsitzt. Rigoms Explosion an Samarog nimmt Guldhem das Schild. Kommt das Schild zurück, wiederhol das, töte zum Schluss Rigom.",
+     "kurz": "Greif Guldhem erst an, wenn Rigom unter Samarog festsitzt.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "rigom",
+       "text": "Rigom",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "add",
+       "ort": "guldhem",
+       "text": "Guldhem",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_b"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_b"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Bleib bei der Gruppe und halt Guldhem weg von Rigom. So verbinden sich ihre Schilde nicht.",
+     "kurz": "Halt Guldhem bei der Gruppe, weg von Rigom.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "rigom",
+       "text": "Rigom",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "add",
+       "ort": "guldhem",
+       "text": "Guldhem",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_b"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_b",
+       "text": "Gruppe",
+       "begriff": "Gruppe bei Samarog"
+      },
+      {
+       "art": "du",
+       "ort": "tank_b"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Gib Stability gegen Guldhems Betäubungs-Kreise und heil die Gruppe bei Guldhem.",
+     "kurz": "Gib Stability gegen Guldhems Kreise."
+    },
+    "gruen": {
+     "satz": "In dieser Pause gibt es im Normalmodus noch keine Kreise. Mach Schaden an Guldhem.",
+     "kurz": "Noch keine Kreise, mach Schaden."
+    },
+    "schieber": {
+     "satz": "Stoß Rigom unter Samarog in die Nische. Halt ihn dort mit Ziehen und Festhalten, bis Guldhem tot ist.",
+     "kurz": "Stoß Rigom unter Samarog und halt ihn dort.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "rigom",
+       "text": "Rigom",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "add",
+       "ort": "guldhem",
+       "text": "Guldhem",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_b"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_b",
+       "text": "Gruppe",
+       "begriff": "Gruppe bei Samarog"
+      },
+      {
+       "art": "du",
+       "ort": "schieber"
+      },
+      {
+       "art": "pfeil",
+       "von": "schieber",
+       "nach": "rigom",
+       "bewegung": "laufweg"
+      }
+     ]
+    }
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "was": "Im CM halten Guldhem und Rigom mehr aus.",
+     "szenen": {
+      "dps": {
+       "satz": "Greif Guldhem erst an, wenn Rigom unter Samarog festsitzt. Rigoms Explosion an Samarog nimmt Guldhem das Schild. Kommt das Schild zurück, wiederhol das, töte zum Schluss Rigom.",
+       "kurz": "Greif Guldhem erst an, wenn Rigom unter Samarog festsitzt.",
+       "objekte": [
+        {
+         "art": "add",
+         "ort": "rigom",
+         "text": "Rigom",
+         "silhouette": "humanoid"
+        },
+        {
+         "art": "add",
+         "ort": "guldhem",
+         "text": "Guldhem",
+         "silhouette": "humanoid"
+        },
+        {
+         "art": "boss",
+         "ort": "boss_b_cm"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_b_cm"
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Bleib bei der Gruppe und halt Guldhem weg von Rigom. So verbinden sich ihre Schilde nicht.",
+       "kurz": "Halt Guldhem bei der Gruppe, weg von Rigom.",
+       "objekte": [
+        {
+         "art": "add",
+         "ort": "rigom",
+         "text": "Rigom",
+         "silhouette": "humanoid"
+        },
+        {
+         "art": "add",
+         "ort": "guldhem",
+         "text": "Guldhem",
+         "silhouette": "humanoid"
+        },
+        {
+         "art": "boss",
+         "ort": "boss_b_cm"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_b_cm",
+         "text": "Gruppe",
+         "begriff": "Gruppe bei Samarog"
+        },
+        {
+         "art": "du",
+         "ort": "tank_b_cm"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Gib Stability gegen Guldhems Betäubungs-Kreise und heil die Gruppe bei Guldhem.",
+       "kurz": "Gib Stability gegen Guldhems Kreise."
+      },
+      "gruen": {
+       "satz": "Auch in der Pause gibt es Kreise. Mit dem großen Kreis bist du festgehalten. Dein Partner kommt zu dir.",
+       "kurz": "Bleib stehen, dein Partner kommt zu dir."
+      },
+      "schieber": {
+       "satz": "Stoß Rigom unter Samarog in die Nische. Halt ihn dort mit Ziehen und Festhalten, bis Guldhem tot ist.",
+       "kurz": "Stoß Rigom unter Samarog und halt ihn dort.",
+       "objekte": [
+        {
+         "art": "add",
+         "ort": "rigom",
+         "text": "Rigom",
+         "silhouette": "humanoid"
+        },
+        {
+         "art": "add",
+         "ort": "guldhem",
+         "text": "Guldhem",
+         "silhouette": "humanoid"
+        },
+        {
+         "art": "boss",
+         "ort": "boss_b_cm"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_b_cm",
+         "text": "Gruppe",
+         "begriff": "Gruppe bei Samarog"
+        },
+        {
+         "art": "du",
+         "ort": "schieber"
+        },
+        {
+         "art": "pfeil",
+         "von": "schieber",
+         "nach": "rigom",
+         "bewegung": "laufweg"
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "p2",
+   "titel": "Bis 33 %: wie vorher",
+   "hp": "66 bis 33 %",
+   "hp_bereich": [
+    66,
+    33
+   ],
+   "ei_phasen": [
+    "Phase 2"
+   ],
+   "mechaniken": [
+    "S.Fix",
+    "Brtlzd",
+    "CC.Sam",
+    "CC.Sam End",
+    "CC.Sam Fail",
+    "B.Gr",
+    "S.Gr",
+    "Gr.Fl",
+    "S.Spwn",
+    "S.Pls",
+    "S.Rt",
+    "Wall",
+    "Shck.Wv Ctr",
+    "Schk.Wv",
+    "Swp"
+   ],
+   "was": "Neu: Kreise, und Samarog zieht manchmal Speere zurück.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh hinter Samarog, nie vor ihm. Rammt er die Speere in den Boden, spring über die Welle. Brich jede Breakbar sofort mit Betäuben und Wegstoßen.",
+     "kurz": "Steh hinter Samarog, spring über die Welle, brich Breakbars.",
+     "objekte": [
+      {
+       "art": "ring",
+       "ort": "boss_c",
+       "r": 450,
+       "r_innen": 350,
+       "mechanik": "Schk.Wv",
+       "text": "Welle: drüberspringen"
+      },
+      {
+       "art": "kegel",
+       "ort": "boss_c",
+       "richtung": 192,
+       "breite": 90,
+       "r": 450,
+       "mechanik": "Swp",
+       "text": "Schwung: nicht davor"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "S.Pls",
+       "ort": "speer_1",
+       "text": "Speer: aus dem Kreis",
+       "boden": "leuchtend"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "S.Pls",
+       "ort": "speer_2",
+       "boden": "leuchtend"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_c"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_c"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Halt Samarog in der Mitte und dreh ihn von der Gruppe weg. Steh oberhalb oder unterhalb von ihm. So werfen dich Stöße nicht in die Speerwand.",
+     "kurz": "Halt Samarog mittig und dreh ihn von der Gruppe weg.",
+     "objekte": [
+      {
+       "art": "kreis",
+       "mechanik": "S.Pls",
+       "ort": "speer_1",
+       "text": "Speer: aus dem Kreis",
+       "boden": "leuchtend"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "S.Pls",
+       "ort": "speer_2",
+       "boden": "leuchtend"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_c"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_c",
+       "text": "Gruppe",
+       "begriff": "Gruppe bei Samarog"
+      },
+      {
+       "art": "du",
+       "ort": "tank_c"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Steh hinter Samarog und gib Stability vor Welle und Schwung. Heil den Festgehaltenen, bis die Breakbar bricht.",
+     "kurz": "Gib Stability vor Welle und Schwung, heil Festgehaltene."
+    },
+    "gruen": {
+     "satz": "Geh mit dem großen Kreis sofort von der Gruppe weg, bleib stehen. Dein Partner mit dem kleinen Kreis stellt sich in deine Mitte.",
+     "kurz": "Lauf mit dem großen Kreis weg und bleib stehen.",
+     "objekte": [
+      {
+       "art": "kreis",
+       "mechanik": "S.Pls",
+       "ort": "speer_1",
+       "text": "Speer: aus dem Kreis",
+       "boden": "leuchtend"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "S.Pls",
+       "ort": "speer_2",
+       "boden": "leuchtend"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_c"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_c",
+       "text": "Gruppe",
+       "begriff": "Gruppe bei Samarog"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "B.Gr",
+       "ort": "gruen_weg",
+       "text": "Großer Kreis",
+       "boden": "warnung"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "S.Gr",
+       "ort": "gruen_weg",
+       "boden": "teilen"
+      },
+      {
+       "art": "du",
+       "ort": "gruen_weg"
+      }
+     ]
+    },
+    "schieber": {
+     "satz": "Mach Schaden, spar Wegstoßen und Ziehen für Rigom in der nächsten Pause.",
+     "kurz": "Mach Schaden, heb Stöße für Rigom auf."
+    }
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "was": "Im CM bleiben die Speere liegen: Zieh nach jedem Kreis weiter.",
+     "szenen": {
+      "dps": {
+       "satz": "Steh hinter Samarog, nie vor ihm. Rammt er die Speere in den Boden, spring über die Welle. Brich jede Breakbar sofort mit Betäuben und Wegstoßen.",
+       "kurz": "Steh hinter Samarog, spring über die Welle, brich Breakbars.",
+       "objekte": [
+        {
+         "art": "kreis",
+         "mechanik": "S.Pls",
+         "ort": "speer_1",
+         "text": "Speer: aus dem Kreis",
+         "boden": "leuchtend"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "S.Pls",
+         "ort": "speer_2",
+         "boden": "leuchtend"
+        },
+        {
+         "art": "boss",
+         "ort": "boss_c_cm"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_c_cm"
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Zieh Samarog nach jedem großen Kreis auf freie Fläche weiter. Die Speere bleiben liegen. Dreh ihn von der Gruppe weg.",
+       "kurz": "Zieh Samarog auf freie Fläche weiter.",
+       "objekte": [
+        {
+         "art": "kreis",
+         "mechanik": "S.Pls",
+         "ort": "speer_1",
+         "text": "Speer: aus dem Kreis",
+         "boden": "leuchtend"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "S.Pls",
+         "ort": "speer_2",
+         "boden": "leuchtend"
+        },
+        {
+         "art": "boss",
+         "ort": "boss_c_cm"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_c_cm",
+         "text": "Gruppe",
+         "begriff": "Gruppe bei Samarog"
+        },
+        {
+         "art": "du",
+         "ort": "tank_c_cm"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Steh hinter Samarog und gib Stability vor Welle und Schwung. Heil den Festgehaltenen, bis die Breakbar bricht.",
+       "kurz": "Gib Stability vor Welle und Schwung, heil Festgehaltene."
+      },
+      "gruen": {
+       "satz": "Mit dem großen Kreis bist du festgehalten. Bleib stehen, dein Partner kommt in deine Mitte. Alle anderen gehen raus.",
+       "kurz": "Bleib stehen, dein Partner kommt in deine Mitte.",
+       "objekte": [
+        {
+         "art": "kreis",
+         "mechanik": "S.Pls",
+         "ort": "speer_1",
+         "text": "Speer: aus dem Kreis",
+         "boden": "leuchtend"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "S.Pls",
+         "ort": "speer_2",
+         "boden": "leuchtend"
+        },
+        {
+         "art": "boss",
+         "ort": "boss_c_cm"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_c_cm",
+         "text": "Gruppe",
+         "begriff": "Gruppe bei Samarog"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "B.Gr",
+         "ort": "gruen_weg",
+         "text": "Großer Kreis",
+         "boden": "warnung"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "S.Gr",
+         "ort": "gruen_weg",
+         "boden": "teilen"
+        },
+        {
+         "art": "du",
+         "ort": "gruen_weg"
+        }
+       ]
+      },
+      "schieber": {
+       "satz": "Mach Schaden, spar Wegstoßen und Ziehen für Rigom in der nächsten Pause.",
+       "kurz": "Mach Schaden, heb Stöße für Rigom auf."
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "split2",
+   "titel": "Bei 33 %: zweite Pause",
+   "hp": "bei 33 %",
+   "hp_bereich": [
+    33,
+    33
+   ],
+   "ei_phasen": [
+    "Split 2"
+   ],
+   "mechaniken": [
+    "Trpl",
+    "G.Fix",
+    "R.Fix",
+    "G.Str",
+    "R.Str",
+    "Stun",
+    "B.Gr",
+    "S.Gr",
+    "Gr.Fl"
+   ],
+   "was": "Wie bei 66 %, Samarog stürmt wieder in seine Nische.",
+   "szenen": {
+    "dps": {
+     "satz": "Greif Guldhem erst an, wenn Rigom unter Samarog festsitzt. Rigoms Explosion an Samarog nimmt Guldhem das Schild. Kommt das Schild zurück, wiederhol das, töte zum Schluss Rigom.",
+     "kurz": "Greif Guldhem erst an, wenn Rigom unter Samarog festsitzt.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "rigom",
+       "text": "Rigom",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "add",
+       "ort": "guldhem",
+       "text": "Guldhem",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_d"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_d"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Bleib bei der Gruppe und halt Guldhem weg von Rigom. So verbinden sich ihre Schilde nicht.",
+     "kurz": "Halt Guldhem bei der Gruppe, weg von Rigom.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "rigom",
+       "text": "Rigom",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "add",
+       "ort": "guldhem",
+       "text": "Guldhem",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_d"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_d",
+       "text": "Gruppe",
+       "begriff": "Gruppe bei Samarog"
+      },
+      {
+       "art": "du",
+       "ort": "tank_d"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Gib Stability gegen Guldhems Betäubungs-Kreise und heil die Gruppe bei Guldhem.",
+     "kurz": "Gib Stability gegen Guldhems Kreise."
+    },
+    "gruen": {
+     "satz": "Auch in der Pause gibt es Kreise. Geh mit dem großen Kreis kurz weg, nicht zu Rigom.",
+     "kurz": "Geh kurz von der Gruppe weg, nicht zu Rigom."
+    },
+    "schieber": {
+     "satz": "Stoß Rigom unter Samarog in die Nische. Halt ihn dort mit Ziehen und Festhalten, bis Guldhem tot ist.",
+     "kurz": "Stoß Rigom unter Samarog und halt ihn dort.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "rigom",
+       "text": "Rigom",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "add",
+       "ort": "guldhem",
+       "text": "Guldhem",
+       "silhouette": "humanoid"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_d"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_d",
+       "text": "Gruppe",
+       "begriff": "Gruppe bei Samarog"
+      },
+      {
+       "art": "du",
+       "ort": "schieber"
+      },
+      {
+       "art": "pfeil",
+       "von": "schieber",
+       "nach": "rigom",
+       "bewegung": "laufweg"
+      }
+     ]
+    }
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "was": "Wie im Normalmodus.",
+     "szenen": {
+      "dps": {
+       "satz": "Greif Guldhem erst an, wenn Rigom unter Samarog festsitzt. Rigoms Explosion an Samarog nimmt Guldhem das Schild. Kommt das Schild zurück, wiederhol das, töte zum Schluss Rigom.",
+       "kurz": "Greif Guldhem erst an, wenn Rigom unter Samarog festsitzt.",
+       "objekte": [
+        {
+         "art": "add",
+         "ort": "rigom",
+         "text": "Rigom",
+         "silhouette": "humanoid"
+        },
+        {
+         "art": "add",
+         "ort": "guldhem",
+         "text": "Guldhem",
+         "silhouette": "humanoid"
+        },
+        {
+         "art": "boss",
+         "ort": "boss_d_cm"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_d_cm"
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Bleib bei der Gruppe und halt Guldhem weg von Rigom. So verbinden sich ihre Schilde nicht.",
+       "kurz": "Halt Guldhem bei der Gruppe, weg von Rigom.",
+       "objekte": [
+        {
+         "art": "add",
+         "ort": "rigom",
+         "text": "Rigom",
+         "silhouette": "humanoid"
+        },
+        {
+         "art": "add",
+         "ort": "guldhem",
+         "text": "Guldhem",
+         "silhouette": "humanoid"
+        },
+        {
+         "art": "boss",
+         "ort": "boss_d_cm"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_d_cm",
+         "text": "Gruppe",
+         "begriff": "Gruppe bei Samarog"
+        },
+        {
+         "art": "du",
+         "ort": "tank_d_cm"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Gib Stability gegen Guldhems Betäubungs-Kreise und heil die Gruppe bei Guldhem.",
+       "kurz": "Gib Stability gegen Guldhems Kreise."
+      },
+      "gruen": {
+       "satz": "Auch in der Pause gibt es Kreise. Mit dem großen Kreis bist du festgehalten. Dein Partner kommt zu dir.",
+       "kurz": "Bleib stehen, dein Partner kommt zu dir."
+      },
+      "schieber": {
+       "satz": "Stoß Rigom unter Samarog in die Nische. Halt ihn dort mit Ziehen und Festhalten, bis Guldhem tot ist.",
+       "kurz": "Stoß Rigom unter Samarog und halt ihn dort.",
+       "objekte": [
+        {
+         "art": "add",
+         "ort": "rigom",
+         "text": "Rigom",
+         "silhouette": "humanoid"
+        },
+        {
+         "art": "add",
+         "ort": "guldhem",
+         "text": "Guldhem",
+         "silhouette": "humanoid"
+        },
+        {
+         "art": "boss",
+         "ort": "boss_d_cm"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_d_cm",
+         "text": "Gruppe",
+         "begriff": "Gruppe bei Samarog"
+        },
+        {
+         "art": "du",
+         "ort": "schieber"
+        },
+        {
+         "art": "pfeil",
+         "von": "schieber",
+         "nach": "rigom",
+         "bewegung": "laufweg"
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "p3",
+   "titel": "Unter 33 %: Schlag nach vorn",
+   "hp": "33 bis 0 %",
+   "hp_bereich": [
+    33,
+    0
+   ],
+   "ei_phasen": [
+    "Phase 3"
+   ],
+   "mechaniken": [
+    "S.Fix",
+    "Brtlzd",
+    "CC.Sam",
+    "CC.Sam End",
+    "CC.Sam Fail",
+    "B.Gr",
+    "S.Gr",
+    "Gr.Fl",
+    "S.Spwn",
+    "S.Pls",
+    "S.Rt",
+    "Wall",
+    "Shck.Wv Ctr",
+    "Schk.Wv",
+    "Swp",
+    "Slam"
+   ],
+   "was": "Neu: Samarog schlägt schwer nach vorn.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh hinter Samarog, nie vor ihm. Rammt er die Speere in den Boden, spring über die Welle. Brich jede Breakbar sofort mit Betäuben und Wegstoßen.",
+     "kurz": "Steh hinter Samarog, spring über die Welle, brich Breakbars.",
+     "objekte": [
+      {
+       "art": "ring",
+       "ort": "boss_e",
+       "r": 450,
+       "r_innen": 350,
+       "mechanik": "Schk.Wv",
+       "text": "Welle: drüberspringen"
+      },
+      {
+       "art": "kegel",
+       "ort": "boss_e",
+       "richtung": 170,
+       "breite": 90,
+       "r": 450,
+       "mechanik": "Slam",
+       "text": "Schlag: seitlich stehen"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "S.Pls",
+       "ort": "speer_1",
+       "text": "Speer: aus dem Kreis",
+       "boden": "leuchtend"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "S.Pls",
+       "ort": "speer_2",
+       "boden": "leuchtend"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_e"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_e"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Halt Samarog in der Mitte und dreh ihn von der Gruppe weg. Steh oberhalb oder unterhalb von ihm. So werfen dich Stöße nicht in die Speerwand.",
+     "kurz": "Halt Samarog mittig und dreh ihn von der Gruppe weg.",
+     "objekte": [
+      {
+       "art": "kreis",
+       "mechanik": "S.Pls",
+       "ort": "speer_1",
+       "text": "Speer: aus dem Kreis",
+       "boden": "leuchtend"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "S.Pls",
+       "ort": "speer_2",
+       "boden": "leuchtend"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_e"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_e",
+       "text": "Gruppe",
+       "begriff": "Gruppe bei Samarog"
+      },
+      {
+       "art": "du",
+       "ort": "tank_e"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Steh hinter Samarog und gib Stability vor Welle und Schwung. Heil den Festgehaltenen, bis die Breakbar bricht.",
+     "kurz": "Gib Stability vor Welle und Schwung, heil Festgehaltene."
+    },
+    "gruen": {
+     "satz": "Geh mit dem großen Kreis sofort von der Gruppe weg, bleib stehen. Dein Partner mit dem kleinen Kreis stellt sich in deine Mitte.",
+     "kurz": "Lauf mit dem großen Kreis weg und bleib stehen.",
+     "objekte": [
+      {
+       "art": "kreis",
+       "mechanik": "S.Pls",
+       "ort": "speer_1",
+       "text": "Speer: aus dem Kreis",
+       "boden": "leuchtend"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "S.Pls",
+       "ort": "speer_2",
+       "boden": "leuchtend"
+      },
+      {
+       "art": "boss",
+       "ort": "boss_e"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_e",
+       "text": "Gruppe",
+       "begriff": "Gruppe bei Samarog"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "B.Gr",
+       "ort": "gruen_weg",
+       "text": "Großer Kreis",
+       "boden": "warnung"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "S.Gr",
+       "ort": "gruen_weg",
+       "boden": "teilen"
+      },
+      {
+       "art": "du",
+       "ort": "gruen_weg"
+      }
+     ]
+    },
+    "schieber": {
+     "satz": "Mach Schaden, spar Wegstoßen und Ziehen für Rigom in der nächsten Pause.",
+     "kurz": "Mach Schaden, heb Stöße für Rigom auf."
+    }
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "was": "Im CM kommen die Speere schneller.",
+     "szenen": {
+      "dps": {
+       "satz": "Steh hinter Samarog, nie vor ihm. Rammt er die Speere in den Boden, spring über die Welle. Brich jede Breakbar sofort mit Betäuben und Wegstoßen.",
+       "kurz": "Steh hinter Samarog, spring über die Welle, brich Breakbars.",
+       "objekte": [
+        {
+         "art": "kreis",
+         "mechanik": "S.Pls",
+         "ort": "speer_1",
+         "text": "Speer: aus dem Kreis",
+         "boden": "leuchtend"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "S.Pls",
+         "ort": "speer_2",
+         "boden": "leuchtend"
+        },
+        {
+         "art": "boss",
+         "ort": "boss_e_cm"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_e_cm"
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Zieh Samarog nach jedem großen Kreis auf freie Fläche weiter. Die Speere bleiben liegen. Dreh ihn von der Gruppe weg.",
+       "kurz": "Zieh Samarog auf freie Fläche weiter.",
+       "objekte": [
+        {
+         "art": "kreis",
+         "mechanik": "S.Pls",
+         "ort": "speer_1",
+         "text": "Speer: aus dem Kreis",
+         "boden": "leuchtend"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "S.Pls",
+         "ort": "speer_2",
+         "boden": "leuchtend"
+        },
+        {
+         "art": "boss",
+         "ort": "boss_e_cm"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_e_cm",
+         "text": "Gruppe",
+         "begriff": "Gruppe bei Samarog"
+        },
+        {
+         "art": "du",
+         "ort": "tank_e_cm"
+        }
+       ]
+      },
+      "heiler": {
+       "satz": "Steh hinter Samarog und gib Stability vor Welle und Schwung. Heil den Festgehaltenen, bis die Breakbar bricht.",
+       "kurz": "Gib Stability vor Welle und Schwung, heil Festgehaltene."
+      },
+      "gruen": {
+       "satz": "Mit dem großen Kreis bist du festgehalten. Bleib stehen, dein Partner kommt in deine Mitte. Alle anderen gehen raus.",
+       "kurz": "Bleib stehen, dein Partner kommt in deine Mitte.",
+       "objekte": [
+        {
+         "art": "kreis",
+         "mechanik": "S.Pls",
+         "ort": "speer_1",
+         "text": "Speer: aus dem Kreis",
+         "boden": "leuchtend"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "S.Pls",
+         "ort": "speer_2",
+         "boden": "leuchtend"
+        },
+        {
+         "art": "boss",
+         "ort": "boss_e_cm"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_e_cm",
+         "text": "Gruppe",
+         "begriff": "Gruppe bei Samarog"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "B.Gr",
+         "ort": "gruen_weg",
+         "text": "Großer Kreis",
+         "boden": "warnung"
+        },
+        {
+         "art": "kreis",
+         "mechanik": "S.Gr",
+         "ort": "gruen_weg",
+         "boden": "teilen"
+        },
+        {
+         "art": "du",
+         "ort": "gruen_weg"
+        }
+       ]
+      },
+      "schieber": {
+       "satz": "Mach Schaden, spar Wegstoßen und Ziehen für Rigom in der nächsten Pause.",
+       "kurz": "Mach Schaden, heb Stöße für Rigom auf."
+      }
+     }
+    }
+   }
+  }
+ ],
+ "mechaniken": [
+  {
+   "id": "samarog",
+   "form": "boss",
+   "text": {
+    "name": "Samarog",
+    "was": "Samarog ist ein riesiger Krieger mit zwei Speeren. Er verfolgt einen Spieler und hält alle 10 % jemanden fest."
+   },
+   "art": "wissen",
+   "info": "Samarog verfolgt einen Spieler und hält alle 10 % jemanden fest.",
+   "tun": "Brich jede Breakbar mit Betäuben und Wegstoßen."
+  },
+  {
+   "ei_name": "S.Fix",
+   "form": "faden",
+   "farbe": "lila",
+   "art": "aufgabe",
+   "info": "Samarog verfolgt zuerst den Nächsten, später den Entferntesten.",
+   "tun": "Führ ihn nach Absprache und dreh ihn von der Gruppe weg."
+  },
+  {
+   "ei_name": "Brtlzd",
+   "form": "symbol",
+   "art": "cc",
+   "info": "Samarog hält einen Spieler fest, bis seine Breakbar bricht.",
+   "tun": "Brich die Breakbar sofort mit Betäuben und Wegstoßen.",
+   "zeit": {
+    "lebt": 11200,
+    "quelle": "L3",
+    "beleg": "90 Brutalize in 10 eigenen Logs: gebrochen nach 0,2 bis 11,2 s (Median 6,2 s). Die zwei Fehlschläge töteten 9,1 und 10,8 s nach dem Festhalten."
+   }
+  },
+  {
+   "ei_name": "CC.Sam",
+   "form": "symbol",
+   "art": "cc",
+   "info": "Samarog hat eine Breakbar, wenn er Brutalize wirkt.",
+   "tun": "Heb Betäuben und Wegstoßen dafür auf."
+  },
+  {
+   "ei_name": "CC.Sam End",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Die Breakbar ist gebrochen, Brutalize ist vorbei.",
+   "tun": "Mach weiter Schaden."
+  },
+  {
+   "ei_name": "CC.Sam Fail",
+   "form": "symbol",
+   "art": "cc",
+   "info": "Bricht die Breakbar nicht, stirbt der Festgehaltene.",
+   "tun": "Brich die Breakbar sofort, wenn Samarog springt."
+  },
+  {
+   "ei_name": "B.Gr",
+   "form": "kreis",
+   "r": 300,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "aufgabe",
+   "info": "Der große Kreis füllt sich in 6 Sekunden und explodiert.",
+   "tun": "Lauf von der Gruppe weg, dein Partner kommt in deine Mitte.",
+   "verhalten": {
+    "art": "laedt",
+    "beleg": "Der große orange Kreis füllt sich in sechs Sekunden bis zum Rand, dann explodiert er.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "takt": 24000,
+    "laedt": 6000,
+    "lebt": 6000,
+    "quelle": "L3",
+    "beleg": "10 eigene Logs: alle 24,0 s (108 Abstände), Explosion 6,0 s nach dem Aufbringen (94 Fälle). Im Normalmodus erst nach der ersten Pause, im CM ab 3 s."
+   }
+  },
+  {
+   "ei_name": "S.Gr",
+   "form": "kreis",
+   "r": 80,
+   "farbe": "gruen",
+   "quelle": "Q4",
+   "anzahl": {
+    "min": 2,
+    "max": 2
+   },
+   "zuweisung": "frei",
+   "art": "aufgabe",
+   "info": "Der kleine Kreis gehört in die Mitte des großen Kreises.",
+   "tun": "Lauf zum Spieler mit dem großen Kreis.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Der kleine grüne Kreis bleibt fest in der Mitte des großen Kreises liegen.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "lebt": 6000,
+    "quelle": "L3",
+    "beleg": "Der kleine Kreis kommt mit dem großen und endet mit ihm nach 6,0 s (10 eigene Logs)."
+   }
+  },
+  {
+   "ei_name": "Gr.Fl",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Der große Kreis explodiert und kostet rund 80 % Leben.",
+   "tun": "Geh aus dem großen Kreis, wenn du keinen Kreis hast."
+  },
+  {
+   "ei_name": "G.Fix",
+   "form": "faden",
+   "farbe": "orange",
+   "art": "aufgabe",
+   "info": "In den Pausen verfolgt Guldhem einen Spieler.",
+   "tun": "Halt Guldhem bei der Gruppe, weg von Rigom."
+  },
+  {
+   "ei_name": "R.Fix",
+   "form": "faden",
+   "farbe": "rot",
+   "art": "aufgabe",
+   "info": "In den Pausen verfolgt Rigom einen Spieler.",
+   "tun": "Halt Rigom in Samarogs Nische."
+  },
+  {
+   "ei_name": "G.Str",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Stehen Guldhem und Rigom zu nah, verbinden sich ihre Schilde.",
+   "tun": "Halt Rigom in der Nische, weit weg von Guldhem."
+  },
+  {
+   "ei_name": "R.Str",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Stehen Guldhem und Rigom zu nah, verbinden sich ihre Schilde.",
+   "tun": "Halt Rigom in der Nische, weit weg von Guldhem."
+  },
+  {
+   "ei_name": "S.Rt",
+   "form": "strahl",
+   "farbe": "rot",
+   "art": "ausweichen",
+   "info": "Liegen viele Speere, zieht Samarog sie zurück und sie treffen unterwegs.",
+   "tun": "Geh aus den roten Pfeilen am Boden, sie zeigen die Bahn."
+  },
+  {
+   "ei_name": "S.Pls",
+   "form": "kreis",
+   "r": 240,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Ein Speer am Boden pulst regelmäßig Schaden.",
+   "tun": "Halt Abstand zu Speeren am Boden.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Der eingeschlagene Speer bleibt als orange Kreis am Boden und pulst dort regelmäßig.",
+    "quelle": "Q3"
+   }
+  },
+  {
+   "ei_name": "S.Spwn",
+   "form": "kreis",
+   "r": 240,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Ein neuer Speer schlägt in einem Kreis ein und trifft hart.",
+   "tun": "Verlass den Kreis vor dem Einschlag.",
+   "zeit": {
+    "erstes": 23600,
+    "takt": 20000,
+    "quelle": "L3",
+    "beleg": "Replay im Normalmodus: erster Speer bei 23,6 s, dann alle 20,0 s, ab der ersten Pause zwei, später drei zugleich. Im CM alle 5 s (Top-Log)."
+   }
+  },
+  {
+   "ei_name": "Wall",
+   "form": "wand",
+   "farbe": "rot",
+   "art": "ausweichen",
+   "info": "Die Speerwand am Arenarand macht schweren Schaden.",
+   "tun": "Bleib weg vom Rand, hol dir vorher Stability."
+  },
+  {
+   "ei_name": "Shck.Wv Ctr",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Samarog rammt beide Speere in den Boden vor ihm.",
+   "tun": "Geh aus dem Einschlag vor Samarog."
+  },
+  {
+   "ei_name": "Schk.Wv",
+   "form": "ring",
+   "farbe": "lila",
+   "r": 1000,
+   "quelle": "L3",
+   "art": "ausweichen",
+   "info": "Eine Welle läuft von den Speeren nach außen und stößt weg.",
+   "tun": "Spring über die Welle oder hol dir Stability.",
+   "verhalten": {
+    "art": "waechst",
+    "beleg": "Die Schockwelle breitet sich als Ring von den eingeschlagenen Speeren nach außen aus.",
+    "quelle": "Q5"
+   },
+   "zeit": {
+    "waechst": 2400,
+    "lebt": 2500,
+    "quelle": "L3",
+    "beleg": "168 Treffer in 11 Logs: Die Welle läuft vom Einschlag rund 400 Einheiten je Sekunde nach außen und trifft bis 993 weit, spätestens 2,5 s nach dem Einschlag."
+   }
+  },
+  {
+   "ei_name": "Swp",
+   "form": "kegel",
+   "farbe": "lila",
+   "art": "ausweichen",
+   "info": "Samarogs Speer schwingt hin und zurück und stößt dich weg.",
+   "tun": "Weich beiden Schwüngen aus oder hol dir Stability.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Der Schwung trifft als Fächer vor Samarog, er schwingt zweimal an derselben Stelle.",
+    "quelle": "Q3"
+   },
+   "r": 600,
+   "breite": 180,
+   "quelle": "L3",
+   "zeit": {
+    "lebt": 3300,
+    "quelle": "L3",
+    "beleg": "139 Treffer in 11 Logs, 2,2 bis 3,2 s nach Cast-Beginn: 80 % höchstens 85 Grad neben der Blickrichtung, 90 % höchstens 533 vom Boss."
+   }
+  },
+  {
+   "ei_name": "Slam",
+   "form": "kegel",
+   "farbe": "rot",
+   "art": "ausweichen",
+   "info": "Unter 33 % schlägt Samarog schwer nach vorn.",
+   "tun": "Geh seitlich aus dem Bereich vor ihm.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Der Schlag trifft die Fläche direkt vor Samarog und bleibt dort.",
+    "quelle": "Q3"
+   },
+   "r": 900,
+   "breite": 30,
+   "quelle": "L3",
+   "zeit": {
+    "lebt": 1900,
+    "quelle": "L3",
+    "beleg": "16 Treffer in 11 Logs, 1,8 s nach Cast-Beginn: alle höchstens 12 Grad neben der Blickrichtung, bis 854 vom Boss."
+   }
+  },
+  {
+   "ei_name": "Trpl",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Bei 66 und 33 % stürmt Samarog zu seiner Nische.",
+   "tun": "Geh aus dem Weg zwischen Samarog und seiner Nische."
+  },
+  {
+   "ei_name": "Stun",
+   "form": "kreis",
+   "farbe": "orange",
+   "art": "ausweichen",
+   "info": "Guldhems Kreise betäuben dich, wenn du keine Stability hast.",
+   "tun": "Geh aus den Kreisen oder hol dir Stability."
+  }
+ ],
+ "geplant_gespielt": {
+  "geplant": "Der Tank hält Samarog mittig, die Gruppe bricht jede Breakbar. In den Pausen stößt einer Rigom zu Samarog, die Gruppe tötet Guldhem.",
+  "quelle": "Q1",
+  "punkte": [
+   {
+    "thema": "Betäuben",
+    "heute": "Gruppen setzen auf Betäuben und Stability. Manchmal tankt ein DPS, dann brechen Supports nur Breakbars.",
+    "quelle": "Q2",
+    "sicherheit": "wahrscheinlich"
+   },
+   {
+    "thema": "Aufstellung",
+    "heute": "Der Tank steht oberhalb oder unterhalb, die Gruppe hinter Samarog.",
+    "quelle": "Q3",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Pausen",
+    "heute": "Guldhem stirbt bei der Gruppe, Rigom bleibt in der Nische.",
+    "quelle": "L1",
+    "sicherheit": "sicher"
+   }
+  ]
+ },
+ "cheese": [
+  {
+   "titel": "Rigom mit einem Spieler steuern",
+   "text": "Ein Spieler hält Rigom mit Stoßen und Ziehen allein in der Nische. Der Rest macht Schaden auf Guldhem.",
+   "wer": "Alle mit passender Klasse, zum Beispiel Druid oder Wächter",
+   "risiko": "Fällt dieser Spieler aus, läuft Rigom zu Guldhem und beide werden stärker.",
+   "voraussetzungen": [
+    "Ein Spieler mit mehreren Stoß- und Ziehfähigkeiten",
+    "Absprache vor dem Kampf"
+   ],
+   "ausloeser": "Samarog stürmt bei 66 oder 33 % in seine Nische.",
+   "abbruch": "Rigom läuft trotz Stößen zur Gruppe.",
+   "rueckfall": "Alle helfen beim Stoßen, wie sonst auch.",
+   "quelle": "Q1"
+  }
+ ],
+ "videos": [
+  {
+   "titel": "Snow Crows [SC] Daily Samarog CM (3:24) - Power Weaver",
+   "kanal": "kerkhoven",
+   "datum": "2026-08-25",
+   "url": "https://www.youtube.com/watch?v=iAGTIlw_EqQ",
+   "art": "rekord",
+   "modus": "cm",
+   "zeitmarke_s": 57
+  },
+  {
+   "titel": "Samarog: SIN Training POV",
+   "kanal": "Heltzer",
+   "datum": "2026-08-20",
+   "url": "https://www.youtube.com/watch?v=TY3Yoh_47-M",
+   "art": "pov",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  },
+  {
+   "titel": "[LN] Samarog 2:43 Ritualist PoV",
+   "kanal": "Toilet Gw2",
+   "datum": "2026-06-07",
+   "url": "https://www.youtube.com/watch?v=lYxbR2VVRAE",
+   "art": "rekord",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  }
+ ],
+ "unklar": [
+  {
+   "id": "speedrun-ausloeser",
+   "thema": "Wer die Pause beendet",
+   "text": "Die Speedrun-Regeln nennen einmal Rigom, einmal Guldhem. Laut Wiki nimmt Rigoms Tod Guldhem das Schild.",
+   "quellen": [
+    "Q5"
+   ],
+   "bezug": [
+    "mechanik:R.Str"
+   ]
+  },
+  {
+   "id": "g_a572_schlag-speere",
+   "thema": "Wie Samarog nach vorn schlägt",
+   "text": "Snow Crows und Hardstuck nennen einen Speer. Das Wiki beschreibt beide Speere. Der Text sagt nur: schlägt nach vorn.",
+   "quellen": [
+    "Q3",
+    "Q1",
+    "Q5"
+   ],
+   "bezug": [
+    "mechanik:Slam"
+   ]
+  },
+  {
+   "id": "g_a573_randspeere",
+   "thema": "Was die Randspeere tun",
+   "text": "Hardstuck nennt Dauerschaden und sofortigen Tod bei Rückstoß hinein. Eine Prozentzahl steht in keiner Quelle.",
+   "quellen": [
+    "Q1",
+    "Q4"
+   ],
+   "bezug": [
+    "mechanik:Wall"
+   ]
+  },
+  {
+   "id": "g_nische-form",
+   "thema": "Form der Nische",
+   "text": "Die Nische ist geschätzt, nur ihre Lage links ist sicher.",
+   "quellen": [
+    "Q6"
+   ],
+   "bezug": [
+    "ort:boss_b"
+   ]
+  },
+  {
+   "id": "g_speer-orte",
+   "thema": "Wo Speere landen",
+   "text": "Speere landen bei wechselnden Spielern; die Skizze zeigt Beispielorte.",
+   "quellen": [
+    "Q4"
+   ],
+   "bezug": [
+    "mechanik:S.Pls"
+   ]
+  },
+  {
+   "id": "cm-speermuster",
+   "thema": "Speermuster im CM",
+   "text": "Die festen Speermuster im CM stammen nur aus einer älteren Quelle.",
+   "quellen": [
+    "Q2"
+   ],
+   "bezug": [
+    "mechanik:S.Spwn"
+   ]
+  }
+ ],
+ "mechanik_liste": [
+  {
+   "id": "fuehren",
+   "name": "Samarog führen",
+   "karten": [
+    "S.Fix"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "tank": null
+    },
+    "schritte": [
+     "p1",
+     "p2",
+     "p3"
+    ]
+   },
+   "szene": {
+    "dauer": 7000,
+    "zeitachse": {
+     "start": 23130
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "samarog",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fuehren_boss"
+       }
+      ],
+      "blick": "du"
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fuehren_gruppe_1"
+       },
+       {
+        "t": 4000,
+        "ort": "fuehren_gruppe_2"
+       }
+      ],
+      "text": "Gruppe"
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "fuehren_tank_1"
+       },
+       {
+        "t": 1000,
+        "ort": "fuehren_tank_1"
+       },
+       {
+        "t": 3000,
+        "ort": "fuehren_tank_2"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "stern",
+      "art": "faden",
+      "legende": "Folgt dir",
+      "mechanik": "S.Fix",
+      "an": "boss",
+      "zu": "du",
+      "von": 0,
+      "beispiel": true
+     },
+     {
+      "id": "ziel_halten",
+      "art": "ziel",
+      "ort": "fuehren_tank_2",
+      "von": 0
+     }
+    ],
+    "schritte": [
+     {
+      "id": "verfolgt",
+      "t": 0,
+      "ansage": "Samarog verfolgt dich",
+      "text": "Lauf auf die Seite von Samarog, die von der Gruppe weg zeigt.",
+      "befehl": "Lauf auf die Seite weg von der Gruppe."
+     },
+     {
+      "id": "halten",
+      "t": 3000,
+      "ansage": "Hier halten",
+      "text": "Bleib dort stehen, dann schlägt er von der Gruppe weg.",
+      "befehl": "Bleib stehen und halt ihn dort."
+     }
+    ]
+   }
+  },
+  {
+   "id": "breakbar",
+   "name": "Breakbar brechen",
+   "karten": [
+    "CC.Sam",
+    "Brtlzd",
+    "CC.Sam Fail"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "p1",
+     "p2",
+     "p3"
+    ]
+   },
+   "szene": {
+    "dauer": 12000,
+    "zeitachse": {
+     "start": 54950
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "samarog",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "breakbar_boss_1"
+       },
+       {
+        "t": 940,
+        "ort": "breakbar_boss_2",
+        "art": "sprung"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "brechen"
+      ],
+      "breakbar": {
+       "von": 940,
+       "bis": 4500,
+       "beleg": {
+        "quelle": "L3",
+        "satz": "Beispiel-Log: gebrochen 3,6 s nach dem Festhalten (Median 6,2 s)."
+       }
+      }
+     },
+     {
+      "id": "boss_voll",
+      "art": "boss",
+      "marke": "samarog",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "breakbar_boss_1"
+       },
+       {
+        "t": 940,
+        "ort": "breakbar_boss_2",
+        "art": "sprung"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L3",
+      "nur_in": [
+       "warten"
+      ],
+      "breakbar": {
+       "von": 940,
+       "bis": 10000,
+       "ende": 1,
+       "beleg": {
+        "quelle": "L3",
+        "satz": "Fehlschlaege in eigenen Logs: Tod 9,1 und 10,8 s nach dem Festhalten."
+       }
+      }
+     },
+     {
+      "id": "opfer",
+      "art": "spieler",
+      "text": "Festgehalten",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "breakbar_opfer"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "breakbar_gruppe_1"
+       },
+       {
+        "t": 1500,
+        "ort": "breakbar_gruppe_2"
+       },
+       {
+        "t": 3000,
+        "ort": "breakbar_gruppe_3"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "fest",
+      "art": "marke",
+      "symbol": "festgehalten",
+      "legende": "Festgehalten",
+      "mechanik": "Brtlzd",
+      "an": "opfer",
+      "von": 940,
+      "bis": 4500,
+      "beispiel": true,
+      "nur_in": [
+       "brechen"
+      ]
+     },
+     {
+      "id": "fest_lang",
+      "art": "marke",
+      "symbol": "festgehalten",
+      "legende": "Festgehalten",
+      "mechanik": "Brtlzd",
+      "an": "opfer",
+      "von": 940,
+      "bis": 10000,
+      "beispiel": true,
+      "nur_in": [
+       "warten"
+      ]
+     },
+     {
+      "id": "gebrochen",
+      "art": "marke",
+      "symbol": "gebrochen",
+      "legende": "Breakbar gebrochen",
+      "mechanik": "CC.Sam",
+      "an": "boss",
+      "von": 4500,
+      "beispiel": true,
+      "nur_in": [
+       "brechen"
+      ]
+     },
+     {
+      "id": "opfer_tot",
+      "art": "marke",
+      "symbol": "tot",
+      "legende": "Tot",
+      "mechanik": "CC.Sam Fail",
+      "an": "opfer",
+      "von": 10000,
+      "beispiel": true,
+      "nur_in": [
+       "warten"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "sprung",
+      "t": 0,
+      "ansage": "Samarog springt",
+      "text": "Halt dich bereit, er springt auf den Spieler, den er verfolgt.",
+      "befehl": "Halt dein Betäuben bereit.",
+      "bild": 1200
+     },
+     {
+      "id": "brechen",
+      "t": 1500,
+      "ansage": "Breakbar brechen",
+      "text": "Setz sofort Betäuben und Wegstoßen auf Samarog ein.",
+      "nur_in": [
+       "brechen"
+      ],
+      "befehl": "Betäub Samarog sofort."
+     },
+     {
+      "id": "frei",
+      "t": 4500,
+      "ansage": "Breakbar gebrochen",
+      "text": "Mach weiter Schaden, der Festgehaltene ist frei.",
+      "nur_in": [
+       "brechen"
+      ],
+      "befehl": "Mach weiter Schaden."
+     },
+     {
+      "id": "kein_cc",
+      "t": 1500,
+      "ansage": "Niemand bricht sie",
+      "text": "Merk dir: Ohne Betäuben hält Samarog ihn weiter fest.",
+      "nur_in": [
+       "warten"
+      ],
+      "befehl": "Setz sofort Betäuben ein."
+     },
+     {
+      "id": "tot",
+      "t": 10000,
+      "ansage": "Festgehaltener stirbt",
+      "text": "Merk dir: Nach rund zehn Sekunden schlägt er ihn tot.",
+      "nur_in": [
+       "warten"
+      ],
+      "befehl": "Brich die Breakbar vor zehn Sekunden."
+     }
+    ],
+    "varianten": [
+     {
+      "id": "brechen",
+      "art": "richtig",
+      "name": "Sofort brechen"
+     },
+     {
+      "id": "warten",
+      "art": "falsch",
+      "name": "Nicht brechen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "kreise",
+   "name": "Großer und kleiner Kreis",
+   "karten": [
+    "B.Gr",
+    "S.Gr",
+    "Gr.Fl"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "gruen": {
+      "variante": "gross"
+     },
+     "dps": {
+      "variante": "klein"
+     }
+    },
+    "schritte": [
+     "p2",
+     "split2",
+     "p3"
+    ]
+   },
+   "szene": {
+    "dauer": 9500,
+    "ausschnitt": [
+     -4150,
+     2770,
+     -2850,
+     4070
+    ],
+    "zeitachse": {
+     "start": 169716
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "samarog",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kreise_boss_1"
+       },
+       {
+        "t": 4000,
+        "ort": "kreise_boss_1"
+       },
+       {
+        "t": 5000,
+        "ort": "kreise_boss_2"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L3"
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kreise_gruppe_1"
+       },
+       {
+        "t": 1000,
+        "ort": "kreise_gruppe_2"
+       },
+       {
+        "t": 3000,
+        "ort": "kreise_gruppe_3"
+       },
+       {
+        "t": 4000,
+        "ort": "kreise_gruppe_4"
+       },
+       {
+        "t": 8500,
+        "ort": "kreise_gruppe_5"
+       }
+      ],
+      "text": "Gruppe"
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kreise_gross_1"
+       },
+       {
+        "t": 1000,
+        "ort": "kreise_gross_1"
+       },
+       {
+        "t": 2000,
+        "ort": "kreise_gross_2"
+       },
+       {
+        "t": 3000,
+        "ort": "kreise_gross_3"
+       },
+       {
+        "t": 4000,
+        "ort": "kreise_gross_4"
+       },
+       {
+        "t": 7400,
+        "ort": "kreise_gross_4"
+       },
+       {
+        "t": 8500,
+        "ort": "kreise_gross_5"
+       }
+      ],
+      "nur_in": [
+       "gross"
+      ]
+     },
+     {
+      "id": "partner_k",
+      "art": "spieler",
+      "text": "Partner",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kreise_klein_1"
+       },
+       {
+        "t": 1000,
+        "ort": "kreise_klein_2"
+       },
+       {
+        "t": 2000,
+        "ort": "kreise_klein_3"
+       },
+       {
+        "t": 3000,
+        "ort": "kreise_klein_4"
+       },
+       {
+        "t": 5000,
+        "ort": "kreise_klein_5"
+       },
+       {
+        "t": 6400,
+        "ort": "kreise_klein_5"
+       },
+       {
+        "t": 7000,
+        "ort": "kreise_klein_6"
+       },
+       {
+        "t": 8500,
+        "ort": "kreise_klein_6"
+       },
+       {
+        "t": 9500,
+        "ort": "kreise_klein_7"
+       }
+      ],
+      "nur_in": [
+       "gross"
+      ]
+     },
+     {
+      "id": "du_klein",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kreise_klein_1"
+       },
+       {
+        "t": 1000,
+        "ort": "kreise_klein_2"
+       },
+       {
+        "t": 2000,
+        "ort": "kreise_klein_3"
+       },
+       {
+        "t": 3000,
+        "ort": "kreise_klein_4"
+       },
+       {
+        "t": 5000,
+        "ort": "kreise_klein_5"
+       },
+       {
+        "t": 6400,
+        "ort": "kreise_klein_5"
+       },
+       {
+        "t": 7000,
+        "ort": "kreise_klein_6"
+       },
+       {
+        "t": 8500,
+        "ort": "kreise_klein_6"
+       },
+       {
+        "t": 9500,
+        "ort": "kreise_klein_7"
+       }
+      ],
+      "nur_in": [
+       "klein"
+      ]
+     },
+     {
+      "id": "partner_g",
+      "art": "spieler",
+      "text": "Partner",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kreise_gross_1"
+       },
+       {
+        "t": 1000,
+        "ort": "kreise_gross_1"
+       },
+       {
+        "t": 2000,
+        "ort": "kreise_gross_2"
+       },
+       {
+        "t": 3000,
+        "ort": "kreise_gross_3"
+       },
+       {
+        "t": 4000,
+        "ort": "kreise_gross_4"
+       },
+       {
+        "t": 7400,
+        "ort": "kreise_gross_4"
+       },
+       {
+        "t": 8500,
+        "ort": "kreise_gross_5"
+       }
+      ],
+      "nur_in": [
+       "klein"
+      ]
+     },
+     {
+      "id": "du_stack",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kreise_gruppe_1"
+       },
+       {
+        "t": 1000,
+        "ort": "kreise_gruppe_2"
+       },
+       {
+        "t": 3000,
+        "ort": "kreise_gruppe_3"
+       },
+       {
+        "t": 4000,
+        "ort": "kreise_gruppe_4"
+       }
+      ],
+      "nur_in": [
+       "stack"
+      ]
+     },
+     {
+      "id": "klein_stack",
+      "art": "spieler",
+      "text": "Partner",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kreise_gruppe_1"
+       },
+       {
+        "t": 1000,
+        "ort": "kreise_gruppe_2"
+       },
+       {
+        "t": 3000,
+        "ort": "kreise_gruppe_3"
+       },
+       {
+        "t": 4000,
+        "ort": "kreise_gruppe_4"
+       }
+      ],
+      "nur_in": [
+       "stack"
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "kreis_g",
+      "art": "kreis",
+      "boden": "warnung",
+      "legende": "Großer Kreis",
+      "mechanik": "B.Gr",
+      "an": "du",
+      "von": 0,
+      "nur_in": [
+       "gross"
+      ]
+     },
+     {
+      "id": "kreis_k",
+      "art": "kreis",
+      "boden": "teilen",
+      "legende": "Kleiner Kreis",
+      "mechanik": "S.Gr",
+      "an": "partner_k",
+      "von": 0,
+      "nur_in": [
+       "gross"
+      ]
+     },
+     {
+      "id": "gross_k",
+      "art": "kreis",
+      "boden": "warnung",
+      "legende": "Großer Kreis",
+      "mechanik": "B.Gr",
+      "an": "partner_g",
+      "von": 0,
+      "nur_in": [
+       "klein"
+      ],
+      "hinein": true
+     },
+     {
+      "id": "klein_k",
+      "art": "kreis",
+      "boden": "teilen",
+      "legende": "Kleiner Kreis",
+      "mechanik": "S.Gr",
+      "an": "du_klein",
+      "von": 0,
+      "nur_in": [
+       "klein"
+      ]
+     },
+     {
+      "id": "gross_s",
+      "art": "kreis",
+      "boden": "warnung",
+      "legende": "Großer Kreis",
+      "mechanik": "B.Gr",
+      "an": "du_stack",
+      "von": 0,
+      "nur_in": [
+       "stack"
+      ]
+     },
+     {
+      "id": "klein_s",
+      "art": "kreis",
+      "boden": "teilen",
+      "legende": "Kleiner Kreis",
+      "mechanik": "S.Gr",
+      "an": "klein_stack",
+      "von": 0,
+      "nur_in": [
+       "stack"
+      ]
+     },
+     {
+      "id": "getroffen",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "Gr.Fl",
+      "an": "gruppe",
+      "von": 6000,
+      "beispiel": true,
+      "nur_in": [
+       "stack"
+      ]
+     },
+     {
+      "id": "ziel_weg",
+      "art": "ziel",
+      "ort": "kreise_gross_3",
+      "von": 0,
+      "bis": 6500,
+      "beispiel": true,
+      "nur_in": [
+       "gross"
+      ]
+     },
+     {
+      "id": "ziel_partner",
+      "art": "ziel",
+      "an": "partner_g",
+      "von": 0,
+      "bis": 6500,
+      "beispiel": true,
+      "nur_in": [
+       "klein"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "weg",
+      "t": 0,
+      "ansage": "Großer Kreis auf dir",
+      "text": "Lauf sofort von der Gruppe weg.",
+      "nur_in": [
+       "gross"
+      ],
+      "befehl": "Lauf von der Gruppe weg."
+     },
+     {
+      "id": "stehen",
+      "t": 3000,
+      "ansage": "Stehen bleiben",
+      "text": "Bleib stehen, bis dein Partner in deiner Mitte steht.",
+      "nur_in": [
+       "gross"
+      ],
+      "befehl": "Bleib stehen, bis dein Partner da ist."
+     },
+     {
+      "id": "zurueck",
+      "t": 6500,
+      "ansage": "Explosion vorbei",
+      "text": "Geh zurück zur Gruppe.",
+      "nur_in": [
+       "gross"
+      ],
+      "befehl": "Stell dich wieder in die Gruppe."
+     },
+     {
+      "id": "mit",
+      "t": 0,
+      "ansage": "Kleiner Kreis auf dir",
+      "text": "Geh mit deinem Partner mit, er trägt den großen Kreis.",
+      "nur_in": [
+       "klein"
+      ],
+      "befehl": "Folge deinem Partner."
+     },
+     {
+      "id": "mitte",
+      "t": 3000,
+      "ansage": "In seine Mitte",
+      "text": "Stell dich in seine Mitte, bis der große Kreis explodiert.",
+      "nur_in": [
+       "klein"
+      ],
+      "befehl": "Stell dich in seine Mitte."
+     },
+     {
+      "id": "zurueck_k",
+      "t": 6500,
+      "ansage": "Explosion vorbei",
+      "text": "Geh zurück zur Gruppe.",
+      "nur_in": [
+       "klein"
+      ],
+      "befehl": "Stell dich wieder in die Gruppe."
+     },
+     {
+      "id": "bleiben",
+      "t": 0,
+      "ansage": "Großer Kreis im Stack",
+      "text": "Bleib nie mit dem großen Kreis in der Gruppe stehen.",
+      "nur_in": [
+       "stack"
+      ],
+      "befehl": "Lauf mit dem großen Kreis aus der Gruppe."
+     },
+     {
+      "id": "explodiert",
+      "t": 6000,
+      "ansage": "Explosion trifft alle",
+      "text": "Merk dir: Der große Kreis trifft jeden in ihm schwer.",
+      "nur_in": [
+       "stack"
+      ],
+      "befehl": "Bring den großen Kreis weg von allen."
+     }
+    ],
+    "varianten": [
+     {
+      "id": "gross",
+      "art": "richtig",
+      "name": "Großer Kreis"
+     },
+     {
+      "id": "klein",
+      "art": "richtig",
+      "name": "Kleiner Kreis"
+     },
+     {
+      "id": "stack",
+      "art": "falsch",
+      "name": "Im Stack"
+     }
+    ]
+   }
+  },
+  {
+   "id": "speere",
+   "name": "Speeren ausweichen",
+   "karten": [
+    "S.Spwn",
+    "S.Pls"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "p1",
+     "p2",
+     "p3"
+    ]
+   },
+   "szene": {
+    "dauer": 6000,
+    "zeitachse": {
+     "start": 63642,
+     "spruenge": [
+      {
+       "bei": 3000,
+       "ms": 17000
+      }
+     ]
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "samarog",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "speere_boss_1"
+       },
+       {
+        "t": 2900,
+        "ort": "speere_boss_1"
+       },
+       {
+        "t": 3000,
+        "ort": "speere_boss_2",
+        "art": "sprung"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L3"
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "speere_gruppe_1"
+       },
+       {
+        "t": 2900,
+        "ort": "speere_gruppe_1"
+       },
+       {
+        "t": 3000,
+        "ort": "speere_gruppe_2",
+        "art": "sprung"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "speer_1",
+      "art": "kreis",
+      "boden": "leuchtend",
+      "legende": "Speer",
+      "mechanik": "S.Pls",
+      "ort": "speere_speer_1",
+      "von": 0,
+      "beispiel": true
+     },
+     {
+      "id": "speer_2",
+      "art": "kreis",
+      "boden": "leuchtend",
+      "legende": "Speer",
+      "mechanik": "S.Pls",
+      "ort": "speere_speer_2",
+      "von": 3000,
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "einschlag",
+      "t": 0,
+      "ansage": "Speer schlägt ein",
+      "text": "Halt Abstand, der Speer pulst Schaden um sich.",
+      "befehl": "Halt Abstand zum Speer."
+     },
+     {
+      "id": "naechster",
+      "t": 3000,
+      "ansage": "Alle 20 s ein Speer",
+      "text": "Lauf nie durch einen Speer, auch nicht beim Ausweichen.",
+      "befehl": "Lauf um die Speere herum."
+     }
+    ]
+   }
+  },
+  {
+   "id": "rueckruf",
+   "name": "Speer-Rückruf ausweichen",
+   "karten": [
+    "S.Rt"
+   ],
+   "modi": [
+    "cm"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "p2",
+     "p3"
+    ]
+   },
+   "szene": {
+    "dauer": 5800,
+    "zeitachse": {
+     "start": 132000
+    },
+    "varianten": [
+     {
+      "id": "richtig",
+      "art": "richtig",
+      "name": "Neben den Bahnen"
+     },
+     {
+      "id": "falsch",
+      "art": "falsch",
+      "name": "Auf einer Bahn"
+     }
+    ],
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "samarog",
+      "beispiel": true,
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rueckruf_boss_0"
+       },
+       {
+        "t": 800,
+        "ort": "rueckruf_boss_1"
+       },
+       {
+        "t": 1400,
+        "ort": "rueckruf_boss_2"
+       },
+       {
+        "t": 2000,
+        "ort": "rueckruf_boss_3"
+       },
+       {
+        "t": 2633,
+        "ort": "rueckruf_boss_4"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "text": "Gruppe",
+      "beispiel": true,
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rueckruf_gruppe_0"
+       },
+       {
+        "t": 1200,
+        "ort": "rueckruf_gruppe_1"
+       },
+       {
+        "t": 2000,
+        "ort": "rueckruf_gruppe_2"
+       },
+       {
+        "t": 2633,
+        "ort": "rueckruf_gruppe_3"
+       },
+       {
+        "t": 3400,
+        "ort": "rueckruf_gruppe_4"
+       },
+       {
+        "t": 4000,
+        "ort": "rueckruf_gruppe_5"
+       },
+       {
+        "t": 4600,
+        "ort": "rueckruf_gruppe_6"
+       },
+       {
+        "t": 5200,
+        "ort": "rueckruf_gruppe_7"
+       },
+       {
+        "t": 5800,
+        "ort": "rueckruf_gruppe_8"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L4",
+      "zeige_weg": true,
+      "nur_in": [
+       "richtig"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rueckruf_du_0"
+       },
+       {
+        "t": 1200,
+        "ort": "rueckruf_du_1"
+       },
+       {
+        "t": 2000,
+        "ort": "rueckruf_du_2"
+       },
+       {
+        "t": 2633,
+        "ort": "rueckruf_du_3"
+       },
+       {
+        "t": 3400,
+        "ort": "rueckruf_du_4"
+       },
+       {
+        "t": 4000,
+        "ort": "rueckruf_du_5"
+       },
+       {
+        "t": 4600,
+        "ort": "rueckruf_du_6"
+       },
+       {
+        "t": 5200,
+        "ort": "rueckruf_du_7"
+       },
+       {
+        "t": 5800,
+        "ort": "rueckruf_du_8"
+       }
+      ]
+     },
+     {
+      "id": "du_falsch",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L4",
+      "zeige_weg": true,
+      "nur_in": [
+       "falsch"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rueckruf_falsch_0"
+       },
+       {
+        "t": 1200,
+        "ort": "rueckruf_falsch_1"
+       },
+       {
+        "t": 2000,
+        "ort": "rueckruf_falsch_2"
+       },
+       {
+        "t": 2633,
+        "ort": "rueckruf_falsch_3"
+       },
+       {
+        "t": 3400,
+        "ort": "rueckruf_falsch_4"
+       },
+       {
+        "t": 4000,
+        "ort": "rueckruf_falsch_5"
+       },
+       {
+        "t": 4600,
+        "ort": "rueckruf_falsch_6"
+       },
+       {
+        "t": 5200,
+        "ort": "rueckruf_falsch_7"
+       },
+       {
+        "t": 5800,
+        "ort": "rueckruf_falsch_8"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "speer_01",
+      "art": "kreis",
+      "boden": "leuchtend",
+      "legende": "Speer",
+      "mechanik": "S.Pls",
+      "ort": "rueckruf_speer_01",
+      "von": 0,
+      "bis": 2633,
+      "beispiel": true
+     },
+     {
+      "id": "speer_02",
+      "art": "kreis",
+      "boden": "leuchtend",
+      "legende": "Speer",
+      "mechanik": "S.Pls",
+      "ort": "rueckruf_speer_02",
+      "von": 0,
+      "bis": 2633,
+      "beispiel": true
+     },
+     {
+      "id": "speer_03",
+      "art": "kreis",
+      "boden": "leuchtend",
+      "legende": "Speer",
+      "mechanik": "S.Pls",
+      "ort": "rueckruf_speer_03",
+      "von": 0,
+      "bis": 2633,
+      "beispiel": true
+     },
+     {
+      "id": "speer_04",
+      "art": "kreis",
+      "boden": "leuchtend",
+      "legende": "Speer",
+      "mechanik": "S.Pls",
+      "ort": "rueckruf_speer_04",
+      "von": 0,
+      "bis": 2633,
+      "beispiel": true
+     },
+     {
+      "id": "speer_05",
+      "art": "kreis",
+      "boden": "leuchtend",
+      "legende": "Speer",
+      "mechanik": "S.Pls",
+      "ort": "rueckruf_speer_05",
+      "von": 0,
+      "bis": 2633,
+      "beispiel": true
+     },
+     {
+      "id": "speer_06",
+      "art": "kreis",
+      "boden": "leuchtend",
+      "legende": "Speer",
+      "mechanik": "S.Pls",
+      "ort": "rueckruf_speer_06",
+      "von": 0,
+      "bis": 2633,
+      "beispiel": true
+     },
+     {
+      "id": "speer_07",
+      "art": "kreis",
+      "boden": "leuchtend",
+      "legende": "Speer",
+      "mechanik": "S.Pls",
+      "ort": "rueckruf_speer_07",
+      "von": 0,
+      "bis": 2633,
+      "beispiel": true
+     },
+     {
+      "id": "speer_08",
+      "art": "kreis",
+      "boden": "leuchtend",
+      "legende": "Speer",
+      "mechanik": "S.Pls",
+      "ort": "rueckruf_speer_08",
+      "von": 0,
+      "bis": 2633,
+      "beispiel": true
+     },
+     {
+      "id": "speer_09",
+      "art": "kreis",
+      "boden": "leuchtend",
+      "legende": "Speer",
+      "mechanik": "S.Pls",
+      "ort": "rueckruf_speer_09",
+      "von": 0,
+      "bis": 2633,
+      "beispiel": true
+     },
+     {
+      "id": "speer_10",
+      "art": "kreis",
+      "boden": "leuchtend",
+      "legende": "Speer",
+      "mechanik": "S.Pls",
+      "ort": "rueckruf_speer_10",
+      "von": 0,
+      "bis": 2633,
+      "beispiel": true
+     },
+     {
+      "id": "speer_11",
+      "art": "kreis",
+      "boden": "leuchtend",
+      "legende": "Speer",
+      "mechanik": "S.Pls",
+      "ort": "rueckruf_speer_11",
+      "von": 0,
+      "bis": 2633,
+      "beispiel": true
+     },
+     {
+      "id": "speer_12",
+      "art": "kreis",
+      "boden": "leuchtend",
+      "legende": "Speer",
+      "mechanik": "S.Pls",
+      "ort": "rueckruf_speer_12",
+      "von": 0,
+      "bis": 2633,
+      "beispiel": true
+     },
+     {
+      "id": "speer_13",
+      "art": "kreis",
+      "boden": "leuchtend",
+      "legende": "Speer",
+      "mechanik": "S.Pls",
+      "ort": "rueckruf_speer_13",
+      "von": 0,
+      "bis": 2633,
+      "beispiel": true
+     },
+     {
+      "id": "speer_14",
+      "art": "kreis",
+      "boden": "leuchtend",
+      "legende": "Speer",
+      "mechanik": "S.Pls",
+      "ort": "rueckruf_speer_14",
+      "von": 0,
+      "bis": 2633,
+      "beispiel": true
+     },
+     {
+      "id": "speer_15",
+      "art": "kreis",
+      "boden": "leuchtend",
+      "legende": "Speer",
+      "mechanik": "S.Pls",
+      "ort": "rueckruf_speer_15",
+      "von": 0,
+      "bis": 2633,
+      "beispiel": true
+     },
+     {
+      "id": "flug_01",
+      "art": "pfeil",
+      "bewegung": "gegner",
+      "mechanik": "S.Rt",
+      "legende": "Speer fliegt zurück",
+      "ort": "rueckruf_speer_01",
+      "nach": "rueckruf_boss_4",
+      "von": 2633,
+      "bis": 3943,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Top-Log CM eQjQ: alle 65 s fliegen alle Speere gerade zu Samarog."
+      }
+     },
+     {
+      "id": "flug_02",
+      "art": "pfeil",
+      "bewegung": "gegner",
+      "mechanik": "S.Rt",
+      "legende": "Speer fliegt zurück",
+      "ort": "rueckruf_speer_02",
+      "nach": "rueckruf_boss_4",
+      "von": 2633,
+      "bis": 3677,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Top-Log CM eQjQ: alle 65 s fliegen alle Speere gerade zu Samarog."
+      }
+     },
+     {
+      "id": "flug_03",
+      "art": "pfeil",
+      "bewegung": "gegner",
+      "mechanik": "S.Rt",
+      "legende": "Speer fliegt zurück",
+      "ort": "rueckruf_speer_03",
+      "nach": "rueckruf_boss_4",
+      "von": 2633,
+      "bis": 2956,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Top-Log CM eQjQ: alle 65 s fliegen alle Speere gerade zu Samarog."
+      }
+     },
+     {
+      "id": "flug_04",
+      "art": "pfeil",
+      "bewegung": "gegner",
+      "mechanik": "S.Rt",
+      "legende": "Speer fliegt zurück",
+      "ort": "rueckruf_speer_04",
+      "nach": "rueckruf_boss_4",
+      "von": 2633,
+      "bis": 3661,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Top-Log CM eQjQ: alle 65 s fliegen alle Speere gerade zu Samarog."
+      }
+     },
+     {
+      "id": "flug_05",
+      "art": "pfeil",
+      "bewegung": "gegner",
+      "mechanik": "S.Rt",
+      "legende": "Speer fliegt zurück",
+      "ort": "rueckruf_speer_05",
+      "nach": "rueckruf_boss_4",
+      "von": 2633,
+      "bis": 3896,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Top-Log CM eQjQ: alle 65 s fliegen alle Speere gerade zu Samarog."
+      }
+     },
+     {
+      "id": "flug_06",
+      "art": "pfeil",
+      "bewegung": "gegner",
+      "mechanik": "S.Rt",
+      "legende": "Speer fliegt zurück",
+      "ort": "rueckruf_speer_06",
+      "nach": "rueckruf_boss_4",
+      "von": 2633,
+      "bis": 3574,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Top-Log CM eQjQ: alle 65 s fliegen alle Speere gerade zu Samarog."
+      }
+     },
+     {
+      "id": "flug_07",
+      "art": "pfeil",
+      "bewegung": "gegner",
+      "mechanik": "S.Rt",
+      "legende": "Speer fliegt zurück",
+      "ort": "rueckruf_speer_07",
+      "nach": "rueckruf_boss_4",
+      "von": 2633,
+      "bis": 3182,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Top-Log CM eQjQ: alle 65 s fliegen alle Speere gerade zu Samarog."
+      }
+     },
+     {
+      "id": "flug_08",
+      "art": "pfeil",
+      "bewegung": "gegner",
+      "mechanik": "S.Rt",
+      "legende": "Speer fliegt zurück",
+      "ort": "rueckruf_speer_08",
+      "nach": "rueckruf_boss_4",
+      "von": 2633,
+      "bis": 3212,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Top-Log CM eQjQ: alle 65 s fliegen alle Speere gerade zu Samarog."
+      }
+     },
+     {
+      "id": "flug_09",
+      "art": "pfeil",
+      "bewegung": "gegner",
+      "mechanik": "S.Rt",
+      "legende": "Speer fliegt zurück",
+      "ort": "rueckruf_speer_09",
+      "nach": "rueckruf_boss_4",
+      "von": 2633,
+      "bis": 2982,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Top-Log CM eQjQ: alle 65 s fliegen alle Speere gerade zu Samarog."
+      }
+     },
+     {
+      "id": "flug_10",
+      "art": "pfeil",
+      "bewegung": "gegner",
+      "mechanik": "S.Rt",
+      "legende": "Speer fliegt zurück",
+      "ort": "rueckruf_speer_10",
+      "nach": "rueckruf_boss_4",
+      "von": 2633,
+      "bis": 3608,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Top-Log CM eQjQ: alle 65 s fliegen alle Speere gerade zu Samarog."
+      }
+     },
+     {
+      "id": "flug_11",
+      "art": "pfeil",
+      "bewegung": "gegner",
+      "mechanik": "S.Rt",
+      "legende": "Speer fliegt zurück",
+      "ort": "rueckruf_speer_11",
+      "nach": "rueckruf_boss_4",
+      "von": 2633,
+      "bis": 4347,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Top-Log CM eQjQ: alle 65 s fliegen alle Speere gerade zu Samarog."
+      }
+     },
+     {
+      "id": "flug_12",
+      "art": "pfeil",
+      "bewegung": "gegner",
+      "mechanik": "S.Rt",
+      "legende": "Speer fliegt zurück",
+      "ort": "rueckruf_speer_12",
+      "nach": "rueckruf_boss_4",
+      "von": 2633,
+      "bis": 4177,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Top-Log CM eQjQ: alle 65 s fliegen alle Speere gerade zu Samarog."
+      }
+     },
+     {
+      "id": "flug_13",
+      "art": "pfeil",
+      "bewegung": "gegner",
+      "mechanik": "S.Rt",
+      "legende": "Speer fliegt zurück",
+      "ort": "rueckruf_speer_13",
+      "nach": "rueckruf_boss_4",
+      "von": 2633,
+      "bis": 3227,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Top-Log CM eQjQ: alle 65 s fliegen alle Speere gerade zu Samarog."
+      }
+     },
+     {
+      "id": "flug_14",
+      "art": "pfeil",
+      "bewegung": "gegner",
+      "mechanik": "S.Rt",
+      "legende": "Speer fliegt zurück",
+      "ort": "rueckruf_speer_14",
+      "nach": "rueckruf_boss_4",
+      "von": 2633,
+      "bis": 4153,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Top-Log CM eQjQ: alle 65 s fliegen alle Speere gerade zu Samarog."
+      }
+     },
+     {
+      "id": "flug_15",
+      "art": "pfeil",
+      "bewegung": "gegner",
+      "mechanik": "S.Rt",
+      "legende": "Speer fliegt zurück",
+      "ort": "rueckruf_speer_15",
+      "nach": "rueckruf_boss_4",
+      "von": 2633,
+      "bis": 4293,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Top-Log CM eQjQ: alle 65 s fliegen alle Speere gerade zu Samarog."
+      }
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "S.Rt",
+      "an": "du_falsch",
+      "von": 2870,
+      "beispiel": true,
+      "nur_in": [
+       "falsch"
+      ],
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Top-Log CM eQjQ: Treffer 0,24 s nach dem Rückruf, 16343 Schaden."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "liegen",
+      "t": 0,
+      "ansage": "Viele Speere liegen",
+      "text": "Merk dir, wo die Speere liegen, Samarog ruft sie alle 65 Sekunden zurück.",
+      "befehl": "Merk dir, wo die Speere liegen."
+     },
+     {
+      "id": "flug",
+      "t": 2633,
+      "ansage": "Speere fliegen zurück",
+      "text": "Geh weg von der Linie zwischen Speer und Samarog, dort fliegt er.",
+      "nur_in": [
+       "richtig"
+      ],
+      "befehl": "Geh von den Bahnen weg."
+     },
+     {
+      "id": "frei",
+      "t": 4133,
+      "ansage": "Bahn bleibt frei",
+      "text": "Bleib neben den Bahnen, dort trifft dich kein Speer.",
+      "nur_in": [
+       "richtig"
+      ],
+      "befehl": "Bleib neben den Bahnen."
+     },
+     {
+      "id": "treffer",
+      "t": 2633,
+      "ansage": "Speer trifft dich",
+      "text": "Steh nie auf einer Bahn, der Speer trifft dich dort schwer.",
+      "nur_in": [
+       "falsch"
+      ],
+      "befehl": "Steh nie auf der Bahn eines Speers.",
+      "bild": 2900
+     }
+    ]
+   }
+  },
+  {
+   "id": "welle",
+   "name": "Über die Welle springen",
+   "karten": [
+    "Schk.Wv",
+    "Shck.Wv Ctr"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "p1",
+     "p2",
+     "p3"
+    ]
+   },
+   "szene": {
+    "dauer": 8000,
+    "zeitachse": {
+     "start": 3432
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "samarog",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "welle_boss"
+       }
+      ],
+      "blick": "welle_mitte"
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "welle_gruppe"
+       }
+      ],
+      "nur_in": [
+       "hinten"
+      ],
+      "anzeige": [
+       {
+        "art": "springen",
+        "von": 4400,
+        "bis": 5100,
+        "legende": "Springen"
+       }
+      ]
+     },
+     {
+      "id": "du_vorn",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "welle_vorn"
+       },
+       {
+        "t": 3600,
+        "ort": "welle_vorn"
+       },
+       {
+        "t": 4100,
+        "ort": "welle_gestossen",
+        "art": "stoss"
+       }
+      ],
+      "nur_in": [
+       "vorn"
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "einschlag",
+      "art": "kreis",
+      "mechanik": "Shck.Wv Ctr",
+      "ort": "welle_mitte",
+      "von": 3600,
+      "bis": 4000,
+      "r": 110,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Die Speere schlagen 3,6 s nach Cast-Beginn 340 vor Samarog ein. Getroffene standen höchstens 111 vom Punkt."
+      },
+      "legende": "Einschlag"
+     },
+     {
+      "id": "welle",
+      "art": "welle",
+      "mechanik": "Schk.Wv",
+      "ort": "welle_mitte",
+      "von": 3600,
+      "bis": 6000,
+      "r": 60,
+      "r_ende": 1000,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Die Welle beginnt am Einschlag 340 vor Samarog. Sie läuft in 2,4 s bis rund 1000 nach außen (168 Treffer in 11 Logs)."
+      },
+      "legende": "Welle"
+     },
+     {
+      "id": "welle_treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "Schk.Wv",
+      "an": "du_vorn",
+      "von": 3600,
+      "beispiel": true,
+      "nur_in": [
+       "vorn"
+      ]
+     },
+     {
+      "id": "welle_stoss",
+      "art": "pfeil",
+      "bewegung": "stoss",
+      "mechanik": "Schk.Wv",
+      "ort": "welle_vorn",
+      "nach": "welle_gestossen",
+      "von": 3600,
+      "nur_in": [
+       "vorn"
+      ],
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Eigene Logs: Die Welle wirft rund 300 weg (165 Treffer)."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "speere_hoch",
+      "t": 0,
+      "ansage": "Samarog hebt die Speere",
+      "text": "Stell dich hinter Samarog, nie vor ihn.",
+      "nur_in": [
+       "hinten"
+      ],
+      "befehl": "Stell dich hinter Samarog."
+     },
+     {
+      "id": "einschlag",
+      "t": 3000,
+      "ansage": "Einschlag vor ihm",
+      "text": "Bleib hinter ihm, gleich läuft die Welle nach außen.",
+      "nur_in": [
+       "hinten"
+      ],
+      "befehl": "Bleib hinter ihm."
+     },
+     {
+      "id": "springen",
+      "t": 4500,
+      "ansage": "Jetzt springen",
+      "text": "Spring über die Welle, wenn sie dich erreicht.",
+      "nur_in": [
+       "hinten"
+      ],
+      "befehl": "Spring über die Welle.",
+      "bild": 4700
+     },
+     {
+      "id": "vorn_stehen",
+      "t": 0,
+      "ansage": "Vor Samarog stehen",
+      "text": "Steh nie vor ihm, dort schlagen die Speere ein.",
+      "nur_in": [
+       "vorn"
+      ],
+      "befehl": "Geh hinter Samarog."
+     },
+     {
+      "id": "getroffen",
+      "t": 3000,
+      "ansage": "Einschlag und Welle",
+      "text": "Merk dir: Erst trifft der Einschlag, dann wirft dich die Welle weg.",
+      "nur_in": [
+       "vorn"
+      ],
+      "befehl": "Bleib hinter ihm stehen."
+     },
+     {
+      "id": "weg",
+      "t": 4500,
+      "ansage": "Weggestoßen",
+      "text": "Merk dir: Die Welle stößt dich weg, oft in Richtung Rand.",
+      "nur_in": [
+       "vorn"
+      ],
+      "befehl": "Spring rechtzeitig über die Welle."
+     }
+    ],
+    "varianten": [
+     {
+      "id": "hinten",
+      "art": "richtig",
+      "name": "Hinten springen"
+     },
+     {
+      "id": "vorn",
+      "art": "falsch",
+      "name": "Vorn stehen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "schwung",
+   "name": "Schwung ausweichen",
+   "karten": [
+    "Swp"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "p1",
+     "p2",
+     "p3"
+    ]
+   },
+   "szene": {
+    "dauer": 6000,
+    "zeitachse": {
+     "start": 12128
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "samarog",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "schwung_boss"
+       }
+      ],
+      "blick": -39
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "schwung_gruppe"
+       },
+       {
+        "t": 1500,
+        "ort": "schwung_hinten"
+       }
+      ],
+      "nur_in": [
+       "hinten"
+      ]
+     },
+     {
+      "id": "du_davor",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "schwung_gruppe"
+       },
+       {
+        "t": 2200,
+        "ort": "schwung_gruppe"
+       },
+       {
+        "t": 2900,
+        "ort": "schwung_gestossen",
+        "art": "stoss"
+       }
+      ],
+      "nur_in": [
+       "davor"
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "schwung",
+      "art": "kegel",
+      "mechanik": "Swp",
+      "ort": "schwung_boss",
+      "richtung": -39,
+      "von": 0,
+      "bis": 3300,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Treffer 2,2 bis 3,2 s nach Cast-Beginn vor Samarog. Blickrichtung -39 Grad im Beispiel (139 Treffer in 11 Logs)."
+      },
+      "legende": "Schwung"
+     },
+     {
+      "id": "schwung_treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "Swp",
+      "an": "du_davor",
+      "von": 2200,
+      "beispiel": true,
+      "nur_in": [
+       "davor"
+      ]
+     },
+     {
+      "id": "schwung_treffer_2",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "Swp",
+      "an": "du_davor",
+      "von": 3000,
+      "beispiel": true,
+      "nur_in": [
+       "davor"
+      ]
+     },
+     {
+      "id": "schwung_stoss",
+      "art": "pfeil",
+      "bewegung": "stoss",
+      "mechanik": "Swp",
+      "ort": "schwung_gruppe",
+      "nach": "schwung_gestossen",
+      "von": 2200,
+      "nur_in": [
+       "davor"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "ausholen",
+      "t": 0,
+      "ansage": "Samarog holt aus",
+      "text": "Geh sofort hinter Samarog.",
+      "nur_in": [
+       "hinten"
+      ],
+      "befehl": "Geh hinter Samarog."
+     },
+     {
+      "id": "hinten",
+      "t": 1600,
+      "ansage": "Hinten bleiben",
+      "text": "Bleib hinten, er schwingt zweimal.",
+      "nur_in": [
+       "hinten"
+      ],
+      "befehl": "Bleib hinten."
+     },
+     {
+      "id": "weiter",
+      "t": 3400,
+      "ansage": "Schwung vorbei",
+      "text": "Mach weiter Schaden.",
+      "nur_in": [
+       "hinten"
+      ],
+      "befehl": "Greif Samarog weiter an."
+     },
+     {
+      "id": "davor",
+      "t": 0,
+      "ansage": "Schräg vor ihm",
+      "text": "Bleib nicht schräg vor Samarog stehen.",
+      "nur_in": [
+       "davor"
+      ],
+      "befehl": "Geh hinter Samarog."
+     },
+     {
+      "id": "zweimal",
+      "t": 1600,
+      "ansage": "Zwei Treffer",
+      "text": "Merk dir: Der Schwung trifft dich zweimal und stößt dich weg.",
+      "nur_in": [
+       "davor"
+      ],
+      "befehl": "Geh hinter ihn, bevor er ausholt.",
+      "bild": 3100
+     },
+     {
+      "id": "vorbei",
+      "t": 3400,
+      "ansage": "Schwung vorbei",
+      "text": "Merk dir: Der Stoß wirft dich bis an die Speerwand.",
+      "nur_in": [
+       "davor"
+      ],
+      "befehl": "Hol dir vorher Stability."
+     }
+    ],
+    "varianten": [
+     {
+      "id": "hinten",
+      "art": "richtig",
+      "name": "Hinter ihn"
+     },
+     {
+      "id": "davor",
+      "art": "falsch",
+      "name": "Schräg davor"
+     }
+    ]
+   }
+  },
+  {
+   "id": "schlag",
+   "name": "Schlag nach vorn",
+   "karten": [
+    "Slam"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "p3"
+    ]
+   },
+   "szene": {
+    "dauer": 5000,
+    "zeitachse": {
+     "start": 275744
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "samarog",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "schlag_boss"
+       }
+      ],
+      "blick": 14
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "schlag_vorn"
+       },
+       {
+        "t": 1500,
+        "ort": "schlag_gruppe"
+       }
+      ],
+      "nur_in": [
+       "seite"
+      ]
+     },
+     {
+      "id": "du_vorn",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "schlag_vorn"
+       }
+      ],
+      "nur_in": [
+       "vorn"
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "schlag",
+      "art": "kegel",
+      "mechanik": "Slam",
+      "ort": "schlag_boss",
+      "richtung": 14,
+      "von": 0,
+      "bis": 1900,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Der Schlag trifft 1,8 s nach Cast-Beginn gerade vor Samarog. Blickrichtung 14 Grad im Beispiel (16 Treffer in 11 Logs)."
+      },
+      "legende": "Schlag"
+     },
+     {
+      "id": "schlag_treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "Slam",
+      "an": "du_vorn",
+      "von": 1800,
+      "beispiel": true,
+      "nur_in": [
+       "vorn"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "ausholen",
+      "t": 0,
+      "ansage": "Samarog holt aus",
+      "text": "Geh seitlich aus dem Fächer vor ihm.",
+      "nur_in": [
+       "seite"
+      ],
+      "befehl": "Geh seitlich aus dem Fächer."
+     },
+     {
+      "id": "vorbei",
+      "t": 2000,
+      "ansage": "Schlag vorbei",
+      "text": "Geh zurück an deinen Platz.",
+      "nur_in": [
+       "seite"
+      ],
+      "befehl": "Stell dich wieder an deinen Platz."
+     },
+     {
+      "id": "vorn",
+      "t": 0,
+      "ansage": "Vor ihm stehen",
+      "text": "Bleib unter 33 % nie gerade vor Samarog.",
+      "nur_in": [
+       "vorn"
+      ],
+      "befehl": "Stell dich seitlich neben ihn."
+     },
+     {
+      "id": "getroffen",
+      "t": 1800,
+      "ansage": "Schwer getroffen",
+      "text": "Merk dir: Der Schlag reicht fast 900 weit.",
+      "nur_in": [
+       "vorn"
+      ],
+      "befehl": "Bleib aus dem Fächer vor ihm."
+     }
+    ],
+    "varianten": [
+     {
+      "id": "seite",
+      "art": "richtig",
+      "name": "Zur Seite"
+     },
+     {
+      "id": "vorn",
+      "art": "falsch",
+      "name": "Vorn stehen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sturm",
+   "name": "Sturm zur Nische",
+   "karten": [
+    "Trpl"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "split1",
+     "split2"
+    ]
+   },
+   "szene": {
+    "dauer": 6000,
+    "zeitachse": {
+     "start": 68798
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "samarog",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sturm_boss_1"
+       },
+       {
+        "t": 2000,
+        "ort": "sturm_boss_1"
+       },
+       {
+        "t": 3000,
+        "ort": "sturm_boss_2"
+       },
+       {
+        "t": 4000,
+        "ort": "sturm_boss_3"
+       },
+       {
+        "t": 5000,
+        "ort": "sturm_nische"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L3"
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sturm_gruppe_1"
+       },
+       {
+        "t": 2000,
+        "ort": "sturm_gruppe_2"
+       },
+       {
+        "t": 4000,
+        "ort": "sturm_gruppe_3"
+       },
+       {
+        "t": 6000,
+        "ort": "sturm_gruppe_4"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sturm_weg"
+       },
+       {
+        "t": 1800,
+        "ort": "sturm_seite"
+       },
+       {
+        "t": 2500,
+        "ort": "sturm_seite"
+       },
+       {
+        "t": 4000,
+        "ort": "sturm_gruppe_3"
+       },
+       {
+        "t": 6000,
+        "ort": "sturm_gruppe_4"
+       }
+      ],
+      "nur_in": [
+       "aus"
+      ]
+     },
+     {
+      "id": "du_drin",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sturm_weg"
+       }
+      ],
+      "nur_in": [
+       "drin"
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "sturm_bahn",
+      "art": "pfeil",
+      "bewegung": "gegner",
+      "mechanik": "Trpl",
+      "ort": "sturm_boss_1",
+      "nach": "sturm_nische",
+      "von": 0,
+      "bis": 2000,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Samarog stürmt in allen 22 Fällen in seine Nische."
+      }
+     },
+     {
+      "id": "ueberrannt",
+      "art": "marke",
+      "symbol": "niedergeschlagen",
+      "legende": "Überrannt",
+      "mechanik": "Trpl",
+      "an": "du_drin",
+      "von": 2400,
+      "beispiel": true,
+      "nur_in": [
+       "drin"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "los",
+      "t": 0,
+      "ansage": "Samarog stürmt los",
+      "text": "Geh sofort aus der Linie zwischen ihm und seiner Nische.",
+      "nur_in": [
+       "aus"
+      ],
+      "befehl": "Geh aus seiner Linie."
+     },
+     {
+      "id": "nische",
+      "t": 2000,
+      "ansage": "Er rennt vorbei",
+      "text": "Lass ihn vorbei, dann folg ihm zur Nische.",
+      "nur_in": [
+       "aus"
+      ],
+      "bild": 3500,
+      "befehl": "Folge ihm zur Nische."
+     },
+     {
+      "id": "drin",
+      "t": 0,
+      "ansage": "In der Linie stehen",
+      "text": "Bleib nicht zwischen Samarog und der Nische stehen.",
+      "nur_in": [
+       "drin"
+      ],
+      "befehl": "Geh aus der Linie zur Nische."
+     },
+     {
+      "id": "platt",
+      "t": 2000,
+      "ansage": "Überrannt",
+      "text": "Merk dir: Der Sturm wirft dich zu Boden.",
+      "nur_in": [
+       "drin"
+      ],
+      "bild": 3500,
+      "befehl": "Geh ihm seitlich aus dem Weg."
+     }
+    ],
+    "varianten": [
+     {
+      "id": "aus",
+      "art": "richtig",
+      "name": "Aus der Linie"
+     },
+     {
+      "id": "drin",
+      "art": "falsch",
+      "name": "In der Linie"
+     }
+    ]
+   }
+  },
+  {
+   "id": "pause",
+   "name": "Rigom und Guldhem",
+   "karten": [
+    "R.Fix",
+    "G.Fix",
+    "Stun",
+    "R.Str",
+    "G.Str"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "schieber": {
+      "variante": "rigom"
+     },
+     "dps": {
+      "variante": "guldhem"
+     },
+     "tank": {
+      "variante": "guldhem"
+     },
+     "heiler": {
+      "variante": "guldhem"
+     }
+    },
+    "schritte": [
+     "split1",
+     "split2"
+    ]
+   },
+   "szene": {
+    "dauer": 14000,
+    "zeitachse": {
+     "start": 76004
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "samarog",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "pause_boss"
+       }
+      ]
+     },
+     {
+      "id": "rigom",
+      "art": "add",
+      "text": "Rigom",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "pause_rigom_1"
+       },
+       {
+        "t": 2800,
+        "ort": "pause_rigom_1"
+       },
+       {
+        "t": 6800,
+        "ort": "pause_rigom_2"
+       },
+       {
+        "t": 8800,
+        "ort": "pause_rigom_3"
+       },
+       {
+        "t": 9800,
+        "ort": "pause_rigom_4"
+       },
+       {
+        "t": 12800,
+        "ort": "pause_rigom_5"
+       }
+      ],
+      "legende": "Rigom",
+      "silhouette": "humanoid"
+     },
+     {
+      "id": "guldhem",
+      "art": "add",
+      "text": "Guldhem",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "pause_guldhem_1"
+       },
+       {
+        "t": 4800,
+        "ort": "pause_guldhem_1"
+       },
+       {
+        "t": 9800,
+        "ort": "pause_guldhem_2"
+       }
+      ],
+      "legende": "Guldhem",
+      "silhouette": "jotun",
+      "groesse": "gross"
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "pause_gruppe_1"
+       },
+       {
+        "t": 1800,
+        "ort": "pause_gruppe_2"
+       },
+       {
+        "t": 9800,
+        "ort": "pause_gruppe_3"
+       }
+      ],
+      "text": "Gruppe"
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "pause_schieber_1"
+       },
+       {
+        "t": 8000,
+        "ort": "pause_schieber_1"
+       },
+       {
+        "t": 10800,
+        "ort": "pause_schieber_2"
+       }
+      ],
+      "nur_in": [
+       "rigom"
+      ]
+     },
+     {
+      "id": "du_g",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "pause_gruppe_1"
+       },
+       {
+        "t": 1800,
+        "ort": "pause_gruppe_2"
+       },
+       {
+        "t": 9800,
+        "ort": "pause_gruppe_3"
+       }
+      ],
+      "nur_in": [
+       "guldhem"
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "rigom_folgt",
+      "art": "faden",
+      "legende": "Rigom folgt dir",
+      "mechanik": "R.Fix",
+      "an": "rigom",
+      "zu": "du",
+      "von": 3100,
+      "beispiel": true,
+      "nur_in": [
+       "rigom"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "rigom_da",
+      "t": 0,
+      "ansage": "Rigom erscheint",
+      "text": "Stell dich nah an Samarog in die Nische.",
+      "nur_in": [
+       "rigom"
+      ],
+      "befehl": "Stell dich nah an Samarog."
+     },
+     {
+      "id": "folgt",
+      "t": 3100,
+      "ansage": "Rigom folgt dir",
+      "text": "Warte nah an Samarog, bis Rigom bei dir ist.",
+      "nur_in": [
+       "rigom"
+      ],
+      "befehl": "Warte, bis Rigom bei dir ist."
+     },
+     {
+      "id": "stossen",
+      "t": 9800,
+      "ansage": "Rigom stoßen",
+      "text": "Stoß Rigom unter Samarog und halt ihn dort fest.",
+      "nur_in": [
+       "rigom"
+      ],
+      "befehl": "Stoß Rigom unter Samarog.",
+      "bild": 12900
+     },
+     {
+      "id": "guldhem_da",
+      "t": 0,
+      "ansage": "Guldhem erscheint",
+      "text": "Bleib mit der Gruppe vor der Nische.",
+      "nur_in": [
+       "guldhem"
+      ],
+      "befehl": "Bleib vor der Nische."
+     },
+     {
+      "id": "kommt",
+      "t": 4800,
+      "ansage": "Guldhem kommt",
+      "text": "Hol dir Stability, bevor Guldhem dich betäubt.",
+      "nur_in": [
+       "guldhem"
+      ],
+      "befehl": "Hol dir Stability."
+     },
+     {
+      "id": "angriff",
+      "t": 9800,
+      "ansage": "Erst Rigom festhalten",
+      "text": "Greif Guldhem an, wenn Rigom unter Samarog sitzt.",
+      "nur_in": [
+       "guldhem"
+      ],
+      "befehl": "Greif Guldhem an.",
+      "bild": 12900
+     }
+    ],
+    "varianten": [
+     {
+      "id": "rigom",
+      "art": "wahl",
+      "name": "Rigom schieben"
+     },
+     {
+      "id": "guldhem",
+      "art": "wahl",
+      "name": "Gruppe bei Guldhem"
+     }
+    ]
+   }
+  }
+ ],
+ "ohne_szene": [
+  {
+   "karte": "Wall",
+   "grund": "Die Speerwand ist der Rand der Arena und gehört zum Gelände (Spur J); die Szenen Welle und Schwung zeigen, warum du nicht dorthin fliegen willst."
+  }
+ ]
+}

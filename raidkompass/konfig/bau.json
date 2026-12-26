@@ -1,0 +1,14 @@
+{
+  "pack_id": "Raidkompass",
+  "titel": "Raidkompass",
+  "exe_name": "Raidkompass",
+  "autor": "Raidkompass",
+  "kanal": "stable",
+  "vpk_version": "1.2.161",
+  "installation": "PerUser",
+  "symbol": "docs/design/marke/raidkompass.ico",
+  "ei_repository": "https://github.com/baaron4/GW2-Elite-Insights-Parser.git",
+  "ei_tag": "v3.33.1.0",
+  "ausschliessen": ["hypothesis", "pydantic.v1", "PIL"],
+  "_ausschliessen": "Module, die PyInstaller nicht in die Exe nimmt (kern.bauen excludes). Der Hook von pydantic sammelt alle Untermodule, auch pydantic.v1 und dessen hypothesis-Plugin; die App nutzt nur pydantic v2. PIL (Pillow) brauchen nur Tests und Bildwerkzeuge, nie die App."
+}

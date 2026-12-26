@@ -1,0 +1,7 @@
+# gitleaks-Einstellungen des Raidkompass: Standardregeln plus gepruefte Ausnahmen.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Vertragsbeispiele der Server-Schnittstelle: Tokens sind erfundene Zufallswerte"
+paths = ['''^server/vertrag/v1/.*\.json$''']

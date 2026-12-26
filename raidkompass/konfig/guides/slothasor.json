@@ -1,0 +1,4650 @@
+{
+ "stand": 12,
+ "slug": "slothasor",
+ "trigger_ids": [
+  16123
+ ],
+ "nr": 1,
+ "sicherheit": "entwurf",
+ "einleitung": "Eine Höhle voller Giftpilze. Du führst ein riesiges Faultier über den freien Weg, bis es fällt.",
+ "pruefung": {
+  "mess": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "sicht": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "fakten": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  }
+ },
+ "spielbuild": {
+  "build": 210286,
+  "datum": "2026-11-12",
+  "quelle": "L1",
+  "hinweis": "Positionen überlagert aus 10 eigenen Logs der Spielstände 202990 bis 210286; das ist der neueste."
+ },
+ "quellen": {
+  "Q1": {
+   "titel": "Hardstuck: Slothasor",
+   "url": "https://hardstuck.gg/gw2/guides/w2-salvation-pass/slothasor",
+   "abruf": "2026-12-15"
+  },
+  "Q2": {
+   "titel": "GuildJen: Salvation Pass (Wing 2) Raid Guide",
+   "url": "https://guildjen.com/salvation-pass-wing-2-raid-guide/",
+   "datum": "2026-04-12",
+   "abruf": "2026-12-13"
+  },
+  "Q3": {
+   "titel": "Snow Crows: Slothasor",
+   "url": "https://snowcrows.com/guides/raids/salvation-pass/slothasor",
+   "datum": "2023-08-21",
+   "abruf": "2026-12-13"
+  },
+  "Q4": {
+   "titel": "Elite Insights: Slothasor.cs (Karte, Radien)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidWings/W2/Bosses/Slothasor.cs",
+   "abruf": "2026-12-19"
+  },
+  "Q5": {
+   "titel": "Guild Wars 2 Wiki: Slothasor",
+   "url": "https://wiki.guildwars2.com/wiki/Slothasor",
+   "abruf": "2026-12-12"
+  },
+  "Q6": {
+   "titel": "ArenaNet: A Raiding Retrospective (2016)",
+   "url": "https://www.guildwars2.com/en/news/a-raiding-retrospective/",
+   "datum": "2016-06-17",
+   "abruf": "2026-12-13"
+  },
+  "Q7": {
+   "titel": "dps.report: Slothasor, blaue Pilze (Median aus 11 Logs)",
+   "url": "https://dps.report (Log ohne Link)",
+   "datum": "2026-12-11",
+   "abruf": "2026-12-19"
+  },
+  "L1": {
+   "titel": "Messung Slothasor Normal: 10 eigene Logs, 1 Top-Log (Median)",
+   "log": "guide-messung/slothasor.json",
+   "modus": "normal",
+   "abruf": "2026-12-13"
+  },
+  "L2": {
+   "titel": "Top-Log Normal (2:28), nach Top-Gruppen gemessen",
+   "log": "dps.report (Log ohne Link)",
+   "modus": "normal",
+   "datum": "2026-12-11",
+   "abruf": "2026-12-13"
+  },
+  "Q8": {
+   "titel": "Guild Wars 2 Wiki: Salvation Pass (Slothasor)",
+   "url": "https://wiki.guildwars2.com/wiki/Salvation_Pass",
+   "abruf": "2026-12-19"
+  },
+  "Q9": {
+   "titel": "MetaBattle: Raid Wing 2 Salvation Pass",
+   "url": "https://metabattle.com/wiki/Guide:Raid_Wing_2_-_Salvation_Pass",
+   "abruf": "2026-12-13"
+  },
+  "Q10": {
+   "titel": "Elite Insights: Kartenbild Slothasor (nur Lage abgelesen)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/ParserHelpers/Images/LogImages.cs",
+   "abruf": "2026-12-17"
+  },
+  "Q11": {
+   "titel": "dps.report: Replay Giftpilze, Slublings, Wege 20 bis 31 s",
+   "url": "https://dps.report (Log ohne Link)",
+   "datum": "2026-12-11",
+   "abruf": "2026-12-20"
+  },
+  "Q12": {
+   "titel": "dps.report: Replay mit vier Pilz-Essern (Beispielroute)",
+   "url": "https://dps.report (Log ohne Link)",
+   "datum": "2026-11-18",
+   "abruf": "2026-12-20"
+  },
+  "Q13": {
+   "titel": "Guild Wars 2 Wiki: Toxic Cloud",
+   "url": "https://wiki.guildwars2.com/wiki/Toxic_Cloud",
+   "abruf": "2026-12-20"
+  },
+  "Q14": {
+   "titel": "Guild Wars 2 Wiki: Volatile Poison (effect)",
+   "url": "https://wiki.guildwars2.com/wiki/Volatile_Poison_(effect)",
+   "abruf": "2026-12-20"
+  },
+  "L3": {
+   "titel": "Messung Szenen: 11 Logs und 5 Replays",
+   "log": "guide-messung/slothasor-szenen.json",
+   "modus": "normal",
+   "abruf": "2026-12-20"
+  }
+ },
+ "begriffe": [
+  {
+   "wort": "blaue Pilz",
+   "erklaerung": "Ein leuchtend blauer Pilz am Rand. Wer ihn isst, wird kurz zum Slubling. Alle 50 Sekunden ist der nächste dran."
+  },
+  {
+   "wort": "Slubling",
+   "erklaerung": "Ein kleines Pilzwesen. Ein Spieler, der den blauen Pilz isst, wird selbst eins und kann Giftpilze essen."
+  },
+  {
+   "wort": "Slublings",
+   "erklaerung": "Kleine feindliche Pilzwesen, die alle 30 Sekunden zu viert erscheinen. Vorsicht: Ein Mitspieler kann gerade auch ein Slubling sein."
+  },
+  {
+   "wort": "Giftpilze",
+   "erklaerung": "Rote Pilze in der Höhle, um die Giftboden liegt. Ein Slubling isst sie und macht den Weg frei. Nach 60 Sekunden wachsen sie nach."
+  },
+  {
+   "wort": "Gift",
+   "erklaerung": "Bei Volatile Poison siehst du einen grünen Totenkopf über dir und einen gelben Bildschirmrand. Du hörst einen Ton. Leg das Gift an der Wand ab. Dort wächst dann eine Giftfläche."
+  },
+  {
+   "wort": "Pilz-Esser",
+   "erklaerung": "Spieler, die die blauen Pilze essen und als Slubling den Weg freiräumen."
+  },
+  {
+   "wort": "verfolgt",
+   "erklaerung": "Slothasor läuft immer einem Spieler hinterher (Fixate). Alle 30 Sekunden wechselt er das Ziel."
+  },
+  {
+   "wort": "Sonderaktion",
+   "erklaerung": "Eine eigene Taste für Kampf-Aktionen (Special Action Key), hier: Gift fallen lassen."
+  },
+  {
+   "wort": "Stability",
+   "erklaerung": "Ein Boon (im deutschen Spiel: Stabilität), der vor Umwerfen und Furcht schützt."
+  },
+  {
+   "wort": "Furcht",
+   "erklaerung": "Du rennst ein paar Sekunden ungesteuert weg, auch ins Gift."
+  },
+  {
+   "wort": "Sporen",
+   "erklaerung": "Ab 50 % bleibt Slothasor stehen, schüttelt sich und schießt zwei Wellen Sporen im Bogen dorthin, wo ihr steht. Weich zweimal zu ihm hin aus."
+  },
+  {
+   "wort": "Boon",
+   "erklaerung": "Eine Verstärkung, die Spieler sich gegenseitig geben, zum Beispiel Stability."
+  },
+  {
+   "wort": "Wutanfall",
+   "erklaerung": "Tantrum: Drei blaue Stampf-Kreise erscheinen nacheinander unter dir. Bleib stehen und weich beim dritten aus."
+  },
+  {
+   "wort": "Feueratem",
+   "erklaerung": "Halitosis: Slothasor bleibt stehen und speit Feueratem in einem orangen Kegel zum verfolgten Spieler."
+  },
+  {
+   "wort": "Gruppe an Slothasor",
+   "erklaerung": "Die Spieler, die hinter Slothasor stehen und Schaden machen oder heilen."
+  },
+  {
+   "wort": "Breakbar",
+   "erklaerung": "Leiste unter dem Lebensbalken. Leert ihr sie mit CC, ist der Gegner kurz wehrlos."
+  },
+  {
+   "wort": "CC",
+   "erklaerung": "Crowd Control: Fähigkeiten wie Betäuben, Wegstoßen oder Umwerfen. Sie leeren die Breakbar."
+  }
+ ],
+ "arena": {
+  "gelaende": {"art": "prozedural", "stil": "hoehle", "umgebung": "fels"},
+  "rechteck": [
+   6050,
+   -1950,
+   9560,
+   1900
+  ],
+  "drehung": 0,
+  "r": 1850,
+  "r_quelle": "Q4",
+  "legende": "Norden ist oben. Ihr kommt oben in die Höhle, dort startet Slothasor. Die vier blauen Pilze sind gegen den Uhrzeigersinn nacheinander dran.",
+  "formen": [
+   {
+    "art": "vieleck",
+    "material": "moos",
+    "decke": {"material": "gift", "mechanik": "Floor", "legende": "Giftboden"},
+    "punkte": [
+     {
+      "x": 8177,
+      "y": 1553
+     },
+     {
+      "x": 8069,
+      "y": 1550
+     },
+     {
+      "x": 7961,
+      "y": 1541
+     },
+     {
+      "x": 7852,
+      "y": 1541
+     },
+     {
+      "x": 7742,
+      "y": 1541
+     },
+     {
+      "x": 7723,
+      "y": 1448
+     },
+     {
+      "x": 7728,
+      "y": 1339
+     },
+     {
+      "x": 7723,
+      "y": 1230
+     },
+     {
+      "x": 7708,
+      "y": 1122
+     },
+     {
+      "x": 7672,
+      "y": 1018
+     },
+     {
+      "x": 7623,
+      "y": 920
+     },
+     {
+      "x": 7567,
+      "y": 826
+     },
+     {
+      "x": 7506,
+      "y": 735
+     },
+     {
+      "x": 7442,
+      "y": 646
+     },
+     {
+      "x": 7376,
+      "y": 559
+     },
+     {
+      "x": 7308,
+      "y": 472
+     },
+     {
+      "x": 7239,
+      "y": 387
+     },
+     {
+      "x": 7168,
+      "y": 304
+     },
+     {
+      "x": 7094,
+      "y": 224
+     },
+     {
+      "x": 7013,
+      "y": 150
+     },
+     {
+      "x": 6928,
+      "y": 81
+     },
+     {
+      "x": 6838,
+      "y": 18
+     },
+     {
+      "x": 6744,
+      "y": -38
+     },
+     {
+      "x": 6638,
+      "y": -64
+     },
+     {
+      "x": 6528,
+      "y": -65
+     },
+     {
+      "x": 6421,
+      "y": -83
+     },
+     {
+      "x": 6327,
+      "y": -139
+     },
+     {
+      "x": 6247,
+      "y": -214
+     },
+     {
+      "x": 6182,
+      "y": -302
+     },
+     {
+      "x": 6128,
+      "y": -397
+     },
+     {
+      "x": 6087,
+      "y": -499
+     },
+     {
+      "x": 6059,
+      "y": -604
+     },
+     {
+      "x": 6042,
+      "y": -713
+     },
+     {
+      "x": 6045,
+      "y": -822
+     },
+     {
+      "x": 6066,
+      "y": -929
+     },
+     {
+      "x": 6104,
+      "y": -1032
+     },
+     {
+      "x": 6151,
+      "y": -1131
+     },
+     {
+      "x": 6199,
+      "y": -1229
+     },
+     {
+      "x": 6249,
+      "y": -1326
+     },
+     {
+      "x": 6267,
+      "y": -1431
+     },
+     {
+      "x": 6253,
+      "y": -1540
+     },
+     {
+      "x": 6242,
+      "y": -1649
+     },
+     {
+      "x": 6241,
+      "y": -1758
+     },
+     {
+      "x": 6274,
+      "y": -1862
+     },
+     {
+      "x": 6338,
+      "y": -1950
+     },
+     {
+      "x": 6338,
+      "y": -1950
+     },
+     {
+      "x": 8819,
+      "y": -1950
+     },
+     {
+      "x": 8816,
+      "y": -1947
+     },
+     {
+      "x": 8735,
+      "y": -1874
+     },
+     {
+      "x": 8657,
+      "y": -1796
+     },
+     {
+      "x": 8585,
+      "y": -1714
+     },
+     {
+      "x": 8535,
+      "y": -1617
+     },
+     {
+      "x": 8532,
+      "y": -1509
+     },
+     {
+      "x": 8611,
+      "y": -1438
+     },
+     {
+      "x": 8717,
+      "y": -1410
+     },
+     {
+      "x": 8825,
+      "y": -1392
+     },
+     {
+      "x": 8933,
+      "y": -1374
+     },
+     {
+      "x": 9036,
+      "y": -1340
+     },
+     {
+      "x": 9127,
+      "y": -1279
+     },
+     {
+      "x": 9211,
+      "y": -1209
+     },
+     {
+      "x": 9287,
+      "y": -1130
+     },
+     {
+      "x": 9352,
+      "y": -1042
+     },
+     {
+      "x": 9406,
+      "y": -946
+     },
+     {
+      "x": 9449,
+      "y": -846
+     },
+     {
+      "x": 9479,
+      "y": -740
+     },
+     {
+      "x": 9503,
+      "y": -633
+     },
+     {
+      "x": 9522,
+      "y": -526
+     },
+     {
+      "x": 9535,
+      "y": -417
+     },
+     {
+      "x": 9543,
+      "y": -308
+     },
+     {
+      "x": 9540,
+      "y": -198
+     },
+     {
+      "x": 9529,
+      "y": -89
+     },
+     {
+      "x": 9512,
+      "y": 19
+     },
+     {
+      "x": 9491,
+      "y": 126
+     },
+     {
+      "x": 9465,
+      "y": 233
+     },
+     {
+      "x": 9438,
+      "y": 339
+     },
+     {
+      "x": 9409,
+      "y": 445
+     },
+     {
+      "x": 9378,
+      "y": 550
+     },
+     {
+      "x": 9289,
+      "y": 589
+     },
+     {
+      "x": 9180,
+      "y": 603
+     },
+     {
+      "x": 9077,
+      "y": 639
+     },
+     {
+      "x": 9017,
+      "y": 726
+     },
+     {
+      "x": 9040,
+      "y": 833
+     },
+     {
+      "x": 9055,
+      "y": 938
+     },
+     {
+      "x": 8982,
+      "y": 1020
+     },
+     {
+      "x": 8923,
+      "y": 1112
+     },
+     {
+      "x": 8881,
+      "y": 1213
+     },
+     {
+      "x": 8852,
+      "y": 1319
+     },
+     {
+      "x": 8834,
+      "y": 1427
+     },
+     {
+      "x": 8800,
+      "y": 1487
+     },
+     {
+      "x": 8713,
+      "y": 1530
+     },
+     {
+      "x": 8611,
+      "y": 1547
+     },
+     {
+      "x": 8502,
+      "y": 1547
+     },
+     {
+      "x": 8392,
+      "y": 1547
+     },
+     {
+      "x": 8286,
+      "y": 1560
+     }
+    ],
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "wand",
+    "quelle": "Q10"
+   }
+  ],
+  "objekte": [
+   {
+    "art": "objekt",
+    "symbol": "pilz",
+    "farbe": "blau",
+    "ort": "pilz_oben",
+    "text": "Blauer Pilz oben",
+    "begriff": "blaue Pilz",
+    "groesse": "gross",
+    "nummer": "B1",
+    "legende": "Blauer Pilz",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "symbol": "pilz",
+    "farbe": "blau",
+    "ort": "pilz_links",
+    "text": "Blauer Pilz links",
+    "begriff": "blaue Pilz",
+    "groesse": "gross",
+    "nummer": "B2",
+    "legende": "Blauer Pilz",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "symbol": "pilz",
+    "farbe": "blau",
+    "ort": "pilz_unten",
+    "text": "Blauer Pilz unten",
+    "begriff": "blaue Pilz",
+    "groesse": "gross",
+    "nummer": "B3",
+    "legende": "Blauer Pilz",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "symbol": "pilz",
+    "farbe": "blau",
+    "ort": "pilz_rechts",
+    "text": "Blauer Pilz rechts",
+    "begriff": "blaue Pilz",
+    "groesse": "gross",
+    "nummer": "B4",
+    "legende": "Blauer Pilz",
+    "rang": "neben"
+   },
+   {
+    "art": "objekt",
+    "symbol": "pilz",
+    "farbe": "rot",
+    "ort": "giftpilz_01",
+    "begriff": "Giftpilze",
+    "rang": "neben",
+    "groesse": "klein",
+    "nummer": "1",
+    "legende": "Giftpilz"
+   },
+   {
+    "art": "objekt",
+    "symbol": "pilz",
+    "farbe": "rot",
+    "ort": "giftpilz_02",
+    "begriff": "Giftpilze",
+    "rang": "neben",
+    "groesse": "klein",
+    "nummer": "2",
+    "legende": "Giftpilz"
+   },
+   {
+    "art": "objekt",
+    "symbol": "pilz",
+    "farbe": "rot",
+    "ort": "giftpilz_03",
+    "begriff": "Giftpilze",
+    "rang": "neben",
+    "groesse": "klein",
+    "nummer": "3",
+    "legende": "Giftpilz"
+   },
+   {
+    "art": "objekt",
+    "symbol": "pilz",
+    "farbe": "rot",
+    "ort": "giftpilz_04",
+    "begriff": "Giftpilze",
+    "rang": "neben",
+    "groesse": "klein",
+    "nummer": "4",
+    "legende": "Giftpilz"
+   },
+   {
+    "art": "objekt",
+    "symbol": "pilz",
+    "farbe": "rot",
+    "ort": "giftpilz_05",
+    "begriff": "Giftpilze",
+    "rang": "neben",
+    "groesse": "klein",
+    "nummer": "5",
+    "legende": "Giftpilz"
+   },
+   {
+    "art": "objekt",
+    "symbol": "pilz",
+    "farbe": "rot",
+    "ort": "giftpilz_06",
+    "begriff": "Giftpilze",
+    "rang": "neben",
+    "groesse": "klein",
+    "nummer": "6",
+    "legende": "Giftpilz"
+   },
+   {
+    "art": "objekt",
+    "symbol": "pilz",
+    "farbe": "rot",
+    "ort": "giftpilz_07",
+    "begriff": "Giftpilze",
+    "rang": "neben",
+    "groesse": "klein",
+    "nummer": "7",
+    "legende": "Giftpilz"
+   },
+   {
+    "art": "objekt",
+    "symbol": "pilz",
+    "farbe": "rot",
+    "ort": "giftpilz_08",
+    "begriff": "Giftpilze",
+    "rang": "neben",
+    "groesse": "klein",
+    "nummer": "8",
+    "legende": "Giftpilz"
+   },
+   {
+    "art": "objekt",
+    "symbol": "pilz",
+    "farbe": "rot",
+    "ort": "giftpilz_09",
+    "begriff": "Giftpilze",
+    "rang": "neben",
+    "groesse": "klein",
+    "nummer": "9",
+    "legende": "Giftpilz"
+   },
+   {
+    "art": "objekt",
+    "symbol": "pilz",
+    "farbe": "rot",
+    "ort": "giftpilz_10",
+    "begriff": "Giftpilze",
+    "rang": "neben",
+    "groesse": "klein",
+    "nummer": "10",
+    "legende": "Giftpilz"
+   },
+   {
+    "art": "objekt",
+    "symbol": "pilz",
+    "farbe": "rot",
+    "ort": "giftpilz_11",
+    "begriff": "Giftpilze",
+    "rang": "neben",
+    "groesse": "klein",
+    "nummer": "11",
+    "legende": "Giftpilz"
+   },
+   {
+    "art": "objekt",
+    "symbol": "pilz",
+    "farbe": "rot",
+    "ort": "giftpilz_12",
+    "begriff": "Giftpilze",
+    "rang": "neben",
+    "groesse": "klein",
+    "nummer": "12",
+    "legende": "Giftpilz"
+   },
+   {
+    "art": "objekt",
+    "symbol": "pilz",
+    "farbe": "rot",
+    "ort": "giftpilz_13",
+    "begriff": "Giftpilze",
+    "rang": "neben",
+    "groesse": "klein",
+    "nummer": "13",
+    "legende": "Giftpilz"
+   },
+   {
+    "art": "objekt",
+    "symbol": "pilz",
+    "farbe": "rot",
+    "ort": "giftpilz_14",
+    "begriff": "Giftpilze",
+    "rang": "neben",
+    "groesse": "klein",
+    "nummer": "14",
+    "legende": "Giftpilz"
+   },
+   {
+    "art": "objekt",
+    "symbol": "pilz",
+    "farbe": "rot",
+    "ort": "giftpilz_15",
+    "begriff": "Giftpilze",
+    "rang": "neben",
+    "groesse": "klein",
+    "nummer": "15",
+    "legende": "Giftpilz"
+   },
+   {
+    "art": "objekt",
+    "symbol": "pilz",
+    "farbe": "rot",
+    "ort": "giftpilz_16",
+    "begriff": "Giftpilze",
+    "rang": "neben",
+    "groesse": "klein",
+    "nummer": "16",
+    "legende": "Giftpilz"
+   },
+   {
+    "art": "objekt",
+    "symbol": "pilz",
+    "farbe": "rot",
+    "ort": "giftpilz_17",
+    "begriff": "Giftpilze",
+    "rang": "neben",
+    "groesse": "klein",
+    "nummer": "17",
+    "legende": "Giftpilz"
+   },
+   {
+    "art": "objekt",
+    "symbol": "pilz",
+    "farbe": "rot",
+    "ort": "giftpilz_18",
+    "begriff": "Giftpilze",
+    "rang": "neben",
+    "groesse": "klein",
+    "nummer": "18",
+    "legende": "Giftpilz"
+   },
+   {
+    "art": "objekt",
+    "symbol": "pilz",
+    "farbe": "rot",
+    "ort": "giftpilz_19",
+    "begriff": "Giftpilze",
+    "rang": "neben",
+    "groesse": "klein",
+    "nummer": "19",
+    "legende": "Giftpilz"
+   },
+   {
+    "art": "objekt",
+    "symbol": "pilz",
+    "farbe": "rot",
+    "ort": "giftpilz_20",
+    "begriff": "Giftpilze",
+    "rang": "neben",
+    "groesse": "klein",
+    "nummer": "20",
+    "legende": "Giftpilz"
+   },
+   {
+    "art": "objekt",
+    "symbol": "pilz",
+    "farbe": "rot",
+    "ort": "giftpilz_21",
+    "begriff": "Giftpilze",
+    "rang": "neben",
+    "groesse": "klein",
+    "nummer": "21",
+    "legende": "Giftpilz"
+   },
+   {
+    "art": "objekt",
+    "symbol": "pilz",
+    "farbe": "rot",
+    "ort": "giftpilz_22",
+    "begriff": "Giftpilze",
+    "rang": "neben",
+    "groesse": "klein",
+    "nummer": "22",
+    "legende": "Giftpilz"
+   },
+   {
+    "art": "objekt",
+    "symbol": "pilz",
+    "farbe": "rot",
+    "ort": "giftpilz_23",
+    "begriff": "Giftpilze",
+    "rang": "neben",
+    "groesse": "klein",
+    "nummer": "23",
+    "legende": "Giftpilz"
+   },
+   {
+    "art": "objekt",
+    "symbol": "pilz",
+    "farbe": "rot",
+    "ort": "giftpilz_24",
+    "begriff": "Giftpilze",
+    "rang": "neben",
+    "groesse": "klein",
+    "nummer": "24",
+    "legende": "Giftpilz"
+   },
+   {
+    "art": "objekt",
+    "symbol": "pilz",
+    "farbe": "rot",
+    "ort": "giftpilz_25",
+    "begriff": "Giftpilze",
+    "rang": "neben",
+    "groesse": "klein",
+    "nummer": "25",
+    "legende": "Giftpilz"
+   },
+   {
+    "art": "objekt",
+    "symbol": "pilz",
+    "farbe": "rot",
+    "ort": "giftpilz_26",
+    "begriff": "Giftpilze",
+    "rang": "neben",
+    "groesse": "klein",
+    "nummer": "26",
+    "legende": "Giftpilz"
+   },
+   {
+    "art": "objekt",
+    "symbol": "pilz",
+    "farbe": "rot",
+    "ort": "giftpilz_27",
+    "begriff": "Giftpilze",
+    "rang": "neben",
+    "groesse": "klein",
+    "nummer": "27",
+    "legende": "Giftpilz"
+   },
+   {
+    "art": "objekt",
+    "symbol": "pilz",
+    "farbe": "rot",
+    "ort": "giftpilz_28",
+    "begriff": "Giftpilze",
+    "rang": "neben",
+    "groesse": "klein",
+    "nummer": "28",
+    "legende": "Giftpilz"
+   },
+   {
+    "art": "objekt",
+    "symbol": "pilz",
+    "farbe": "rot",
+    "ort": "giftpilz_29",
+    "begriff": "Giftpilze",
+    "rang": "neben",
+    "groesse": "klein",
+    "nummer": "29",
+    "legende": "Giftpilz"
+   },
+   {
+    "art": "objekt",
+    "symbol": "pilz",
+    "farbe": "rot",
+    "ort": "giftpilz_30",
+    "begriff": "Giftpilze",
+    "rang": "neben",
+    "groesse": "klein",
+    "nummer": "30",
+    "legende": "Giftpilz"
+   },
+   {
+    "art": "objekt",
+    "symbol": "pilz",
+    "farbe": "rot",
+    "ort": "giftpilz_e1",
+    "begriff": "Giftpilze",
+    "rang": "neben",
+    "groesse": "klein",
+    "nummer": "E1",
+    "legende": "Giftpilz"
+   },
+   {
+    "art": "objekt",
+    "symbol": "pilz",
+    "farbe": "rot",
+    "ort": "giftpilz_e2",
+    "begriff": "Giftpilze",
+    "rang": "neben",
+    "groesse": "klein",
+    "nummer": "E2",
+    "legende": "Giftpilz"
+   },
+   {
+    "art": "objekt",
+    "symbol": "pilz",
+    "farbe": "rot",
+    "ort": "giftpilz_e3",
+    "begriff": "Giftpilze",
+    "rang": "neben",
+    "groesse": "klein",
+    "nummer": "E3",
+    "legende": "Giftpilz"
+   }
+  ],
+  "orte": {
+   "mitte": {
+    "x": 7685.5,
+    "y": -643,
+    "quelle": "Q4"
+   },
+   "pilz_oben": {
+    "x": 8208,
+    "y": 961,
+    "quelle": "Q7"
+   },
+   "pilz_links": {
+    "x": 6912,
+    "y": -374,
+    "quelle": "Q7"
+   },
+   "pilz_unten": {
+    "x": 7574,
+    "y": -1384,
+    "quelle": "Q7"
+   },
+   "boss_1": {
+    "x": 8066,
+    "y": 468,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 75 %/boss/Slothasor"
+   },
+   "gruppe_1": {
+    "x": 8130,
+    "y": 578,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 100 bis 75 %/gruppe",
+    "beispiel": true
+   },
+   "boss_2": {
+    "x": 7550,
+    "y": -277,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 75 bis 50 %/boss/Slothasor"
+   },
+   "gruppe_2": {
+    "x": 7504,
+    "y": -381,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 75 bis 50 %/gruppe",
+    "beispiel": true
+   },
+   "boss_3": {
+    "x": 7438,
+    "y": -903,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 50 bis 25 %/boss/Slothasor"
+   },
+   "gruppe_3": {
+    "x": 7474,
+    "y": -1016,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 50 bis 25 %/gruppe",
+    "beispiel": true
+   },
+   "boss_4": {
+    "x": 8330,
+    "y": -735,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 25 bis 0 %/boss/Slothasor"
+   },
+   "gruppe_4": {
+    "x": 8122,
+    "y": -492,
+    "quelle": "L1",
+    "messung": "normal/eigen/phasen/Leben 25 bis 0 %/gruppe",
+    "beispiel": true
+   },
+   "pilz_rechts": {
+    "x": 8832,
+    "y": -546,
+    "quelle": "Q7"
+   },
+   "eingang": {
+    "x": 8158,
+    "y": 1550,
+    "quelle": "Q10"
+   },
+   "giftpilz_01": {
+    "x": 7671,
+    "y": 656,
+    "quelle": "L3",
+    "messung": "giftpilze/orte/R1"
+   },
+   "giftpilz_02": {
+    "x": 7496,
+    "y": 201,
+    "quelle": "L3",
+    "messung": "giftpilze/orte/R2"
+   },
+   "giftpilz_03": {
+    "x": 7396,
+    "y": -327,
+    "quelle": "L3",
+    "messung": "giftpilze/orte/R3"
+   },
+   "giftpilz_04": {
+    "x": 7139,
+    "y": -105,
+    "quelle": "L3",
+    "messung": "giftpilze/orte/R4"
+   },
+   "giftpilz_05": {
+    "x": 6911,
+    "y": -497,
+    "quelle": "L3",
+    "messung": "giftpilze/orte/R5"
+   },
+   "giftpilz_06": {
+    "x": 6465,
+    "y": -455,
+    "quelle": "L3",
+    "messung": "giftpilze/orte/R6"
+   },
+   "giftpilz_07": {
+    "x": 6480,
+    "y": -938,
+    "quelle": "L3",
+    "messung": "giftpilze/orte/R7"
+   },
+   "giftpilz_08": {
+    "x": 7445,
+    "y": -752,
+    "quelle": "L3",
+    "messung": "giftpilze/orte/R8"
+   },
+   "giftpilz_09": {
+    "x": 6970,
+    "y": -1092,
+    "quelle": "L3",
+    "messung": "giftpilze/orte/R9"
+   },
+   "giftpilz_10": {
+    "x": 6658,
+    "y": -1344,
+    "quelle": "L3",
+    "messung": "giftpilze/orte/R10"
+   },
+   "giftpilz_11": {
+    "x": 7022,
+    "y": -1595,
+    "quelle": "L3",
+    "messung": "giftpilze/orte/R11"
+   },
+   "giftpilz_12": {
+    "x": 7486,
+    "y": -1341,
+    "quelle": "L3",
+    "messung": "giftpilze/orte/R12"
+   },
+   "giftpilz_13": {
+    "x": 7360,
+    "y": -1850,
+    "quelle": "L3",
+    "messung": "giftpilze/orte/R13"
+   },
+   "giftpilz_14": {
+    "x": 7663,
+    "y": -1718,
+    "quelle": "L3",
+    "messung": "giftpilze/orte/R14"
+   },
+   "giftpilz_15": {
+    "x": 7989,
+    "y": -1776,
+    "quelle": "L3",
+    "messung": "giftpilze/orte/R15"
+   },
+   "giftpilz_16": {
+    "x": 8031,
+    "y": -1325,
+    "quelle": "L3",
+    "messung": "giftpilze/orte/R16"
+   },
+   "giftpilz_17": {
+    "x": 8390,
+    "y": -1230,
+    "quelle": "L3",
+    "messung": "giftpilze/orte/R17"
+   },
+   "giftpilz_18": {
+    "x": 7897,
+    "y": -803,
+    "quelle": "L3",
+    "messung": "giftpilze/orte/R18"
+   },
+   "giftpilz_19": {
+    "x": 8378,
+    "y": -929,
+    "quelle": "L3",
+    "messung": "giftpilze/orte/R19"
+   },
+   "giftpilz_20": {
+    "x": 8729,
+    "y": -1045,
+    "quelle": "L3",
+    "messung": "giftpilze/orte/R20"
+   },
+   "giftpilz_21": {
+    "x": 8831,
+    "y": -631,
+    "quelle": "L3",
+    "messung": "giftpilze/orte/R21"
+   },
+   "giftpilz_22": {
+    "x": 8360,
+    "y": -479,
+    "quelle": "L3",
+    "messung": "giftpilze/orte/R22"
+   },
+   "giftpilz_23": {
+    "x": 8839,
+    "y": -66,
+    "quelle": "L3",
+    "messung": "giftpilze/orte/R23"
+   },
+   "giftpilz_24": {
+    "x": 8318,
+    "y": 56,
+    "quelle": "L3",
+    "messung": "giftpilze/orte/R24"
+   },
+   "giftpilz_25": {
+    "x": 8640,
+    "y": 444,
+    "quelle": "L3",
+    "messung": "giftpilze/orte/R25"
+   },
+   "giftpilz_26": {
+    "x": 8588,
+    "y": 949,
+    "quelle": "L3",
+    "messung": "giftpilze/orte/R26"
+   },
+   "giftpilz_27": {
+    "x": 7851,
+    "y": -238,
+    "quelle": "L3",
+    "messung": "giftpilze/orte/R27"
+   },
+   "giftpilz_28": {
+    "x": 8168,
+    "y": 589,
+    "quelle": "L3",
+    "messung": "giftpilze/orte/R28"
+   },
+   "giftpilz_29": {
+    "x": 7885,
+    "y": 287,
+    "quelle": "L3",
+    "messung": "giftpilze/orte/R29"
+   },
+   "giftpilz_30": {
+    "x": 7925,
+    "y": 956,
+    "quelle": "L3",
+    "messung": "giftpilze/orte/R30"
+   },
+   "giftpilz_e1": {
+    "x": 8500,
+    "y": 1387,
+    "quelle": "L3",
+    "messung": "giftpilze/orte/E1"
+   },
+   "giftpilz_e2": {
+    "x": 8237,
+    "y": 1183,
+    "quelle": "L3",
+    "messung": "giftpilze/orte/E2"
+   },
+   "giftpilz_e3": {
+    "x": 8044,
+    "y": 1354,
+    "quelle": "L3",
+    "messung": "giftpilze/orte/E3"
+   },
+   "slubling_1": {
+    "x": 7638,
+    "y": -151,
+    "quelle": "L3",
+    "messung": "slubling_spawns/orte/0"
+   },
+   "slubling_2": {
+    "x": 7727,
+    "y": -486,
+    "quelle": "L3",
+    "messung": "slubling_spawns/orte/1"
+   },
+   "slubling_3": {
+    "x": 7862,
+    "y": 47,
+    "quelle": "L3",
+    "messung": "slubling_spawns/orte/2"
+   },
+   "slubling_4": {
+    "x": 8008,
+    "y": -604,
+    "quelle": "L3",
+    "messung": "slubling_spawns/orte/3"
+   },
+   "slubling_5": {
+    "x": 8089,
+    "y": 209,
+    "quelle": "L3",
+    "messung": "slubling_spawns/orte/4"
+   },
+   "slubling_6": {
+    "x": 8265,
+    "y": 76,
+    "quelle": "L3",
+    "messung": "slubling_spawns/orte/5"
+   },
+   "slubling_7": {
+    "x": 8288,
+    "y": -395,
+    "quelle": "L3",
+    "messung": "slubling_spawns/orte/6"
+   },
+   "slubling_8": {
+    "x": 8497,
+    "y": -165,
+    "quelle": "L3",
+    "messung": "slubling_spawns/orte/7"
+   },
+   "gift_wand_1": {
+    "x": 7887,
+    "y": 1235,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "kite_boss_1": {
+    "x": 8218,
+    "y": 1032,
+    "quelle": "L3",
+    "messung": "top_log_wege/werte/2/1"
+   },
+   "kite_boss_2": {
+    "x": 8160,
+    "y": 873,
+    "quelle": "L3",
+    "messung": "top_log_wege/werte/6/1"
+   },
+   "kite_boss_3": {
+    "x": 8093,
+    "y": 688,
+    "quelle": "L3",
+    "messung": "top_log_wege/werte/7/1"
+   },
+   "kite_boss_4": {
+    "x": 8034,
+    "y": 526,
+    "quelle": "L3",
+    "messung": "top_log_wege/werte/9/1"
+   },
+   "kite_boss_5": {
+    "x": 7958,
+    "y": 347,
+    "quelle": "L3",
+    "messung": "top_log_wege/werte/10/1"
+   },
+   "kite_1": {
+    "x": 8182,
+    "y": 769,
+    "quelle": "L3",
+    "messung": "top_log_wege/werte/2/2"
+   },
+   "kite_2": {
+    "x": 8136,
+    "y": 607,
+    "quelle": "L3",
+    "messung": "top_log_wege/werte/3/2"
+   },
+   "kite_3": {
+    "x": 8006,
+    "y": 443,
+    "quelle": "L3",
+    "messung": "top_log_wege/werte/5/2"
+   },
+   "kite_4": {
+    "x": 7935,
+    "y": 249,
+    "quelle": "L3",
+    "messung": "top_log_wege/werte/7/2"
+   },
+   "kite_5": {
+    "x": 7891,
+    "y": 78,
+    "quelle": "L3",
+    "messung": "top_log_wege/werte/9/2"
+   },
+   "kite_6": {
+    "x": 7794,
+    "y": -117,
+    "quelle": "L3",
+    "messung": "top_log_wege/werte/11/2"
+   },
+   "kite_7": {
+    "x": 7733,
+    "y": -182,
+    "quelle": "L3",
+    "messung": "top_log_wege/werte/12/2"
+   },
+   "kite_gruppe_1": {
+    "x": 8188,
+    "y": 902,
+    "quelle": "L3",
+    "messung": "top_log_wege/werte/2/3"
+   },
+   "kite_gruppe_2": {
+    "x": 8186,
+    "y": 854,
+    "quelle": "L3",
+    "messung": "top_log_wege/werte/5/3"
+   },
+   "kite_gruppe_3": {
+    "x": 8156,
+    "y": 688,
+    "quelle": "L3",
+    "messung": "top_log_wege/werte/7/3"
+   },
+   "kite_gruppe_4": {
+    "x": 8123,
+    "y": 558,
+    "quelle": "L3",
+    "messung": "top_log_wege/werte/9/3"
+   },
+   "kite_gruppe_5": {
+    "x": 7968,
+    "y": 358,
+    "quelle": "L3",
+    "messung": "top_log_wege/werte/11/3"
+   },
+   "atem_verfolgter": {
+    "x": 8232,
+    "y": 919,
+    "quelle": "L3",
+    "messung": "top_log_wege/werte/0/2"
+   },
+   "atem_vorn": {
+    "x": 8204,
+    "y": 964,
+    "quelle": "L3",
+    "messung": "top_log_wege/werte/1/3"
+   },
+   "atem_vorn_mitte": {
+    "x": 8229,
+    "y": 781,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "atem_seite": {
+    "x": 8020,
+    "y": 1007,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "atem_hinten": {
+    "x": 8193,
+    "y": 1230,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "wut_aus": {
+    "x": 7957,
+    "y": 679,
+    "quelle": "Q8",
+    "beispiel": true
+   },
+   "wut_lauf_1": {
+    "x": 8026,
+    "y": 638,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "wut_lauf_2": {
+    "x": 7936,
+    "y": 691,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "wut_lauf_3": {
+    "x": 7871,
+    "y": 729,
+    "quelle": "Q3",
+    "beispiel": true
+   },
+   "sporen_aus": {
+    "x": 7395,
+    "y": -767,
+    "quelle": "Q8",
+    "beispiel": true
+   }
+  },
+  "orientierung": {
+   "eingang": {
+    "ort": "eingang",
+    "richtung": 90,
+    "quelle": "Q10"
+   }
+  }
+ },
+ "rollen": [
+  {
+   "id": "dps",
+   "name": "DPS",
+   "kurz": "Mach Schaden."
+  },
+  {
+   "id": "pilz1",
+   "name": "Pilz-Esser 1",
+   "kurz": "Iss den blauen Pilz B1 (oben).",
+   "aufgabe": "slub_transform",
+   "ueber": "dps",
+   "rotation": {
+    "gruppe": "pilz",
+    "name": "Pilz",
+    "platz": 1,
+    "von": 4,
+    "wort": "Pilz",
+    "artikel": "der",
+    "einmal": true
+   }
+  },
+  {
+   "id": "pilz2",
+   "name": "Pilz-Esser 2",
+   "kurz": "Iss den blauen Pilz B2 (links).",
+   "aufgabe": "slub_transform",
+   "ueber": "dps",
+   "rotation": {
+    "gruppe": "pilz",
+    "name": "Pilz",
+    "platz": 2,
+    "von": 4,
+    "wort": "Pilz",
+    "artikel": "der",
+    "einmal": true
+   }
+  },
+  {
+   "id": "pilz3",
+   "name": "Pilz-Esser 3",
+   "kurz": "Iss den blauen Pilz B3 (unten).",
+   "aufgabe": "slub_transform",
+   "ueber": "dps",
+   "rotation": {
+    "gruppe": "pilz",
+    "name": "Pilz",
+    "platz": 3,
+    "von": 4,
+    "wort": "Pilz",
+    "artikel": "der",
+    "einmal": true
+   }
+  },
+  {
+   "id": "pilz4",
+   "name": "Pilz-Esser 4",
+   "kurz": "Iss den blauen Pilz B4 (rechts).",
+   "aufgabe": "slub_transform",
+   "ueber": "dps",
+   "rotation": {
+    "gruppe": "pilz",
+    "name": "Pilz",
+    "platz": 4,
+    "von": 4,
+    "wort": "Pilz",
+    "artikel": "der",
+    "einmal": true
+   }
+  },
+  {
+   "id": "heiler",
+   "name": "Heiler",
+   "kurz": "Halt die Gruppe am Leben."
+  }
+ ],
+ "modi": {
+  "normal": {
+   "enrage_s": 420,
+   "quelle": "Q5"
+  }
+ },
+ "sonderaufgaben": "Verfolgt: Wirst du verfolgt, zieh Slothasor nur ein Stück auf den freien Weg.",
+ "schritte": [
+  {
+   "id": "anfang",
+   "titel": "Anfang oben: erster blauer Pilz",
+   "hp": "100 bis 75 %",
+   "hp_bereich": [
+    100,
+    75
+   ],
+   "ei_phasen": [
+    "Phase 1"
+   ],
+   "mechaniken": [
+    "Fixate",
+    "Breath",
+    "Tantrum",
+    "Poison",
+    "Poison dmg",
+    "Slub",
+    "Floor",
+    "slublings",
+    "CC.Slth",
+    "CC.Slth Fail",
+    "Fear"
+   ],
+   "was": "Start: Der Eingang schließt sich, wer draußen steht, stirbt.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh hinter Slothasor. Beim grünen Totenkopf leg das Gift per Sonderaktion an der Wand ab. Beim Wutanfall bleib stehen und weich erst beim dritten Stampf-Kreis aus.",
+     "kurz": "Steh hinter dem Boss, leg Gift hinter der Gruppe an der Wand ab.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_1"
+      },
+      {
+       "art": "kegel",
+       "mechanik": "Breath",
+       "ort": "boss_1",
+       "richtung": 270,
+       "breite": 60,
+       "text": "Feueratem"
+      },
+      {
+       "art": "spieler",
+       "ort": {
+        "x": 8066,
+        "y": -82
+       },
+       "text": "Verfolgter",
+       "beispiel": true,
+       "begriff": "verfolgt"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Poison",
+       "ort": "gift_wand_1",
+       "r": 180,
+       "r_ende": 900,
+       "boden": "gift",
+       "text": "Gift ablegen",
+       "begriff": "Gift",
+       "verhalten": {
+        "art": "waechst",
+        "beleg": "Nach dem Ablegen wächst das Gift am Boden vom inneren Kreis bis zum Radius 900.",
+        "quelle": "Q4"
+       },
+       "seite": "rechts"
+      },
+      {
+       "art": "add",
+       "mechanik": "slublings",
+       "silhouette": "klein",
+       "ort": {
+        "x": 7800,
+        "y": 638
+       },
+       "text": "Slubling: töten",
+       "rang": "neben"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Tantrum",
+       "ort": "du",
+       "text": "Wutanfall",
+       "boden": "warnung",
+       "begriff": "Wutanfall",
+       "seite": "links"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_1"
+      },
+      {
+       "art": "spieler",
+       "ort": "du",
+       "mechanik": "Poison",
+       "begriff": "Gift",
+       "text": "Zur Wand",
+       "seite": "links"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib bei der Gruppe hinter Slothasor und heile sie. Gib Stability, kurz bevor die Breakbar bricht. Sonst treibt Furcht jemanden ins Gift.",
+     "kurz": "Heil die Gruppe, gib Stability, kurz bevor die Breakbar bricht."
+    },
+    "pilz1": {
+     "satz": "Warte, bis alle bei dir stehen, dann iss den blauen Pilz oben. Damit beginnt der Kampf. Als Slubling isst du die Giftpilze zwischen Pilz und Gruppe.",
+     "kurz": "Iss den ersten blauen Pilz, räum als Slubling Giftpilze ab.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_1"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_1",
+       "text": "Gruppe",
+       "begriff": "Gruppe an Slothasor"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "Floor",
+       "ort": {
+        "x": 8178,
+        "y": 904
+       },
+       "r": 340,
+       "text": "Giftboden: aufessen",
+       "boden": "gift"
+      },
+      {
+       "art": "du",
+       "ort": "pilz_oben",
+       "beispiel": true
+      },
+      {
+       "art": "pfeil",
+       "von": "du",
+       "nach": {
+        "x": 8004,
+        "y": 226
+       },
+       "text": "Freiessen"
+      }
+     ]
+    },
+    "pilz": {
+     "satz": "Mach Schaden mit der Gruppe hinter Slothasor. Die blauen Pilze kommen der Reihe nach: Ist deiner dran, lauf hin und iss ihn sofort.",
+     "kurz": "Mach Schaden, bis dein Pilz dran ist."
+    }
+   },
+   "alles": {
+    "satz": "So stehen alle: Gruppe hinter Slothasor, Gift an der Wand, Pilz-Esser am blauen Pilz.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "boss_1"
+     },
+     {
+      "art": "kegel",
+      "mechanik": "Breath",
+      "ort": "boss_1",
+      "richtung": 270,
+      "breite": 60,
+      "text": "Feueratem"
+     },
+     {
+      "art": "spieler",
+      "ort": {
+       "x": 8066,
+       "y": -82
+      },
+      "text": "Verfolgter",
+      "beispiel": true,
+      "begriff": "verfolgt"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_1",
+      "text": "Gruppe",
+      "begriff": "Gruppe an Slothasor"
+     },
+     {
+      "art": "spieler",
+      "ort": "pilz_oben",
+      "text": "Pilz-Esser",
+      "beispiel": true
+     },
+     {
+      "art": "kreis",
+      "mechanik": "Poison",
+      "ort": "gift_wand_1",
+      "r": 180,
+      "r_ende": 900,
+      "boden": "gift",
+      "text": "Gift ablegen",
+      "begriff": "Gift",
+      "verhalten": {
+       "art": "waechst",
+       "beleg": "Nach dem Ablegen wächst das Gift am Boden vom inneren Kreis bis zum Radius 900.",
+       "quelle": "Q4"
+      },
+      "seite": "rechts"
+     },
+     {
+      "art": "add",
+      "mechanik": "slublings",
+      "silhouette": "klein",
+      "ort": {
+       "x": 7800,
+       "y": 638
+      },
+      "text": "Slubling: töten",
+      "rang": "neben"
+     },
+     {
+      "art": "spieler",
+      "ort": "gruppe_1",
+      "mechanik": "Poison",
+      "begriff": "Gift",
+      "text": "Zur Wand",
+      "seite": "links"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mitte",
+   "titel": "Weiter nach links: zweiter blauer Pilz",
+   "hp": "75 bis 50 %",
+   "hp_bereich": [
+    75,
+    50
+   ],
+   "ei_phasen": [
+    "Phase 2",
+    "Phase 3"
+   ],
+   "mechaniken": [
+    "Fixate",
+    "Breath",
+    "Tantrum",
+    "Poison",
+    "Poison dmg",
+    "Slub",
+    "Floor",
+    "slublings",
+    "CC.Slth",
+    "CC.Slth Fail",
+    "Fear"
+   ],
+   "was": "Pilze kommen nach Zeit, nicht nach Leben: der zweite 50 Sekunden nach dem ersten, links.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh hinter Slothasor. Beim grünen Totenkopf leg das Gift per Sonderaktion an der Wand ab.",
+     "kurz": "Steh hinter dem Boss, leg Gift hinter der Gruppe an der Wand ab.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_2"
+      },
+      {
+       "art": "kegel",
+       "mechanik": "Breath",
+       "ort": "boss_2",
+       "richtung": 0,
+       "breite": 60,
+       "text": "Feueratem"
+      },
+      {
+       "art": "spieler",
+       "ort": {
+        "x": 8100,
+        "y": -277
+       },
+       "text": "Verfolgter",
+       "beispiel": true,
+       "begriff": "verfolgt"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Poison",
+       "ort": {
+        "x": 6920,
+        "y": 650
+       },
+       "r": 180,
+       "r_ende": 900,
+       "boden": "gift",
+       "text": "Gift ablegen",
+       "begriff": "Gift",
+       "verhalten": {
+        "art": "waechst",
+        "beleg": "Nach dem Ablegen wächst das Gift am Boden vom inneren Kreis bis zum Radius 900.",
+        "quelle": "Q4"
+       },
+       "seite": "rechts"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Tantrum",
+       "ort": "du",
+       "text": "Wutanfall",
+       "boden": "warnung",
+       "begriff": "Wutanfall",
+       "seite": "links"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_2"
+      },
+      {
+       "art": "spieler",
+       "ort": "du",
+       "mechanik": "Poison",
+       "begriff": "Gift",
+       "text": "Zur Wand",
+       "seite": "links"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib bei der Gruppe hinter Slothasor und heile sie. Gib Stability, kurz bevor die Breakbar bricht. Sonst treibt Furcht jemanden ins Gift.",
+     "kurz": "Heil die Gruppe, gib Stability, kurz bevor die Breakbar bricht."
+    },
+    "pilz2": {
+     "satz": "Iss den blauen Pilz links, wenn er dran ist. Als Slubling isst du die Giftpilze zwischen Pilz und Gruppe. Leg Gift vorher an der Wand ab, sonst fällt es am Pilz.",
+     "kurz": "Iss den blauen Pilz, räum als Slubling Giftpilze ab.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_2"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_2",
+       "text": "Gruppe",
+       "begriff": "Gruppe an Slothasor"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "Floor",
+       "ort": {
+        "x": 7103,
+        "y": -326
+       },
+       "r": 340,
+       "text": "Giftboden: aufessen",
+       "boden": "gift"
+      },
+      {
+       "art": "du",
+       "ort": "pilz_links",
+       "beispiel": true
+      },
+      {
+       "art": "pfeil",
+       "von": "du",
+       "nach": {
+        "x": 7799,
+        "y": -250
+       },
+       "text": "Freiessen"
+      }
+     ]
+    },
+    "pilz": {
+     "satz": "Mach Schaden mit der Gruppe hinter Slothasor. Die blauen Pilze kommen der Reihe nach: Ist deiner dran, lauf hin und iss ihn sofort.",
+     "kurz": "Mach Schaden, bis dein Pilz dran ist."
+    }
+   },
+   "alles": {
+    "satz": "So stehen alle: Gruppe hinter Slothasor, Gift an der Wand, Pilz-Esser am blauen Pilz.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "boss_2"
+     },
+     {
+      "art": "kegel",
+      "mechanik": "Breath",
+      "ort": "boss_2",
+      "richtung": 0,
+      "breite": 60,
+      "text": "Feueratem"
+     },
+     {
+      "art": "spieler",
+      "ort": {
+       "x": 8100,
+       "y": -277
+      },
+      "text": "Verfolgter",
+      "beispiel": true,
+      "begriff": "verfolgt"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_2",
+      "text": "Gruppe",
+      "begriff": "Gruppe an Slothasor"
+     },
+     {
+      "art": "spieler",
+      "ort": "pilz_links",
+      "text": "Pilz-Esser",
+      "beispiel": true
+     },
+     {
+      "art": "kreis",
+      "mechanik": "Poison",
+      "ort": {
+       "x": 6920,
+       "y": 650
+      },
+      "r": 180,
+      "r_ende": 900,
+      "boden": "gift",
+      "text": "Gift ablegen",
+      "begriff": "Gift",
+      "verhalten": {
+       "art": "waechst",
+       "beleg": "Nach dem Ablegen wächst das Gift am Boden vom inneren Kreis bis zum Radius 900.",
+       "quelle": "Q4"
+      },
+      "seite": "rechts"
+     },
+     {
+      "art": "spieler",
+      "ort": "gruppe_2",
+      "mechanik": "Poison",
+      "begriff": "Gift",
+      "text": "Zur Wand",
+      "seite": "links"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sporen",
+   "titel": "Ab 50 %: Sporen",
+   "hp": "50 bis 25 %",
+   "hp_bereich": [
+    50,
+    25
+   ],
+   "ei_phasen": [
+    "Phase 4"
+   ],
+   "mechaniken": [
+    "Fixate",
+    "Breath",
+    "Tantrum",
+    "Poison",
+    "Poison dmg",
+    "Slub",
+    "Floor",
+    "slublings",
+    "CC.Slth",
+    "CC.Slth Fail",
+    "Fear",
+    "Shake"
+   ],
+   "was": "Wie vorher, dazu schießt Slothasor Sporen im Bogen auf eure Stellen.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh hinter Slothasor. Beim grünen Totenkopf leg das Gift per Sonderaktion an der Wand ab. Sporen: weich zweimal zu ihm hin aus.",
+     "kurz": "Steh hinter dem Boss, leg Gift ab, weich Sporen zu ihm hin aus.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_3"
+      },
+      {
+       "art": "kegel",
+       "mechanik": "Breath",
+       "ort": "boss_3",
+       "richtung": 160,
+       "breite": 60,
+       "text": "Feueratem"
+      },
+      {
+       "art": "spieler",
+       "ort": {
+        "x": 6921,
+        "y": -715
+       },
+       "text": "Verfolgter",
+       "beispiel": true,
+       "begriff": "verfolgt"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Poison",
+       "ort": {
+        "x": 6920,
+        "y": 200
+       },
+       "r": 180,
+       "r_ende": 900,
+       "boden": "gift",
+       "text": "Gift ablegen",
+       "begriff": "Gift",
+       "verhalten": {
+        "art": "waechst",
+        "beleg": "Nach dem Ablegen wächst das Gift am Boden vom inneren Kreis bis zum Radius 900.",
+        "quelle": "Q4"
+       },
+       "seite": "rechts"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Shake",
+       "ort": {
+        "x": 6921,
+        "y": -715
+       },
+       "text": "Sporen"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Tantrum",
+       "ort": "du",
+       "text": "Wutanfall",
+       "boden": "warnung",
+       "begriff": "Wutanfall",
+       "seite": "links"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_3"
+      },
+      {
+       "art": "spieler",
+       "ort": "du",
+       "mechanik": "Poison",
+       "begriff": "Gift",
+       "text": "Zur Wand",
+       "seite": "links"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib bei der Gruppe hinter Slothasor und heile sie. Gib Stability, kurz bevor die Breakbar bricht. Sonst treibt Furcht jemanden ins Gift.",
+     "kurz": "Heil die Gruppe, gib Stability, kurz bevor die Breakbar bricht."
+    },
+    "pilz3": {
+     "satz": "Iss den blauen Pilz unten, wenn er dran ist. Als Slubling isst du die Giftpilze zwischen Pilz und Gruppe. Leg Gift vorher an der Wand ab, sonst fällt es am Pilz.",
+     "kurz": "Iss den blauen Pilz, räum als Slubling Giftpilze ab.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_3"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_3",
+       "text": "Gruppe",
+       "begriff": "Gruppe an Slothasor"
+      },
+      {
+       "art": "bodenfeld",
+       "mechanik": "Floor",
+       "ort": {
+        "x": 7561,
+        "y": -1336
+       },
+       "r": 340,
+       "text": "Giftboden: aufessen",
+       "boden": "gift"
+      },
+      {
+       "art": "du",
+       "ort": "pilz_unten",
+       "beispiel": true
+      },
+      {
+       "art": "pfeil",
+       "von": "du",
+       "nach": {
+        "x": 7370,
+        "y": -662
+       },
+       "text": "Freiessen"
+      }
+     ]
+    },
+    "pilz": {
+     "satz": "Mach Schaden mit der Gruppe hinter Slothasor. Die blauen Pilze kommen der Reihe nach: Ist deiner dran, lauf hin und iss ihn sofort.",
+     "kurz": "Mach Schaden, bis dein Pilz dran ist."
+    }
+   },
+   "alles": {
+    "satz": "So stehen alle: Gruppe hinter Slothasor, Gift an der Wand, Pilz-Esser am blauen Pilz.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "boss_3"
+     },
+     {
+      "art": "kegel",
+      "mechanik": "Breath",
+      "ort": "boss_3",
+      "richtung": 160,
+      "breite": 60,
+      "text": "Feueratem"
+     },
+     {
+      "art": "spieler",
+      "ort": {
+       "x": 6921,
+       "y": -715
+      },
+      "text": "Verfolgter",
+      "beispiel": true,
+      "begriff": "verfolgt"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "Shake",
+      "ort": {
+       "x": 6921,
+       "y": -715
+      },
+      "text": "Sporen"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_3",
+      "text": "Gruppe",
+      "begriff": "Gruppe an Slothasor"
+     },
+     {
+      "art": "spieler",
+      "ort": "pilz_unten",
+      "text": "Pilz-Esser",
+      "beispiel": true
+     },
+     {
+      "art": "kreis",
+      "mechanik": "Poison",
+      "ort": {
+       "x": 6920,
+       "y": 200
+      },
+      "r": 180,
+      "r_ende": 900,
+      "boden": "gift",
+      "text": "Gift ablegen",
+      "begriff": "Gift",
+      "verhalten": {
+       "art": "waechst",
+       "beleg": "Nach dem Ablegen wächst das Gift am Boden vom inneren Kreis bis zum Radius 900.",
+       "quelle": "Q4"
+      },
+      "seite": "rechts"
+     },
+     {
+      "art": "spieler",
+      "ort": "gruppe_3",
+      "mechanik": "Poison",
+      "begriff": "Gift",
+      "text": "Zur Wand",
+      "seite": "links"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ende",
+   "titel": "Ende: stärkere Slublings",
+   "hp": "25 bis 0 %",
+   "hp_bereich": [
+    25,
+    0
+   ],
+   "ei_phasen": [
+    "Phase 5",
+    "Phase 6"
+   ],
+   "mechaniken": [
+    "Fixate",
+    "Breath",
+    "Tantrum",
+    "Poison",
+    "Poison dmg",
+    "Slub",
+    "Floor",
+    "slublings",
+    "CC.Slth",
+    "CC.Slth Fail",
+    "Fear",
+    "Shake"
+   ],
+   "was": "Wie vorher, ab 30 % werden die Slublings stärker.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh hinter Slothasor. Beim grünen Totenkopf leg das Gift per Sonderaktion an der Wand ab. Töte Slublings sofort.",
+     "kurz": "Steh hinter dem Boss, leg Gift ab, töte Slublings sofort.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_4"
+      },
+      {
+       "art": "kegel",
+       "mechanik": "Breath",
+       "ort": "boss_4",
+       "richtung": 270,
+       "breite": 60,
+       "text": "Feueratem"
+      },
+      {
+       "art": "spieler",
+       "ort": {
+        "x": 8330,
+        "y": -1285
+       },
+       "text": "Verfolgter",
+       "beispiel": true,
+       "begriff": "verfolgt",
+       "rang": "neben"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Poison",
+       "ort": {
+        "x": 8575,
+        "y": 550
+       },
+       "r": 180,
+       "r_ende": 900,
+       "boden": "gift",
+       "text": "Gift ablegen",
+       "begriff": "Gift",
+       "verhalten": {
+        "art": "waechst",
+        "beleg": "Nach dem Ablegen wächst das Gift am Boden vom inneren Kreis bis zum Radius 900.",
+        "quelle": "Q4"
+       },
+       "seite": "rechts"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Shake",
+       "ort": {
+        "x": 8330,
+        "y": -1285
+       },
+       "text": "Sporen"
+      },
+      {
+       "art": "add",
+       "mechanik": "slublings",
+       "silhouette": "klein",
+       "ort": {
+        "x": 7792,
+        "y": -432
+       },
+       "text": "Slubling: töten"
+      },
+      {
+       "art": "kreis",
+       "mechanik": "Tantrum",
+       "ort": "du",
+       "text": "Wutanfall",
+       "boden": "warnung",
+       "begriff": "Wutanfall",
+       "seite": "links"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_4"
+      },
+      {
+       "art": "spieler",
+       "ort": "du",
+       "mechanik": "Poison",
+       "begriff": "Gift",
+       "text": "Zur Wand",
+       "seite": "links"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib bei der Gruppe hinter Slothasor und heile sie. Gib Stability, kurz bevor die Breakbar bricht. Sonst treibt Furcht jemanden ins Gift.",
+     "kurz": "Heil die Gruppe, gib Stability, kurz bevor die Breakbar bricht."
+    },
+    "pilz4": {
+     "satz": "Iss den vierten blauen Pilz rechts, sobald er erscheint. Räum als Slubling die Giftpilze vor der Gruppe ab. Leg Gift vorher an der Wand ab, sonst fällt es am Pilz.",
+     "kurz": "Iss den blauen Pilz, räum als Slubling Giftpilze ab.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_4"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_4",
+       "text": "Gruppe",
+       "begriff": "Gruppe an Slothasor"
+      },
+      {
+       "art": "du",
+       "ort": {
+        "x": 8780,
+        "y": -735
+       },
+       "beispiel": true
+      }
+     ]
+    },
+    "pilz": {
+     "satz": "Mach Schaden mit der Gruppe hinter Slothasor. Die blauen Pilze kommen der Reihe nach: Ist deiner dran, lauf hin und iss ihn sofort.",
+     "kurz": "Mach Schaden, bis dein Pilz dran ist."
+    }
+   },
+   "alles": {
+    "satz": "So stehen alle: Gruppe hinter Slothasor, Gift an der Wand, Pilz-Esser am blauen Pilz.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "boss_4"
+     },
+     {
+      "art": "kegel",
+      "mechanik": "Breath",
+      "ort": "boss_4",
+      "richtung": 270,
+      "breite": 60,
+      "text": "Feueratem"
+     },
+     {
+      "art": "spieler",
+      "ort": {
+       "x": 8330,
+       "y": -1285
+      },
+      "text": "Verfolgter",
+      "beispiel": true,
+      "begriff": "verfolgt"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_4",
+      "text": "Gruppe",
+      "begriff": "Gruppe an Slothasor"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "Poison",
+      "ort": {
+       "x": 8575,
+       "y": 550
+      },
+      "r": 180,
+      "r_ende": 900,
+      "boden": "gift",
+      "text": "Gift ablegen",
+      "begriff": "Gift",
+      "verhalten": {
+       "art": "waechst",
+       "beleg": "Nach dem Ablegen wächst das Gift am Boden vom inneren Kreis bis zum Radius 900.",
+       "quelle": "Q4"
+      },
+      "seite": "rechts"
+     },
+     {
+      "art": "kreis",
+      "mechanik": "Shake",
+      "ort": {
+       "x": 8330,
+       "y": -1285
+      },
+      "text": "Sporen"
+     },
+     {
+      "art": "add",
+      "mechanik": "slublings",
+      "silhouette": "klein",
+      "ort": {
+       "x": 7792,
+       "y": -432
+      },
+      "text": "Slubling: töten"
+     },
+     {
+      "art": "spieler",
+      "ort": "gruppe_4",
+      "mechanik": "Poison",
+      "begriff": "Gift",
+      "text": "Zur Wand",
+      "seite": "links"
+     }
+    ]
+   }
+  }
+ ],
+ "mechaniken": [
+  {
+   "id": "slothasor",
+   "form": "boss",
+   "text": {
+    "name": "Slothasor",
+    "was": "Riesiges Faultier-Wesen. Es läuft dem verfolgten Spieler hinterher und steht zwischendurch still."
+   },
+   "art": "wissen",
+   "info": "Slothasor läuft dem Verfolgten nach und steht zwischendurch still.",
+   "tun": "Steh hinter ihm und mach Schaden."
+  },
+  {
+   "ei_name": "Fixate",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Slothasor verfolgt einen Spieler, alle 30 Sekunden wechselt das Ziel.",
+   "tun": "Führ ihn über den freien Weg.",
+   "zeit": {
+    "takt": 30000,
+    "lebt": 30000,
+    "quelle": "Q8",
+    "beleg": "Wiki: Das Ziel wird alle 30 Sekunden neu gewählt. Eigene Logs: jede Verfolgung dauert genau 30,0 s (82 Fälle)."
+   }
+  },
+  {
+   "material": "feuer",
+   "ei_name": "Breath",
+   "form": "kegel",
+   "r": 600,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Slothasor speit Feueratem in Richtung des Verfolgten.",
+   "tun": "Steh hinter Slothasor.",
+   "legende": "Feueratem",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Slothasor bleibt beim Feuerspucken stehen und trifft vor sich.",
+    "quelle": "Q1"
+   },
+   "breite": 60,
+   "zeit": {
+    "laedt": 2280,
+    "lebt": 3000,
+    "quelle": "L3",
+    "beleg": "69 Feueratem in 11 Logs: Cast 4,0 s, Schaden 2,28 bis 3,00 s nach Cast-Beginn. Elite Insights zeichnet 1 s Vorwarnung und 2 s Kegel (Slothasor.cs)."
+   }
+  },
+  {
+   "ei_name": "Tantrum",
+   "form": "kreis",
+   "r": 100,
+   "farbe": "blau",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Beim Wutanfall erscheinen drei blaue Stampf-Kreise nacheinander unter dir.",
+   "tun": "Bleib stehen und weich beim dritten Stampf-Kreis aus.",
+   "legende": "Stampf-Kreis",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Bei jedem Stampfen bleibt ein blauer Kreis an der Stelle unter dem Spieler.",
+    "quelle": "Q1"
+   },
+   "zeit": {
+    "lebt": 2000,
+    "quelle": "Q11",
+    "beleg": "Im Replay erscheinen die drei Kreise 0,8, 1,5 und 2,0 s nach Cast-Beginn und leben je 2,0 s (54 Kreise)."
+   }
+  },
+  {
+   "ei_name": "Poison",
+   "form": "symbol",
+   "farbe": "gruen",
+   "quelle": "Q4",
+   "anzahl": "jeder",
+   "zuweisung": "zufall",
+   "art": "raus",
+   "info": "Ein grüner Totenkopf über dir und ein gelber Bildschirmrand zeigen Gift an.",
+   "tun": "Leg das Gift hinter der Gruppe an der Wand per Sonderaktion ab.",
+   "verhalten": {
+    "art": "folgt",
+    "beleg": "Ein grüner Totenkopf markiert den Spieler, bis er das Gift ablegt.",
+    "quelle": "Q1"
+   },
+   "zeit": {
+    "erstes": 25000,
+    "takt": 25000,
+    "lebt": 8000,
+    "quelle": "Q14",
+    "beleg": "Wiki: alle 25 Sekunden ein Spieler, nach 8 Sekunden fällt das Gift von selbst. Eigene Logs: erstes bei 25,0 s (79 Fälle)."
+   }
+  },
+  {
+   "material": "gift",
+   "ei_name": "Poison dmg",
+   "form": "bodenfeld",
+   "r": 180,
+   "farbe": "gruen",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Nach dem Ablegen wächst die Giftfläche und macht viel Schaden.",
+   "tun": "Geh sofort aus der grünen Giftfläche.",
+   "legende": "Giftfläche",
+   "verhalten": {
+    "art": "waechst",
+    "beleg": "Die abgelegte Giftfläche wächst vom inneren Kreis bis zum äußeren Rand.",
+    "quelle": "Q4"
+   },
+   "r_ende": 900,
+   "zeit": {
+    "waechst": 82000,
+    "lebt": 86400,
+    "quelle": "Q4",
+    "beleg": "Elite Insights: Kreis 180 bis 900 in 82 s nach dem Ablegen, weg 90 s nach dem Aufbringen; abgelegt wird im Median 3,6 s nach dem Aufbringen (11 Logs)."
+   }
+  },
+  {
+   "ei_name": "Slub",
+   "form": "kreis",
+   "r": 180,
+   "farbe": "blau",
+   "quelle": "Q4",
+   "anzahl": {
+    "min": 1,
+    "max": 1
+   },
+   "folge": "Jeder blaue Pilz geht nur einmal. Wer gegessen hat, ist 4 Minuten gesperrt. Isst der Falsche, fehlt er beim nächsten.",
+   "zuweisung": "rotation",
+   "art": "aufgabe",
+   "info": "Ein blauer Pilz macht dich 45 Sekunden zum Slubling.",
+   "tun": "Iss auf dem Weg zum nächsten blauen Pilz die Giftpilze.",
+   "zeit": {
+    "takt": 50000,
+    "lebt": 45000,
+    "quelle": "Q8",
+    "beleg": "Wiki: alle 50 Sekunden ein blauer Pilz gegen den Uhrzeigersinn, Verwandlung 45 Sekunden, danach 4 Minuten gesperrt."
+   }
+  },
+  {
+   "ei_name": "Floor",
+   "form": "bodenfeld",
+   "farbe": "gruen",
+   "art": "ausweichen",
+   "info": "Giftboden liegt neben dem freien Weg.",
+   "tun": "Lauf nur auf dem freien Weg.",
+   "legende": "Giftboden",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Um die roten Pilze liegt Gift, bis ein Slubling sie frisst.",
+    "quelle": "Q1"
+   },
+   "r": 340,
+   "quelle": "Q13",
+   "zeit": {
+    "nachwachsen": 60300,
+    "quelle": "Q11",
+    "beleg": "Giftpilze wachsen 60,3 bis 60,9 s nach dem Fressen nach (alle Fress-Ereignisse in 5 Replays); Wiki: 60 Sekunden."
+   }
+  },
+  {
+   "ei_name": "Shake",
+   "form": "kreis",
+   "r": 100,
+   "farbe": "rot",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Ab 50 % schießt Slothasor Sporen im Bogen dorthin, wo ihr steht.",
+   "tun": "Weich durch die Sporen Richtung Slothasor aus.",
+   "legende": "Spore",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Slothasor schießt die Sporen im Bogen auf die Stellen der Spieler, dort schlagen sie ein.",
+    "quelle": "Q8"
+   },
+   "zeit": {
+    "lebt": 1000,
+    "quelle": "Q4",
+    "beleg": "Elite Insights zeichnet jeden Sporen-Einschlag 1 s lang (Slothasor.cs, Spore Release Impacts)."
+   }
+  },
+  {
+   "id": "slublings",
+   "form": "add",
+   "text": {
+    "name": "Slublings",
+    "was": "Kleine feindliche Pilzwesen, alle 30 Sekunden vier Stück. Ab 30 % werden sie stärker.",
+    "ausweichen": "Töte sie mit Flächenschaden, nie einen Mitspieler als Slubling."
+   },
+   "art": "aufgabe",
+   "info": "Alle 30 Sekunden kommen vier feindliche Slublings, ab 30 % stärker.",
+   "tun": "Töte sie mit Flächenschaden.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Alle 30 Sekunden erscheinen vier Slublings (Wiki und eigene Logs, Snow Crows nennt fünf). Die Skizze zeigt einen beim Erscheinen.",
+    "quelle": "Q8"
+   },
+   "zeit": {
+    "erstes": 30000,
+    "takt": 30000,
+    "quelle": "Q11",
+    "beleg": "4 Replays: Wellen bei 30 bis 31 s, dann alle 30 s, ab 180 s alle 20 s, je 4 Slublings (Wiki: in Vierergruppen)."
+   }
+  },
+  {
+   "ei_name": "CC.Slth",
+   "form": "symbol",
+   "art": "cc",
+   "info": "Slothasor schläft ein und zeigt eine Breakbar.",
+   "tun": "Brich die Breakbar sofort mit CC."
+  },
+  {
+   "ei_name": "CC.Slth Fail",
+   "form": "symbol",
+   "art": "cc",
+   "info": "Niemand hat die Breakbar rechtzeitig gebrochen.",
+   "tun": "Setz Betäuben und Wegstoßen gleichzeitig mit den anderen ein."
+  },
+  {
+   "ei_name": "Fear",
+   "form": "symbol",
+   "art": "ausweichen",
+   "info": "Nach der Breakbar versetzt Slothasor alle in Furcht.",
+   "tun": "Nutz davor Stability, sonst danach eine Fähigkeit, die dich befreit.",
+   "legende": "Furcht"
+  }
+ ],
+ "geplant_gespielt": {
+  "geplant": "Eine feste Pilzroute gegen den Uhrzeigersinn. Pilz-Esser räumen den Boden frei, der Verfolgte zieht Slothasor darüber.",
+  "quelle": "Q2",
+  "punkte": [
+   {
+    "thema": "Route",
+    "heute": "Starke Gruppen lassen Slothasor möglichst stehen. Sie räumen nur zwei bis vier Giftpilze zur Mitte.",
+    "quelle": "Q1",
+    "sicherheit": "wahrscheinlich"
+   },
+   {
+    "thema": "Tempo",
+    "heute": "Das Top-Log von 2:28 kam mit drei Pilz-Essern aus.",
+    "quelle": "L2",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Breakbar",
+    "heute": "Gruppen brechen die Breakbar schnell, warten aber, bis Abseitsstehende Stability haben.",
+    "quelle": "Q1",
+    "sicherheit": "wahrscheinlich"
+   }
+  ]
+ },
+ "cheese": [
+  {
+   "titel": "Mitte statt Wand",
+   "text": "Die Gruppe räumt Giftpilze zur Mitte hin. Slothasor bleibt so lange wie möglich stehen.",
+   "wer": "Stammgruppen",
+   "risiko": "Legt jemand das Gift falsch ab, fehlt freier Boden.",
+   "voraussetzungen": [
+    "Alle legen das Gift sauber ab",
+    "Pilz-Esser kennen die Route"
+   ],
+   "ausloeser": "Der erste blaue Pilz ist gegessen, der Boden zur Mitte ist frei.",
+   "abbruch": "Gift liegt im Weg zur Mitte.",
+   "rueckfall": "Zieh Slothasor am Rand entlang zum nächsten blauen Pilz.",
+   "quelle": "Q1",
+   "modus": "normal"
+  },
+  {
+   "titel": "Sporen mit Unverwundbarkeit",
+   "text": "Spring bei den Sporen mit einer Unverwundbarkeits-Fähigkeit in Slothasor hinein.",
+   "wer": "Erfahrene Spieler mit passender Fähigkeit",
+   "risiko": "Mit falschem Timing treffen dich die Sporen trotzdem.",
+   "voraussetzungen": [
+    "Eine Fähigkeit für kurze Unverwundbarkeit"
+   ],
+   "ausloeser": "Slothasor beginnt die Sporen abzuschütteln.",
+   "abbruch": "Die Fähigkeit ist nicht bereit.",
+   "rueckfall": "Weich wie im Standard zu ihm hin aus.",
+   "quelle": "Q2",
+   "modus": "normal"
+  }
+ ],
+ "videos": [
+  {
+   "titel": "[Guild Wars 2][SC] Daily Slothasor 1:10 | Power Weaver",
+   "kanal": "Hmod",
+   "datum": "2025-06-22",
+   "url": "https://www.youtube.com/watch?v=b28OKI-0Gww",
+   "art": "rekord",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  },
+  {
+   "titel": "[CnD] Slothasor 1:07 - Power Ritualist 37,6k all time",
+   "kanal": "Zayden",
+   "datum": "2025-12-08",
+   "url": "https://www.youtube.com/watch?v=_6HhVQQtrcQ",
+   "art": "rekord",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  }
+ ],
+ "unklar": [
+  {
+   "id": "furcht-dauer",
+   "thema": "Dauer der Furcht",
+   "text": "Wiki und Snow Crows nennen 10 Sekunden Furcht, Elite Insights 8. In 11 eigenen Logs dauerte sie höchstens 5 Sekunden.",
+   "quellen": [
+    "Q8",
+    "Q3",
+    "Q4",
+    "L3"
+   ],
+   "bezug": [
+    "mechanik:Fear"
+   ]
+  },
+  {
+   "id": "pilz-fuenfter",
+   "thema": "Wer isst den fünften Pilz",
+   "text": "Snow Crows teilt vier Esser den Pilzen 1 bis 4 zu. Laut Wiki ist ein Esser 4 Minuten gesperrt: der fünfte Pilz kommt schon nach etwa 3:20. Meist endet der Kampf vorher, sonst springt ein Ersatz-Esser ein.",
+   "quellen": [
+    "Q3",
+    "Q8"
+   ],
+   "bezug": [
+    "mechanik:Slub"
+   ]
+  },
+  {
+   "id": "gift-dauer",
+   "thema": "Gift ablegen",
+   "text": "Snow Crows nennt sechs Sekunden bis zur automatischen Ablage, Hardstuck acht. Leg das Gift früh mit der Sonderaktion ab.",
+   "quellen": [
+    "Q3",
+    "Q1"
+   ],
+   "bezug": [
+    "mechanik:Poison"
+   ]
+  },
+  {
+   "id": "sporen-groesse",
+   "thema": "Größe der Sporen-Einschläge",
+   "text": "Elite Insights zeichnet die Einschläge mit Radius 100. In aktuellen Logs fehlen sie. Die Skizze nutzt den Wert aus Elite Insights.",
+   "quellen": [
+    "Q4"
+   ],
+   "bezug": [
+    "mechanik:Shake"
+   ]
+  }
+ ],
+ "geklaert": [
+  {
+   "id": "pilz-orte",
+   "text": "Vier feste Orte, gemessen als Median aus 11 Kämpfen (Spielbuild 202990 bis 211604), Streuung 49 bis 200. Gegen den Uhrzeigersinn ab dem Eingang, alle 50 Sekunden einer (Wiki; Snow Crows nennt 60).",
+   "quellen": [
+    "Q7",
+    "Q8",
+    "Q3"
+   ]
+  },
+  {
+   "id": "giftpilz-orte",
+   "text": "33 feste Giftpilze, in 5 Replays an denselben Orten (höchstens 0,6 Einheiten Abweichung). Drei am Eingang erscheinen erst nach 60 Sekunden.",
+   "quellen": [
+    "Q11",
+    "L3"
+   ]
+  }
+ ],
+ "mechanik_liste": [
+  {
+   "id": "pilze",
+   "name": "Pilze essen",
+   "karten": [
+    "Slub",
+    "Floor"
+   ],
+   "symbol": "pilz",
+   "zuordnung": {
+    "rollen": {
+     "pilz1": {
+      "schritt": "p1"
+     },
+     "pilz2": {
+      "schritt": "p2"
+     },
+     "pilz3": {
+      "schritt": "p3"
+     },
+     "pilz4": {
+      "schritt": "p4"
+     }
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "sporen",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 29167,
+    "zeitachse": {
+     "start": 0,
+     "raffung": [
+      {
+       "von": 0,
+       "bis": 29167,
+       "faktor": 3
+      }
+     ],
+     "spruenge": [
+      {
+       "bei": 7600,
+       "ms": 44400
+      },
+      {
+       "bei": 16567,
+       "ms": 11300
+      },
+      {
+       "bei": 26600,
+       "ms": 28500
+      }
+     ]
+    },
+    "akteure": [
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q12",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "pilz_oben"
+       },
+       {
+        "t": 1467,
+        "ort": "giftpilz_28"
+       },
+       {
+        "t": 3367,
+        "ort": "giftpilz_29"
+       },
+       {
+        "t": 5267,
+        "ort": "giftpilz_27"
+       },
+       {
+        "t": 7267,
+        "ort": "giftpilz_03"
+       },
+       {
+        "t": 7600,
+        "ort": "pilz_links",
+        "art": "sprung"
+       },
+       {
+        "t": 8933,
+        "ort": "giftpilz_05"
+       },
+       {
+        "t": 11167,
+        "ort": "giftpilz_09"
+       },
+       {
+        "t": 13767,
+        "ort": "giftpilz_12"
+       },
+       {
+        "t": 16167,
+        "ort": "giftpilz_16"
+       },
+       {
+        "t": 16567,
+        "ort": "pilz_unten",
+        "art": "sprung"
+       },
+       {
+        "t": 19100,
+        "ort": "giftpilz_19"
+       },
+       {
+        "t": 21000,
+        "ort": "giftpilz_22"
+       },
+       {
+        "t": 23000,
+        "ort": "giftpilz_21"
+       },
+       {
+        "t": 24900,
+        "ort": "giftpilz_23"
+       },
+       {
+        "t": 26600,
+        "ort": "pilz_rechts",
+        "art": "sprung"
+       },
+       {
+        "t": 28500,
+        "ort": "giftpilz_24"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "gift_28",
+      "art": "giftboden",
+      "freistellen": {"bei": "bis", "akteur": "du"},
+      "mechanik": "Floor",
+      "ort": "giftpilz_28",
+      "von": 0,
+      "bis": 1467,
+      "beispiel": true
+     },
+     {
+      "id": "gift_29",
+      "art": "giftboden",
+      "freistellen": {"bei": "bis", "akteur": "du"},
+      "mechanik": "Floor",
+      "ort": "giftpilz_29",
+      "von": 0,
+      "bis": 3367,
+      "beispiel": true
+     },
+     {
+      "id": "gift_27",
+      "art": "giftboden",
+      "freistellen": {"bei": "bis", "akteur": "du"},
+      "mechanik": "Floor",
+      "ort": "giftpilz_27",
+      "von": 0,
+      "bis": 5267,
+      "beispiel": true
+     },
+     {
+      "id": "gift_03",
+      "art": "giftboden",
+      "freistellen": {"bei": "bis", "akteur": "du"},
+      "mechanik": "Floor",
+      "ort": "giftpilz_03",
+      "von": 0,
+      "bis": 7267,
+      "beispiel": true
+     },
+     {
+      "id": "gift_05",
+      "art": "giftboden",
+      "freistellen": {"bei": "bis", "akteur": "du"},
+      "mechanik": "Floor",
+      "ort": "giftpilz_05",
+      "von": 0,
+      "bis": 8933,
+      "beispiel": true
+     },
+     {
+      "id": "gift_09",
+      "art": "giftboden",
+      "freistellen": {"bei": "bis", "akteur": "du"},
+      "mechanik": "Floor",
+      "ort": "giftpilz_09",
+      "von": 0,
+      "bis": 11167,
+      "beispiel": true
+     },
+     {
+      "id": "gift_12",
+      "art": "giftboden",
+      "freistellen": {"bei": "bis", "akteur": "du"},
+      "mechanik": "Floor",
+      "ort": "giftpilz_12",
+      "von": 0,
+      "bis": 13767,
+      "beispiel": true
+     },
+     {
+      "id": "gift_16",
+      "art": "giftboden",
+      "freistellen": {"bei": "bis", "akteur": "du"},
+      "mechanik": "Floor",
+      "ort": "giftpilz_16",
+      "von": 0,
+      "bis": 16167,
+      "beispiel": true
+     },
+     {
+      "id": "gift_19",
+      "art": "giftboden",
+      "freistellen": {"bei": "bis", "akteur": "du"},
+      "mechanik": "Floor",
+      "ort": "giftpilz_19",
+      "von": 0,
+      "bis": 19100,
+      "beispiel": true
+     },
+     {
+      "id": "gift_22",
+      "art": "giftboden",
+      "freistellen": {"bei": "bis", "akteur": "du"},
+      "mechanik": "Floor",
+      "ort": "giftpilz_22",
+      "von": 0,
+      "bis": 21000,
+      "beispiel": true
+     },
+     {
+      "id": "gift_21",
+      "art": "giftboden",
+      "freistellen": {"bei": "bis", "akteur": "du"},
+      "mechanik": "Floor",
+      "ort": "giftpilz_21",
+      "von": 0,
+      "bis": 23000,
+      "beispiel": true
+     },
+     {
+      "id": "gift_23",
+      "art": "giftboden",
+      "freistellen": {"bei": "bis", "akteur": "du"},
+      "mechanik": "Floor",
+      "ort": "giftpilz_23",
+      "von": 0,
+      "bis": 24900,
+      "beispiel": true
+     },
+     {
+      "id": "gift_24",
+      "art": "giftboden",
+      "freistellen": {"bei": "bis", "akteur": "du"},
+      "mechanik": "Floor",
+      "ort": "giftpilz_24",
+      "von": 0,
+      "bis": 28500,
+      "beispiel": true
+     },
+     {
+      "id": "ziel_links",
+      "art": "ziel",
+      "ort": "pilz_links",
+      "von": 0,
+      "bis": 7600,
+      "beleg": {
+       "quelle": "Q7",
+       "satz": "Der nächste blaue Pilz auf deinem Weg."
+      }
+     },
+     {
+      "id": "ziel_unten",
+      "art": "ziel",
+      "ort": "pilz_unten",
+      "von": 7600,
+      "bis": 16567,
+      "beleg": {
+       "quelle": "Q7",
+       "satz": "Der nächste blaue Pilz auf deinem Weg."
+      }
+     },
+     {
+      "id": "ziel_rechts",
+      "art": "ziel",
+      "ort": "pilz_rechts",
+      "von": 16567,
+      "bis": 26600,
+      "beleg": {
+       "quelle": "Q7",
+       "satz": "Der nächste blaue Pilz auf deinem Weg."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "p1",
+      "t": 0,
+      "ansage": "Blauer Pilz B1 oben",
+      "text": "Iss den blauen Pilz oben und friss dich nach links.",
+      "befehl": "Friss dich nach links."
+     },
+     {
+      "id": "p2",
+      "t": 7600,
+      "ansage": "Blauer Pilz B2 links",
+      "text": "Iss den blauen Pilz links und friss dich nach unten.",
+      "befehl": "Friss dich nach unten."
+     },
+     {
+      "id": "p3",
+      "t": 16567,
+      "ansage": "Blauer Pilz B3 unten",
+      "text": "Iss den blauen Pilz unten und friss dich nach rechts.",
+      "befehl": "Friss dich nach rechts."
+     },
+     {
+      "id": "p4",
+      "t": 26600,
+      "ansage": "Blauer Pilz B4 rechts",
+      "text": "Iss den blauen Pilz rechts und friss dich nach oben.",
+      "befehl": "Friss dich nach oben."
+     }
+    ]
+   }
+  },
+  {
+   "id": "kiten",
+   "name": "Boss führen",
+   "karten": [
+    "Fixate"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "sporen",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 10000,
+    "zeitachse": {
+     "start": 21000
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "slothasor",
+      "beispiel": true,
+      "quelle": "Q11",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kite_boss_1"
+       },
+       {
+        "t": 3000,
+        "ort": "kite_boss_1"
+       },
+       {
+        "t": 4000,
+        "ort": "kite_boss_2"
+       },
+       {
+        "t": 5000,
+        "ort": "kite_boss_3"
+       },
+       {
+        "t": 7000,
+        "ort": "kite_boss_4"
+       },
+       {
+        "t": 8000,
+        "ort": "kite_boss_5"
+       },
+       {
+        "t": 10000,
+        "ort": "kite_boss_5"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "Q11",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kite_gruppe_1"
+       },
+       {
+        "t": 3000,
+        "ort": "kite_gruppe_2"
+       },
+       {
+        "t": 5000,
+        "ort": "kite_gruppe_3"
+       },
+       {
+        "t": 7000,
+        "ort": "kite_gruppe_4"
+       },
+       {
+        "t": 9000,
+        "ort": "kite_gruppe_5"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kite_1"
+       },
+       {
+        "t": 1000,
+        "ort": "kite_2"
+       },
+       {
+        "t": 3000,
+        "ort": "kite_3"
+       },
+       {
+        "t": 5000,
+        "ort": "kite_4"
+       },
+       {
+        "t": 7000,
+        "ort": "kite_5"
+       },
+       {
+        "t": 9000,
+        "ort": "kite_6"
+       },
+       {
+        "t": 10000,
+        "ort": "kite_7"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "gift_28",
+      "art": "giftboden",
+      "freistellen": {"bei": "vorher"},
+      "mechanik": "Floor",
+      "ort": "giftpilz_28",
+      "von": 0,
+      "bis": 0,
+      "beispiel": true
+     },
+     {
+      "id": "gift_29",
+      "art": "giftboden",
+      "freistellen": {"bei": "vorher"},
+      "mechanik": "Floor",
+      "ort": "giftpilz_29",
+      "von": 0,
+      "bis": 0,
+      "beispiel": true
+     },
+     {
+      "id": "gift_27",
+      "art": "giftboden",
+      "freistellen": {"bei": "vorher"},
+      "mechanik": "Floor",
+      "ort": "giftpilz_27",
+      "von": 0,
+      "bis": 0,
+      "beispiel": true
+     },
+     {
+      "id": "stern",
+      "art": "marke",
+      "symbol": "stern",
+      "farbe": "lila",
+      "legende": "Boss folgt dir",
+      "mechanik": "Fixate",
+      "an": "du",
+      "von": 0
+     }
+    ],
+    "schritte": [
+     {
+      "id": "vorlaufen",
+      "t": 0,
+      "ansage": "Stern auf dir",
+      "text": "Lauf vor Slothasor her über den freien Weg.",
+      "befehl": "Führ Slothasor über den freien Weg."
+     },
+     {
+      "id": "vorn",
+      "t": 5000,
+      "ansage": "Vorn bleiben",
+      "text": "Bleib vorn im freien Bereich, weit weg vom Gift.",
+      "befehl": "Halt Abstand zum Gift."
+     }
+    ]
+   }
+  },
+  {
+   "id": "wutanfall",
+   "name": "Wutanfall",
+   "karten": [
+    "Tantrum"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "sporen",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 7000,
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "slothasor",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_1"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q8",
+      "zeige_weg": true,
+      "nur_in": [
+       "stehen"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_1"
+       },
+       {
+        "t": 2000,
+        "ort": "gruppe_1"
+       },
+       {
+        "t": 2750,
+        "ort": "wut_aus"
+       },
+       {
+        "t": 5000,
+        "ort": "wut_aus"
+       },
+       {
+        "t": 5800,
+        "ort": "gruppe_1"
+       }
+      ],
+      "anzeige": [
+       {
+        "art": "ausweichen",
+        "von": 2000,
+        "bis": 2750,
+        "legende": "Ausweichen",
+        "nur_in": [
+         "stehen"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "du_lauf",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q3",
+      "zeige_weg": true,
+      "nur_in": [
+       "laufen"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_1"
+       },
+       {
+        "t": 2000,
+        "ort": "wut_lauf_3"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "kreis_eins",
+      "art": "kreis",
+      "mechanik": "Tantrum",
+      "ort": "gruppe_1",
+      "von": 800,
+      "nur_in": [
+       "stehen"
+      ]
+     },
+     {
+      "id": "kreis_zwei",
+      "art": "kreis",
+      "mechanik": "Tantrum",
+      "ort": "gruppe_1",
+      "von": 1500,
+      "nur_in": [
+       "stehen"
+      ]
+     },
+     {
+      "id": "kreis_drei",
+      "art": "kreis",
+      "mechanik": "Tantrum",
+      "ort": "gruppe_1",
+      "von": 2000,
+      "nur_in": [
+       "stehen"
+      ]
+     },
+     {
+      "id": "lauf_eins",
+      "art": "kreis",
+      "mechanik": "Tantrum",
+      "ort": "wut_lauf_1",
+      "von": 800,
+      "nur_in": [
+       "laufen"
+      ]
+     },
+     {
+      "id": "lauf_zwei",
+      "art": "kreis",
+      "mechanik": "Tantrum",
+      "ort": "wut_lauf_2",
+      "von": 1500,
+      "nur_in": [
+       "laufen"
+      ]
+     },
+     {
+      "id": "lauf_drei",
+      "art": "kreis",
+      "mechanik": "Tantrum",
+      "ort": "wut_lauf_3",
+      "von": 2000,
+      "nur_in": [
+       "laufen"
+      ]
+     },
+     {
+      "id": "ziel_seite",
+      "art": "ziel",
+      "bis": 2800,
+      "ort": "wut_aus",
+      "von": 2000,
+      "nur_in": [
+       "stehen"
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "lauf_umgeworfen",
+      "art": "marke",
+      "symbol": "niedergeschlagen",
+      "legende": "Niedergeschlagen",
+      "an": "du_lauf",
+      "von": 3950,
+      "beispiel": true,
+      "nur_in": [
+       "laufen"
+      ],
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Tantrum-Kreise werfen um, jeder lebt 2 s."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "stehen",
+      "t": 0,
+      "bild": 2000,
+      "ansage": "Kreise unter dir",
+      "text": "Bleib stehen, bis der dritte Kreis da ist.",
+      "befehl": "Bleib still stehen.",
+      "nur_in": [
+       "stehen"
+      ]
+     },
+     {
+      "id": "warten",
+      "t": 2800,
+      "ansage": "Seitlich warten",
+      "text": "Warte drei Sekunden, bis alle Kreise weg sind.",
+      "befehl": "Warte neben den Kreisen.",
+      "nur_in": [
+       "stehen"
+      ]
+     },
+     {
+      "id": "zurueck",
+      "t": 5000,
+      "ansage": "Zurück an deinen Platz",
+      "text": "Geh zurück an deinen Platz.",
+      "befehl": "Stell dich wieder an deinen Platz.",
+      "nur_in": [
+       "stehen"
+      ]
+     },
+     {
+      "id": "herumlaufen",
+      "t": 0,
+      "ansage": "Herumlaufen",
+      "text": "Lauf nicht herum, sonst verteilst du die Kreise.",
+      "befehl": "Bleib stehen bis zum dritten Kreis.",
+      "nur_in": [
+       "laufen"
+      ]
+     },
+     {
+      "id": "verteilt",
+      "t": 2000,
+      "ansage": "Kreise auf dem Weg",
+      "text": "Merk dir: Die Kreise belegen jetzt den freien Platz.",
+      "befehl": "Bleib nächstes Mal stehen.",
+      "nur_in": [
+       "laufen"
+      ]
+     },
+     {
+      "id": "umgeworfen",
+      "t": 3800,
+      "bild": 3950,
+      "ansage": "Dritter Kreis wirft dich um",
+      "text": "Merk dir: Der dritte Kreis wirft dich um, wenn du drin bleibst.",
+      "befehl": "Bleib stehen, dann weich aus.",
+      "nur_in": [
+       "laufen"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "stehen",
+      "art": "richtig",
+      "name": "Stehen, dann raus"
+     },
+     {
+      "id": "laufen",
+      "art": "falsch",
+      "name": "Herumlaufen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gift",
+   "name": "Gift rausbringen",
+   "karten": [
+    "Poison",
+    "Poison dmg"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "sporen",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 15000,
+    "zeitachse": {
+     "start": 25000,
+     "raffung": [
+      {
+       "von": 6000,
+       "bis": 14200,
+       "faktor": 10
+      }
+     ]
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "slothasor",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_1"
+       },
+       {
+        "t": 6000,
+        "ort": "boss_1"
+       },
+       {
+        "t": 11000,
+        "ort": "boss_2"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "Q3",
+      "nur_in": [
+       "rand"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_1"
+       },
+       {
+        "t": 6000,
+        "ort": "gruppe_1"
+       },
+       {
+        "t": 11000,
+        "ort": "gruppe_2"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q3",
+      "zeige_weg": true,
+      "nur_in": [
+       "rand"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_1"
+       },
+       {
+        "t": 3000,
+        "ort": "gift_wand_1"
+       },
+       {
+        "t": 3300,
+        "ort": "gift_wand_1"
+       },
+       {
+        "t": 6000,
+        "ort": "gruppe_1"
+       },
+       {
+        "t": 11000,
+        "ort": "gruppe_2"
+       }
+      ]
+     },
+     {
+      "id": "gruppe_stack",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "Q3",
+      "nur_in": [
+       "stack"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_1"
+       },
+       {
+        "t": 3000,
+        "ort": "gruppe_1"
+       },
+       {
+        "t": 8000,
+        "ort": "gruppe_2"
+       }
+      ]
+     },
+     {
+      "id": "du_stack",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q3",
+      "nur_in": [
+       "stack"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_1"
+       },
+       {
+        "t": 3000,
+        "ort": "gruppe_1"
+       },
+       {
+        "t": 8000,
+        "ort": "gruppe_2"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "totenkopf",
+      "art": "marke",
+      "symbol": "totenkopf",
+      "legende": "Gift auf dir",
+      "mechanik": "Poison",
+      "an": "du",
+      "von": 0,
+      "bis": 3000,
+      "beispiel": true,
+      "nur_in": [
+       "rand"
+      ]
+     },
+     {
+      "id": "pfuetze",
+      "art": "kreis",
+      "boden": "gift",
+      "mechanik": "Poison dmg",
+      "ort": "gift_wand_1",
+      "von": 3000,
+      "nur_in": [
+       "rand"
+      ]
+     },
+     {
+      "id": "totenkopf_stack",
+      "art": "marke",
+      "symbol": "totenkopf",
+      "legende": "Gift auf dir",
+      "mechanik": "Poison",
+      "an": "du_stack",
+      "von": 0,
+      "bis": 3000,
+      "beispiel": true,
+      "nur_in": [
+       "stack"
+      ]
+     },
+     {
+      "id": "pfuetze_stack",
+      "art": "kreis",
+      "boden": "gift",
+      "mechanik": "Poison dmg",
+      "ort": "gruppe_1",
+      "von": 3000,
+      "nur_in": [
+       "stack"
+      ]
+     },
+     {
+      "id": "du_stack_getroffen",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "Poison dmg",
+      "an": "du_stack",
+      "von": 3000,
+      "bis": 8000,
+      "beispiel": true,
+      "nur_in": [
+       "stack"
+      ]
+     },
+     {
+      "id": "stack_getroffen",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "Poison dmg",
+      "an": "gruppe_stack",
+      "von": 3000,
+      "bis": 8000,
+      "beispiel": true,
+      "nur_in": [
+       "stack"
+      ]
+     },
+     {
+      "id": "ziel_wand",
+      "art": "ziel",
+      "ort": "gift_wand_1",
+      "von": 0,
+      "bis": 3000,
+      "nur_in": [
+       "rand"
+      ],
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "markiert",
+      "t": 0,
+      "ansage": "Totenkopf auf dir",
+      "text": "Lauf sofort hinter die Gruppe an die Wand.",
+      "befehl": "Lauf an die Wand hinter der Gruppe.",
+      "nur_in": [
+       "rand"
+      ]
+     },
+     {
+      "id": "ablegen",
+      "t": 3000,
+      "ansage": "Gift an der Wand ablegen",
+      "text": "Drück die Sonderaktion, dann liegt das Gift an der Wand.",
+      "befehl": "Drück die Sonderaktion.",
+      "nur_in": [
+       "rand"
+      ]
+     },
+     {
+      "id": "zurueck",
+      "t": 4500,
+      "ansage": "Zurück zur Gruppe",
+      "text": "Lauf zurück, die Fläche bleibt hinter euch.",
+      "befehl": "Mach wieder Schaden bei der Gruppe.",
+      "nur_in": [
+       "rand"
+      ]
+     },
+     {
+      "id": "im_stack",
+      "t": 0,
+      "ansage": "Gift mitten im Stack",
+      "text": "Leg das Gift nie in der Gruppe ab, sonst muss jeder weg.",
+      "befehl": "Lauf aus der Gruppe an die Wand.",
+      "nur_in": [
+       "stack"
+      ]
+     },
+     {
+      "id": "alle_raus",
+      "t": 3000,
+      "ansage": "Alle müssen raus",
+      "text": "Merk dir: Die Fläche wächst unter allen, und der Boss muss umziehen.",
+      "befehl": "Leg das Gift an der Wand ab.",
+      "nur_in": [
+       "stack"
+      ]
+     },
+     {
+      "id": "waechst",
+      "t": 6000,
+      "ansage": "Fläche wächst 82 s lang",
+      "text": "Halt Abstand, die Fläche wächst bis zum großen Kreis.",
+      "befehl": "Halt Abstand zur Giftfläche.",
+      "nur_in": [
+       "rand"
+      ]
+     },
+     {
+      "id": "umziehen",
+      "t": 6000,
+      "ansage": "Gruppe vergiftet: umziehen",
+      "text": "Merk dir: Die Fläche wächst 82 s, alle müssen umziehen.",
+      "befehl": "Leg das Gift an der Wand ab.",
+      "nur_in": [
+       "stack"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "rand",
+      "art": "richtig",
+      "name": "An der Wand"
+     },
+     {
+      "id": "stack",
+      "art": "falsch",
+      "name": "Im Stack"
+     }
+    ]
+   }
+  },
+  {
+   "id": "atem",
+   "name": "Feueratem",
+   "karten": [
+    "Breath"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "sporen",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 5000,
+    "zeitachse": {
+     "start": 19962
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "slothasor",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kite_boss_1"
+       }
+      ]
+     },
+     {
+      "id": "verfolgter",
+      "art": "spieler",
+      "text": "Verfolgter",
+      "beispiel": true,
+      "quelle": "Q11",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "atem_verfolgter"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q3",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "atem_vorn"
+       },
+       {
+        "t": 900,
+        "ort": "atem_seite"
+       },
+       {
+        "t": 2000,
+        "ort": "atem_hinten"
+       }
+      ],
+      "nur_in": [
+       "hinten"
+      ]
+     },
+     {
+      "id": "du_vorn",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q3",
+      "nur_in": [
+       "vorn"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "atem_vorn_mitte"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "atem",
+      "art": "kegel",
+      "mechanik": "Breath",
+      "an": "boss",
+      "blick": "verfolgter",
+      "von": 0
+     },
+     {
+      "id": "ziel_hinten",
+      "art": "ziel",
+      "ort": "atem_hinten",
+      "von": 0,
+      "bis": 2000,
+      "beispiel": true,
+      "nur_in": [
+       "hinten"
+      ]
+     },
+     {
+      "id": "atem_treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "Breath",
+      "an": "du_vorn",
+      "von": 2280,
+      "beispiel": true,
+      "nur_in": [
+       "vorn"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "feueratem",
+      "t": 0,
+      "ansage": "Feueratem",
+      "text": "Lauf sofort hinter Slothasor.",
+      "befehl": "Weich nach hinten aus.",
+      "nur_in": [
+       "hinten"
+      ],
+      "bild": 450
+     },
+     {
+      "id": "hinten",
+      "t": 2000,
+      "ansage": "Hinter ihm bleiben",
+      "text": "Bleib hinter ihm, bis die Flammen weg sind.",
+      "befehl": "Mach dort weiter Schaden.",
+      "nur_in": [
+       "hinten"
+      ]
+     },
+     {
+      "id": "vorn_stehen",
+      "t": 0,
+      "ansage": "Du stehst vor Slothasor",
+      "text": "Steh nie vor Slothasor, wenn er Feuer speit.",
+      "befehl": "Lauf sofort hinter ihn.",
+      "nur_in": [
+       "vorn"
+      ]
+     },
+     {
+      "id": "atem_trifft",
+      "t": 2280,
+      "ansage": "Feueratem trifft dich",
+      "text": "Merk dir: Der Atem trifft alles vor ihm, nicht nur den Verfolgten.",
+      "befehl": "Lauf beim nächsten Mal hinter ihn.",
+      "nur_in": [
+       "vorn"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "hinten",
+      "art": "richtig",
+      "name": "Hinter ihn laufen"
+     },
+     {
+      "id": "vorn",
+      "art": "falsch",
+      "name": "Vor ihm stehen"
+     }
+    ],
+    "ausschnitt": [
+     7600,
+     350,
+     8850,
+     1450
+    ]
+   }
+  },
+  {
+   "id": "schlaf",
+   "name": "Schlaf und Breakbar",
+   "karten": [
+    "CC.Slth",
+    "CC.Slth Fail",
+    "Fear"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "sporen",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 7000,
+    "zeitachse": {
+     "raffung": [
+      {
+       "von": 0,
+       "bis": 3000,
+       "faktor": 3
+      }
+     ]
+    },
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "slothasor",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_1"
+       }
+      ],
+      "breakbar": {
+       "von": 0,
+       "bis": 3000,
+       "beleg": {
+        "quelle": "L3",
+        "satz": "Eigene Logs: Breakbar nach Median 9,1 s vorbei."
+       }
+      }
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_1"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_1"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "furcht",
+      "art": "welle",
+      "mechanik": "Fear",
+      "an": "boss",
+      "von": 4600,
+      "bis": 5600,
+      "r": 1850,
+      "beleg": {
+       "quelle": "Q8",
+       "satz": "Ist die Breakbar gebrochen, versetzt Slothasor den ganzen Trupp in Furcht."
+      }
+     },
+     {
+      "id": "balken_gebrochen",
+      "art": "marke",
+      "symbol": "gebrochen",
+      "legende": "Breakbar gebrochen",
+      "an": "boss",
+      "von": 3000,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Eigene Logs: Breakbar nach Median 9,1 s vorbei."
+      }
+     },
+     {
+      "id": "gruppe_furcht",
+      "art": "marke",
+      "symbol": "furcht",
+      "legende": "Furcht",
+      "mechanik": "Fear",
+      "an": "gruppe",
+      "von": 4600,
+      "beleg": {"quelle": "Q8", "satz": "Wiki: Nach der Breakbar versetzt Slothasor den ganzen Trupp in Furcht."},
+      "nur_in": [
+       "ohne"
+      ]
+     },
+     {
+      "id": "stabil",
+      "art": "kreis",
+      "an": "gruppe",
+      "r": 150,
+      "farbe": "gelb",
+      "effekt": "stabilitaet",
+      "hinein": true,
+      "legende": "Stability",
+      "von": 3000,
+      "beispiel": true,
+      "nur_in": [
+       "stability"
+      ],
+      "beleg": {
+       "quelle": "Q8",
+       "satz": "Wiki: Stability schützt den Trupp vor der Furcht nach der Breakbar."
+      }
+     },
+     {
+      "id": "gruppe_geschuetzt",
+      "art": "marke",
+      "symbol": "geschuetzt",
+      "legende": "Geschützt",
+      "an": "gruppe",
+      "von": 4600,
+      "beispiel": true,
+      "nur_in": [
+       "stability"
+      ],
+      "beleg": {
+       "quelle": "Q8",
+       "satz": "Wiki: Stability schützt den Trupp vor der Furcht nach der Breakbar."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "schlaeft",
+      "t": 0,
+      "ansage": "Slothasor schläft",
+      "text": "Setz sofort CC ein, etwa Betäuben oder Wegstoßen.",
+      "befehl": "Brich die Breakbar mit CC."
+     },
+     {
+      "id": "gebrochen",
+      "t": 3000,
+      "ansage": "Breakbar gebrochen",
+      "text": "Nutz jetzt Stability gegen die Furcht.",
+      "befehl": "Nutz Stability."
+     },
+     {
+      "id": "furcht",
+      "t": 4600,
+      "ansage": "Furcht",
+      "text": "Lauf danach zurück auf den freien Weg.",
+      "befehl": "Geh zurück zur Gruppe.",
+      "nur_in": [
+       "ohne"
+      ],
+      "bild": 5000
+     },
+     {
+      "id": "geschuetzt",
+      "t": 4600,
+      "bild": 5000,
+      "ansage": "Stability hält die Furcht ab",
+      "text": "Bleib dank Stability stehen und mach weiter Schaden.",
+      "befehl": "Mach weiter Schaden.",
+      "nur_in": [
+       "stability"
+      ]
+     }
+    ],
+    "varianten": [
+     {
+      "id": "stability",
+      "art": "richtig",
+      "name": "Mit Stability"
+     },
+     {
+      "id": "ohne",
+      "art": "falsch",
+      "name": "Ohne Stability"
+     }
+    ]
+   }
+  },
+  {
+   "id": "slublings",
+   "name": "Slublings töten",
+   "karten": [
+    "slublings"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "sporen",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 6000,
+    "zeitachse": {
+     "start": 31000
+    },
+    "akteure": [
+     {
+      "id": "slubling_1",
+      "art": "add",
+      "text": "Slubling",
+      "legende": "Slubling",
+      "silhouette": "klein",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "slubling_1"
+       }
+      ]
+     },
+     {
+      "id": "slubling_2",
+      "art": "add",
+      "text": "Slubling",
+      "legende": "Slubling",
+      "silhouette": "klein",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "slubling_3"
+       }
+      ]
+     },
+     {
+      "id": "slubling_3",
+      "art": "add",
+      "text": "Slubling",
+      "legende": "Slubling",
+      "silhouette": "klein",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "slubling_4"
+       }
+      ]
+     },
+     {
+      "id": "slubling_4",
+      "art": "add",
+      "text": "Slubling",
+      "legende": "Slubling",
+      "silhouette": "klein",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "slubling_7"
+       }
+      ]
+     },
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "slothasor",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kite_boss_5"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "beispiel": true,
+      "quelle": "Q11",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kite_gruppe_5"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q11",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "kite_gruppe_5",
+        "blick": "slubling_3"
+       },
+       {
+        "t": 3000,
+        "ort": "kite_gruppe_5",
+        "blick": "slubling_1"
+       }
+      ]
+     },
+     {"id": "pilz_esser", "art": "verbuendet", "text": "Pilz-Esser", "silhouette": "klein", "beispiel": true, "weg": [{"t": 0, "ort": "giftpilz_27"}]}
+    ],
+    "flaechen": [],
+    "schritte": [
+     {
+      "id": "welle",
+      "t": 0,
+      "ansage": "Slublings kommen",
+      "text": "Töte die vier Slublings mit Flächenschaden.",
+      "befehl": "Töte die Slublings."
+     },
+     {
+      "id": "mitspieler",
+      "t": 3000,
+      "ansage": "Nicht den Pilz-Esser",
+      "text": "Greif nie den Mitspieler an, der gerade ein Slubling ist.",
+      "befehl": "Greif nur die Slublings an."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sporen",
+   "name": "Sporen ausweichen",
+   "karten": [
+    "Shake"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "sporen",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 7000,
+    "akteure": [
+     {
+      "id": "boss",
+      "art": "boss",
+      "marke": "slothasor",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_3"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "Q8",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_3"
+       },
+       {
+        "t": 2400,
+        "ort": "gruppe_3"
+       },
+       {
+        "t": 3400,
+        "ort": "sporen_aus"
+       }
+      ],
+      "anzeige": [
+       {
+        "art": "ausweichen",
+        "von": 2400,
+        "bis": 3400,
+        "legende": "Ausweichen"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "einschlag_1",
+      "art": "kreis",
+      "mechanik": "Shake",
+      "ort": "gruppe_3",
+      "von": 3250,
+      "beispiel": true
+     },
+     {
+      "id": "einschlag_2",
+      "art": "kreis",
+      "mechanik": "Shake",
+      "ort": "gruppe_3",
+      "von": 4250,
+      "beispiel": true
+     },
+     {
+      "id": "einschlag_3",
+      "art": "kreis",
+      "mechanik": "Shake",
+      "ort": "gruppe_3",
+      "von": 5250,
+      "beispiel": true
+     },
+     {
+      "id": "ziel_ausweichen",
+      "art": "ziel",
+      "bis": 5300,
+      "ort": "sporen_aus",
+      "von": 2400,
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "schuetteln",
+      "t": 0,
+      "ansage": "Sporen ab 50 %",
+      "text": "Bleib nah an Slothasor, wenn er sich schüttelt.",
+      "befehl": "Bleib nah an Slothasor."
+     },
+     {
+      "id": "ausweichen",
+      "t": 2400,
+      "ansage": "Durch die Sporen",
+      "text": "Weich zu Slothasor hin durch die Sporen aus.",
+      "befehl": "Weich zu Slothasor hin aus.",
+      "bild": 3300
+     },
+     {
+      "id": "dranbleiben",
+      "t": 5300,
+      "ansage": "Am Boss bleiben",
+      "text": "Bleib dicht am Boss, bis die Sporen gelandet sind.",
+      "befehl": "Mach weiter Schaden am Boss."
+     }
+    ]
+   }
+  }
+ ],
+ "ohne_szene": []
+}

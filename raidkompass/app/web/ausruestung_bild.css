@@ -1,0 +1,100 @@
+/* Ausruestung als Bild (teile/ausruestung_bild.js), gemeinsam fuer "Mein Charakter" und den Raid-Build-Abgleich;
+   Praefix ak-. Farben und Groessen nur aus theme.css. */
+
+/* Zustaende: Farbe plus Zeichen plus Randart (durchgezogen, gestrichelt, gepunktet), nie nur Farbe. */
+.ak-huelle [data-zustand="passt"] { --z: var(--gruen); --z-bg: var(--gruen-bg); --z-rand: solid; }
+.ak-huelle [data-zustand="besser"] { --z: var(--gelb); --z-bg: var(--gelb-bg); --z-rand: solid; }
+.ak-huelle [data-zustand="fehlt"] { --z: var(--rot); --z-bg: var(--rot-bg); --z-rand: solid; }
+.ak-huelle [data-zustand="woanders"] { --z: var(--akzent-hell); --z-bg: var(--akzent-glow); --z-rand: dashed; }
+.ak-huelle [data-zustand="unklar"] { --z: var(--label); --z-bg: var(--panel-hover); --z-rand: dotted; }
+.ak-huelle [data-zustand="frei"] { --z: var(--text-schwach); --z-bg: transparent; --z-rand: dashed; }
+.ak-huelle [data-zustand="hinweis"] { --z: var(--label); --z-bg: var(--panel-hover); --z-rand: solid; }
+
+.ak-kopf { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.ak-kopf .karte-titel { margin-bottom: 4px; }
+.ak-kopf .klein { color: var(--text-gedaempft); font-size: 15px; }
+.ak-bild > .klein, .ak-bild > p { margin: 16px 0 0; }
+
+.ak-kasten {
+  position: relative; display: grid; place-items: center; padding: 0; cursor: pointer;
+  background: linear-gradient(160deg, var(--panel-hover), var(--panel));
+  border: 2px var(--z-rand) var(--z); border-radius: var(--radius-klein);
+  color: var(--text-gedaempft); transition: transform 0.1s, box-shadow 0.15s;
+}
+.ak-kasten.ak-gross { width: 60px; height: 60px; }
+.ak-kasten.ak-klein { width: 52px; height: 52px; flex: none; }
+.ak-kasten:hover { transform: translateY(-1px); box-shadow: 0 0 0 3px var(--akzent-glow); }
+.ak-kasten:focus-visible { outline: 2px solid var(--akzent-hell); outline-offset: 3px; }
+.ak-kasten[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--akzent-hell), 0 0 18px var(--akzent-glow); }
+.ak-kasten[data-zustand="frei"] { background: transparent; opacity: 0.75; }
+.ak-glyph { width: 30px; height: 30px; fill: none; stroke: var(--label); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.ak-klein .ak-glyph { width: 26px; height: 26px; }
+.ak-symbol { width: 100%; height: 100%; border-radius: 6px; object-fit: cover; }
+.ak-marke {
+  position: absolute; top: -10px; right: -10px; width: 24px; height: 24px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 14px; font-weight: 700; line-height: 1;
+  background: var(--z); color: var(--auf-akzent); border: 2px solid var(--panel);
+}
+
+.ak-text { font-size: 15px; line-height: 1.3; }
+.ak-text.rechts { text-align: right; }
+.ak-text.mitte { text-align: center; }
+.ak-titel { color: var(--text); font-weight: 600; }
+.ak-kurz { color: var(--z); font-size: 14px; }
+.ak-zeichen { font-weight: 700; }
+
+/* Variante A "Heldenfenster" */
+.ak-buehne { width: max-content; margin: 0 auto; }
+.ak-spaltenkopf { display: flex; justify-content: space-between; }
+.ak-a { position: relative; }
+.ak-a-svg { position: absolute; left: 0; top: 0; }
+.ak-koerper { fill: var(--spur); stroke: var(--border-strong); stroke-width: 1.2; transition: fill 0.15s; }
+.ak-a[data-zone="kopf"] .ak-zone-kopf, .ak-a[data-zone="schultern"] .ak-zone-schultern,
+.ak-a[data-zone="brust"] .ak-zone-brust, .ak-a[data-zone="haende"] .ak-zone-haende,
+.ak-a[data-zone="beine"] .ak-zone-beine, .ak-a[data-zone="fuesse"] .ak-zone-fuesse,
+.ak-a[data-zone="ohr"] .ak-zone-ohr, .ak-a[data-zone="hals"] .ak-zone-hals,
+.ak-a[data-zone="ruecken"] .ak-zone-ruecken, .ak-a[data-zone="hand_r"] .ak-zone-hand_r {
+  fill: var(--akzent-glow); stroke: var(--akzent-hell);
+}
+.ak-linie polyline { fill: none; stroke: var(--border-strong); stroke-width: 1.2; }
+.ak-linie circle { fill: var(--text-schwach); }
+.ak-linie.aktiv polyline { stroke: var(--akzent-hell); stroke-width: 2; }
+.ak-linie.aktiv circle { fill: var(--akzent-hell); }
+.ak-waffen { display: flex; justify-content: space-between; gap: 24px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
+.ak-satz { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.ak-satz-kaesten { display: flex; gap: 14px; }
+.ak-zelle { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 118px; }
+
+/* Variante B "Kompakt" */
+.ak-b { display: flex; flex-direction: column; gap: 20px; }
+.ak-gruppe > .label { margin-bottom: 10px; }
+.ak-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px 16px; }
+.ak-bzeile { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.ak-bzeile .ak-text { min-width: 0; overflow-wrap: anywhere; }
+
+/* Legende und Detail */
+.ak-legende { display: flex; gap: 14px; flex-wrap: wrap; }
+.ak-leg { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text-gedaempft); }
+.ak-leg-kasten {
+  width: 22px; height: 22px; border-radius: 5px; display: grid; place-items: center; font-size: 14px; font-weight: 700;
+  border: 2px var(--z-rand) var(--z); color: var(--z);
+}
+.ak-detail { scroll-margin-top: 8px; }
+.ak-detail-kopf { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 14px; }
+.ak-detail-name { font-size: 18px; font-weight: 600; }
+.ak-detail-kopf .klein { font-size: 14px; color: var(--text-gedaempft); }
+.ak-pill { background: var(--z-bg); color: var(--z); white-space: nowrap; }
+.ak-zeile { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 14px; padding: 12px 0; border-top: 1px solid var(--border); }
+.ak-zeile .ak-pill { justify-self: start; align-self: start; }
+.ak-zeile-titel { font-weight: 600; }
+.ak-zeile-text .klein { font-size: 14px; color: var(--text-gedaempft); }
+.ak-zeile-text > p { margin: 6px 0 0; color: var(--text-gedaempft); font-size: 15px; }
+.ak-zeile-text > .label { margin-top: 12px; }
+.ak-leer p { margin: 0; color: var(--text-gedaempft); }
+.ak-detail .knoepfe { margin-top: 12px; }
+@media (max-width: 760px) {
+  .ak-zeile { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
+.ak-wege { margin-top: 10px; }
+.ak-wege > summary { cursor: pointer; width: max-content; max-width: 100%; color: var(--akzent-hell); font-weight: 600; }
+.ak-wege[open] > summary { margin-bottom: 8px; }

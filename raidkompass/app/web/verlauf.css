@@ -1,0 +1,83 @@
+/* Verlauf "Werde ich besser?". Nur Bausteine, die theme.css und coach.css nicht kennen. Farben nur ueber Variablen
+   aus /kern/theme.css: grau = Wert je Kampf, Akzent = Monatsmittel, Notenfarben nur am Abzeichen. */
+
+/* Antwort auf "Werde ich besser?" direkt unter dem Titel, vor allen Filtern */
+.vl-antwort { margin: -4px 0 14px; font-size: 20px; font-weight: 600; line-height: 1.35; }
+
+.vl-auswahl .steuerleiste { gap: 14px 22px; }
+/* Fliesstext statt flex: in flex wurde jeder Teil ein eigenes Element und der Teil "· N in anderer Rolle" brach
+   mit dem Punkt vorn um; so haelt das geschuetzte Leerzeichen den Punkt am Wort davor. */
+.vl-zahl { margin-top: 14px; font-size: 16px; line-height: 2; }
+.vl-zahl .knopf { vertical-align: middle; margin-left: 4px; }
+.vl-zahl b { font-weight: 600; }
+.vl-gespeichert { margin-top: 8px; color: var(--text-gedaempft); font-size: 14px; }
+.vl-ohne-liste { margin-top: 12px; display: grid; gap: 8px; }
+.vl-ohne { display: grid; grid-template-columns: minmax(180px, auto) minmax(0, 1fr) auto; gap: 12px; align-items: center;
+  padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-klein); }
+.vl-knoepfe { display: flex; gap: 8px; flex-wrap: wrap; }
+/* Vorschlag nur gestrichelt: gewaehlt ist er erst nach dem Klick. */
+.vl-knoepfe .knopf.vorschlag { border-style: dashed; border-color: var(--akzent); }
+
+/* Kennzahl-Kacheln (Vorbild alter Analyzer: Wort, grosse Zahl, Zusatz) */
+.vl-kacheln { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.vl-kachel { background: var(--karte-stufe); border: 1px solid var(--karte-rand); border-radius: var(--radius-kachel); padding: 14px 16px;
+  display: grid; align-content: start; gap: 4px; min-width: 0; }
+.vl-kachel .label { font-size: 14px; color: var(--label); letter-spacing: 0.06em; text-transform: uppercase; }
+.vl-kachel .wert { font-family: var(--schrift-mono); font-size: 26px; font-weight: 700; line-height: 1.15; }
+.vl-kachel .wert.akzent { color: var(--akzent-hell); }
+.vl-kachel .text { font-size: 14px; color: var(--text-gedaempft); }
+.vl-klein { justify-self: start; font-size: 14px; color: var(--gelb); background: var(--gelb-bg); border-radius: 999px; padding: 2px 9px; }
+
+/* Satz "Seit letztem Monat": die Form des Pfeils traegt die Richtung */
+.vl-satz { display: flex; align-items: center; gap: 10px 18px; flex-wrap: wrap; font-size: 16px; }
+.rumpf .inhalt .karte.vl-satz { padding: 14px 18px; }
+.vl-satz-start { font-weight: 600; }
+.vl-teil { display: inline-flex; align-items: center; gap: 7px; }
+.vl-teil.vl-fehlt-wert { color: var(--label); }
+.vl-wertung { font-weight: 700; color: var(--text); }
+.vl-wertung.besser { color: var(--akzent-hell); }
+.vl-wertung.gleich, .vl-wertung.ohne { color: var(--text-gedaempft); }
+
+/* Reihen: Name und aktueller Wert links, Diagramm rechts */
+.vl-reihe { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 14px; align-items: center; padding: 6px 0;
+  border-top: 1px solid var(--border); }
+.vl-reihe:first-of-type { border-top: none; }
+.vl-reihe-name { font-weight: 600; font-size: 16px; }
+.vl-reihe-jetzt { display: flex; align-items: center; gap: 8px; margin: 6px 0 2px; font-size: 18px; }
+.vl-reihe-kopf .leise { font-size: 14px; }
+.vl-platz { min-width: 0; }
+.vl-reihe-svg { display: block; overflow: visible; }
+/* Baender in der Textfarbe, damit sie in beiden Themen gleich leise bleiben */
+.vl-band.b0 { fill: color-mix(in srgb, var(--text) 5%, transparent); }
+.vl-band.b1 { fill: color-mix(in srgb, var(--text) 11%, transparent); }
+.vl-band-linie { stroke: var(--border-strong); stroke-width: 2; }
+.vl-band-text { font-family: var(--schrift-mono); font-size: 14px; fill: var(--label); }
+.vl-linie-100 { stroke: var(--text-schwach); stroke-dasharray: 4 4; }
+.vl-achse { font-family: var(--schrift); font-size: 14px; fill: var(--label); }
+.vl-monat { stroke: var(--border); }
+.vl-punkt { fill: var(--text-schwach); opacity: 0.7; }
+.vl-mittel { fill: none; stroke: var(--akzent-hell); stroke-width: 2.5; }
+.vl-mittel-punkt { fill: var(--akzent-hell); }
+.legende .vl-leg-punkt { width: 8px; height: 8px; border-radius: 50%; background: var(--text-schwach); }
+.legende .vl-leg-linie { width: 18px; height: 3px; border-radius: 0; background: var(--akzent-hell); }
+.vl-fehlt, .vl-nachladen { margin-top: 8px; }
+
+/* Mechaniken: weniger geworden / bleibt */
+.vl-mech-spalten { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+.vl-mech-titel { font-size: 14px; color: var(--label); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px; }
+.vl-mech { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 6px 0; border-top: 1px solid var(--border); }
+.vl-mech .leise { grid-column: 1 / -1; font-size: 14px; }
+.vl-mech .guide-link { justify-self: start; }
+.vl-mech-wort { font-size: 14px; color: var(--label); }
+
+@media (max-width: 860px) {
+  .vl-kacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 1100px) {
+  /* Das "?" bleibt neben dem Wort: im kleinen Fenster engere Kachel und Schrift ohne Sperrung. */
+  .vl-kachel { padding: 12px 12px; }
+  .vl-kachel .label { letter-spacing: 0; white-space: nowrap; }
+  .vl-reihe { grid-template-columns: 170px minmax(0, 1fr); }
+  .vl-ohne { grid-template-columns: minmax(0, 1fr); }
+}

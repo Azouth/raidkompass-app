@@ -1,0 +1,565 @@
+/* Seite Boss-Guides (seiten/guide.js): Liste nach Wing, Kopf, Arena mit Rollen und Schritten, Karten. Die Skizze
+   stylt guide.css. Container queries, damit dieselben Regeln in der Spiegelansicht gelten. Kartenbreite aus
+   guide_regeln.json `skizze`. */
+
+/* Ein offener Guide steht allein in der Breite, damit die Karte Platz hat; "Alle Bosse" fuehrt zur Uebersicht
+   zurueck. */
+.gd-raster { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+.gd-zur-liste { display: inline-flex; margin-bottom: 10px; }
+
+/* ---------- Uebersicht: Kacheln je Wing mit Schwierigkeit ---------- */
+.gd-liste { display: flex; flex-direction: column; gap: 8px; }
+.gd-liste-leiste { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+.gd-suche {
+  width: min(100%, 320px); margin: 0; padding: 9px 12px; border-radius: var(--radius-klein);
+  background: var(--input); border: 1px solid var(--border-strong); color: var(--text); font: inherit; font-size: 15px;
+}
+.gd-suche:focus { outline: none; border-color: var(--akzent); }
+.gd-gruppe { display: flex; align-items: center; gap: 10px; color: var(--label); font-weight: 600; font-size: 14px; margin: 6px 0 2px; }
+.gd-gruppe::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.gd-wing { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: var(--abstand-zeilen); margin-top: var(--abstand-kacheln); }
+.gd-wing-kopf {
+  grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; color: var(--text-gedaempft);
+  font-size: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+}
+.gd-wing-kopf::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.gd-boss {
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 10px; width: 100%;
+  min-height: 76px; padding: 12px 16px; border-radius: var(--radius-kachel); --kachel-flaeche: var(--karte-stufe);
+  background: var(--kachel-flaeche); border: 1px solid var(--karte-rand);
+  box-shadow: var(--lichtkante), inset 3px 0 0 color-mix(in srgb, var(--akzent) 55%, transparent);
+  color: var(--text); font: inherit; font-size: 14px; text-align: left; cursor: pointer;
+  transition: background-color var(--uebergang), border-color var(--uebergang);
+}
+/* Wie eine klickbare Kachel von kern: heller, Rand leicht im Akzent, kein Anheben. */
+.gd-boss:hover, .gd-boss:focus-visible {
+  background-color: color-mix(in srgb, var(--hover-farbe) var(--hover-anteil), var(--kachel-flaeche)); border-color: var(--hover-rand);
+}
+.gd-boss .pill { font-size: 14px; padding: 1px 8px; }
+.gd-boss-name { font-size: 15px; font-weight: 600; }
+.gd-arbeit { font-size: 14px; color: var(--label); white-space: nowrap; }
+.gd-leer { color: var(--text-gedaempft); font-size: 14px; margin: 8px 10px; }
+.gd-schwer-legende { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 14px; color: var(--text-gedaempft); }
+.gd-boss-fuss { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
+.gd-schwer { display: inline-flex; gap: 4px; }
+/* Leere Stufen mit hellem Rand: auf dem Kachelgrund war die Skala sonst nicht zu sehen. */
+.gd-schwer > span { width: 14px; height: 5px; border-radius: 3px; background: var(--spur); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--label) 45%, transparent); }
+.gd-schwer > span.an { background: var(--akzent-hell); box-shadow: none; }
+
+/* ---------- Detail ---------- */
+.gd-detail { container: gd-detail / inline-size; display: flex; flex-direction: column; gap: var(--abstand-kacheln); min-width: 0; }
+.gd-detail.still .anim { opacity: 1; animation: none; }
+.gd-kopf { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.gd-kopf h1 { font-size: 28px; font-weight: 600; margin: 0 0 8px; }
+/* Chibi-Zeichnung neben Titel und Einleitung; im schmalen Fenster kleiner (unten bei den Container-Regeln). */
+.gd-kopf-links { display: flex; align-items: center; gap: 18px; min-width: 0; }
+.gd-kopf-text { min-width: 0; }
+.gd-bossbild { flex: none; width: 132px; height: 132px; object-fit: contain; }
+.gd-ort { margin-bottom: 4px; }
+.gd-fakten { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 15px; color: var(--text-gedaempft); }
+.gd-modi { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.gd-modi .chip { font: inherit; font-size: 15px; }
+.gd-unter { color: var(--text-gedaempft); font-size: 14px; font-weight: 400; }
+.gd-herkunft { margin: 0 0 10px; font-size: 15px; color: var(--text); }
+.gd-herkunft > p:first-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0; }
+.gd-herkunft .gd-logname { display: inline; margin: 0; }
+.gd-herkunft .label { margin: 0; }
+.gd-text { margin: 0; line-height: 1.5; color: var(--text-gedaempft); }
+
+/* Arena: nur der Satz bleibt beim Rollen oben; Kopf und Rollenwahl rollen mit. */
+.gd-steuer { margin-bottom: 0; }
+.gd-arena-kopf { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; margin-bottom: 10px; }
+.gd-arena-titel { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; }
+.gd-bedien { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.gd-bedien i {
+  font-style: normal; width: 24px; height: 24px; border-radius: 50%; display: inline-grid; place-items: center;
+  background: var(--akzent-hell); color: var(--bg); font-weight: 700; font-size: 14px;
+}
+.gd-bedien .gd-pfeil { color: var(--label); }
+.gd-rollenwahl { display: flex; flex-direction: column; gap: 6px; }
+.gd-rollen { display: flex; flex-wrap: wrap; gap: 8px; }
+.gd-rollen-tipp { margin: 0; font-size: 15px; color: var(--text-gedaempft); }
+/* Unterrolle (z. B. Handkiter hinter DPS): kleiner und mit Haken davor, gehoert zur Rolle links davon. */
+.gd-rolle.gd-unterrolle { padding: 5px 12px; border-style: dashed; }
+.gd-rolle.gd-unterrolle b { font-size: 15px; }
+.gd-rolle.gd-unterrolle b::before { content: "↳ "; color: var(--label); }
+.gd-rolle {
+  display: flex; align-items: baseline; gap: 10px; padding: 7px 14px; border-radius: 10px; font: inherit; text-align: left;
+  border: 1px solid var(--border-strong); background: var(--flaeche-leicht); color: var(--text-gedaempft); cursor: pointer;
+}
+.gd-rolle b { font-size: 17px; color: inherit; }
+.gd-rolle span { font-size: 15px; color: var(--label); }
+.gd-rolle:hover { border-color: color-mix(in srgb, var(--akzent) 45%, transparent); color: var(--text); }
+.gd-rolle.an {
+  background: color-mix(in srgb, var(--akzent) 17%, transparent); border-color: color-mix(in srgb, var(--akzent) 70%, transparent);
+  color: var(--text); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--akzent) 35%, transparent);
+}
+.gd-rolle.an span { color: var(--text-gedaempft); }
+/* Plaetze einer Rotation (Green 1, Green 2 ...): ein Rahmen mit dem Namen der Gruppe. */
+.gd-rotation {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 4px 8px; border-radius: 12px;
+  border: 1px dashed var(--border-strong);
+}
+.gd-rotation-name { font-size: 15px; color: var(--label); }
+/* Gruppe ohne Platz (Sprungziel aus der Auswertung): der Rahmen leuchtet, bis ein Platz gewaehlt ist. */
+.gd-rotation.gewaehlt {
+  border-style: solid; border-color: color-mix(in srgb, var(--akzent) 70%, transparent);
+  background: color-mix(in srgb, var(--akzent) 9%, transparent);
+}
+.gd-rotation.gewaehlt .gd-rotation-name { color: var(--text); }
+.gd-rotation-satz { margin: 6px 0 0; font-size: 15px; color: var(--text-gedaempft); }
+/* Nicht klebend: der Kasten steht direkt ueber der Skizze und laege beim Rollen auf ihrer oberen Haelfte. */
+.gd-satz {
+  margin: 10px 0 14px; padding: 10px 16px; border-radius: 10px; font-size: 17px;
+  line-height: 1.45; min-height: 52px; background-color: var(--panel);
+  background-image: linear-gradient(color-mix(in srgb, var(--akzent) 12%, transparent), color-mix(in srgb, var(--akzent) 12%, transparent));
+  border: 1px solid color-mix(in srgb, var(--akzent) 40%, transparent);
+}
+/* Offene Punkte: ruhig mit (i), nicht in Warnfarbe. */
+.gd-wip { display: flex; align-items: baseline; gap: 8px; margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: var(--text-gedaempft); }
+.gd-wip-i {
+  flex: none; width: 19px; height: 19px; border-radius: 50%; display: inline-grid; place-items: center; transform: translateY(2px);
+  border: 1px solid var(--label); color: var(--label); font-size: 14px; font-style: italic; font-weight: 700; line-height: 1;
+}
+/* Rotationsplatz: eigene, auffaellige Zeile oben im Schrittkasten. */
+.gd-dran {
+  margin: 0 0 10px; padding: 8px 12px; border-left: 3px solid var(--akzent-hell); border-radius: var(--radius-klein);
+  background: color-mix(in srgb, var(--akzent) 16%, transparent);
+}
+.gd-dran p { margin: 0; }
+.gd-dran-kopf { font-size: 17px; color: var(--text); }
+.gd-dran-kopf b { color: var(--akzent-hell); }
+.gd-dran-uhr, .gd-dran .gd-rotation-satz { margin-top: 4px; font-size: 15px; color: var(--text-gedaempft); }
+.gd-einleitung { margin: 0 0 10px; max-width: 70ch; font-size: 16px; line-height: 1.5; color: var(--text-gedaempft); }
+.gd-herkunft-satz { margin: 2px 0 0; font-size: 14px; color: var(--text-gedaempft); }
+.gd-beispiel { margin: 6px 0 0; font-size: 15px; color: var(--text-gedaempft); }
+.gd-logname { display: block; margin-top: 2px; font-size: 14px; color: var(--label); }
+.gd-kachel-schritte { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: 8px; font-size: 14px; }
+.gd-kachel-schritte .label { margin: 0; }
+.gd-entfaellt { margin: 10px 0 0; }
+
+/* Karte neben der Schrittspalte: so breit wie `px_max`, aber nie hoeher als der Platz unter Rollen und Satz
+   (`--gd-karte-platz`, gemessen in guide.js `platzMessen`; nicht unter `px_min`); die Schrittspalte behaelt
+   mindestens 320 px. */
+.gd-buehne {
+  display: grid; grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(0, min(var(--gd-px-max), max(var(--gd-px-min), var(--gd-karte-platz, var(--gd-px-max))))) minmax(320px, 1fr);
+  grid-template-areas: "skizze rechts" "legende rechts"; gap: 10px 28px; align-items: start;
+}
+.gd-skizze { grid-area: skizze; min-width: 0; }
+.gd-rechts { grid-area: rechts; }
+.gd-legende-platz { grid-area: legende; min-width: 0; }
+.gd-skizze .arena-svg { width: 100%; }
+.gd-rechts { display: flex; flex-direction: column; gap: 10px; }
+.gd-schritte { display: flex; flex-direction: column; gap: 8px; }
+.gd-schritt {
+  display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: center; padding: 10px 14px; width: 100%;
+  border-radius: var(--radius-kachel); border: 1px solid var(--karte-rand); background: var(--karte-stufe); color: var(--text-gedaempft);
+  font: inherit; text-align: left; cursor: pointer;
+}
+.gd-schritt:hover { border-color: color-mix(in srgb, var(--akzent) 45%, transparent); color: var(--text); }
+.gd-nr {
+  width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-family: var(--schrift-mono);
+  font-size: 15px; border: 1px solid var(--border-strong);
+}
+.gd-schritt b { display: block; font-size: 15px; font-weight: 600; color: inherit; }
+.gd-hp { display: block; font-size: 15px; color: var(--label); font-family: var(--schrift-mono); }
+.gd-schritt.an { background: color-mix(in srgb, var(--akzent) 14%, transparent); border-color: color-mix(in srgb, var(--akzent) 55%, transparent); color: var(--text); }
+.gd-schritt.an .gd-nr { background: var(--akzent-hell); border-color: var(--akzent-hell); color: var(--auf-akzent); font-weight: 700; }
+.gd-nav { display: flex; gap: 10px; }
+.gd-nav .knopf { flex: 1; justify-content: center; }
+.gd-tasten { margin: 0; font-size: 15px; color: var(--label); }
+.gd-alles-zeile { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 15px; color: var(--text-gedaempft); }
+.gd-alles-zeile .chip { white-space: nowrap; font: inherit; font-size: 14px; }
+.gd-fan { margin: 4px 0 0; padding-top: 10px; border-top: 1px solid var(--border); font-size: 15px; line-height: 1.45; color: var(--label); }
+.gd-rolle:focus-visible, .gd-schritt:focus-visible, .gd-boss:focus-visible, .gd-video:focus-visible, .gd-detail .chip:focus-visible {
+  outline: 2px solid var(--akzent-hell); outline-offset: 2px;
+}
+
+/* ---------- Karten darunter ---------- */
+.gd-ablauf td, .gd-ablauf th { vertical-align: top; line-height: 1.45; text-align: left; }
+.gd-ablauf td { min-width: 150px; }
+.gd-ablauf td.gd-abschnitt { font-weight: 600; color: var(--text); min-width: 130px; }
+.gd-ablauf .gd-rolle-name { color: var(--akzent-hell); }
+.gd-ablauf tr.gd-zeile-an td { background: color-mix(in srgb, var(--akzent) 9%, transparent); }
+.gd-ablauf tr.gd-zeile-an td:first-child { box-shadow: inset 3px 0 0 var(--akzent-hell); }
+
+.gd-kacheln { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--abstand-zeilen); }
+.gd-kachel { background: var(--karte-stufe); border: 1px solid var(--karte-rand); border-radius: var(--radius-kachel); box-shadow: var(--lichtkante); padding: 12px 16px; }
+.gd-kachel b { display: block; font-size: 15px; margin-bottom: 4px; }
+.gd-kachel p { margin: 0 0 6px; font-size: 14px; line-height: 1.4; color: var(--text-gedaempft); }
+.gd-merkmal { display: block; font-size: 14px; color: var(--label); }
+.gd-kachel p.gd-teilen { color: var(--text); }
+.gd-kachel.leuchtet { border-color: var(--akzent-hell); animation: gd-leuchten 2.4s ease-out; }
+@keyframes gd-leuchten { 0%, 30% { box-shadow: 0 0 0 3px var(--akzent-glow); } 100% { box-shadow: 0 0 0 0 transparent; } }
+
+/* Mechanik-Karten: Streifen links und Etikett in der Farbe der Art, Bild rechts. Das Etikett-Wort traegt die
+   Bedeutung, die Farbe hilft nur beim Wiederfinden. */
+.gd-kacheln:has(.gd-karte) { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.gd-karte { --art: var(--label); display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-content: start; border-left: 4px solid var(--art); }
+.gd-karte > * { grid-column: 1 / -1; }
+.gd-karte > .gd-karte-kopf { grid-column: 1; margin-bottom: 8px; }
+.gd-karte > .gd-karte-bild { grid-column: 2; grid-row: 1; }
+.art-ausweichen { --art: var(--gelb); }
+.art-sicher { --art: var(--gruen); }
+.art-teilen { --art: var(--cyan); }
+.art-raus { --art: var(--rot); }
+.art-aufgabe { --art: var(--akzent-hell); }
+.art-cc { --art: var(--marke); }
+.art-wissen { --art: var(--label); }
+.gd-karte-name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.gd-karte-name b { margin: 0; }
+.gd-art {
+  padding: 1px 8px; border-radius: 6px; font-size: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--art); background: color-mix(in srgb, var(--art) 14%, transparent);
+}
+.gd-karte-bild {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius-klein);
+  background: var(--flaeche-tief); border: 1px solid var(--border-strong);
+}
+.gd-karte-bild .legende-bild { width: 30px; height: 30px; }
+.gd-info, .gd-tun { position: relative; display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 8px; margin: 0 0 6px; font-size: 15px; line-height: 1.4; }
+.gd-info { color: var(--text-gedaempft); }
+.gd-tun { color: var(--text); }
+.gd-karte .gd-tun b { display: inline; margin: 0; font-size: 15px; }
+.gd-karte-mehr { margin-top: 10px; padding-top: 8px; font-size: 14px; }
+.gd-karte-mehr > summary { font-weight: 500; color: var(--label); }
+.gd-karte-name .frage { margin-left: 0; }
+.gd-zeichen { font-family: var(--schrift-mono); color: var(--label); text-align: center; }
+.gd-tun .gd-zeichen { color: var(--art); font-weight: 700; }
+
+.gd-zwei { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px 28px; }
+.gd-zwei h3 { margin: 0 0 8px; font-size: 15px; font-weight: 600; color: var(--text); }
+.gd-zwei p, .gd-trick p { margin: 0 0 6px; line-height: 1.5; color: var(--text-gedaempft); }
+.gd-punkte { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.gd-punkt-kopf { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+.gd-quelle { display: block; font-size: 14px; color: var(--label); }
+.gd-liste-punkte { margin: 0; padding-left: 20px; line-height: 1.5; color: var(--text-gedaempft); }
+.gd-trick { padding: 12px 0; border-top: 1px solid var(--border); }
+.gd-trick:first-of-type { border-top: none; padding-top: 0; }
+.gd-feld { margin: 6px 0; color: var(--text-gedaempft); line-height: 1.5; }
+.gd-feld .label { display: block; margin: 0 0 2px; }
+
+.gd-videos { display: flex; flex-direction: column; gap: 8px; }
+.gd-video {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; padding: 10px 14px;
+  border-radius: var(--radius-kachel); border: 1px solid var(--karte-rand); background: var(--karte-stufe); color: var(--text);
+  font: inherit; text-align: left; cursor: pointer;
+}
+.gd-video:hover { border-color: color-mix(in srgb, var(--akzent) 45%, transparent); }
+.gd-video b { display: block; font-size: 15px; }
+.gd-video-pfeil { color: var(--akzent-hell); font-size: 18px; }
+.gd-meldung { margin: 8px 0 0; font-size: 14px; color: var(--text-gedaempft); }
+.gd-meldung:empty { display: none; }
+
+/* ---------- Uebung ohne Bosskampf (Test-Golem) ---------- */
+.gd-wegmarken { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+.gd-wegmarke { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.gd-wegmarke-name { display: flex; flex-direction: column; flex: 0 1 300px; min-width: 200px; font-size: 15px; }
+/* Der Code bleibt auch ohne Knopf greifbar: ein Klick markiert ihn ganz. */
+.gd-code {
+  font-family: var(--schrift-mono); font-size: 15px; padding: 5px 10px; border-radius: var(--radius-klein);
+  background: var(--input); border: 1px solid var(--border-strong); color: var(--text); user-select: all;
+}
+.gd-kopiert { font-size: 14px; color: var(--text-gedaempft); }
+.gd-kopiert:empty { display: none; }
+.gd-weg-satz { margin: 0; }
+.gd-uebung-schritte, .gd-uebung-fehler { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 12px; font-size: 15px; }
+/* Nur der Titel je Schritt; die Boon-Liste darunter hat eigene Namen in <b>. */
+.gd-uebung-schritte > li > b, .gd-uebung-fehler > li > b { display: block; margin-bottom: 2px; }
+
+/* ---------- Schmale Fenster ---------- */
+/* Grenze 880: darunter faellt die Schrift der Skizze nebeneinander unter 14 px (832 px: 13,8 px). Mit
+   eingeklappter Seitenleiste liegt das kleinste Fenster (960) in dieser Luecke. */
+@container gd-detail (max-width: 880px) {
+  /* Schrittliste und "Weiter" vor der Legende, sonst muss man erst an ihr vorbei rollen. */
+  .gd-legende-platz { max-width: var(--gd-px-max); }
+  /* Die Skizze ist hoeher als das kleinste Fenster. "Zurueck" und "Weiter" stehen darum direkt unter den Rollen
+     und bleiben beim Rollen oben, solange die Karte zu sehen ist; dafuer liegen sie direkt in der Karte. */
+  .gd-arena { display: flex; flex-direction: column; --gd-nav-hoehe: 55px; }
+  .gd-buehne, .gd-rechts { display: contents; }
+  .gd-buehne > *, .gd-rechts > * { margin-top: 14px; }
+  .gd-steuer { order: -2; }
+  /* top -20px: buendig mit der Oberkante des Inhaltsbereichs (Polster 20px), sonst liefe
+     Text im Spalt darueber durch; schmal, damit sie auch bei flachen Skizzen nicht in die Kartenmitte reicht. */
+  .gd-nav {
+    order: -1; position: sticky; top: calc(-1 * var(--inhalt-oben)); z-index: 5; box-sizing: border-box; height: var(--gd-nav-hoehe); padding: 6px 0;
+    background: var(--karte-dicht); border-bottom: 1px solid var(--border);
+  }
+  /* Wer zur Skizze rollt, sieht sie unter der klebenden Leiste beginnen, nicht angeschnitten. Untereinander gilt
+     keine Hoehengrenze: im kleinsten Fenster liesse sie nur px_min zu, dort stoesst die Schrift der Engine an. */
+  .gd-skizze { max-width: var(--gd-px-max); scroll-margin-top: var(--gd-nav-hoehe); }
+  .gd-bossbild { width: 88px; height: 88px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gd-kachel.leuchtet { animation: none; box-shadow: 0 0 0 3px var(--akzent-glow); }
+}
+body.ruhig .gd-kachel.leuchtet { animation: none; box-shadow: 0 0 0 3px var(--akzent-glow); }
+
+/* ---------- Gruppentaktik "Bei uns" (Paket R) ---------- */
+.gd-bei-uns {
+  margin-top: 10px; padding: 10px 12px; border-left: 3px solid var(--akzent-hell); border-radius: var(--radius-klein);
+  background: color-mix(in srgb, var(--akzent) 10%, transparent); font-size: 15px; font-weight: 400;
+}
+.gd-bei-uns .label { display: block; margin: 0 0 4px; }
+.gd-bei-uns p, .gd-mehrzeilig { margin: 0; white-space: pre-line; line-height: 1.5; color: var(--text); }
+.gd-satz > .pill { margin-right: 8px; vertical-align: 1px; }
+.gd-standard { display: inline-block; margin-left: 10px; font-size: 14px; }
+.gd-spalte-uns { padding-left: 14px; border-left: 3px solid var(--akzent-hell); }
+.gd-unser { border-left: 3px solid var(--akzent-hell); padding-left: 12px; }
+.gd-video .pill { margin-right: 8px; }
+.gd-verwaist li { margin-bottom: 8px; }
+.gd-verwaist p { color: var(--text-gedaempft); }
+
+/* Seitenleiste des Editors: fest am rechten Rand; die Seite weicht aus, damit die Vorschau sichtbar bleibt. */
+.gd-huelle.gd-mit-editor { padding-right: min(440px, 45vw); }
+.gde {
+  /* Unter der Kopfleiste der Huelle (60 px, theme.css), damit "Hilfe holen" frei bleibt. */
+  position: fixed; top: 61px; right: 0; bottom: 0; width: min(420px, 45vw); min-width: 320px; overflow-y: auto; z-index: 40;
+  display: flex; flex-direction: column; gap: 14px; padding: 18px 18px 40px; box-sizing: border-box;
+  background: var(--panel); border-left: 1px solid var(--border-strong); box-shadow: -12px 0 30px rgba(0, 0, 0, 0.35);
+}
+.gde-kopf { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.gde-titel { margin: 0; font-size: 20px; font-weight: 600; outline: none; }
+.gde-hinweis { margin: 0; font-size: 14px; line-height: 1.45; color: var(--text-gedaempft); }
+.gde-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 15px; }
+.gde-aktionen { display: flex; flex-wrap: wrap; gap: 8px; }
+.gde-meldung:empty { display: none; }
+.gde-meldung { padding: 10px 12px; border-radius: var(--radius-klein); background: var(--karte-stufe); font-size: 14px; }
+.gde-meldung.fehler { background: var(--rot-bg); color: var(--text); }
+.gde-meldung p, .gde-meldung ul { margin: 0; }
+.gde-meldung ul { margin-top: 6px; padding-left: 18px; font-family: var(--schrift-mono); }
+.gde-abschnitt { display: flex; flex-direction: column; gap: 10px; padding-top: 14px; border-top: 1px solid var(--border-strong); }
+.gde-abschnitt h3 { margin: 0; font-size: 16px; font-weight: 600; }
+.gde-liste { display: flex; flex-direction: column; gap: 10px; }
+.gde-eintrag { display: flex; flex-direction: column; gap: 8px; padding: 10px; border: 1px solid var(--border-strong); border-radius: var(--radius-klein); background: var(--karte-stufe); }
+.gde-eintrag > .knopf { align-self: flex-start; }
+.gde-eintrag p { margin: 0; }
+.gde-feld { display: flex; flex-direction: column; gap: 4px; }
+.gde-feld .label { margin: 0; }
+.gde-eingabe { font-size: 15px; }
+.gde-klein { padding: 6px 12px; font-size: 14px; }
+.gde-versionen { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.gde-version { display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; border: 1px solid var(--border-strong); border-radius: var(--radius-klein); }
+.gde-version-kopf { display: flex; align-items: center; gap: 8px; }
+.gde-version-knoepfe { display: flex; flex-wrap: wrap; gap: 6px; }
+.gde-zeit { font-size: 14px; color: var(--text-gedaempft); }
+
+/* ---------- Szenen-Ansicht (seiten/guide_szenen.js, teile/szene_player.js) ---------- Mechanik-Liste,
+   Ablauf-Leiste, Szene mit Bedienleiste. Kein backdrop-filter auf der Buehne: er kostete beim Abspielen Bilder je
+   Sekunde. */
+/* Abschnitte brechen um statt quer zu rollen: in der Rollleiste lagen die hinteren Abschnitte unsichtbar hinter dem
+   Rand (Sichtpruefung: waagerechte Rollleiste). */
+.sz-ablauf-reihe { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+.sz-abschnitt {
+  display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 10px; align-items: center;
+  padding: 6px 10px; border-radius: var(--radius-kachel); border: 1px solid var(--karte-rand); background: var(--karte-stufe);
+  color: var(--text-gedaempft); font: inherit; text-align: left; cursor: pointer;
+}
+.sz-abschnitt b { display: block; font-size: 15px; font-weight: 600; color: inherit; }
+.sz-abschnitt .gd-hp { font-size: 14px; font-family: inherit; }
+.sz-abschnitt .gd-nr { width: 28px; height: 28px; }
+.sz-abschnitt-text { min-width: 0; }
+.sz-abschnitt:hover { border-color: color-mix(in srgb, var(--akzent) 45%, transparent); color: var(--text); }
+.sz-abschnitt.an { background: color-mix(in srgb, var(--akzent) 14%, transparent); border-color: color-mix(in srgb, var(--akzent) 55%, transparent); color: var(--text); }
+.sz-abschnitt.an .gd-nr { background: var(--akzent-hell); border-color: var(--akzent-hell); color: var(--auf-akzent); font-weight: 700; }
+.sz-ablauf-mehr { margin-top: 12px; display: grid; gap: 8px; }
+.sz-ablauf-eintraege { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.sz-ablauf-link { font-size: 15px; }
+.sz-ablauf-mehr .gd-text { margin: 0; }
+
+.sz-zeilen { display: flex; flex-direction: column; gap: 6px; }
+.sz-zeile { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sz-zeile-knopf {
+  flex: 1 1 320px; display: grid; grid-template-columns: 36px minmax(0, auto) minmax(0, 1fr) 14px; gap: 12px; align-items: center;
+  padding: 8px 14px; border-radius: var(--radius-kachel); border: 1px solid var(--karte-rand); background: var(--karte-stufe);
+  color: var(--text-gedaempft); font: inherit; text-align: left; cursor: pointer;
+}
+.sz-zeile-knopf:hover { border-color: color-mix(in srgb, var(--akzent) 45%, transparent); color: var(--text); }
+.sz-zeile.an .sz-zeile-knopf { background: color-mix(in srgb, var(--akzent) 14%, transparent); border-color: color-mix(in srgb, var(--akzent) 55%, transparent); color: var(--text); }
+.sz-zeile-bild { display: grid; place-items: center; width: 36px; height: 36px; }
+.sz-zeile-bild svg { width: 34px; height: 34px; }
+.sz-zeile-name { font-size: 15px; font-weight: 600; color: inherit; }
+.sz-wann { font-size: 14px; color: var(--label); }
+.sz-pfeil { color: var(--label); font-size: 18px; text-align: right; }
+.sz-wahl { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.sz-karte .karte-titel { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.sz-titel { display: inline-flex; align-items: center; gap: 8px; }
+.sz-kopf-rechts { display: inline-flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px 20px; }
+.sz-tasten { font-size: 15px; font-weight: 400; color: var(--label); }
+.sz-rollen { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.sz-info { max-width: 75ch; }
+/* Bild links ueber die ganze Hoehe, rechts Info, Legende und Schritte. --sz-seite: kleinste Breite der rechten
+   Spalte; guide_szenen.js `breiteVon` zieht sie von der Rasterbreite ab. */
+.sz-karte { container: sz-karte / inline-size; }
+.sz-raster {
+  --sz-seite: 300px; display: grid; grid-template-columns: minmax(0, 1fr) var(--sz-seite);
+  grid-template-rows: auto 1fr; grid-template-areas: "bild info" "bild seite"; gap: 12px 24px; align-items: start;
+}
+.sz-raster > .sz-info { grid-area: info; }
+.sz-platz { grid-area: bild; min-width: 0; }
+.sz-szene {
+  max-width: 100%; container: sz-szene / inline-size; background: var(--panel);
+  border-radius: var(--radius-kachel); box-shadow: 0 0 0 1px var(--karte-rand), 0 10px 24px #06041021;
+}
+.sz-seite { grid-area: seite; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.sz-legende-platz:empty { display: none; }
+.sz-legende-platz .uebersicht-kasten {
+  display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: end;
+  font-size: 14px; margin: 0; padding: 10px; background: var(--karte-stufe); border-radius: var(--radius-kachel);
+}
+.sz-legende-platz .arena-uebersicht { grid-area: 1 / 1 / 3; max-width: 105px; }
+.sz-legende-platz .uebersicht-rahmen { display: flex; align-items: center; gap: 6px; margin: 0; align-self: start; }
+.sz-legende-platz .legende-bild { width: 20px; height: 20px; }
+@container sz-karte (min-width: 1050px) { .sz-raster { --sz-seite: 350px; } }
+@container sz-karte (min-width: 1250px) { .sz-raster { --sz-seite: 410px; } }
+/* Grenze 723: darunter passen `szene.px_min` (400, guide_regeln.json), Abstand und rechte Spalte nicht nebeneinander. */
+@container sz-karte (max-width: 723px) {
+  .sz-raster { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "info" "bild" "seite"; }
+}
+
+.sz-buehne { position: relative; border-radius: var(--radius-kachel) var(--radius-kachel) 0 0; overflow: hidden; background: #090f15; }
+.sz-buehne .arena-svg { width: 100%; }
+/* Legende unter dem Bild: eine knappe Zeile wie auf einer Karte (Engine, Kurzform). */
+.sz-legende {
+  margin: 0; padding: 10px 12px; font-size: 14px; line-height: 1.35;
+  background: color-mix(in srgb, var(--panel) 90%, var(--akzent) 10%); color: var(--text);
+  border-block: 1px solid var(--karte-rand);
+}
+.sz-legende ul { justify-content: center; gap: 6px 16px; }
+.sz-legende li { gap: 6px; min-width: 0; overflow-wrap: anywhere; }
+.sz-legende .legende-bild { width: 22px; height: 22px; }
+.sz-legende .legende-bild.thema-dunkel { background: #171728; border-radius: 5px; }
+.sz-legende li:is([data-legende="boss"], [data-legende="rand:abgrund"]) .legende-bild.thema-dunkel {
+  background: #aa9fb4;
+}
+.sz-legende li[hidden] { display: none; }
+/* Die Eintraege der Zeilen "Hilfen" und "Karte" beginnen links an ihrer Spalte (guide.css), nicht mittig wie oben. */
+.sz-legende .legende-zeile ul { justify-content: flex-start; }
+.sz-legende .legende-zeile .legende-bild { width: 18px; height: 18px; }
+/* Zu niedriges Fenster (guide_szenen.js): die Legende rueckt unter die Bedienleiste. */
+.sz-szene { display: flex; flex-direction: column; }
+.sz-legende-unten .sz-legende { order: 1; margin-top: 8px; }
+.sz-ansage {
+  margin: 0; padding: 3px 8px; line-height: 21px; background: var(--karte-stufe);
+  color: var(--text); font-size: 15px; font-weight: 600; text-align: center;
+}
+/* Band ueber dem Bild bei Szenen mit richtiger und falscher Variante; falsch: rot mit rotem Rahmen um das Bild. */
+.sz-band {
+  margin: 0 0 6px; padding: 3px 12px; border-radius: var(--radius-kachel); font-size: 15px; font-weight: 700; text-align: center;
+  border: 1px solid var(--karte-rand); background: var(--karte-stufe); color: var(--text);
+}
+.sz-band.falsch { background: var(--rot); border-color: var(--rot); color: var(--rot-bg); }
+.sz-szene.falsch .sz-buehne { outline: 3px solid var(--rot); outline-offset: -3px; }
+.sz-kennzeichen {
+  margin: 0; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--karte-rand); background: var(--karte-stufe);
+  color: var(--text); font-family: var(--schrift-mono); font-size: 14px; white-space: nowrap;
+}
+.sz-ansage[hidden], .sz-kennzeichen[hidden], .sz-sprung[hidden] { display: none; }
+
+/* Schiene in eigener Zeile ueber die ganze Breite (Schrittmarken mit Abstand), Knoepfe darunter. */
+.sz-bedien {
+  display: grid; grid-template-columns: auto minmax(min-content, 1fr) auto auto; grid-template-areas: "schiene schiene schiene schiene" "play uhr schleife tempo";
+  align-items: center; gap: 4px 10px; padding: 6px 10px 10px;
+  background: color-mix(in srgb, var(--panel) 95%, var(--akzent) 5%);
+  border-radius: 0 0 var(--radius-kachel) var(--radius-kachel);
+}
+.sz-bedien > .sz-schiene { grid-area: schiene; }
+.sz-bedien > .sz-play { grid-area: play; }
+/* Schmale Szene (px_min): Kennzeichen bricht unter die Kampfzeit, statt die Knoepfe zu ueberdecken. */
+.sz-bedien > .sz-zeit { grid-area: uhr; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; min-width: 0; }
+.sz-bedien > .sz-schleife { grid-area: schleife; }
+.sz-bedien > .sz-tempo { grid-area: tempo; }
+/* Darf in schmalen Szenen zweizeilig werden: sonst lief die Kampfzeit in den Schleife-Knopf (960 px Fenster mit Band). */
+.sz-play {
+  display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 16px 0 6px; border: none; border-radius: 999px;
+  line-height: 1.1; text-align: left;
+  background: var(--akzent-hell); color: var(--auf-akzent); font: inherit; font-weight: 700; font-size: 15px; cursor: pointer;
+}
+.sz-play-zeichen { position: relative; width: 28px; height: 28px; border-radius: 50%; background: color-mix(in srgb, var(--auf-akzent) 16%, transparent); }
+.sz-play-zeichen::before {
+  content: ""; position: absolute; left: 11px; top: 8px; border-style: solid; border-width: 6px 0 6px 10px;
+  border-color: transparent transparent transparent var(--auf-akzent);
+}
+.sz-play-zeichen.pause::before { left: 9px; top: 8px; width: 3px; height: 12px; border: none; background: var(--auf-akzent); box-shadow: 6px 0 0 var(--auf-akzent); }
+.sz-play:focus-visible, .sz-marke:focus-visible, .sz-schritt:focus-visible, .sz-zeile-knopf:focus-visible, .sz-abschnitt:focus-visible {
+  outline: 2px solid var(--akzent-hell); outline-offset: 2px;
+}
+.sz-schiene {
+  position: relative; height: 8px; margin: 14px; border-radius: 999px;
+  background: var(--karte-stufe); border: 1px solid var(--karte-rand); cursor: pointer;
+}
+.sz-schiene-fuellung {
+  position: absolute; inset: 0; transform-origin: left; border-radius: 999px;
+  background: linear-gradient(90deg, var(--akzent), var(--akzent-hell));
+}
+.sz-marke {
+  position: absolute; top: 50%; transform: translate(-50%, -50%); width: 28px; height: 28px; padding: 0; border-radius: 50%;
+  display: grid; place-items: center; border: 1px solid var(--border-strong); background: var(--panel); color: var(--text-gedaempft);
+  font: 600 14px var(--schrift-mono); cursor: pointer;
+}
+.sz-marke.an { background: var(--akzent-hell); border-color: var(--akzent-hell); color: var(--auf-akzent); }
+/* Auf der Schiene mitten zwischen zwei Marken (szene_player.js `leisteVerteilen`); was nicht passt, blendet er aus. */
+.sz-sprung {
+  position: absolute; top: 50%; transform: translate(-50%, -50%); padding: 0 6px; border-radius: 999px; white-space: nowrap;
+  border: 1px solid var(--karte-rand); background: var(--panel); font-size: 14px; line-height: 18px; color: var(--label);
+}
+/* Darf umbrechen: in der schmalsten Szene ragte "Kampfzeit 0:41" sonst in den Knopf Schleife. */
+.sz-uhr { font-size: 15px; color: var(--text-gedaempft); }
+.sz-bedien .chip { font-size: 14px; white-space: nowrap; }
+.sz-tempo { min-width: 52px; justify-content: center; font-family: var(--schrift-mono); }
+
+@container sz-szene (min-width: 830px) {
+  .sz-bedien:not(.sz-bedien-voll, :has(.sz-marke:nth-of-type(9))) { grid-template-columns: auto minmax(280px, 1fr) auto auto auto; grid-template-areas: "play schiene uhr schleife tempo"; padding: 12px 16px; }
+  .sz-zeit { max-width: 165px; }
+}
+@container sz-szene (min-width: 830px) or (max-width: 460px) {
+  .sz-play { padding: 0 6px; }
+  .sz-play-text { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
+}
+@container sz-szene (max-width: 460px) {
+  .sz-bedien { gap: 4px 6px; padding-inline: 5px; }
+  .sz-legende { padding: 6px; }
+  .sz-legende ul { gap: 4px 10px; }
+}
+.sz-kasten { display: flex; flex-direction: column; gap: 10px; }
+.sz-standbild-hinweis { margin: 0; font-size: 14px; color: var(--label); }
+.sz-varianten { display: flex; gap: 6px; flex-wrap: wrap; }
+.sz-varianten[hidden] { display: none; }
+.sz-varianten-ziele { margin: -4px 0 0; font-size: 14px; color: var(--label); }
+.sz-varianten-ziele[hidden] { display: none; }
+.sz-zeichen { margin-right: 6px; font-weight: 700; }
+.sz-variante.art-falsch .sz-zeichen { color: var(--rot); }
+.sz-variante.art-richtig .sz-zeichen { color: var(--gruen); }
+/* Im niedrigen Fenster rollt die Liste selbst (szene_player.js kastenEinpassen): `position` fuer offsetTop der
+   Zeilen, Innenrand mit Gegenrand fuer den Fokusrahmen, Kanten blenden aus. Kompakt: zehn Schritte brauchen 100 px
+   weniger. */
+.sz-schritte {
+  list-style: none; margin: -4px; padding: 4px; display: flex; flex-direction: column; gap: 4px; position: relative;
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+}
+/* Innenrand mit Gegenrand wie bei .sz-schritte (sonst stand der Fokusrahmen 4 px ueber). Passt selbst die kurze
+   Liste nicht, rollt die ganze rechte Spalte, ohne Rollbalken: er naehme Breite, die Spalte braeche dann anders
+   um. */
+/* Innenrand mit Gegenrand wie bei .sz-schritte: deren Gegenrand (Fokusrahmen) stand sonst 4 px ueber, und die Spalte
+   rollte auch waagerecht. */
+.sz-seite.sz-rahmen-rollt { margin-inline: -4px; padding-inline: 4px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+:is(.sz-schritte, .sz-seite).mehr-unten { mask-image: linear-gradient(#000 calc(100% - 36px), #0000); }
+:is(.sz-schritte, .sz-seite).mehr-oben { mask-image: linear-gradient(#0000, #000 36px); }
+:is(.sz-schritte, .sz-seite).mehr-oben.mehr-unten { mask-image: linear-gradient(#0000, #000 36px, #000 calc(100% - 36px), #0000); }
+.sz-schritt {
+  display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; padding: 6px 10px;
+  border-radius: 12px; border: 1px solid transparent; background: transparent;
+  color: var(--text-gedaempft); font: inherit; font-size: 15px; text-align: left; cursor: pointer;
+}
+.sz-schritt:hover { border-color: color-mix(in srgb, var(--akzent) 45%, transparent); color: var(--text); }
+.sz-schritt time { font: 14px var(--schrift-mono); color: inherit; }
+.sz-schritt.an { box-shadow: inset 3px 0 var(--akzent-hell); background: color-mix(in srgb, var(--akzent) 14%, transparent); border-color: color-mix(in srgb, var(--akzent) 55%, transparent); color: var(--text); }
+.sz-nr {
+  width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font: 14px var(--schrift-mono);
+  border: 1px solid var(--border-strong);
+}
+.sz-schritt.an .sz-nr { background: var(--akzent-hell); border-color: var(--akzent-hell); color: var(--auf-akzent); font-weight: 700; }
+.sz-schritt-text { margin: 0; font-size: 15px; line-height: 1.45; color: var(--text); }
+.sz-schritt-text:empty { display: none; }

@@ -1,0 +1,6874 @@
+{
+ "stand": 11,
+ "slug": "greer",
+ "trigger_ids": [
+  26725
+ ],
+ "nr": 1,
+ "sicherheit": "entwurf",
+ "einleitung": "Greer ist ein Titan aus Wurzeln. Steh nie allein im Fäulnis-Kreis, blocke Kugeln.",
+ "pruefung": {
+  "mess": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "sicht": {
+   "datum": "2026-12-13",
+   "beleg": "eigene Auswertung"
+  },
+  "fakten": {
+   "datum": "2026-12-14",
+   "beleg": "eigene Auswertung"
+  }
+ },
+ "spielbuild": {
+  "build": 210914,
+  "datum": "2026-12-07",
+  "quelle": "L1",
+  "hinweis": "Positionen aus je einem Top-Log Normal und CM (Spielstand 210914); keine eigenen Logs."
+ },
+ "quellen": {
+  "Q1": {
+   "titel": "GuildJen: Mount Balrior (Wing 8) Guide",
+   "url": "https://guildjen.com/mount-balrior-wing-8-guide/",
+   "datum": "2026-04-06",
+   "abruf": "2026-12-13"
+  },
+  "Q2": {
+   "titel": "Silverhalf: Greer Strategie (CM, Cozy)",
+   "url": "https://silverhalf.github.io/mount-balrior/greer/strategy.html",
+   "abruf": "2026-12-13"
+  },
+  "Q3": {
+   "titel": "Mukluk: Get To The Point, Greer Raid Guide (Video)",
+   "url": "https://www.youtube.com/watch?v=A6FJfTURwsw",
+   "datum": "2024-11-27",
+   "abruf": "2026-12-12"
+  },
+  "Q4": {
+   "titel": "Elite Insights: GreerTheBlightbringer.cs (Radien, Phasen)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidWings/W8/Bosses/GreerTheBlightbringer.cs",
+   "abruf": "2026-12-12"
+  },
+  "Q5": {
+   "titel": "Guild Wars 2 Wiki: Greer, the Blightbringer",
+   "url": "https://wiki.guildwars2.com/wiki/Greer,_the_Blightbringer",
+   "abruf": "2026-12-12"
+  },
+  "Q6": {
+   "titel": "Elite Insights: Kartenbild Greer",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/ParserHelpers/Images/LogImages.cs",
+   "abruf": "2026-12-12"
+  },
+  "Q7": {
+   "titel": "dps.report: Normal-Log 8:07 (Titanen, Splits bei 65/35 %)",
+   "url": "https://dps.report (Log ohne Link)",
+   "datum": "2026-12-07",
+   "abruf": "2026-12-12"
+  },
+  "Q8": {
+   "titel": "dps.report: CM-Log 8:40 (Ereg, Proto-Greerlings)",
+   "url": "https://dps.report (Log ohne Link)",
+   "datum": "2026-12-06",
+   "abruf": "2026-12-12"
+  },
+  "Q9": {
+   "titel": "Wingman: Kampfzeiten (Median und Bestzeit)",
+   "url": "https://gw2wingman.nevermindcreations.de/",
+   "abruf": "2026-12-12"
+  },
+  "L1": {
+   "titel": "Top-Log Normal (8:07), nach Top-Gruppen gemessen",
+   "log": "dps.report (Log ohne Link)",
+   "modus": "normal",
+   "datum": "2026-12-07",
+   "abruf": "2026-12-13"
+  },
+  "L2": {
+   "titel": "Top-Log CM (8:40), nach Top-Gruppen gemessen",
+   "log": "dps.report (Log ohne Link)",
+   "modus": "cm",
+   "datum": "2026-12-06",
+   "abruf": "2026-12-13"
+  },
+  "L3": {
+   "titel": "Messung Szenen: 19 Top-Logs (11 Normal, 8 CM)",
+   "log": "guide-messung/greer-szenen.json",
+   "abruf": "2026-12-20"
+  },
+  "Q10": {
+   "titel": "Guild Wars 2 Wiki: Wave of Corruption",
+   "url": "https://wiki.guildwars2.com/wiki/Wave_of_Corruption",
+   "abruf": "2026-12-21"
+  },
+  "Q11": {
+   "titel": "Elite Insights: GreerTheBlightbringer.cs (Farben der Kugeln)",
+   "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidWings/W8/Bosses/GreerTheBlightbringer.cs",
+   "abruf": "2026-12-21"
+  }
+ },
+ "begriffe": [
+  {
+   "wort": "Fäulnis-Kreis",
+   "erklaerung": "Eruption of Rot: ein Kreis, der sich an einem Spieler füllt. Stellt euch so viele hinein, wie das Symbol zeigt (mindestens zwei, im CM bei Greer drei). Wer in zwei Kreisen steht, geht down."
+  },
+  {
+   "wort": "Fäulnis-Kreise",
+   "erklaerung": "Eruption of Rot: Kreise an Spielern. Mindestens zwei teilen einen, im CM brauchen Greers Kreise drei. Ein verfehlter Kreis hinterlässt eine Giftfläche und stärkt den Titan. Steh nie in zwei Kreisen."
+  },
+  {
+   "wort": "Stärkungs-Kugel",
+   "erklaerung": "Empowering Blast: kleine Geschosse, die von den kleinen Titanen zu Greer fliegen. Erreichen sie ihn, wird er stärker. Block und Reflexion halten sie auf."
+  },
+  {
+   "wort": "Stärkungs-Kugeln",
+   "erklaerung": "Empowering Blast: kleine Geschosse der kleinen Titanen, die zu Greer fliegen. Erreichen sie ihn, wird er stärker."
+  },
+  {
+   "wort": "Empowering Beasts",
+   "erklaerung": "Elite Empowering Beasts: nach jeder Breakbar (80, 50, 20 %) kommen zwei, drei, dann vier. Sie schießen Stärkungs-Kugeln zu Greer. Tötet sie schnell und blockt die Kugeln."
+  },
+  {
+   "wort": "kleinen Titanen",
+   "erklaerung": "Gree und Reeg, im CM auch Ereg. Sie stehen am Rand, schießen Stärkungs-Kugeln zu Greer und kommen in den Splits in die Mitte."
+  },
+  {
+   "wort": "Kleiner Titan",
+   "erklaerung": "Gree oder Reeg, ein kleinerer Titan neben Greer."
+  },
+  {
+   "wort": "Titan",
+   "erklaerung": "Gree oder Reeg, ein kleinerer Titan neben Greer."
+  },
+  {
+   "wort": "Fächer",
+   "erklaerung": "Sweep the Mold und Rake the Rot: ein breiter Fächer vor Greer, dann ein Schlag, der ohne Stability umwirft."
+  },
+  {
+   "wort": "Stability",
+   "erklaerung": "Ein Boon (im deutschen Spiel: Stabilität), der vor Umwerfen und Wegstoßen schützt."
+  },
+  {
+   "wort": "Zustände",
+   "erklaerung": "Schädliche Effekte auf Spielern, zum Beispiel Gift. Heiler entfernen sie."
+  },
+  {
+   "wort": "Protos",
+   "erklaerung": "Protos, nur im CM: drei kleine Abbilder von Greer ab 10 %."
+  },
+  {
+   "wort": "Ereg",
+   "erklaerung": "Nur im CM: ein dritter kleiner Titan rechts in der Arena."
+  },
+  {
+   "wort": "Tank",
+   "erklaerung": "Der Spieler, den der Boss angreift. Er hält Greer an seinem Platz."
+  },
+  {
+   "wort": "CC",
+   "erklaerung": "Kontrollfähigkeiten wie Betäuben, Wegstoßen oder Umwerfen. Sie leeren die Breakbar."
+  },
+  {
+   "wort": "Blob",
+   "erklaerung": "Blob of Blight: ein großer Klumpen, der vor Greer landet und 5 s liegt. Er schickt drei Kugeln, die je einen Spieler verfolgen."
+  }
+ ],
+ "arena": {
+  "gelaende": {
+   "art": "prozedural",
+   "stil": "plateau",
+   "umgebung": "sporen"
+  },
+  "rechteck": [
+   11300,
+   -10621,
+   18374,
+   -3794
+  ],
+  "drehung": 0,
+  "r": 2789,
+  "r_quelle": "L3",
+  "legende": "Norden ist oben. Greer startet etwas rechts der Mitte. Gree steht oben links, Reeg unten, Ereg (nur CM) rechts.",
+  "formen": [
+   {
+    "art": "kreis",
+    "mitte": "mitte",
+    "r": 2789,
+    "ebene": "boden",
+    "muster": "platten",
+    "rand": "wand",
+    "quelle": "L3",
+    "material": "keins"
+   }
+  ],
+  "orte": {
+   "mitte": {
+    "x": 14750,
+    "y": -7055,
+    "quelle": "L3",
+    "messung": "umriss/mitte"
+   },
+   "gree_start": {
+    "x": 13479,
+    "y": -5485,
+    "quelle": "Q7"
+   },
+   "reeg_start": {
+    "x": 15088,
+    "y": -9373,
+    "quelle": "Q7"
+   },
+   "ereg_start": {
+    "x": 16620,
+    "y": -6461,
+    "quelle": "Q8"
+   },
+   "greer_start": {
+    "x": 15184,
+    "y": -7164,
+    "quelle": "L1",
+    "messung": "normal/top/boss_start/Greer, the Blightbringer"
+   },
+   "titan_1": {
+    "x": 16038,
+    "y": -6198,
+    "quelle": "Q7"
+   },
+   "titan_2": {
+    "x": 14950,
+    "y": -6250,
+    "quelle": "Q7"
+   },
+   "proto_1": {
+    "x": 16469,
+    "y": -7843,
+    "quelle": "Q8"
+   },
+   "proto_2": {
+    "x": 16695,
+    "y": -7162,
+    "quelle": "Q8"
+   },
+   "proto_3": {
+    "x": 15295,
+    "y": -8443,
+    "quelle": "Q8"
+   },
+   "boss_proto": {
+    "x": 15724,
+    "y": -6873,
+    "quelle": "L2",
+    "messung": "cm/top/phasen/Proto Greer 1/boss/Godspoil Greer"
+   },
+   "gruppe_proto": {
+    "x": 16591,
+    "y": -7290,
+    "quelle": "L2",
+    "messung": "cm/top/phasen/Proto Greer 1/gruppe",
+    "beispiel": true
+   },
+   "boss_a": {
+    "x": 14914,
+    "y": -8450,
+    "quelle": "L1",
+    "messung": "normal/top/phasen/Phase 1/boss/Greer, the Blightbringer"
+   },
+   "gruppe_a": {
+    "x": 14847,
+    "y": -8012,
+    "quelle": "L1",
+    "messung": "normal/top/phasen/Phase 1/gruppe",
+    "beispiel": true
+   },
+   "tank_a": {
+    "x": 14450,
+    "y": -8550,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "du_a": {
+    "x": 15300,
+    "y": -7700,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "block_a": {
+    "x": 15000,
+    "y": -8950,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "gruppe_s1": {
+    "x": 15870,
+    "y": -6498,
+    "quelle": "L1",
+    "messung": "normal/top/phasen/Split 1/gruppe",
+    "beispiel": true
+   },
+   "boss_b": {
+    "x": 15346,
+    "y": -8541,
+    "quelle": "L1",
+    "messung": "normal/top/phasen/Phase 2/boss/Greer, the Blightbringer"
+   },
+   "gruppe_b": {
+    "x": 15370,
+    "y": -8112,
+    "quelle": "L1",
+    "messung": "normal/top/phasen/Phase 2/gruppe",
+    "beispiel": true
+   },
+   "tank_b": {
+    "x": 14900,
+    "y": -8700,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "du_b": {
+    "x": 15750,
+    "y": -7850,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "block_b": {
+    "x": 15250,
+    "y": -8980,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "gruppe_s2": {
+    "x": 15852,
+    "y": -6549,
+    "quelle": "L1",
+    "messung": "normal/top/phasen/Split 2/gruppe",
+    "beispiel": true
+   },
+   "boss_c": {
+    "x": 15346,
+    "y": -8541,
+    "quelle": "L1",
+    "messung": "normal/top/phasen/Phase 3/boss/Greer, the Blightbringer"
+   },
+   "gruppe_c": {
+    "x": 15448,
+    "y": -8111,
+    "quelle": "L1",
+    "messung": "normal/top/phasen/Phase 3/gruppe",
+    "beispiel": true
+   },
+   "tank_c": {
+    "x": 14900,
+    "y": -8700,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "du_c": {
+    "x": 15800,
+    "y": -7800,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "block_c": {
+    "x": 15250,
+    "y": -8980,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "boss_a_cm": {
+    "x": 13823,
+    "y": -5714,
+    "quelle": "L2",
+    "messung": "cm/top/phasen/Phase 1/boss/Godspoil Greer"
+   },
+   "gruppe_a_cm": {
+    "x": 13934,
+    "y": -5941,
+    "quelle": "L2",
+    "messung": "cm/top/phasen/Phase 1/gruppe",
+    "beispiel": true
+   },
+   "tank_a_cm": {
+    "x": 13600,
+    "y": -5400,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "du_a_cm": {
+    "x": 13650,
+    "y": -6700,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "block_a_cm": {
+    "x": 14380,
+    "y": -5860,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "gruppe_s1_cm": {
+    "x": 14833,
+    "y": -6387,
+    "quelle": "L2",
+    "messung": "cm/top/phasen/Split 1/gruppe",
+    "beispiel": true
+   },
+   "boss_b_cm": {
+    "x": 13823,
+    "y": -5714,
+    "quelle": "L2",
+    "messung": "cm/top/phasen/Phase 2/boss/Godspoil Greer"
+   },
+   "gruppe_b_cm": {
+    "x": 13879,
+    "y": -5916,
+    "quelle": "L2",
+    "messung": "cm/top/phasen/Phase 2/gruppe",
+    "beispiel": true
+   },
+   "tank_b_cm": {
+    "x": 13600,
+    "y": -5400,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "du_b_cm": {
+    "x": 13650,
+    "y": -6700,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "block_b_cm": {
+    "x": 14380,
+    "y": -5860,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "gruppe_s2_cm": {
+    "x": 15743,
+    "y": -6183,
+    "quelle": "L2",
+    "messung": "cm/top/phasen/Split 2/gruppe",
+    "beispiel": true
+   },
+   "boss_c_cm": {
+    "x": 14898,
+    "y": -5898,
+    "quelle": "L2",
+    "messung": "cm/top/phasen/Phase 3/boss/Godspoil Greer"
+   },
+   "gruppe_c_cm": {
+    "x": 15547,
+    "y": -6266,
+    "quelle": "L2",
+    "messung": "cm/top/phasen/Phase 3/gruppe",
+    "beispiel": true
+   },
+   "tank_c_cm": {
+    "x": 14550,
+    "y": -5450,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "du_c_cm": {
+    "x": 15300,
+    "y": -7100,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "block_c_cm": {
+    "x": 15950,
+    "y": -6050,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "ku_gree": {
+    "x": 13479,
+    "y": -5485,
+    "quelle": "L3",
+    "messung": "titanen/orte/gree"
+   },
+   "ku_reeg": {
+    "x": 15089,
+    "y": -9375,
+    "quelle": "L3",
+    "messung": "titanen/orte/reeg"
+   },
+   "pr_proto_1": {
+    "x": 16470,
+    "y": -7844,
+    "quelle": "L3",
+    "messung": "protos/orte/P5"
+   },
+   "pr_proto_2": {
+    "x": 16696,
+    "y": -7164,
+    "quelle": "L3",
+    "messung": "protos/orte/P6"
+   },
+   "pr_proto_3": {
+    "x": 15296,
+    "y": -8445,
+    "quelle": "L3",
+    "messung": "protos/orte/P3"
+   },
+   "bestie_1": {
+    "x": 13611,
+    "y": -6724,
+    "quelle": "L3",
+    "messung": "bestien/orte/B1"
+   },
+   "bestie_2": {
+    "x": 15739,
+    "y": -5863,
+    "quelle": "L3",
+    "messung": "bestien/orte/B2"
+   },
+   "pr_greer_start": {
+    "x": 14705,
+    "y": -5899,
+    "quelle": "L3",
+    "messung": "protos/beispiel_uxMW/orte/greer_start"
+   },
+   "pr_greer_ende": {
+    "x": 16596,
+    "y": -8040,
+    "quelle": "L3",
+    "messung": "protos/beispiel_uxMW/orte/greer_ende"
+   },
+   "pr_gruppe_start": {
+    "x": 14544,
+    "y": -6019,
+    "quelle": "L3",
+    "messung": "protos/beispiel_uxMW/orte/gruppe_start",
+    "beispiel": true
+   },
+   "pr_gruppe_ende": {
+    "x": 16749,
+    "y": -7566,
+    "quelle": "L3",
+    "messung": "protos/beispiel_uxMW/orte/gruppe_ende",
+    "beispiel": true
+   },
+   "pr_proto3_ziel": {
+    "x": 16571,
+    "y": -7794,
+    "quelle": "L3",
+    "messung": "protos/beispiel_uxMW/orte/proto3_ziel"
+   },
+   "gr_gruppe": {
+    "x": 14813,
+    "y": -9426,
+    "quelle": "L3",
+    "messung": "gruen/orte/gruppe",
+    "beispiel": true
+   },
+   "gr_kreis1_start": {
+    "x": 14775,
+    "y": -9486,
+    "quelle": "L3",
+    "messung": "gruen/orte/kreis1_start"
+   },
+   "gr_kreis1_ende": {
+    "x": 14820,
+    "y": -9517,
+    "quelle": "L3",
+    "messung": "gruen/orte/kreis1_ende"
+   },
+   "gr_kreis2_start": {
+    "x": 14899,
+    "y": -9626,
+    "quelle": "L3",
+    "messung": "gruen/orte/kreis2_start"
+   },
+   "gr_kreis2_a": {
+    "x": 15054,
+    "y": -9705,
+    "quelle": "L3",
+    "messung": "gruen/orte/kreis2_a"
+   },
+   "gr_kreis2_b": {
+    "x": 15198,
+    "y": -9685,
+    "quelle": "L3",
+    "messung": "gruen/orte/kreis2_b"
+   },
+   "gr_kreis2_c": {
+    "x": 15297,
+    "y": -9655,
+    "quelle": "L3",
+    "messung": "gruen/orte/kreis2_c"
+   },
+   "gr_kreis2_ende": {
+    "x": 15336,
+    "y": -9630,
+    "quelle": "L3",
+    "messung": "gruen/orte/kreis2_ende"
+   },
+   "gr_mit1_start": {
+    "x": 14881,
+    "y": -9463,
+    "quelle": "L3",
+    "messung": "gruen/orte/mit1_start"
+   },
+   "gr_mit1_ende": {
+    "x": 15216,
+    "y": -9560,
+    "quelle": "L3",
+    "messung": "gruen/orte/mit1_ende"
+   },
+   "gr_mit2_start": {
+    "x": 14850,
+    "y": -9428,
+    "quelle": "L3",
+    "messung": "gruen/orte/mit2_start"
+   },
+   "gr_mit2_ende": {
+    "x": 15226,
+    "y": -9710,
+    "quelle": "L3",
+    "messung": "gruen/orte/mit2_ende"
+   },
+   "gr_greer_ende": {
+    "x": 15179,
+    "y": -8090,
+    "quelle": "L3",
+    "messung": "gruen/orte/greer_ende"
+   },
+   "ku_start_gree": {
+    "x": 13566,
+    "y": -5665,
+    "quelle": "L3",
+    "messung": "kugeln/orte/start_gree"
+   },
+   "ku_start_reeg": {
+    "x": 15052,
+    "y": -9178,
+    "quelle": "L3",
+    "messung": "kugeln/orte/start_reeg"
+   },
+   "ku_block_gree": {
+    "x": 14751,
+    "y": -8120,
+    "quelle": "L3",
+    "messung": "kugeln/orte/block_gree"
+   },
+   "ku_block_reeg": {
+    "x": 15092,
+    "y": -9042,
+    "quelle": "L3",
+    "messung": "kugeln/orte/block_reeg"
+   },
+   "ku_daneben": {
+    "x": 15297,
+    "y": -7610,
+    "quelle": "L3",
+    "messung": "du_orte/orte/ku_daneben",
+    "beispiel": true
+   },
+   "bl_blob": {
+    "x": 15141,
+    "y": -7892,
+    "quelle": "L3",
+    "messung": "blob/orte/blob"
+   },
+   "sl_tank": {
+    "x": 14628,
+    "y": -8785,
+    "quelle": "L3",
+    "messung": "schlaege/orte/tank"
+   },
+   "sl_stampf": {
+    "x": 14651,
+    "y": -8752,
+    "quelle": "L3",
+    "messung": "schlaege/orte/stampf"
+   },
+   "sl_du": {
+    "x": 14874,
+    "y": -8010,
+    "quelle": "L3",
+    "messung": "schlaege/orte/du"
+   },
+   "sp_s1": {
+    "x": 14761,
+    "y": -9343,
+    "quelle": "L3",
+    "messung": "sporen/orte/S1"
+   },
+   "sp_s2": {
+    "x": 14861,
+    "y": -9183,
+    "quelle": "L3",
+    "messung": "sporen/orte/S2"
+   },
+   "sp_s3": {
+    "x": 14841,
+    "y": -9152,
+    "quelle": "L3",
+    "messung": "sporen/orte/S3"
+   },
+   "sp_s4": {
+    "x": 14821,
+    "y": -9493,
+    "quelle": "L3",
+    "messung": "sporen/orte/S4"
+   },
+   "sp_s5": {
+    "x": 14761,
+    "y": -9343,
+    "quelle": "L3",
+    "messung": "sporen/orte/S5"
+   },
+   "sp_s6": {
+    "x": 14811,
+    "y": -9233,
+    "quelle": "L3",
+    "messung": "sporen/orte/S6"
+   },
+   "sp_s7": {
+    "x": 14821,
+    "y": -9132,
+    "quelle": "L3",
+    "messung": "sporen/orte/S7"
+   },
+   "sp_s8": {
+    "x": 14801,
+    "y": -9293,
+    "quelle": "L3",
+    "messung": "sporen/orte/S8"
+   },
+   "sp_s9": {
+    "x": 14841,
+    "y": -9082,
+    "quelle": "L3",
+    "messung": "sporen/orte/S9"
+   },
+   "sp_s10": {
+    "x": 14761,
+    "y": -9343,
+    "quelle": "L3",
+    "messung": "sporen/orte/S10"
+   },
+   "sp_s11": {
+    "x": 14801,
+    "y": -9293,
+    "quelle": "L3",
+    "messung": "sporen/orte/S11"
+   },
+   "sp_s12": {
+    "x": 14811,
+    "y": -9393,
+    "quelle": "L3",
+    "messung": "sporen/orte/S12"
+   },
+   "sp_s13": {
+    "x": 14801,
+    "y": -9293,
+    "quelle": "L3",
+    "messung": "sporen/orte/S13"
+   },
+   "sp_s14": {
+    "x": 14811,
+    "y": -9132,
+    "quelle": "L3",
+    "messung": "sporen/orte/S14"
+   },
+   "sp_s15": {
+    "x": 14751,
+    "y": -9363,
+    "quelle": "L3",
+    "messung": "sporen/orte/S15"
+   },
+   "sp_p1": {
+    "x": 14802,
+    "y": -9290,
+    "quelle": "L3",
+    "messung": "sporen/orte/P1"
+   },
+   "sp_p2": {
+    "x": 14819,
+    "y": -9511,
+    "quelle": "L3",
+    "messung": "sporen/orte/P2"
+   },
+   "sp_p3": {
+    "x": 14796,
+    "y": -9110,
+    "quelle": "L3",
+    "messung": "sporen/orte/P3"
+   },
+   "sp_p4": {
+    "x": 14870,
+    "y": -9176,
+    "quelle": "L3",
+    "messung": "sporen/orte/P4"
+   },
+   "sp_p5": {
+    "x": 14844,
+    "y": -9081,
+    "quelle": "L3",
+    "messung": "sporen/orte/P5"
+   },
+   "sp_p6": {
+    "x": 14817,
+    "y": -9132,
+    "quelle": "L3",
+    "messung": "sporen/orte/P6"
+   },
+   "sp_p7": {
+    "x": 14806,
+    "y": -9287,
+    "quelle": "L3",
+    "messung": "sporen/orte/P7"
+   },
+   "sp_p8": {
+    "x": 14831,
+    "y": -9178,
+    "quelle": "L3",
+    "messung": "sporen/orte/P8"
+   },
+   "sp_p9": {
+    "x": 14757,
+    "y": -9344,
+    "quelle": "L3",
+    "messung": "sporen/orte/P9"
+   },
+   "sp_du_aus": {
+    "x": 14695,
+    "y": -9596,
+    "quelle": "L3",
+    "messung": "du_orte/orte/sp_du_aus",
+    "beispiel": true
+   },
+   "rg_r1": {
+    "x": 15731,
+    "y": -6831,
+    "quelle": "L3",
+    "messung": "regen/orte/R1"
+   },
+   "rg_r2": {
+    "x": 15781,
+    "y": -6541,
+    "quelle": "L3",
+    "messung": "regen/orte/R2"
+   },
+   "rg_r3": {
+    "x": 15931,
+    "y": -6861,
+    "quelle": "L3",
+    "messung": "regen/orte/R3"
+   },
+   "rg_r4": {
+    "x": 16101,
+    "y": -6671,
+    "quelle": "L3",
+    "messung": "regen/orte/R4"
+   },
+   "rg_r5": {
+    "x": 15821,
+    "y": -6991,
+    "quelle": "L3",
+    "messung": "regen/orte/R5"
+   },
+   "rg_r6": {
+    "x": 15731,
+    "y": -6701,
+    "quelle": "L3",
+    "messung": "regen/orte/R6"
+   },
+   "rg_r7": {
+    "x": 16151,
+    "y": -6861,
+    "quelle": "L3",
+    "messung": "regen/orte/R7"
+   },
+   "rg_r8": {
+    "x": 16141,
+    "y": -6721,
+    "quelle": "L3",
+    "messung": "regen/orte/R8"
+   },
+   "rg_r9": {
+    "x": 15831,
+    "y": -6571,
+    "quelle": "L3",
+    "messung": "regen/orte/R9"
+   },
+   "rg_r10": {
+    "x": 15691,
+    "y": -7142,
+    "quelle": "L3",
+    "messung": "regen/orte/R10"
+   },
+   "rg_r11": {
+    "x": 15841,
+    "y": -7122,
+    "quelle": "L3",
+    "messung": "regen/orte/R11"
+   },
+   "rg_r12": {
+    "x": 15741,
+    "y": -7362,
+    "quelle": "L3",
+    "messung": "regen/orte/R12"
+   },
+   "rg_r13": {
+    "x": 16101,
+    "y": -7232,
+    "quelle": "L3",
+    "messung": "regen/orte/R13"
+   },
+   "rg_r14": {
+    "x": 15951,
+    "y": -7012,
+    "quelle": "L3",
+    "messung": "regen/orte/R14"
+   },
+   "rg_r15": {
+    "x": 15831,
+    "y": -6961,
+    "quelle": "L3",
+    "messung": "regen/orte/R15"
+   },
+   "rg_r16": {
+    "x": 16071,
+    "y": -7122,
+    "quelle": "L3",
+    "messung": "regen/orte/R16"
+   },
+   "rg_r17": {
+    "x": 16011,
+    "y": -6911,
+    "quelle": "L3",
+    "messung": "regen/orte/R17"
+   },
+   "rg_r18": {
+    "x": 16161,
+    "y": -7152,
+    "quelle": "L3",
+    "messung": "regen/orte/R18"
+   },
+   "rg_r19": {
+    "x": 15841,
+    "y": -7332,
+    "quelle": "L3",
+    "messung": "regen/orte/R19"
+   },
+   "rg_r20": {
+    "x": 15931,
+    "y": -7302,
+    "quelle": "L3",
+    "messung": "regen/orte/R20"
+   },
+   "rg_gruppe": {
+    "x": 15870,
+    "y": -6473,
+    "quelle": "L3",
+    "messung": "regen/orte/gruppe",
+    "beispiel": true
+   },
+   "rg_reeg": {
+    "x": 16008,
+    "y": -6210,
+    "quelle": "L3",
+    "messung": "regen/orte/reeg"
+   },
+   "mi_kegel": {
+    "x": 14861,
+    "y": -8852,
+    "quelle": "L3",
+    "messung": "miasma/orte/kegel"
+   },
+   "mi_gruppe": {
+    "x": 14790,
+    "y": -9178,
+    "quelle": "L3",
+    "messung": "miasma/orte/gruppe",
+    "beispiel": true
+   },
+   "mi_w1": {
+    "x": 16451,
+    "y": -9052,
+    "quelle": "L3",
+    "messung": "miasma/orte/W1"
+   },
+   "mi_w2": {
+    "x": 16021,
+    "y": -9163,
+    "quelle": "L3",
+    "messung": "miasma/orte/W2"
+   },
+   "mi_w3": {
+    "x": 16021,
+    "y": -8532,
+    "quelle": "L3",
+    "messung": "miasma/orte/W3"
+   },
+   "mi_w4": {
+    "x": 16061,
+    "y": -8842,
+    "quelle": "L3",
+    "messung": "miasma/orte/W4"
+   },
+   "mi_w5": {
+    "x": 15901,
+    "y": -9453,
+    "quelle": "L3",
+    "messung": "miasma/orte/W5"
+   },
+   "mi_w6": {
+    "x": 15631,
+    "y": -8642,
+    "quelle": "L3",
+    "messung": "miasma/orte/W6"
+   },
+   "mi_w7": {
+    "x": 14071,
+    "y": -8742,
+    "quelle": "L3",
+    "messung": "miasma/orte/W7"
+   },
+   "mi_w8": {
+    "x": 15561,
+    "y": -9253,
+    "quelle": "L3",
+    "messung": "miasma/orte/W8"
+   },
+   "mi_w9": {
+    "x": 14091,
+    "y": -9052,
+    "quelle": "L3",
+    "messung": "miasma/orte/W9"
+   },
+   "mi_w10": {
+    "x": 14461,
+    "y": -9543,
+    "quelle": "L3",
+    "messung": "miasma/orte/W10"
+   },
+   "mi_w11": {
+    "x": 14761,
+    "y": -9643,
+    "quelle": "L3",
+    "messung": "miasma/orte/W11"
+   },
+   "mi_w12": {
+    "x": 14171,
+    "y": -8452,
+    "quelle": "L3",
+    "messung": "miasma/orte/W12"
+   },
+   "mi_w13": {
+    "x": 15661,
+    "y": -8952,
+    "quelle": "L3",
+    "messung": "miasma/orte/W13"
+   },
+   "mi_w14": {
+    "x": 15071,
+    "y": -9623,
+    "quelle": "L3",
+    "messung": "miasma/orte/W14"
+   },
+   "mi_w15": {
+    "x": 14811,
+    "y": -9243,
+    "quelle": "L3",
+    "messung": "miasma/orte/W15"
+   },
+   "mi_w16": {
+    "x": 15261,
+    "y": -8902,
+    "quelle": "L3",
+    "messung": "miasma/orte/W16"
+   },
+   "mi_w17": {
+    "x": 14471,
+    "y": -8792,
+    "quelle": "L3",
+    "messung": "miasma/orte/W17"
+   },
+   "mi_du_aus": {
+    "x": 14974,
+    "y": -9056,
+    "quelle": "L3",
+    "messung": "du_orte/orte/mi_du_aus",
+    "beispiel": true
+   },
+   "ka_k1": {
+    "x": 16221,
+    "y": -8972,
+    "quelle": "L3",
+    "messung": "kaefig/orte/K1"
+   },
+   "ka_k2": {
+    "x": 13600,
+    "y": -7932,
+    "quelle": "L3",
+    "messung": "kaefig/orte/K2"
+   },
+   "ka_k3": {
+    "x": 15471,
+    "y": -9753,
+    "quelle": "L3",
+    "messung": "kaefig/orte/K3"
+   },
+   "ka_k4": {
+    "x": 13620,
+    "y": -9012,
+    "quelle": "L3",
+    "messung": "kaefig/orte/K4"
+   },
+   "ka_k5": {
+    "x": 14391,
+    "y": -9763,
+    "quelle": "L3",
+    "messung": "kaefig/orte/K5"
+   },
+   "bb_f1": {
+    "x": 15451,
+    "y": -7632,
+    "quelle": "L3",
+    "messung": "breakbar/orte/F1"
+   },
+   "bb_f2": {
+    "x": 14871,
+    "y": -7982,
+    "quelle": "L3",
+    "messung": "breakbar/orte/F2"
+   },
+   "bb_f3": {
+    "x": 15151,
+    "y": -7652,
+    "quelle": "L3",
+    "messung": "breakbar/orte/F3"
+   },
+   "bb_f4": {
+    "x": 14911,
+    "y": -7982,
+    "quelle": "L3",
+    "messung": "breakbar/orte/F4"
+   },
+   "bb_f5": {
+    "x": 14871,
+    "y": -8012,
+    "quelle": "L3",
+    "messung": "breakbar/orte/F5"
+   },
+   "bb_f6": {
+    "x": 14221,
+    "y": -7902,
+    "quelle": "L3",
+    "messung": "breakbar/orte/F6"
+   },
+   "bb_f7": {
+    "x": 14461,
+    "y": -7852,
+    "quelle": "L3",
+    "messung": "breakbar/orte/F7"
+   },
+   "bb_f8": {
+    "x": 14801,
+    "y": -7922,
+    "quelle": "L3",
+    "messung": "breakbar/orte/F8"
+   },
+   "bb_f9": {
+    "x": 14691,
+    "y": -8842,
+    "quelle": "L3",
+    "messung": "breakbar/orte/F9"
+   },
+   "bb_f10": {
+    "x": 14911,
+    "y": -8082,
+    "quelle": "L3",
+    "messung": "breakbar/orte/F10"
+   },
+   "bb_f11": {
+    "x": 14901,
+    "y": -8092,
+    "quelle": "L3",
+    "messung": "breakbar/orte/F11"
+   },
+   "bb_f12": {
+    "x": 14941,
+    "y": -7262,
+    "quelle": "L3",
+    "messung": "breakbar/orte/F12"
+   },
+   "bb_f13": {
+    "x": 14921,
+    "y": -7302,
+    "quelle": "L3",
+    "messung": "breakbar/orte/F13"
+   },
+   "bb_f14": {
+    "x": 15451,
+    "y": -8792,
+    "quelle": "L3",
+    "messung": "breakbar/orte/F14"
+   },
+   "bb_f15": {
+    "x": 14871,
+    "y": -7992,
+    "quelle": "L3",
+    "messung": "breakbar/orte/F15"
+   },
+   "bb_f16": {
+    "x": 14901,
+    "y": -7982,
+    "quelle": "L3",
+    "messung": "breakbar/orte/F16"
+   },
+   "bb_f17": {
+    "x": 14821,
+    "y": -7972,
+    "quelle": "L3",
+    "messung": "breakbar/orte/F17"
+   },
+   "bb_f18": {
+    "x": 14831,
+    "y": -7962,
+    "quelle": "L3",
+    "messung": "breakbar/orte/F18"
+   },
+   "bb_gruppe": {
+    "x": 14866,
+    "y": -7966,
+    "quelle": "L3",
+    "messung": "breakbar/orte/gruppe",
+    "beispiel": true
+   },
+   "bl_du_ende": {
+    "x": 14259,
+    "y": -8252,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "sl_du_aus": {
+    "x": 14811,
+    "y": -7765,
+    "quelle": "L3",
+    "messung": "du_orte/orte/sl_du_aus",
+    "beispiel": true
+   },
+   "bb_du_aus": {
+    "x": 14494,
+    "y": -8330,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "rr_greer_vor": {
+    "x": 15640,
+    "y": -6757,
+    "quelle": "L3",
+    "messung": "sprung/orte/greer_vor"
+   },
+   "rr_greer_sprung": {
+    "x": 15894,
+    "y": -7107,
+    "quelle": "L3",
+    "messung": "sprung/orte/greer_sprung"
+   },
+   "rr_landung": {
+    "x": 16614,
+    "y": -8063,
+    "quelle": "L3",
+    "messung": "sprung/orte/landung"
+   },
+   "rr_gruppe": {
+    "x": 16570,
+    "y": -8070,
+    "quelle": "L3",
+    "messung": "sprung/orte/gruppe",
+    "beispiel": true
+   },
+   "rr_gruppe_aus": {
+    "x": 16330,
+    "y": -8327,
+    "quelle": "L3",
+    "messung": "sprung/orte/gruppe_aus",
+    "beispiel": true
+   },
+   "rr_du": {
+    "x": 16563,
+    "y": -8085,
+    "quelle": "L3",
+    "messung": "sprung/orte/du",
+    "beispiel": true
+   },
+   "rr_gruppe_weg": {
+    "x": 16150,
+    "y": -8750,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "rr_du_weg": {
+    "x": 15900,
+    "y": -8420,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "rr_du_aus": {
+    "x": 16442,
+    "y": -8393,
+    "quelle": "L3",
+    "messung": "sprung/orte/du_aus",
+    "beispiel": true
+   },
+   "rg_du_seite": {
+    "x": 15420,
+    "y": -6450,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   },
+   "ka_du": {
+    "x": 14752,
+    "y": -7875,
+    "quelle": "L3",
+    "messung": "du_orte/orte/ka_du",
+    "beispiel": true
+   },
+   "bl_du_raus": {
+    "x": 14724,
+    "y": -8062,
+    "quelle": "geschaetzt",
+    "beispiel": true
+   }
+  }
+ },
+ "rollen": [
+  {
+   "id": "dps",
+   "name": "DPS",
+   "kurz": "Mach Schaden."
+  },
+  {
+   "id": "tank",
+   "name": "Tank",
+   "kurz": "Halt Greer an seinem Platz."
+  },
+  {
+   "id": "heiler",
+   "name": "Heiler",
+   "kurz": "Halt die Gruppe am Leben."
+  },
+  {
+   "id": "blocker",
+   "name": "Blocker",
+   "kurz": "Block die Stärkungs-Kugeln.",
+   "aufgabe": "empowered_enemy",
+   "ueber": "dps"
+  }
+ ],
+ "modi": {
+  "normal": {
+   "enrage_s": null,
+   "quelle": "Q5"
+  },
+  "cm": {
+   "enrage_s": null,
+   "quelle": "Q5",
+   "unterschiede": [
+    "Ein dritter Titan, Ereg, steht rechts und schießt ebenfalls Stärkungs-Kugeln.",
+    "Bei 10 % erscheinen drei Protos, die ein Tank zusammenhält.",
+    "Viele Gruppen spielen bis 10 % ohne Tank, dafür mit zwei Heilern.",
+    "Greers Fäulnis-Kreise brauchen drei Spieler, die der Titanen zwei."
+   ],
+   "legende": "Norden ist oben. Im CM steht Greer meist oben links. Ereg schießt von rechts."
+  }
+ },
+ "sonderaufgaben": "Legt einen Blocker fest und teilt euch für Splits in zwei Hälften.",
+ "schritte": [
+  {
+   "id": "anfang",
+   "titel": "Anfang: Fäulnis-Kreise und Stärkungs-Kugeln",
+   "hp": "100 bis 65 %",
+   "hp_bereich": [
+    100,
+    65
+   ],
+   "ei_phasen": [
+    "Phase 1",
+    "100% - 80%",
+    "80% - 65%"
+   ],
+   "mechaniken": [
+    "greer",
+    "titanen",
+    "ErupRot.T",
+    "ErupRot.S",
+    "ErupRot.Dwn",
+    "RotErup",
+    "Empowered.Rfl",
+    "Empowered",
+    "Empowered.Gr",
+    "Empowered.E",
+    "BlobBlight.T",
+    "BlobBlight.H",
+    "Sweep.H",
+    "Rake.H",
+    "Stomp.H",
+    "WaveCor.H",
+    "RainSpore.H",
+    "ScatSpore.H",
+    "AuraCorr.H",
+    "BoonCorrupt",
+    "PlagueRot",
+    "RotWorld.H"
+   ],
+   "was": "Greer schlägt um sich, die kleinen Titanen schießen Kugeln zu ihm.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh hinter Greer, brich bei 80 % die Breakbar. Bekommst du einen Fäulnis-Kreis, stell dich mit einem Partner hinein. Steh nie in zwei Kreisen.",
+     "kurz": "Steh hinter Greer, teil Kreise zu zweit.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_a"
+      },
+      {
+       "art": "kegel",
+       "mechanik": "Sweep.H",
+       "ort": "boss_a",
+       "richtung": 192,
+       "breite": 120
+      },
+      {
+       "art": "beschriftung",
+       "ort": {
+        "x": 14355,
+        "y": -8110
+       },
+       "text": "Fächer: nicht davor"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_a",
+       "text": "Gruppe"
+      },
+      {
+       "art": "spieler",
+       "ort": "tank_a",
+       "text": "Tank"
+      },
+      {
+       "art": "kreis",
+       "ort": "du",
+       "mechanik": "ErupRot.T",
+       "text": "Fäulnis-Kreis: zu zweit",
+       "boden": "teilen",
+       "r": 60,
+       "r_ende": 240
+      },
+      {
+       "art": "kugel",
+       "mechanik": "BlobBlight.T",
+       "farbe": "gelb",
+       "ort": {
+        "x": 15815,
+        "y": -7570
+       },
+       "nach": "du_a",
+       "text": "Kugel aus dem Blob: weg"
+      },
+      {
+       "art": "du",
+       "ort": "du_a"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Halt Greer an seinem Platz und dreh ihn von der Gruppe weg. Nutz vor seinem Fächer Stability, damit du stehen bleibst.",
+     "kurz": "Halt Greer, dreh ihn weg, nutz Stability.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_a"
+      },
+      {
+       "art": "kegel",
+       "mechanik": "Sweep.H",
+       "ort": "boss_a",
+       "richtung": 192,
+       "breite": 120
+      },
+      {
+       "art": "beschriftung",
+       "ort": {
+        "x": 14355,
+        "y": -8110
+       },
+       "text": "Fächer: Stability"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_a",
+       "text": "Gruppe"
+      },
+      {
+       "art": "du",
+       "ort": "tank_a"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Bleib bei der Gruppe und heile sie. Entferne Zustände und gib vor Greers Fächern Stability.",
+     "kurz": "Heil, entferne Zustände, gib Stability."
+    },
+    "blocker": {
+     "satz": "Stell dich zwischen den kleinen Titan und Greer. Block oder wirf jede Stärkungs-Kugel zurück, die zu Greer fliegt. Nach jeder Breakbar schießen auch die Empowering Beasts.",
+     "kurz": "Steh zwischen Titan und Greer, block Stärkungs-Kugeln.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_a"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_a",
+       "text": "Gruppe"
+      },
+      {
+       "art": "add",
+       "ort": "reeg_start",
+       "text": "Kleiner Titan",
+       "silhouette": "bestie"
+      },
+      {
+       "art": "kugel",
+       "mechanik": "Empowered",
+       "farbe": "lila",
+       "ort": {
+        "x": 14662,
+        "y": -9166
+       },
+       "nach": "boss_a",
+       "text": "Stärkungs-Kugel: blocken"
+      },
+      {
+       "art": "du",
+       "ort": "block_a"
+      }
+     ]
+    }
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "was": "Ein dritter Titan, Ereg, schießt ebenfalls Stärkungs-Kugeln zu Greer.",
+     "szenen": {
+      "dps": {
+       "satz": "Steh hinter Greer, brich bei 80 % die Breakbar. Greers Fäulnis-Kreis braucht drei, der eines Titanen zwei. Steh nie in zwei Kreisen.",
+       "kurz": "Steh hinter Greer, füll Greers Kreis zu dritt.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_a_cm"
+        },
+        {
+         "art": "kegel",
+         "mechanik": "Sweep.H",
+         "ort": "boss_a_cm",
+         "richtung": 125,
+         "breite": 120
+        },
+        {
+         "art": "beschriftung",
+         "ort": {
+          "x": 13967,
+          "y": -5139
+         },
+         "text": "Fächer: nicht davor"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_a_cm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "spieler",
+         "ort": "tank_a_cm",
+         "text": "Tank"
+        },
+        {
+         "art": "kreis",
+         "ort": "du",
+         "mechanik": "ErupRot.T",
+         "text": "Fäulnis-Kreis: zu zweit",
+         "boden": "teilen",
+         "r": 60,
+         "r_ende": 240
+        },
+        {
+         "art": "kugel",
+         "mechanik": "BlobBlight.T",
+         "farbe": "gelb",
+         "ort": {
+          "x": 14450,
+          "y": -7150
+         },
+         "nach": "du_a_cm",
+         "text": "Kugel aus dem Blob: weg"
+        },
+        {
+         "art": "du",
+         "ort": "du_a_cm"
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Halt Greer an seinem Platz und dreh ihn von der Gruppe weg. Nutz vor seinem Fächer Stability, damit du stehen bleibst.",
+       "kurz": "Halt Greer, dreh ihn weg, nutz Stability.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_a_cm"
+        },
+        {
+         "art": "kegel",
+         "mechanik": "Sweep.H",
+         "ort": "boss_a_cm",
+         "richtung": 125,
+         "breite": 120
+        },
+        {
+         "art": "beschriftung",
+         "ort": {
+          "x": 13967,
+          "y": -5139
+         },
+         "text": "Fächer: Stability"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_a_cm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "du",
+         "ort": "tank_a_cm"
+        }
+       ]
+      },
+      "blocker": {
+       "satz": "Stell dich zwischen den kleinen Titan und Greer. Block oder wirf jede Stärkungs-Kugel zurück, die zu Greer fliegt. Nach jeder Breakbar schießen auch die Empowering Beasts.",
+       "kurz": "Steh zwischen Titan und Greer, block Stärkungs-Kugeln.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_a_cm"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_a_cm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "add",
+         "ort": "ereg_start",
+         "text": "Kleiner Titan",
+         "silhouette": "bestie"
+        },
+        {
+         "art": "kugel",
+         "mechanik": "Empowered",
+         "farbe": "lila",
+         "ort": {
+          "x": 15683,
+          "y": -6604
+         },
+         "nach": "boss_a_cm",
+         "text": "Stärkungs-Kugel: blocken"
+        },
+        {
+         "art": "du",
+         "ort": "block_a_cm"
+        }
+       ]
+      }
+     },
+     "alles": {
+      "satz": "Tank vor Greer, Gruppe hinter ihm, Blocker zwischen Titan und Greer.",
+      "objekte": [
+       {
+        "art": "boss",
+        "ort": "boss_a_cm"
+       },
+       {
+        "art": "kegel",
+        "mechanik": "Sweep.H",
+        "ort": "boss_a_cm",
+        "richtung": 125,
+        "breite": 120
+       },
+       {
+        "art": "kugel",
+        "mechanik": "Empowered",
+        "farbe": "lila",
+        "ort": {
+         "x": 15683,
+         "y": -6604
+        },
+        "nach": "boss_a_cm",
+        "text": "Stärkungs-Kugel: blocken"
+       },
+       {
+        "art": "beschriftung",
+        "ort": {
+         "x": 13967,
+         "y": -5139
+        },
+        "text": "Fächer: nicht davor"
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_a_cm",
+        "text": "DPS und Heiler"
+       },
+       {
+        "art": "spieler",
+        "ort": "tank_a_cm",
+        "text": "Tank"
+       },
+       {
+        "art": "add",
+        "ort": "ereg_start",
+        "text": "Kleiner Titan",
+        "silhouette": "bestie"
+       },
+       {
+        "art": "spieler",
+        "ort": "block_a_cm",
+        "text": "Blocker"
+       }
+      ]
+     }
+    }
+   },
+   "alles": {
+    "satz": "Tank vor Greer, Gruppe hinter ihm, Blocker zwischen Titan und Greer.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "boss_a"
+     },
+     {
+      "art": "kegel",
+      "mechanik": "Sweep.H",
+      "ort": "boss_a",
+      "richtung": 192,
+      "breite": 120
+     },
+     {
+      "art": "kugel",
+      "mechanik": "Empowered",
+      "farbe": "lila",
+      "ort": {
+       "x": 14662,
+       "y": -9166
+      },
+      "nach": "boss_a",
+      "text": "Stärkungs-Kugel: blocken"
+     },
+     {
+      "art": "beschriftung",
+      "ort": {
+       "x": 14355,
+       "y": -8110
+      },
+      "text": "Fächer: nicht davor"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_a",
+      "text": "DPS und Heiler"
+     },
+     {
+      "art": "spieler",
+      "ort": "tank_a",
+      "text": "Tank"
+     },
+     {
+      "art": "add",
+      "ort": "reeg_start",
+      "text": "Kleiner Titan",
+      "silhouette": "bestie"
+     },
+     {
+      "art": "spieler",
+      "ort": "block_a",
+      "text": "Blocker"
+     }
+    ]
+   }
+  },
+  {
+   "id": "split_1",
+   "titel": "Erster Split: Gree und Reeg",
+   "hp": "bei 65 %",
+   "hp_bereich": [
+    65,
+    65
+   ],
+   "ei_phasen": [
+    "Split 1"
+   ],
+   "mechaniken": [
+    "titanen",
+    "Empowered.Ge",
+    "Empowered.R",
+    "Cage.H",
+    "EnfMiasma.H",
+    "SeedsDec.H"
+   ],
+   "was": "Gree und Reeg kommen in die Mitte und fliehen bei halbem Leben.",
+   "szenen": {
+    "dps": {
+     "satz": "Lauf mit deiner Hälfte zu deinem Titan, bring ihn mit Schaden auf halbes Leben. Besetz jeden Fäulnis-Kreis weiter voll.",
+     "kurz": "Lauf zu deinem Titan, DPS bis zur Flucht.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "titan_1",
+       "text": "Titan rechts",
+       "silhouette": "bestie"
+      },
+      {
+       "art": "add",
+       "ort": "titan_2",
+       "text": "Titan links",
+       "silhouette": "bestie"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_s1"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Hilf beim Titan deiner Hälfte. Steh vor dem Ende des Splits wieder dort, wo Greer zurückkommt.",
+     "kurz": "Hilf beim Titan, geh rechtzeitig zu Greer zurück."
+    },
+    "heiler": {
+     "satz": "Lauf mit deiner Hälfte und heile sie. Gib Stability, wenn ein Titan zuschlägt.",
+     "kurz": "Lauf mit deiner Hälfte, heil, gib Stability."
+    },
+    "blocker": {
+     "satz": "Hilf beim Titan und block die Stärkungs-Kugeln zum anderen Titan.",
+     "kurz": "Hilf beim Titan, block Stärkungs-Kugeln."
+    }
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "was": "Ereg schießt weiter Stärkungs-Kugeln, die ihr blockt.",
+     "szenen": {
+      "dps": {
+       "satz": "Lauf mit deiner Hälfte zu deinem Titan, bring ihn mit Schaden auf halbes Leben. Besetz jeden Fäulnis-Kreis weiter voll.",
+       "kurz": "Lauf zu deinem Titan, DPS bis zur Flucht.",
+       "objekte": [
+        {
+         "art": "add",
+         "ort": "titan_1",
+         "text": "Titan rechts",
+         "silhouette": "bestie"
+        },
+        {
+         "art": "add",
+         "ort": "titan_2",
+         "text": "Titan links",
+         "silhouette": "bestie"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_s1_cm"
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "mitte",
+   "titel": "Mitte: gleicher Ablauf, Breakbar bei 50 %",
+   "hp": "65 bis 35 %",
+   "hp_bereich": [
+    65,
+    35
+   ],
+   "ei_phasen": [
+    "Phase 2",
+    "65% - 50%",
+    "50% - 35%"
+   ],
+   "mechaniken": [
+    "greer",
+    "titanen",
+    "ErupRot.T",
+    "ErupRot.S",
+    "ErupRot.Dwn",
+    "RotErup",
+    "Empowered.Rfl",
+    "Empowered",
+    "Empowered.Gr",
+    "Empowered.E",
+    "BlobBlight.T",
+    "BlobBlight.H",
+    "Sweep.H",
+    "Rake.H",
+    "Stomp.H",
+    "WaveCor.H",
+    "RainSpore.H",
+    "ScatSpore.H",
+    "AuraCorr.H",
+    "BoonCorrupt",
+    "PlagueRot",
+    "RotWorld.H"
+   ],
+   "was": "Bei 50 % kommt die nächste Breakbar, dann drei Empowering Beasts.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh wieder hinter Greer. Teil jeden Kreis zu zweit. Setz bei 50 % sofort CC auf seine Breakbar.",
+     "kurz": "Steh hinter Greer, teil Kreise, setz bei 50 % CC.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_b"
+      },
+      {
+       "art": "kegel",
+       "mechanik": "Sweep.H",
+       "ort": "boss_b",
+       "richtung": 200,
+       "breite": 120
+      },
+      {
+       "art": "beschriftung",
+       "ort": {
+        "x": 14749,
+        "y": -8276
+       },
+       "text": "Fächer: nicht davor"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_b",
+       "text": "Gruppe"
+      },
+      {
+       "art": "spieler",
+       "ort": "tank_b",
+       "text": "Tank"
+      },
+      {
+       "art": "kreis",
+       "ort": "du",
+       "mechanik": "ErupRot.T",
+       "text": "Fäulnis-Kreis: zu zweit",
+       "boden": "teilen",
+       "r": 60,
+       "r_ende": 240
+      },
+      {
+       "art": "kugel",
+       "mechanik": "BlobBlight.T",
+       "farbe": "gelb",
+       "ort": {
+        "x": 16260,
+        "y": -7791
+       },
+       "nach": "du_b",
+       "text": "Kugel aus dem Blob: weg"
+      },
+      {
+       "art": "du",
+       "ort": "du_b"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Halt Greer wieder an seinem Platz, weg von der Gruppe. Bei 50 % hilf mit CC beim Brechen.",
+     "kurz": "Halt Greer, hilf bei 50 % mit CC.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_b"
+      },
+      {
+       "art": "kegel",
+       "mechanik": "Sweep.H",
+       "ort": "boss_b",
+       "richtung": 200,
+       "breite": 120
+      },
+      {
+       "art": "beschriftung",
+       "ort": {
+        "x": 14749,
+        "y": -8276
+       },
+       "text": "Fächer: Stability"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_b",
+       "text": "Gruppe"
+      },
+      {
+       "art": "du",
+       "ort": "tank_b"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Heile die Gruppe und entferne Zustände. Halt Stability für die Fächer bereit.",
+     "kurz": "Heil, entferne Zustände, gib Stability."
+    },
+    "blocker": {
+     "satz": "Bleib zwischen Titan und Greer und block weiter jede Stärkungs-Kugel. Nach jeder Breakbar schießen auch die Empowering Beasts.",
+     "kurz": "Block weiter jede Stärkungs-Kugel.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_b"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_b",
+       "text": "Gruppe"
+      },
+      {
+       "art": "add",
+       "ort": "reeg_start",
+       "text": "Kleiner Titan",
+       "silhouette": "bestie"
+      },
+      {
+       "art": "kugel",
+       "mechanik": "Empowered",
+       "farbe": "lila",
+       "ort": {
+        "x": 14802,
+        "y": -9011
+       },
+       "nach": "boss_b",
+       "text": "Stärkungs-Kugel: blocken"
+      },
+      {
+       "art": "du",
+       "ort": "block_b"
+      }
+     ]
+    }
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "was": "Ereg ist als dritter Titan dabei.",
+     "szenen": {
+      "dps": {
+       "satz": "Steh wieder hinter Greer. Greers Fäulnis-Kreis braucht drei, der eines kleinen Titanen zwei. Setz bei 50 % sofort CC auf seine Breakbar.",
+       "kurz": "Füll Kreise voll (Greer drei), setz bei 50 % CC.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_b_cm"
+        },
+        {
+         "art": "kegel",
+         "mechanik": "Sweep.H",
+         "ort": "boss_b_cm",
+         "richtung": 125,
+         "breite": 120
+        },
+        {
+         "art": "beschriftung",
+         "ort": {
+          "x": 13967,
+          "y": -5139
+         },
+         "text": "Fächer: nicht davor"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_b_cm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "spieler",
+         "ort": "tank_b_cm",
+         "text": "Tank"
+        },
+        {
+         "art": "kreis",
+         "ort": "du",
+         "mechanik": "ErupRot.T",
+         "text": "Fäulnis-Kreis: zu zweit",
+         "boden": "teilen",
+         "r": 60,
+         "r_ende": 240
+        },
+        {
+         "art": "kugel",
+         "mechanik": "BlobBlight.T",
+         "farbe": "gelb",
+         "ort": {
+          "x": 14450,
+          "y": -7150
+         },
+         "nach": "du_b_cm",
+         "text": "Kugel aus dem Blob: weg"
+        },
+        {
+         "art": "du",
+         "ort": "du_b_cm"
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Halt Greer wieder an seinem Platz, weg von der Gruppe. Bei 50 % hilf mit CC beim Brechen.",
+       "kurz": "Halt Greer, hilf bei 50 % mit CC.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_b_cm"
+        },
+        {
+         "art": "kegel",
+         "mechanik": "Sweep.H",
+         "ort": "boss_b_cm",
+         "richtung": 125,
+         "breite": 120
+        },
+        {
+         "art": "beschriftung",
+         "ort": {
+          "x": 13967,
+          "y": -5139
+         },
+         "text": "Fächer: Stability"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_b_cm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "du",
+         "ort": "tank_b_cm"
+        }
+       ]
+      },
+      "blocker": {
+       "satz": "Bleib zwischen Titan und Greer und block weiter jede Stärkungs-Kugel. Nach jeder Breakbar schießen auch die Empowering Beasts.",
+       "kurz": "Block weiter jede Stärkungs-Kugel.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_b_cm"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_b_cm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "add",
+         "ort": "ereg_start",
+         "text": "Kleiner Titan",
+         "silhouette": "bestie"
+        },
+        {
+         "art": "kugel",
+         "mechanik": "Empowered",
+         "farbe": "lila",
+         "ort": {
+          "x": 15683,
+          "y": -6604
+         },
+         "nach": "boss_b_cm",
+         "text": "Stärkungs-Kugel: blocken"
+        },
+        {
+         "art": "du",
+         "ort": "block_b_cm"
+        }
+       ]
+      }
+     },
+     "alles": {
+      "satz": "Tank vor Greer, Gruppe hinter ihm, Blocker zwischen Titan und Greer.",
+      "objekte": [
+       {
+        "art": "boss",
+        "ort": "boss_b_cm"
+       },
+       {
+        "art": "kegel",
+        "mechanik": "Sweep.H",
+        "ort": "boss_b_cm",
+        "richtung": 125,
+        "breite": 120
+       },
+       {
+        "art": "kugel",
+        "mechanik": "Empowered",
+        "farbe": "lila",
+        "ort": {
+         "x": 15683,
+         "y": -6604
+        },
+        "nach": "boss_b_cm",
+        "text": "Stärkungs-Kugel: blocken"
+       },
+       {
+        "art": "beschriftung",
+        "ort": {
+         "x": 13967,
+         "y": -5139
+        },
+        "text": "Fächer: nicht davor"
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_b_cm",
+        "text": "DPS und Heiler"
+       },
+       {
+        "art": "spieler",
+        "ort": "tank_b_cm",
+        "text": "Tank"
+       },
+       {
+        "art": "add",
+        "ort": "ereg_start",
+        "text": "Kleiner Titan",
+        "silhouette": "bestie"
+       },
+       {
+        "art": "spieler",
+        "ort": "block_b_cm",
+        "text": "Blocker"
+       }
+      ]
+     }
+    }
+   },
+   "alles": {
+    "satz": "Tank vor Greer, Gruppe hinter ihm, Blocker zwischen Titan und Greer.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "boss_b"
+     },
+     {
+      "art": "kegel",
+      "mechanik": "Sweep.H",
+      "ort": "boss_b",
+      "richtung": 200,
+      "breite": 120
+     },
+     {
+      "art": "kugel",
+      "mechanik": "Empowered",
+      "farbe": "lila",
+      "ort": {
+       "x": 14802,
+       "y": -9011
+      },
+      "nach": "boss_b",
+      "text": "Stärkungs-Kugel: blocken"
+     },
+     {
+      "art": "beschriftung",
+      "ort": {
+       "x": 14749,
+       "y": -8276
+      },
+      "text": "Fächer: nicht davor"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_b",
+      "text": "DPS und Heiler"
+     },
+     {
+      "art": "spieler",
+      "ort": "tank_b",
+      "text": "Tank"
+     },
+     {
+      "art": "add",
+      "ort": "reeg_start",
+      "text": "Kleiner Titan",
+      "silhouette": "bestie"
+     },
+     {
+      "art": "spieler",
+      "ort": "block_b",
+      "text": "Blocker"
+     }
+    ]
+   }
+  },
+  {
+   "id": "split_2",
+   "titel": "Zweiter Split: Gree und Reeg",
+   "hp": "bei 35 %",
+   "hp_bereich": [
+    35,
+    35
+   ],
+   "ei_phasen": [
+    "Split 2"
+   ],
+   "mechaniken": [
+    "titanen",
+    "Empowered.Ge",
+    "Empowered.R",
+    "Cage.H",
+    "EnfMiasma.H",
+    "SeedsDec.H"
+   ],
+   "was": "Gree und Reeg kommen in die Mitte, ihr tötet beide.",
+   "szenen": {
+    "dps": {
+     "satz": "Lauf mit deiner Hälfte zu deinem Titan und töte ihn. Besetz jeden Fäulnis-Kreis weiter zu zweit.",
+     "kurz": "Lauf zu deinem Titan, töte ihn.",
+     "objekte": [
+      {
+       "art": "add",
+       "ort": "titan_1",
+       "text": "Titan rechts",
+       "silhouette": "bestie"
+      },
+      {
+       "art": "add",
+       "ort": "titan_2",
+       "text": "Titan links",
+       "silhouette": "bestie"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_s2"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Hilf beim Titan deiner Hälfte. Steh vor dem Ende des Splits wieder dort, wo Greer zurückkommt.",
+     "kurz": "Hilf beim Titan, geh rechtzeitig zu Greer zurück."
+    },
+    "heiler": {
+     "satz": "Lauf mit deiner Hälfte und heile sie. Gib Stability, wenn ein Titan zuschlägt.",
+     "kurz": "Lauf mit deiner Hälfte, heil, gib Stability."
+    },
+    "blocker": {
+     "satz": "Hilf beim Titan und block die Stärkungs-Kugeln zum anderen Titan.",
+     "kurz": "Hilf beim Titan, block Stärkungs-Kugeln."
+    }
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "was": "Ereg schießt weiter Stärkungs-Kugeln, die ihr blockt.",
+     "szenen": {
+      "dps": {
+       "satz": "Lauf mit deiner Hälfte zu deinem Titan und töte ihn. Besetz jeden Fäulnis-Kreis weiter zu zweit.",
+       "kurz": "Lauf zu deinem Titan, töte ihn.",
+       "objekte": [
+        {
+         "art": "add",
+         "ort": "titan_1",
+         "text": "Titan rechts",
+         "silhouette": "bestie"
+        },
+        {
+         "art": "add",
+         "ort": "titan_2",
+         "text": "Titan links",
+         "silhouette": "bestie"
+        },
+        {
+         "art": "du",
+         "ort": "gruppe_s2_cm"
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "ende",
+   "titel": "Ende: letzte Breakbar bei 20 %",
+   "hp": "35 bis 0 %",
+   "hp_bereich": [
+    35,
+    0
+   ],
+   "ei_phasen": [
+    "Phase 3",
+    "35% - 20%",
+    "20% - 0%"
+   ],
+   "mechaniken": [
+    "greer",
+    "titanen",
+    "ErupRot.T",
+    "ErupRot.S",
+    "ErupRot.Dwn",
+    "RotErup",
+    "Empowered.Rfl",
+    "Empowered",
+    "Empowered.Gr",
+    "Empowered.E",
+    "BlobBlight.T",
+    "BlobBlight.H",
+    "Sweep.H",
+    "Rake.H",
+    "Stomp.H",
+    "WaveCor.H",
+    "RainSpore.H",
+    "ScatSpore.H",
+    "AuraCorr.H",
+    "BoonCorrupt",
+    "PlagueRot",
+    "RotWorld.H"
+   ],
+   "was": "Bei 20 % kommt die letzte Breakbar, dann vier Empowering Beasts.",
+   "szenen": {
+    "dps": {
+     "satz": "Steh hinter Greer, teil die Fäulnis-Kreise und brich bei 20 % die Breakbar. Danach mach so viel Schaden wie möglich.",
+     "kurz": "Brich bei 20 % die Breakbar, dann voller Schaden.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_c"
+      },
+      {
+       "art": "kegel",
+       "mechanik": "Sweep.H",
+       "ort": "boss_c",
+       "richtung": 200,
+       "breite": 120
+      },
+      {
+       "art": "beschriftung",
+       "ort": {
+        "x": 14749,
+        "y": -8276
+       },
+       "text": "Fächer: nicht davor"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_c",
+       "text": "Gruppe"
+      },
+      {
+       "art": "spieler",
+       "ort": "tank_c",
+       "text": "Tank"
+      },
+      {
+       "art": "kreis",
+       "ort": "du",
+       "mechanik": "ErupRot.T",
+       "text": "Fäulnis-Kreis: zu zweit",
+       "boden": "teilen",
+       "r": 60,
+       "r_ende": 240
+      },
+      {
+       "art": "kugel",
+       "mechanik": "BlobBlight.T",
+       "farbe": "gelb",
+       "ort": {
+        "x": 15250,
+        "y": -7550
+       },
+       "nach": "du_c",
+       "text": "Kugel aus dem Blob: weg"
+      },
+      {
+       "art": "du",
+       "ort": "du_c"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Halt Greer ruhig an seinem Platz und hilf bei 20 % mit CC.",
+     "kurz": "Halt Greer, hilf bei 20 % mit CC.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_c"
+      },
+      {
+       "art": "kegel",
+       "mechanik": "Sweep.H",
+       "ort": "boss_c",
+       "richtung": 200,
+       "breite": 120
+      },
+      {
+       "art": "beschriftung",
+       "ort": {
+        "x": 14749,
+        "y": -8276
+       },
+       "text": "Fächer: Stability"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_c",
+       "text": "Gruppe"
+      },
+      {
+       "art": "du",
+       "ort": "tank_c"
+      }
+     ]
+    },
+    "heiler": {
+     "satz": "Heile die Gruppe bis zum Schluss und entferne Zustände.",
+     "kurz": "Heil bis zum Schluss."
+    },
+    "blocker": {
+     "satz": "Block weiter die Stärkungs-Kugeln; sie dürfen Greer bis zum Ende nicht erreichen. Nach jeder Breakbar schießen auch die Empowering Beasts.",
+     "kurz": "Block die Stärkungs-Kugeln bis zum Ende.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_c"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_c",
+       "text": "Gruppe"
+      },
+      {
+       "art": "add",
+       "ort": "reeg_start",
+       "text": "Kleiner Titan",
+       "silhouette": "bestie"
+      },
+      {
+       "art": "kugel",
+       "mechanik": "Empowered",
+       "farbe": "lila",
+       "ort": {
+        "x": 14802,
+        "y": -9011
+       },
+       "nach": "boss_c",
+       "text": "Stärkungs-Kugel: blocken"
+      },
+      {
+       "art": "du",
+       "ort": "block_c"
+      }
+     ]
+    }
+   },
+   "modi": {
+    "cm": {
+     "erbt": "normal",
+     "was": "Bei 10 % erscheinen drei Protos.",
+     "szenen": {
+      "dps": {
+       "satz": "Steh hinter Greer, besetz die Fäulnis-Kreise (Greers mit drei) und brich bei 20 % die Breakbar. Danach mach so viel Schaden wie möglich.",
+       "kurz": "Füll Kreise voll, brich bei 20 % die Breakbar.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_c_cm"
+        },
+        {
+         "art": "kegel",
+         "mechanik": "Sweep.H",
+         "ort": "boss_c_cm",
+         "richtung": 128,
+         "breite": 120
+        },
+        {
+         "art": "beschriftung",
+         "ort": {
+          "x": 14905,
+          "y": -5174
+         },
+         "text": "Fächer: nicht davor"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_c_cm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "spieler",
+         "ort": "tank_c_cm",
+         "text": "Tank"
+        },
+        {
+         "art": "kreis",
+         "ort": "du",
+         "mechanik": "ErupRot.T",
+         "text": "Fäulnis-Kreis: zu zweit",
+         "boden": "teilen",
+         "r": 60,
+         "r_ende": 240
+        },
+        {
+         "art": "kugel",
+         "mechanik": "BlobBlight.T",
+         "farbe": "gelb",
+         "ort": {
+          "x": 15250,
+          "y": -7550
+         },
+         "nach": "du_c_cm",
+         "text": "Kugel aus dem Blob: weg"
+        },
+        {
+         "art": "du",
+         "ort": "du_c_cm"
+        }
+       ]
+      },
+      "tank": {
+       "satz": "Halt Greer ruhig an seinem Platz und hilf bei 20 % mit CC.",
+       "kurz": "Halt Greer, hilf bei 20 % mit CC.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_c_cm"
+        },
+        {
+         "art": "kegel",
+         "mechanik": "Sweep.H",
+         "ort": "boss_c_cm",
+         "richtung": 128,
+         "breite": 120
+        },
+        {
+         "art": "beschriftung",
+         "ort": {
+          "x": 14905,
+          "y": -5174
+         },
+         "text": "Fächer: Stability"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_c_cm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "du",
+         "ort": "tank_c_cm"
+        }
+       ]
+      },
+      "blocker": {
+       "satz": "Block weiter die Stärkungs-Kugeln; sie dürfen Greer bis zum Ende nicht erreichen. Nach jeder Breakbar schießen auch die Empowering Beasts.",
+       "kurz": "Block die Stärkungs-Kugeln bis zum Ende.",
+       "objekte": [
+        {
+         "art": "boss",
+         "ort": "boss_c_cm"
+        },
+        {
+         "art": "gruppe",
+         "ort": "gruppe_c_cm",
+         "text": "Gruppe"
+        },
+        {
+         "art": "add",
+         "ort": "ereg_start",
+         "text": "Kleiner Titan",
+         "silhouette": "bestie"
+        },
+        {
+         "art": "kugel",
+         "mechanik": "Empowered",
+         "farbe": "lila",
+         "ort": {
+          "x": 15985,
+          "y": -6653
+         },
+         "nach": "boss_c_cm",
+         "text": "Stärkungs-Kugel: blocken"
+        },
+        {
+         "art": "du",
+         "ort": "block_c_cm"
+        }
+       ]
+      }
+     },
+     "alles": {
+      "satz": "Tank vor Greer, Gruppe hinter ihm, Blocker zwischen Titan und Greer.",
+      "objekte": [
+       {
+        "art": "boss",
+        "ort": "boss_c_cm"
+       },
+       {
+        "art": "kegel",
+        "mechanik": "Sweep.H",
+        "ort": "boss_c_cm",
+        "richtung": 128,
+        "breite": 120
+       },
+       {
+        "art": "kugel",
+        "mechanik": "Empowered",
+        "farbe": "lila",
+        "ort": {
+         "x": 15985,
+         "y": -6653
+        },
+        "nach": "boss_c_cm",
+        "text": "Stärkungs-Kugel: blocken"
+       },
+       {
+        "art": "beschriftung",
+        "ort": {
+         "x": 14905,
+         "y": -5174
+        },
+        "text": "Fächer: nicht davor"
+       },
+       {
+        "art": "gruppe",
+        "ort": "gruppe_c_cm",
+        "text": "DPS und Heiler"
+       },
+       {
+        "art": "spieler",
+        "ort": "tank_c_cm",
+        "text": "Tank"
+       },
+       {
+        "art": "add",
+        "ort": "ereg_start",
+        "text": "Kleiner Titan",
+        "silhouette": "bestie"
+       },
+       {
+        "art": "spieler",
+        "ort": "block_c_cm",
+        "text": "Blocker"
+       }
+      ]
+     }
+    }
+   },
+   "alles": {
+    "satz": "Tank vor Greer, Gruppe hinter ihm, Blocker zwischen Titan und Greer.",
+    "objekte": [
+     {
+      "art": "boss",
+      "ort": "boss_c"
+     },
+     {
+      "art": "kegel",
+      "mechanik": "Sweep.H",
+      "ort": "boss_c",
+      "richtung": 200,
+      "breite": 120
+     },
+     {
+      "art": "kugel",
+      "mechanik": "Empowered",
+      "farbe": "lila",
+      "ort": {
+       "x": 14802,
+       "y": -9011
+      },
+      "nach": "boss_c",
+      "text": "Stärkungs-Kugel: blocken"
+     },
+     {
+      "art": "beschriftung",
+      "ort": {
+       "x": 14749,
+       "y": -8276
+      },
+      "text": "Fächer: nicht davor"
+     },
+     {
+      "art": "gruppe",
+      "ort": "gruppe_c",
+      "text": "DPS und Heiler"
+     },
+     {
+      "art": "spieler",
+      "ort": "tank_c",
+      "text": "Tank"
+     },
+     {
+      "art": "add",
+      "ort": "reeg_start",
+      "text": "Kleiner Titan",
+      "silhouette": "bestie"
+     },
+     {
+      "art": "spieler",
+      "ort": "block_c",
+      "text": "Blocker"
+     }
+    ]
+   }
+  },
+  {
+   "id": "proto",
+   "titel": "Unter 10 %: Protos (nur CM)",
+   "hp": "10 bis 0 %",
+   "hp_bereich": [
+    10,
+    0
+   ],
+   "nur_in": [
+    "cm"
+   ],
+   "ei_phasen": [
+    "Proto Greer 1",
+    "Below 10% 1",
+    "20% - 10%"
+   ],
+   "mechaniken": [
+    "protolings",
+    "RippRot.H",
+    "InfRot.T",
+    "NoxBlight.H",
+    "Enrage",
+    "BlobBlight.T"
+   ],
+   "was": "Bei 10 % erscheinen drei Protos, ein Tank hält sie zusammen.",
+   "szenen": {
+    "dps": {
+     "satz": "Lauf mit der Gruppe zu den Protos und töte sie. Springt Greer, geh gemeinsam aus dem Kreis.",
+     "kurz": "Töte die Protos, geh beim Sprung raus.",
+     "objekte": [
+      {
+       "art": "boss",
+       "ort": "boss_proto"
+      },
+      {
+       "art": "add",
+       "ort": "proto_1",
+       "text": "Proto 1",
+       "silhouette": "klein"
+      },
+      {
+       "art": "add",
+       "ort": "proto_2",
+       "text": "Proto 2",
+       "silhouette": "klein"
+      },
+      {
+       "art": "add",
+       "ort": "proto_3",
+       "text": "Proto 3",
+       "silhouette": "klein"
+      },
+      {
+       "art": "gruppe",
+       "ort": "gruppe_proto",
+       "text": "Gruppe"
+      },
+      {
+       "art": "du",
+       "ort": "gruppe_proto"
+      }
+     ]
+    },
+    "tank": {
+     "satz": "Zieh die Protos zusammen, damit die Gruppe sie gleichzeitig trifft. Greer nimmt erst Schaden, wenn alle drei tot sind.",
+     "kurz": "Zieh die Protos zusammen."
+    },
+    "heiler": {
+     "satz": "Heile die Gruppe und gib Stability, wenn Greer springt.",
+     "kurz": "Heil, gib Stability beim Sprung."
+    },
+    "blocker": {
+     "satz": "Hilf mit Schaden bei den Protos. Block weiter Stärkungs-Kugeln zu Greer.",
+     "kurz": "Mach Schaden, block Stärkungs-Kugeln."
+    }
+   }
+  }
+ ],
+ "mechaniken": [
+  {
+   "id": "greer",
+   "form": "boss",
+   "text": {
+    "name": "Greer",
+    "was": "Ein riesiger Titan aus Holz und Wurzeln. Er bleibt meist an seinem Platz, der Tank hält ihn dort."
+   },
+   "art": "wissen",
+   "info": "Greer bleibt meist an seinem Platz.",
+   "tun": "Halt ihn dort, dreh ihn von der Gruppe weg."
+  },
+  {
+   "id": "titanen",
+   "form": "add",
+   "text": {
+    "name": "Kleine Titanen (Gree, Reeg)",
+    "was": "Sie schießen Stärkungs-Kugeln zu Greer. Im ersten Split fliehen sie bei halbem Leben. Im zweiten tötet ihr sie.",
+    "ausweichen": "Kugeln blocken; im zweiten Split beide Titanen töten."
+   },
+   "art": "wissen",
+   "info": "Gree und Reeg schießen Stärkungs-Kugeln zu Greer.",
+   "tun": "Block die Kugeln, töte beide im zweiten Split."
+  },
+  {
+   "id": "protolings",
+   "form": "add",
+   "text": {
+    "name": "Protos (Proto-Greerlings)",
+    "was": "Drei kleine Abbilder Greers ab 10 %. Erst wenn alle drei tot sind, nimmt Greer 30 Sekunden lang Schaden.",
+    "ausweichen": "Zusammenziehen und gemeinsam töten."
+   },
+   "art": "aufgabe",
+   "info": "Nur im CM erscheinen bei 10 % drei Abbilder von Greer.",
+   "tun": "Zieh sie zusammen und töte sie gemeinsam.",
+   "nur_cm": true
+  },
+  {
+   "ei_name": "ErupRot.T",
+   "form": "kreis",
+   "r": 240,
+   "farbe": "gruen",
+   "quelle": "Q4",
+   "anzahl": {
+    "min": 2
+   },
+   "folge": "Stehen zu wenige darin, scheitert der Kreis und explodiert. Gescheiterte Dreierkreise stärken Greer. Wer in zwei Kreisen zugleich steht, geht sofort down.",
+   "zuweisung": "frei",
+   "art": "teilen",
+   "info": "Ein Fäulnis-Kreis wächst an einem Spieler.",
+   "tun": "Stellt euch zu zweit hinein, nie in zwei Kreise.",
+   "verhalten": {
+    "art": "waechst",
+    "beleg": "Der Fäulnis-Kreis wächst am markierten Spieler bis 240.",
+    "quelle": "Q4"
+   },
+   "zeit": {
+    "erstes": 11334,
+    "lebt": 8000,
+    "quelle": "L3",
+    "beleg": "Greer setzt die Kreise 2,0 s nach seinem Cast, sie leben 8 s (Titanen 10 s); erstes Grün im Median nach 11,3 s (19 Logs). Elite Insights zeichnet den Kreis über die ganze Zeit füllend.",
+    "laedt": 8000
+   },
+   "material": "magie"
+  },
+  {
+   "ei_name": "ErupRot.S",
+   "form": "kreis",
+   "art": "teilen",
+   "info": "Du hast einen Fäulnis-Kreis mit anderen geteilt.",
+   "tun": "Bleib nur in einem Kreis."
+  },
+  {
+   "ei_name": "ErupRot.Dwn",
+   "form": "kreis",
+   "art": "raus",
+   "info": "In zwei Fäulnis-Kreisen zugleich gehst du down.",
+   "tun": "Steh immer nur in einem Kreis."
+  },
+  {
+   "ei_name": "RotErup",
+   "form": "kreis",
+   "r": 200,
+   "farbe": "rot",
+   "quelle": "Q4",
+   "art": "teilen",
+   "info": "Ein Fäulnis-Kreis mit zu wenigen Spielern explodiert.",
+   "tun": "Füll jeden Kreis mit mindestens zwei Spielern."
+  },
+  {
+   "ei_name": "Empowered.Rfl",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Deine Reflexion hat eine Stärkungs-Kugel abgewehrt.",
+   "tun": "Wirf weiter jede Kugel zurück."
+  },
+  {
+   "ei_name": "Empowered",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Ein Gegner bekommt durch eine Kugel Stärke.",
+   "tun": "Block jede Stärkungs-Kugel.",
+   "verhalten": {
+    "art": "bewegt",
+    "beleg": "Die Stärkungs-Kugeln fliegen von den kleinen Titanen zu Greer. Die Titanen selbst bleiben am Rand.",
+    "quelle": "Q1"
+   },
+   "zeit": {
+    "erstes": 7720,
+    "takt": 14500,
+    "quelle": "L3",
+    "beleg": "Gree, Reeg und Ereg wirken ab 6,0 s alle 14,5 s Empowering Blast; die Kugel startet 1,72 s nach Cast-Beginn und fliegt 300 Einheiten je Sekunde (19 Logs)."
+   }
+  },
+  {
+   "ei_name": "Empowered.Gr",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Greer bekommt durch eine Kugel Stärke.",
+   "tun": "Block jede Stärkungs-Kugel vor Greer."
+  },
+  {
+   "ei_name": "Empowered.E",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Ereg bekommt durch eine Kugel Stärke.",
+   "tun": "Block die Kugeln von Ereg."
+  },
+  {
+   "ei_name": "Empowered.Ge",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Gree bekommt durch eine Kugel Stärke.",
+   "tun": "Block die Kugeln von Gree."
+  },
+  {
+   "ei_name": "Empowered.R",
+   "form": "symbol",
+   "art": "aufgabe",
+   "info": "Reeg bekommt durch eine Kugel Stärke.",
+   "tun": "Block die Kugeln von Reeg."
+  },
+  {
+   "ei_name": "BlobBlight.T",
+   "form": "kugel",
+   "art": "ausweichen",
+   "info": "Eine Kugel aus dem Blob verfolgt dich langsam.",
+   "tun": "Lauf mit ihr weg von der Gruppe.",
+   "verhalten": {
+    "art": "bewegt",
+    "quelle": "L3",
+    "beleg": "Replay 9kpr: drei Kugeln starten am liegenden Blob und fliegen mit 0,3 E/ms zielsuchend auf je einen Spieler (EI-Zeichen mit Ziel und Tempo)."
+   },
+   "zeit": {
+    "quelle": "L3",
+    "beleg": "Nach 2,3 s liegt der Blob 5 s am Boden und schickt im Abstand von 1,5 s drei Kugeln auf drei Spieler, Tempo 300 Einheiten je Sekunde (Log 9kpr, EI)."
+   }
+  },
+  {
+   "ei_name": "BlobBlight.H",
+   "form": "kreis",
+   "r": 300,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Wo der Blob einschlägt, warnt ein oranger Kreis.",
+   "tun": "Geh aus dem Kreis, bevor der Blob landet.",
+   "zeit": {
+    "erstes": 0,
+    "takt": 178900,
+    "lebt": 1266,
+    "laedt": 1266,
+    "quelle": "L3",
+    "beleg": "Greer wirft den Blob ab 0 s etwa alle 179 s; der orange Kreis wächst 1,27 s bis zum Aufprall (Log 9kpr, zwei Würfe)."
+   }
+  },
+  {
+   "id": "mini_kugeln",
+   "form": "geschosse",
+   "stueck": 2,
+   "r_ende": 2000,
+   "dreht": 150,
+   "farbe": "gruen",
+   "quelle": "L3",
+   "text": {
+    "name": "Kleine Kugel",
+    "was": "Die fliegende Kugel wirft im Flug ständig kleine Kugeln nach außen."
+   },
+   "art": "ausweichen",
+   "info": "Die fliegende Kugel wirft ständig kleine Kugeln nach außen.",
+   "tun": "Lauf die Kugel von der Gruppe weg.",
+   "verhalten": {
+    "art": "bewegt",
+    "quelle": "L3",
+    "beleg": "Alle 0,32 s fliegen zwei kleine Kugeln gerade nach außen. Jeder Wurf liegt 48 Grad weiter."
+   },
+   "zeit": {
+    "lebt": 4000,
+    "quelle": "L3",
+    "beleg": "Replay 9kpr: Jede kleine Kugel fliegt 4 s weit bis 2000."
+   }
+  },
+  {
+   "ei_name": "Sweep.H",
+   "form": "kegel",
+   "r": 790,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Greer schwingt vor sich einen breiten Fächer.",
+   "tun": "Steh nicht davor oder nutz Stability.",
+   "verhalten": {
+    "art": "fest",
+    "beleg": "Greer schwingt den Fächer vor sich und bleibt dabei stehen.",
+    "quelle": "Q4"
+   },
+   "breite": 120,
+   "zeit": {
+    "lebt": 3000,
+    "quelle": "L3",
+    "beleg": "Fächer 0,4 s nach Cast-Beginn, 3,0 s sichtbar (157 Fächer, 19 Logs); in Phase 3 wächst er auf r 990."
+   }
+  },
+  {
+   "ei_name": "Rake.H",
+   "form": "kegel",
+   "r": 750,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Greer schlägt nach dem Fächer noch einmal zu.",
+   "tun": "Hab Stability oder weich aus.",
+   "breite": 120,
+   "zeit": {
+    "lebt": 4000,
+    "quelle": "L3",
+    "beleg": "Zweiter Fächer 4,16 s nach dem ersten Cast, 0,4 s nach Cast-Beginn sichtbar, 4,0 s lang (146 Fächer, 19 Logs)."
+   }
+  },
+  {
+   "ei_name": "Stomp.H",
+   "form": "kreis",
+   "r": 800,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Greer stampft zweimal, jeder Kreis gibt Schaden und Gift.",
+   "tun": "Geh aus dem Kreis.",
+   "zeit": {
+    "lebt": 1800,
+    "quelle": "L3",
+    "beleg": "Stampfer 4,8 s nach dem zweiten Fächer: erster Kreis 1,8 s, zweiter 1,9 s später für 1,1 s; in Phase 3 r 1000 (19 Logs)."
+   }
+  },
+  {
+   "ei_name": "WaveCor.H",
+   "form": "ring",
+   "r": 1500,
+   "farbe": "lila",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Eine Welle läuft von Greer nach außen.",
+   "tun": "Spring über die Welle.",
+   "zeit": {
+    "lebt": 3000,
+    "waechst": 3000,
+    "quelle": "L3",
+    "beleg": "Die Welle startet 5,0 s nach dem Stampf-Cast am Stampfer und wächst in 3,0 s auf r 1500 (142 Wellen, 19 Logs)."
+   }
+  },
+  {
+   "ei_name": "RainSpore.H",
+   "form": "kreis",
+   "r": 200,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Reeg lässt Sporen in vielen orangen Kreisen herabregnen.",
+   "tun": "Geh aus den Kreisen zur Seite.",
+   "zeit": {
+    "lebt": 3000,
+    "quelle": "L3",
+    "beleg": "Reeg wirft im Split 45 bis 63 Kreise in gut 3 s; jeder lebt im Median 3,0 s (3525 Kreise, 19 Logs)."
+   }
+  },
+  {
+   "ei_name": "ScatSpore.H",
+   "form": "kreis",
+   "art": "ausweichen",
+   "info": "Sporen landen in kleinen orangen Kreisen genau unter den Spielern.",
+   "tun": "Geh aus dem kleinen Kreis, bevor er nach einer Sekunde trifft.",
+   "r": 100,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "zeit": {
+    "erstes": 3800,
+    "lebt": 1000,
+    "quelle": "L3",
+    "beleg": "Fünf Salven zu je drei Kreisen, ab 1,56 s nach Cast-Beginn alle 0,52 s; jeder Kreis lebt etwa 1 s (6712 Kreise, 19 Logs)."
+   }
+  },
+  {
+   "ei_name": "AuraCorr.H",
+   "form": "zone",
+   "art": "raus",
+   "info": "In Greers Hitbox schadet dir seine Aura.",
+   "tun": "Steh nicht in seiner Hitbox."
+  },
+  {
+   "ei_name": "BoonCorrupt",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Greer macht aus deinen Boons Zustände.",
+   "tun": "Entfern die Zustände schnell."
+  },
+  {
+   "ei_name": "PlagueRot",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Du hast den Zustand Plague Rot bekommen.",
+   "tun": "Entfern den Zustand sofort."
+  },
+  {
+   "ei_name": "RotWorld.H",
+   "form": "kreis",
+   "r": 240,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Flächen von Rot the World liegen am Boden.",
+   "tun": "Weich den Flächen aus.",
+   "zeit": {
+    "quelle": "L3",
+    "beleg": "Während der Breakbar fallen 130 bis 220 Kreise r 240; in der Arena lebt jeder 2,7 bis 7,9 s (p10 bis p90, 4584 Kreise, 19 Logs)."
+   }
+  },
+  {
+   "ei_name": "Cage.H",
+   "form": "strahl",
+   "art": "ausweichen",
+   "info": "Eine Wurzelwand läuft zu jedem Käfig-Kreis und schließt ihn 23 s ein.",
+   "tun": "Geh aus dem Käfig-Kreis, bevor die Wurzelwand ankommt.",
+   "zeit": {
+    "lebt": 23000,
+    "quelle": "L3",
+    "beleg": "Kreise r 360 wachsen 5 s am Ende von Pfeilen 1400 vor Greer, danach steht der Käfig 23 s (530 Käfige, 19 Logs)."
+   },
+   "breite": 100,
+   "quelle": "Q4"
+  },
+  {
+   "ei_name": "EnfMiasma.H",
+   "form": "kegel",
+   "r": 2000,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Greer speit drei Gaskegel, danach bleiben Gaswolken liegen.",
+   "tun": "Steh in einer Lücke zwischen den Kegeln.",
+   "breite": 60,
+   "zeit": {
+    "quelle": "L3",
+    "beleg": "Kegel 60 Grad, 6,0 s ab Cast-Beginn; danach landen etwa 43 Gaswolken r 150, nach 6,6 s, und bleiben 13 s (19 Logs)."
+   }
+  },
+  {
+   "ei_name": "SeedsDec.H",
+   "form": "kreis",
+   "art": "ausweichen",
+   "info": "Rüstungsteile fallen in Kreisen auf den Boden.",
+   "tun": "Lauf aus den Kreisen."
+  },
+  {
+   "ei_name": "RippRot.H",
+   "form": "ring",
+   "r": 800,
+   "farbe": "orange",
+   "quelle": "Q4",
+   "art": "ausweichen",
+   "info": "Steht niemand vor Greer, springt er auf einen Spieler.",
+   "tun": "Lass immer den Tank vor Greer stehen.",
+   "material": "holz",
+   "zeit": {
+    "waechst": 800,
+    "lebt": 2800,
+    "quelle": "L3",
+    "beleg": "Rankenwellen laufen in 0,8 s von 150 auf etwa 620 und leben 2 s (Replay uxMW)."
+   }
+  },
+  {
+   "ei_name": "InfRot.T",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Infectious Rot markiert dich.",
+   "tun": "Halt Abstand zur Gruppe."
+  },
+  {
+   "ei_name": "NoxBlight.H",
+   "form": "zone",
+   "art": "ausweichen",
+   "info": "Giftflächen bleiben nach verfehlten Kreisen liegen.",
+   "tun": "Steh nicht in der Giftfläche.",
+   "r": 360,
+   "farbe": "lila",
+   "quelle": "Q4",
+   "zeit": {
+    "lebt": 8000,
+    "quelle": "Q4",
+    "beleg": "Elite Insights zeichnet die Giftfläche nach einem gescheiterten Grün 8 s lang (GreerTheBlightbringer.cs)."
+   },
+   "material": "gift"
+  },
+  {
+   "ei_name": "Enrage",
+   "form": "symbol",
+   "art": "wissen",
+   "info": "Laut Patchnotes vom April 2026 gibt es kein Zeitlimit mehr.",
+   "tun": "Spiel zügig, aber ohne Zeitdruck."
+  }
+ ],
+ "geplant_gespielt": {
+  "geplant": "Alle Stärkungs-Kugeln blocken, in den Splits die kleinen Titanen töten. Ein Tank hält Greer an seinem Platz.",
+  "quelle": "Q2",
+  "punkte": [
+   {
+    "thema": "Tank",
+    "heute": "Die häufigste Spielweise im CM kommt bis 10 % ganz ohne Tank aus: zwei Heiler, ein Blocker, sechs DPS.",
+    "quelle": "Q2",
+    "sicherheit": "sicher"
+   },
+   {
+    "thema": "Zeitlimit",
+    "heute": "Laut Patchnotes vom April 2026 ist das Zeitlimit abgeschafft.",
+    "quelle": "Q5",
+    "sicherheit": "wahrscheinlich"
+   },
+   {
+    "thema": "Tempo",
+    "heute": "Im Normalmodus dauert der Kampf im Mittel 7:20 (Bestzeit 4:22), im CM 8:56 (Bestzeit 7:37).",
+    "quelle": "Q9",
+    "sicherheit": "wahrscheinlich"
+   }
+  ]
+ },
+ "cheese": [
+  {
+   "titel": "Chrono blockt beide Kugel-Schübe",
+   "text": "Ein Chronomancer blockt mit Continuum Split beide Kugel-Schübe allein.",
+   "wer": "Gruppen mit einem geübten Chronomancer",
+   "risiko": "Verpasst er den Zeitpunkt, erreichen alle Stärkungs-Kugeln Greer.",
+   "voraussetzungen": [
+    "Ein Chronomancer mit passender Ausrüstung",
+    "Ansage, wann die Stärkungs-Kugeln kommen"
+   ],
+   "ausloeser": "Die kleinen Titanen beginnen, Kugeln zu Greer zu schießen.",
+   "abbruch": "Der Chronomancer hat seine Fähigkeiten nicht bereit.",
+   "rueckfall": "Der Blocker und die Gruppe blocken die Stärkungs-Kugeln wie im Standard.",
+   "quelle": "Q2",
+   "modus": "cm"
+  },
+  {
+   "titel": "Zwei Troubadours gegen drei Fäulnis-Kreise zugleich",
+   "text": "Zwei Troubadours nutzen Tale of the August Queen. Die Gruppe teilt die Fäulnis-Kreise nicht.",
+   "wer": "Stammgruppen mit zwei Troubadours",
+   "risiko": "Fehlt die Fähigkeit, gehen Spieler in mehreren Kreisen down.",
+   "voraussetzungen": [
+    "Zwei Troubadours",
+    "Feste Reihenfolge der Fähigkeit"
+   ],
+   "ausloeser": "Drei Fäulnis-Kreise erscheinen gleichzeitig.",
+   "abbruch": "Keiner der Troubadours hat die Fähigkeit bereit.",
+   "rueckfall": "Verteilt euch wie im Standard: je Kreis zwei Spieler, nie in zwei Kreisen.",
+   "quelle": "Q2",
+   "modus": "cm"
+  }
+ ],
+ "videos": [
+  {
+   "titel": "Get To The Point: Greer Raid Guide - Guild Wars 2",
+   "kanal": "MuklukYoutube",
+   "datum": "2024-11-27",
+   "url": "https://www.youtube.com/watch?v=A6FJfTURwsw",
+   "art": "erklaerung",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  },
+  {
+   "titel": "GW2 | Greer NM | Heal Alacrity Luminary PoV",
+   "kanal": "Simetra",
+   "datum": "2026-03-01",
+   "url": "https://www.youtube.com/watch?v=O6dyTWBjZWc",
+   "art": "pov",
+   "modus": "normal",
+   "zeitmarke_s": 0
+  },
+  {
+   "titel": "[GW2] Greer CM | Harbinger POV | July 2026 Patch",
+   "kanal": "Luthi",
+   "datum": "2026-11-19",
+   "url": "https://www.youtube.com/watch?v=5SnjN_fXIIU",
+   "art": "pov",
+   "modus": "cm",
+   "zeitmarke_s": 0
+  }
+ ],
+ "unklar": [
+  {
+   "id": "titan-reihenfolge",
+   "thema": "Welcher Titan zuerst",
+   "text": "Metabattle: Reeg zuerst. Silverhalf: Power-Gruppen töten Gree zuerst, Condi-Gruppen Reeg.",
+   "quellen": [
+    "Q2",
+    "Q1"
+   ],
+   "bezug": [
+    "schritt:split_1",
+    "schritt:split_2"
+   ]
+  },
+  {
+   "id": "split-plaetze",
+   "thema": "Plätze der Titanen im Split",
+   "text": "Zwei Plätze in der Mitte und rechts oben sind belegt. Welcher Titan wohin geht, ist unbekannt.",
+   "quellen": [
+    "Q7"
+   ],
+   "bezug": [
+    "schritt:split_1",
+    "schritt:split_2"
+   ]
+  },
+  {
+   "id": "enrage-normal",
+   "thema": "Zeitlimit im Normalmodus",
+   "text": "Das Wiki nennt 10 Minuten seit März 2025. Die Patchnotes vom 14.04.2026 sollen das Zeitlimit entfernt haben. GuildJen und Silverhalf nennen weiter 10 Minuten.",
+   "quellen": [
+    "Q5",
+    "Q2",
+    "Q1"
+   ],
+   "bezug": [
+    "kopf",
+    "mechanik:Enrage"
+   ]
+  },
+  {
+   "id": "enrage-cm",
+   "thema": "Leben und Zeitlimit im Challenge Mode",
+   "text": "Für den CM gibt es kein eigenes Zeitlimit.",
+   "quellen": [
+    "Q5"
+   ],
+   "bezug": [
+    "modus:cm"
+   ]
+  },
+  {
+   "id": "gruen-hoechstzahl",
+   "thema": "Mehr als zwei im Fäulnis-Kreis",
+   "text": "Belegt ist nur: mindestens zwei Spieler, keiner in zwei Kreisen. Ob ein dritter Spieler schadet, steht in keiner Quelle.",
+   "quellen": [
+    "Q3",
+    "Q1"
+   ],
+   "bezug": [
+    "mechanik:ErupRot.T"
+   ]
+  },
+  {
+   "id": "g_a589-ringe",
+   "thema": "Ringe und Wellen",
+   "text": "Ob Ringe und Wellen laufen oder stehen, ist offen. GuildJen beschreibt einen Zweigring mit kleinen Lücken.",
+   "quellen": [
+    "Q1",
+    "Q4"
+   ],
+   "bezug": [
+    "mechanik:RippRot.H",
+    "mechanik:Cage.H"
+   ]
+  },
+  {
+   "id": "g_a591-proto-modus",
+   "thema": "Proto-Greerlings im Normalmodus",
+   "text": "Silverhalf nennt sie auch im Normalmodus. Elite Insights und unser Normal-Log kennen sie nur im CM.",
+   "quellen": [
+    "Q2",
+    "Q4",
+    "Q7"
+   ],
+   "bezug": [
+    "mechanik:protolings"
+   ]
+  }
+ ],
+ "geklaert": [
+  {
+   "id": "phasen-grenzen",
+   "text": "Die Splits liegen bei 65 und 35 %, so in Elite Insights und in beiden Top-Logs; 66 und 33 % sind gerundet.",
+   "quellen": [
+    "Q4",
+    "Q7"
+   ]
+  },
+  {
+   "id": "ereg-nur-cm",
+   "text": "Ereg und die Proto-Greerlings gibt es nur im CM; im Normal-Log fehlen sie als Ziele.",
+   "quellen": [
+    "Q7",
+    "Q8"
+   ]
+  },
+  {
+   "id": "rotworld-farbe",
+   "text": "Die Flächen von Rot the World sind hellorange und liegen nur in den Breakbar-Fenstern am Boden.",
+   "quellen": [
+    "Q4"
+   ]
+  }
+ ],
+ "mechanik_liste": [
+  {
+   "id": "gruen",
+   "name": "Fäulnis-Kreise teilen",
+   "karten": [
+    "ErupRot.T",
+    "ErupRot.S",
+    "ErupRot.Dwn",
+    "RotErup",
+    "NoxBlight.H"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "tank": null,
+     "heiler": null,
+     "blocker": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 18000,
+    "zeitachse": {
+     "start": 9358
+    },
+    "akteure": [
+     {
+      "id": "greer",
+      "art": "boss",
+      "text": "Greer",
+      "groesse": "riesig",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "greer_start"
+       },
+       {
+        "t": 9960,
+        "ort": "gr_greer_ende"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L3"
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "text": "Gruppe",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gr_gruppe"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L3"
+     },
+     {
+      "id": "ziel1",
+      "art": "spieler",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gr_kreis1_start"
+       },
+       {
+        "t": 7960,
+        "ort": "gr_kreis1_ende"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L3"
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gr_kreis2_start"
+       },
+       {
+        "t": 3960,
+        "ort": "gr_kreis2_start"
+       },
+       {
+        "t": 4960,
+        "ort": "gr_kreis2_a"
+       },
+       {
+        "t": 5960,
+        "ort": "gr_kreis2_b"
+       },
+       {
+        "t": 6960,
+        "ort": "gr_kreis2_c"
+       },
+       {
+        "t": 7960,
+        "ort": "gr_kreis2_ende"
+       },
+       {
+        "t": 11000,
+        "ort": "gr_kreis2_ende"
+       },
+       {
+        "t": 13500,
+        "ort": "gr_gruppe"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L3",
+      "anzeige": [
+       {
+        "art": "stapel",
+        "von": 7960,
+        "bis": 9960,
+        "wert": 3,
+        "legende": "Spieler im Kreis",
+        "nur_in": [
+         "richtig"
+        ],
+        "beleg": {
+         "quelle": "L3",
+         "satz": "Log 3KfG: Im zweiten Kreis standen am Ende drei Spieler."
+        }
+       },
+       {
+        "art": "stapel",
+        "von": 7960,
+        "bis": 9960,
+        "wert": 1,
+        "legende": "Spieler im Kreis",
+        "nur_in": [
+         "falsch"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "mit1",
+      "art": "spieler",
+      "nur_in": [
+       "richtig"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gr_mit1_start"
+       },
+       {
+        "t": 4960,
+        "ort": "gr_mit1_start"
+       },
+       {
+        "t": 7960,
+        "ort": "gr_mit1_ende"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L3"
+     },
+     {
+      "id": "mit2",
+      "art": "spieler",
+      "nur_in": [
+       "richtig"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gr_mit2_start"
+       },
+       {
+        "t": 4960,
+        "ort": "gr_mit2_start"
+       },
+       {
+        "t": 7960,
+        "ort": "gr_mit2_ende"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L3"
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "gruen_du",
+      "art": "kreis",
+      "mechanik": "ErupRot.T",
+      "an": "du",
+      "von": 1960,
+      "boden": "teilen",
+      "legende": "Fäulnis-Kreis"
+     },
+     {
+      "id": "gruen_ziel1",
+      "art": "kreis",
+      "mechanik": "ErupRot.T",
+      "an": "ziel1",
+      "von": 1960,
+      "boden": "teilen",
+      "legende": "Fäulnis-Kreis"
+     },
+     {
+      "id": "gift",
+      "art": "kreis",
+      "mechanik": "NoxBlight.H",
+      "ort": "gr_kreis2_ende",
+      "von": 9960,
+      "boden": "gift",
+      "legende": "Giftfläche",
+      "nur_in": [
+       "falsch"
+      ]
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "mechanik": "RotErup",
+      "an": "du",
+      "von": 9960,
+      "beispiel": true,
+      "nur_in": [
+       "falsch"
+      ]
+     }
+    ],
+    "schritte": [
+     {
+      "id": "kommt",
+      "t": 0,
+      "ansage": "Fäulnis-Kreise kommen",
+      "text": "Achte darauf, ob gleich ein grüner Fäulnis-Kreis unter dir erscheint.",
+      "befehl": "Achte auf einen Kreis unter dir."
+     },
+     {
+      "id": "kreis",
+      "t": 1960,
+      "bild": 4900,
+      "ansage": "Fäulnis-Kreis auf dir",
+      "text": "Geh mit deinem Fäulnis-Kreis aus dem anderen heraus.",
+      "befehl": "Geh aus dem anderen Kreis."
+     },
+     {
+      "id": "teilen",
+      "t": 4960,
+      "ansage": "Zwei kommen mit",
+      "text": "Warte, bis genug Spieler mit in deinem Kreis stehen.",
+      "nur_in": [
+       "richtig"
+      ],
+      "befehl": "Warte auf zwei Mitspieler.",
+      "bild": 7960
+     },
+     {
+      "id": "geteilt",
+      "t": 9960,
+      "ansage": "Schaden geteilt",
+      "text": "Geh danach zurück zur Gruppe.",
+      "nur_in": [
+       "richtig"
+      ],
+      "befehl": "Lauf zurück zur Gruppe."
+     },
+     {
+      "id": "allein",
+      "t": 4960,
+      "ansage": "Keiner kommt mit",
+      "text": "Merk dir: Allein bist du zu wenig für den Kreis.",
+      "nur_in": [
+       "falsch"
+      ],
+      "befehl": "Hol zwei Spieler in deinen Kreis.",
+      "bild": 7960
+     },
+     {
+      "id": "platzt",
+      "t": 9960,
+      "ansage": "Kreis platzt",
+      "text": "Lauf aus der Giftfläche, sie bleibt acht Sekunden liegen.",
+      "nur_in": [
+       "falsch"
+      ],
+      "befehl": "Geh aus der Giftfläche."
+     }
+    ],
+    "varianten": [
+     {
+      "id": "richtig",
+      "art": "richtig",
+      "name": "Gemeinsam teilen"
+     },
+     {
+      "id": "falsch",
+      "art": "falsch",
+      "name": "Allein im Kreis"
+     }
+    ],
+    "ausschnitt": [
+     13500,
+     -10000,
+     16600,
+     -6900
+    ]
+   }
+  },
+  {
+   "id": "kugeln",
+   "name": "Stärkungs-Kugeln blocken",
+   "karten": [
+    "Empowered",
+    "Empowered.Gr",
+    "Empowered.Ge",
+    "Empowered.R",
+    "Empowered.E"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "blocker": null,
+     "dps": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 7678,
+    "zeitachse": {
+     "start": 41930,
+     "raffung": [
+      {
+       "von": 2500,
+       "bis": 7678,
+       "faktor": 3
+      }
+     ]
+    },
+    "akteure": [
+     {
+      "id": "greer",
+      "art": "boss",
+      "text": "Greer",
+      "groesse": "gross",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_a"
+       }
+      ]
+     },
+     {
+      "id": "gree",
+      "art": "add",
+      "text": "Gree",
+      "groesse": "gross",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ku_gree"
+       }
+      ],
+      "legende": "Gree (kleiner Titan)",
+      "silhouette": "bestie"
+     },
+     {
+      "id": "reeg",
+      "art": "add",
+      "text": "Reeg",
+      "groesse": "gross",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ku_reeg"
+       }
+      ],
+      "legende": "Reeg (kleiner Titan)",
+      "silhouette": "bestie"
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "nur_in": [
+       "richtig"
+      ],
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ku_block_gree"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L3"
+     },
+     {
+      "id": "du_daneben",
+      "art": "du",
+      "text": "Du",
+      "nur_in": [
+       "falsch"
+      ],
+      "beispiel": true,
+      "quelle": "Q3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ku_daneben"
+       }
+      ]
+     },
+     {
+      "id": "blocker2",
+      "art": "spieler",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ku_block_reeg"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L3"
+     },
+     {
+      "id": "kugel_gree",
+      "art": "objekt",
+      "symbol": "kugel",
+      "text": "Kugel",
+      "nur_in": [
+       "richtig"
+      ],
+      "weg": [
+       {
+        "t": 1720,
+        "ort": "ku_start_gree"
+       },
+       {
+        "t": 5269,
+        "ort": "ku_block_gree",
+        "art": "flug"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L3",
+      "bis": 5269,
+      "legende": "Stärkungs-Kugel",
+      "farbe": "lila",
+      "flugbahn": true,
+      "flugziel": "greer"
+     },
+     {
+      "id": "kugel_greer",
+      "art": "objekt",
+      "symbol": "kugel",
+      "text": "Kugel",
+      "nur_in": [
+       "falsch"
+      ],
+      "weg": [
+       {
+        "t": 1720,
+        "ort": "ku_start_gree"
+       },
+       {
+        "t": 5678,
+        "ort": "boss_a",
+        "art": "flug"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L3",
+      "bis": 5678,
+      "legende": "Stärkungs-Kugel",
+      "farbe": "lila",
+      "flugbahn": true,
+      "flugziel": "greer"
+     },
+     {
+      "id": "kugel_reeg",
+      "art": "objekt",
+      "symbol": "kugel",
+      "weg": [
+       {
+        "t": 1720,
+        "ort": "ku_start_reeg"
+       },
+       {
+        "t": 2193,
+        "ort": "ku_block_reeg",
+        "art": "flug"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L3",
+      "bis": 2193,
+      "legende": "Stärkungs-Kugel",
+      "farbe": "lila",
+      "flugbahn": true,
+      "flugziel": "greer"
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "staerkung",
+      "art": "marke",
+      "mechanik": "Empowered.Gr",
+      "symbol": "gestaerkt",
+      "farbe": "gelb",
+      "legende": "Gestärkt",
+      "an": "greer",
+      "von": 5678,
+      "nur_in": [
+       "falsch"
+      ],
+      "beispiel": true
+     },
+     {
+      "art": "ziel",
+      "id": "ziel_linie",
+      "ort": "ku_block_gree",
+      "von": 0,
+      "bis": 1720,
+      "nur_in": [
+       "richtig"
+      ],
+      "beispiel": true
+     },
+     {
+      "id": "bahn_vorschau",
+      "art": "pfeil",
+      "bewegung": "gegner",
+      "ort": "ku_start_gree",
+      "nach": "boss_a",
+      "von": 0,
+      "bis": 1720,
+      "legende": "Flugbahn der Kugel",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Die Kugel fliegt 1,72 s nach dem Cast gerade zu Greer."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "laden",
+      "t": 0,
+      "ansage": "Titanen laden Kugeln",
+      "text": "Stell dich auf die Linie zwischen dem kleinen Titanen Gree und Greer.",
+      "befehl": "Stell dich auf die Linie."
+     },
+     {
+      "id": "fliegen",
+      "t": 1720,
+      "ansage": "Kugeln fliegen",
+      "text": "Blocke oder reflektiere die Stärkungs-Kugel, bevor sie Greer erreicht.",
+      "befehl": "Blocke die Stärkungs-Kugel."
+     },
+     {
+      "id": "geblockt",
+      "t": 5269,
+      "ansage": "Kugel geblockt",
+      "text": "Bleib dort, alle 14,5 Sekunden kommt die nächste.",
+      "nur_in": [
+       "richtig"
+      ],
+      "befehl": "Bleib auf der Linie."
+     },
+     {
+      "id": "staerker",
+      "t": 5678,
+      "ansage": "Greer wird stärker",
+      "text": "Stell dich beim nächsten Mal auf die Linie zu Greer.",
+      "nur_in": [
+       "falsch"
+      ],
+      "befehl": "Stell dich auf die Linie zu Greer."
+     }
+    ],
+    "varianten": [
+     {
+      "id": "richtig",
+      "art": "richtig",
+      "name": "Auf der Linie blocken"
+     },
+     {
+      "id": "falsch",
+      "art": "falsch",
+      "name": "Neben der Linie"
+     }
+    ]
+   }
+  },
+  {
+   "id": "blob",
+   "name": "Kugel aus dem Blob weglocken",
+   "karten": [
+    "BlobBlight.T",
+    "BlobBlight.H",
+    "mini_kugeln"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "blocker": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 8973,
+    "ausschnitt": [
+     13966,
+     -8874,
+     15734,
+     -7168
+    ],
+    "zeitachse": {
+     "start": 185000
+    },
+    "akteure": [
+     {
+      "id": "greer",
+      "art": "boss",
+      "text": "Greer",
+      "groesse": "riesig",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_a"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "text": "Gruppe",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_a"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L3"
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "Q1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_a"
+       },
+       {
+        "t": 1000,
+        "ort": "bl_du_raus"
+       },
+       {
+        "t": 3798,
+        "ort": "bl_du_raus"
+       },
+       {
+        "t": 6973,
+        "ort": "bl_du_ende"
+       }
+      ]
+     },
+     {
+      "id": "kugel",
+      "art": "objekt",
+      "symbol": "kugel",
+      "text": "Kugel",
+      "weg": [
+       {
+        "t": 3798,
+        "ort": "bl_blob"
+       },
+       {
+        "t": 4856,
+        "ort": "gruppe_a",
+        "art": "lauf"
+       },
+       {
+        "t": 6973,
+        "ort": "bl_du_ende",
+        "art": "lauf"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L3",
+      "bis": 6973,
+      "legende": "Kugel aus dem Blob",
+      "farbe": "gruen"
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "einschlag",
+      "art": "kreis",
+      "mechanik": "BlobBlight.H",
+      "ort": "bl_blob",
+      "von": 0,
+      "boden": "warnung",
+      "legende": "Einschlag"
+     },
+     {
+      "id": "blob_feld",
+      "art": "kreis",
+      "ort": "bl_blob",
+      "von": 2276,
+      "bis": 7278,
+      "r": 60,
+      "farbe": "lila",
+      "boden": "gift",
+      "legende": "Liegender Blob",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Elite Insights zeichnet den liegenden Blob mit r 60."
+      }
+     },
+     {
+      "id": "blob_liegt",
+      "art": "marke",
+      "symbol": "kugel",
+      "ort": "bl_blob",
+      "von": 2276,
+      "bis": 7278,
+      "legende": "Blob",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Der Blob liegt im Log 9kpr 2,28 bis 7,28 s nach dem Cast am Boden (EI: 5 bis 7 s)."
+      },
+      "farbe": "lila"
+     },
+     {
+      "id": "ziel",
+      "art": "marke",
+      "symbol": "stern",
+      "mechanik": "BlobBlight.T",
+      "an": "du",
+      "von": 3798,
+      "bis": 6973,
+      "legende": "Kugel verfolgt dich",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Die erste Kugel startet 3,8 s nach dem Cast. Sie verfolgt ihr Ziel bis zum Treffer."
+      }
+     },
+     {
+      "id": "treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "an": "du",
+      "von": 6973,
+      "bis": 8973,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replay 9kpr: Die Kugel verfolgt ihr Ziel bis zum Treffer."
+      }
+     },
+     {
+      "id": "mini",
+      "art": "geschosse",
+      "mechanik": "mini_kugeln",
+      "an": "kugel",
+      "von": 4110,
+      "bis": 6973,
+      "richtung": 23,
+      "wurf_takt": 320,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replay 9kpr: Erster Wurf 0,31 s nach dem Start, dann alle 0,32 s."
+      },
+      "legende": "Kleine Kugeln",
+      "farbe": "gelb"
+     }
+    ],
+    "schritte": [
+     {
+      "id": "einschlag",
+      "t": 0,
+      "ansage": "Blob schlägt ein",
+      "text": "Geh aus dem orangen Kreis vor Greer.",
+      "befehl": "Geh aus dem orangen Kreis.",
+      "bild": 1100
+     },
+     {
+      "id": "liegt",
+      "t": 2276,
+      "ansage": "Blob liegt am Boden",
+      "text": "Bleib bei der Gruppe, gleich fliegen Kugeln aus dem Blob.",
+      "befehl": "Bleib bei der Gruppe."
+     },
+     {
+      "id": "verfolgt",
+      "t": 3798,
+      "bild": 5300,
+      "ansage": "Kugel verfolgt dich",
+      "text": "Lauf mit der Kugel von der Gruppe weg.",
+      "befehl": "Lauf von der Gruppe weg."
+     },
+     {
+      "id": "treffer",
+      "t": 6973,
+      "ansage": "Treffer abseits",
+      "text": "Lass dich abseits treffen, damit die Gruppe nichts abbekommt.",
+      "befehl": "Bleib abseits der Gruppe."
+     }
+    ]
+   }
+  },
+  {
+   "id": "schlaege",
+   "name": "Fächer, Stampfer und Welle",
+   "karten": [
+    "Sweep.H",
+    "Rake.H",
+    "Stomp.H",
+    "WaveCor.H"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "tank": null,
+     "heiler": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 17000,
+    "ausschnitt": [
+     13770,
+     -9450,
+     15970,
+     -7250
+    ],
+    "zeitachse": {
+     "start": 52760
+    },
+    "akteure": [
+     {
+      "id": "greer",
+      "art": "boss",
+      "text": "Greer",
+      "groesse": "riesig",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_a"
+       }
+      ]
+     },
+     {
+      "id": "tank",
+      "art": "spieler",
+      "text": "Tank",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sl_tank"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L3"
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "text": "Gruppe",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_a"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L3"
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sl_du"
+       },
+       {
+        "t": 8954,
+        "ort": "sl_du"
+       },
+       {
+        "t": 9950,
+        "ort": "sl_du_aus"
+       }
+      ],
+      "anzeige": [
+       {
+        "art": "springen",
+        "von": 15650,
+        "bis": 16200,
+        "legende": "Springen",
+        "beleg": {
+         "quelle": "Q10",
+         "satz": "Wiki: Über die Welle kann man springen, dann wirkt sie nicht."
+        }
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "faecher1",
+      "art": "kegel",
+      "mechanik": "Sweep.H",
+      "ort": "boss_a",
+      "von": 398,
+      "richtung": -160.7,
+      "legende": "Fächer",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Richtung des Fächers im Log 9kpr bei 53,16 s."
+      }
+     },
+     {
+      "id": "faecher2",
+      "art": "kegel",
+      "mechanik": "Rake.H",
+      "ort": "boss_a",
+      "von": 4599,
+      "richtung": -100.7,
+      "legende": "Fächer",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Richtung des zweiten Fächers im Log 9kpr bei 57,36 s."
+      }
+     },
+     {
+      "id": "stampf1",
+      "art": "kreis",
+      "mechanik": "Stomp.H",
+      "ort": "sl_stampf",
+      "von": 8954,
+      "boden": "warnung",
+      "legende": "Stampfer"
+     },
+     {
+      "id": "stampf2",
+      "art": "kreis",
+      "mechanik": "Stomp.H",
+      "ort": "sl_stampf",
+      "von": 10836,
+      "bis": 11936,
+      "boden": "warnung",
+      "legende": "Stampfer",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Zweiter Stampfer 1,88 s nach dem ersten, 1,1 s sichtbar (Log 9kpr, Median 19 Logs)."
+      }
+     },
+     {
+      "id": "welle",
+      "art": "welle",
+      "mechanik": "WaveCor.H",
+      "ort": "sl_stampf",
+      "von": 13960,
+      "r": 100,
+      "r_ende": 1500,
+      "legende": "Welle",
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights zeichnet die Schockwelle von klein bis r 1500 in 3 s."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "faecher",
+      "t": 0,
+      "ansage": "Greer holt aus",
+      "text": "Steh seitlich von Greer, vorn trifft der Fächer nur den Tank.",
+      "befehl": "Geh seitlich von Greer."
+     },
+     {
+      "id": "zweiter",
+      "t": 4599,
+      "ansage": "Zweiter Fächer",
+      "text": "Bleib seitlich, der zweite Schlag folgt sofort.",
+      "befehl": "Bleib seitlich."
+     },
+     {
+      "id": "stampfen",
+      "t": 8954,
+      "ansage": "Greer stampft",
+      "text": "Geh aus dem Kreis, sonst bekommst du Schaden und Gift.",
+      "befehl": "Geh aus dem Kreis.",
+      "bild": 10000
+     },
+     {
+      "id": "nochmal",
+      "t": 10836,
+      "bild": 11400,
+      "ansage": "Zweiter Stampfer",
+      "text": "Bleib draußen, Greer stampft gleich ein zweites Mal.",
+      "befehl": "Bleib aus dem Kreis."
+     },
+     {
+      "id": "welle",
+      "t": 13960,
+      "ansage": "Welle läuft nach außen",
+      "text": "Spring über die Welle, wenn sie bei dir ankommt.",
+      "befehl": "Spring über die Welle.",
+      "bild": 15900
+     }
+    ]
+   }
+  },
+  {
+   "id": "sprung",
+   "name": "Greers Sprung meiden",
+   "karten": [
+    "RippRot.H"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "tank": null,
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 9000,
+    "ausschnitt": [
+     15100,
+     -9000,
+     17500,
+     -6500
+    ],
+    "zeitachse": {
+     "start": 473000
+    },
+    "akteure": [
+     {
+      "id": "greer",
+      "art": "boss",
+      "text": "Greer",
+      "groesse": "riesig",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rr_greer_vor"
+       },
+       {
+        "t": 2000,
+        "ort": "rr_greer_sprung"
+       },
+       {
+        "t": 3400,
+        "ort": "rr_landung",
+        "art": "sprung"
+       }
+      ],
+      "zeige_weg": true
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "text": "Gruppe",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rr_gruppe"
+       },
+       {
+        "t": 1600,
+        "ort": "rr_gruppe"
+       },
+       {
+        "t": 3400,
+        "ort": "rr_gruppe_aus"
+       },
+       {
+        "t": 5400,
+        "ort": "rr_gruppe_weg"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "Q5",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rr_du"
+       },
+       {
+        "t": 1600,
+        "ort": "rr_du"
+       },
+       {
+        "t": 3400,
+        "ort": "rr_du_aus"
+       },
+       {
+        "t": 5400,
+        "ort": "rr_du_weg"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "mitte_tot",
+      "art": "kreis",
+      "ort": "rr_landung",
+      "von": 1600,
+      "bis": 3400,
+      "r": 240,
+      "farbe": "rot",
+      "legende": "Mitte: sofort tot",
+      "beleg": {
+       "quelle": "Q5",
+       "satz": "Wiki: In der Mitte stirbt man sofort, innen r 240."
+      }
+     },
+     {
+      "id": "ring_aussen",
+      "art": "ring",
+      "mechanik": "RippRot.H",
+      "ort": "rr_landung",
+      "von": 1600,
+      "bis": 3400,
+      "r": 800,
+      "r_innen": 240,
+      "legende": "Rückstoß-Ring",
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights zeichnet innen r 240 und außen r 800."
+      }
+     },
+     {
+      "id": "wellen",
+      "art": "welle",
+      "mechanik": "RippRot.H",
+      "ort": "rr_landung",
+      "von": 5600,
+      "bis": 8400,
+      "r": 150,
+      "r_ende": 620,
+      "legende": "Rankenwelle",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Rankenwände laufen im Replay uxMW von 150 bis 620 nach außen."
+      }
+     },
+     {
+      "id": "rankenring",
+      "art": "ring",
+      "ort": "rr_landung",
+      "von": 6700,
+      "r": 670,
+      "r_innen": 570,
+      "farbe": "lila",
+      "material": "holz",
+      "legende": "Rankenring",
+      "beispiel": true,
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Rankenwände bleiben 23 s, Radius etwa wie die letzte Welle."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "niemand",
+      "t": 0,
+      "ansage": "Niemand vor Greer",
+      "text": "Lass immer jemanden vor Greer stehen, sonst springt er.",
+      "befehl": "Lass den Tank vor Greer stehen."
+     },
+     {
+      "id": "kreise",
+      "t": 1600,
+      "bild": 3300,
+      "ansage": "Sprungkreise",
+      "text": "Lauf aus der Mitte, dort stirbst du sofort.",
+      "befehl": "Lauf aus der Mitte."
+     },
+     {
+      "id": "wellen",
+      "t": 5000,
+      "bild": 6300,
+      "ansage": "Rankenwellen",
+      "text": "Halte Abstand zu den Rankenwellen, sie stoßen dich zurück.",
+      "befehl": "Halte Abstand zu den Wellen."
+     },
+     {
+      "id": "ring",
+      "t": 6700,
+      "bild": 8300,
+      "ansage": "Rankenring steht",
+      "text": "Lauf nicht durch den Rankenring, er bleibt 23 Sekunden.",
+      "befehl": "Lauf nicht durch den Rankenring."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sporen",
+   "name": "Kleinen Sporen ausweichen",
+   "karten": [
+    "ScatSpore.H"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "tank": null,
+     "heiler": null,
+     "blocker": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 6000,
+    "zeitachse": {
+     "start": 25030
+    },
+    "akteure": [
+     {
+      "id": "greer",
+      "art": "boss",
+      "text": "Greer",
+      "groesse": "riesig",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_a"
+       }
+      ]
+     },
+     {
+      "id": "spieler_1",
+      "art": "spieler",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sp_p1"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L3"
+     },
+     {
+      "id": "spieler_2",
+      "art": "spieler",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sp_p2"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L3"
+     },
+     {
+      "id": "spieler_3",
+      "art": "spieler",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sp_p3"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L3"
+     },
+     {
+      "id": "spieler_4",
+      "art": "spieler",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sp_p4"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L3"
+     },
+     {
+      "id": "spieler_5",
+      "art": "spieler",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sp_p5"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L3"
+     },
+     {
+      "id": "spieler_6",
+      "art": "spieler",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sp_p6"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L3"
+     },
+     {
+      "id": "spieler_7",
+      "art": "spieler",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sp_p7"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L3"
+     },
+     {
+      "id": "spieler_8",
+      "art": "spieler",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sp_p8"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L3"
+     },
+     {
+      "id": "spieler_9",
+      "art": "spieler",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sp_p9"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L3"
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "Q1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "sp_s4"
+       },
+       {
+        "t": 2200,
+        "ort": "sp_s4"
+       },
+       {
+        "t": 2800,
+        "ort": "sp_du_aus"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "spore_s1",
+      "art": "kreis",
+      "mechanik": "ScatSpore.H",
+      "ort": "sp_s1",
+      "von": 1564,
+      "boden": "warnung",
+      "legende": "Sporen-Kreis"
+     },
+     {
+      "id": "spore_s2",
+      "art": "kreis",
+      "mechanik": "ScatSpore.H",
+      "ort": "sp_s2",
+      "von": 1564,
+      "boden": "warnung",
+      "legende": "Sporen-Kreis"
+     },
+     {
+      "id": "spore_s3",
+      "art": "kreis",
+      "mechanik": "ScatSpore.H",
+      "ort": "sp_s3",
+      "von": 1564,
+      "boden": "warnung",
+      "legende": "Sporen-Kreis"
+     },
+     {
+      "id": "spore_s4",
+      "art": "kreis",
+      "mechanik": "ScatSpore.H",
+      "ort": "sp_s4",
+      "von": 2088,
+      "boden": "warnung",
+      "legende": "Sporen-Kreis"
+     },
+     {
+      "id": "spore_s5",
+      "art": "kreis",
+      "mechanik": "ScatSpore.H",
+      "ort": "sp_s5",
+      "von": 2088,
+      "boden": "warnung",
+      "legende": "Sporen-Kreis"
+     },
+     {
+      "id": "spore_s6",
+      "art": "kreis",
+      "mechanik": "ScatSpore.H",
+      "ort": "sp_s6",
+      "von": 2088,
+      "boden": "warnung",
+      "legende": "Sporen-Kreis"
+     },
+     {
+      "id": "spore_s7",
+      "art": "kreis",
+      "mechanik": "ScatSpore.H",
+      "ort": "sp_s7",
+      "von": 2606,
+      "boden": "warnung",
+      "legende": "Sporen-Kreis"
+     },
+     {
+      "id": "spore_s8",
+      "art": "kreis",
+      "mechanik": "ScatSpore.H",
+      "ort": "sp_s8",
+      "von": 2606,
+      "boden": "warnung",
+      "legende": "Sporen-Kreis"
+     },
+     {
+      "id": "spore_s9",
+      "art": "kreis",
+      "mechanik": "ScatSpore.H",
+      "ort": "sp_s9",
+      "von": 2606,
+      "boden": "warnung",
+      "legende": "Sporen-Kreis"
+     },
+     {
+      "id": "spore_s10",
+      "art": "kreis",
+      "mechanik": "ScatSpore.H",
+      "ort": "sp_s10",
+      "von": 3132,
+      "boden": "warnung",
+      "legende": "Sporen-Kreis"
+     },
+     {
+      "id": "spore_s11",
+      "art": "kreis",
+      "mechanik": "ScatSpore.H",
+      "ort": "sp_s11",
+      "von": 3132,
+      "boden": "warnung",
+      "legende": "Sporen-Kreis"
+     },
+     {
+      "id": "spore_s12",
+      "art": "kreis",
+      "mechanik": "ScatSpore.H",
+      "ort": "sp_s12",
+      "von": 3132,
+      "boden": "warnung",
+      "legende": "Sporen-Kreis"
+     },
+     {
+      "id": "spore_s13",
+      "art": "kreis",
+      "mechanik": "ScatSpore.H",
+      "ort": "sp_s13",
+      "von": 3644,
+      "boden": "warnung",
+      "legende": "Sporen-Kreis"
+     },
+     {
+      "id": "spore_s14",
+      "art": "kreis",
+      "mechanik": "ScatSpore.H",
+      "ort": "sp_s14",
+      "von": 3644,
+      "boden": "warnung",
+      "legende": "Sporen-Kreis"
+     },
+     {
+      "id": "spore_s15",
+      "art": "kreis",
+      "mechanik": "ScatSpore.H",
+      "ort": "sp_s15",
+      "von": 3644,
+      "boden": "warnung",
+      "legende": "Sporen-Kreis"
+     }
+    ],
+    "schritte": [
+     {
+      "id": "streuen",
+      "t": 0,
+      "ansage": "Greer streut Sporen",
+      "text": "Achte auf kleine orange Sporen-Kreise unter dir.",
+      "befehl": "Achte auf Sporen-Kreise unter dir."
+     },
+     {
+      "id": "unter_dir",
+      "t": 2088,
+      "ansage": "Kreis unter dir",
+      "text": "Geh sofort einen Schritt aus dem Sporen-Kreis.",
+      "befehl": "Geh aus dem Sporen-Kreis.",
+      "bild": 2500
+     },
+     {
+      "id": "weiter",
+      "t": 3644,
+      "ansage": "Letzte Salve",
+      "text": "Bleib in Bewegung, bis alle fünf Salven gelandet sind.",
+      "befehl": "Bleib in Bewegung."
+     }
+    ],
+    "ausschnitt": [
+     13860,
+     -9720,
+     15790,
+     -8300
+    ],
+    "lupe": {
+     "ort": "sp_s4",
+     "r": 220,
+     "von": 1564,
+     "bis": 4200
+    }
+   }
+  },
+  {
+   "id": "regen",
+   "name": "Sporenregen ausweichen",
+   "karten": [
+    "RainSpore.H"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "split_1",
+     "split_2"
+    ]
+   },
+   "szene": {
+    "dauer": 8049,
+    "zeitachse": {
+     "start": 160038
+    },
+    "akteure": [
+     {
+      "id": "reeg",
+      "art": "add",
+      "text": "Reeg",
+      "groesse": "gross",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rg_reeg"
+       }
+      ],
+      "legende": "Reeg (kleiner Titan)",
+      "silhouette": "bestie"
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "text": "Gruppe",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rg_gruppe"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L3"
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "Q1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "rg_gruppe"
+       },
+       {
+        "t": 800,
+        "ort": "rg_gruppe"
+       },
+       {
+        "t": 2500,
+        "ort": "rg_du_seite"
+       },
+       {
+        "t": 6049,
+        "ort": "rg_du_seite"
+       },
+       {
+        "t": 7700,
+        "ort": "rg_gruppe"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "regen_r1",
+      "art": "kreis",
+      "mechanik": "RainSpore.H",
+      "ort": "rg_r1",
+      "von": 2330,
+      "bis": 4205,
+      "boden": "warnung",
+      "legende": "Regen",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kreis und Lebensdauer im Log 9kpr gemessen."
+      },
+      "warn_gruppe": "regen"
+     },
+     {
+      "id": "regen_r2",
+      "art": "kreis",
+      "mechanik": "RainSpore.H",
+      "ort": "rg_r2",
+      "von": 2330,
+      "bis": 3725,
+      "boden": "warnung",
+      "legende": "Regen",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kreis und Lebensdauer im Log 9kpr gemessen."
+      },
+      "warn_gruppe": "regen"
+     },
+     {
+      "id": "regen_r3",
+      "art": "kreis",
+      "mechanik": "RainSpore.H",
+      "ort": "rg_r3",
+      "von": 2330,
+      "bis": 3753,
+      "boden": "warnung",
+      "legende": "Regen",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kreis und Lebensdauer im Log 9kpr gemessen."
+      },
+      "warn_gruppe": "regen"
+     },
+     {
+      "id": "regen_r4",
+      "art": "kreis",
+      "mechanik": "RainSpore.H",
+      "ort": "rg_r4",
+      "von": 2530,
+      "bis": 3992,
+      "boden": "warnung",
+      "legende": "Regen",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kreis und Lebensdauer im Log 9kpr gemessen."
+      },
+      "warn_gruppe": "regen"
+     },
+     {
+      "id": "regen_r5",
+      "art": "kreis",
+      "mechanik": "RainSpore.H",
+      "ort": "rg_r5",
+      "von": 2530,
+      "bis": 4347,
+      "boden": "warnung",
+      "legende": "Regen",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kreis und Lebensdauer im Log 9kpr gemessen."
+      },
+      "warn_gruppe": "regen"
+     },
+     {
+      "id": "regen_r6",
+      "art": "kreis",
+      "mechanik": "RainSpore.H",
+      "ort": "rg_r6",
+      "von": 2530,
+      "bis": 4141,
+      "boden": "warnung",
+      "legende": "Regen",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kreis und Lebensdauer im Log 9kpr gemessen."
+      },
+      "warn_gruppe": "regen"
+     },
+     {
+      "id": "regen_r7",
+      "art": "kreis",
+      "mechanik": "RainSpore.H",
+      "ort": "rg_r7",
+      "von": 2724,
+      "bis": 4438,
+      "boden": "warnung",
+      "legende": "Regen",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kreis und Lebensdauer im Log 9kpr gemessen."
+      },
+      "warn_gruppe": "regen"
+     },
+     {
+      "id": "regen_r8",
+      "art": "kreis",
+      "mechanik": "RainSpore.H",
+      "ort": "rg_r8",
+      "von": 2724,
+      "bis": 4366,
+      "boden": "warnung",
+      "legende": "Regen",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kreis und Lebensdauer im Log 9kpr gemessen."
+      },
+      "warn_gruppe": "regen"
+     },
+     {
+      "id": "regen_r9",
+      "art": "kreis",
+      "mechanik": "RainSpore.H",
+      "ort": "rg_r9",
+      "von": 2724,
+      "bis": 4270,
+      "boden": "warnung",
+      "legende": "Regen",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kreis und Lebensdauer im Log 9kpr gemessen."
+      },
+      "warn_gruppe": "regen"
+     },
+     {
+      "id": "regen_r10",
+      "art": "kreis",
+      "mechanik": "RainSpore.H",
+      "ort": "rg_r10",
+      "von": 2834,
+      "bis": 4969,
+      "boden": "warnung",
+      "legende": "Regen",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kreis und Lebensdauer im Log 9kpr gemessen."
+      },
+      "warn_gruppe": "regen"
+     },
+     {
+      "id": "regen_r11",
+      "art": "kreis",
+      "mechanik": "RainSpore.H",
+      "ort": "rg_r11",
+      "von": 2834,
+      "bis": 4660,
+      "boden": "warnung",
+      "legende": "Regen",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kreis und Lebensdauer im Log 9kpr gemessen."
+      },
+      "warn_gruppe": "regen"
+     },
+     {
+      "id": "regen_r12",
+      "art": "kreis",
+      "mechanik": "RainSpore.H",
+      "ort": "rg_r12",
+      "von": 2834,
+      "bis": 5303,
+      "boden": "warnung",
+      "legende": "Regen",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kreis und Lebensdauer im Log 9kpr gemessen."
+      },
+      "warn_gruppe": "regen"
+     },
+     {
+      "id": "regen_r13",
+      "art": "kreis",
+      "mechanik": "RainSpore.H",
+      "ort": "rg_r13",
+      "von": 3038,
+      "bis": 5102,
+      "boden": "warnung",
+      "legende": "Regen",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kreis und Lebensdauer im Log 9kpr gemessen."
+      },
+      "warn_gruppe": "regen"
+     },
+     {
+      "id": "regen_r14",
+      "art": "kreis",
+      "mechanik": "RainSpore.H",
+      "ort": "rg_r14",
+      "von": 3038,
+      "bis": 5073,
+      "boden": "warnung",
+      "legende": "Regen",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kreis und Lebensdauer im Log 9kpr gemessen."
+      },
+      "warn_gruppe": "regen"
+     },
+     {
+      "id": "regen_r15",
+      "art": "kreis",
+      "mechanik": "RainSpore.H",
+      "ort": "rg_r15",
+      "von": 3038,
+      "bis": 4720,
+      "boden": "warnung",
+      "legende": "Regen",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kreis und Lebensdauer im Log 9kpr gemessen."
+      },
+      "warn_gruppe": "regen"
+     },
+     {
+      "id": "regen_r16",
+      "art": "kreis",
+      "mechanik": "RainSpore.H",
+      "ort": "rg_r16",
+      "von": 3240,
+      "bis": 5197,
+      "boden": "warnung",
+      "legende": "Regen",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kreis und Lebensdauer im Log 9kpr gemessen."
+      },
+      "warn_gruppe": "regen"
+     },
+     {
+      "id": "regen_r17",
+      "art": "kreis",
+      "mechanik": "RainSpore.H",
+      "ort": "rg_r17",
+      "von": 3240,
+      "bis": 4822,
+      "boden": "warnung",
+      "legende": "Regen",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kreis und Lebensdauer im Log 9kpr gemessen."
+      },
+      "warn_gruppe": "regen"
+     },
+     {
+      "id": "regen_r18",
+      "art": "kreis",
+      "mechanik": "RainSpore.H",
+      "ort": "rg_r18",
+      "von": 3240,
+      "bis": 5195,
+      "boden": "warnung",
+      "legende": "Regen",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kreis und Lebensdauer im Log 9kpr gemessen."
+      },
+      "warn_gruppe": "regen"
+     },
+     {
+      "id": "regen_r19",
+      "art": "kreis",
+      "mechanik": "RainSpore.H",
+      "ort": "rg_r19",
+      "von": 3570,
+      "bis": 5888,
+      "boden": "warnung",
+      "legende": "Regen",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kreis und Lebensdauer im Log 9kpr gemessen."
+      },
+      "warn_gruppe": "regen"
+     },
+     {
+      "id": "regen_r20",
+      "art": "kreis",
+      "mechanik": "RainSpore.H",
+      "ort": "rg_r20",
+      "von": 3754,
+      "bis": 5949,
+      "boden": "warnung",
+      "legende": "Regen",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kreis und Lebensdauer im Log 9kpr gemessen."
+      },
+      "warn_gruppe": "regen"
+     },
+     {
+      "id": "gruppe_treffer",
+      "art": "marke",
+      "symbol": "getroffen",
+      "legende": "Getroffen",
+      "an": "gruppe",
+      "von": 3172,
+      "bis": 5000,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Log 9kpr: Die ersten Kreise treffen bei 3,2 s neun Spieler an Reeg."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "wirft",
+      "t": 0,
+      "ansage": "Reeg wirft Sporen",
+      "text": "Geh schon beim Wurf zur Seite, gleich regnen Sporen herab.",
+      "befehl": "Geh zur Seite."
+     },
+     {
+      "id": "regnet",
+      "t": 2330,
+      "ansage": "Kreise regnen",
+      "text": "Geh aus den orangen Kreisen zur Seite.",
+      "befehl": "Geh aus den Kreisen."
+     },
+     {
+      "id": "vorbei",
+      "t": 6049,
+      "ansage": "Regen vorbei",
+      "text": "Geh zurück zur Gruppe an Reeg.",
+      "befehl": "Lauf zurück zu Reeg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "miasma",
+   "name": "Gaskegel und Wolken meiden",
+   "karten": [
+    "EnfMiasma.H"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "tank": null,
+     "heiler": null,
+     "blocker": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 12000,
+    "ausschnitt": [
+     13300,
+     -10600,
+     16500,
+     -7400
+    ],
+    "zeitachse": {
+     "start": 30606
+    },
+    "akteure": [
+     {
+      "id": "greer",
+      "art": "boss",
+      "text": "Greer",
+      "groesse": "riesig",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_a"
+       }
+      ]
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "Q1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "mi_gruppe"
+       },
+       {
+        "t": 1500,
+        "ort": "mi_du_aus"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "kegel",
+      "art": "kegel",
+      "mechanik": "EnfMiasma.H",
+      "ort": "mi_kegel",
+      "von": 0,
+      "bis": 6000,
+      "richtung": -97.4,
+      "legende": "Gaskegel",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Richtung des Kegels im Log 9kpr bei 30,61 s; er steht 6,0 s (19 Logs)."
+      }
+     },
+     {
+      "id": "kegel_ost",
+      "art": "kegel",
+      "mechanik": "EnfMiasma.H",
+      "ort": "mi_kegel",
+      "von": 0,
+      "bis": 6000,
+      "richtung": -7.5,
+      "legende": "Gaskegel",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Im Log 9kpr bei 30,61 s liegen drei Kegel zugleich."
+      }
+     },
+     {
+      "id": "kegel_west",
+      "art": "kegel",
+      "mechanik": "EnfMiasma.H",
+      "ort": "mi_kegel",
+      "von": 0,
+      "bis": 6000,
+      "richtung": 172.6,
+      "legende": "Gaskegel",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Im Log 9kpr bei 30,61 s liegen drei Kegel zugleich."
+      }
+     },
+     {
+      "id": "wolke_w1",
+      "art": "kreis",
+      "mechanik": "EnfMiasma.H",
+      "ort": "mi_w1",
+      "von": 6626,
+      "r": 150,
+      "farbe": "lila",
+      "boden": "gift",
+      "legende": "Gaswolke",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Gaswolke r 150 landet im Log 9kpr 6,6 s nach dem Cast und bleibt 13 s (EI: r 150)."
+      }
+     },
+     {
+      "id": "wolke_w2",
+      "art": "kreis",
+      "mechanik": "EnfMiasma.H",
+      "ort": "mi_w2",
+      "von": 6678,
+      "r": 150,
+      "farbe": "lila",
+      "boden": "gift",
+      "legende": "Gaswolke",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Gaswolke r 150 landet im Log 9kpr 6,6 s nach dem Cast und bleibt 13 s (EI: r 150)."
+      }
+     },
+     {
+      "id": "wolke_w3",
+      "art": "kreis",
+      "mechanik": "EnfMiasma.H",
+      "ort": "mi_w3",
+      "von": 6678,
+      "r": 150,
+      "farbe": "lila",
+      "boden": "gift",
+      "legende": "Gaswolke",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Gaswolke r 150 landet im Log 9kpr 6,6 s nach dem Cast und bleibt 13 s (EI: r 150)."
+      }
+     },
+     {
+      "id": "wolke_w4",
+      "art": "kreis",
+      "mechanik": "EnfMiasma.H",
+      "ort": "mi_w4",
+      "von": 6678,
+      "r": 150,
+      "farbe": "lila",
+      "boden": "gift",
+      "legende": "Gaswolke",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Gaswolke r 150 landet im Log 9kpr 6,6 s nach dem Cast und bleibt 13 s (EI: r 150)."
+      }
+     },
+     {
+      "id": "wolke_w5",
+      "art": "kreis",
+      "mechanik": "EnfMiasma.H",
+      "ort": "mi_w5",
+      "von": 6678,
+      "r": 150,
+      "farbe": "lila",
+      "boden": "gift",
+      "legende": "Gaswolke",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Gaswolke r 150 landet im Log 9kpr 6,6 s nach dem Cast und bleibt 13 s (EI: r 150)."
+      }
+     },
+     {
+      "id": "wolke_w6",
+      "art": "kreis",
+      "mechanik": "EnfMiasma.H",
+      "ort": "mi_w6",
+      "von": 6728,
+      "r": 150,
+      "farbe": "lila",
+      "boden": "gift",
+      "legende": "Gaswolke",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Gaswolke r 150 landet im Log 9kpr 6,6 s nach dem Cast und bleibt 13 s (EI: r 150)."
+      }
+     },
+     {
+      "id": "wolke_w7",
+      "art": "kreis",
+      "mechanik": "EnfMiasma.H",
+      "ort": "mi_w7",
+      "von": 6728,
+      "r": 150,
+      "farbe": "lila",
+      "boden": "gift",
+      "legende": "Gaswolke",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Gaswolke r 150 landet im Log 9kpr 6,6 s nach dem Cast und bleibt 13 s (EI: r 150)."
+      }
+     },
+     {
+      "id": "wolke_w8",
+      "art": "kreis",
+      "mechanik": "EnfMiasma.H",
+      "ort": "mi_w8",
+      "von": 6728,
+      "r": 150,
+      "farbe": "lila",
+      "boden": "gift",
+      "legende": "Gaswolke",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Gaswolke r 150 landet im Log 9kpr 6,6 s nach dem Cast und bleibt 13 s (EI: r 150)."
+      }
+     },
+     {
+      "id": "wolke_w9",
+      "art": "kreis",
+      "mechanik": "EnfMiasma.H",
+      "ort": "mi_w9",
+      "von": 6728,
+      "r": 150,
+      "farbe": "lila",
+      "boden": "gift",
+      "legende": "Gaswolke",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Gaswolke r 150 landet im Log 9kpr 6,6 s nach dem Cast und bleibt 13 s (EI: r 150)."
+      }
+     },
+     {
+      "id": "wolke_w10",
+      "art": "kreis",
+      "mechanik": "EnfMiasma.H",
+      "ort": "mi_w10",
+      "von": 6728,
+      "r": 150,
+      "farbe": "lila",
+      "boden": "gift",
+      "legende": "Gaswolke",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Gaswolke r 150 landet im Log 9kpr 6,6 s nach dem Cast und bleibt 13 s (EI: r 150)."
+      }
+     },
+     {
+      "id": "wolke_w11",
+      "art": "kreis",
+      "mechanik": "EnfMiasma.H",
+      "ort": "mi_w11",
+      "von": 6728,
+      "r": 150,
+      "farbe": "lila",
+      "boden": "gift",
+      "legende": "Gaswolke",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Gaswolke r 150 landet im Log 9kpr 6,6 s nach dem Cast und bleibt 13 s (EI: r 150)."
+      }
+     },
+     {
+      "id": "wolke_w12",
+      "art": "kreis",
+      "mechanik": "EnfMiasma.H",
+      "ort": "mi_w12",
+      "von": 6728,
+      "r": 150,
+      "farbe": "lila",
+      "boden": "gift",
+      "legende": "Gaswolke",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Gaswolke r 150 landet im Log 9kpr 6,6 s nach dem Cast und bleibt 13 s (EI: r 150)."
+      }
+     },
+     {
+      "id": "wolke_w13",
+      "art": "kreis",
+      "mechanik": "EnfMiasma.H",
+      "ort": "mi_w13",
+      "von": 6728,
+      "r": 150,
+      "farbe": "lila",
+      "boden": "gift",
+      "legende": "Gaswolke",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Gaswolke r 150 landet im Log 9kpr 6,6 s nach dem Cast und bleibt 13 s (EI: r 150)."
+      }
+     },
+     {
+      "id": "wolke_w14",
+      "art": "kreis",
+      "mechanik": "EnfMiasma.H",
+      "ort": "mi_w14",
+      "von": 6728,
+      "r": 150,
+      "farbe": "lila",
+      "boden": "gift",
+      "legende": "Gaswolke",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Gaswolke r 150 landet im Log 9kpr 6,6 s nach dem Cast und bleibt 13 s (EI: r 150)."
+      }
+     },
+     {
+      "id": "wolke_w15",
+      "art": "kreis",
+      "mechanik": "EnfMiasma.H",
+      "ort": "mi_w15",
+      "von": 6754,
+      "r": 150,
+      "farbe": "lila",
+      "boden": "gift",
+      "legende": "Gaswolke",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Gaswolke r 150 landet im Log 9kpr 6,6 s nach dem Cast und bleibt 13 s (EI: r 150)."
+      }
+     },
+     {
+      "id": "wolke_w16",
+      "art": "kreis",
+      "mechanik": "EnfMiasma.H",
+      "ort": "mi_w16",
+      "von": 6754,
+      "r": 150,
+      "farbe": "lila",
+      "boden": "gift",
+      "legende": "Gaswolke",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Gaswolke r 150 landet im Log 9kpr 6,6 s nach dem Cast und bleibt 13 s (EI: r 150)."
+      }
+     },
+     {
+      "id": "wolke_w17",
+      "art": "kreis",
+      "mechanik": "EnfMiasma.H",
+      "ort": "mi_w17",
+      "von": 6754,
+      "r": 150,
+      "farbe": "lila",
+      "boden": "gift",
+      "legende": "Gaswolke",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Gaswolke r 150 landet im Log 9kpr 6,6 s nach dem Cast und bleibt 13 s (EI: r 150)."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "kegel",
+      "t": 0,
+      "ansage": "Gaskegel kommt",
+      "text": "Geh in die Lücke zwischen den drei Gaskegeln.",
+      "befehl": "Geh in eine Lücke."
+     },
+     {
+      "id": "warten",
+      "t": 1500,
+      "ansage": "In der Lücke bleiben",
+      "text": "Bleib in der Lücke, bis die Kegel nach sechs Sekunden weg sind.",
+      "befehl": "Bleib in der Lücke."
+     },
+     {
+      "id": "wolken",
+      "t": 6626,
+      "ansage": "Gaswolken landen",
+      "text": "Lauf um die lila Gaswolken herum, sie bleiben 13 Sekunden.",
+      "befehl": "Lauf um die Gaswolken herum."
+     }
+    ]
+   }
+  },
+  {
+   "id": "kaefig",
+   "name": "Weg von den Käfig-Kreisen",
+   "karten": [
+    "Cage.H"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "heiler": null,
+     "blocker": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 12000,
+    "zeitachse": {
+     "start": 48872
+    },
+    "akteure": [
+     {
+      "id": "greer",
+      "art": "boss",
+      "text": "Greer",
+      "groesse": "riesig",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_a"
+       }
+      ]
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "text": "Gruppe",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "gruppe_a"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L3"
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L3",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "ka_du"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "pfeil_k1",
+      "art": "strahl",
+      "mechanik": "Cage.H",
+      "ort": "boss_a",
+      "nach": "ka_k1",
+      "von": 0,
+      "bis": 5000,
+      "laeuft": 5000,
+      "legende": "Wurzelwand",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replay 9kpr und uxMW: Wandstücke 50 x 200 laufen den Pfeil 1400 x 100 in 5 s bis zur Kreismitte entlang."
+      },
+      "material": "holz"
+     },
+     {
+      "id": "pfeil_k2",
+      "art": "strahl",
+      "mechanik": "Cage.H",
+      "ort": "boss_a",
+      "nach": "ka_k2",
+      "von": 0,
+      "bis": 5000,
+      "laeuft": 5000,
+      "legende": "Wurzelwand",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replay 9kpr und uxMW: Wandstücke 50 x 200 laufen den Pfeil 1400 x 100 in 5 s bis zur Kreismitte entlang."
+      },
+      "material": "holz"
+     },
+     {
+      "id": "pfeil_k3",
+      "art": "strahl",
+      "mechanik": "Cage.H",
+      "ort": "boss_a",
+      "nach": "ka_k3",
+      "von": 2010,
+      "bis": 7010,
+      "laeuft": 5000,
+      "legende": "Wurzelwand",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replay 9kpr und uxMW: Wandstücke 50 x 200 laufen den Pfeil 1400 x 100 in 5 s bis zur Kreismitte entlang."
+      },
+      "material": "holz"
+     },
+     {
+      "id": "pfeil_k4",
+      "art": "strahl",
+      "mechanik": "Cage.H",
+      "ort": "boss_a",
+      "nach": "ka_k4",
+      "von": 2010,
+      "bis": 7010,
+      "laeuft": 5000,
+      "legende": "Wurzelwand",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replay 9kpr und uxMW: Wandstücke 50 x 200 laufen den Pfeil 1400 x 100 in 5 s bis zur Kreismitte entlang."
+      },
+      "material": "holz"
+     },
+     {
+      "id": "pfeil_k5",
+      "art": "strahl",
+      "mechanik": "Cage.H",
+      "ort": "boss_a",
+      "nach": "ka_k5",
+      "von": 4010,
+      "bis": 9010,
+      "laeuft": 5000,
+      "legende": "Wurzelwand",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replay 9kpr und uxMW: Wandstücke 50 x 200 laufen den Pfeil 1400 x 100 in 5 s bis zur Kreismitte entlang."
+      },
+      "material": "holz"
+     },
+     {
+      "id": "kreis_k1",
+      "art": "kreis",
+      "mechanik": "Cage.H",
+      "ort": "ka_k1",
+      "von": 0,
+      "bis": 5000,
+      "r": 360,
+      "boden": "warnung",
+      "farbe": "orange",
+      "legende": "Käfig-Kreis",
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Kreis r 360 wächst 5 s am Pfeilende, dann Käfig r 360 für 23 s."
+      }
+     },
+     {
+      "id": "wurzeln_k1",
+      "art": "kreis",
+      "mechanik": "Cage.H",
+      "ort": "ka_k1",
+      "von": 5000,
+      "r": 360,
+      "boden": "leuchtend",
+      "farbe": "lila",
+      "legende": "Käfig",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replay 9kpr und uxMW: nach dem Kreis stehen 8 Wandstücke 100 x 200 im Abstand 386 um die Mitte, 23 s lang."
+      },
+      "material": "holz"
+     },
+     {
+      "id": "kreis_k2",
+      "art": "kreis",
+      "mechanik": "Cage.H",
+      "ort": "ka_k2",
+      "von": 0,
+      "bis": 5000,
+      "r": 360,
+      "boden": "warnung",
+      "farbe": "orange",
+      "legende": "Käfig-Kreis",
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Kreis r 360 wächst 5 s am Pfeilende, dann Käfig r 360 für 23 s."
+      }
+     },
+     {
+      "id": "wurzeln_k2",
+      "art": "kreis",
+      "mechanik": "Cage.H",
+      "ort": "ka_k2",
+      "von": 5000,
+      "r": 360,
+      "boden": "leuchtend",
+      "farbe": "lila",
+      "legende": "Käfig",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replay 9kpr und uxMW: nach dem Kreis stehen 8 Wandstücke 100 x 200 im Abstand 386 um die Mitte, 23 s lang."
+      },
+      "material": "holz"
+     },
+     {
+      "id": "kreis_k3",
+      "art": "kreis",
+      "mechanik": "Cage.H",
+      "ort": "ka_k3",
+      "von": 2010,
+      "bis": 7010,
+      "r": 360,
+      "boden": "warnung",
+      "farbe": "orange",
+      "legende": "Käfig-Kreis",
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Kreis r 360 wächst 5 s am Pfeilende, dann Käfig r 360 für 23 s."
+      }
+     },
+     {
+      "id": "wurzeln_k3",
+      "art": "kreis",
+      "mechanik": "Cage.H",
+      "ort": "ka_k3",
+      "von": 7010,
+      "r": 360,
+      "boden": "leuchtend",
+      "farbe": "lila",
+      "legende": "Käfig",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replay 9kpr und uxMW: nach dem Kreis stehen 8 Wandstücke 100 x 200 im Abstand 386 um die Mitte, 23 s lang."
+      },
+      "material": "holz"
+     },
+     {
+      "id": "kreis_k4",
+      "art": "kreis",
+      "mechanik": "Cage.H",
+      "ort": "ka_k4",
+      "von": 2010,
+      "bis": 7010,
+      "r": 360,
+      "boden": "warnung",
+      "farbe": "orange",
+      "legende": "Käfig-Kreis",
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Kreis r 360 wächst 5 s am Pfeilende, dann Käfig r 360 für 23 s."
+      }
+     },
+     {
+      "id": "wurzeln_k4",
+      "art": "kreis",
+      "mechanik": "Cage.H",
+      "ort": "ka_k4",
+      "von": 7010,
+      "r": 360,
+      "boden": "leuchtend",
+      "farbe": "lila",
+      "legende": "Käfig",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replay 9kpr und uxMW: nach dem Kreis stehen 8 Wandstücke 100 x 200 im Abstand 386 um die Mitte, 23 s lang."
+      },
+      "material": "holz"
+     },
+     {
+      "id": "kreis_k5",
+      "art": "kreis",
+      "mechanik": "Cage.H",
+      "ort": "ka_k5",
+      "von": 4010,
+      "bis": 9010,
+      "r": 360,
+      "boden": "warnung",
+      "farbe": "orange",
+      "legende": "Käfig-Kreis",
+      "beleg": {
+       "quelle": "Q4",
+       "satz": "Elite Insights: Kreis r 360 wächst 5 s am Pfeilende, dann Käfig r 360 für 23 s."
+      }
+     },
+     {
+      "id": "wurzeln_k5",
+      "art": "kreis",
+      "mechanik": "Cage.H",
+      "ort": "ka_k5",
+      "von": 9010,
+      "r": 360,
+      "boden": "leuchtend",
+      "farbe": "lila",
+      "legende": "Käfig",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replay 9kpr und uxMW: nach dem Kreis stehen 8 Wandstücke 100 x 200 im Abstand 386 um die Mitte, 23 s lang."
+      },
+      "material": "holz"
+     }
+    ],
+    "schritte": [
+     {
+      "id": "wirft",
+      "t": 0,
+      "ansage": "Wurzelwände zu Käfig-Kreisen",
+      "text": "Bleib bei der Gruppe, weg von den Käfig-Kreisen.",
+      "befehl": "Bleib bei der Gruppe."
+     },
+     {
+      "id": "raus",
+      "t": 2010,
+      "ansage": "Weitere Käfig-Kreise",
+      "text": "Achte auf die nächsten Käfig-Kreise, sie folgen alle zwei Sekunden.",
+      "befehl": "Bleib weg von den Käfig-Kreisen."
+     },
+     {
+      "id": "steht",
+      "t": 5000,
+      "ansage": "Käfig steht",
+      "text": "Halt Abstand, der Käfig bleibt 23 Sekunden stehen.",
+      "befehl": "Halt Abstand zum Käfig.",
+      "bild": 8500
+     },
+     {
+      "id": "alle",
+      "t": 9010,
+      "bild": 10000,
+      "ansage": "Alle Käfige stehen",
+      "text": "Bleib bei der Gruppe zwischen den Käfigen, bis sie verschwinden.",
+      "befehl": "Bleib bei der Gruppe."
+     }
+    ],
+    "ausschnitt": [
+     13240,
+     -10150,
+     16600,
+     -7500
+    ]
+   }
+  },
+  {
+   "id": "breakbar",
+   "name": "Breakbar brechen",
+   "karten": [
+    "RotWorld.H"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "dps": null,
+     "tank": null,
+     "heiler": null,
+     "blocker": null
+    },
+    "schritte": [
+     "anfang",
+     "mitte",
+     "ende"
+    ]
+   },
+   "szene": {
+    "dauer": 15500,
+    "zeitachse": {
+     "start": 78118,
+     "spruenge": [
+      {
+       "bei": 11000,
+       "ms": 3000
+      }
+     ]
+    },
+    "akteure": [
+     {
+      "id": "greer",
+      "art": "boss",
+      "text": "Greer",
+      "groesse": "riesig",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "boss_a"
+       }
+      ],
+      "breakbar": {
+       "von": 3539,
+       "bis": 10141,
+       "beleg": {
+        "quelle": "L3",
+        "satz": "Replay 9kpr: Der Balken steht 3,5 bis 10,1 s nach dem Cast."
+       }
+      }
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "Q1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "bb_gruppe"
+       },
+       {
+        "t": 4000,
+        "ort": "bb_gruppe"
+       },
+       {
+        "t": 5939,
+        "ort": "bb_du_aus"
+       }
+      ]
+     },
+     {
+      "id": "bestie1",
+      "art": "add",
+      "text": "Empowering Beast",
+      "weg": [
+       {
+        "t": 12512,
+        "ort": "bestie_1"
+       }
+      ],
+      "legende": "Empowering Beast",
+      "silhouette": "bestie"
+     },
+     {
+      "id": "bestie2",
+      "art": "add",
+      "text": "Empowering Beast",
+      "weg": [
+       {
+        "t": 13880,
+        "ort": "bestie_2"
+       }
+      ],
+      "legende": "Empowering Beast",
+      "silhouette": "bestie"
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "faeulnis_f1",
+      "art": "kreis",
+      "mechanik": "RotWorld.H",
+      "ort": "bb_f1",
+      "von": 3994,
+      "bis": 7725,
+      "boden": "warnung",
+      "legende": "Rot the World",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kreis und Lebensdauer im Log 9kpr gemessen."
+      }
+     },
+     {
+      "id": "faeulnis_f2",
+      "art": "kreis",
+      "mechanik": "RotWorld.H",
+      "ort": "bb_f2",
+      "von": 4358,
+      "bis": 10533,
+      "boden": "warnung",
+      "legende": "Rot the World",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kreis und Lebensdauer im Log 9kpr gemessen."
+      }
+     },
+     {
+      "id": "faeulnis_f3",
+      "art": "kreis",
+      "mechanik": "RotWorld.H",
+      "ort": "bb_f3",
+      "von": 4358,
+      "bis": 11000,
+      "boden": "warnung",
+      "legende": "Rot the World",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kreis und Lebensdauer im Log 9kpr gemessen."
+      }
+     },
+     {
+      "id": "faeulnis_f4",
+      "art": "kreis",
+      "mechanik": "RotWorld.H",
+      "ort": "bb_f4",
+      "von": 4358,
+      "bis": 10423,
+      "boden": "warnung",
+      "legende": "Rot the World",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kreis und Lebensdauer im Log 9kpr gemessen."
+      }
+     },
+     {
+      "id": "faeulnis_f5",
+      "art": "kreis",
+      "mechanik": "RotWorld.H",
+      "ort": "bb_f5",
+      "von": 4358,
+      "bis": 10867,
+      "boden": "warnung",
+      "legende": "Rot the World",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kreis und Lebensdauer im Log 9kpr gemessen."
+      }
+     },
+     {
+      "id": "faeulnis_f6",
+      "art": "kreis",
+      "mechanik": "RotWorld.H",
+      "ort": "bb_f6",
+      "von": 4724,
+      "bis": 9074,
+      "boden": "warnung",
+      "legende": "Rot the World",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kreis und Lebensdauer im Log 9kpr gemessen."
+      }
+     },
+     {
+      "id": "faeulnis_f7",
+      "art": "kreis",
+      "mechanik": "RotWorld.H",
+      "ort": "bb_f7",
+      "von": 5962,
+      "bis": 10775,
+      "boden": "warnung",
+      "legende": "Rot the World",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kreis und Lebensdauer im Log 9kpr gemessen."
+      }
+     },
+     {
+      "id": "faeulnis_f8",
+      "art": "kreis",
+      "mechanik": "RotWorld.H",
+      "ort": "bb_f8",
+      "von": 6374,
+      "bis": 11000,
+      "boden": "warnung",
+      "legende": "Rot the World",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kreis und Lebensdauer im Log 9kpr gemessen."
+      }
+     },
+     {
+      "id": "faeulnis_f9",
+      "art": "kreis",
+      "mechanik": "RotWorld.H",
+      "ort": "bb_f9",
+      "von": 6374,
+      "bis": 11000,
+      "boden": "warnung",
+      "legende": "Rot the World",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kreis und Lebensdauer im Log 9kpr gemessen."
+      }
+     },
+     {
+      "id": "faeulnis_f10",
+      "art": "kreis",
+      "mechanik": "RotWorld.H",
+      "ort": "bb_f10",
+      "von": 6374,
+      "bis": 11000,
+      "boden": "warnung",
+      "legende": "Rot the World",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kreis und Lebensdauer im Log 9kpr gemessen."
+      }
+     },
+     {
+      "id": "faeulnis_f11",
+      "art": "kreis",
+      "mechanik": "RotWorld.H",
+      "ort": "bb_f11",
+      "von": 6374,
+      "bis": 11000,
+      "boden": "warnung",
+      "legende": "Rot the World",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kreis und Lebensdauer im Log 9kpr gemessen."
+      }
+     },
+     {
+      "id": "faeulnis_f12",
+      "art": "kreis",
+      "mechanik": "RotWorld.H",
+      "ort": "bb_f12",
+      "von": 7114,
+      "bis": 10614,
+      "boden": "warnung",
+      "legende": "Rot the World",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kreis und Lebensdauer im Log 9kpr gemessen."
+      }
+     },
+     {
+      "id": "faeulnis_f13",
+      "art": "kreis",
+      "mechanik": "RotWorld.H",
+      "ort": "bb_f13",
+      "von": 7528,
+      "bis": 11000,
+      "boden": "warnung",
+      "legende": "Rot the World",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kreis und Lebensdauer im Log 9kpr gemessen."
+      }
+     },
+     {
+      "id": "faeulnis_f14",
+      "art": "kreis",
+      "mechanik": "RotWorld.H",
+      "ort": "bb_f14",
+      "von": 8036,
+      "bis": 11000,
+      "boden": "warnung",
+      "legende": "Rot the World",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kreis und Lebensdauer im Log 9kpr gemessen."
+      }
+     },
+     {
+      "id": "faeulnis_f15",
+      "art": "kreis",
+      "mechanik": "RotWorld.H",
+      "ort": "bb_f15",
+      "von": 8362,
+      "bis": 11000,
+      "boden": "warnung",
+      "legende": "Rot the World",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kreis und Lebensdauer im Log 9kpr gemessen."
+      }
+     },
+     {
+      "id": "faeulnis_f16",
+      "art": "kreis",
+      "mechanik": "RotWorld.H",
+      "ort": "bb_f16",
+      "von": 8362,
+      "bis": 11000,
+      "boden": "warnung",
+      "legende": "Rot the World",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kreis und Lebensdauer im Log 9kpr gemessen."
+      }
+     },
+     {
+      "id": "faeulnis_f17",
+      "art": "kreis",
+      "mechanik": "RotWorld.H",
+      "ort": "bb_f17",
+      "von": 8362,
+      "bis": 11000,
+      "boden": "warnung",
+      "legende": "Rot the World",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kreis und Lebensdauer im Log 9kpr gemessen."
+      }
+     },
+     {
+      "id": "faeulnis_f18",
+      "art": "kreis",
+      "mechanik": "RotWorld.H",
+      "ort": "bb_f18",
+      "von": 8362,
+      "bis": 11000,
+      "boden": "warnung",
+      "legende": "Rot the World",
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Kreis und Lebensdauer im Log 9kpr gemessen."
+      }
+     },
+     {
+      "id": "gebrochen",
+      "art": "marke",
+      "symbol": "gebrochen",
+      "legende": "Breakbar gebrochen",
+      "an": "greer",
+      "von": 10141,
+      "bis": 12512,
+      "beleg": {
+       "quelle": "L3",
+       "satz": "Replay 9kpr: Der Balken steht 3,5 bis 10,1 s nach dem Cast."
+      }
+     }
+    ],
+    "schritte": [
+     {
+      "id": "cc",
+      "t": 0,
+      "ansage": "Breakbar bei 80 %",
+      "text": "Setz sofort deine Kontrollfähigkeiten auf Greer ein.",
+      "befehl": "Setz dein CC ein.",
+      "bild": 3700
+     },
+     {
+      "id": "faeulnis",
+      "t": 3994,
+      "ansage": "Rot the World regnet",
+      "text": "Weich den orangen Kreisen aus und mach weiter CC.",
+      "befehl": "Weich den Kreisen aus.",
+      "bild": 7000
+     },
+     {
+      "id": "gebrochen",
+      "t": 10141,
+      "ansage": "Breakbar gebrochen",
+      "text": "Mach Schaden, gleich erscheinen Empowering Beasts am Rand.",
+      "befehl": "Mach Schaden auf Greer.",
+      "bild": 10600
+     },
+     {
+      "id": "bestien",
+      "t": 12512,
+      "ansage": "Empowering Beasts erscheinen",
+      "text": "Töte die Empowering Beasts, bevor ihre Kugeln Greer stärken.",
+      "befehl": "Töte die Empowering Beasts.",
+      "bild": 14500
+     }
+    ],
+    "ausschnitt": [
+     13300,
+     -9150,
+     16300,
+     -5650
+    ]
+   }
+  },
+  {
+   "id": "protos",
+   "name": "Protos zusammenziehen",
+   "karten": [
+    "protolings"
+   ],
+   "modi": [
+    "cm"
+   ],
+   "zuordnung": {
+    "rollen": {
+     "tank": null,
+     "dps": null,
+     "heiler": null
+    },
+    "schritte": [
+     "proto"
+    ]
+   },
+   "szene": {
+    "dauer": 12000,
+    "zeitachse": {
+     "start": 444100,
+     "raffung": [
+      {
+       "von": 0,
+       "bis": 12000,
+       "faktor": 3
+      }
+     ]
+    },
+    "akteure": [
+     {
+      "id": "greer",
+      "art": "boss",
+      "text": "Greer",
+      "groesse": "riesig",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "pr_greer_start"
+       },
+       {
+        "t": 6000,
+        "ort": "pr_greer_start"
+       },
+       {
+        "t": 11000,
+        "ort": "pr_greer_ende"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L3"
+     },
+     {
+      "id": "proto1",
+      "art": "add",
+      "text": "Proto",
+      "weg": [
+       {
+        "t": 167,
+        "ort": "pr_proto_1"
+       }
+      ],
+      "legende": "Proto",
+      "silhouette": "klein"
+     },
+     {
+      "id": "proto2",
+      "art": "add",
+      "text": "Proto",
+      "weg": [
+       {
+        "t": 167,
+        "ort": "pr_proto_2"
+       }
+      ],
+      "legende": "Proto",
+      "silhouette": "klein"
+     },
+     {
+      "id": "proto3",
+      "art": "add",
+      "text": "Proto",
+      "weg": [
+       {
+        "t": 167,
+        "ort": "pr_proto_3"
+       },
+       {
+        "t": 3167,
+        "ort": "pr_proto_3"
+       },
+       {
+        "t": 6167,
+        "ort": "pr_proto3_ziel"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L3",
+      "legende": "Proto",
+      "silhouette": "klein"
+     },
+     {
+      "id": "gruppe",
+      "art": "gruppe",
+      "text": "Gruppe",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "pr_gruppe_start"
+       },
+       {
+        "t": 4000,
+        "ort": "pr_gruppe_ende"
+       }
+      ],
+      "beispiel": true,
+      "quelle": "L3"
+     },
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "zeige_weg": true,
+      "beispiel": true,
+      "quelle": "Q1",
+      "weg": [
+       {
+        "t": 0,
+        "ort": "pr_gruppe_start"
+       },
+       {
+        "t": 3167,
+        "ort": "pr_proto_3"
+       },
+       {
+        "t": 6167,
+        "ort": "pr_proto3_ziel"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "art": "ziel",
+      "id": "ziel_proto",
+      "ort": "pr_proto_3",
+      "von": 0,
+      "bis": 3167,
+      "beispiel": true
+     },
+     {
+      "art": "ziel",
+      "id": "ziel_sammeln",
+      "ort": "pr_proto3_ziel",
+      "von": 3167,
+      "bis": 6167,
+      "beispiel": true
+     }
+    ],
+    "schritte": [
+     {
+      "id": "erscheinen",
+      "t": 0,
+      "ansage": "Drei Protos erscheinen",
+      "text": "Lauf zum Proto, der allein steht.",
+      "befehl": "Lauf zum einzelnen Proto.",
+      "bild": 1000
+     },
+     {
+      "id": "ziehen",
+      "t": 3167,
+      "ansage": "Proto mitnehmen",
+      "text": "Zieh ihn zu den anderen beiden Protos.",
+      "befehl": "Zieh ihn zu den anderen."
+     },
+     {
+      "id": "toeten",
+      "t": 6167,
+      "ansage": "Alle zusammen töten",
+      "text": "Mach Flächenschaden auf die Protos und Greer zugleich.",
+      "befehl": "Mach Flächenschaden.",
+      "bild": 11000
+     }
+    ]
+   }
+  }
+ ],
+ "ohne_szene": [
+  {
+   "karte": "AuraCorr.H",
+   "grund": "Dauerschaden in der Hitbox von Greer und den Titanen ohne Ablauf; die Karte sagt alles (nicht in die Hitbox)."
+  },
+  {
+   "karte": "SeedsDec.H",
+   "grund": "Nur CM, einmal beim Übergang auf 20 %; Orte der fallenden Rüstungsteile stehen nicht im Replay."
+  }
+ ]
+}

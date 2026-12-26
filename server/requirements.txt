@@ -1,0 +1,19 @@
+# Abhaengigkeiten des Server-Images (feste Versionen, gleich wie in der Entwicklungs-venv getestet).
+fastapi==0.167.0
+starlette==1.10.0
+pydantic==2.14.4
+uvicorn[standard]==0.56.0
+httpx==0.29.0
+websockets==17.4
+# Signaturpruefung der Discord-Knoepfe (Ed25519, interaktion.py).
+cryptography==51.0.1
+# Systemwerte der Statuskarte (statuskarte.py).
+psutil==7.2.2
+# Ruhende Verschluesselung (verschluesselung.py, Entscheidung E4): SQLCipher als Wheel mit
+# eingebautem SQLCipher (kein Systempaket noetig), age fuer Sicherungen und Migrationskopien.
+sqlcipher3==0.6.5
+pyrage==1.4.0
+# Glas-Bilder der Raid-Anmeldung (glas_bild.py): resvg als Wheel ohne Systempakete,
+# Zeitzonen der Gilden auch ohne Debian-Paket tzdata (termine.py, termin_post.py).
+resvg-py==0.5.0
+tzdata==2026.6
