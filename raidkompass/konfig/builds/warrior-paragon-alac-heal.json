@@ -1,0 +1,279 @@
+{
+ "id": "warrior-paragon-alac-heal",
+ "klasse": "Warrior",
+ "spezialisierung": "Paragon",
+ "anzeige_name": "Alacrity Heal Paragon",
+ "rolle": "alac_heal",
+ "nur_bosse": [],
+ "empfohlen": false,
+ "leicht": "wenig_tasten",
+ "chatcode": "[&DQILHjM3ShqmAAAAqAAAAK0BAACwAAAAcx0AAAAAAAAAAAAAAAAAAAAAAAABWQAA]",
+ "build": {
+  "spez": [
+   {
+    "id": 11,
+    "wahl": [
+     2,
+     3,
+     1
+    ],
+    "traits": [
+     1474,
+     1482,
+     1667
+    ]
+   },
+   {
+    "id": 51,
+    "wahl": [
+     3,
+     1,
+     3
+    ],
+    "traits": [
+     1381,
+     1484,
+     1657
+    ]
+   },
+   {
+    "id": 74,
+    "wahl": [
+     2,
+     2,
+     1
+    ],
+    "traits": [
+     2433,
+     2426,
+     2369
+    ]
+   }
+  ],
+  "heal": 14402,
+  "utilities": [
+   14403,
+   14528,
+   14408
+  ],
+  "elite": 76562,
+  "legenden": [],
+  "tiere": [],
+  "waffen": [
+   {
+    "satz": 1,
+    "haupt": "Staff",
+    "neben": null
+   }
+  ]
+ },
+ "pflicht": {
+  "traits": [],
+  "skills": [],
+  "waffen": []
+ },
+ "alternativen": {},
+ "ausruestung": {
+  "werte": [
+   {
+    "plaetze": [
+     "Helm",
+     "Shoulders",
+     "Coat",
+     "Gloves",
+     "Leggings",
+     "Boots",
+     "WeaponA1",
+     "WeaponA2",
+     "WeaponB1",
+     "WeaponB2"
+    ],
+    "erlaubt": [
+     1363
+    ]
+   },
+   {
+    "plaetze": [
+     "Backpack",
+     "Amulet",
+     "Accessory1",
+     "Accessory2",
+     "Ring1",
+     "Ring2"
+    ],
+    "erlaubt": [
+     1345
+    ]
+   }
+  ],
+  "rune": [
+   24839
+  ],
+  "sigille": [
+   {
+    "satz": 1,
+    "erlaubt": [
+     24551,
+     74326
+    ]
+   }
+  ],
+  "relikt": [
+   101116
+  ],
+  "infusionen": [
+   37125
+  ],
+  "essen": [
+   68634
+  ],
+  "verbrauch": [
+   67528
+  ]
+ },
+ "anzeige": {
+  "item:101116": {
+   "name": "Relikt von Febe",
+   "icon": "https://render.guildwars2.com/file/3B063D0B0BA20A0530086595F367F0149D9679F2/3187628.png"
+  },
+  "item:24551": {
+   "name": "Überlegenes Sigill des Wassers",
+   "icon": "https://render.guildwars2.com/file/F117A4F536901B0C69A618EEEB0DA6BDEB075FD8/220684.png"
+  },
+  "item:24839": {
+   "name": "Überlegene Rune des Wassers",
+   "icon": "https://render.guildwars2.com/file/50C5E3125234FF4525162A052335354D47B50D0F/220737.png"
+  },
+  "item:37125": {
+   "name": "Heilende +9 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/4F62FCB59814EF5F4DFDFBE7C4B6253F31BC587F/1465587.png"
+  },
+  "item:67528": {
+   "name": "Ertragreiches Wartungsöl",
+   "icon": "https://render.guildwars2.com/file/BA57FF7A052FFE37669F97A815BD28089FCFF0AD/219367.png"
+  },
+  "item:68634": {
+   "name": "Köstliches Reisbällchen",
+   "icon": "https://render.guildwars2.com/file/3FF95B9A7DA10501B9BA5AB7FEB24BFF65357B24/1341426.png"
+  },
+  "item:74326": {
+   "name": "Überlegenes Sigill der Transferenz",
+   "icon": "https://render.guildwars2.com/file/7A2021FB079CE4FC3A469CAE2B6E6273000E7D45/1201535.png"
+  },
+  "skill:14402": {
+   "name": "\"Bis ans Limit!\"",
+   "icon": "https://render.guildwars2.com/file/999EEC803BE421BD0835D8DC1EFE70C3A0EA0903/104117.png"
+  },
+  "skill:14403": {
+   "name": "\"Für höhere Gerechtigkeit!\"",
+   "icon": "https://render.guildwars2.com/file/80B5DF730EC3E24D7B08539C9749FF722AE5ADEE/103174.png"
+  },
+  "skill:14408": {
+   "name": "Banner der Taktik",
+   "icon": "https://render.guildwars2.com/file/6CA13E99B69F0150BCBD08D179D5464F39CEE84A/103917.png"
+  },
+  "skill:14528": {
+   "name": "Banner der Verteidigung",
+   "icon": "https://render.guildwars2.com/file/73B7B8A76934DAC798355ACC2C437EFFFB7EA23E/104142.png"
+  },
+  "skill:76562": {
+   "name": "\"Wir weichen niemals zurück!\"",
+   "icon": "https://render.guildwars2.com/file/C5740F0D6446CA01FCAA302D352D7F453E6A0709/3680223.png"
+  },
+  "spez:11": {
+   "name": "Taktik",
+   "icon": "https://render.guildwars2.com/file/373162E8DED2793801194E622FEDEF2DBBDA6F10/1012033.png"
+  },
+  "spez:51": {
+   "name": "Disziplin",
+   "icon": "https://render.guildwars2.com/file/D10B771D01C85DA404472EE90F35EF15B0B36240/1012031.png"
+  },
+  "spez:74": {
+   "name": "Paragon",
+   "icon": "https://render.guildwars2.com/file/B915D599CB40733130F7121B5CDE0BE42ED9E06C/3679904.png"
+  },
+  "trait:1381": {
+   "name": "Unerschütterlicher Fokus",
+   "icon": "https://render.guildwars2.com/file/20A8F34554C69CC12A6013AF002114F008557C0F/1012800.png"
+  },
+  "trait:1474": {
+   "name": "Trost des Soldaten",
+   "icon": "https://render.guildwars2.com/file/2159D86FF705FE12A0F7E8F061535CCC624464B1/2207775.png"
+  },
+  "trait:1482": {
+   "name": "Verbündete stärken",
+   "icon": "https://render.guildwars2.com/file/0CE3310F1A91D2DBF91C21E77BD311FA2DA5123D/1012827.png"
+  },
+  "trait:1484": {
+   "name": "Verdoppelte Standarten",
+   "icon": "https://render.guildwars2.com/file/3DD095F41404F7F043C70854AB944116F45570F7/1012801.png"
+  },
+  "trait:1657": {
+   "name": "Salvenbeherrschung",
+   "icon": "https://render.guildwars2.com/file/4E393624960EF6AA7D5C9CF27902FAFC180B5DB5/1012805.png"
+  },
+  "trait:1667": {
+   "name": "Kriegsmarsch",
+   "icon": "https://render.guildwars2.com/file/C84C9406450EC91C95F77A0BA66040533AA5C44F/2207777.png"
+  },
+  "trait:2369": {
+   "name": "Fiebriger Puls",
+   "icon": "https://render.guildwars2.com/file/A372A2E828F4A6EF4F0F2C205DA0E7E8EDC695C1/3680033.png"
+  },
+  "trait:2426": {
+   "name": "Belebendes Tempo",
+   "icon": "https://render.guildwars2.com/file/1473CC04EF16295D167629EB4E0D3EF53F282F05/3680031.png"
+  },
+  "trait:2433": {
+   "name": "Beruhigende Zunge",
+   "icon": "https://render.guildwars2.com/file/09E0E10AC5A6A5F011EFDC5B0FAF5ACBD43446ED/3680028.png"
+  },
+  "werte:1345": {
+   "name": "Verheerender",
+   "attribute": [
+    "Power",
+    "Healing",
+    "BoonDuration"
+   ]
+  },
+  "werte:1363": {
+   "name": "Verheerender",
+   "attribute": [
+    "Power",
+    "Healing",
+    "BoonDuration"
+   ]
+  }
+ },
+ "texte": {
+  "kurz": "Du heilst mit dem Stab und gibst mit vier Tasten Alacrity.",
+  "so_spielst_du": [
+   "Nutz \"Bis ans Limit!\" und \"Für höhere Gerechtigkeit!\", sobald sie bereit sind.",
+   "Drück F3 und F1, sobald sie bereit sind.",
+   "Du wechselst nie die Waffe, das Relikt von Febe gibt Eile.",
+   "Stirbst du oft, nimm Minnesänger- oder Spender-Ausrüstung."
+  ],
+  "ueben": "Üb am Golem, Alacrity dauerhaft zu halten. Schau dabei auf deine Boon-Leiste."
+ },
+ "links": {
+  "rotation": "https://www.youtube.com/watch?v=pLIeb-eTgUA",
+  "weitere": [
+   "https://gw2skills.net/editor/?PKSAYlFwuYesPGNm8W3TNA-DSJYqRBfZkYBUdCo7rhjEKbg3ifbWAA-e"
+  ]
+ },
+ "quelle": {
+  "art": "video",
+  "ersteller": "Nick The Infamous",
+  "url": "https://www.youtube.com/watch?v=pLIeb-eTgUA",
+  "abgerufen": "2026-12-30",
+  "stand_quelle": "Video vom 2025-11-01, Build-Link der Videobeschreibung",
+  "lizenz": null
+ },
+ "balance_stand": "2025-10-28",
+ "pruefung": {
+  "datum": "2026-12-30",
+  "status": "quelle_alt",
+  "faktencheck": "faktencheck-builds-ohne-sc.md#warrior-paragon-alac-heal"
+ },
+ "richtwert": null
+}

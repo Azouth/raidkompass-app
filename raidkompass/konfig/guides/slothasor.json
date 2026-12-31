@@ -43,7 +43,8 @@
    "titel": "Snow Crows: Slothasor",
    "url": "https://snowcrows.com/guides/raids/salvation-pass/slothasor",
    "datum": "2023-08-21",
-   "abruf": "2026-12-13"
+   "abruf": "2026-12-13",
+   "nur_link": true
   },
   "Q4": {
    "titel": "Elite Insights: Slothasor.cs (Karte, Radien)",
@@ -1340,7 +1341,7 @@
    "gift_wand_1": {
     "x": 7887,
     "y": 1235,
-    "quelle": "Q3",
+    "quelle": "Q1",
     "beispiel": true
    },
    "kite_boss_1": {
@@ -1460,19 +1461,19 @@
    "atem_vorn_mitte": {
     "x": 8229,
     "y": 781,
-    "quelle": "Q3",
+    "quelle": "Q1",
     "beispiel": true
    },
    "atem_seite": {
     "x": 8020,
     "y": 1007,
-    "quelle": "Q3",
+    "quelle": "Q1",
     "beispiel": true
    },
    "atem_hinten": {
     "x": 8193,
     "y": 1230,
-    "quelle": "Q3",
+    "quelle": "Q1",
     "beispiel": true
    },
    "wut_aus": {
@@ -1484,19 +1485,19 @@
    "wut_lauf_1": {
     "x": 8026,
     "y": 638,
-    "quelle": "Q3",
+    "quelle": "Q1",
     "beispiel": true
    },
    "wut_lauf_2": {
     "x": 7936,
     "y": 691,
-    "quelle": "Q3",
+    "quelle": "Q1",
     "beispiel": true
    },
    "wut_lauf_3": {
     "x": 7871,
     "y": 729,
-    "quelle": "Q3",
+    "quelle": "Q1",
     "beispiel": true
    },
    "sporen_aus": {
@@ -2691,7 +2692,7 @@
    "tun": "Töte sie mit Flächenschaden.",
    "verhalten": {
     "art": "fest",
-    "beleg": "Alle 30 Sekunden erscheinen vier Slublings (Wiki und eigene Logs, Snow Crows nennt fünf). Die Skizze zeigt einen beim Erscheinen.",
+    "beleg": "Alle 30 Sekunden erscheinen vier Slublings (Wiki und eigene Logs). Die Skizze zeigt einen beim Erscheinen.",
     "quelle": "Q8"
    },
    "zeit": {
@@ -2803,10 +2804,9 @@
   {
    "id": "furcht-dauer",
    "thema": "Dauer der Furcht",
-   "text": "Wiki und Snow Crows nennen 10 Sekunden Furcht, Elite Insights 8. In 11 eigenen Logs dauerte sie höchstens 5 Sekunden.",
+   "text": "Das Wiki nennt 10 Sekunden Furcht, Elite Insights 8. In 11 eigenen Logs dauerte sie höchstens 5 Sekunden.",
    "quellen": [
     "Q8",
-    "Q3",
     "Q4",
     "L3"
    ],
@@ -2817,25 +2817,10 @@
   {
    "id": "pilz-fuenfter",
    "thema": "Wer isst den fünften Pilz",
-   "text": "Snow Crows teilt vier Esser den Pilzen 1 bis 4 zu. Laut Wiki ist ein Esser 4 Minuten gesperrt: der fünfte Pilz kommt schon nach etwa 3:20. Meist endet der Kampf vorher, sonst springt ein Ersatz-Esser ein.",
-   "quellen": [
-    "Q3",
-    "Q8"
-   ],
+   "text": "Hardstuck teilt vier Esser ein. Laut Wiki ist ein Esser 4 Minuten gesperrt: der fünfte Pilz kommt schon nach etwa 3:20. Meist endet der Kampf vorher, sonst springt ein Ersatz-Esser ein.",
+   "quellen": ["Q1", "Q8"],
    "bezug": [
     "mechanik:Slub"
-   ]
-  },
-  {
-   "id": "gift-dauer",
-   "thema": "Gift ablegen",
-   "text": "Snow Crows nennt sechs Sekunden bis zur automatischen Ablage, Hardstuck acht. Leg das Gift früh mit der Sonderaktion ab.",
-   "quellen": [
-    "Q3",
-    "Q1"
-   ],
-   "bezug": [
-    "mechanik:Poison"
    ]
   },
   {
@@ -2853,12 +2838,8 @@
  "geklaert": [
   {
    "id": "pilz-orte",
-   "text": "Vier feste Orte, gemessen als Median aus 11 Kämpfen (Spielbuild 202990 bis 211604), Streuung 49 bis 200. Gegen den Uhrzeigersinn ab dem Eingang, alle 50 Sekunden einer (Wiki; Snow Crows nennt 60).",
-   "quellen": [
-    "Q7",
-    "Q8",
-    "Q3"
-   ]
+   "text": "Vier feste Orte, gemessen als Median aus 11 Kämpfen (Spielbuild 202990 bis 211604), Streuung 49 bis 200. Gegen den Uhrzeigersinn ab dem Eingang, alle 50 Sekunden einer (Wiki; Hardstuck nennt eine Minute).",
+   "quellen": ["Q7", "Q8", "Q1"]
   },
   {
    "id": "giftpilz-orte",
@@ -3300,7 +3281,7 @@
       "art": "du",
       "text": "Du",
       "beispiel": true,
-      "quelle": "Q3",
+      "quelle": "Q1",
       "zeige_weg": true,
       "weg": [
        {
@@ -3475,7 +3456,7 @@
       "art": "du",
       "text": "Du",
       "beispiel": true,
-      "quelle": "Q3",
+      "quelle": "Q1",
       "zeige_weg": true,
       "nur_in": [
        "laufen"
@@ -3716,7 +3697,7 @@
       "id": "gruppe",
       "art": "gruppe",
       "beispiel": true,
-      "quelle": "Q3",
+      "quelle": "Q1",
       "nur_in": [
        "rand"
       ],
@@ -3740,7 +3721,7 @@
       "art": "du",
       "text": "Du",
       "beispiel": true,
-      "quelle": "Q3",
+      "quelle": "Q1",
       "zeige_weg": true,
       "nur_in": [
        "rand"
@@ -3772,7 +3753,7 @@
       "id": "gruppe_stack",
       "art": "gruppe",
       "beispiel": true,
-      "quelle": "Q3",
+      "quelle": "Q1",
       "nur_in": [
        "stack"
       ],
@@ -3796,7 +3777,7 @@
       "art": "du",
       "text": "Du",
       "beispiel": true,
-      "quelle": "Q3",
+      "quelle": "Q1",
       "nur_in": [
        "stack"
       ],
@@ -4046,7 +4027,7 @@
       "art": "du",
       "text": "Du",
       "beispiel": true,
-      "quelle": "Q3",
+      "quelle": "Q1",
       "zeige_weg": true,
       "weg": [
        {
@@ -4071,7 +4052,7 @@
       "art": "du",
       "text": "Du",
       "beispiel": true,
-      "quelle": "Q3",
+      "quelle": "Q1",
       "nur_in": [
        "vorn"
       ],

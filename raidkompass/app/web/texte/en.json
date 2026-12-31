@@ -473,15 +473,70 @@
   "quelle_alt": "{quelle} hasn't updated this build since the patch on {datum}. Small changes are possible.",
   "quelle_alt_video": "{quelle} showed this build before the patch from {datum}. It should still work, but may deal a bit less damage.",
   "empfohlen": "Recommended",
-  "einsteiger": "For beginners",
-  "schwierigkeit": {
-   "1": "easy to learn",
-   "2": "medium",
-   "3": "hard to learn"
-  },
   "leicht": {
    "wenig_tasten": "Few buttons",
    "einfache_rotation": "Easy rotation"
+  },
+  "bezug": {
+   "pill": "Own gear",
+   "satz": "Needs its own gear: {liste}.",
+   "eintrag": "\"{name}\" on {gruppen} ({teile} pieces)",
+   "eintrag_eins": "\"{name}\" on {gruppen} (1 piece)",
+   "suchen": "{gruppe} \"{name}\": search the Trading Post for \"{suche}\".",
+   "nicht_kaufbar": "{gruppe} \"{name}\" can't be bought as exotic. Keep what you have for now.",
+   "gruppe": {
+    "ruestung": "Armor",
+    "waffe": "Weapons",
+    "schmuck": "Trinkets",
+    "ruecken": "Back item"
+   },
+   "name": {
+    "harrier": "Harrier's",
+    "minstrel": "Minstrel's",
+    "magi": "Magi's",
+    "giver": "Giver's",
+    "dragon": "Dragon's",
+    "diviner": "Diviner's",
+    "ritualist": "Ritualist's"
+   },
+   "suche": {
+    "harrier": {
+     "ruestung": "Harrier's",
+     "waffe": "of Severance",
+     "schmuck": "Brandspark"
+    },
+    "minstrel": {
+     "ruestung": "Minstrel's",
+     "waffe": "Minstrel's",
+     "schmuck": "Freshwater Pearl Orichalcum"
+    },
+    "magi": {
+     "ruestung": "Magi's",
+     "waffe": "Magi's"
+    },
+    "giver": {
+     "ruestung": "Giver's",
+     "waffe": "Giver's"
+    },
+    "dragon": {
+     "ruestung": "Dragon's",
+     "waffe": "Jade Tech",
+     "schmuck": "Jade Orichalcum"
+    },
+    "diviner": {
+     "ruestung": "Diviner's",
+     "waffe": "Diviner's",
+     "schmuck": "Serpentite Orichalcum"
+    },
+    "ritualist": {
+     "ruestung": "Ritualist's",
+     "waffe": "Shadow Serpent",
+     "schmuck": "Polished-Resin Orichalcum"
+    }
+   },
+   "ersatz": {
+    "berserker": "Regular Berserker's stats work too, at a small cost in damage."
+   }
   },
   "unterreiter": {
    "build": "Build",
@@ -516,13 +571,19 @@
   "quelle": "Source: {name}",
   "ersteller": "Build by {name}",
   "quelle_art": {
-   "snowcrows_fakten": "Snow Crows",
+   "video": "Video",
    "metabattle": "MetaBattle",
-   "eigen": "Raidkompass",
-   "video": "Video"
+   "aw2": "Accessibility Wars",
+   "eigen": "Raidkompass"
   },
-  "lizenz": "Build data from MetaBattle, shortened and adapted by us. License: {lizenz}.",
+  "lizenz": "Build from {quelle}, shortened, translated and expanded with our own texts.",
+  "lizenz_quelle": "Go to source",
+  "lizenz_name": "License: {lizenz}",
   "begriff": {
+   "li": {
+    "wort": "Low Intensity",
+    "erklaerung": "LI for short: a build that deals good damage with just a few buttons."
+   },
    "dps": {
     "wort": "DPS",
     "erklaerung": "Damage per second. If you play DPS, your main job is damage."
@@ -583,9 +644,9 @@
     "wort": "kits",
     "erklaerung": "Engineer tool kits, for example the Grenade Kit. A kit briefly replaces your weapon."
    },
-   "li": {
-    "wort": "Low Intensity",
-    "erklaerung": "LI for short: a build that deals good damage with just a few buttons."
+   "ausruestung": {
+    "wort": "own gear",
+    "erklaerung": "The standard is Berserker's (Power) and Viper's (Condi). Other stats you buy separately. Exotic gear from the Trading Post is enough to start."
    }
   },
   "attribute": {
@@ -753,6 +814,19 @@
    },
    "andere_werte": "different stats",
    "nur_ein_satz": "The build only uses one weapon set."
+  },
+  "snowcrows": {
+   "titel": "Benchmark on Snow Crows",
+   "satz": "The builds there are for experienced players: usually more keys and their own gear.",
+   "link": "See the benchmark variant on Snow Crows",
+   "ansehen": "View",
+   "kein_eigener": "We don't have our own build for this.",
+   "siehe": "The same job is covered here by:"
+  },
+  "danke": {
+   "titel": "Thanks",
+   "satz": "Many builds here come from the videos of these creators. Thanks for making them!",
+   "kanal": "{name}: see channel"
   }
  },
  "fehler": {
@@ -1784,9 +1858,9 @@
   "ueben_titel": "Practice on the golem",
   "golem_knopf": "Training golem guide",
   "rotation": {
-   "snowcrows": "Rotation on Snow Crows",
-   "metabattle": "Build on MetaBattle",
    "video": "Video by {name}",
+   "metabattle": "Build on MetaBattle",
+   "aw2": "Build on Accessibility Wars",
    "andere": "Rotation in browser"
   },
   "browser_satz": "Opens in your browser.",
@@ -2548,6 +2622,9 @@
   "lizenz_lizenz": "License",
   "ei_text_knopf": "Elite Insights license",
   "ei_text_fehlt": "This version doesn't include the Elite Insights license text.",
+  "inhalte_titel": "Content and thanks",
+  "inhalte_text": "Build data and ideas we take from others or link to.",
+  "inhalt_name": "From whom",
   "loeschen_titel": "Delete local data",
   "loeschen_text": "Deletes analyses, cache and settings on this PC. Your arcdps logs stay. Afterwards, you sign in again.",
   "loeschen_knopf": "Delete local data…",
@@ -4009,6 +4086,8 @@
   "rueckfall_feld": "Backup plan if it goes wrong",
   "videos_titel": "Videos",
   "videos_unter": "Opens in your browser, not in the app",
+  "mehr_zum_boss": "More on this boss:",
+  "mehr_fehler": "The link didn't open. Try again in a moment.",
   "video_art": {
    "erklaerung": "Explainer",
    "pov": "POV",

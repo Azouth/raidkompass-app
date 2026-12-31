@@ -1,0 +1,298 @@
+{
+ "id": "necromancer-scourge-alac-heal",
+ "klasse": "Necromancer",
+ "spezialisierung": "Scourge",
+ "anzeige_name": "Alacrity Heal Scourge",
+ "rolle": "alac_heal",
+ "nur_bosse": [],
+ "empfohlen": false,
+ "chatcode": "[&DQgTNTIePD0SAAAAJBcAACEXAAByFgAAlQAAAAAAAAAAAAAAAAAAAAAAAAADWQA2AGcAAA==]",
+ "build": {
+  "spez": [
+   {
+    "id": 19,
+    "wahl": [
+     1,
+     1,
+     3
+    ],
+    "traits": [
+     780,
+     789,
+     778
+    ]
+   },
+   {
+    "id": 50,
+    "wahl": [
+     2,
+     3,
+     1
+    ],
+    "traits": [
+     898,
+     892,
+     889
+    ]
+   },
+   {
+    "id": 60,
+    "wahl": [
+     1,
+     3,
+     3
+    ],
+    "traits": [
+     2167,
+     2123,
+     2080
+    ]
+   }
+  ],
+  "heal": 10527,
+  "utilities": [
+   42935,
+   41615,
+   40274
+  ],
+  "elite": 10646,
+  "legenden": [],
+  "tiere": [],
+  "waffen": [
+   {
+    "satz": 1,
+    "haupt": "Staff",
+    "neben": null
+   },
+   {
+    "satz": 2,
+    "haupt": "Pistol",
+    "neben": "Warhorn"
+   }
+  ]
+ },
+ "pflicht": {
+  "traits": [],
+  "skills": [],
+  "waffen": []
+ },
+ "alternativen": {},
+ "ausruestung": {
+  "werte": [
+   {
+    "plaetze": [
+     "Helm",
+     "Shoulders",
+     "Coat",
+     "Gloves",
+     "Leggings",
+     "Boots",
+     "WeaponA1",
+     "WeaponA2",
+     "WeaponB1",
+     "WeaponB2"
+    ],
+    "erlaubt": [
+     1363
+    ]
+   },
+   {
+    "plaetze": [
+     "Backpack",
+     "Amulet",
+     "Accessory1",
+     "Accessory2",
+     "Ring1",
+     "Ring2"
+    ],
+    "erlaubt": [
+     1345
+    ]
+   }
+  ],
+  "rune": [
+   24842
+  ],
+  "sigille": [
+   {
+    "satz": 1,
+    "erlaubt": [
+     74326,
+     24551
+    ]
+   },
+   {
+    "satz": 2,
+    "erlaubt": [
+     74326,
+     24551
+    ]
+   }
+  ],
+  "relikt": [
+   101139
+  ],
+  "infusionen": [
+   37125,
+   86180
+  ],
+  "essen": [
+   68634
+  ],
+  "verbrauch": [
+   67528,
+   87329
+  ]
+ },
+ "anzeige": {
+  "item:101139": {
+   "name": "Relikt des Mitternachtskönigs",
+   "icon": "https://render.guildwars2.com/file/C0602C3D27B10AC815D4B9F0DF0E4C3D23D12E9F/3187630.png"
+  },
+  "item:24551": {
+   "name": "Überlegenes Sigill des Wassers",
+   "icon": "https://render.guildwars2.com/file/F117A4F536901B0C69A618EEEB0DA6BDEB075FD8/220684.png"
+  },
+  "item:24842": {
+   "name": "Überlegene Rune des Mönchs",
+   "icon": "https://render.guildwars2.com/file/E028F4BC03E9EC36A368712463D824CEC30FCCDA/220738.png"
+  },
+  "item:37125": {
+   "name": "Heilende +9 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/4F62FCB59814EF5F4DFDFBE7C4B6253F31BC587F/1465587.png"
+  },
+  "item:67528": {
+   "name": "Ertragreiches Wartungsöl",
+   "icon": "https://render.guildwars2.com/file/BA57FF7A052FFE37669F97A815BD28089FCFF0AD/219367.png"
+  },
+  "item:68634": {
+   "name": "Köstliches Reisbällchen",
+   "icon": "https://render.guildwars2.com/file/3FF95B9A7DA10501B9BA5AB7FEB24BFF65357B24/1341426.png"
+  },
+  "item:74326": {
+   "name": "Überlegenes Sigill der Transferenz",
+   "icon": "https://render.guildwars2.com/file/7A2021FB079CE4FC3A469CAE2B6E6273000E7D45/1201535.png"
+  },
+  "item:86180": {
+   "name": "Mystische +9 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/4F62FCB59814EF5F4DFDFBE7C4B6253F31BC587F/1465587.png"
+  },
+  "item:87329": {
+   "name": "Holografische Super-Hähnchenkeule",
+   "icon": "https://render.guildwars2.com/file/63FAF44C68E9CB42FAC30B062D0B0E964F02FFE7/1964003.png"
+  },
+  "skill:10527": {
+   "name": "Brunnen des Blutes",
+   "icon": "https://render.guildwars2.com/file/F7E56628560660BBD504BB1661934814DD41A9A5/103097.png"
+  },
+  "skill:10646": {
+   "name": "Fleisch-Golem herbeirufen",
+   "icon": "https://render.guildwars2.com/file/0C9376D8AC320CB10F43D6F9D37B5458316AC9DF/103840.png"
+  },
+  "skill:40274": {
+   "name": "Spur der Pein",
+   "icon": "https://render.guildwars2.com/file/707877465DF8AD08E7E7F30EC908CAA4684D203B/1770544.png"
+  },
+  "skill:41615": {
+   "name": "Schlangenzapfer",
+   "icon": "https://render.guildwars2.com/file/BFA50C4A02B565C5945562397CC3BEEFA11080C8/1770545.png"
+  },
+  "skill:42935": {
+   "name": "Austrocknen",
+   "icon": "https://render.guildwars2.com/file/7FAE663D18010ECB183436E00B4532900A941292/1770542.png"
+  },
+  "spez:19": {
+   "name": "Blutmagie",
+   "icon": "https://render.guildwars2.com/file/D1D9C63AD9CC05FC1B19970556B0C1E0ADD77905/1012006.png"
+  },
+  "spez:50": {
+   "name": "Seelenernte",
+   "icon": "https://render.guildwars2.com/file/A5A95CB5FADD99F59E07400907F0782B659574A9/1012010.png"
+  },
+  "spez:60": {
+   "name": "Pestbringer",
+   "icon": "https://render.guildwars2.com/file/1407ADE7787A6BF6E457F5FA6DFA1062A5FA93FD/1769892.png"
+  },
+  "trait:2080": {
+   "name": "Wüsten-Ermächtigung",
+   "icon": "https://render.guildwars2.com/file/2459E053ADCC6A6064DD505CC03FEA767D12DBB6/1769970.png"
+  },
+  "trait:2123": {
+   "name": "Herold des Leids",
+   "icon": "https://render.guildwars2.com/file/A4779F3D1924A75A58C0C100E82A0923A46C5CBD/1769968.png"
+  },
+  "trait:2167": {
+   "name": "Schleifende Kiesel",
+   "icon": "https://render.guildwars2.com/file/CA5C4DFB464203434617C1605879A8A77D11CDB4/1769964.png"
+  },
+  "trait:778": {
+   "name": "Transfusion",
+   "icon": "https://render.guildwars2.com/file/7732E03BF4E6CD02BAFF0DDC04780A6F177549CE/1012542.png"
+  },
+  "trait:780": {
+   "name": "Ritual des Lebens",
+   "icon": "https://render.guildwars2.com/file/9348E1E1E5F166C69149984029A15FE2F2D9F40D/1012534.png"
+  },
+  "trait:789": {
+   "name": "Leben aus dem Tode",
+   "icon": "https://render.guildwars2.com/file/B8310A13D0A908D9BBFC2607010AF79E399394AE/1012537.png"
+  },
+  "trait:889": {
+   "name": "Ewiges Leben",
+   "icon": "https://render.guildwars2.com/file/AEE06B525C42EFB8E47A3D23FED87DF2473793CF/2261508.png"
+  },
+  "trait:892": {
+   "name": "Todesangst",
+   "icon": "https://render.guildwars2.com/file/0FF8E9ACE2E2105C0CF69696D12AADC000EF75A5/1012587.png"
+  },
+  "trait:898": {
+   "name": "Seelenzeichen",
+   "icon": "https://render.guildwars2.com/file/33961B371EDB0C0DC8FCC9963E0C9F103D6891DB/1012583.png"
+  },
+  "werte:1345": {
+   "name": "Verheerender",
+   "attribute": [
+    "Power",
+    "Healing",
+    "BoonDuration"
+   ]
+  },
+  "werte:1363": {
+   "name": "Verheerender",
+   "attribute": [
+    "Power",
+    "Healing",
+    "BoonDuration"
+   ]
+  }
+ },
+ "texte": {
+  "kurz": "Du heilst vor allem mit Barriere und gibst darüber Alacrity.",
+  "so_spielst_du": [
+   "Jede Barriere, die du gibst, gibt auch Alacrity.",
+   "Nutz Sandschatten manifestieren, Sand-Kaskade und Sandsturm-Schleier, sobald sie bereit sind.",
+   "Bleib meist auf dem Stab und setz seine Male zum Heilen.",
+   "Wechsle nur in ruhigen Momenten zu Pistole und Kriegshorn.",
+   "Mehr Tipps stehen auf der MetaBattle-Seite."
+  ],
+  "ueben": "Üb am Golem, Alacrity dauerhaft zu halten. Schau dabei auf deine Boon-Leiste."
+ },
+ "links": {
+  "rotation": "https://metabattle.com/wiki/Build:Scourge_-_Alacrity_Support_Healer",
+  "weitere": []
+ },
+ "quelle": {
+  "art": "metabattle",
+  "url": "https://metabattle.com/wiki/Build:Scourge_-_Alacrity_Support_Healer",
+  "abgerufen": "2026-12-30",
+  "stand_quelle": "Seite bearbeitet am 2026-02-06",
+  "lizenz": "CC BY-SA 4.0"
+ },
+ "balance_stand": "2026-01-13",
+ "pruefung": {
+  "datum": "2026-12-30",
+  "status": "quelle_alt",
+  "faktencheck": "faktencheck-builds-ohne-sc.md#necromancer-scourge-alac-heal"
+ },
+ "richtwert": null
+}

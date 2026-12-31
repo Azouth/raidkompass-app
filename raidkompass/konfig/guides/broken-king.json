@@ -32,7 +32,8 @@
    "titel": "Snow Crows: Statues of Grenth",
    "url": "https://snowcrows.com/guides/raids/hall-of-chains/statues-of-grenth",
    "datum": "2023-08-24",
-   "abruf": "2026-12-13"
+   "abruf": "2026-12-13",
+   "nur_link": true
   },
   "Q2": {
    "titel": "Hardstuck: Statues of Grenth",
@@ -100,6 +101,11 @@
    "log": "guide-messung/broken-king-szenen.json",
    "modus": "normal",
    "abruf": "2026-12-20"
+  },
+  "Q11": {
+   "titel": "Guild Wars 2 Wiki: King's Wrath",
+   "url": "https://wiki.guildwars2.com/wiki/King%27s_Wrath",
+   "abruf": "2026-12-30"
   }
  },
  "begriffe": [
@@ -121,7 +127,7 @@
   },
   {
    "wort": "Jackal Portal",
-   "erklaerung": "Ein Portal am Rand der Plattform, so nennt es Snow Crows. Im Spiel ist es ein Sand Portal. In der Nähe steht der Tank."
+   "erklaerung": "Ein Portal am Rand der Plattform, im Spiel heißt es Sand Portal. Darüber kommst du nach dem Kampf zurück."
   },
   {
    "wort": "Green",
@@ -399,7 +405,7 @@
    "k_vorn": {
     "x": 4578,
     "y": 8314,
-    "quelle": "Q1",
+    "quelle": "Q5",
     "beispiel": true
    },
    "rs_riss_1": {
@@ -642,7 +648,7 @@
     "ort": "aufstieg",
     "richtung": 300,
     "text": "Aufstieg über die Klippen",
-    "quelle": "Q1"
+    "quelle": "geschaetzt"
    }
   }
  },
@@ -687,7 +693,6 @@
     "Cracks",
     "Cone AoE",
     "Cone Shards",
-    "dreiecke",
     "koenig"
    ],
    "was": "Ab 20 Sekunden erscheint je 2 % Leben ein Green, dazu Eisrisse.",
@@ -704,47 +709,6 @@
        "breite": 100,
        "r": 450,
        "text": "Kegel: nie davor"
-      },
-      {
-       "art": "bodenfeld",
-       "mechanik": "dreiecke",
-       "punkte": [
-        {
-         "winkel": 150,
-         "anteil": 0.324
-        },
-        {
-         "winkel": 175,
-         "anteil": 0.324
-        },
-        {
-         "winkel": 162,
-         "anteil": 0.424
-        }
-       ],
-       "boden": "warnung",
-       "beispiel": true,
-       "text": "Dreieck: raus"
-      },
-      {
-       "art": "bodenfeld",
-       "mechanik": "dreiecke",
-       "punkte": [
-        {
-         "winkel": 20,
-         "anteil": 0.294
-        },
-        {
-         "winkel": 45,
-         "anteil": 0.294
-        },
-        {
-         "winkel": 32,
-         "anteil": 0.4
-        }
-       ],
-       "boden": "warnung",
-       "beispiel": true
       },
       {
        "art": "boss",
@@ -836,47 +800,6 @@
        "text": "Eisriss: raus"
       },
       {
-       "art": "bodenfeld",
-       "mechanik": "dreiecke",
-       "punkte": [
-        {
-         "winkel": 150,
-         "anteil": 0.324
-        },
-        {
-         "winkel": 175,
-         "anteil": 0.324
-        },
-        {
-         "winkel": 162,
-         "anteil": 0.424
-        }
-       ],
-       "boden": "warnung",
-       "beispiel": true,
-       "text": "Dreieck: raus"
-      },
-      {
-       "art": "bodenfeld",
-       "mechanik": "dreiecke",
-       "punkte": [
-        {
-         "winkel": 20,
-         "anteil": 0.294
-        },
-        {
-         "winkel": 45,
-         "anteil": 0.294
-        },
-        {
-         "winkel": 32,
-         "anteil": 0.4
-        }
-       ],
-       "boden": "warnung",
-       "beispiel": true
-      },
-      {
        "art": "boss",
        "ort": "mitte"
       },
@@ -929,47 +852,6 @@
        "breite": 40,
        "farbe": "blau",
        "text": "Eisriss: raus"
-      },
-      {
-       "art": "bodenfeld",
-       "mechanik": "dreiecke",
-       "punkte": [
-        {
-         "winkel": 150,
-         "anteil": 0.324
-        },
-        {
-         "winkel": 175,
-         "anteil": 0.324
-        },
-        {
-         "winkel": 162,
-         "anteil": 0.424
-        }
-       ],
-       "boden": "warnung",
-       "beispiel": true,
-       "text": "Dreieck: raus"
-      },
-      {
-       "art": "bodenfeld",
-       "mechanik": "dreiecke",
-       "punkte": [
-        {
-         "winkel": 20,
-         "anteil": 0.294
-        },
-        {
-         "winkel": 45,
-         "anteil": 0.294
-        },
-        {
-         "winkel": 32,
-         "anteil": 0.4
-        }
-       ],
-       "boden": "warnung",
-       "beispiel": true
       },
       {
        "art": "boss",
@@ -1185,25 +1067,6 @@
    "material": "eis"
   },
   {
-   "id": "dreiecke",
-   "form": "bodenfeld",
-   "farbe": "orange",
-   "quelle": "Q1",
-   "text": {
-    "name": "Orange Dreiecke",
-    "was": "Orange Dreiecke liegen verteilt auf der Plattform und explodieren in Frost.",
-    "ausweichen": "Geh aus jedem orangen Dreieck."
-   },
-   "art": "ausweichen",
-   "info": "Orange Dreiecke explodieren in Frost.",
-   "tun": "Geh aus jedem orangen Dreieck.",
-   "verhalten": {
-    "art": "fest",
-    "beleg": "Die orangen Dreiecke liegen verteilt auf der Plattform und explodieren dort in Frost.",
-    "quelle": "Q1"
-   }
-  },
-  {
    "ei_name": "Cone Shards",
    "form": "kegel",
    "r": 450,
@@ -1242,8 +1105,8 @@
    },
    {
     "thema": "Boons",
-    "heute": "Mit dem Kegel stackt der König bis zu 10 Might, Fury und Resistance. Ein Boon-Strip hilft, ist aber kein Muss.",
-    "quelle": "Q1",
+    "heute": "Mit dem Kegel gibt sich der König Might, Fury und Resistance. Ein Boon-Strip nimmt sie ihm wieder.",
+    "quelle": "Q11",
     "sicherheit": "sicher"
    },
    {
@@ -1305,18 +1168,6 @@
    ]
   },
   {
-   "id": "tank-platz",
-   "thema": "Wo der Tank steht",
-   "text": "Snow Crows nennt den Tank nahe dem Jackal Portal. Wo das Portal liegt, ist nicht belegt.",
-   "quellen": [
-    "Q1",
-    "Q5"
-   ],
-   "bezug": [
-    "ort:tank"
-   ]
-  },
-  {
    "id": "glaciate-dauer",
    "thema": "Wie lange der vierte Stack einfriert",
    "text": "Eine ältere Skizze nennt 10 Sekunden. Andere Quellen nennen keine Dauer.",
@@ -1338,28 +1189,13 @@
    "bezug": [
     "cheese:0"
    ]
-  },
-  {
-   "id": "dreiecke-ort",
-   "thema": "Wo die orangen Dreiecke liegen",
-   "text": "Snow Crows nennt orange Dreiecke über die Arena verteilt. Zahl, Größe und Ort sind nicht belegt, die Skizze zeigt zwei Beispiele.",
-   "quellen": [
-    "Q1"
-   ],
-   "bezug": [
-    "mechanik:dreiecke"
-   ]
   }
  ],
  "geklaert": [
   {
    "id": "green-takt",
-   "text": "Ein Green je 2 % Leben: das Wiki, Snow Crows und Hardstuck sagen es, und das Top-Log hat 49 für 98 %. GuildJen (1 %) irrt.",
-   "quellen": [
-    "Q5",
-    "Q1",
-    "Q6"
-   ]
+   "text": "Ein Green je 2 % Leben: das Wiki und Hardstuck sagen es, und das Top-Log hat 49 für 98 %. GuildJen (1 %) irrt.",
+   "quellen": ["Q5", "Q2", "Q6"]
   },
   {
    "id": "statues-limitation",
@@ -1942,7 +1778,7 @@
        "falsch"
       ],
       "beispiel": true,
-      "quelle": "Q1",
+      "quelle": "Q5",
       "weg": [
        {
         "t": 0,
@@ -2755,24 +2591,6 @@
       "text": "Merk dir: Die Risse bleiben eine halbe Minute liegen.",
       "befehl": "Lauf um die Risse herum."
      }
-    ]
-   }
-  },
-  {
-   "id": "dreiecke",
-   "name": "Raus aus den Dreiecken",
-   "karten": [
-    "dreiecke"
-   ],
-   "zuordnung": {
-    "rollen": {
-     "dps": null,
-     "heiler": null,
-     "tank": null
-    },
-    "schritte": [
-     "kampf",
-     "ende"
     ]
    }
   }

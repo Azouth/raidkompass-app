@@ -1,5 +1,362 @@
 {
+ "_zweck": "Nur Adressen auf Seiten von Snow Crows, keine Inhalte. builds: Seite je Spezialisierung und Schadensart fuer den Knopf auf der Kampfseite ({\"<Spec wie bei EI>\": {\"power\": \"<url>\", \"condi\": \"<url>\"}}, ohne Eintrag die Uebersicht rueckfall). raid_plaetze: Raid-Plaetze mit unserer eigenen Einordnung (Klasse, Spezialisierung, Rolle) und dem Link 'Benchmark-Variante bei Snow Crows'; siehe = id eines Builds von uns, der dieselbe Aufgabe uebernimmt. Nur https:// auf host (snowcrows_links.py prueft das), geoeffnet im Browser, nie im App-Fenster.",
  "host": "snowcrows.com",
  "rueckfall": "https://snowcrows.com/builds/raids",
- "builds": {}
+ "builds": {
+  "Berserker": {
+   "condi": "https://snowcrows.com/builds/raids/warrior/condition-berserker-longbow-sword-torch",
+   "power": "https://snowcrows.com/builds/raids/warrior"
+  },
+  "Bladesworn": {
+   "condi": "https://snowcrows.com/builds/raids/warrior/condition-bladesworn-sword-pistol"
+  },
+  "Chronomancer": {
+   "condi": "https://snowcrows.com/builds/raids/mesmer/condition-chronomancer-staff-scepter-pistol",
+   "power": "https://snowcrows.com/builds/raids/mesmer"
+  },
+  "Daredevil": {
+   "condi": "https://snowcrows.com/builds/raids/thief",
+   "power": "https://snowcrows.com/builds/raids/thief"
+  },
+  "Deadeye": {
+   "power": "https://snowcrows.com/builds/raids/thief"
+  },
+  "Dragonhunter": {
+   "power": "https://snowcrows.com/builds/raids/guardian"
+  },
+  "Druid": {
+   "condi": "https://snowcrows.com/builds/raids/ranger/condition-druid-dagger-torch-axe-dagger"
+  },
+  "Firebrand": {
+   "condi": "https://snowcrows.com/builds/raids/guardian/condition-firebrand-axe-torch-pistol-pistol"
+  },
+  "Galeshot": {
+   "power": "https://snowcrows.com/builds/raids/ranger/power-galeshot-longbow-axe-axe"
+  },
+  "Harbinger": {
+   "condi": "https://snowcrows.com/builds/raids/necromancer/condition-harbinger-pistol-torch-scepter-dagger",
+   "power": "https://snowcrows.com/builds/raids/necromancer/power-harbinger-greatsword-spear"
+  },
+  "Herald": {
+   "power": "https://snowcrows.com/builds/raids/revenant/power-herald-staff-sword-sword"
+  },
+  "Holosmith": {
+   "condi": "https://snowcrows.com/builds/raids/engineer/condition-holosmith-pistol-pistol",
+   "power": "https://snowcrows.com/builds/raids/engineer/power-holosmith-sword-pistol"
+  },
+  "Luminary": {
+   "power": "https://snowcrows.com/builds/raids/guardian/power-luminary-spear-greatsword"
+  },
+  "Mechanist": {
+   "condi": "https://snowcrows.com/builds/raids/engineer",
+   "power": "https://snowcrows.com/builds/raids/engineer/power-mechanist-rifle"
+  },
+  "Mirage": {
+   "condi": "https://snowcrows.com/builds/raids/mesmer"
+  },
+  "Reaper": {
+   "condi": "https://snowcrows.com/builds/raids/necromancer",
+   "power": "https://snowcrows.com/builds/raids/necromancer"
+  },
+  "Renegade": {
+   "condi": "https://snowcrows.com/builds/raids/revenant"
+  },
+  "Ritualist": {
+   "power": "https://snowcrows.com/builds/raids/necromancer/power-ritualist-greatsword-spear"
+  },
+  "Scourge": {
+   "condi": "https://snowcrows.com/builds/raids/necromancer/condition-scourge-scepter-torch-pistol"
+  },
+  "Scrapper": {
+   "power": "https://snowcrows.com/builds/raids/engineer/power-scrapper-hammer"
+  },
+  "Soulbeast": {
+   "condi": "https://snowcrows.com/builds/raids/ranger",
+   "power": "https://snowcrows.com/builds/raids/ranger"
+  },
+  "Spellbreaker": {
+   "power": "https://snowcrows.com/builds/raids/warrior"
+  },
+  "Tempest": {
+   "condi": "https://snowcrows.com/builds/raids/elementalist",
+   "power": "https://snowcrows.com/builds/raids/elementalist"
+  },
+  "Thief": {
+   "condi": "https://snowcrows.com/builds/raids/thief/condition-thief-axe-dagger-only"
+  },
+  "Untamed": {
+   "power": "https://snowcrows.com/builds/raids/ranger"
+  },
+  "Virtuoso": {
+   "condi": "https://snowcrows.com/builds/raids/mesmer/condition-virtuoso-dagger-sword-pistol",
+   "power": "https://snowcrows.com/builds/raids/mesmer"
+  },
+  "Warrior": {
+   "power": "https://snowcrows.com/builds/raids/warrior"
+  },
+  "Weaver": {
+   "condi": "https://snowcrows.com/builds/raids/elementalist"
+  },
+  "Willbender": {
+   "condi": "https://snowcrows.com/builds/raids/guardian",
+   "power": "https://snowcrows.com/builds/raids/guardian/power-willbender-spear-greatsword"
+  }
+ },
+ "_stand": "Aus den Raid-Buildlisten je Beruf; je Spec und Art der eindeutige reine DPS-Build (ohne Boon, Heal, Kite, Beginner, Celestial, Inferno), bei mehreren die Berufsseite, ohne Build kein Eintrag.",
+ "raid_plaetze": [
+  {
+   "id": "elementalist-evoker-alac-heal",
+   "klasse": "Elementalist",
+   "spezialisierung": "Evoker",
+   "rolle": "alac_heal",
+   "url": "https://snowcrows.com/builds/raids/elementalist/heal-alacrity-evoker-otter"
+  },
+  {
+   "id": "elementalist-evoker-alac-power-dps",
+   "klasse": "Elementalist",
+   "spezialisierung": "Evoker",
+   "rolle": "alac_dps",
+   "url": "https://snowcrows.com/builds/raids/elementalist/power-alacrity-evoker-scepter-dagger"
+  },
+  {
+   "id": "elementalist-tempest-power-dps",
+   "klasse": "Elementalist",
+   "spezialisierung": "Tempest",
+   "rolle": "power_dps",
+   "url": "https://snowcrows.com/builds/raids/elementalist/beginner-power-tempest-scepter-dagger"
+  },
+  {
+   "id": "elementalist-weaver-condi-dps",
+   "klasse": "Elementalist",
+   "spezialisierung": "Weaver",
+   "rolle": "condi_dps",
+   "url": "https://snowcrows.com/builds/raids/elementalist/beginner-condition-weaver-scepter-warhorn"
+  },
+  {
+   "id": "engineer-amalgam-power-dps",
+   "klasse": "Engineer",
+   "spezialisierung": "Amalgam",
+   "rolle": "power_dps",
+   "url": "https://snowcrows.com/builds/raids/engineer/power-amalgam-hammer"
+  },
+  {
+   "id": "engineer-mechanist-condi-dps",
+   "klasse": "Engineer",
+   "spezialisierung": "Mechanist",
+   "rolle": "condi_dps",
+   "url": "https://snowcrows.com/builds/raids/engineer/beginner-condition-mechanist-one-kit-spear"
+  },
+  {
+   "id": "engineer-mechanist-hand-kite",
+   "klasse": "Engineer",
+   "spezialisierung": "Mechanist",
+   "rolle": "hand_kite",
+   "url": "https://snowcrows.com/builds/raids/engineer/hand-kite-mechanist-mace-shield"
+  },
+  {
+   "id": "engineer-scrapper-power-dps",
+   "klasse": "Engineer",
+   "spezialisierung": "Scrapper",
+   "rolle": "power_dps",
+   "url": "https://snowcrows.com/builds/raids/engineer/beginner-power-scrapper-hammer"
+  },
+  {
+   "id": "guardian-dragonhunter-power-dps",
+   "klasse": "Guardian",
+   "spezialisierung": "Dragonhunter",
+   "rolle": "power_dps",
+   "url": "https://snowcrows.com/builds/raids/guardian/beginner-power-dragonhunter-radiance-spear-greatsword"
+  },
+  {
+   "id": "guardian-firebrand-quick-heal",
+   "klasse": "Guardian",
+   "spezialisierung": "Firebrand",
+   "rolle": "quick_heal",
+   "url": "https://snowcrows.com/builds/raids/guardian/heal-quickness-firebrand-staff-axe-shield"
+  },
+  {
+   "id": "guardian-luminary-alac-power-dps",
+   "klasse": "Guardian",
+   "spezialisierung": "Luminary",
+   "rolle": "alac_dps",
+   "url": "https://snowcrows.com/builds/raids/guardian/power-alacrity-luminary-spear-greatsword"
+  },
+  {
+   "id": "guardian-luminary-hand-kite",
+   "klasse": "Guardian",
+   "spezialisierung": "Luminary",
+   "rolle": "hand_kite",
+   "url": "https://snowcrows.com/builds/raids/guardian/hand-kite-luminary-mace-shield-mace-focus",
+   "siehe": "revenant-herald-hand-kite"
+  },
+  {
+   "id": "mesmer-chronomancer-boon-power-dps",
+   "klasse": "Mesmer",
+   "spezialisierung": "Chronomancer",
+   "rolle": "alac_dps",
+   "url": "https://snowcrows.com/builds/raids/mesmer/beginner-power-boon-chronomancer-spear-dagger-sword"
+  },
+  {
+   "id": "mesmer-mirage-alac-condi-dps",
+   "klasse": "Mesmer",
+   "spezialisierung": "Mirage",
+   "rolle": "alac_dps",
+   "url": "https://snowcrows.com/builds/raids/mesmer/beginner-condition-alacrity-mirage-staff-only"
+  },
+  {
+   "id": "mesmer-troubadour-quick-heal",
+   "klasse": "Mesmer",
+   "spezialisierung": "Troubadour",
+   "rolle": "quick_heal",
+   "url": "https://snowcrows.com/builds/raids/mesmer/heal-quickness-troubadour-rifle-only"
+  },
+  {
+   "id": "mesmer-virtuoso-condi-dps",
+   "klasse": "Mesmer",
+   "spezialisierung": "Virtuoso",
+   "rolle": "condi_dps",
+   "url": "https://snowcrows.com/builds/raids/mesmer/beginner-condition-virtuoso-dagger-sword-focus"
+  },
+  {
+   "id": "mesmer-virtuoso-power-dps",
+   "klasse": "Mesmer",
+   "spezialisierung": "Virtuoso",
+   "rolle": "power_dps",
+   "url": "https://snowcrows.com/builds/raids/mesmer/power-virtuoso-spear-dagger-sword"
+  },
+  {
+   "id": "necromancer-reaper-power-dps",
+   "klasse": "Necromancer",
+   "spezialisierung": "Reaper",
+   "rolle": "power_dps",
+   "url": "https://snowcrows.com/builds/raids/necromancer/beginner-power-reaper-greatsword-dagger-sword"
+  },
+  {
+   "id": "necromancer-ritualist-quick-power-dps",
+   "klasse": "Necromancer",
+   "spezialisierung": "Ritualist",
+   "rolle": "quick_dps",
+   "url": "https://snowcrows.com/builds/raids/necromancer/power-quickness-ritualist-greatsword-spear"
+  },
+  {
+   "id": "necromancer-scourge-alac-heal",
+   "klasse": "Necromancer",
+   "spezialisierung": "Scourge",
+   "rolle": "alac_heal",
+   "url": "https://snowcrows.com/builds/raids/necromancer/heal-alacrity-scourge-staff-dagger-warhorn"
+  },
+  {
+   "id": "necromancer-scourge-kite-qtp",
+   "klasse": "Necromancer",
+   "spezialisierung": "Scourge",
+   "rolle": "kiter",
+   "url": "https://snowcrows.com/builds/raids/necromancer/kite-scourge-qadim-the-peerless"
+  },
+  {
+   "id": "ranger-galeshot-quick-power-dps",
+   "klasse": "Ranger",
+   "spezialisierung": "Galeshot",
+   "rolle": "quick_dps",
+   "url": "https://snowcrows.com/builds/raids/ranger/power-quickness-galeshot-longbow-axe-axe"
+  },
+  {
+   "id": "ranger-soulbeast-hand-kite",
+   "klasse": "Ranger",
+   "spezialisierung": "Soulbeast",
+   "rolle": "hand_kite",
+   "url": "https://snowcrows.com/builds/raids/ranger/hand-kite-soulbeast-greatsword-staff",
+   "siehe": "revenant-herald-hand-kite"
+  },
+  {
+   "id": "ranger-soulbeast-power-dps",
+   "klasse": "Ranger",
+   "spezialisierung": "Soulbeast",
+   "rolle": "power_dps",
+   "url": "https://snowcrows.com/builds/raids/ranger/power-soulbeast-hammer-sword-axe"
+  },
+  {
+   "id": "ranger-untamed-quick-condi-dps",
+   "klasse": "Ranger",
+   "spezialisierung": "Untamed",
+   "rolle": "quick_dps",
+   "url": "https://snowcrows.com/builds/raids/ranger/beginner-condition-quickness-untamed-axe-dagger-dagger-torch"
+  },
+  {
+   "id": "revenant-conduit-condi-dps",
+   "klasse": "Revenant",
+   "spezialisierung": "Conduit",
+   "rolle": "condi_dps",
+   "url": "https://snowcrows.com/builds/raids/revenant/condition-conduit-spear-mace-axe"
+  },
+  {
+   "id": "revenant-conduit-quick-heal",
+   "klasse": "Revenant",
+   "spezialisierung": "Conduit",
+   "rolle": "quick_heal",
+   "url": "https://snowcrows.com/builds/raids/revenant/heal-quickness-conduit-staff-scepter-shield"
+  },
+  {
+   "id": "revenant-herald-hand-kite",
+   "klasse": "Revenant",
+   "spezialisierung": "Herald",
+   "rolle": "hand_kite",
+   "url": "https://snowcrows.com/builds/raids/revenant/hand-kite-herald-staff-scepter-shield"
+  },
+  {
+   "id": "revenant-herald-quick-power-dps",
+   "klasse": "Revenant",
+   "spezialisierung": "Herald",
+   "rolle": "quick_dps",
+   "url": "https://snowcrows.com/builds/raids/revenant/beginner-power-quickness-herald-greatsword-sword-sword"
+  },
+  {
+   "id": "thief-antiquary-power-dps",
+   "klasse": "Thief",
+   "spezialisierung": "Antiquary",
+   "rolle": "power_dps",
+   "url": "https://snowcrows.com/builds/raids/thief/power-antiquary-spear-axe-pistol"
+  },
+  {
+   "id": "thief-deadeye-kite-qadim",
+   "klasse": "Thief",
+   "spezialisierung": "Deadeye",
+   "rolle": "kiter",
+   "url": "https://snowcrows.com/builds/raids/thief/kite-deadeye-q-rifle-dagger-dagger"
+  },
+  {
+   "id": "thief-deadeye-kite-qtp",
+   "klasse": "Thief",
+   "spezialisierung": "Deadeye",
+   "rolle": "kiter",
+   "url": "https://snowcrows.com/builds/raids/thief/kite-deadeye-qtp-rifle-spear"
+  },
+  {
+   "id": "thief-deadeye-power-dps",
+   "klasse": "Thief",
+   "spezialisierung": "Deadeye",
+   "rolle": "power_dps",
+   "url": "https://snowcrows.com/builds/raids/thief/beginner-power-deadeye-bqobk-staff-dagger-dagger"
+  },
+  {
+   "id": "warrior-berserker-power-dps",
+   "klasse": "Warrior",
+   "spezialisierung": "Berserker",
+   "rolle": "power_dps",
+   "url": "https://snowcrows.com/builds/raids/warrior/beginner-power-berserker-spear-axe-axe"
+  },
+  {
+   "id": "warrior-berserker-quick-power-dps",
+   "klasse": "Warrior",
+   "spezialisierung": "Berserker",
+   "rolle": "quick_dps",
+   "url": "https://snowcrows.com/builds/raids/warrior/power-quickness-berserker-tactics-spear-greatsword"
+  },
+  {
+   "id": "warrior-paragon-alac-heal",
+   "klasse": "Warrior",
+   "spezialisierung": "Paragon",
+   "rolle": "alac_heal",
+   "url": "https://snowcrows.com/builds/raids/warrior/heal-alacrity-paragon-staff-mace-warhorn"
+  }
+ ]
 }

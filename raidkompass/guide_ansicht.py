@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import math
 import re
+from urllib.parse import urlsplit
 
 from raidkompass import guide_zoom, guides, katalog
 from raidkompass.kampf import MODI
@@ -743,6 +744,30 @@ def _mit_rotation(guide: dict, schritt: dict) -> bool:
     return any(text(n) in namen for n in _liste(schritt.get("mechaniken")))
 
 
+def _quellen_nummer(qid: str) -> tuple[int, str]:
+    """Sortierschluessel einer Quellen-ID: Q-Nummern nach Zahl (Q2 vor Q10), alles andere danach."""
+    nummer = qid[1:] if qid.startswith("Q") else ""
+    return (int(nummer), "") if nummer.isdigit() else (2**31, qid)
+
+
+def mehr_zum_boss(guide: dict, regeln: dict | None = None) -> list[dict]:
+    """Links der Zeile "Mehr zum Boss": je Host aus `mehr_zum_boss` (guide_regeln.json) die erste
+    Quelle mit HTTPS-Adresse, als {quelle, name, url} in der Reihenfolge der Regel."""
+    regeln = regeln if regeln is not None else guides.regeln()
+    quellen = _feld(guide, "quellen")
+    quellen = quellen if isinstance(quellen, dict) else {}
+    aus = []
+    for eintrag in _liste(regeln.get("mehr_zum_boss")):
+        host, name = text(_feld(eintrag, "host")), text(_feld(eintrag, "name"))
+        for qid in sorted(quellen, key=_quellen_nummer):
+            url = text(_feld(quellen[qid], "url"))
+            teile = urlsplit(url)
+            if teile.scheme == "https" and teile.hostname == host and "@" not in teile.netloc:
+                aus.append({"quelle": qid, "name": name, "url": url})
+                break
+    return aus
+
+
 def bauen(guide: dict, katalog_: dict, regeln: dict | None = None) -> dict:
     """Ganze Ansicht eines Guides (siehe Modul-Doku). `katalog_` aus `katalog_texte`, `regeln`
     ist `guide_regeln.json` (Standard: die eingebaute)."""
@@ -831,6 +856,10 @@ def bauen(guide: dict, katalog_: dict, regeln: dict | None = None) -> dict:
         ],
         "begriffe": erkl["begriffe"],
         "erklaerungen": erkl,
+        # Ohne Adresse: quelle_oeffnen holt sie selbst aus der Guide-Datei.
+        "mehr_zum_boss": [
+            {"quelle": m["quelle"], "name": m["name"]} for m in mehr_zum_boss(guide, regeln)
+        ],
     }
     liste = szene.liste_bauen(guide, bauer.welt, bauer.mechaniken, regeln, bauer.arena)
     if liste is not None:

@@ -42,13 +42,15 @@
    "titel": "Snow Crows: Temple of Febe",
    "url": "https://snowcrows.com/guides/strikes/secrets-of-the-obscure/temple-of-febe",
    "datum": "2024-08-16",
-   "abruf": "2026-12-22"
+   "abruf": "2026-12-22",
+   "nur_link": true
   },
   "Q4": {
    "titel": "Snow Crows: Temple of Febe Extra Detail",
    "url": "https://snowcrows.com/guides/strikes/secrets-of-the-obscure/temple-of-febe-extra-detail",
    "datum": "2026-11-10",
-   "abruf": "2026-12-22"
+   "abruf": "2026-12-22",
+   "nur_link": true
   },
   "Q5": {
    "titel": "Hardstuck: Temple of Febe",
@@ -473,19 +475,19 @@
    "green_du_start": {
     "x": -47,
     "y": -3545,
-    "quelle": "Q3",
+    "quelle": "Q5",
     "beispiel": true
    },
    "green_du": {
     "x": -4,
     "y": -4133,
-    "quelle": "Q3",
+    "quelle": "Q5",
     "beispiel": true
    },
    "green_gruppe_weg": {
     "x": -123,
     "y": -3663,
-    "quelle": "Q3",
+    "quelle": "Q5",
     "beispiel": true
    },
    "drei_1": {
@@ -1048,13 +1050,13 @@
    "schatten_seite": {
     "x": -145,
     "y": -2690,
-    "quelle": "Q4",
+    "quelle": "Q5",
     "beispiel": true
    },
    "schatten_hit": {
     "x": -10,
     "y": -3643,
-    "quelle": "Q4",
+    "quelle": "Q5",
     "beispiel": true
    },
    "ds_du": {
@@ -1237,7 +1239,7 @@
    "slam_du": {
     "x": 7,
     "y": -4162,
-    "quelle": "Q3",
+    "quelle": "Q5",
     "beispiel": true
    },
    "slam_cm_vorher": {
@@ -1319,85 +1321,85 @@
    "split_du": {
     "x": 4,
     "y": -4132,
-    "quelle": "Q3",
+    "quelle": "Q5",
     "beispiel": true
    },
    "du_bei_envy": {
     "x": 440,
     "y": -4670,
-    "quelle": "Q3",
+    "quelle": "Q5",
     "beispiel": true
    },
    "du_bei_rage": {
     "x": 322,
     "y": -3483,
-    "quelle": "Q3",
+    "quelle": "Q5",
     "beispiel": true
    },
    "du_bei_despair": {
     "x": -407,
     "y": -3560,
-    "quelle": "Q3",
+    "quelle": "Q5",
     "beispiel": true
    },
    "du_bei_malice": {
     "x": -316,
     "y": -4684,
-    "quelle": "Q3",
+    "quelle": "Q5",
     "beispiel": true
    },
    "gruppe_bei_envy": {
     "x": 236,
     "y": -4708,
-    "quelle": "Q3",
+    "quelle": "Q5",
     "beispiel": true
    },
    "gruppe_bei_rage": {
     "x": 510,
     "y": -3569,
-    "quelle": "Q3",
+    "quelle": "Q5",
     "beispiel": true
    },
    "gruppe_bei_despair": {
     "x": -305,
     "y": -3380,
-    "quelle": "Q3",
+    "quelle": "Q5",
     "beispiel": true
    },
    "gruppe_bei_malice": {
     "x": -281,
     "y": -4888,
-    "quelle": "Q3",
+    "quelle": "Q5",
     "beispiel": true
    },
    "gruppe_split_start": {
     "x": -70,
     "y": -4195,
-    "quelle": "Q3",
+    "quelle": "Q5",
     "beispiel": true
    },
    "du_zurueck_rage": {
     "x": 130,
     "y": -3766,
-    "quelle": "Q3",
+    "quelle": "Q5",
     "beispiel": true
    },
    "du_zurueck_malice": {
     "x": -109,
     "y": -4203,
-    "quelle": "Q3",
+    "quelle": "Q5",
     "beispiel": true
    },
    "gruppe_zurueck_rage": {
     "x": 203,
     "y": -3807,
-    "quelle": "Q3",
+    "quelle": "Q5",
     "beispiel": true
    },
    "gruppe_zurueck_malice": {
     "x": -87,
     "y": -4232,
-    "quelle": "Q3",
+    "quelle": "Q5",
     "beispiel": true
    },
    "split1_gruppe": {
@@ -1514,25 +1516,25 @@
    "r_du": {
     "x": -34,
     "y": -4141,
-    "quelle": "Q3",
+    "quelle": "Q5",
     "beispiel": true
    },
    "r_du_green": {
     "x": 108,
     "y": -4297,
-    "quelle": "Q3",
+    "quelle": "Q5",
     "beispiel": true
    },
    "r_green": {
     "x": 120,
     "y": -4198,
-    "quelle": "Q3",
+    "quelle": "Q5",
     "beispiel": true
    },
    "r_orange": {
     "x": -564,
     "y": -4293,
-    "quelle": "Q3",
+    "quelle": "Q5",
     "beispiel": true
    },
    "r_kugel": {
@@ -1550,7 +1552,7 @@
    "r_aussen": {
     "x": 103,
     "y": -2678,
-    "quelle": "Q3",
+    "quelle": "Q5",
     "beispiel": true
    },
    "r_wand": {
@@ -1568,7 +1570,7 @@
    "r_schatten": {
     "x": 60,
     "y": -3176,
-    "quelle": "Q3",
+    "quelle": "Q5",
     "beispiel": true
    },
    "r_raus": {
@@ -1580,13 +1582,13 @@
    "r_split_du": {
     "x": 140,
     "y": -4233,
-    "quelle": "Q3",
+    "quelle": "Q5",
     "beispiel": true
    },
    "r_split_du2": {
     "x": -292,
     "y": -4076,
-    "quelle": "Q3",
+    "quelle": "Q5",
     "beispiel": true
    },
    "split1_gruppe_lcm": {
@@ -4008,7 +4010,7 @@
    "ausloeser": "Die orangen Kreise sind fast voll.",
    "abbruch": "Jemand hat keine Ausweichrolle mehr.",
    "rueckfall": "Verteilt euch und legt die Pfützen außen ab.",
-   "quelle": "Q3",
+   "quelle": "Q5",
    "modus": "normal"
   }
  ],
@@ -4057,9 +4059,8 @@
   {
    "id": "g_split_seite",
    "thema": "Seite der großen Aspekte",
-   "text": "Snow Crows und Hardstuck nennen die Seite im Normalmodus zufällig. In allen acht Logs standen die großen Aspekte zuerst rechts.",
+   "text": "Hardstuck nennt die Seite im Normalmodus zufällig. In allen acht Logs standen die großen Aspekte zuerst rechts.",
    "quellen": [
-    "Q3",
     "Q5",
     "L3"
    ],
@@ -4203,7 +4204,7 @@
      {
       "id": "gruppe_weg",
       "art": "gruppe",
-      "quelle": "Q3",
+      "quelle": "Q5",
       "nur_in": [
        "leer"
       ],
@@ -4219,7 +4220,7 @@
       "id": "du",
       "art": "du",
       "text": "Du",
-      "quelle": "Q3",
+      "quelle": "Q5",
       "zeige_weg": true,
       "nur_in": [
        "drin"
@@ -4244,7 +4245,7 @@
       "id": "du_weg",
       "art": "du",
       "text": "Du",
-      "quelle": "Q3",
+      "quelle": "Q5",
       "nur_in": [
        "leer"
       ],
@@ -6107,7 +6108,7 @@
       "id": "du_nah",
       "art": "du",
       "text": "Du",
-      "quelle": "Q3",
+      "quelle": "Q5",
       "nur_in": [
        "nah"
       ],
@@ -7148,7 +7149,7 @@
       "id": "du",
       "art": "du",
       "text": "Du",
-      "quelle": "Q3",
+      "quelle": "Q5",
       "nur_in": [
        "rolle"
       ],
@@ -7172,7 +7173,7 @@
       "id": "du_steht",
       "art": "du",
       "text": "Du",
-      "quelle": "Q3",
+      "quelle": "Q5",
       "nur_in": [
        "steht"
       ],
@@ -8062,7 +8063,7 @@
       "id": "du_1",
       "art": "du",
       "text": "Du",
-      "quelle": "Q3",
+      "quelle": "Q5",
       "zeige_weg": true,
       "nur_in": [
        "eins"
@@ -8103,7 +8104,7 @@
       "id": "du_2",
       "art": "du",
       "text": "Du",
-      "quelle": "Q3",
+      "quelle": "Q5",
       "zeige_weg": true,
       "nur_in": [
        "zwei"
@@ -8143,7 +8144,7 @@
      {
       "id": "gruppe_1",
       "art": "gruppe",
-      "quelle": "Q3",
+      "quelle": "Q5",
       "nur_in": [
        "eins"
       ],
@@ -8182,7 +8183,7 @@
      {
       "id": "gruppe_2",
       "art": "gruppe",
-      "quelle": "Q3",
+      "quelle": "Q5",
       "nur_in": [
        "zwei"
       ],

@@ -43,7 +43,8 @@
    "titel": "Snow Crows: Sabetha",
    "url": "https://snowcrows.com/guides/raids/spirit-vale/sabetha",
    "datum": "2024-01-10",
-   "abruf": "2026-12-13"
+   "abruf": "2026-12-13",
+   "nur_link": true
   },
   "Q4": {
    "titel": "Elite Insights: Sabetha.cs (Plattform, Radien)",
@@ -3891,11 +3892,10 @@
  "geklaert": [
   {
    "id": "erste-kanone",
-   "text": "Im Top-Log erscheint die erste Kanone bei 30,5 Sekunden; die 3 Sekunden Unterschied zwischen Hardstuck und Snow Crows sind Rundung.",
+   "text": "Im Top-Log erscheint die erste Kanone bei 30,5 Sekunden. Das passt zu Hardstuck: alle 30 Sekunden eine Kanone.",
    "quellen": [
     "L2",
-    "Q1",
-    "Q3"
+    "Q1"
    ]
   }
  ],

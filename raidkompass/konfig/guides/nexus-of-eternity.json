@@ -13,7 +13,7 @@
  "spielbuild": {"build": 210914, "datum": "2026-12-01", "quelle": "L1", "hinweis": "Positionen aus öffentlichen Top-Logs der Spielstände 207318 bis 210914."},
  "quellen": {
   "Q1": {"titel": "Guild Wars 2 Wiki: Nexus of Eternity", "url": "https://wiki.guildwars2.com/wiki/Nexus_of_Eternity", "abruf": "2026-12-20"},
-  "Q2": {"titel": "Snow Crows: Nexus of Eternity", "url": "https://snowcrows.com/guides/raids/nexus-of-eternity", "datum": "2026-09-16", "abruf": "2026-12-20"},
+  "Q2": {"titel": "Snow Crows: Nexus of Eternity", "url": "https://snowcrows.com/guides/raids/nexus-of-eternity", "datum": "2026-09-16", "abruf": "2026-12-20", "nur_link": true},
   "Q3": {
    "titel": "Elite Insights: NexusOfEternity.cs (Karte, Radien)",
    "url": "https://github.com/baaron4/GW2-Elite-Insights-Parser/blob/master/GW2EI.Library/GW2EI.Services/GW2EIEvtcParser/LogLogic/Raids/RaidEncounters/VisionsOfEternity/Bosses/NexusOfEternity.cs",

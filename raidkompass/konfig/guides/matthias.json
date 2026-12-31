@@ -43,7 +43,8 @@
    "titel": "Snow Crows: Matthias Gabrel",
    "url": "https://snowcrows.com/guides/raids/salvation-pass/matthias-gabrel",
    "datum": "2023-08-03",
-   "abruf": "2026-12-13"
+   "abruf": "2026-12-13",
+   "nur_link": true
   },
   "Q4": {
    "titel": "Elite Insights: Matthias.cs (Mitte, Brunnen, Radien)",
@@ -107,7 +108,7 @@
   },
   {
    "wort": "Gift",
-   "erklaerung": "Unstable Blood Magic: Spätestens nach 8 Sekunden fällt unter dir ein großes rotes Giftfeld. Es bleibt 90 Sekunden liegen."
+   "erklaerung": "Unstable Blood Magic: Spätestens nach 9 Sekunden fällt unter dir ein großes rotes Giftfeld. Es bleibt 90 Sekunden liegen."
   },
   {
    "wort": "Unbalanced",
@@ -533,7 +534,7 @@
    "ausweichen_nord": {
     "x": -5900,
     "y": 6300,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "hadouken_ende": {
@@ -545,13 +546,13 @@
    "hadouken_du": {
     "x": -6458,
     "y": 6101,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "hadouken_seite": {
     "x": -6542,
     "y": 5813,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    }
   }
@@ -1677,12 +1678,12 @@
    "farbe": "rot",
    "quelle": "Q4",
    "art": "ausweichen",
-   "info": "Hadouken: Matthias schießt eine Energiekugel zum Tank, quer durch den Raum.",
+   "info": "Hadouken: Matthias schießt eine Energiekugel nach vorn, quer durch den Raum.",
    "tun": "Steh neben dem roten Streifen oder hinter Matthias.",
    "verhalten": {
     "art": "fest",
-    "beleg": "Ein roter Streifen zeigt die Bahn der Energiekugel, bevor sie in Blickrichtung des Bosses fliegt; die Karte zeigt den Streifen.",
-    "quelle": "Q3"
+    "beleg": "Elite Insights zeichnet vor dem Schuss einen roten Streifen in Blickrichtung des Bosses; die Karte zeigt den Streifen.",
+    "quelle": "Q4"
    }
   },
   {
@@ -1720,7 +1721,7 @@
    "verhalten": {
     "art": "fest",
     "beleg": "Die Eisflächen entstehen im Schneesturm und bleiben dann am Boden liegen.",
-    "quelle": "Q3"
+    "quelle": "Q1"
    }
   },
   {
@@ -1735,8 +1736,8 @@
    "tun": "Halt Abstand zu den Tornados.",
    "verhalten": {
     "art": "bewegt",
-    "beleg": "Die Feuertornados erscheinen bei Hitze und bewegen sich frei durch den Raum.",
-    "quelle": "Q3"
+    "beleg": "Replay JT: Die Tornados erscheinen an vier festen Orten und wandern mit etwa 119 Einheiten je Sekunde durch den Raum.",
+    "quelle": "L3"
    },
    "zeit": {
     "lebt": 30000,
@@ -1756,7 +1757,7 @@
    "verhalten": {
     "art": "bewegt",
     "beleg": "Die Geister erscheinen am Rand und laufen langsam zur anderen Seite des Saals.",
-    "quelle": "Q3"
+    "quelle": "Q1"
    }
   },
   {
@@ -1791,12 +1792,12 @@
    "folge": "Fällt es in der Gruppe, bleibt dort 90 s ein Giftfeld.",
    "zuweisung": "zufall",
    "art": "raus",
-   "info": "Spätestens nach 8 Sekunden fällt unter dir ein großes rotes Giftfeld.",
+   "info": "Spätestens nach 9 Sekunden fällt unter dir ein großes rotes Giftfeld.",
    "tun": "Lauf an den Rand zwischen zwei Brunnen, lass das Gift dort fallen.",
    "verhalten": {
     "art": "laedt",
-    "beleg": "Der Kreis am Spieler füllt sich in 8 Sekunden, dann fällt das Giftfeld oder der Spieler lässt es früher fallen.",
-    "quelle": "Q3"
+    "beleg": "Elite Insights: Der Kreis am Spieler füllt sich in 9 Sekunden, dann fällt das Giftfeld; der Spieler kann es früher fallen lassen.",
+    "quelle": "Q4"
    }
   },
   {
@@ -1810,7 +1811,7 @@
    "tun": "Geh aus dem roten Giftfeld.",
    "verhalten": {
     "art": "fest",
-    "beleg": "Elite Insights zeichnet das Giftfeld als festen Kreis mit Radius 300; Snow Crows sagt, es wachse langsam. Die Karte zeigt die Endgröße.",
+    "beleg": "Elite Insights zeichnet das Giftfeld als festen Kreis mit Radius 300. Die Karte zeigt die Endgröße.",
     "quelle": "Q4"
    },
    "zeit": {
@@ -1831,7 +1832,7 @@
    "verhalten": {
     "art": "folgt",
     "beleg": "Der Kreis der Verdorbenen folgt dem Spieler, bis ein freier Brunnen ihn reinigt.",
-    "quelle": "Q3"
+    "quelle": "Q1"
    }
   },
   {
@@ -1973,23 +1974,10 @@
  ],
  "unklar": [
   {
-   "id": "splitter-bonus",
-   "thema": "Stärke durch Sprung-Splitter",
-   "text": "Snow Crows nennt 150 % mehr Schaden je zurückgeworfenem Sprung-Splitter, Hardstuck 10 % je Splitter bis 250 %.",
-   "quellen": [
-    "Q3",
-    "Q1"
-   ],
-   "bezug": [
-    "mechanik:Refl.Jump Shards"
-   ]
-  },
-  {
    "id": "tank-rolle",
    "thema": "Braucht Matthias einen Tank?",
-   "text": "Snow Crows: Der Erste im Raum zieht Geschosse und Energiekugel. Hardstuck: kein zäher Tank nötig. In den Logs hatte die Gruppe meist einen.",
+   "text": "Hardstuck: kein zäher Tank nötig. In den Logs hatte die Gruppe meist einen.",
    "quellen": [
-    "Q3",
     "Q1",
     "L1"
    ],
@@ -2002,7 +1990,6 @@
    "thema": "Weg der Geister",
    "text": "Zwei Replays: Die Geister starten an fünf verschiedenen Orten am Rand. Sie laufen mit etwa 110 Einheiten je Sekunde quer durch den Saal. Eine Regel für den Start ist nicht gemessen.",
    "quellen": [
-    "Q3",
     "L3"
    ],
    "bezug": [
@@ -2012,9 +1999,8 @@
   {
    "id": "brunnen-wachstum",
    "thema": "Größe des Giftfelds",
-   "text": "Snow Crows: Das Giftfeld wächst langsam und bleibt lange liegen. Elite Insights zeichnet es fest mit Radius 300. Startgröße und Wachstumsdauer nennt keine Quelle, die Skizze zeigt die Endgröße.",
+   "text": "Elite Insights zeichnet das Giftfeld fest mit Radius 300. Ob es wächst, sagt keine andere Quelle. Die Skizze zeigt die Endgröße.",
    "quellen": [
-    "Q3",
     "Q4"
    ],
    "bezug": [
@@ -2322,7 +2308,7 @@
      {
       "id": "zielt",
       "t": 0,
-      "ansage": "Roter Streifen zum Tank",
+      "ansage": "Streifen vor Matthias",
       "text": "Geh seitlich aus dem roten Streifen.",
       "befehl": "Tritt aus dem Streifen."
      },
@@ -2982,7 +2968,7 @@
       "art": "du",
       "text": "Du",
       "beispiel": true,
-      "quelle": "Q3",
+      "quelle": "Q2",
       "zeige_weg": true,
       "weg": [
        {

@@ -1,0 +1,292 @@
+{
+ "id": "engineer-scrapper-quick-heal",
+ "klasse": "Engineer",
+ "spezialisierung": "Scrapper",
+ "anzeige_name": "Quickness Heal Scrapper",
+ "rolle": "quick_heal",
+ "nur_bosse": [],
+ "empfohlen": false,
+ "chatcode": "[&DQMvOh0fKymEAAAADhMAAJUBAAAnEwAAmAEAAAAAAAAAAAAAAAAAAAAAAAADawA1AFcAAA==]",
+ "build": {
+  "spez": [
+   {
+    "id": 47,
+    "wahl": [
+     2,
+     2,
+     3
+    ],
+    "traits": [
+     1901,
+     1834,
+     1916
+    ]
+   },
+   {
+    "id": 29,
+    "wahl": [
+     3,
+     3,
+     1
+    ],
+    "traits": [
+     521,
+     470,
+     473
+    ]
+   },
+   {
+    "id": 43,
+    "wahl": [
+     1,
+     2,
+     2
+    ],
+    "traits": [
+     1917,
+     1999,
+     2052
+    ]
+   }
+  ],
+  "heal": 5802,
+  "utilities": [
+   30101,
+   5933,
+   31248
+  ],
+  "elite": 30800,
+  "legenden": [],
+  "tiere": [],
+  "waffen": [
+   {
+    "satz": 1,
+    "haupt": "Shortbow",
+    "neben": null
+   },
+   {
+    "satz": 2,
+    "haupt": "Mace",
+    "neben": "Shield"
+   }
+  ]
+ },
+ "pflicht": {
+  "traits": [],
+  "skills": [],
+  "waffen": []
+ },
+ "alternativen": {},
+ "ausruestung": {
+  "werte": [
+   {
+    "plaetze": [
+     "Helm",
+     "Shoulders",
+     "Coat",
+     "Gloves",
+     "Leggings",
+     "Boots",
+     "WeaponA1",
+     "WeaponA2",
+     "WeaponB1",
+     "WeaponB2"
+    ],
+    "erlaubt": [
+     1363
+    ]
+   },
+   {
+    "plaetze": [
+     "Backpack",
+     "Amulet",
+     "Accessory1",
+     "Accessory2",
+     "Ring1",
+     "Ring2"
+    ],
+    "erlaubt": [
+     1037
+    ]
+   }
+  ],
+  "rune": [
+   24842
+  ],
+  "sigille": [
+   {
+    "satz": 1,
+    "erlaubt": [
+     72339,
+     74326
+    ]
+   },
+   {
+    "satz": 2,
+    "erlaubt": [
+     72339,
+     74326
+    ]
+   }
+  ],
+  "relikt": [
+   101268
+  ],
+  "infusionen": [
+   37125,
+   86180
+  ],
+  "essen": [
+   68634
+  ],
+  "verbrauch": [
+   67528
+  ]
+ },
+ "anzeige": {
+  "item:101268": {
+   "name": "Relikt von Karakosa",
+   "icon": "https://render.guildwars2.com/file/DD034A0B53355503350F07CCFFE5CC06A90F41D9/3187629.png"
+  },
+  "item:24842": {
+   "name": "Überlegene Rune des Mönchs",
+   "icon": "https://render.guildwars2.com/file/E028F4BC03E9EC36A368712463D824CEC30FCCDA/220738.png"
+  },
+  "item:37125": {
+   "name": "Heilende +9 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/4F62FCB59814EF5F4DFDFBE7C4B6253F31BC587F/1465587.png"
+  },
+  "item:67528": {
+   "name": "Ertragreiches Wartungsöl",
+   "icon": "https://render.guildwars2.com/file/BA57FF7A052FFE37669F97A815BD28089FCFF0AD/219367.png"
+  },
+  "item:68634": {
+   "name": "Köstliches Reisbällchen",
+   "icon": "https://render.guildwars2.com/file/3FF95B9A7DA10501B9BA5AB7FEB24BFF65357B24/1341426.png"
+  },
+  "item:72339": {
+   "name": "Überlegenes Sigill der Konzentration",
+   "icon": "https://render.guildwars2.com/file/C501D2CCF95A7B59F15EEDEF9C7D42C2DECE48E7/1201533.png"
+  },
+  "item:74326": {
+   "name": "Überlegenes Sigill der Transferenz",
+   "icon": "https://render.guildwars2.com/file/7A2021FB079CE4FC3A469CAE2B6E6273000E7D45/1201535.png"
+  },
+  "item:86180": {
+   "name": "Mystische +9 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/4F62FCB59814EF5F4DFDFBE7C4B6253F31BC587F/1465587.png"
+  },
+  "skill:30101": {
+   "name": "Bollwerk-Gyroskop",
+   "icon": "https://render.guildwars2.com/file/797E80E6AA3602795D95415D380A07A6325A0CDD/1128594.png"
+  },
+  "skill:30800": {
+   "name": "Elite-Mörserkit",
+   "icon": "https://render.guildwars2.com/file/0EC010DE95064B13B756C11F94CB040DFACD627B/103443.png"
+  },
+  "skill:31248": {
+   "name": "Explosions-Gyroskop",
+   "icon": "https://render.guildwars2.com/file/24296D225154B94E6DC670A134F4177AB980E777/1128592.png"
+  },
+  "skill:5802": {
+   "name": "Medizinkit",
+   "icon": "https://render.guildwars2.com/file/206FCC2A05035FDB306AB5136E5F3AC0FC6467F3/103395.png"
+  },
+  "skill:5933": {
+   "name": "Elixierkanone",
+   "icon": "https://render.guildwars2.com/file/5D6E07C3D17AD7C701B199684C641F0E024961C8/103437.png"
+  },
+  "spez:29": {
+   "name": "Alchemie",
+   "icon": "https://render.guildwars2.com/file/2AD4CD9B66F349A6CBC006A14848CF531E97396D/1011988.png"
+  },
+  "spez:43": {
+   "name": "Schrotter",
+   "icon": "https://render.guildwars2.com/file/FEB1B8C559DDB5A04F9C0579F741080259FEF841/1011991.png"
+  },
+  "spez:47": {
+   "name": "Erfindungen",
+   "icon": "https://render.guildwars2.com/file/91F9AF48FA1DDEB66A449095A4E1A6E901AE203D/1011992.png"
+  },
+  "trait:1834": {
+   "name": "Beruhigende Detonation",
+   "icon": "https://render.guildwars2.com/file/5E0C5F9FBA57D5C80109241602BE4A76A917A708/1012370.png"
+  },
+  "trait:1901": {
+   "name": "Automatisierte Notfallbehandlung",
+   "icon": "https://render.guildwars2.com/file/F1660BB6D1DD0CBAEE97C46A6856BA072D2A6464/1012367.png"
+  },
+  "trait:1916": {
+   "name": "Medizinisches Streufeld",
+   "icon": "https://render.guildwars2.com/file/4B4FA8FEC9F830DC75F8D1532AE6490B09326D98/1012374.png"
+  },
+  "trait:1917": {
+   "name": "Gyroskopische Beschleunigung",
+   "icon": "https://render.guildwars2.com/file/5B1EDB0BEF3301DDC43849E8EDE83DAC374DF6A5/1128518.png"
+  },
+  "trait:1999": {
+   "name": "Sachkundige Untersuchung",
+   "icon": "https://render.guildwars2.com/file/B62C0756B53D65A109E64863BC42F958DB6FDA93/1128522.png"
+  },
+  "trait:2052": {
+   "name": "Kinetische Beschleuniger",
+   "icon": "https://render.guildwars2.com/file/7BC1F016DDD40D589CC4AF9A35E9A7490A0DE81A/1128520.png"
+  },
+  "trait:470": {
+   "name": "Entladungszone",
+   "icon": "https://render.guildwars2.com/file/C971920D6D5A5A66BECBD361B0B118E20AB1FCC4/1012335.png"
+  },
+  "trait:473": {
+   "name": "HGH",
+   "icon": "https://render.guildwars2.com/file/C033BD736665A3C2514027E13F750896F594BC42/1012336.png"
+  },
+  "trait:521": {
+   "name": "Krankenversicherung",
+   "icon": "https://render.guildwars2.com/file/2816FDC0BB196C164646425734AB9205A2750A95/1012332.png"
+  },
+  "werte:1037": {
+   "name": "Magischer",
+   "attribute": [
+    "Precision",
+    "Vitality",
+    "Healing"
+   ]
+  },
+  "werte:1363": {
+   "name": "Verheerender",
+   "attribute": [
+    "Power",
+    "Healing",
+    "BoonDuration"
+   ]
+  }
+ },
+ "texte": {
+  "kurz": "Du heilst mit dem Medizinkit und gibst Quickness über Explosionen in Feldern.",
+  "so_spielst_du": [
+   "Bleib die meiste Zeit im Medizinkit, das stärkt all deine Heilung.",
+   "Nutz Explosions-Gyroskop und Infusionsbombe in einem Kombofeld für Quickness.",
+   "Pass bei Säurebombe auf, sie wirft dich nach hinten.",
+   "Mehr Tipps stehen auf der MetaBattle-Seite."
+  ],
+  "ueben": "Üb am Golem, Quickness dauerhaft zu halten. Schau dabei auf deine Boon-Leiste."
+ },
+ "links": {
+  "rotation": "https://metabattle.com/wiki/Build:Scrapper_-_Quickness_Support_Healer",
+  "weitere": []
+ },
+ "quelle": {
+  "art": "metabattle",
+  "url": "https://metabattle.com/wiki/Build:Scrapper_-_Quickness_Support_Healer",
+  "abgerufen": "2026-12-30",
+  "stand_quelle": "Seite bearbeitet am 2026-08-31",
+  "lizenz": "CC BY-SA 4.0"
+ },
+ "balance_stand": "2026-07-15",
+ "pruefung": {
+  "datum": "2026-12-30",
+  "status": "quelle_alt",
+  "faktencheck": "faktencheck-builds-ohne-sc.md#engineer-scrapper-quick-heal"
+ },
+ "richtwert": null
+}

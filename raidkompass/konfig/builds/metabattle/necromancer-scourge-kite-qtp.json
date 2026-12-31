@@ -1,0 +1,310 @@
+{
+ "id": "necromancer-scourge-kite-qtp",
+ "klasse": "Necromancer",
+ "spezialisierung": "Scourge",
+ "anzeige_name": "Kite Scourge (Qadim the Peerless)",
+ "rolle": "kiter",
+ "nur_bosse": [
+  "qadim-the-peerless"
+ ],
+ "empfohlen": false,
+ "chatcode": "[&DQgnNjI1PCp+FgAAgAAAAHgWAABvAQAAlQAAAAAAAAAAAAAAAAAAAAAAAAADVgBmADYAAA==]",
+ "build": {
+  "spez": [
+   {
+    "id": 39,
+    "wahl": [
+     2,
+     1,
+     3
+    ],
+    "traits": [
+     2013,
+     816,
+     801
+    ]
+   },
+   {
+    "id": 50,
+    "wahl": [
+     1,
+     1,
+     3
+    ],
+    "traits": [
+     875,
+     894,
+     905
+    ]
+   },
+   {
+    "id": 60,
+    "wahl": [
+     2,
+     2,
+     2
+    ],
+    "traits": [
+     2074,
+     2067,
+     2164
+    ]
+   }
+  ],
+  "heal": 43148,
+  "utilities": [
+   10544,
+   42917,
+   10611
+  ],
+  "elite": 10646,
+  "legenden": [],
+  "tiere": [],
+  "waffen": [
+   {
+    "satz": 1,
+    "haupt": "Scepter",
+    "neben": "Torch"
+   },
+   {
+    "satz": 2,
+    "haupt": "Pistol",
+    "neben": null
+   }
+  ]
+ },
+ "pflicht": {
+  "traits": [],
+  "skills": [],
+  "waffen": []
+ },
+ "alternativen": {},
+ "ausruestung": {
+  "werte": [
+   {
+    "plaetze": [
+     "Helm",
+     "Shoulders",
+     "Coat",
+     "Gloves",
+     "Leggings",
+     "Boots",
+     "WeaponA1",
+     "WeaponA2",
+     "WeaponB1",
+     "WeaponB2"
+    ],
+    "erlaubt": [
+     1153
+    ]
+   },
+   {
+    "plaetze": [
+     "Backpack",
+     "Amulet",
+     "Accessory1",
+     "Accessory2",
+     "Ring1",
+     "Ring2"
+    ],
+    "erlaubt": [
+     1130
+    ]
+   }
+  ],
+  "rune": [
+   67339
+  ],
+  "sigille": [
+   {
+    "satz": 1,
+    "erlaubt": [
+     24560,
+     24562
+    ]
+   },
+   {
+    "satz": 2,
+    "erlaubt": [
+     48911
+    ]
+   }
+  ],
+  "relikt": [
+   100153
+  ],
+  "infusionen": [
+   37130,
+   86113
+  ],
+  "essen": [
+   95942,
+   86997
+  ],
+  "verbrauch": [
+   9476,
+   77567
+  ]
+ },
+ "anzeige": {
+  "item:100153": {
+   "name": "Relikt des Fraktals",
+   "icon": "https://render.guildwars2.com/file/B2D409644147BF18935A95A52505ABCB9EECE142/3122351.png"
+  },
+  "item:24560": {
+   "name": "Überlegenes Sigill der Erde",
+   "icon": "https://render.guildwars2.com/file/251EE3B8B5ADB8D7F7A35DBAEFABA35AEACDF51B/220677.png"
+  },
+  "item:24562": {
+   "name": "Überlegenes Sigill der Stärke",
+   "icon": "https://render.guildwars2.com/file/71C00204BDD7FC11AAE1906FC2EF7D37A35DF82E/220682.png"
+  },
+  "item:37130": {
+   "name": "Unheilvolle +9 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/22931193A9D4044C0407BC039902AA0FE0EB0F0A/1465588.png"
+  },
+  "item:48911": {
+   "name": "Überlegenes Sigill der Pein",
+   "icon": "https://render.guildwars2.com/file/E42EB6198022E5B4D71C5EE41465DD4EB84A0465/665778.png"
+  },
+  "item:67339": {
+   "name": "Überlegene Rune des Fallenstellers",
+   "icon": "https://render.guildwars2.com/file/4A322301EDD61898193B9B94A0A6A1F1DC06BF24/866844.png"
+  },
+  "item:77567": {
+   "name": "Abstimmungs-Eiszapfen",
+   "icon": "https://render.guildwars2.com/file/05A70B2FEFB3B4F31365309F464C3E2CC9D99427/1322537.png"
+  },
+  "item:86113": {
+   "name": "Gehässige +9 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/22931193A9D4044C0407BC039902AA0FE0EB0F0A/1465588.png"
+  },
+  "item:86997": {
+   "name": "Teller mit Rinder-Rendang",
+   "icon": "https://render.guildwars2.com/file/ED54F2CA2B6AEAE258C90A20BB213E60956CDD13/1947191.png"
+  },
+  "item:9476": {
+   "name": "Meister-Abstimmkristall",
+   "icon": "https://render.guildwars2.com/file/071410D26DC8480BA014C84A05EC7BE4DA0FDA5A/219373.png"
+  },
+  "item:95942": {
+   "name": "Fleischiger Spargelspieß",
+   "icon": "https://render.guildwars2.com/file/A4D8E658C8D547E0F7602458D00BCADADC62EDFE/2594837.png"
+  },
+  "skill:10544": {
+   "name": "Blut ist Kraft",
+   "icon": "https://render.guildwars2.com/file/F26312E5CBFE5CA12261B66E194F21A5D205F314/103795.png"
+  },
+  "skill:10611": {
+   "name": "Siegel des Untodes",
+   "icon": "https://render.guildwars2.com/file/71931FADB11260EDB2770DF23054DC9970D35734/103826.png"
+  },
+  "skill:10646": {
+   "name": "Fleisch-Golem herbeirufen",
+   "icon": "https://render.guildwars2.com/file/0C9376D8AC320CB10F43D6F9D37B5458316AC9DF/103840.png"
+  },
+  "skill:42917": {
+   "name": "Sandwoge",
+   "icon": "https://render.guildwars2.com/file/791B58AC799B4F90FD80EC0F529B0B5A15AF1D0F/1770543.png"
+  },
+  "skill:43148": {
+   "name": "Sandflackern",
+   "icon": "https://render.guildwars2.com/file/3EC7DEC937399308804BB1EA67FC063BA89CB553/1770534.png"
+  },
+  "spez:39": {
+   "name": "Flüche",
+   "icon": "https://render.guildwars2.com/file/C8E1A81601C3D5AC10285505E9F730621C3357CD/1012007.png"
+  },
+  "spez:50": {
+   "name": "Seelenernte",
+   "icon": "https://render.guildwars2.com/file/A5A95CB5FADD99F59E07400907F0782B659574A9/1012010.png"
+  },
+  "spez:60": {
+   "name": "Pestbringer",
+   "icon": "https://render.guildwars2.com/file/1407ADE7787A6BF6E457F5FA6DFA1062A5FA93FD/1769892.png"
+  },
+  "trait:2013": {
+   "name": "Seuchensendung",
+   "icon": "https://render.guildwars2.com/file/F004E33D079E4B5762EEF51F94CA493B64FFC4A2/1012547.png"
+  },
+  "trait:2067": {
+   "name": "Sadistisches Sengen",
+   "icon": "https://render.guildwars2.com/file/36B6A2055933F4B47B08260DA104FFD1E46F0E1D/1769966.png"
+  },
+  "trait:2074": {
+   "name": "Tödliches Leuchtfeuer",
+   "icon": "https://render.guildwars2.com/file/39509D44AE46ACEB2046EFE9D70378ECE072B1AC/1769963.png"
+  },
+  "trait:2164": {
+   "name": "Dämonisches Wissen",
+   "icon": "https://render.guildwars2.com/file/C4FD5C32D32EB309F520021BC5140B94DE0A7A3B/1769969.png"
+  },
+  "trait:801": {
+   "name": "Bleibender Fluch",
+   "icon": "https://render.guildwars2.com/file/1927954AD4FF7FB85032017CD8B9B67BF87CC0EB/1012554.png"
+  },
+  "trait:816": {
+   "name": "Meister der Verderbnis",
+   "icon": "https://render.guildwars2.com/file/B63DE52ADE559806E0D5BC201F2CDF5F66585F19/1012549.png"
+  },
+  "trait:875": {
+   "name": "Unnachgiebige Entladung",
+   "icon": "https://render.guildwars2.com/file/C161543798EAA41863E26E3250FD534E4C1E357C/1012582.png"
+  },
+  "trait:894": {
+   "name": "Seelenstacheln",
+   "icon": "https://render.guildwars2.com/file/59A0DA7819F43F1B5E689B14CE0D0ABCC0EF3173/1012585.png"
+  },
+  "trait:905": {
+   "name": "Dhuum-Feuer",
+   "icon": "https://render.guildwars2.com/file/A309650463ECED29B2ADB89E0DC402662377BB99/1012590.png"
+  },
+  "werte:1130": {
+   "name": "Viperhafter",
+   "attribute": [
+    "Power",
+    "Precision",
+    "ConditionDamage",
+    "ConditionDuration"
+   ]
+  },
+  "werte:1153": {
+   "name": "Viperhafter",
+   "attribute": [
+    "Power",
+    "Precision",
+    "ConditionDamage",
+    "ConditionDuration"
+   ]
+  }
+ },
+ "texte": {
+  "kurz": "Du kitest bei Qadim the Peerless und machst Zustandsschaden aus der Ferne.",
+  "so_spielst_du": [
+   "Nimm Sandwoge mit, damit kommst du schnell zu den Kugeln.",
+   "Heil dich mit Sandflackern, der Boss steht meist zu weit weg.",
+   "Hilf mit Fleisch-Golem beim Unterbrechen an deinem Pylon.",
+   "Brauchst du mehr Halt, nimm Parasitäre Ansteckung bei Flüchen.",
+   "Was du am Pylon tust, steht in unserem Guide."
+  ],
+  "ueben": "Spiel den Kampf erst ein paar Mal in einer anderen Rolle. Übernimm die Aufgabe dann mit einer erfahrenen Gruppe."
+ },
+ "links": {
+  "rotation": "https://metabattle.com/wiki/Build:Scourge_-_Condi_DPS",
+  "weitere": []
+ },
+ "quelle": {
+  "art": "metabattle",
+  "url": "https://metabattle.com/wiki/Build:Scourge_-_Condi_DPS",
+  "abgerufen": "2026-12-30",
+  "stand_quelle": "Seite bearbeitet am 2026-11-25",
+  "lizenz": "CC BY-SA 4.0"
+ },
+ "balance_stand": "2026-11-10",
+ "pruefung": {
+  "datum": "2026-12-30",
+  "status": "ok",
+  "faktencheck": "faktencheck-builds-ohne-sc.md#necromancer-scourge-kite-qtp"
+ },
+ "richtwert": null
+}

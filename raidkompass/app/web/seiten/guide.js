@@ -744,6 +744,19 @@
     return karte("videos", t("videos_titel"), t("videos_unter"), mit("div", "gd-videos", ...zeilen), meldung);
   }
 
+  /** Kleine Zeile am Ende: Links zu Wiki, Hardstuck und Snow Crows; Python oeffnet die Adresse aus der Guide-Datei. */
+  function mehrZeile(ansicht) {
+    const links = liste(eigen(ansicht.a, "mehr_zum_boss")).filter(istObjekt);
+    if (!links.length) return null;
+    const meldung = el("span", "klein gd-meldung");
+    meldung.setAttribute("role", "status");
+    const knoepfe = links.map((m) => Dom.link(`${text(m.name)} ↗`, async () => {
+      const antwort = await App.api("quelle_oeffnen", ansicht.zustand.slug, text(m.quelle));
+      meldung.textContent = antwort.fehler ? t("mehr_fehler") : "";
+    }));
+    return mit("p", "klein gd-mehr", el("span", "", t("mehr_zum_boss")), ...knoepfe, meldung);
+  }
+
   function verwaistKarte(ansicht) {
     const eintraege = verwaiste(ansicht);
     if (!eintraege.length) return null;
@@ -758,7 +771,7 @@
 
   /** Bausteine dieser Seite fuer die Szenen-Ansicht (seiten/guide_szenen.js), damit Kopf und Karten gleich bleiben. */
   const BAUSTEINE = {
-    knopf, karte, beiUns, kopfZeichnen, cmKarte, mechanikKarte, geplantKarte, cheeseKarte, videoKarte, verwaistKarte,
+    knopf, karte, beiUns, kopfZeichnen, cmKarte, mechanikKarte, geplantKarte, cheeseKarte, videoKarte, mehrZeile, verwaistKarte,
     kartenArt: (art) => KARTEN_ARTEN[art] ?? null,
   };
 
@@ -768,7 +781,7 @@
     ansicht.schritte = schritteIm(ansicht.a, ansicht.zustand.modus);
     const szenen = ansicht.zustand.ansicht === "szenen";
     const teile = szenen ? GuideSzenen.teile(ansicht, BAUSTEINE) : [ansicht.eingebettet ? null : LeadPlan.leiste(ansicht), kopfZeichnen(ansicht), arenaKarte(ansicht), cmKarte(ansicht), ablaufKarte(ansicht), mechanikKarte(ansicht),
-      geplantKarte(ansicht), cheeseKarte(ansicht), videoKarte(ansicht), verwaistKarte(ansicht), LeadPlan.ohnePlatz(ansicht)].filter(Boolean);
+      geplantKarte(ansicht), cheeseKarte(ansicht), videoKarte(ansicht), verwaistKarte(ansicht), LeadPlan.ohnePlatz(ansicht), mehrZeile(ansicht)].filter(Boolean);
     if (!szenen && ansicht.player) {
       ansicht.player.anhalten();
       ansicht.player = null;

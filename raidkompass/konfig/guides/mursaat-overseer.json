@@ -43,7 +43,8 @@
    "titel": "Snow Crows: Mursaat Overseer",
    "url": "https://snowcrows.com/guides/raids/bastion-penitent/mursaat-overseer",
    "datum": "2023-04-23",
-   "abruf": "2026-12-13"
+   "abruf": "2026-12-13",
+   "nur_link": true
   },
   "Q4": {
    "titel": "Elite Insights: MursaatOverseer.cs (Kacheln 630, Mitte)",
@@ -502,17 +503,17 @@
    "spaeher_oben": {
     "x": 1560,
     "y": 4928,
-    "quelle": "Q3"
+    "quelle": "Q8"
    },
    "spaeher_unten": {
     "x": 1560,
     "y": 3038,
-    "quelle": "Q3"
+    "quelle": "Q8"
    },
    "soldat": {
     "x": 3640,
     "y": 4298,
-    "quelle": "Q3"
+    "quelle": "Q1"
    },
    "schutz": {
     "x": 2880,
@@ -523,12 +524,12 @@
    "spaeher_mitte_1": {
     "x": 1560,
     "y": 3668,
-    "quelle": "Q3"
+    "quelle": "Q8"
    },
    "spaeher_mitte_2": {
     "x": 1560,
     "y": 4298,
-    "quelle": "Q3"
+    "quelle": "Q8"
    },
    "kachel_11": {
     "x": 1699,
@@ -1087,7 +1088,7 @@
        "verhalten": {
         "art": "bewegt",
         "beleg": "Die vier Jade Scouts laufen langsam über ihre Zeile nach rechts, der Boden hinter ihnen wird orange.",
-        "quelle": "Q3"
+        "quelle": "Q8"
        }
       },
       {
@@ -1103,7 +1104,7 @@
        "verhalten": {
         "art": "bewegt",
         "beleg": "Die vier Jade Scouts laufen langsam über ihre Zeile nach rechts, der Boden hinter ihnen wird orange.",
-        "quelle": "Q3"
+        "quelle": "Q8"
        }
       },
       {
@@ -1304,7 +1305,7 @@
          "verhalten": {
           "art": "bewegt",
           "beleg": "Die vier Jade Scouts laufen langsam über ihre Zeile nach rechts, der Boden hinter ihnen wird orange.",
-          "quelle": "Q3"
+          "quelle": "Q8"
          }
         },
         {
@@ -1320,7 +1321,7 @@
          "verhalten": {
           "art": "bewegt",
           "beleg": "Die vier Jade Scouts laufen langsam über ihre Zeile nach rechts, der Boden hinter ihnen wird orange.",
-          "quelle": "Q3"
+          "quelle": "Q8"
          }
         },
         {
@@ -1618,7 +1619,7 @@
        "verhalten": {
         "art": "bewegt",
         "beleg": "Die Jade Soldiers laufen von rechts langsam auf den Spieler mit Protect zu.",
-        "quelle": "Q3"
+        "quelle": "Q1"
        }
       },
       {
@@ -1792,7 +1793,7 @@
          "verhalten": {
           "art": "bewegt",
           "beleg": "Die Jade Soldiers laufen von rechts langsam auf den Spieler mit Protect zu.",
-          "quelle": "Q3"
+          "quelle": "Q1"
          }
         },
         {
@@ -2479,8 +2480,8 @@
    "tun": "Steh mit der Gruppe auf gesicherten Kacheln.",
    "verhalten": {
     "art": "fest",
-    "beleg": "Eine gesicherte Kachel bleibt braun, solange der Claim-Spieler sie hält.",
-    "quelle": "Q3"
+    "beleg": "Hardstuck: Claim macht eine Kachel des Gegners sicher, die Gruppe steht darauf.",
+    "quelle": "Q1"
    },
    "rechteck": [
     630,
@@ -2546,8 +2547,8 @@
    "tun": "Greif andere Ziele an, bis das Schild weg ist.",
    "verhalten": {
     "art": "fest",
-    "beleg": "Das gelbe Schild liegt als Kreis um den Jade-Gegner, bis Dispel es entfernt.",
-    "quelle": "Q3"
+    "beleg": "Das Wiki: Das Schild macht den Jade-Gegner unverwundbar, bis Dispel es entfernt.",
+    "quelle": "Q8"
    },
    "zeit": {
     "erstes": 10500,
@@ -2643,7 +2644,7 @@
    "ausloeser": "Ein Stachelmuster erscheint und die Gruppe sieht die freie Kachel.",
    "abbruch": "Die Gruppe steht unsicher oder das Muster lässt keine Kachel frei.",
    "rueckfall": "Setzt die Protect-Blase wie gewohnt.",
-   "quelle": "Q3",
+   "quelle": "Q1",
    "modus": "normal"
   }
  ],
@@ -2671,25 +2672,13 @@
   {
    "id": "g_a571_schildfarbe",
    "thema": "Farbe des Jade-Schilds",
-   "text": "Hardstuck nennt es orange. Snow Crows und Elite Insights nennen es gelb. Die Skizze zeigt gelb.",
+   "text": "Hardstuck nennt es orange, Elite Insights gelb. Die Skizze zeigt gelb.",
    "quellen": [
     "Q1",
-    "Q3",
     "Q4"
    ],
    "bezug": [
     "mechanik:Shield"
-   ]
-  },
-  {
-   "id": "kachelnamen",
-   "thema": "Namen der Mittelkacheln",
-   "text": "Welches Zeichen (Pfeil, Herz, Kreis) auf welcher Mittelkachel liegt, ist unklar.",
-   "quellen": [
-    "Q3"
-   ],
-   "bezug": [
-    "ort:gruppe_a"
    ]
   }
  ],
@@ -2707,8 +2696,7 @@
    "id": "spike-muster",
    "text": "Bis 75 % trifft jede Welle eine Linie aus vier Kacheln, dann zwei, drei Linien und unter 25 % zwölf Kacheln. Die Gruppe wechselt nur, wenn ihre Kachel dran ist (3 Replays).",
    "quellen": [
-    "L3",
-    "Q3"
+    "L3"
    ]
   }
  ],

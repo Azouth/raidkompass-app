@@ -32,7 +32,8 @@
    "titel": "Snow Crows: Whisper of Jormag Raid Guide",
    "url": "https://snowcrows.com/guides/strikes/icebrood-saga/whisper-of-jormag-raid-guide",
    "datum": "2026-09-15",
-   "abruf": "2026-12-20"
+   "abruf": "2026-12-20",
+   "nur_link": true
   },
   "Q2": {
    "titel": "Hardstuck: Whisper of Jormag",
@@ -435,25 +436,25 @@
    "sh_du_1": {
     "x": 311,
     "y": 1609,
-    "quelle": "Q1",
+    "quelle": "Q5",
     "beispiel": true
    },
    "sh_du_2": {
     "x": 98,
     "y": 1764,
-    "quelle": "Q1",
+    "quelle": "Q5",
     "beispiel": true
    },
    "sh_du_3": {
     "x": -103,
     "y": 1693,
-    "quelle": "Q1",
+    "quelle": "Q5",
     "beispiel": true
    },
    "sh_du_4": {
     "x": -185,
     "y": 1564,
-    "quelle": "Q1",
+    "quelle": "Q5",
     "beispiel": true
    },
    "slam_kreis_1": {
@@ -544,13 +545,13 @@
    "sl_ziel": {
     "x": -180,
     "y": 1500,
-    "quelle": "Q1",
+    "quelle": "Q2",
     "beispiel": true
    },
    "sl_zurueck": {
     "x": -204,
     "y": 1450,
-    "quelle": "Q1",
+    "quelle": "Q2",
     "beispiel": true
    },
    "spread_s1_1": {
@@ -1137,19 +1138,19 @@
    "gr_du_1": {
     "x": -250,
     "y": 2091,
-    "quelle": "Q1",
+    "quelle": "Q2",
     "beispiel": true
    },
    "gr_du_2": {
     "x": -258,
     "y": 1851,
-    "quelle": "Q1",
+    "quelle": "Q2",
     "beispiel": true
    },
    "gr_du_3": {
     "x": -134,
     "y": 1407,
-    "quelle": "Q1",
+    "quelle": "Q2",
     "beispiel": true
    },
    "doppel_kopie": {
@@ -1196,13 +1197,13 @@
    "ke_d1": {
     "x": 142,
     "y": 1638,
-    "quelle": "Q1",
+    "quelle": "Q2",
     "beispiel": true
    },
    "ke_d2": {
     "x": 219,
     "y": 1703,
-    "quelle": "Q1",
+    "quelle": "Q2",
     "beispiel": true
    },
    "ketten_gruppe_1": {
@@ -1257,31 +1258,31 @@
    "ke_q0": {
     "x": 165,
     "y": 1658,
-    "quelle": "Q1",
+    "quelle": "Q2",
     "beispiel": true
    },
    "ke_q1": {
     "x": 239,
     "y": 1489,
-    "quelle": "Q1",
+    "quelle": "Q2",
     "beispiel": true
    },
    "ke_q2": {
     "x": 179,
     "y": 1330,
-    "quelle": "Q1",
+    "quelle": "Q2",
     "beispiel": true
    },
    "ke_q3": {
     "x": 21,
     "y": 1259,
-    "quelle": "Q1",
+    "quelle": "Q2",
     "beispiel": true
    },
    "ke_q4": {
     "x": -143,
     "y": 1308,
-    "quelle": "Q1",
+    "quelle": "Q2",
     "beispiel": true
    },
    "wechsel_du_1": {
@@ -1637,19 +1638,19 @@
    "we_du_1": {
     "x": 127,
     "y": 1330,
-    "quelle": "Q1",
+    "quelle": "Q5",
     "beispiel": true
    },
    "we_du_2": {
     "x": -196,
     "y": 1409,
-    "quelle": "Q1",
+    "quelle": "Q5",
     "beispiel": true
    },
    "we_du_z": {
     "x": -27,
     "y": 1384,
-    "quelle": "Q1",
+    "quelle": "Q5",
     "beispiel": true
    },
    "hi_du_1": {
@@ -1685,19 +1686,19 @@
    "or_du_1": {
     "x": -305,
     "y": 1503,
-    "quelle": "Q1",
+    "quelle": "Q2",
     "beispiel": true
    },
    "or_du_2": {
     "x": -748,
     "y": 1235,
-    "quelle": "Q1",
+    "quelle": "Q2",
     "beispiel": true
    },
    "or_nah": {
     "x": 284,
     "y": 1526,
-    "quelle": "Q1",
+    "quelle": "Q2",
     "beispiel": true
    }
   }
@@ -2740,8 +2741,7 @@
    "thema": "Sprung an den oberen Rand",
    "text": "In vier Logs sprang er nie nach oben. Ob es oben auch vorkommt, sagt keine Quelle.",
    "quellen": [
-    "L2",
-    "Q1"
+    "L2"
    ],
    "bezug": [
     "mechanik:platzwechsel"
@@ -2752,7 +2752,6 @@
    "thema": "Anderen beim Doppelgänger helfen",
    "text": "Guides raten, danach anderen zu helfen. In vier Logs war jeder nach seiner Kopie sofort zurück. Niemand wechselte die Plattform.",
    "quellen": [
-    "Q1",
     "Q5",
     "L2"
    ],
@@ -2765,8 +2764,7 @@
    "thema": "Vortex kurz vor 25 %",
    "text": "Bricht die Leiste kurz vor 25 %, soll der Boss danach unsichtbar sein oder falsch handeln. In den vier Logs kam das nicht vor.",
    "quellen": [
-    "Q5",
-    "Q1"
+    "Q5"
    ],
    "bezug": [
     "mechanik:Frigid Vortex"
@@ -3232,7 +3230,7 @@
       "art": "du",
       "text": "Du",
       "beispiel": true,
-      "quelle": "Q1",
+      "quelle": "Q5",
       "nur_in": [
        "dahinter"
       ],
@@ -3265,7 +3263,7 @@
       "art": "du",
       "text": "Du",
       "beispiel": true,
-      "quelle": "Q1",
+      "quelle": "Q5",
       "nur_in": [
        "davor"
       ],
@@ -3466,7 +3464,7 @@
       "art": "du",
       "text": "Du",
       "beispiel": true,
-      "quelle": "Q1",
+      "quelle": "Q2",
       "nur_in": [
        "gleiten"
       ],
@@ -3507,7 +3505,7 @@
       "art": "du",
       "text": "Du",
       "beispiel": true,
-      "quelle": "Q1",
+      "quelle": "Q2",
       "nur_in": [
        "senkrecht"
       ],
@@ -4565,7 +4563,7 @@
       "art": "du",
       "text": "Du",
       "beispiel": true,
-      "quelle": "Q1",
+      "quelle": "Q2",
       "nur_in": [
        "drin"
       ],
@@ -4594,7 +4592,7 @@
       "art": "du",
       "text": "Du",
       "beispiel": true,
-      "quelle": "Q1",
+      "quelle": "Q2",
       "nur_in": [
        "draussen"
       ],
@@ -4628,8 +4626,8 @@
        "draussen"
       ],
       "beleg": {
-       "quelle": "Q1",
-       "satz": "Der Schaden wird auf alle im Kreis verteilt."
+       "quelle": "Q2",
+       "satz": "Hardstuck: Der Schaden wird auf alle im Kreis verteilt."
       }
      }
     ],
@@ -4957,7 +4955,7 @@
       "art": "du",
       "text": "Du",
       "beispiel": true,
-      "quelle": "Q1",
+      "quelle": "Q2",
       "nur_in": [
        "gerade"
       ],
@@ -4982,7 +4980,7 @@
       "art": "du",
       "text": "Du",
       "beispiel": true,
-      "quelle": "Q1",
+      "quelle": "Q2",
       "nur_in": [
        "quer"
       ],
@@ -5680,7 +5678,7 @@
       "art": "du",
       "text": "Du",
       "beispiel": true,
-      "quelle": "Q1",
+      "quelle": "Q5",
       "nur_in": [
        "stabil"
       ],
@@ -5709,7 +5707,7 @@
       "art": "du",
       "text": "Du",
       "beispiel": true,
-      "quelle": "Q1",
+      "quelle": "Q5",
       "nur_in": [
        "ohne"
       ],
@@ -6089,8 +6087,8 @@
        "stabil"
       ],
       "beleg": {
-       "quelle": "Q1",
-       "satz": "Stability schützt vor dem Hochschleudern."
+       "quelle": "Q2",
+       "satz": "Hardstuck: Stability vorher geben, dann wirft dich der Rückstoß nicht um."
       }
      },
      {
@@ -6575,7 +6573,7 @@
       "art": "du",
       "text": "Du",
       "beispiel": true,
-      "quelle": "Q1",
+      "quelle": "Q2",
       "nur_in": [
        "luecke"
       ],
@@ -6596,7 +6594,7 @@
       "art": "du",
       "text": "Du",
       "beispiel": true,
-      "quelle": "Q1",
+      "quelle": "Q2",
       "nur_in": [
        "bahn"
       ],

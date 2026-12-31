@@ -36,7 +36,8 @@
   "Q2": {
    "titel": "Snow Crows: Qadim the Peerless",
    "url": "https://snowcrows.com/guides/raids/the-key-of-ahdashim/qadim-the-peerless",
-   "abruf": "2026-12-13"
+   "abruf": "2026-12-13",
+   "nur_link": true
   },
   "Q3": {
    "titel": "GuildJen: The Key of Ahdashim (Wing 7) Raid Guide",

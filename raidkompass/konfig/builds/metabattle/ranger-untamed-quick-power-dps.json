@@ -1,0 +1,291 @@
+{
+ "id": "ranger-untamed-quick-power-dps",
+ "klasse": "Ranger",
+ "spezialisierung": "Untamed",
+ "anzeige_name": "Quickness Power Untamed",
+ "rolle": "quick_dps",
+ "nur_bosse": [],
+ "empfohlen": false,
+ "chatcode": "[&DQQeORkZSB8UGwAAtgAAAKUBAACsAQAA7QAAAC8wAAAAAAAAAAAAAAAAAAADMwBaAAUAAA==]",
+ "build": {
+  "spez": [
+   {
+    "id": 30,
+    "wahl": [
+     1,
+     2,
+     3
+    ],
+    "traits": [
+     1069,
+     1700,
+     1888
+    ]
+   },
+   {
+    "id": 25,
+    "wahl": [
+     1,
+     2,
+     1
+    ],
+    "traits": [
+     1062,
+     965,
+     1038
+    ]
+   },
+   {
+    "id": 72,
+    "wahl": [
+     3,
+     3,
+     1
+    ],
+    "traits": [
+     2301,
+     2278,
+     2271
+    ]
+   }
+  ],
+  "heal": 63319,
+  "utilities": [
+   12493,
+   12633,
+   12491
+  ],
+  "elite": 12516,
+  "legenden": [],
+  "tiere": [
+   47,
+   48
+  ],
+  "waffen": [
+   {
+    "satz": 1,
+    "haupt": "Hammer",
+    "neben": null
+   },
+   {
+    "satz": 2,
+    "haupt": "Sword",
+    "neben": "Axe"
+   }
+  ]
+ },
+ "pflicht": {
+  "traits": [],
+  "skills": [],
+  "waffen": []
+ },
+ "alternativen": {},
+ "ausruestung": {
+  "werte": [
+   {
+    "plaetze": [
+     "Helm",
+     "Shoulders",
+     "Coat",
+     "Gloves",
+     "Leggings",
+     "Boots",
+     "WeaponA1",
+     "WeaponA2",
+     "WeaponB1",
+     "WeaponB2"
+    ],
+    "erlaubt": [
+     161
+    ]
+   },
+   {
+    "plaetze": [
+     "Backpack",
+     "Amulet",
+     "Accessory1",
+     "Accessory2",
+     "Ring1",
+     "Ring2"
+    ],
+    "erlaubt": [
+     584
+    ]
+   }
+  ],
+  "rune": [
+   89999
+  ],
+  "sigille": [
+   {
+    "satz": 1,
+    "erlaubt": [
+     24615,
+     24868
+    ]
+   },
+   {
+    "satz": 2,
+    "erlaubt": [
+     24615,
+     24868
+    ]
+   }
+  ],
+  "relikt": [
+   103574
+  ],
+  "infusionen": [
+   37131
+  ],
+  "essen": [
+   41569
+  ],
+  "verbrauch": [
+   9443
+  ]
+ },
+ "anzeige": {
+  "item:103574": {
+   "name": "Relikt der Klaue",
+   "icon": "https://render.guildwars2.com/file/19B5DB56E495C70754A8BE3621CADC0FD7402845/3375220.png"
+  },
+  "item:24615": {
+   "name": "Überlegenes Sigill der Heftigkeit",
+   "icon": "https://render.guildwars2.com/file/D7420E430D002E07382035EF0D0F77370C4EE6B8/220662.png"
+  },
+  "item:24868": {
+   "name": "Überlegenes Sigill des Einschlags",
+   "icon": "https://render.guildwars2.com/file/D9ACA0C94D90A76B1C500D5DE6D62B6820FEDAE2/221170.png"
+  },
+  "item:37131": {
+   "name": "Mächtige +9 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/139A310703925D3B176BD4EA16B8E511D87A752E/1465589.png"
+  },
+  "item:41569": {
+   "name": "Schüssel mit süßer scharfer Butternusskürbissuppe",
+   "icon": "https://render.guildwars2.com/file/FD0A2497B8C711A73AE9A6020118A895091E68E5/561719.png"
+  },
+  "item:89999": {
+   "name": "Überlegene Rune des Feuerwerks",
+   "icon": "https://render.guildwars2.com/file/CECC01C8220163A9646171B0BAA528B73DE3D527/2100803.png"
+  },
+  "item:9443": {
+   "name": "Überlegener Wetzstein",
+   "icon": "https://render.guildwars2.com/file/91AC9F70D30C5E3E22635DF4F30CAFA1F6F803A0/219361.png"
+  },
+  "skill:12491": {
+   "name": "Siegel der Wildnis",
+   "icon": "https://render.guildwars2.com/file/C5C6F15A60FA590B2810DE5023E7402964190496/103542.png"
+  },
+  "skill:12493": {
+   "name": "Sturmgeist",
+   "icon": "https://render.guildwars2.com/file/42B863334A6F66D64BC0DDD798959EEB15650F02/103993.png"
+  },
+  "skill:12516": {
+   "name": "\"Die Stärke des Rudels!\"",
+   "icon": "https://render.guildwars2.com/file/B77111BD4468FB297D560A44EE5F023425915FBF/103606.png"
+  },
+  "skill:12633": {
+   "name": "\"Fass!\"",
+   "icon": "https://render.guildwars2.com/file/0D6B235E679346723414607E61DE052576097545/104025.png"
+  },
+  "skill:63319": {
+   "name": "Gefahrvolles Geschenk",
+   "icon": "https://render.guildwars2.com/file/CF914B52D8B0B47D19245203726BF6C7366F33B5/2503724.png"
+  },
+  "spez:25": {
+   "name": "Naturmagie",
+   "icon": "https://render.guildwars2.com/file/DC7A387D9AB3EACCDA35AEA872E4EA1007139612/1012015.png"
+  },
+  "spez:30": {
+   "name": "Gefechtsbeherrschung",
+   "icon": "https://render.guildwars2.com/file/A026F49FF905C0F8AFAC6EDFDE281AABE1912459/1012016.png"
+  },
+  "spez:72": {
+   "name": "Ungezähmter",
+   "icon": "https://render.guildwars2.com/file/D219A813B5312BA9D1D10A74C10E9E5F3F54936B/2503609.png"
+  },
+  "trait:1038": {
+   "name": "Rache der Natur",
+   "icon": "https://render.guildwars2.com/file/FE6272D67567A04F0D2013927551306DE4940FE4/1012636.png"
+  },
+  "trait:1062": {
+   "name": "Ertragreicher Jäger",
+   "icon": "https://render.guildwars2.com/file/03559445FF973DE04DAB39FB64DE0D96063409E2/1012630.png"
+  },
+  "trait:1069": {
+   "name": "Gewetzte Schneiden",
+   "icon": "https://render.guildwars2.com/file/C83DA0F5287448140599AC20E02756149234D05B/1012642.png"
+  },
+  "trait:1700": {
+   "name": "Schreiter-Stärke",
+   "icon": "https://render.guildwars2.com/file/E0FC234BC4FF7C9AEB39DF2C9B9E57CA01D81C25/1012646.png"
+  },
+  "trait:1888": {
+   "name": "Wehrhafte Beute",
+   "icon": "https://render.guildwars2.com/file/CC4B0609160EC9B92A96CAF81023AD0C5E18B65A/1012650.png"
+  },
+  "trait:2271": {
+   "name": "Locker lassen",
+   "icon": "https://render.guildwars2.com/file/B32F06D106DA429C04FAD32202EE2B400CCF53C0/2503638.png"
+  },
+  "trait:2278": {
+   "name": "Verderbende Ranken",
+   "icon": "https://render.guildwars2.com/file/5999A42A73A5C9F829F82A0D36410BF792261426/2503637.png"
+  },
+  "trait:2301": {
+   "name": "Blendender Ausbruch",
+   "icon": "https://render.guildwars2.com/file/AD425360631C67A415F53C06FAD4027FA505474C/2503634.png"
+  },
+  "trait:965": {
+   "name": "Beherzte Ankunft",
+   "icon": "https://render.guildwars2.com/file/5599287FC8FCB4ECB31B73625605072B7234269A/1012634.png"
+  },
+  "werte:161": {
+   "name": "Berserkerhafter",
+   "attribute": [
+    "Power",
+    "Precision",
+    "CritDamage"
+   ]
+  },
+  "werte:584": {
+   "name": "Berserkerhafter",
+   "attribute": [
+    "Power",
+    "Precision",
+    "CritDamage"
+   ]
+  }
+ },
+ "texte": {
+  "kurz": "Du machst Power-Schaden mit Hammer und Schwert und gibst Quickness.",
+  "so_spielst_du": [
+   "Jeder entfesselte Hinterhalt gibt deiner Gruppe Quickness.",
+   "Geh dafür kurz auf Tiergefährten entfesseln, dann auf Waldläufer entfesseln.",
+   "Wechsle danach die Waffe, dann bekommst du einen zweiten Hinterhalt.",
+   "Nutz die F1- bis F3-Fertigkeiten deines Tiers, sobald sie bereit sind.",
+   "Die genaue Reihenfolge steht auf der MetaBattle-Seite."
+  ],
+  "ueben": "Üb am Golem, Quickness dauerhaft zu halten. Schau dabei auf deine Boon-Leiste."
+ },
+ "links": {
+  "rotation": "https://metabattle.com/wiki/Build:Untamed_-_Quickness_Support_Power_DPS",
+  "weitere": []
+ },
+ "quelle": {
+  "art": "metabattle",
+  "url": "https://metabattle.com/wiki/Build:Untamed_-_Quickness_Support_Power_DPS",
+  "abgerufen": "2026-12-30",
+  "stand_quelle": "Seite bearbeitet am 2026-11-25",
+  "lizenz": "CC BY-SA 4.0"
+ },
+ "balance_stand": "2026-11-10",
+ "pruefung": {
+  "datum": "2026-12-30",
+  "status": "ok",
+  "faktencheck": "faktencheck-builds-ohne-sc.md#ranger-untamed-quick-power-dps"
+ },
+ "richtwert": null
+}

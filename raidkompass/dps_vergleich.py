@@ -10,7 +10,7 @@ from __future__ import annotations
 from collections import Counter
 from collections.abc import Mapping
 
-from raidkompass import noten, rotation
+from raidkompass import noten, rotation, snowcrows_links
 from raidkompass.bericht import ist_schadensrolle, ziel_namen
 from raidkompass.konfig import konfig_datei
 from raidkompass.mechaniken import spieler_liste
@@ -44,16 +44,6 @@ def _leer() -> dict:
         "eigene_waffen": [],
         "snowcrows": False,
     }
-
-
-def snowcrows_adresse(spez: str | None, art: str | None) -> str:
-    """Snow-Crows-Seite fuer Spec und Art, sonst die Uebersicht; nur Adressen aus der Konfig."""
-    sc = konfig_datei("snowcrows.json")
-    return (sc["builds"].get(spez) or {}).get(art) or sc["rueckfall"]
-
-
-def _hat_snowcrows(spez: str | None, art: str | None) -> bool:
-    return art in (konfig_datei("snowcrows.json")["builds"].get(spez) or {})
 
 
 def gemischt(mitten: Mapping[str, float], spez: str, anteil: float) -> bool:
@@ -111,7 +101,7 @@ def vergleich(
         spez=spez,
         art=art if art in ARTEN else None,
         eigene_waffen=rotation.waffen(eigener) if eigener else [],
-        snowcrows=_hat_snowcrows(spez, art),
+        snowcrows=snowcrows_links.hat(spez, art),
     )
     if wingman.basis is None:
         return {**erg, "status": "aus", "grund": None}

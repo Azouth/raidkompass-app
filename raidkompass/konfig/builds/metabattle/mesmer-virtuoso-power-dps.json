@@ -1,0 +1,307 @@
+{
+ "id": "mesmer-virtuoso-power-dps",
+ "klasse": "Mesmer",
+ "spezialisierung": "Virtuoso",
+ "anzeige_name": "Power Virtuoso",
+ "rolle": "power_dps",
+ "nur_bosse": [],
+ "empfohlen": false,
+ "chatcode": "[&DQcKGQEdQiojDwAAaQEAAI8BAADdGgAA5RoAAAAAAAAAAAAAAAAAAAAAAAACMgAJAQA=]",
+ "build": {
+  "spez": [
+   {
+    "id": 10,
+    "wahl": [
+     1,
+     2,
+     1
+    ],
+    "traits": [
+     686,
+     713,
+     681
+    ]
+   },
+   {
+    "id": 1,
+    "wahl": [
+     1,
+     3,
+     1
+    ],
+    "traits": [
+     701,
+     708,
+     692
+    ]
+   },
+   {
+    "id": 66,
+    "wahl": [
+     2,
+     2,
+     2
+    ],
+    "traits": [
+     2208,
+     2205,
+     2206
+    ]
+   }
+  ],
+  "heal": 21750,
+  "utilities": [
+   10211,
+   10267,
+   45425
+  ],
+  "elite": 24755,
+  "legenden": [],
+  "tiere": [],
+  "waffen": [
+   {
+    "satz": 1,
+    "haupt": "Greatsword",
+    "neben": null
+   },
+   {
+    "satz": 2,
+    "haupt": "Spear",
+    "neben": null
+   }
+  ]
+ },
+ "pflicht": {
+  "traits": [],
+  "skills": [],
+  "waffen": []
+ },
+ "alternativen": {},
+ "ausruestung": {
+  "werte": [
+   {
+    "plaetze": [
+     "Helm"
+    ],
+    "erlaubt": [
+     753
+    ]
+   },
+   {
+    "plaetze": [
+     "Shoulders",
+     "Coat",
+     "Gloves",
+     "Leggings",
+     "Boots",
+     "WeaponA1",
+     "WeaponA2",
+     "WeaponB1",
+     "WeaponB2"
+    ],
+    "erlaubt": [
+     161
+    ]
+   },
+   {
+    "plaetze": [
+     "Backpack",
+     "Amulet",
+     "Accessory1",
+     "Accessory2",
+     "Ring1",
+     "Ring2"
+    ],
+    "erlaubt": [
+     584
+    ]
+   }
+  ],
+  "rune": [
+   74978
+  ],
+  "sigille": [
+   {
+    "satz": 1,
+    "erlaubt": [
+     24618,
+     24615
+    ]
+   },
+   {
+    "satz": 2,
+    "erlaubt": [
+     24618,
+     24615
+    ]
+   }
+  ],
+  "relikt": [
+   100262
+  ],
+  "infusionen": [
+   37131,
+   37132
+  ],
+  "essen": [
+   41569
+  ],
+  "verbrauch": [
+   9443
+  ]
+ },
+ "anzeige": {
+  "item:100262": {
+   "name": "Relikt des Feuerwerks",
+   "icon": "https://render.guildwars2.com/file/2999CCF7C94267B2EE3DDA7459050864622927C9/3122349.png"
+  },
+  "item:24615": {
+   "name": "Überlegenes Sigill der Heftigkeit",
+   "icon": "https://render.guildwars2.com/file/D7420E430D002E07382035EF0D0F77370C4EE6B8/220662.png"
+  },
+  "item:24618": {
+   "name": "Überlegenes Sigill der Treffsicherheit",
+   "icon": "https://render.guildwars2.com/file/4B0EFF29FD064E5E93E4F8616BE309A451450AED/220661.png"
+  },
+  "item:37131": {
+   "name": "Mächtige +9 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/139A310703925D3B176BD4EA16B8E511D87A752E/1465589.png"
+  },
+  "item:37132": {
+   "name": "Präzise +9 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/DFFB7C1B1627FBC1B1675BD1F54F0D930BED5B66/1465590.png"
+  },
+  "item:41569": {
+   "name": "Schüssel mit süßer scharfer Butternusskürbissuppe",
+   "icon": "https://render.guildwars2.com/file/FD0A2497B8C711A73AE9A6020118A895091E68E5/561719.png"
+  },
+  "item:74978": {
+   "name": "Überlegene Rune des Drachenjägers",
+   "icon": "https://render.guildwars2.com/file/E698E699D9A75AC90CA47A3FBA0259216C29041D/1201528.png"
+  },
+  "item:9443": {
+   "name": "Überlegener Wetzstein",
+   "icon": "https://render.guildwars2.com/file/91AC9F70D30C5E3E22635DF4F30CAFA1F6F803A0/219361.png"
+  },
+  "skill:10211": {
+   "name": "Mantra der Schmerzen",
+   "icon": "https://render.guildwars2.com/file/440570B77C68F009A4EB6C0C0FFD3BE00FC11E96/103742.png"
+  },
+  "skill:10267": {
+   "name": "Trügerische Wache",
+   "icon": "https://render.guildwars2.com/file/4E08BB09C3E6BE013AE255D763A3EB7C99AE2644/103768.png"
+  },
+  "skill:21750": {
+   "name": "Siegel des Äthers",
+   "icon": "https://render.guildwars2.com/file/EE5271572B2B10FBCE95097ECD54775832E8B9EF/699528.png"
+  },
+  "skill:24755": {
+   "name": "Tausend Schnitte",
+   "icon": "https://render.guildwars2.com/file/1AF971BFF051CE34DE34437D1A0E0991A92155F4/2479389.png"
+  },
+  "skill:45425": {
+   "name": "Schwerterregen",
+   "icon": "https://render.guildwars2.com/file/B707CE945A596CC37A5D971EC2EB072A57680CA7/2479387.png"
+  },
+  "spez:1": {
+   "name": "Zweikampf",
+   "icon": "https://render.guildwars2.com/file/43C5400906A104C60F30DFE0A145D1E767353573/1012003.png"
+  },
+  "spez:10": {
+   "name": "Dominanz",
+   "icon": "https://render.guildwars2.com/file/4B61EA5997709A5DC1E46FF50CEDF2A13C1F0C3D/1012002.png"
+  },
+  "spez:66": {
+   "name": "Virtuose",
+   "icon": "https://render.guildwars2.com/file/7B0F5E48320F35C0C6A2013ACF63F4C17B1105A5/2479303.png"
+  },
+  "trait:2205": {
+   "name": "Trügerische Klingen",
+   "icon": "https://render.guildwars2.com/file/D5A30DB7ABDDCDE5B8731A5FFF20E9780C9E42A2/2479330.png"
+  },
+  "trait:2206": {
+   "name": "Unendliche Schmiede",
+   "icon": "https://render.guildwars2.com/file/DCEF7A9E2DA5E276D514B649F853CD67E3E7FBE4/2479333.png"
+  },
+  "trait:2208": {
+   "name": "Mentaler Fokus",
+   "icon": "https://render.guildwars2.com/file/B32B3E90552D3AE773E403D6D7AA00F50F750580/2479328.png"
+  },
+  "trait:681": {
+   "name": "Teuflischer Gesichtsausdruck",
+   "icon": "https://render.guildwars2.com/file/E9CB4990C405C00D34DB07C5C5291FD5E90EF90C/1012486.png"
+  },
+  "trait:686": {
+   "name": "Ertragreiche Klingen",
+   "icon": "https://render.guildwars2.com/file/A6A23D55F25BF223A75AB62AA5D0E9C17D3BCB3C/1012492.png"
+  },
+  "trait:692": {
+   "name": "Überlegenheitskomplex",
+   "icon": "https://render.guildwars2.com/file/AAD25BD0F7753D5B447E9654A4AE6A35057B2932/1012504.png"
+  },
+  "trait:701": {
+   "name": "Trügerische Wut",
+   "icon": "https://render.guildwars2.com/file/705378A42A30BE9912BE7D0910057C00CD1CDDF2/1012498.png"
+  },
+  "trait:708": {
+   "name": "Geschick des Fechters",
+   "icon": "https://render.guildwars2.com/file/4DEE67F2B54D37C8ACEC0F235C94D0C140A77E0F/1012503.png"
+  },
+  "trait:713": {
+   "name": "Egoismus",
+   "icon": "https://render.guildwars2.com/file/B07D6EA99FEC210636A00E47B260F80D060DB546/1012530.png"
+  },
+  "werte:161": {
+   "name": "Berserkerhafter",
+   "attribute": [
+    "Power",
+    "Precision",
+    "CritDamage"
+   ]
+  },
+  "werte:584": {
+   "name": "Berserkerhafter",
+   "attribute": [
+    "Power",
+    "Precision",
+    "CritDamage"
+   ]
+  },
+  "werte:753": {
+   "name": "Meuchelnder",
+   "attribute": [
+    "Power",
+    "Precision",
+    "CritDamage"
+   ]
+  }
+ },
+ "texte": {
+  "kurz": "Du machst Power-Schaden mit Großschwert, Speer und Phantasmen.",
+  "so_spielst_du": [
+   "Starte auf dem Speer mit fünf geladenen Klingen.",
+   "Steh etwas weiter weg als üblich, der Speer trifft am Rand stärker.",
+   "Starte und beende jede Großschwert-Runde mit Trügerischem Berserker.",
+   "Die genaue Reihenfolge steht auf der MetaBattle-Seite."
+  ],
+  "ueben": "Spiel die Abfolge der Quellseite am Golem erst langsam nach. Vergleich danach deinen DPS mit dem letzten Mal."
+ },
+ "links": {
+  "rotation": "https://metabattle.com/wiki/Build:Virtuoso_-_Power_DPS",
+  "weitere": []
+ },
+ "quelle": {
+  "art": "metabattle",
+  "url": "https://metabattle.com/wiki/Build:Virtuoso_-_Power_DPS",
+  "abgerufen": "2026-12-30",
+  "stand_quelle": "Seite bearbeitet am 2026-11-19",
+  "lizenz": "CC BY-SA 4.0"
+ },
+ "balance_stand": "2026-11-10",
+ "pruefung": {
+  "datum": "2026-12-30",
+  "status": "ok",
+  "faktencheck": "faktencheck-builds-ohne-sc.md#mesmer-virtuoso-power-dps"
+ },
+ "richtwert": null
+}

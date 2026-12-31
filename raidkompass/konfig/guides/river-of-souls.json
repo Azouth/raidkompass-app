@@ -32,7 +32,8 @@
    "titel": "Snow Crows: River of Souls",
    "url": "https://snowcrows.com/guides/raids/hall-of-chains/river-of-souls",
    "datum": "2023-08-24",
-   "abruf": "2026-12-13"
+   "abruf": "2026-12-13",
+   "nur_link": true
   },
   "Q2": {
    "titel": "Hardstuck: River of Souls",
@@ -1714,7 +1715,7 @@
  "modi": {
   "normal": {
    "enrage_s": "unbekannt",
-   "quelle": "Q1"
+   "quelle": "Q10"
   }
  },
  "sonderaufgaben": "Sprich vor dem Start ab, wer bei Desmina bleibt: zwei Heiler, bei Bedarf vier.",
@@ -1772,7 +1773,7 @@
        "verhalten": {
         "art": "bewegt",
         "beleg": "Der Enervator läuft zu Desmina und kettet sich an sie.",
-        "quelle": "Q1"
+        "quelle": "Q10"
        }
       },
       {
@@ -2113,7 +2114,7 @@
        "verhalten": {
         "art": "bewegt",
         "beleg": "Der Bomber läuft zu Desmina und explodiert neben ihr.",
-        "quelle": "Q1"
+        "quelle": "Q10"
        }
       },
       {
@@ -2192,7 +2193,7 @@
        "verhalten": {
         "art": "bewegt",
         "beleg": "Der Bomber läuft zu Desmina und explodiert neben ihr.",
-        "quelle": "Q1"
+        "quelle": "Q10"
        }
       },
       {
@@ -2290,7 +2291,7 @@
       "verhalten": {
        "art": "bewegt",
        "beleg": "Der Bomber läuft zu Desmina und explodiert neben ihr.",
-       "quelle": "Q1"
+       "quelle": "Q10"
       }
      },
      {
@@ -2426,7 +2427,7 @@
        "verhalten": {
         "art": "bewegt",
         "beleg": "Der Bomber läuft zu Desmina und explodiert neben ihr.",
-        "quelle": "Q1"
+        "quelle": "Q10"
        }
       },
       {
@@ -2511,7 +2512,7 @@
        "verhalten": {
         "art": "bewegt",
         "beleg": "Der Bomber läuft zu Desmina und explodiert neben ihr.",
-        "quelle": "Q1"
+        "quelle": "Q10"
        }
       },
       {
@@ -2665,7 +2666,7 @@
    "verhalten": {
     "art": "fest",
     "beleg": "Enervators stehen am Weg, bis sie sich an Desmina ketten; die Skizze zeigt Beispielorte.",
-    "quelle": "Q1"
+    "quelle": "Q10"
    }
   },
   {
@@ -2695,7 +2696,7 @@
    "verhalten": {
     "art": "fest",
     "beleg": "Die Wand aus Seelen läuft quer über den Weg; der Pfeil zeigt die Richtung.",
-    "quelle": "Q1"
+    "quelle": "Q10"
    },
    "legende": "Welle"
   },
@@ -2800,8 +2801,8 @@
   "punkte": [
    {
     "thema": "Aufteilung",
-    "heute": "Acht Spieler laufen voraus, zwei Heiler mit Aegis und Superspeed bleiben bei Desmina. Wenig Schaden ist nötig.",
-    "quelle": "Q1",
+    "heute": "Die meisten laufen voraus. Zwei oder drei Spieler bleiben mit Aegis und Superspeed bei Desmina.",
+    "quelle": "Q10",
     "sicherheit": "sicher"
    },
    {
@@ -2830,7 +2831,7 @@
    "ausloeser": "Desmina läuft los.",
    "abbruch": "Fehlt der Schakal, lauft ihr sofort zu Fuß.",
    "rueckfall": "Lauft zu Fuß voraus, mit Swiftness oder Superspeed von der Begleitung.",
-   "quelle": "Q1",
+   "quelle": "Q10",
    "modus": "normal"
   },
   {
@@ -2873,11 +2874,8 @@
   {
    "id": "begleitung-zahl",
    "thema": "Wie viele bleiben bei Desmina",
-   "text": "Snow Crows nennt zwei Heiler, GuildJen bis zu vier Spieler.",
-   "quellen": [
-    "Q1",
-    "Q3"
-   ],
+   "text": "Hardstuck nennt zwei Spieler, das Wiki zwei oder drei. GuildJen nennt bis zu vier.",
+   "quellen": ["Q2", "Q10", "Q3"],
    "bezug": [
     "schritt:start"
    ]
@@ -2921,22 +2919,10 @@
    "thema": "Zeitlimit",
    "text": "Keine unserer Quellen nennt ein Zeitlimit. Ob es eins gibt, ist nicht belegt.",
    "quellen": [
-    "Q1",
     "Q7"
    ],
    "bezug": [
     "kopf"
-   ]
-  },
-  {
-   "id": "wand-farbe",
-   "thema": "Farbe der Wände",
-   "text": "Snow Crows beschreibt Flammenwände. Die Skizze zeigt Wellen quer über den Weg.",
-   "quellen": [
-    "Q1"
-   ],
-   "bezug": [
-    "mechanik:welle"
    ]
   }
  ],
@@ -3888,8 +3874,8 @@
        "aegis"
       ],
       "beleg": {
-       "quelle": "Q1",
-       "satz": "Aegis auf Desmina blockt die Explosion des Bombers."
+       "quelle": "Q10",
+       "satz": "Das Wiki: Aegis auf Desmina blockt die Explosion des Bombers."
       }
      }
     ],

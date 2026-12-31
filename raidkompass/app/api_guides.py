@@ -1,7 +1,7 @@
-"""Boss-Guide-Teil der Api: `guide_liste`, `guide` (mit Katalog-Texten und fertiger Ansicht) und
-`video_oeffnen` (Browser, nie App-Fenster). Die Gruppentaktik vom Server liegt in
-`<daten>/cache/` und gilt nur nach `guide_eigen.pruefen`; Editor-Methoden schreiben nur fuer
-Admins (Server entscheidet). Bosse mit Guide stehen nur in `guide_liste.json`.
+"""Boss-Guide-Teil der Api: `guide_liste`, `guide` (mit Katalog-Texten und fertiger Ansicht),
+`video_oeffnen` und `quelle_oeffnen` (Browser, nie App-Fenster). Die Gruppentaktik vom Server
+liegt in `<daten>/cache/` und gilt nur nach `guide_eigen.pruefen`; Editor-Methoden schreiben nur
+fuer Admins (Server entscheidet). Bosse mit Guide stehen nur in `guide_liste.json`.
 """
 
 from __future__ import annotations
@@ -316,4 +316,18 @@ class GuideApi:
         if adresse is None:
             return {"fehler": "ungueltig"}
         self._browser(adresse)
+        return {"ok": True}
+
+    @fehler_abfangen
+    def quelle_oeffnen(self, slug: str, kuerzel: str) -> dict:
+        """Oeffnet den Link `kuerzel` (etwa "Q1") der Zeile "Mehr zum Boss" im Browser. Die
+        Adresse kommt nur aus der Guide-Datei und nur fuer Quellen, die `mehr_zum_boss` zeigt."""
+        try:
+            guide = guides.laden(slug)
+        except (KeyError, TypeError):
+            return {"fehler": "ungueltig"}
+        treffer = [m for m in guide_ansicht.mehr_zum_boss(guide) if m["quelle"] == kuerzel]
+        if not treffer or not adresse_sicher(treffer[0]["url"]):
+            return {"fehler": "ungueltig"}
+        self._browser(treffer[0]["url"])
         return {"ok": True}

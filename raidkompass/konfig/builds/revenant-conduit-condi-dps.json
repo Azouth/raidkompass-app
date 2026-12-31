@@ -1,0 +1,293 @@
+{
+ "id": "revenant-conduit-condi-dps",
+ "klasse": "Revenant",
+ "spezialisierung": "Conduit",
+ "anzeige_name": "Condi Conduit",
+ "rolle": "condi_dps",
+ "nur_bosse": [],
+ "empfohlen": false,
+ "leicht": "wenig_tasten",
+ "chatcode": "[&DQkOHQMWTyvcEQAA1BEAACsSAAAGEgAAyhEAAAgEAAAAAAAAAAAAAAAAAAABCQEA]",
+ "build": {
+  "spez": [
+   {
+    "id": 14,
+    "wahl": [
+     1,
+     3,
+     1
+    ],
+    "traits": [
+     1793,
+     1714,
+     1795
+    ]
+   },
+   {
+    "id": 3,
+    "wahl": [
+     2,
+     1,
+     1
+    ],
+    "traits": [
+     1761,
+     1774,
+     1749
+    ]
+   },
+   {
+    "id": 79,
+    "wahl": [
+     3,
+     2,
+     2
+    ],
+    "traits": [
+     2407,
+     2358,
+     2379
+    ]
+   }
+  ],
+  "heal": 77043,
+  "utilities": [
+   76805,
+   77291,
+   77243
+  ],
+  "elite": 76968,
+  "legenden": [
+   "Legend8",
+   "Legend4"
+  ],
+  "tiere": [],
+  "waffen": [
+   {
+    "satz": 1,
+    "haupt": "Spear",
+    "neben": null
+   }
+  ]
+ },
+ "pflicht": {
+  "traits": [],
+  "skills": [],
+  "waffen": []
+ },
+ "alternativen": {},
+ "ausruestung": {
+  "werte": [
+   {
+    "plaetze": [
+     "Helm",
+     "Shoulders",
+     "Coat",
+     "Gloves",
+     "Leggings",
+     "Boots",
+     "WeaponA1",
+     "WeaponA2",
+     "WeaponB1",
+     "WeaponB2"
+    ],
+    "erlaubt": [
+     1153
+    ]
+   },
+   {
+    "plaetze": [
+     "Backpack",
+     "Amulet",
+     "Accessory1",
+     "Accessory2",
+     "Ring1",
+     "Ring2"
+    ],
+    "erlaubt": [
+     1130
+    ]
+   }
+  ],
+  "rune": [
+   67339
+  ],
+  "sigille": [
+   {
+    "satz": 1,
+    "erlaubt": [
+     24560,
+     48911
+    ]
+   }
+  ],
+  "relikt": [
+   100153
+  ],
+  "infusionen": [
+   37130
+  ],
+  "essen": [
+   84550
+  ],
+  "verbrauch": [
+   48917
+  ]
+ },
+ "anzeige": {
+  "item:100153": {
+   "name": "Relikt des Fraktals",
+   "icon": "https://render.guildwars2.com/file/B2D409644147BF18935A95A52505ABCB9EECE142/3122351.png"
+  },
+  "item:24560": {
+   "name": "Überlegenes Sigill der Erde",
+   "icon": "https://render.guildwars2.com/file/251EE3B8B5ADB8D7F7A35DBAEFABA35AEACDF51B/220677.png"
+  },
+  "item:37130": {
+   "name": "Unheilvolle +9 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/22931193A9D4044C0407BC039902AA0FE0EB0F0A/1465588.png"
+  },
+  "item:48911": {
+   "name": "Überlegenes Sigill der Pein",
+   "icon": "https://render.guildwars2.com/file/E42EB6198022E5B4D71C5EE41465DD4EB84A0465/665778.png"
+  },
+  "item:48917": {
+   "name": "Toxischer Abstimmkristall",
+   "icon": "https://render.guildwars2.com/file/CAE216F71766AD4407ECD8C70894792DE41B0366/665781.png"
+  },
+  "item:67339": {
+   "name": "Überlegene Rune des Fallenstellers",
+   "icon": "https://render.guildwars2.com/file/4A322301EDD61898193B9B94A0A6A1F1DC06BF24/866844.png"
+  },
+  "item:84550": {
+   "name": "Saobosa mit roten Linsen",
+   "icon": "https://render.guildwars2.com/file/2B3EC23CDF996009130F1AA762A10C500863FF9D/1766617.png"
+  },
+  "legende:Legend4": {
+   "name": "Legendäre Dämonenform",
+   "icon": "https://render.guildwars2.com/file/1A1407F7D34E5ED41B59A25F39EBF728CC926423/961413.png"
+  },
+  "legende:Legend8": {
+   "name": "Legendäre Wesenform",
+   "icon": "https://render.guildwars2.com/file/3FEE4B97282956F1F3654BE36119A0030E08C1D7/3680200.png"
+  },
+  "skill:76805": {
+   "name": "Verführerischer Dunst",
+   "icon": "https://render.guildwars2.com/file/93F823A8E8CD7EA9E579D1A8E32505D5DEB9DD53/3680203.png"
+  },
+  "skill:76968": {
+   "name": "Doppelter Mondschwung",
+   "icon": "https://render.guildwars2.com/file/7092333DE604FB98B3DEF024E01ABDCFFD967DDA/3680198.png"
+  },
+  "skill:77043": {
+   "name": "Schützende Hände",
+   "icon": "https://render.guildwars2.com/file/274EEBFD624D0DA55A0C7F7566D41A060E48B4BA/3680199.png"
+  },
+  "skill:77243": {
+   "name": "Verhexungsfresser-Strudel",
+   "icon": "https://render.guildwars2.com/file/B12634A1D7E5E3A725B6EED5ED13E0482908FE26/3680205.png"
+  },
+  "skill:77291": {
+   "name": "Gladiatoren-Verteidigung",
+   "icon": "https://render.guildwars2.com/file/0C0B690F1C692AA93DCDEB97B2F2CBDD06C3ECB3/3680204.png"
+  },
+  "spez:14": {
+   "name": "Verderbnis",
+   "icon": "https://render.guildwars2.com/file/FF4CBE97A807903DF3495E0ECC380E080291C698/1029931.png"
+  },
+  "spez:3": {
+   "name": "Beschwörung",
+   "icon": "https://render.guildwars2.com/file/2C4DCE5C0C255F32B51DCF9E4360106823EAF926/1012018.png"
+  },
+  "spez:79": {
+   "name": "Medium",
+   "icon": "https://render.guildwars2.com/file/63DD70A26845681B9B993A51987F60A2F7970C52/3679902.png"
+  },
+  "trait:1714": {
+   "name": "Pakt des Schmerzes",
+   "icon": "https://render.guildwars2.com/file/7CD12917F5E2E6D36E0CBA1002F8F3919535A6FC/2261511.png"
+  },
+  "trait:1749": {
+   "name": "Lied der Nebel",
+   "icon": "https://render.guildwars2.com/file/B633049F7DD54DEBF9D83C0356E4BFB3360CD1D5/1012686.png"
+  },
+  "trait:1761": {
+   "name": "Steigende Flut",
+   "icon": "https://render.guildwars2.com/file/9003FBF9A0ED253A97A5DD1599D74F9305135363/1058538.png"
+  },
+  "trait:1774": {
+   "name": "Geistersegen",
+   "icon": "https://render.guildwars2.com/file/62279406A52F47A00CE7BFFB43D405907A67A60F/1012681.png"
+  },
+  "trait:1793": {
+   "name": "Akolyth der Pein",
+   "icon": "https://render.guildwars2.com/file/67FF4CDD0605750C7E4FEBE9AB51EDF8FEEBFD5E/2261509.png"
+  },
+  "trait:1795": {
+   "name": "Diabolisches Inferno",
+   "icon": "https://render.guildwars2.com/file/54A099299512645C3D4B3D2728C0B43BF7D9F5F0/1012668.png"
+  },
+  "trait:2358": {
+   "name": "Erweitertes Bewusstsein",
+   "icon": "https://render.guildwars2.com/file/6ACBECC9DCB9F87A90C17EF4BD95F14F5F1B27CF/3680005.png"
+  },
+  "trait:2379": {
+   "name": "Verbesserte Verkörperung",
+   "icon": "https://render.guildwars2.com/file/F380CE649F7294375BA550FF2757025B4BC75C73/3680010.png"
+  },
+  "trait:2407": {
+   "name": "Bleibende Entschlossenheit",
+   "icon": "https://render.guildwars2.com/file/C20A447DB7AC6F014BEA6A67DBC8CA5A557FA849/3680007.png"
+  },
+  "werte:1130": {
+   "name": "Viperhafter",
+   "attribute": [
+    "Power",
+    "Precision",
+    "ConditionDamage",
+    "ConditionDuration"
+   ]
+  },
+  "werte:1153": {
+   "name": "Viperhafter",
+   "attribute": [
+    "Power",
+    "Precision",
+    "ConditionDamage",
+    "ConditionDuration"
+   ]
+  }
+ },
+ "texte": {
+  "kurz": "Du machst Zustandsschaden mit dem Speer und nutzt nur vier Tasten.",
+  "so_spielst_du": [
+   "Wechsle die Legende, sobald es geht, das ist deine wichtigste Taste.",
+   "Nutz Waffenfertigkeit 5, so oft es geht, sie macht den meisten Schaden.",
+   "Setz Fertigkeit 2 dazwischen, das verkürzt die Abklingzeit von 5.",
+   "Nutz die Elite in Razah zweimal und in Mallyx einmal.",
+   "Nick selbst sagt: viele Tastendrücke für wenig Schaden."
+  ],
+  "ueben": "Spiel die Abfolge aus dem Video am Golem erst langsam nach. Vergleich danach deinen DPS mit dem letzten Mal."
+ },
+ "links": {
+  "rotation": "https://www.youtube.com/watch?v=AEEWbwsHq1E",
+  "weitere": [
+   "https://gw2skills.net/editor/?PmSEQLjlQYtUEzlkYvEEDmAZrkAHdJr5KA-DSJYmRB/ZEnCIXJgCPGckgYD8W09sCA-e"
+  ]
+ },
+ "quelle": {
+  "art": "video",
+  "ersteller": "Nick The Infamous",
+  "url": "https://www.youtube.com/watch?v=AEEWbwsHq1E",
+  "abgerufen": "2026-12-30",
+  "stand_quelle": "Video vom 2026-06-14, Build-Link der Videobeschreibung",
+  "lizenz": null
+ },
+ "balance_stand": "2026-04-14",
+ "pruefung": {
+  "datum": "2026-12-30",
+  "status": "quelle_alt",
+  "faktencheck": "faktencheck-builds-ohne-sc.md#revenant-conduit-condi-dps"
+ },
+ "richtwert": null
+}

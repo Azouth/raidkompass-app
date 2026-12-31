@@ -1,0 +1,318 @@
+{
+ "id": "elementalist-evoker-alac-heal",
+ "klasse": "Elementalist",
+ "spezialisierung": "Evoker",
+ "anzeige_name": "Alacrity Heal Evoker",
+ "rolle": "alac_heal",
+ "nur_bosse": [],
+ "empfohlen": false,
+ "chatcode": "[&DQYROSUWUCpiHQAAdx0AAIsdAAByHQAAJgAAAAAAAAAAAAAAAAAAAAAAAAABWQAA]",
+ "build": {
+  "spez": [
+   {
+    "id": 17,
+    "wahl": [
+     1,
+     2,
+     3
+    ],
+    "traits": [
+     348,
+     358,
+     2028
+    ]
+   },
+   {
+    "id": 37,
+    "wahl": [
+     2,
+     1,
+     1
+    ],
+    "traits": [
+     266,
+     265,
+     238
+    ]
+   },
+   {
+    "id": 80,
+    "wahl": [
+     2,
+     2,
+     2
+    ],
+    "traits": [
+     2415,
+     2380,
+     2436
+    ]
+   }
+  ],
+  "heal": 76634,
+  "utilities": [
+   76711,
+   77190,
+   77320
+  ],
+  "elite": 5666,
+  "legenden": [],
+  "tiere": [],
+  "waffen": [
+   {
+    "satz": 1,
+    "haupt": "Staff",
+    "neben": null
+   }
+  ]
+ },
+ "pflicht": {
+  "traits": [],
+  "skills": [],
+  "waffen": []
+ },
+ "alternativen": {},
+ "ausruestung": {
+  "werte": [
+   {
+    "plaetze": [
+     "Helm",
+     "Shoulders",
+     "Coat",
+     "Gloves",
+     "Boots",
+     "WeaponA1",
+     "WeaponA2",
+     "WeaponB1",
+     "WeaponB2"
+    ],
+    "erlaubt": [
+     1363
+    ]
+   },
+   {
+    "plaetze": [
+     "Leggings"
+    ],
+    "erlaubt": [
+     1123
+    ]
+   },
+   {
+    "plaetze": [
+     "Backpack"
+    ],
+    "erlaubt": [
+     1134
+    ]
+   },
+   {
+    "plaetze": [
+     "Amulet",
+     "Accessory1",
+     "Accessory2",
+     "Ring1",
+     "Ring2"
+    ],
+    "erlaubt": [
+     1345
+    ]
+   }
+  ],
+  "rune": [
+   24842
+  ],
+  "sigille": [
+   {
+    "satz": 1,
+    "erlaubt": [
+     74326,
+     24551
+    ]
+   }
+  ],
+  "relikt": [
+   101268
+  ],
+  "infusionen": [
+   37125
+  ],
+  "essen": [
+   91690,
+   68634
+  ],
+  "verbrauch": [
+   67528,
+   77632
+  ]
+ },
+ "anzeige": {
+  "item:101268": {
+   "name": "Relikt von Karakosa",
+   "icon": "https://render.guildwars2.com/file/DD034A0B53355503350F07CCFFE5CC06A90F41D9/3187629.png"
+  },
+  "item:24551": {
+   "name": "Überlegenes Sigill des Wassers",
+   "icon": "https://render.guildwars2.com/file/F117A4F536901B0C69A618EEEB0DA6BDEB075FD8/220684.png"
+  },
+  "item:24842": {
+   "name": "Überlegene Rune des Mönchs",
+   "icon": "https://render.guildwars2.com/file/E028F4BC03E9EC36A368712463D824CEC30FCCDA/220738.png"
+  },
+  "item:37125": {
+   "name": "Heilende +9 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/4F62FCB59814EF5F4DFDFBE7C4B6253F31BC587F/1465587.png"
+  },
+  "item:67528": {
+   "name": "Ertragreiches Wartungsöl",
+   "icon": "https://render.guildwars2.com/file/BA57FF7A052FFE37669F97A815BD28089FCFF0AD/219367.png"
+  },
+  "item:68634": {
+   "name": "Köstliches Reisbällchen",
+   "icon": "https://render.guildwars2.com/file/3FF95B9A7DA10501B9BA5AB7FEB24BFF65357B24/1341426.png"
+  },
+  "item:74326": {
+   "name": "Überlegenes Sigill der Transferenz",
+   "icon": "https://render.guildwars2.com/file/7A2021FB079CE4FC3A469CAE2B6E6273000E7D45/1201535.png"
+  },
+  "item:77632": {
+   "name": "Pfefferminzöl",
+   "icon": "https://render.guildwars2.com/file/C9BD6C007004E3542F74C7623E92EAAF0D7C4135/1322538.png"
+  },
+  "item:91690": {
+   "name": "Schüssel mit Fruchtsalat mit Minz-Beilage",
+   "icon": "https://render.guildwars2.com/file/1D44545301F3BB1C046898EA08D5906EB369DD0A/2191059.png"
+  },
+  "skill:5666": {
+   "name": "Glyphe der Elementare",
+   "icon": "https://render.guildwars2.com/file/011D983FEAFB946EF0F45E7F290838CFA31D63D0/103380.png"
+  },
+  "skill:76634": {
+   "name": "Verjüngen",
+   "icon": "https://render.guildwars2.com/file/0CB5DE5B0D0A4E360C1F0F24E655F478C2DAA6B8/3680112.png"
+  },
+  "skill:76711": {
+   "name": "Wut des Fuchses",
+   "icon": "https://render.guildwars2.com/file/7AE9F87947BFA633B39A0977A211465549442A65/3680121.png"
+  },
+  "skill:77190": {
+   "name": "Mitgefühl des Otters",
+   "icon": "https://render.guildwars2.com/file/A610AEA522CED36771B60B24C635DD37CAA9231A/3680123.png"
+  },
+  "skill:77320": {
+   "name": "Tapferkeit der Kröte",
+   "icon": "https://render.guildwars2.com/file/A3DE41C7F223D46269FCC406AEFCDF01ABCF4BE1/3680124.png"
+  },
+  "spez:17": {
+   "name": "Wasser",
+   "icon": "https://render.guildwars2.com/file/A3D60C0EBE0B33907505C7DED0FD4E4DE565250F/1011987.png"
+  },
+  "spez:37": {
+   "name": "Arkan",
+   "icon": "https://render.guildwars2.com/file/C7F4C199EC07D0E6CC9417C6F53F53FDD3F92947/1011984.png"
+  },
+  "spez:80": {
+   "name": "Beschwörer",
+   "icon": "https://render.guildwars2.com/file/A80E0721636B027711E408BF0ADFDCD3330920AA/3679896.png"
+  },
+  "trait:2028": {
+   "name": "Beruhigende Kraft",
+   "icon": "https://render.guildwars2.com/file/6F7761ECC1979C1207C6166DF8EA7BA9B726B609/1012326.png"
+  },
+  "trait:238": {
+   "name": "Ausweichende Arkana",
+   "icon": "https://render.guildwars2.com/file/0B46175A2DCC7C396EEAA34B50DB6204390F0FE8/1012288.png"
+  },
+  "trait:2380": {
+   "name": "Segen des Gefährten",
+   "icon": "https://render.guildwars2.com/file/324AF976A04EADC23FAF0D27B1FD01EC057B5B5E/3679938.png"
+  },
+  "trait:2415": {
+   "name": "Altruistischer Aspekt",
+   "icon": "https://render.guildwars2.com/file/1A01DE9D0567081D12F9B75DF8B5B26D38AE1508/3679933.png"
+  },
+  "trait:2436": {
+   "name": "Elementar-Balance",
+   "icon": "https://render.guildwars2.com/file/6B625B190E65062542F7CCF9B1565D2AF403C2C6/3679935.png"
+  },
+  "trait:265": {
+   "name": "Arkane Wiederbelebung",
+   "icon": "https://render.guildwars2.com/file/E9BCF655FA539C1B0A1FDDCB52947542A1C6704B/1012285.png"
+  },
+  "trait:266": {
+   "name": "Erneuernde Ausdauer",
+   "icon": "https://render.guildwars2.com/file/033DFD3593EED863D280AD98E6B7CC09E25D9ADE/1012283.png"
+  },
+  "trait:348": {
+   "name": "Beruhigendes Eis",
+   "icon": "https://render.guildwars2.com/file/F41E5118C9A2F2C1CBF1E3F37A050669E195AADD/1012318.png"
+  },
+  "trait:358": {
+   "name": "Reinigende Welle",
+   "icon": "https://render.guildwars2.com/file/987EFE03A0E7026E5C09CD0E1BA9ED01BDEB7FBF/1012322.png"
+  },
+  "werte:1123": {
+   "name": "Minnesängerischer",
+   "attribute": [
+    "Toughness",
+    "Vitality",
+    "Healing",
+    "BoonDuration"
+   ]
+  },
+  "werte:1134": {
+   "name": "Minnesängerischer",
+   "attribute": [
+    "Toughness",
+    "Vitality",
+    "Healing",
+    "BoonDuration"
+   ]
+  },
+  "werte:1345": {
+   "name": "Verheerender",
+   "attribute": [
+    "Power",
+    "Healing",
+    "BoonDuration"
+   ]
+  },
+  "werte:1363": {
+   "name": "Verheerender",
+   "attribute": [
+    "Power",
+    "Healing",
+    "BoonDuration"
+   ]
+  }
+ },
+ "texte": {
+  "kurz": "Du heilst mit dem Stab und gibst über deinen Wasser-Begleiter Alacrity.",
+  "so_spielst_du": [
+   "Bleib nah bei deiner Untergruppe, sonst kommen Heilung und Boons nicht an.",
+   "Wechsle reihum durch alle vier Einstimmungen und nutz ihre Boon-Fertigkeiten.",
+   "Leg in Feuer die Lavafontäne und spreng sie mit Eruption und Eisdorn.",
+   "Nutz Wut des Fuchses, sobald sie bereit ist, das gibt Macht.",
+   "Den genauen Ablauf zeigt die MetaBattle-Seite."
+  ],
+  "ueben": "Spiel den Anfang am Golem, bis deine Gruppe schnell 25 Macht hat."
+ },
+ "links": {
+  "rotation": "https://metabattle.com/wiki/Build:Evoker_-_Boon_Support_Healer",
+  "weitere": []
+ },
+ "quelle": {
+  "art": "metabattle",
+  "url": "https://metabattle.com/wiki/Build:Evoker_-_Boon_Support_Healer",
+  "abgerufen": "2026-12-30",
+  "stand_quelle": "Seite bearbeitet am 2026-06-29",
+  "lizenz": "CC BY-SA 4.0"
+ },
+ "balance_stand": "2026-04-14",
+ "pruefung": {
+  "datum": "2026-12-30",
+  "status": "quelle_alt",
+  "faktencheck": "faktencheck-builds-ohne-sc.md#elementalist-evoker-alac-heal"
+ },
+ "richtwert": null
+}

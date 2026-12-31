@@ -1,0 +1,278 @@
+{
+ "id": "thief-deadeye-power-dps",
+ "klasse": "Thief",
+ "spezialisierung": "Deadeye",
+ "anzeige_name": "Power Deadeye",
+ "rolle": "power_dps",
+ "nur_bosse": [],
+ "empfohlen": false,
+ "leicht": "wenig_tasten",
+ "chatcode": "[&DQUcPSMfOi+FAAAAIBcAAFcBAAAzAQAADgEAAAAAAAAAAAAAAAAAAAAAAAABNgAA]",
+ "build": {
+  "spez": [
+   {
+    "id": 28,
+    "wahl": [
+     1,
+     3,
+     3
+    ],
+    "traits": [
+     1245,
+     1704,
+     1269
+    ]
+   },
+   {
+    "id": 35,
+    "wahl": [
+     3,
+     3,
+     1
+    ],
+    "traits": [
+     1268,
+     1299,
+     1904
+    ]
+   },
+   {
+    "id": 58,
+    "wahl": [
+     3,
+     3,
+     2
+    ],
+    "traits": [
+     2136,
+     2160,
+     2093
+    ]
+   }
+  ],
+  "heal": 13050,
+  "utilities": [
+   41372,
+   13062,
+   13046
+  ],
+  "elite": 13132,
+  "legenden": [],
+  "tiere": [],
+  "waffen": [
+   {
+    "satz": 1,
+    "haupt": "Pistol",
+    "neben": "Pistol"
+   }
+  ]
+ },
+ "pflicht": {
+  "traits": [],
+  "skills": [],
+  "waffen": []
+ },
+ "alternativen": {},
+ "ausruestung": {
+  "werte": [
+   {
+    "plaetze": [
+     "Helm",
+     "Shoulders",
+     "Coat",
+     "Gloves",
+     "Leggings",
+     "Boots",
+     "WeaponA1",
+     "WeaponA2",
+     "WeaponB1",
+     "WeaponB2"
+    ],
+    "erlaubt": [
+     161
+    ]
+   },
+   {
+    "plaetze": [
+     "Backpack",
+     "Amulet",
+     "Accessory1",
+     "Accessory2",
+     "Ring1",
+     "Ring2"
+    ],
+    "erlaubt": [
+     584
+    ]
+   }
+  ],
+  "rune": [
+   74978
+  ],
+  "sigille": [
+   {
+    "satz": 1,
+    "erlaubt": [
+     24615,
+     24868
+    ]
+   }
+  ],
+  "relikt": [
+   100916
+  ],
+  "infusionen": [
+   37131
+  ],
+  "essen": [
+   41569
+  ],
+  "verbrauch": [
+   77569
+  ]
+ },
+ "anzeige": {
+  "item:100916": {
+   "name": "Relikt des Diebes",
+   "icon": "https://render.guildwars2.com/file/3523AC08EB04347CF371E9A91F4B985D12FB4ED3/3122371.png"
+  },
+  "item:24615": {
+   "name": "Überlegenes Sigill der Heftigkeit",
+   "icon": "https://render.guildwars2.com/file/D7420E430D002E07382035EF0D0F77370C4EE6B8/220662.png"
+  },
+  "item:24868": {
+   "name": "Überlegenes Sigill des Einschlags",
+   "icon": "https://render.guildwars2.com/file/D9ACA0C94D90A76B1C500D5DE6D62B6820FEDAE2/221170.png"
+  },
+  "item:37131": {
+   "name": "Mächtige +9 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/139A310703925D3B176BD4EA16B8E511D87A752E/1465589.png"
+  },
+  "item:41569": {
+   "name": "Schüssel mit süßer scharfer Butternusskürbissuppe",
+   "icon": "https://render.guildwars2.com/file/FD0A2497B8C711A73AE9A6020118A895091E68E5/561719.png"
+  },
+  "item:74978": {
+   "name": "Überlegene Rune des Drachenjägers",
+   "icon": "https://render.guildwars2.com/file/E698E699D9A75AC90CA47A3FBA0259216C29041D/1201528.png"
+  },
+  "item:77569": {
+   "name": "Kuchenform mit Früchtekuchen",
+   "icon": "https://render.guildwars2.com/file/0740D7B130A25DC9A1910F4A02B892F53E6B1EDB/1322539.png"
+  },
+  "skill:13046": {
+   "name": "Assassinen-Siegel",
+   "icon": "https://render.guildwars2.com/file/16BAE223E268B19ABFE66040F11706B7BC00EF79/104076.png"
+  },
+  "skill:13050": {
+   "name": "Siegel der Bosheit",
+   "icon": "https://render.guildwars2.com/file/D6640348CA7573A86818B9B4B00F0C0CC2FF5FDF/104077.png"
+  },
+  "skill:13062": {
+   "name": "Siegel der Beweglichkeit",
+   "icon": "https://render.guildwars2.com/file/EBE194955CE4A25AD7B9D85EA6260CF8FD54ED0C/104081.png"
+  },
+  "skill:13132": {
+   "name": "Basiliskengift",
+   "icon": "https://render.guildwars2.com/file/535F5CFC1D9C09F437A3B05F39CFD044434CDDBC/104109.png"
+  },
+  "skill:41372": {
+   "name": "Gnade",
+   "icon": "https://render.guildwars2.com/file/120BA65D429AC57ECAED3BEAAFCF7C9E3D356DDD/1770635.png"
+  },
+  "spez:28": {
+   "name": "Tödliche Künste",
+   "icon": "https://render.guildwars2.com/file/38F6FA9A5D04CEC605AF6E5D994119281A38A9FA/1012026.png"
+  },
+  "spez:35": {
+   "name": "Kritische Schläge",
+   "icon": "https://render.guildwars2.com/file/1CDB2736E6CAF79A1B549B06CDED717B3418F7B1/1012024.png"
+  },
+  "spez:58": {
+   "name": "Scharfschütze",
+   "icon": "https://render.guildwars2.com/file/F93EF1717238E9ACC1CA330D4416D324AE08585D/1769895.png"
+  },
+  "trait:1245": {
+   "name": "Dolchausbildung",
+   "icon": "https://render.guildwars2.com/file/16A01B18FBA9F8AE4878CD00DC422827A5344F75/1012738.png"
+  },
+  "trait:1268": {
+   "name": "Doppelfangzähne",
+   "icon": "https://render.guildwars2.com/file/02B7C80EE8BECD4CA7935FD980D9D555BF776001/1012728.png"
+  },
+  "trait:1269": {
+   "name": "Henker",
+   "icon": "https://render.guildwars2.com/file/C44E0FC7EC5B1870214E24AD4144C55E110AD9C2/1012746.png"
+  },
+  "trait:1299": {
+   "name": "Tödliche Zielkunst",
+   "icon": "https://render.guildwars2.com/file/C401C322D2F5174B37E646C2380692F467FD5012/1012731.png"
+  },
+  "trait:1704": {
+   "name": "Enthülltes Training",
+   "icon": "https://render.guildwars2.com/file/774712F5EDE9F5D4105E7D75241CB15505269304/1012743.png"
+  },
+  "trait:1904": {
+   "name": "Kein Pardon",
+   "icon": "https://render.guildwars2.com/file/B25D2C7A39F5E8EEEA384ABD41C017DA1CED72A8/1012732.png"
+  },
+  "trait:2093": {
+   "name": "Seid schnell oder Ihr seid tot",
+   "icon": "https://render.guildwars2.com/file/073DDC6D4D1319EB2B039373FD5C7173009DBFA7/1770007.png"
+  },
+  "trait:2136": {
+   "name": "Ein Ass im Ärmel",
+   "icon": "https://render.guildwars2.com/file/72377B6191DEF64EA87DEEA70BFB7699937D6207/1770002.png"
+  },
+  "trait:2160": {
+   "name": "Vorsatz",
+   "icon": "https://render.guildwars2.com/file/C72B4CD0151A0C4C5074D105649D9306C3284896/1983626.png"
+  },
+  "werte:161": {
+   "name": "Berserkerhafter",
+   "attribute": [
+    "Power",
+    "Precision",
+    "CritDamage"
+   ]
+  },
+  "werte:584": {
+   "name": "Berserkerhafter",
+   "attribute": [
+    "Power",
+    "Precision",
+    "CritDamage"
+   ]
+  }
+ },
+ "texte": {
+  "kurz": "Du machst Power-Schaden mit zwei Pistolen und drückst fast nur eine Taste.",
+  "so_spielst_du": [
+   "Stell Pistolen-Fertigkeit 3 auf Automatik (Strg und Rechtsklick).",
+   "Setz dein Mal (F1), sobald es bereit ist.",
+   "Mehr brauchst du nicht, der Rest läuft von selbst."
+  ],
+  "ueben": "Spiel die Abfolge aus dem Video am Golem erst langsam nach. Vergleich danach deinen DPS mit dem letzten Mal."
+ },
+ "links": {
+  "rotation": "https://www.youtube.com/watch?v=Xub_2dOWUQ4",
+  "weitere": [
+   "https://gw2skills.net/editor/?PaiAoqlZwkYXMM2JO6LfvXA-DSIYR0wfG1KBqQBIzzCHJM2AvlIW2AA-e"
+  ]
+ },
+ "quelle": {
+  "art": "video",
+  "ersteller": "Nick The Infamous",
+  "url": "https://www.youtube.com/watch?v=Xub_2dOWUQ4",
+  "abgerufen": "2026-12-30",
+  "stand_quelle": "Video vom 2025-12-05, Build-Link der Videobeschreibung",
+  "lizenz": null
+ },
+ "balance_stand": "2025-10-28",
+ "pruefung": {
+  "datum": "2026-12-30",
+  "status": "quelle_alt",
+  "faktencheck": "faktencheck-builds-ohne-sc.md#thief-deadeye-power-dps"
+ },
+ "richtwert": null
+}

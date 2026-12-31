@@ -272,7 +272,8 @@
         "log": {"$ref": "#/$defs/text", "description": "Bei L<n>: Log-Kennung (dps.report-Pfad oder lokale Kennung ohne Namen)."},
         "modus": {"$ref": "#/$defs/modus_name"},
         "datum": {"$ref": "#/$defs/datum", "description": "Stand der Quelle, wenn bekannt."},
-        "abruf": {"$ref": "#/$defs/datum"}
+        "abruf": {"$ref": "#/$defs/datum"},
+        "nur_link": {"const": true, "description": "Nur als Link am Ende der Seite, nie als Beleg (Pflicht fuer Seiten von Snow Crows)."}
       },
       "oneOf": [{"required": ["url"]}, {"required": ["log"]}]
     },

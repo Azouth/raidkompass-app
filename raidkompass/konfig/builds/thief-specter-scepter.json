@@ -5,9 +5,7 @@
  "anzeige_name": "Scepter Specter",
  "rolle": "condi_dps",
  "nur_bosse": [],
- "einsteiger": false,
  "empfohlen": false,
- "schwierigkeit": 2,
  "leicht": "einfache_rotation",
  "chatcode": "[&DQUcGyw3RxWFAAAALwEAAAYbAAALAQAAKAAAAAAAAAAAAAAAAAAAAAAAAAACVgAvAAA=]",
  "build": {

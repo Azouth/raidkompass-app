@@ -32,7 +32,8 @@
    "titel": "Snow Crows: Soulless Horror",
    "url": "https://snowcrows.com/guides/raids/hall-of-chains/soulless-horror",
    "datum": "2023-08-24",
-   "abruf": "2026-12-13"
+   "abruf": "2026-12-13",
+   "nur_link": true
   },
   "Q2": {
    "titel": "Hardstuck: Soulless Horror",
@@ -161,7 +162,7 @@
   },
   {
    "wort": "Sense",
-   "erklaerung": "Kleine Kreise, die langsam geradeaus über die Plattform wandern (bis zu vier). Sie sind unzerstörbar: weich ihnen aus."
+   "erklaerung": "Kleine Kreise, die langsam geradeaus über die Plattform wandern (bis zu vier). Weich ihnen aus, sonst werden deine Boons zu Zuständen."
   },
   {
    "wort": "Tank-Einsatz",
@@ -909,13 +910,13 @@
    "q_luecke": {
     "x": -10711,
     "y": 113,
-    "quelle": "Q1",
+    "quelle": "Q2",
     "beispiel": true
    },
    "td_raus_f": {
     "x": -10250,
     "y": 700,
-    "quelle": "Q1",
+    "quelle": "Q2",
     "beispiel": true
    },
    "dn_boss": {
@@ -2673,7 +2674,7 @@
    "verhalten": {
     "art": "fest",
     "beleg": "Die Skizze zeigt den Tormented Dead beim Erscheinen in der Mitte, bevor er weggeschoben wird.",
-    "quelle": "Q1"
+    "quelle": "Q2"
    },
    "zeit": {
     "takt": 20000,
@@ -2794,8 +2795,8 @@
    "tun": "Weich den Sensen aus.",
    "verhalten": {
     "art": "bewegt",
-    "beleg": "Die Sensen laufen langsam in geraden Linien über das Feld und sind unzerstörbar.",
-    "quelle": "Q1"
+    "beleg": "Hardstuck: Die Sensen laufen langsam in geraden Linien über das Feld.",
+    "quelle": "Q2"
    },
    "zeit": {
     "erstes": 20000,
@@ -2941,11 +2942,8 @@
   {
    "id": "tank-platz",
    "thema": "Wo der Tank steht",
-   "text": "Snow Crows nennt die Tanks unten im Bild, eure Logs zeigen sie links der Mitte. Die Skizze zeigt ein Beispiel.",
-   "quellen": [
-    "Q1",
-    "L1"
-   ],
+   "text": "Hardstuck stellt die Tanks an den Rand des inneren Kreises. Eure Logs zeigen sie links der Mitte. Die Skizze zeigt ein Beispiel.",
+   "quellen": ["Q2", "L1"],
    "bezug": [
     "ort:tank_anfang",
     "ort:boss_anfang"
@@ -2977,23 +2975,8 @@
   {
    "id": "necrosis-stapel",
    "thema": "Zahl der Stacks beim Tankwechsel",
-   "text": "Snow Crows nennt 3 bis 4 Stacks. Eure Logs zeigen alle 12 Sekunden einen Stack und Wechsel nach 2 bis 3.",
-   "quellen": [
-    "Q1",
-    "L4"
-   ],
-   "bezug": [
-    "mechanik:Necrosis"
-   ]
-  },
-  {
-   "id": "necrosis-wert",
-   "thema": "Wie stark ein Necrosis-Stack ist",
-   "text": "Snow Crows nennt 10 % mehr Schaden je Stack, das Wiki 40 %. Der Guide nennt darum keine Zahl.",
-   "quellen": [
-    "Q1",
-    "Q5"
-   ],
+   "text": "Hardstuck: Ab vier Stacks wird es sehr gefährlich. Jeder Tank fordert etwa jede Minute heraus. Eure Logs zeigen alle 12 Sekunden einen Stack und Wechsel nach 2 bis 3.",
+   "quellen": ["Q2", "L4"],
    "bezug": [
     "mechanik:Necrosis"
    ]
@@ -3003,7 +2986,6 @@
    "thema": "Wohin die Sensen laufen",
    "text": "Die Sensen laufen geradeaus, die Richtung ist nirgends belegt. Der Pfeil in der Skizze zeigt ein Beispiel.",
    "quellen": [
-    "Q1",
     "Q2"
    ],
    "bezug": [
@@ -3688,7 +3670,7 @@
        "falsch"
       ],
       "beispiel": true,
-      "quelle": "Q1",
+      "quelle": "Q2",
       "weg": [
        {
         "t": 0,
@@ -4196,7 +4178,7 @@
       "text": "Du",
       "zeige_weg": true,
       "beispiel": true,
-      "quelle": "Q1",
+      "quelle": "Q2",
       "weg": [
        {
         "t": 0,
@@ -4495,7 +4477,7 @@
       "text": "Du",
       "zeige_weg": true,
       "beispiel": true,
-      "quelle": "Q1",
+      "quelle": "Q2",
       "weg": [
        {
         "t": 0,

@@ -38,7 +38,8 @@
    "titel": "Snow Crows: Twin Largos",
    "url": "https://snowcrows.com/guides/raids/mythwright-gambit/twin-largos",
    "datum": "2023-07-08",
-   "abruf": "2026-12-12"
+   "abruf": "2026-12-12",
+   "nur_link": true
   },
   "Q3": {
    "titel": "GuildJen: Mythwright Gambit (Wing 6) Raid Guide",
@@ -1506,7 +1507,7 @@
  ],
  "geplant_gespielt": {
   "geplant": "Zwei Gruppen mit je einem Tank halten das Leben der Zwillinge gleich.",
-  "quelle": "Q2",
+  "quelle": "Q4",
   "punkte": [
    {
     "thema": "Portal statt Teilung",
@@ -1585,8 +1586,7 @@
    "thema": "Zeitlimit",
    "text": "Für den ganzen Kampf gibt es keins. Jede Plattform versinkt aber zwei Minuten nach ihrem Start, dann stirbt die Gruppe darauf.",
    "quellen": [
-    "Q5",
-    "Q2"
+    "Q5"
    ],
    "bezug": [
     "kopf"
@@ -1595,10 +1595,9 @@
   {
    "id": "reihenfolge-ende",
    "thema": "Wer zuerst stirbt",
-   "text": "Eine Quelle sagt Nikare zuerst, eine andere im Endabschnitt Kenut zuerst. Der Guide sagt darum: Leben gleich halten.",
+   "text": "MetaBattle rät, beide fast gleichzeitig zu töten, eher Nikare zuerst. Der Guide sagt darum: Leben gleich halten.",
    "quellen": [
-    "Q6",
-    "Q2"
+    "Q6"
    ],
    "bezug": [
     "schritt:ende"
@@ -1642,11 +1641,8 @@
   {
    "id": "g_a584-kenut-kreise",
    "thema": "Kenuts Kreise",
-   "text": "Hardstuck beschreibt ortsfeste Wasserkreise auf der Plattform. Die Wiki beschreibt zwei Wellen: erst drei Richtungen, dann die Lücken. Snow Crows nennt die sichere Stelle: direkt an Kenut, in ihrem Körper.",
-   "quellen": [
-    "Q4",
-    "Q3"
-   ],
+   "text": "Hardstuck beschreibt ortsfeste Wasserkreise auf der Plattform. MetaBattle beschreibt zwei Wellen: erst drei Richtungen, dann um 60 Grad gedreht.",
+   "quellen": ["Q4", "Q6"],
    "bezug": [
     "mechanik:Y Field"
    ]

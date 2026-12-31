@@ -1,0 +1,316 @@
+{
+ "id": "thief-deadeye-kite-qtp",
+ "klasse": "Thief",
+ "spezialisierung": "Deadeye",
+ "anzeige_name": "Kite Deadeye (Qadim the Peerless)",
+ "rolle": "kiter",
+ "nur_bosse": [
+  "qadim-the-peerless"
+ ],
+ "empfohlen": false,
+ "chatcode": "[&DQUcPSMbOh0MAQAAWAAAADMBAACsFgAAPRYAAAAAAAAAAAAAAAAAAAAAAAACVQAvAAA=]",
+ "build": {
+  "spez": [
+   {
+    "id": 28,
+    "wahl": [
+     1,
+     3,
+     3
+    ],
+    "traits": [
+     1245,
+     1704,
+     1269
+    ]
+   },
+   {
+    "id": 35,
+    "wahl": [
+     3,
+     2,
+     1
+    ],
+    "traits": [
+     1268,
+     1272,
+     1904
+    ]
+   },
+   {
+    "id": 58,
+    "wahl": [
+     1,
+     3,
+     1
+    ],
+    "traits": [
+     2145,
+     2160,
+     2111
+    ]
+   }
+  ],
+  "heal": 13027,
+  "utilities": [
+   13002,
+   13046,
+   41158
+  ],
+  "elite": 45508,
+  "legenden": [],
+  "tiere": [],
+  "waffen": [
+   {
+    "satz": 1,
+    "haupt": "Rifle",
+    "neben": null
+   },
+   {
+    "satz": 2,
+    "haupt": "Dagger",
+    "neben": "Dagger"
+   }
+  ]
+ },
+ "pflicht": {
+  "traits": [],
+  "skills": [],
+  "waffen": []
+ },
+ "alternativen": {},
+ "ausruestung": {
+  "werte": [
+   {
+    "plaetze": [
+     "Helm",
+     "Coat",
+     "Gloves",
+     "Leggings",
+     "Boots",
+     "WeaponA1",
+     "WeaponA2",
+     "WeaponB1",
+     "WeaponB2"
+    ],
+    "erlaubt": [
+     161
+    ]
+   },
+   {
+    "plaetze": [
+     "Shoulders"
+    ],
+    "erlaubt": [
+     753
+    ]
+   },
+   {
+    "plaetze": [
+     "Backpack",
+     "Amulet",
+     "Accessory1",
+     "Accessory2",
+     "Ring1",
+     "Ring2"
+    ],
+    "erlaubt": [
+     584
+    ]
+   }
+  ],
+  "rune": [
+   74978
+  ],
+  "sigille": [
+   {
+    "satz": 1,
+    "erlaubt": [
+     24615,
+     24868
+    ]
+   },
+   {
+    "satz": 2,
+    "erlaubt": [
+     24615,
+     24868
+    ]
+   }
+  ],
+  "relikt": [
+   100924
+  ],
+  "infusionen": [
+   37131,
+   37132
+  ],
+  "essen": [
+   41569
+  ],
+  "verbrauch": [
+   9443,
+   77569
+  ]
+ },
+ "anzeige": {
+  "item:100924": {
+   "name": "Relikt des Scharfschützen",
+   "icon": "https://render.guildwars2.com/file/060151B961CE56CB9546E7B6AF33B0A318426372/3122342.png"
+  },
+  "item:24615": {
+   "name": "Überlegenes Sigill der Heftigkeit",
+   "icon": "https://render.guildwars2.com/file/D7420E430D002E07382035EF0D0F77370C4EE6B8/220662.png"
+  },
+  "item:24868": {
+   "name": "Überlegenes Sigill des Einschlags",
+   "icon": "https://render.guildwars2.com/file/D9ACA0C94D90A76B1C500D5DE6D62B6820FEDAE2/221170.png"
+  },
+  "item:37131": {
+   "name": "Mächtige +9 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/139A310703925D3B176BD4EA16B8E511D87A752E/1465589.png"
+  },
+  "item:37132": {
+   "name": "Präzise +9 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/DFFB7C1B1627FBC1B1675BD1F54F0D930BED5B66/1465590.png"
+  },
+  "item:41569": {
+   "name": "Schüssel mit süßer scharfer Butternusskürbissuppe",
+   "icon": "https://render.guildwars2.com/file/FD0A2497B8C711A73AE9A6020118A895091E68E5/561719.png"
+  },
+  "item:74978": {
+   "name": "Überlegene Rune des Drachenjägers",
+   "icon": "https://render.guildwars2.com/file/E698E699D9A75AC90CA47A3FBA0259216C29041D/1201528.png"
+  },
+  "item:77569": {
+   "name": "Kuchenform mit Früchtekuchen",
+   "icon": "https://render.guildwars2.com/file/0740D7B130A25DC9A1910F4A02B892F53E6B1EDB/1322539.png"
+  },
+  "item:9443": {
+   "name": "Überlegener Wetzstein",
+   "icon": "https://render.guildwars2.com/file/91AC9F70D30C5E3E22635DF4F30CAFA1F6F803A0/219361.png"
+  },
+  "skill:13002": {
+   "name": "Schattenschritt",
+   "icon": "https://render.guildwars2.com/file/09C411D598E942F21FD64D1353B3725DFDFEF5CF/103286.png"
+  },
+  "skill:13027": {
+   "name": "Schattenversteck",
+   "icon": "https://render.guildwars2.com/file/C90D2FF2084A207F9C974C90049AF1A3F8B4B548/104070.png"
+  },
+  "skill:13046": {
+   "name": "Assassinen-Siegel",
+   "icon": "https://render.guildwars2.com/file/16BAE223E268B19ABFE66040F11706B7BC00EF79/104076.png"
+  },
+  "skill:41158": {
+   "name": "Schatten-Leuchtkugel",
+   "icon": "https://render.guildwars2.com/file/007CF2CAA795DC259DD538C0CB7D9C36FE3AE423/1770636.png"
+  },
+  "skill:45508": {
+   "name": "Schattenverschmelzung",
+   "icon": "https://render.guildwars2.com/file/380609B742C9C59C9EC5B4A428070039787A61C9/1770610.png"
+  },
+  "spez:28": {
+   "name": "Tödliche Künste",
+   "icon": "https://render.guildwars2.com/file/38F6FA9A5D04CEC605AF6E5D994119281A38A9FA/1012026.png"
+  },
+  "spez:35": {
+   "name": "Kritische Schläge",
+   "icon": "https://render.guildwars2.com/file/1CDB2736E6CAF79A1B549B06CDED717B3418F7B1/1012024.png"
+  },
+  "spez:58": {
+   "name": "Scharfschütze",
+   "icon": "https://render.guildwars2.com/file/F93EF1717238E9ACC1CA330D4416D324AE08585D/1769895.png"
+  },
+  "trait:1245": {
+   "name": "Dolchausbildung",
+   "icon": "https://render.guildwars2.com/file/16A01B18FBA9F8AE4878CD00DC422827A5344F75/1012738.png"
+  },
+  "trait:1268": {
+   "name": "Doppelfangzähne",
+   "icon": "https://render.guildwars2.com/file/02B7C80EE8BECD4CA7935FD980D9D555BF776001/1012728.png"
+  },
+  "trait:1269": {
+   "name": "Henker",
+   "icon": "https://render.guildwars2.com/file/C44E0FC7EC5B1870214E24AD4144C55E110AD9C2/1012746.png"
+  },
+  "trait:1272": {
+   "name": "Geübte Toleranz",
+   "icon": "https://render.guildwars2.com/file/1B7D0D46BBD9CEB13AE1DD294BDE30E417A432E4/1012730.png"
+  },
+  "trait:1704": {
+   "name": "Enthülltes Training",
+   "icon": "https://render.guildwars2.com/file/774712F5EDE9F5D4105E7D75241CB15505269304/1012743.png"
+  },
+  "trait:1904": {
+   "name": "Kein Pardon",
+   "icon": "https://render.guildwars2.com/file/B25D2C7A39F5E8EEEA384ABD41C017DA1CED72A8/1012732.png"
+  },
+  "trait:2111": {
+   "name": "Bösartige Sieben",
+   "icon": "https://render.guildwars2.com/file/2602433ECE52C0CBAD52626061C1E5C97E195E9A/1770006.png"
+  },
+  "trait:2145": {
+   "name": "Boshafte Absicht",
+   "icon": "https://render.guildwars2.com/file/A36DB29059090F04E4565724E3673CFD189E6177/1770000.png"
+  },
+  "trait:2160": {
+   "name": "Vorsatz",
+   "icon": "https://render.guildwars2.com/file/C72B4CD0151A0C4C5074D105649D9306C3284896/1983626.png"
+  },
+  "werte:161": {
+   "name": "Berserkerhafter",
+   "attribute": [
+    "Power",
+    "Precision",
+    "CritDamage"
+   ]
+  },
+  "werte:584": {
+   "name": "Berserkerhafter",
+   "attribute": [
+    "Power",
+    "Precision",
+    "CritDamage"
+   ]
+  },
+  "werte:753": {
+   "name": "Meuchelnder",
+   "attribute": [
+    "Power",
+    "Precision",
+    "CritDamage"
+   ]
+  }
+ },
+ "texte": {
+  "kurz": "Du kitest bei Qadim the Peerless und machst aus der Ferne Power-Schaden.",
+  "so_spielst_du": [
+   "Nimm Schattenschritt, Assassinen-Siegel und Schatten-Leuchtkugel mit.",
+   "Für mehr Halt nimm Belebende Präzision oder das Relikt von Zakiros.",
+   "Nicks Video zeigt den Kampf mit seinem Ein-Tasten-Deadeye.",
+   "Was du am Pylon tust, steht in unserem Guide."
+  ],
+  "ueben": "Spiel den Kampf erst ein paar Mal in einer anderen Rolle. Übernimm die Aufgabe dann mit einer erfahrenen Gruppe."
+ },
+ "links": {
+  "rotation": "https://metabattle.com/wiki/Build:Deadeye_-_Power_DPS_Rifle",
+  "weitere": [
+   "https://www.youtube.com/watch?v=vgJNwXoaJI4"
+  ]
+ },
+ "quelle": {
+  "art": "metabattle",
+  "url": "https://metabattle.com/wiki/Build:Deadeye_-_Power_DPS_Rifle",
+  "abgerufen": "2026-12-30",
+  "stand_quelle": "Seite bearbeitet am 2026-11-17",
+  "lizenz": "CC BY-SA 4.0"
+ },
+ "balance_stand": "2026-11-10",
+ "pruefung": {
+  "datum": "2026-12-30",
+  "status": "ok",
+  "faktencheck": "faktencheck-builds-ohne-sc.md#thief-deadeye-kite-qtp"
+ },
+ "richtwert": null
+}

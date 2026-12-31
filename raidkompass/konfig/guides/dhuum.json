@@ -43,7 +43,8 @@
    "titel": "Snow Crows: Dhuum",
    "url": "https://snowcrows.com/guides/raids/hall-of-chains/dhuum",
    "datum": "2023-08-15",
-   "abruf": "2026-12-13"
+   "abruf": "2026-12-13",
+   "nur_link": true
   },
   "Q4": {
    "titel": "Elite Insights: Dhuum.cs (Siegel, Reaper, Radien)",
@@ -3021,7 +3022,7 @@
        "verhalten": {
         "art": "folgt",
         "beleg": "Der Messenger verfolgt den Spieler, der ihn zieht, und nimmt seinen Kreis mit.",
-        "quelle": "Q3"
+        "quelle": "Q11"
        },
        "beispiel": true
       },
@@ -3040,7 +3041,7 @@
        "verhalten": {
         "art": "folgt",
         "beleg": "Der Messenger verfolgt den Spieler, der ihn zieht, und nimmt seinen Kreis mit.",
-        "quelle": "Q3"
+        "quelle": "Q11"
        },
        "beispiel": true
       },
@@ -3138,7 +3139,7 @@
        "verhalten": {
         "art": "folgt",
         "beleg": "Der Messenger verfolgt den Spieler, der ihn zieht, und nimmt seinen Kreis mit.",
-        "quelle": "Q3"
+        "quelle": "Q11"
        },
        "beispiel": true
       },
@@ -3157,7 +3158,7 @@
        "verhalten": {
         "art": "folgt",
         "beleg": "Der Messenger verfolgt den Spieler, der ihn zieht, und nimmt seinen Kreis mit.",
-        "quelle": "Q3"
+        "quelle": "Q11"
        },
        "beispiel": true
       },
@@ -3328,7 +3329,7 @@
          "verhalten": {
           "art": "folgt",
           "beleg": "Der Messenger verfolgt den Spieler, der ihn zieht, und nimmt seinen Kreis mit.",
-          "quelle": "Q3"
+          "quelle": "Q11"
          },
          "beispiel": true
         },
@@ -3347,7 +3348,7 @@
          "verhalten": {
           "art": "folgt",
           "beleg": "Der Messenger verfolgt den Spieler, der ihn zieht, und nimmt seinen Kreis mit.",
-          "quelle": "Q3"
+          "quelle": "Q11"
          },
          "beispiel": true
         },
@@ -3445,7 +3446,7 @@
          "verhalten": {
           "art": "folgt",
           "beleg": "Der Messenger verfolgt den Spieler, der ihn zieht, und nimmt seinen Kreis mit.",
-          "quelle": "Q3"
+          "quelle": "Q11"
          },
          "beispiel": true
         },
@@ -3464,7 +3465,7 @@
          "verhalten": {
           "art": "folgt",
           "beleg": "Der Messenger verfolgt den Spieler, der ihn zieht, und nimmt seinen Kreis mit.",
-          "quelle": "Q3"
+          "quelle": "Q11"
          },
          "beispiel": true
         },
@@ -3812,7 +3813,7 @@
        "verhalten": {
         "art": "folgt",
         "beleg": "Der Messenger verfolgt den Spieler, der ihn zieht, und nimmt seinen Kreis mit.",
-        "quelle": "Q3"
+        "quelle": "Q11"
        },
        "beispiel": true
       },
@@ -3831,7 +3832,7 @@
        "verhalten": {
         "art": "folgt",
         "beleg": "Der Messenger verfolgt den Spieler, der ihn zieht, und nimmt seinen Kreis mit.",
-        "quelle": "Q3"
+        "quelle": "Q11"
        },
        "beispiel": true
       },
@@ -3944,7 +3945,7 @@
        "verhalten": {
         "art": "folgt",
         "beleg": "Der Messenger verfolgt den Spieler, der ihn zieht, und nimmt seinen Kreis mit.",
-        "quelle": "Q3"
+        "quelle": "Q11"
        },
        "beispiel": true
       },
@@ -3960,7 +3961,7 @@
        "verhalten": {
         "art": "folgt",
         "beleg": "Der Messenger verfolgt den Spieler, der ihn zieht, und nimmt seinen Kreis mit.",
-        "quelle": "Q3"
+        "quelle": "Q11"
        },
        "beispiel": true
       },
@@ -4277,7 +4278,7 @@
          "verhalten": {
           "art": "folgt",
           "beleg": "Der Messenger verfolgt den Spieler, der ihn zieht, und nimmt seinen Kreis mit.",
-          "quelle": "Q3"
+          "quelle": "Q11"
          },
          "beispiel": true
         },
@@ -4296,7 +4297,7 @@
          "verhalten": {
           "art": "folgt",
           "beleg": "Der Messenger verfolgt den Spieler, der ihn zieht, und nimmt seinen Kreis mit.",
-          "quelle": "Q3"
+          "quelle": "Q11"
          },
          "beispiel": true
         },
@@ -4409,7 +4410,7 @@
          "verhalten": {
           "art": "folgt",
           "beleg": "Der Messenger verfolgt den Spieler, der ihn zieht, und nimmt seinen Kreis mit.",
-          "quelle": "Q3"
+          "quelle": "Q11"
          },
          "beispiel": true
         },
@@ -4425,7 +4426,7 @@
          "verhalten": {
           "art": "folgt",
           "beleg": "Der Messenger verfolgt den Spieler, der ihn zieht, und nimmt seinen Kreis mit.",
-          "quelle": "Q3"
+          "quelle": "Q11"
          },
          "beispiel": true
         },
@@ -4591,7 +4592,7 @@
         "verhalten": {
          "art": "folgt",
          "beleg": "Der Messenger verfolgt den Spieler, der ihn zieht, und nimmt seinen Kreis mit.",
-         "quelle": "Q3"
+         "quelle": "Q11"
         },
         "beispiel": true
        },
@@ -4714,7 +4715,7 @@
       "verhalten": {
        "art": "folgt",
        "beleg": "Der Messenger verfolgt den Spieler, der ihn zieht, und nimmt seinen Kreis mit.",
-       "quelle": "Q3"
+       "quelle": "Q11"
       },
       "beispiel": true
      },
@@ -5337,7 +5338,7 @@
     "laedt": 1600,
     "lebt": 121600,
     "quelle": "Q8",
-    "beleg": "Replay reqT: 1,6 s Vorwarnung, dann 6 s grün und rot bis 120 s nach dem Einschlag (Marke bei 174,7 s); Snow Crows: zwei Minuten."
+    "beleg": "Replay reqT: 1,6 s Vorwarnung, dann 6 s grün und rot bis 120 s nach dem Einschlag (Marke bei 174,7 s)."
    },
    "legende": "Death Mark"
   },
@@ -5400,7 +5401,7 @@
    "verhalten": {
     "art": "fest",
     "beleg": "Die Bombe sitzt am Träger und explodiert nach etwa 13 Sekunden.",
-    "quelle": "Q3"
+    "quelle": "Q1"
    },
    "zeit": {
     "erstes": 60000,
@@ -5433,7 +5434,7 @@
    "verhalten": {
     "art": "fest",
     "beleg": "Die Kette verbindet zwei Spieler, bis sie auseinanderlaufen und sie reißt.",
-    "quelle": "Q3"
+    "quelle": "Q1"
    }
   },
   {
@@ -5525,8 +5526,8 @@
    "tun": "Hol oben fünf Kugeln innerhalb von 30 Sekunden.",
    "verhalten": {
     "art": "fest",
-    "beleg": "Bei 10 % bleibt Dhuum im Schild stehen, bis die Kugeln gesammelt sind.",
-    "quelle": "Q3"
+    "beleg": "Hardstuck: Bei 10 % sammeln alle oben Kugeln; danach schwebt Dhuum über der Schutzkuppel, bis alle sieben Siegel gezogen sind.",
+    "quelle": "Q1"
    }
   },
   {
@@ -5650,9 +5651,9 @@
   },
   {
    "titel": "Bomben früh zünden",
-   "text": "Der Bombenträger zündet seine Bombe sofort weit weg von der Gruppe.",
+   "text": "Im Vorlauf zündet der Bombenträger seine Bombe fern der Gruppe.",
    "wer": "Schnelle Gruppen mit festem Plan",
-   "risiko": "Ob sich die späteren Bomben dadurch verschieben, ist umstritten.",
+   "risiko": "Im Kampf selbst verschiebt frühes Zünden die nächsten Bomben.",
    "voraussetzungen": [
     "Feste Wege für den Bombenträger",
     "Alle wissen, wann die nächste Bombe kommt"
@@ -5660,7 +5661,7 @@
    "ausloeser": "Ein Spieler mit Bombe steht schon weit weg von der Gruppe.",
    "abbruch": "Die nächste Bombe käme ungünstig, etwa vor dem Soulsplit.",
    "rueckfall": "Zündet jede Bombe erst, wenn ihr weit von allen weg seid.",
-   "quelle": "Q3",
+   "quelle": "Q1",
    "modus": "normal"
   }
  ],
@@ -5719,30 +5720,6 @@
    ]
   },
   {
-   "id": "ritual-mitte",
-   "thema": "Stehen in der Mitte am Ende",
-   "text": "Snow Crows warnt am Ende vor der Mitte. Eure Logs zeigen die Gruppe im Ritual dicht an Dhuum.",
-   "quellen": [
-    "Q3",
-    "L1"
-   ],
-   "bezug": [
-    "schritt:ritual"
-   ]
-  },
-  {
-   "id": "bomben-frueh",
-   "thema": "Bomben früh zünden",
-   "text": "Snow Crows: früh zünden verschiebt die Zeiten. Hardstuck: ebenso, nur vor dem Soulsplit zündest du früh weit weg.",
-   "quellen": [
-    "Q3",
-    "Q1"
-   ],
-   "bezug": [
-    "cheese:1"
-   ]
-  },
-  {
    "id": "enrage-cm",
    "thema": "Zeitlimit im CM",
    "text": "Das Wiki nennt 10 Minuten und danach 1:45, ohne den CM zu trennen.",
@@ -5751,18 +5728,6 @@
    ],
    "bezug": [
     "modus:cm"
-   ]
-  },
-  {
-   "id": "g2-vorevent",
-   "thema": "Wer im Vorlauf den zweiten Green nimmt",
-   "text": "Snow Crows nennt für Green 2 im Vorlauf den Tank. Eure Logs zeigen immer einen zweiten DPS.",
-   "quellen": [
-    "Q3",
-    "L4"
-   ],
-   "bezug": [
-    "schritt:vorlauf"
    ]
   },
   {
@@ -5796,7 +5761,6 @@
    "id": "orb-zeit",
    "text": "Kein Widerspruch: 15 Sekunden gelten für jeden normalen Green, die 30 Sekunden für die Kugeln bei 10 %.",
    "quellen": [
-    "Q3",
     "Q1"
    ]
   },
@@ -5805,7 +5769,6 @@
    "text": "Kleine und große Death Mark wechseln sich ab; die große kommt alle 80 Sekunden, so auch in beiden Top-Logs.",
    "quellen": [
     "Q2",
-    "Q3",
     "L2"
    ]
   },
@@ -5819,12 +5782,8 @@
   },
   {
    "id": "g3-wer",
-   "text": "In euren Logs nahm den 3. Green in 17 von 18 Kämpfen der Spieler mit Zähigkeits- und Heilwerten. Beide Guides meinen wohl dieselbe Person: den Tank-Heiler.",
-   "quellen": [
-    "L4",
-    "Q3",
-    "Q1"
-   ]
+   "text": "In euren Logs nahm den 3. Green in 17 von 18 Kämpfen der Spieler mit Zähigkeits- und Heilwerten, also der Tank-Heiler.",
+   "quellen": ["L4"]
   }
  ],
  "mechanik_liste": [

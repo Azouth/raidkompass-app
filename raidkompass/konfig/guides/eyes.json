@@ -32,7 +32,8 @@
    "titel": "Snow Crows: Statues of Grenth",
    "url": "https://snowcrows.com/guides/raids/hall-of-chains/statues-of-grenth",
    "datum": "2023-08-24",
-   "abruf": "2026-12-13"
+   "abruf": "2026-12-13",
+   "nur_link": true
   },
   "Q2": {
    "titel": "Hardstuck: Statues of Grenth",
@@ -2298,7 +2299,7 @@
        "verhalten": {
         "art": "bewegt",
         "beleg": "Eine geworfene Kugel fliegt vom Grat zum Auge.",
-        "quelle": "Q1"
+        "quelle": "Q6"
        }
       },
       {
@@ -2314,7 +2315,7 @@
        "verhalten": {
         "art": "bewegt",
         "beleg": "Eine geworfene Kugel fliegt vom Grat zum Auge.",
-        "quelle": "Q1"
+        "quelle": "Q6"
        }
       },
       {
@@ -2525,7 +2526,7 @@
        "verhalten": {
         "art": "bewegt",
         "beleg": "Eine geworfene Kugel fliegt vom Grat zum Auge.",
-        "quelle": "Q1"
+        "quelle": "Q6"
        }
       },
       {
@@ -2541,7 +2542,7 @@
        "verhalten": {
         "art": "bewegt",
         "beleg": "Eine geworfene Kugel fliegt vom Grat zum Auge.",
-        "quelle": "Q1"
+        "quelle": "Q6"
        }
       },
       {
@@ -2684,7 +2685,7 @@
    "verhalten": {
     "art": "fest",
     "beleg": "Jedes Auge hängt über seinem Labyrinth und springt nur bei den Furcht-Stufen an einen neuen Platz.",
-    "quelle": "Q1"
+    "quelle": "Q6"
    }
   },
   {
@@ -2706,7 +2707,7 @@
    "verhalten": {
     "art": "fest",
     "beleg": "Je Auge kämpft eine feste Vierergruppe in ihrem Labyrinth.",
-    "quelle": "Q1"
+    "quelle": "Q6"
    }
   },
   {
@@ -2723,7 +2724,7 @@
    "verhalten": {
     "art": "fest",
     "beleg": "Die Kugeln liegen auf dem Grat, bis jemand sie aufhebt; erst der Wurf bewegt sie.",
-    "quelle": "Q1"
+    "quelle": "Q6"
    },
    "zeit": {
     "lebt": 7000,
@@ -2769,7 +2770,7 @@
    "verhalten": {
     "art": "fest",
     "beleg": "Der Minotaurus erscheint bei 70 %, die Skizze zeigt einen Beispielort.",
-    "quelle": "Q1"
+    "quelle": "Q6"
    }
   },
   {
@@ -2785,7 +2786,7 @@
    "verhalten": {
     "art": "fest",
     "beleg": "Light Thieves erscheinen neben Spielern, die Skizze zeigt einen Beispielort.",
-    "quelle": "Q1"
+    "quelle": "Q6"
    }
   },
   {
@@ -2811,8 +2812,8 @@
    "tun": "Geh hinter eine Wand des Labyrinths.",
    "verhalten": {
     "art": "fest",
-    "beleg": "Der Strahl zielt auf einen Spieler und pulsiert siebenmal, der letzte Puls trifft am härtesten.",
-    "quelle": "Q1"
+    "beleg": "Das Wiki: Der Strahl heftet sich an einen Spieler und pulsiert 5 Sekunden lang Schaden, solange keine Wand dazwischen ist.",
+    "quelle": "Q6"
    }
   },
   {
@@ -2829,7 +2830,7 @@
    "verhalten": {
     "art": "fest",
     "beleg": "Die Fläche bleibt nach dem Legen am Boden liegen, ohne Heilung.",
-    "quelle": "Q1"
+    "quelle": "Q6"
    }
   }
  ],
@@ -2904,29 +2905,6 @@
    ]
   },
   {
-   "id": "g_eyes-tasten",
-   "thema": "Tasten für Lichtkugeln",
-   "text": "Die Tasten 1 und 2 sind in keiner gelesenen Quelle belegt.",
-   "quellen": [
-    "Q1"
-   ],
-   "bezug": [
-    "mechanik:lichtkugel"
-   ]
-  },
-  {
-   "id": "heilung-prozent",
-   "thema": "Auf wie viel Prozent ein Auge heilt",
-   "text": "Das Wiki nennt 10 %, Snow Crows 9 %.",
-   "quellen": [
-    "Q6",
-    "Q1"
-   ],
-   "bezug": [
-    "schritt:ende"
-   ]
-  },
-  {
    "id": "zeitlimit",
    "thema": "Zeitlimit",
    "text": "Keine Quelle nennt ein Zeitlimit für die Augen. Die Seite zeigt darum 'Zeitlimit nicht bekannt'.",
@@ -2941,10 +2919,9 @@
  "geklaert": [
   {
    "id": "zeitfenster",
-   "text": "15 Sekunden: Wiki, Snow Crows und GuildJen nennen sie, das Top-Log zeigt 12 Sekunden Abstand ohne Heilung. Hardstuck (8 s) ist überholt.",
+   "text": "15 Sekunden: Wiki und GuildJen nennen sie, das Top-Log zeigt 12 Sekunden Abstand ohne Heilung. Hardstuck (8 s) ist überholt.",
    "quellen": [
     "Q6",
-    "Q1",
     "Q7"
    ]
   },

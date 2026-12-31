@@ -1,0 +1,307 @@
+{
+ "id": "mesmer-chronomancer-boon-power-dps",
+ "klasse": "Mesmer",
+ "spezialisierung": "Chronomancer",
+ "anzeige_name": "Alacrity Power Chronomancer",
+ "rolle": "alac_dps",
+ "nur_bosse": [],
+ "empfohlen": false,
+ "chatcode": "[&DQcKGQEdKBUjDwAAaQEAAAQTAADPEgAAsxIAAAAAAAAAAAAAAAAAAAAAAAADLwBaADIAAA==]",
+ "build": {
+  "spez": [
+   {
+    "id": 10,
+    "wahl": [
+     1,
+     2,
+     1
+    ],
+    "traits": [
+     686,
+     713,
+     681
+    ]
+   },
+   {
+    "id": 1,
+    "wahl": [
+     1,
+     3,
+     1
+    ],
+    "traits": [
+     701,
+     708,
+     692
+    ]
+   },
+   {
+    "id": 40,
+    "wahl": [
+     1,
+     1,
+     1
+    ],
+    "traits": [
+     1838,
+     2009,
+     1942
+    ]
+   }
+  ],
+  "heal": 21750,
+  "utilities": [
+   10211,
+   30525,
+   30814
+  ],
+  "elite": 30359,
+  "legenden": [],
+  "tiere": [],
+  "waffen": [
+   {
+    "satz": 1,
+    "haupt": "Dagger",
+    "neben": "Sword"
+   },
+   {
+    "satz": 2,
+    "haupt": "Greatsword",
+    "neben": null
+   }
+  ]
+ },
+ "pflicht": {
+  "traits": [],
+  "skills": [],
+  "waffen": []
+ },
+ "alternativen": {},
+ "ausruestung": {
+  "werte": [
+   {
+    "plaetze": [
+     "Helm",
+     "Shoulders",
+     "Coat",
+     "Gloves",
+     "Boots",
+     "WeaponA1",
+     "WeaponA2",
+     "WeaponB1",
+     "WeaponB2"
+    ],
+    "erlaubt": [
+     161
+    ]
+   },
+   {
+    "plaetze": [
+     "Leggings"
+    ],
+    "erlaubt": [
+     753
+    ]
+   },
+   {
+    "plaetze": [
+     "Backpack",
+     "Amulet",
+     "Accessory1",
+     "Accessory2",
+     "Ring1",
+     "Ring2"
+    ],
+    "erlaubt": [
+     584
+    ]
+   }
+  ],
+  "rune": [
+   74978
+  ],
+  "sigille": [
+   {
+    "satz": 1,
+    "erlaubt": [
+     24615,
+     24618
+    ]
+   },
+   {
+    "satz": 2,
+    "erlaubt": [
+     24615,
+     24618
+    ]
+   }
+  ],
+  "relikt": [
+   103574
+  ],
+  "infusionen": [
+   37131,
+   37132
+  ],
+  "essen": [
+   41569
+  ],
+  "verbrauch": [
+   9443
+  ]
+ },
+ "anzeige": {
+  "item:103574": {
+   "name": "Relikt der Klaue",
+   "icon": "https://render.guildwars2.com/file/19B5DB56E495C70754A8BE3621CADC0FD7402845/3375220.png"
+  },
+  "item:24615": {
+   "name": "Überlegenes Sigill der Heftigkeit",
+   "icon": "https://render.guildwars2.com/file/D7420E430D002E07382035EF0D0F77370C4EE6B8/220662.png"
+  },
+  "item:24618": {
+   "name": "Überlegenes Sigill der Treffsicherheit",
+   "icon": "https://render.guildwars2.com/file/4B0EFF29FD064E5E93E4F8616BE309A451450AED/220661.png"
+  },
+  "item:37131": {
+   "name": "Mächtige +9 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/139A310703925D3B176BD4EA16B8E511D87A752E/1465589.png"
+  },
+  "item:37132": {
+   "name": "Präzise +9 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/DFFB7C1B1627FBC1B1675BD1F54F0D930BED5B66/1465590.png"
+  },
+  "item:41569": {
+   "name": "Schüssel mit süßer scharfer Butternusskürbissuppe",
+   "icon": "https://render.guildwars2.com/file/FD0A2497B8C711A73AE9A6020118A895091E68E5/561719.png"
+  },
+  "item:74978": {
+   "name": "Überlegene Rune des Drachenjägers",
+   "icon": "https://render.guildwars2.com/file/E698E699D9A75AC90CA47A3FBA0259216C29041D/1201528.png"
+  },
+  "item:9443": {
+   "name": "Überlegener Wetzstein",
+   "icon": "https://render.guildwars2.com/file/91AC9F70D30C5E3E22635DF4F30CAFA1F6F803A0/219361.png"
+  },
+  "skill:10211": {
+   "name": "Mantra der Schmerzen",
+   "icon": "https://render.guildwars2.com/file/440570B77C68F009A4EB6C0C0FFD3BE00FC11E96/103742.png"
+  },
+  "skill:21750": {
+   "name": "Siegel des Äthers",
+   "icon": "https://render.guildwars2.com/file/EE5271572B2B10FBCE95097ECD54775832E8B9EF/699528.png"
+  },
+  "skill:30359": {
+   "name": "Gravitationsbrunnen",
+   "icon": "https://render.guildwars2.com/file/636CBDAB7A6026B62FF2317CD610D7414FDEC99C/1012881.png"
+  },
+  "skill:30525": {
+   "name": "Brunnen des Verhängnisses",
+   "icon": "https://render.guildwars2.com/file/0EB4E57F0F26799F80727E3DFDD0470E72FB10A3/1012903.png"
+  },
+  "skill:30814": {
+   "name": "Brunnen der Tat",
+   "icon": "https://render.guildwars2.com/file/7F48A218D60E55A56DC14C4E660F56F72A472105/1012902.png"
+  },
+  "spez:1": {
+   "name": "Zweikampf",
+   "icon": "https://render.guildwars2.com/file/43C5400906A104C60F30DFE0A145D1E767353573/1012003.png"
+  },
+  "spez:10": {
+   "name": "Dominanz",
+   "icon": "https://render.guildwars2.com/file/4B61EA5997709A5DC1E46FF50CEDF2A13C1F0C3D/1012002.png"
+  },
+  "spez:40": {
+   "name": "Chronomant",
+   "icon": "https://render.guildwars2.com/file/D9C960059A69F4DB6604DAD6AF06D0F940E76754/1012001.png"
+  },
+  "trait:1838": {
+   "name": "Verzögerte Reaktionen",
+   "icon": "https://render.guildwars2.com/file/C26CBECA553C29091F1D2C9B05732847E4C3457D/1012475.png"
+  },
+  "trait:1942": {
+   "name": "Gedehnte Zeit",
+   "icon": "https://render.guildwars2.com/file/1B7FF14574B92E6FFA71D03E3F0FEBE5FD4D2EB2/1012480.png"
+  },
+  "trait:2009": {
+   "name": "Zeit der Gefahren",
+   "icon": "https://render.guildwars2.com/file/E0A1FF012E170754030A0CB6DFDBAED3E81FAB5B/1012479.png"
+  },
+  "trait:681": {
+   "name": "Teuflischer Gesichtsausdruck",
+   "icon": "https://render.guildwars2.com/file/E9CB4990C405C00D34DB07C5C5291FD5E90EF90C/1012486.png"
+  },
+  "trait:686": {
+   "name": "Ertragreiche Klingen",
+   "icon": "https://render.guildwars2.com/file/A6A23D55F25BF223A75AB62AA5D0E9C17D3BCB3C/1012492.png"
+  },
+  "trait:692": {
+   "name": "Überlegenheitskomplex",
+   "icon": "https://render.guildwars2.com/file/AAD25BD0F7753D5B447E9654A4AE6A35057B2932/1012504.png"
+  },
+  "trait:701": {
+   "name": "Trügerische Wut",
+   "icon": "https://render.guildwars2.com/file/705378A42A30BE9912BE7D0910057C00CD1CDDF2/1012498.png"
+  },
+  "trait:708": {
+   "name": "Geschick des Fechters",
+   "icon": "https://render.guildwars2.com/file/4DEE67F2B54D37C8ACEC0F235C94D0C140A77E0F/1012503.png"
+  },
+  "trait:713": {
+   "name": "Egoismus",
+   "icon": "https://render.guildwars2.com/file/B07D6EA99FEC210636A00E47B260F80D060DB546/1012530.png"
+  },
+  "werte:161": {
+   "name": "Berserkerhafter",
+   "attribute": [
+    "Power",
+    "Precision",
+    "CritDamage"
+   ]
+  },
+  "werte:584": {
+   "name": "Berserkerhafter",
+   "attribute": [
+    "Power",
+    "Precision",
+    "CritDamage"
+   ]
+  },
+  "werte:753": {
+   "name": "Meuchelnder",
+   "attribute": [
+    "Power",
+    "Precision",
+    "CritDamage"
+   ]
+  }
+ },
+ "texte": {
+  "kurz": "Du machst Power-Schaden und gibst Alacrity über Zerschmettern und Phantasmen.",
+  "so_spielst_du": [
+   "Dein letzter Chronomant-Trait sorgt dafür, dass du Alacrity gibst.",
+   "Zerschmettere regelmäßig deine Klone, jeder gibt eine Sekunde Alacrity.",
+   "Ruf Phantasmen, sobald sie bereit sind, jedes gibt drei Sekunden.",
+   "Die genaue Reihenfolge steht auf der MetaBattle-Seite."
+  ],
+  "ueben": "Üb am Golem, Alacrity dauerhaft zu halten. Schau dabei auf deine Boon-Leiste."
+ },
+ "links": {
+  "rotation": "https://metabattle.com/wiki/Build:Chronomancer_-_Boon_Support_Power_DPS",
+  "weitere": []
+ },
+ "quelle": {
+  "art": "metabattle",
+  "url": "https://metabattle.com/wiki/Build:Chronomancer_-_Boon_Support_Power_DPS",
+  "abgerufen": "2026-12-30",
+  "stand_quelle": "Seite bearbeitet am 2026-07-08",
+  "lizenz": "CC BY-SA 4.0"
+ },
+ "balance_stand": "2026-04-14",
+ "pruefung": {
+  "datum": "2026-12-30",
+  "status": "quelle_alt",
+  "faktencheck": "faktencheck-builds-ohne-sc.md#mesmer-chronomancer-boon-power-dps"
+ },
+ "richtwert": null
+}

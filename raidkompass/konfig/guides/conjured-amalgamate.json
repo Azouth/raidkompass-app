@@ -37,7 +37,8 @@
   "Q2": {
    "titel": "Snow Crows – Conjured Amalgamate",
    "url": "https://snowcrows.com/guides/raids/mythwright-gambit/conjured-amalgamate",
-   "abruf": "2026-12-12"
+   "abruf": "2026-12-12",
+   "nur_link": true
   },
   "Q3": {
    "titel": "GuildJen – Raid-Guide",
@@ -2615,8 +2616,7 @@
    "thema": "Form der Schrottwand",
    "text": "Die genaue Breite der Wand fehlt. Sie startet auf der Seite des zerstörten Arms.",
    "quellen": [
-    "Q1",
-    "Q2"
+    "Q1"
    ],
    "bezug": [
     "mechanik:Wall"
@@ -2629,7 +2629,6 @@
    "quellen": [
     "Q1",
     "Q7",
-    "Q2",
     "L4"
    ],
    "bezug": [
@@ -2665,12 +2664,11 @@
   {
    "id": "klatscher-50",
    "thema": "Zeitpunkt des Thunderclaps",
-   "text": "GuildJen nennt ihn nach drei Armschlägen und bei jedem Nachwachsen der Arme. Hardstuck nennt einen bei 50 %, Wiki und Snow Crows nicht.",
+   "text": "GuildJen nennt ihn nach drei Armschlägen und bei jedem Nachwachsen der Arme. Hardstuck nennt einen bei 50 %, das Wiki nicht.",
    "quellen": [
     "Q3",
     "Q4",
-    "Q5",
-    "Q2"
+    "Q5"
    ],
    "bezug": [
     "schritt:rechter_arm",
@@ -2691,7 +2689,7 @@
    {
     "thema": "Schaden am Körper",
     "heute": "Gruppen mit viel Direktschaden verkürzen die Körperfenster und sehen dadurch weniger Schrottwände.",
-    "quelle": "Q2",
+    "quelle": "Q4",
     "sicherheit": "wahrscheinlich"
    }
   ]
@@ -2709,7 +2707,7 @@
    "ausloeser": "Die Schrottwand setzt ein und der Körper steht kurz vor 50 %.",
    "abbruch": "Der Wechsel kommt vor der nächsten Schrottwand nicht zustande.",
    "rueckfall": "Löst vor der Schrottwand den Schildschutz aus. Spielt danach wie im Standard weiter.",
-   "quelle": "Q2"
+   "quelle": "Q5"
   }
  ],
  "videos": [
@@ -2737,7 +2735,6 @@
    "id": "sammlerseiten",
    "text": "Die Videos und Logs trennen Kugelstart und Aufheben. Schilde liegen häufiger unten. Schwerter werden auf beiden Seiten eingesammelt.",
    "quellen": [
-    "Q2",
     "Q4",
     "Q5",
     "L1"
@@ -4752,7 +4749,7 @@
       "art": "du",
       "text": "Du",
       "beispiel": true,
-      "quelle": "Q2",
+      "quelle": "Q3",
       "nur_in": [
        "aussen"
       ],

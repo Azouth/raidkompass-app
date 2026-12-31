@@ -42,19 +42,22 @@
    "titel": "Snow Crows: Cosmic Observatory",
    "url": "https://snowcrows.com/guides/strikes/secrets-of-the-obscure/cosmic-observatory",
    "datum": "2025-01-06",
-   "abruf": "2026-12-22"
+   "abruf": "2026-12-22",
+   "nur_link": true
   },
   "Q4": {
    "titel": "Snow Crows: Cosmic Observatory CM",
    "url": "https://snowcrows.com/guides/strikes/secrets-of-the-obscure/cosmic-observatory-cm",
    "datum": "2025-12-02",
-   "abruf": "2026-12-22"
+   "abruf": "2026-12-22",
+   "nur_link": true
   },
   "Q5": {
    "titel": "Snow Crows: Cosmic Observatory Extra Detail",
    "url": "https://snowcrows.com/guides/strikes/secrets-of-the-obscure/cosmic-observatory-extra-detail",
    "datum": "2026-11-13",
-   "abruf": "2026-12-22"
+   "abruf": "2026-12-22",
+   "nur_link": true
   },
   "Q6": {
    "titel": "GuildJen: Cosmic Observatory Raid Guide",
@@ -280,31 +283,31 @@
    "pfeil_du_start": {
     "x": 165,
     "y": 1129,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "pfeil_platz": {
     "x": 136,
     "y": 859,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "pfeil_neben": {
     "x": 114,
     "y": 1068,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "pfeil_gruppe_neben": {
     "x": 287,
     "y": 765,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "pfeil_gruppe": {
     "x": 208,
     "y": 895,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "kegel_treffer": {
@@ -316,19 +319,19 @@
    "kegel_start": {
     "x": 373,
     "y": 636,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "kegel_luecke": {
     "x": 232,
     "y": 558,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "kegel_gruppe": {
     "x": -39,
     "y": 716,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "tormented_6": {
@@ -346,25 +349,25 @@
    "split_du": {
     "x": 170,
     "y": 860,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "split_luecke": {
     "x": 146,
     "y": 499,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "split_flug": {
     "x": -18,
     "y": 48,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "split_an_1": {
     "x": 290,
     "y": -90,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "tot_a": {
@@ -376,31 +379,31 @@
    "split_luecke_2": {
     "x": 474,
     "y": 1401,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "split_flug_2": {
     "x": 761,
     "y": 1798,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "split_an_2": {
     "x": 900,
     "y": 1590,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "split_zurueck_2": {
     "x": 428,
     "y": 1152,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "split_du_nah": {
     "x": 245,
     "y": 765,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "tot_b": {
@@ -496,13 +499,13 @@
    "fever_zurueck": {
     "x": 191,
     "y": 909,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "fever_falsch": {
     "x": 114,
     "y": 957,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "nebel_2": {
@@ -514,13 +517,13 @@
    "nebel_du": {
     "x": 154,
     "y": 850,
-    "quelle": "Q5",
+    "quelle": "Q2",
     "beispiel": true
    },
    "nebel_raus": {
     "x": -123,
     "y": 670,
-    "quelle": "Q5",
+    "quelle": "Q2",
     "beispiel": true
    },
    "nebel_seite_du": {
@@ -532,13 +535,13 @@
    "nebel_spur": {
     "x": 110,
     "y": 985,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "nebel_gruppe_m": {
     "x": -77,
     "y": 1178,
-    "quelle": "Q5",
+    "quelle": "Q2",
     "beispiel": true
    },
    "nebel_gruppe_s": {
@@ -556,169 +559,169 @@
    "feast_z1": {
     "x": 89,
     "y": 1213,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "feast_z2": {
     "x": 19,
     "y": 1442,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "feast_z3": {
     "x": 56,
     "y": 1620,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "feast_z4": {
     "x": 289,
     "y": 1670,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "feast_f4": {
     "x": 85,
     "y": 1228,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "feast_z5": {
     "x": 525,
     "y": 1637,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "feast_f5": {
     "x": 26,
     "y": 1419,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "feast_z6": {
     "x": 737,
     "y": 1529,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "feast_f6": {
     "x": -4,
     "y": 1597,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "feast_z7": {
     "x": 906,
     "y": 1361,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "feast_f7": {
     "x": 186,
     "y": 1658,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "feast_z8": {
     "x": 1003,
     "y": 1143,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "feast_f8": {
     "x": 384,
     "y": 1664,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "feast_z9": {
     "x": 1027,
     "y": 906,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "feast_f9": {
     "x": 577,
     "y": 1617,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "feast_z10": {
     "x": 975,
     "y": 673,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "feast_f10": {
     "x": 750,
     "y": 1520,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "feast_z11": {
     "x": 843,
     "y": 474,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "feast_f11": {
     "x": 890,
     "y": 1379,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "feast_z12": {
     "x": 658,
     "y": 325,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "feast_f12": {
     "x": 987,
     "y": 1205,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "feast_z13": {
     "x": 433,
     "y": 246,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "feast_f13": {
     "x": 1029,
     "y": 1010,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "feast_z14": {
     "x": 195,
     "y": 248,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "feast_f14": {
     "x": 1015,
     "y": 811,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "feast_z15": {
     "x": -32,
     "y": 323,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "feast_f15": {
     "x": 948,
     "y": 624,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "feast_gruppe": {
     "x": 230,
     "y": 760,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "jagd_ziel_0": {
@@ -760,24 +763,24 @@
    "kugel_boden": {
     "x": -60,
     "y": 1130,
-    "quelle": "Q3"
+    "quelle": "Q2"
    },
    "jagd_du": {
     "x": 150,
     "y": 900,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "jagd_schuss": {
     "x": -190,
     "y": 1090,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "jagd_gruppe": {
     "x": 200,
     "y": 860,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "komet_0": {
@@ -888,7 +891,7 @@
    "aura_du": {
     "x": 168,
     "y": 914,
-    "quelle": "Q4",
+    "quelle": "Q2",
     "beispiel": true
    },
    "zahl_1_0": {
@@ -1074,13 +1077,13 @@
    "zahl_hinten": {
     "x": 1101,
     "y": 1388,
-    "quelle": "Q4",
+    "quelle": "Q2",
     "beispiel": true
    },
    "zahl_hinten_start": {
     "x": 523,
     "y": 1317,
-    "quelle": "Q4",
+    "quelle": "Q2",
     "beispiel": true
    },
    "green_1": {
@@ -1105,13 +1108,13 @@
    "green_du_start": {
     "x": 523,
     "y": 1317,
-    "quelle": "Q4",
+    "quelle": "Q2",
     "beispiel": true
    },
    "green_du": {
     "x": 295,
     "y": 824,
-    "quelle": "Q4",
+    "quelle": "Q2",
     "beispiel": true
    },
    "rand_1": {
@@ -1165,19 +1168,19 @@
    "rand_du_start": {
     "x": -412,
     "y": 615,
-    "quelle": "Q4",
+    "quelle": "Q2",
     "beispiel": true
    },
    "rand_du": {
     "x": 132,
     "y": 868,
-    "quelle": "Q4",
+    "quelle": "Q2",
     "beispiel": true
    },
    "rand_raus": {
     "x": -814,
     "y": 367,
-    "quelle": "Q4",
+    "quelle": "Q2",
     "beispiel": true
    },
    "feastcm_ziel_0": {
@@ -1255,19 +1258,19 @@
    "feastcm_ziel_12": {
     "x": -800,
     "y": 130,
-    "quelle": "Q4",
+    "quelle": "Q2",
     "beispiel": true
    },
    "feastcm_ziel_13": {
     "x": -930,
     "y": 390,
-    "quelle": "Q4",
+    "quelle": "Q2",
     "beispiel": true
    },
    "feastcm_ziel_14": {
     "x": -955,
     "y": 510,
-    "quelle": "Q4",
+    "quelle": "Q2",
     "beispiel": true
    },
    "feastcm_1_start": {
@@ -1285,7 +1288,7 @@
    "feastcm_1_13": {
     "x": 358,
     "y": 270,
-    "quelle": "Q4",
+    "quelle": "Q2",
     "beispiel": true
    },
    "feastcm_2_start": {
@@ -1303,7 +1306,7 @@
    "feastcm_2_13": {
     "x": -2,
     "y": 87,
-    "quelle": "Q4",
+    "quelle": "Q2",
     "beispiel": true
    },
    "feastcm_3_start": {
@@ -1321,7 +1324,7 @@
    "feastcm_3_13": {
     "x": -139,
     "y": -42,
-    "quelle": "Q4",
+    "quelle": "Q2",
     "beispiel": true
    },
    "feastcm_4_start": {
@@ -1339,7 +1342,7 @@
    "feastcm_4_13": {
     "x": -126,
     "y": -180,
-    "quelle": "Q4",
+    "quelle": "Q2",
     "beispiel": true
    },
    "feastcm_5_start": {
@@ -1357,7 +1360,7 @@
    "feastcm_5_13": {
     "x": -388,
     "y": -150,
-    "quelle": "Q4",
+    "quelle": "Q2",
     "beispiel": true
    },
    "split_cm_t1_0": {
@@ -1483,132 +1486,132 @@
    "split_cm_platz": {
     "x": 1080,
     "y": 130,
-    "quelle": "Q4",
+    "quelle": "Q2",
     "beispiel": true
    },
    "split_cm_du0": {
     "x": 698,
     "y": 668,
-    "quelle": "Q4",
+    "quelle": "Q2",
     "beispiel": true
    },
    "split_cm_du1": {
     "x": 1096,
     "y": 399,
-    "quelle": "Q4",
+    "quelle": "Q2",
     "beispiel": true
    },
    "split_cm_du2": {
     "x": 900,
     "y": 60,
-    "quelle": "Q4",
+    "quelle": "Q2",
     "beispiel": true
    },
    "du_1": {
     "x": 144,
     "y": 938,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "du_2": {
     "x": 146,
     "y": 983,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "ziel_1": {
     "x": 70,
     "y": 777,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "kreis_a": {
     "x": -116,
     "y": 1313,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "kreis_b": {
     "x": 573,
     "y": 1403,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "kreis_du": {
     "x": -178,
     "y": 609,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "feast_lauf": {
     "x": 971,
     "y": 573,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "feast_ort": {
     "x": 784,
     "y": 733,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "licht_du": {
     "x": 623,
     "y": 1066,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "licht_kugel": {
     "x": 635,
     "y": 1223,
-    "quelle": "Q3"
+    "quelle": "Q2"
    },
    "rand_du_split": {
     "x": -18,
     "y": 48,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "rand_gruppe": {
     "x": 790,
     "y": 119,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "ende_du": {
     "x": 413,
     "y": 1126,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "ende_gruppe": {
     "x": 460,
     "y": 1038,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "cm_zahl_a": {
     "x": 223,
     "y": 1465,
-    "quelle": "Q4",
+    "quelle": "Q2",
     "beispiel": true
    },
    "cm_zahl_b": {
     "x": 763,
     "y": 693,
-    "quelle": "Q4",
+    "quelle": "Q2",
     "beispiel": true
    },
    "cm_du_zahl": {
     "x": -113,
     "y": 655,
-    "quelle": "Q4",
+    "quelle": "Q2",
     "beispiel": true
    },
    "cm_kugel": {
     "x": 138,
     "y": 1256,
-    "quelle": "Q4",
+    "quelle": "Q2",
     "beispiel": true
    }
   }
@@ -2897,14 +2900,14 @@
    },
    {
     "thema": "Geschosse",
-    "heute": "Im Normalmodus blocken zwei Spieler mit Reflexion das ganze Spinning Nebula. Im CM geht das nicht.",
-    "quelle": "Q3",
+    "heute": "Im Normalmodus halten Reflexion oder Geschossabwehr die Geschosse von Spinning Nebula auf.",
+    "quelle": "Q2",
     "sicherheit": "sicher"
    },
    {
     "thema": "CM",
-    "heute": "Viele Gruppen nehmen im CM Fernkampf und Zustandsschaden mit.",
-    "quelle": "Q4",
+    "heute": "Für den CM ist Fernkampf-Schaden besser, weil ihr oft auseinandergehen müsst.",
+    "quelle": "Q6",
     "sicherheit": "sicher"
    }
   ]
@@ -2912,7 +2915,7 @@
  "cheese": [
   {
    "titel": "Spinning Nebula blocken",
-   "text": "Zwei Spieler stellen Reflexion oder Geschossabwehr vor Dagda. Die Gruppe bleibt dann einfach stehen.",
+   "text": "Spieler stellen Reflexion oder Geschossabwehr vor Dagda. Die Gruppe bleibt dann einfach stehen.",
    "wer": "Eingespielte Gruppen mit fester Absprache",
    "risiko": "Kommt die Abwehr zu spät, treffen die Geschosse alle auf einmal.",
    "voraussetzungen": [
@@ -2922,7 +2925,7 @@
    "ausloeser": "Dagda beginnt sich zu drehen oder springt zum Rand.",
    "abbruch": "Die Abwehr ist noch nicht wieder bereit.",
    "rueckfall": "Geh aus dem hellen Kreis und weich den Geschossen aus.",
-   "quelle": "Q3",
+   "quelle": "Q2",
    "modus": "normal"
   }
  ],
@@ -2957,23 +2960,10 @@
  ],
  "unklar": [
   {
-   "id": "g_pfeil_anzahl",
-   "thema": "Spieler im grünen Pfeil",
-   "text": "Das Wiki nennt mindestens fünf Spieler. Snow Crows nennt für Normal vier zwischen Ziel und Dagda. Der Guide nennt fünf.",
-   "quellen": [
-    "Q2",
-    "Q3"
-   ],
-   "bezug": [
-    "mechanik:StarsTarg.A"
-   ]
-  },
-  {
    "id": "g_kugel_ort",
    "thema": "Weiße Kugeln im Normalmodus",
    "text": "Wo die Kugeln im Normalmodus landen, steht nicht in den Logs. Im CM landeten sie 210 bis 870 von Dagda entfernt.",
    "quellen": [
-    "Q3",
     "L3"
    ],
    "bezug": [
@@ -2983,9 +2973,8 @@
   {
    "id": "g_zahlen_ausweichen",
    "thema": "Den Schuss auf die Zahl ausweichen",
-   "text": "Snow Crows hält Block und Aegis für sicher, Ausweichen für wahrscheinlich. In den Logs traf der Schuss etwa jeden zweiten davon.",
+   "text": "Keine Quelle sagt, ob Ausweichen, Block oder Aegis den Schuss sicher abfangen. In den Logs traf er etwa jeden zweiten, der es versuchte.",
    "quellen": [
-    "Q4",
     "L3"
    ],
    "bezug": [
@@ -2997,8 +2986,7 @@
    "thema": "Rang von The Tormented",
    "text": "Mal erscheinen Veteranen, mal Elite-Gegner, im CM Champions. Wovon das abhängt, steht in keiner Quelle.",
    "quellen": [
-    "L3",
-    "Q4"
+    "L3"
    ],
    "bezug": [
     "mechanik:tormented"
@@ -3024,19 +3012,15 @@
   },
   {
    "id": "g_kegel_stacks",
-   "text": "Ein Treffer durch einen roten Kegel gab in allen acht gemessenen Fällen drei Stacks, auch im Normalmodus. Snow Crows nennt dort einen.",
+   "text": "Ein Treffer durch einen roten Kegel gab in allen acht gemessenen Fällen drei Stacks, auch im Normalmodus.",
    "quellen": [
-    "L3",
-    "Q3"
+    "L3"
    ]
   },
   {
    "id": "g_feast_takt",
-   "text": "Die fünf Soul Feasts im CM erscheinen im Log alle 1,5 Sekunden. Snow Crows nennt eine Sekunde.",
-   "quellen": [
-    "L3",
-    "Q4"
-   ]
+   "text": "Die fünf Soul Feasts im CM erscheinen im Log alle 1,5 Sekunden, das Wiki nennt eine Sekunde.",
+   "quellen": ["L3", "Q2"]
   }
  ],
  "mechanik_liste": [
@@ -3116,7 +3100,7 @@
      {
       "id": "gruppe",
       "art": "gruppe",
-      "quelle": "Q3",
+      "quelle": "Q2",
       "nur_in": [
        "helfen",
        "ziel"
@@ -3132,7 +3116,7 @@
      {
       "id": "gruppe_daneben",
       "art": "gruppe",
-      "quelle": "Q3",
+      "quelle": "Q2",
       "nur_in": [
        "leer"
       ],
@@ -3148,7 +3132,7 @@
       "id": "du",
       "art": "du",
       "text": "Du",
-      "quelle": "Q3",
+      "quelle": "Q2",
       "zeige_weg": true,
       "nur_in": [
        "helfen"
@@ -3198,7 +3182,7 @@
       "id": "du_leer",
       "art": "du",
       "text": "Du",
-      "quelle": "Q3",
+      "quelle": "Q2",
       "nur_in": [
        "leer"
       ],
@@ -3450,7 +3434,7 @@
      {
       "id": "gruppe",
       "art": "gruppe",
-      "quelle": "Q3",
+      "quelle": "Q2",
       "beispiel": true,
       "weg": [
        {
@@ -3463,7 +3447,7 @@
       "id": "du",
       "art": "du",
       "text": "Du",
-      "quelle": "Q3",
+      "quelle": "Q2",
       "zeige_weg": true,
       "nur_in": [
        "luecke"
@@ -3488,7 +3472,7 @@
       "id": "du_im_kegel",
       "art": "du",
       "text": "Du",
-      "quelle": "Q3",
+      "quelle": "Q2",
       "nur_in": [
        "getroffen"
       ],
@@ -3750,7 +3734,7 @@
       "id": "du",
       "art": "du",
       "text": "Du",
-      "quelle": "Q3",
+      "quelle": "Q2",
       "zeige_weg": true,
       "beispiel": true,
       "weg": [
@@ -3792,7 +3776,7 @@
      {
       "id": "haelfte",
       "art": "gruppe",
-      "quelle": "Q3",
+      "quelle": "Q2",
       "text": "Zweite Hälfte",
       "legende": "Zweite Hälfte der Gruppe",
       "beispiel": true,
@@ -4205,7 +4189,7 @@
       "id": "du_steht",
       "art": "du",
       "text": "Du",
-      "quelle": "Q3",
+      "quelle": "Q2",
       "nur_in": [
        "zusammen"
       ],
@@ -4220,7 +4204,7 @@
      {
       "id": "nachbar",
       "art": "spieler",
-      "quelle": "Q3",
+      "quelle": "Q2",
       "nur_in": [
        "zusammen"
       ],
@@ -4496,7 +4480,7 @@
      {
       "id": "gruppe",
       "art": "gruppe",
-      "quelle": "Q5",
+      "quelle": "Q2",
       "nur_in": [
        "mitte"
       ],
@@ -4527,7 +4511,7 @@
       "id": "du",
       "art": "du",
       "text": "Du",
-      "quelle": "Q5",
+      "quelle": "Q2",
       "zeige_weg": true,
       "nur_in": [
        "mitte"
@@ -4777,7 +4761,7 @@
      {
       "id": "gruppe",
       "art": "gruppe",
-      "quelle": "Q3",
+      "quelle": "Q2",
       "nur_in": [
        "ziel",
        "steht"
@@ -4793,7 +4777,7 @@
      {
       "id": "gruppe_j",
       "art": "gruppe",
-      "quelle": "Q3",
+      "quelle": "Q2",
       "nur_in": [
        "schuss"
       ],
@@ -4809,7 +4793,7 @@
       "id": "du",
       "art": "du",
       "text": "Du",
-      "quelle": "Q3",
+      "quelle": "Q2",
       "zeige_weg": true,
       "nur_in": [
        "ziel"
@@ -5031,7 +5015,7 @@
       "text": "Weiße Kugel",
       "legende": "Weiße Kugel",
       "beispiel": true,
-      "quelle": "Q3",
+      "quelle": "Q2",
       "bis": 2500,
       "nur_in": [
        "schuss"
@@ -5047,7 +5031,7 @@
       "id": "du_j",
       "art": "du",
       "text": "Du",
-      "quelle": "Q3",
+      "quelle": "Q2",
       "zeige_weg": true,
       "nur_in": [
        "schuss"
@@ -5107,7 +5091,7 @@
       "id": "du_steht",
       "art": "du",
       "text": "Du",
-      "quelle": "Q3",
+      "quelle": "Q2",
       "nur_in": [
        "steht"
       ],
@@ -5206,7 +5190,7 @@
       "breite": 40,
       "farbe": "weiss",
       "beleg": {
-       "quelle": "Q3",
+       "quelle": "Q2",
        "satz": "Die Sonderaktion schießt ein Geschoss auf Soul Feast."
       },
       "nur_in": [
@@ -6400,7 +6384,7 @@
       "id": "du_h",
       "art": "du",
       "text": "Du",
-      "quelle": "Q4",
+      "quelle": "Q2",
       "nur_in": [
        "dahinter"
       ],
@@ -6642,7 +6626,7 @@
       "id": "du",
       "art": "du",
       "text": "Du",
-      "quelle": "Q4",
+      "quelle": "Q2",
       "zeige_weg": true,
       "beispiel": true,
       "weg": [
@@ -6766,7 +6750,7 @@
       "id": "du",
       "art": "du",
       "text": "Du",
-      "quelle": "Q4",
+      "quelle": "Q2",
       "zeige_weg": true,
       "beispiel": true,
       "weg": [
@@ -7362,7 +7346,7 @@
       "id": "gruppe",
       "art": "gruppe",
       "von": 3400,
-      "quelle": "Q4",
+      "quelle": "Q2",
       "beispiel": true,
       "weg": [
        {
@@ -7375,7 +7359,7 @@
       "id": "du",
       "art": "du",
       "text": "Du",
-      "quelle": "Q4",
+      "quelle": "Q2",
       "zeige_weg": true,
       "beispiel": true,
       "weg": [

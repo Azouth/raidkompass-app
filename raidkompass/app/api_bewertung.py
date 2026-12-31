@@ -10,7 +10,6 @@ from __future__ import annotations
 import logging
 import threading
 from collections.abc import Callable
-from urllib.parse import urlsplit
 
 from kern.ui.api_basis import fehler_abfangen
 
@@ -23,6 +22,7 @@ from raidkompass import (
     guides,
     katalog,
     rotation,
+    snowcrows_links,
     squad,
     zusammenfassung,
 )
@@ -31,7 +31,7 @@ from raidkompass.app.abruf import Abrufer
 from raidkompass.app.api_lead import gestartete
 from raidkompass.app.betrieb import Betrieb
 from raidkompass.datenbank import ROLLEN, Datenbank
-from raidkompass.konfig import Konfig, adresse_sicher, konfig_datei
+from raidkompass.konfig import Konfig, konfig_datei
 from raidkompass.symbole import SCHLUESSEL, Symbole
 from raidkompass.wingman import Wingman
 
@@ -314,13 +314,8 @@ class BewertungApi:
         """
         if not all(w is None or (isinstance(w, str) and len(w) <= TEXT_MAX) for w in (spez, art)):
             return {"fehler": "ungueltig"}
-        adresse = dps_vergleich.snowcrows_adresse(spez, art)
-        host = konfig_datei("snowcrows.json")["host"]
-        if (
-            not adresse_sicher(adresse)
-            or not adresse.startswith("https://")
-            or urlsplit(adresse).hostname != host
-        ):
+        adresse = snowcrows_links.adresse(spez, art)
+        if not snowcrows_links.erlaubt(adresse):
             return {"fehler": "ungueltig"}
         self._browser(adresse)
         return {"ok": True}

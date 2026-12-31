@@ -5,9 +5,7 @@
  "anzeige_name": "Greatsword Dragonhunter",
  "rolle": "power_dps",
  "nur_bosse": [],
- "einsteiger": false,
  "empfohlen": false,
- "schwierigkeit": 1,
  "leicht": "einfache_rotation",
  "chatcode": "[&DQEqOi4VGzkmDwAAihIAAEgBAAD+AAAAtRIAAAAAAAAAAAAAAAAAAAAAAAACMgAJAQA=]",
  "build": {

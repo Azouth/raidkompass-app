@@ -1,0 +1,291 @@
+{
+ "id": "ranger-galeshot-quick-power-dps",
+ "klasse": "Ranger",
+ "spezialisierung": "Galeshot",
+ "anzeige_name": "Quickness Power Galeshot",
+ "rolle": "quick_dps",
+ "nur_bosse": [],
+ "empfohlen": false,
+ "chatcode": "[&DQQIFx45Th9UHQAAgx0AAFwdAACsAQAAWx0AAD0GAAAAAAAAAAAAAAAAAAACIwAFAAA=]",
+ "build": {
+  "spez": [
+   {
+    "id": 8,
+    "wahl": [
+     3,
+     1,
+     1
+    ],
+    "traits": [
+     986,
+     1001,
+     996
+    ]
+   },
+   {
+    "id": 30,
+    "wahl": [
+     1,
+     2,
+     3
+    ],
+    "traits": [
+     1069,
+     1700,
+     1888
+    ]
+   },
+   {
+    "id": 78,
+    "wahl": [
+     3,
+     3,
+     1
+    ],
+    "traits": [
+     2360,
+     2396,
+     2425
+    ]
+   }
+  ],
+  "heal": 77271,
+  "utilities": [
+   77264,
+   76757,
+   12491
+  ],
+  "elite": 76979,
+  "legenden": [],
+  "tiere": [
+   61,
+   6
+  ],
+  "waffen": [
+   {
+    "satz": 1,
+    "haupt": "Longbow",
+    "neben": null
+   },
+   {
+    "satz": 2,
+    "haupt": "Axe",
+    "neben": "Axe"
+   }
+  ]
+ },
+ "pflicht": {
+  "traits": [],
+  "skills": [],
+  "waffen": []
+ },
+ "alternativen": {},
+ "ausruestung": {
+  "werte": [
+   {
+    "plaetze": [
+     "Helm",
+     "Shoulders",
+     "Coat",
+     "Gloves",
+     "Leggings",
+     "Boots",
+     "WeaponA1",
+     "WeaponA2",
+     "WeaponB1",
+     "WeaponB2"
+    ],
+    "erlaubt": [
+     161
+    ]
+   },
+   {
+    "plaetze": [
+     "Backpack",
+     "Amulet",
+     "Accessory1",
+     "Accessory2",
+     "Ring1",
+     "Ring2"
+    ],
+    "erlaubt": [
+     584
+    ]
+   }
+  ],
+  "rune": [
+   24836
+  ],
+  "sigille": [
+   {
+    "satz": 1,
+    "erlaubt": [
+     24615,
+     24868
+    ]
+   },
+   {
+    "satz": 2,
+    "erlaubt": [
+     24615,
+     24868
+    ]
+   }
+  ],
+  "relikt": [
+   103574
+  ],
+  "infusionen": [
+   37131
+  ],
+  "essen": [
+   41569
+  ],
+  "verbrauch": [
+   9443
+  ]
+ },
+ "anzeige": {
+  "item:103574": {
+   "name": "Relikt der Klaue",
+   "icon": "https://render.guildwars2.com/file/19B5DB56E495C70754A8BE3621CADC0FD7402845/3375220.png"
+  },
+  "item:24615": {
+   "name": "Überlegenes Sigill der Heftigkeit",
+   "icon": "https://render.guildwars2.com/file/D7420E430D002E07382035EF0D0F77370C4EE6B8/220662.png"
+  },
+  "item:24836": {
+   "name": "Überlegene Rune des Gelehrten",
+   "icon": "https://render.guildwars2.com/file/4378ABC0415950DAC6A05C76920392D72E242EC2/220736.png"
+  },
+  "item:24868": {
+   "name": "Überlegenes Sigill des Einschlags",
+   "icon": "https://render.guildwars2.com/file/D9ACA0C94D90A76B1C500D5DE6D62B6820FEDAE2/221170.png"
+  },
+  "item:37131": {
+   "name": "Mächtige +9 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/139A310703925D3B176BD4EA16B8E511D87A752E/1465589.png"
+  },
+  "item:41569": {
+   "name": "Schüssel mit süßer scharfer Butternusskürbissuppe",
+   "icon": "https://render.guildwars2.com/file/FD0A2497B8C711A73AE9A6020118A895091E68E5/561719.png"
+  },
+  "item:9443": {
+   "name": "Überlegener Wetzstein",
+   "icon": "https://render.guildwars2.com/file/91AC9F70D30C5E3E22635DF4F30CAFA1F6F803A0/219361.png"
+  },
+  "skill:12491": {
+   "name": "Siegel der Wildnis",
+   "icon": "https://render.guildwars2.com/file/C5C6F15A60FA590B2810DE5023E7402964190496/103542.png"
+  },
+  "skill:76757": {
+   "name": "Mistral",
+   "icon": "https://render.guildwars2.com/file/10E31F10E7D84CABF0963FEA12B77EE0BD950E42/3680194.png"
+  },
+  "skill:76979": {
+   "name": "Perfekter Sturm",
+   "icon": "https://render.guildwars2.com/file/77FF6D547ED0B09DACB8F5CDDA9424980D4045AD/3680184.png"
+  },
+  "skill:77264": {
+   "name": "Durchbohrende Stürme",
+   "icon": "https://render.guildwars2.com/file/33EE3CB700132B5F39FFAD3AF8DF71F7DAFAFD58/3680195.png"
+  },
+  "skill:77271": {
+   "name": "Lindernde Brise",
+   "icon": "https://render.guildwars2.com/file/43A933E17C3A2B99E0DE675817E73B94B10E29CF/3680185.png"
+  },
+  "spez:30": {
+   "name": "Gefechtsbeherrschung",
+   "icon": "https://render.guildwars2.com/file/A026F49FF905C0F8AFAC6EDFDE281AABE1912459/1012016.png"
+  },
+  "spez:78": {
+   "name": "Orkanschütze",
+   "icon": "https://render.guildwars2.com/file/1E0DE9DF219380B3DD15AD35466461C935930515/3679901.png"
+  },
+  "spez:8": {
+   "name": "Schießkunst",
+   "icon": "https://render.guildwars2.com/file/80FEB75663DAE60BAC59495671261C206C0BAFC3/1012014.png"
+  },
+  "trait:1001": {
+   "name": "Wolfslied",
+   "icon": "https://render.guildwars2.com/file/55D102432B71E1E26280DF6118AE5663650FEAA3/3613094.png"
+  },
+  "trait:1069": {
+   "name": "Gewetzte Schneiden",
+   "icon": "https://render.guildwars2.com/file/C83DA0F5287448140599AC20E02756149234D05B/1012642.png"
+  },
+  "trait:1700": {
+   "name": "Schreiter-Stärke",
+   "icon": "https://render.guildwars2.com/file/E0FC234BC4FF7C9AEB39DF2C9B9E57CA01D81C25/1012646.png"
+  },
+  "trait:1888": {
+   "name": "Wehrhafte Beute",
+   "icon": "https://render.guildwars2.com/file/CC4B0609160EC9B92A96CAF81023AD0C5E18B65A/1012650.png"
+  },
+  "trait:2360": {
+   "name": "Tosender Wind",
+   "icon": "https://render.guildwars2.com/file/BE5F0405E79D13C89F0D9EF13B1B11479D0C3805/3679993.png"
+  },
+  "trait:2396": {
+   "name": "Jagdtrieb",
+   "icon": "https://render.guildwars2.com/file/9C94EE77BCC40E0175A471DE17454CD97059A770/3679996.png"
+  },
+  "trait:2425": {
+   "name": "Wolkenbruch",
+   "icon": "https://render.guildwars2.com/file/CD50C06E229B696D4EFE21DCC9ABA4F9335738E2/3679997.png"
+  },
+  "trait:986": {
+   "name": "Schützender Bund",
+   "icon": "https://render.guildwars2.com/file/38A957BBB30F1F4E346E35C75B911F23AB0E6A37/1012620.png"
+  },
+  "trait:996": {
+   "name": "Ansturm des Raubtiers",
+   "icon": "https://render.guildwars2.com/file/0771B76DEC42B44A579725E0C0C2A07F2058B65A/1012624.png"
+  },
+  "werte:161": {
+   "name": "Berserkerhafter",
+   "attribute": [
+    "Power",
+    "Precision",
+    "CritDamage"
+   ]
+  },
+  "werte:584": {
+   "name": "Berserkerhafter",
+   "attribute": [
+    "Power",
+    "Precision",
+    "CritDamage"
+   ]
+  }
+ },
+ "texte": {
+  "kurz": "Du machst Power-Schaden mit dem Zyklonbogen und gibst Quickness.",
+  "so_spielst_du": [
+   "Ruf deinen Zyklonbogen herbei, seine Fertigkeiten verbrauchen Pfeile.",
+   "Gebraus und Falkenaugen geben Quickness und Macht in großem Umkreis.",
+   "Nutz Mistral und schieß durch ihn hindurch für Zusatzschaden.",
+   "Wähl Tiere mit Unterbrechung, das bringt dir Pfeile zurück.",
+   "Die genaue Reihenfolge steht auf der MetaBattle-Seite."
+  ],
+  "ueben": "Üb am Golem, Quickness dauerhaft zu halten. Schau dabei auf deine Boon-Leiste."
+ },
+ "links": {
+  "rotation": "https://metabattle.com/wiki/Build:Galeshot_-_Quickness_Support_Power_DPS",
+  "weitere": []
+ },
+ "quelle": {
+  "art": "metabattle",
+  "url": "https://metabattle.com/wiki/Build:Galeshot_-_Quickness_Support_Power_DPS",
+  "abgerufen": "2026-12-30",
+  "stand_quelle": "Seite bearbeitet am 2026-07-31",
+  "lizenz": "CC BY-SA 4.0"
+ },
+ "balance_stand": "2026-07-15",
+ "pruefung": {
+  "datum": "2026-12-30",
+  "status": "quelle_alt",
+  "faktencheck": "faktencheck-builds-ohne-sc.md#ranger-galeshot-quick-power-dps"
+ },
+ "richtwert": null
+}

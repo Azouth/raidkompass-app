@@ -8,9 +8,8 @@
   const te = (s, w) => App.t(`builds_einstieg.${s}`, w);
   const UNTER = ["build", "abgleich", "ueben"];
   const TEILE = { build: BuildBild, abgleich: BuildAbgleich, ueben: BuildUeben };
-  const WENIG_TASTEN = "wenig_tasten"; // Wert von `leicht` und Antwort in "Hilf mir waehlen"
-  const ZIELE = ["schaden", "gruppe", "heilen", WENIG_TASTEN, "weiss_nicht"];
-  const WEISS_NICHT = "weiss_nicht";
+  const { WENIG_TASTEN, WEISS_NICHT } = BuildHilfe;
+  const ZIELE = ["schaden", "gruppe", "heilen", WENIG_TASTEN, WEISS_NICHT];
   const symbol = BuildBild.symbol;
 
   /** Englischer Suchbegriff mit dem Namen im deutschen Spiel, falls er abweicht. */
@@ -31,7 +30,7 @@
   function begriffe() {
     const liste = new Map();
     const namen = ["dps", "quickness", "alacrity", "boon", "power", "condi", "rotation", "kiter", "handkiter", "kits",
-      "untergruppe", "linie", "trait", "chatcode", "werte", "li"];
+      "untergruppe", "linie", "trait", "chatcode", "werte", "li", "ausruestung"];
     for (const name of namen) {
       liste.set(t(`begriff.${name}.wort`), { erklaerung: t(`begriff.${name}.erklaerung`) });
     }
@@ -60,16 +59,17 @@
   }
 
   /**
-   * Pills eines Builds: Empfohlen, Rolle, Schwierigkeit, Low Intensity, Einsteiger, "in Pruefung" (Zeichen und Wort,
-   * nie nur Farbe). Mit `mitPruefung` false entfaellt "in Pruefung", weil die Build-Seite es schon im Banner sagt.
+   * Pills eines Builds: Empfohlen, Rolle, eigene Einstufung (wenig Tasten, einfache Rotation), eigene Ausruestung,
+   * "in Pruefung" (Zeichen und Wort, nie nur Farbe). Mit `mitPruefung` false entfaellt "in Pruefung", weil die
+   * Build-Seite es schon im Banner sagt.
    */
   function marken(b, mitPruefung = true) {
     return mit("span", "bd-marken",
       // `empfohlen` ist nie gesetzt, solange der Build geprueft wird.
       b.empfohlen ? pill(t("empfohlen"), "gruen", "✓") : null,
       pill(t(`rollen.${b.rolle}`), "akzent"),
-      b.leicht ? pill(t(`leicht.${b.leicht}`), "gruen") : pill(t(`schwierigkeit.${b.schwierigkeit}`)),
-      b.einsteiger ? pill(t("einsteiger"), "gruen") : null,
+      b.leicht ? pill(t(`leicht.${b.leicht}`), "gruen") : null,
+      BuildLinks.ausruestungPill(b),
       mitPruefung && b.wird_geprueft ? pill(t("wird_geprueft"), "gelb", "!") : null);
   }
 
@@ -87,7 +87,8 @@
       el("p", "", te("rollen_satz")), mit("ul", "bd-rollen-liste", ...zeilen));
   }
 
-  /** Einstieg: Satz mit "Hilf mir waehlen", die 9 Klassen als Kacheln (mit Schluessel "Du hast: ...") und die Rollen. */
+  /** Einstieg: Satz mit "Hilf mir waehlen", die 9 Klassen als Kacheln (mit Schluessel "Du hast: ..."), die Rollen und
+      der Dank an die Ersteller der Videos. */
   function einstieg(ziel, d) {
     const kacheln = d.klassen.map((k) => {
       const eigene = k.eigene.length ? te("du_hast", { liste: k.eigene.join(", ") }) : null;
@@ -101,47 +102,8 @@
       mit("div", "bd-kopf anim", mit("div", "", el("p", "bd-satz", te("satz")), el("p", "klein", te("hilf_frage"))), hilf),
       mit("div", "bd-klassen anim", ...kacheln),
       rollenErklaerung(d));
-  }
-
-  /** Alle Builds ohne Sonderrolle (die passen nur zu bestimmten Bossen und werden nie vorgeschlagen). */
-  function normaleBuilds(d, klasse = null) {
-    return d.klassen.filter((k) => !klasse || k.id === klasse).flatMap((k) => k.builds)
-      .filter((b) => !b.nur_bosse.length && !d.sonderrollen.includes(b.rolle));
-  }
-
-  /** Bester Build einer Liste: nicht in Pruefung, Einsteiger, bevorzugte Rolle (Kraft), leicht, empfohlen. */
-  function bester(liste, bevorzugt) {
-    const rang = (b) => [b.wird_geprueft ? 1 : 0, b.einsteiger ? 0 : 1, b.rolle === bevorzugt ? 0 : 1, b.schwierigkeit, b.empfohlen ? 0 : 1];
-    const vergleich = (a, b) => { const x = rang(a); const y = rang(b); const i = x.findIndex((w, n) => w !== y[n]); return i < 0 ? 0 : x[i] - y[i]; };
-    return [...liste].sort(vergleich)[0] || null;
-  }
-
-  /**
-   * Genau ein Build fuer Ziel und Klasse samt Gruenden als Saetzen. Hat die Klasse nichts fuers Ziel, erst ein
-   * anderer Build der Klasse, dann einer einer anderen Klasse.
-   */
-  function vorschlag(d, ziel, klasse) {
-    const regeln = d.hilf_mir_waehlen;
-    const rollen = regeln.ziel[ziel];
-    const passt = (b) => rollen.includes(b.rolle) && (ziel !== WENIG_TASTEN || b.leicht === WENIG_TASTEN);
-    const eigene = klasse === WEISS_NICHT ? null : klasse;
-    const name = eigene ? CharakterWahl.klasse(eigene) : "";
-    const wege = [
-      [normaleBuilds(d, eigene).filter(passt), null],
-      [eigene ? normaleBuilds(d, eigene) : [], te("hilf.warum.andere_rolle", { klasse: name })],
-      [normaleBuilds(d).filter(passt), eigene ? te("hilf.warum.andere_klasse", { klasse: name }) : null],
-      [normaleBuilds(d), null],
-    ];
-    for (const [liste, hinweis] of wege) {
-      const b = bester(liste, regeln.bevorzugt);
-      if (!b) continue;
-      const gruende = [hinweis || te(`hilf.warum.${ziel}`)];
-      if (b.rolle === regeln.bevorzugt && (ziel === "schaden" || ziel === WEISS_NICHT)) gruende.push(te("hilf.warum.kraft"));
-      else if (b.schwierigkeit === 1) gruende.push(te("hilf.warum.leicht"));
-      if (!eigene) gruende.push(te("hilf.warum.alle_klassen"));
-      return { build: b, gruende };
-    }
-    return null;
+    const danke = BuildLinks.danke(d.danke);
+    if (danke) ziel.append(danke);
   }
 
   /** "Hilf mir waehlen": Frage 1 (Ziel), Frage 2 (Klasse, eigene zuerst), dann genau ein Build mit "warum". */
@@ -172,7 +134,7 @@
       ziel.append(mit("div", "knoepfe", link(te("hilf.zurueck"), () => weiter({ ziel: null }))));
       return;
     }
-    const v = vorschlag(d, hilfe.ziel, hilfe.klasse);
+    const v = BuildHilfe.vorschlag(d, hilfe.ziel, hilfe.klasse);
     if (!v) {
       ziel.append(karte(null, el("p", "", t("keine_builds"))));
       return;
@@ -188,7 +150,7 @@
   }
 
   /** Klassenseite: "Fang hiermit an" (der empfohlene Build), Low Intensity (wenig Tasten zuerst), dann die uebrigen
-      Builds nach Rollen, Sonderrollen zugeklappt. */
+      Builds nach Rollen, Sonderrollen zugeklappt, ganz unten die Benchmark-Varianten bei Snow Crows. */
   function klassenseite(ziel, d, id, bosse) {
     const k = d.klassen.find((x) => x.id === id);
     ziel.append(mit("div", "knoepfe bd-zurueck", link(t("alle_klassen"), () => App.oeffnen("builds"))));
@@ -197,9 +159,13 @@
       return;
     }
     const empfohlen = k.builds.find((b) => b.id === k.empfohlen);
-    if (empfohlen) ziel.append(karte(te("fang_an"), zeile([nameTeil(empfohlen), marken(empfohlen)], () => zumBuild(empfohlen))));
+    if (empfohlen) {
+      const start = karte(te("fang_an"), zeile([nameTeil(empfohlen), marken(empfohlen)], () => zumBuild(empfohlen)));
+      start.classList.add("bd-start");
+      ziel.append(start);
+    }
     const reihenfolge = (b) => d.rollen.indexOf(b.rolle);
-    const sortiert = [...k.builds].sort((a, b) => reihenfolge(a) - reihenfolge(b) || a.schwierigkeit - b.schwierigkeit);
+    const sortiert = [...k.builds].sort((a, b) => reihenfolge(a) - reihenfolge(b) || BuildHilfe.rangLeicht(a) - BuildHilfe.rangLeicht(b));
     const sonder = (b) => b.nur_bosse.length || d.sonderrollen.includes(b.rolle);
     // Der empfohlene Build steht schon oben; unten nur die weiteren.
     const uebrige = sortiert.filter((b) => !sonder(b) && b !== empfohlen);
@@ -222,6 +188,8 @@
       ziel.append(mit("details", "bd-sonder karte anim", el("summary", "", t("nur_bosse", { n: App.zahl(besondere.length) })),
         mit("div", "bd-liste", ...besondere)));
     }
+    const sc = BuildLinks.snowcrowsKarte(k.snowcrows, d.klassen.flatMap((x) => x.builds), zumBuild);
+    if (sc) ziel.append(sc);
   }
 
   /** Knopfreihe der Unterreiter; der aktive steht im Akzent. */
@@ -257,22 +225,18 @@
     return el("p", "klein bd-stand", `${stand} · ${t("quelle", { name: t(`quelle_art.${b.quelle.art}`) })}`);
   }
 
-  /** Fusszeile: bei MetaBattle-Builds die Lizenzzeile mit Link zur Quelle, dazu der ArenaNet-Pflichthinweis. */
-  function fusszeile(b) {
-    const meldung = el("span", "klein", "");
-    const lizenz = b.quelle.lizenz ? mit("p", "klein bd-lizenz", t("lizenz", { lizenz: b.quelle.lizenz }), " ",
-      quelleLink(b, t("quelle_art.metabattle"), meldung), " ", meldung) : null;
-    return [lizenz];
-  }
-
-  /** Build-Seite: zurueck zur Klasse, Marken, Stand und Quelle, "in Pruefung"-Banner, Unterreiter, Fusszeile. */
+  /** Build-Seite: zurueck zur Klasse, Marken, eigene Ausruestung, Stand und Quelle, "in Pruefung"-Banner, Unterreiter,
+      Snow-Crows-Zeile und Lizenz-Fusszeile. */
   function buildSeite(ziel, d) {
     const b = d.build;
     const klasse = klasseName(b.klasse);
     // Die Rolle in einem Satz: auf der Build-Seite landet man auch ohne den Einstieg (Link, Hilf mir waehlen).
     ziel.append(mit("div", "knoepfe bd-zurueck",
       link(t("zurueck_klasse", { klasse }), () => App.oeffnen("builds", { klasse: b.klasse }))), marken(b, false),
-    el("p", "bd-rolle-satz", t(`aufgabe.${b.rolle}`)), standZeile(b));
+    el("p", "bd-rolle-satz", t(`aufgabe.${b.rolle}`)));
+    const bezug = BuildLinks.ausruestung(b);
+    if (bezug) ziel.append(bezug);
+    ziel.append(standZeile(b));
     if (b.wird_geprueft) {
       ziel.append(mit("p", "bd-banner", pill(t("wird_geprueft"), "gelb", "!"), " ", t("wird_geprueft_satz")));
     } else if (b.quelle_alt) {
@@ -284,7 +248,7 @@
     ziel.append(reiterReihe());
     const teil = mit("div", "bd-teil");
     TEILE[unter].zeichnen(teil, b, d.teil);
-    ziel.append(teil, ...fusszeile(b).filter(Boolean));
+    ziel.append(teil, ...[BuildLinks.snowcrowsZeile(b.snowcrows_platz), BuildLinks.fusszeile(b)].filter(Boolean));
   }
 
   /** Kommen Daten noch (oder sind sie alt)? Dann nach `nachladen_ms` still neu zeichnen. Fehlende Symbole traegt

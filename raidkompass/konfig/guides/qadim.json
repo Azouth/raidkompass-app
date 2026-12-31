@@ -37,7 +37,8 @@
    "titel": "Snow Crows: Qadim",
    "url": "https://snowcrows.com/guides/raids/mythwright-gambit/qadim",
    "datum": "2023-09-03",
-   "abruf": "2026-12-13"
+   "abruf": "2026-12-13",
+   "nur_link": true
   },
   "Q3": {
    "titel": "GuildJen: Mythwright Gambit (Wing 6) Raid Guide",
@@ -4401,13 +4402,13 @@
   }
  ],
  "geplant_gespielt": {
-  "geplant": "Ein Kiter hält Qadim, zwei Spieler nehmen den Weg durch die Lampe. Der Rest besiegt die Kreaturen.",
-  "quelle": "Q2",
+  "geplant": "Ein Kiter hält Qadim. Ein oder mehr Spieler gehen in die Lampe. Der Rest besiegt die Kreaturen.",
+  "quelle": "Q3",
   "punkte": [
    {
     "thema": "Pyres",
-    "heute": "Eingespielte Gruppen töten nicht jeden Pyre Guardian.",
-    "quelle": "Q2",
+    "heute": "Gruppen mit viel Power-Schaden lassen den Resolution-Pyre stehen.",
+    "quelle": "Q3",
     "sicherheit": "wahrscheinlich"
    },
    {
@@ -4443,7 +4444,7 @@
    "ausloeser": "Die Wyvern sind tot und die Plattformen verschwinden.",
    "abbruch": "Die oberen Plattformen sind da, aber kein Ausgang erscheint.",
    "rueckfall": "Springt das Sprungrätsel wie im Standard hinauf.",
-   "quelle": "Q2"
+   "quelle": "Q4"
   },
   {
    "titel": "Pyres auslassen",
@@ -4492,9 +4493,8 @@
   {
    "id": "sprung-grenze",
    "thema": "Wann Qadim zuletzt springt",
-   "text": "Eine Quelle nennt 10 %, andere 15 oder 17 %. Achtet auf seinen Sprung statt auf die Zahl.",
+   "text": "Hardstuck nennt 15 %, MetaBattle 17 %. Achtet auf seinen Sprung statt auf die Zahl.",
    "quellen": [
-    "Q2",
     "Q4",
     "Q6"
    ],
@@ -4530,8 +4530,7 @@
    "thema": "Niemand in der Lampe",
    "text": "Belegt ist: mindestens ein Spieler je Lampe, bei 33 % gehen zwei bis sechs, besser drei. Was passiert, wenn niemand hineingeht, nennt keine Quelle.",
    "quellen": [
-    "Q3",
-    "Q2"
+    "Q3"
    ],
    "bezug": [
     "mechanik:Lamp"
@@ -4540,12 +4539,8 @@
   {
    "id": "wyvern-gruppe",
    "thema": "Gruppe an Patriarch oder Matriarch",
-   "text": "Im Top-Log stand die Gruppe nahe der Matriarch. Snow Crows und Hardstuck stellen sie an den Patriarch. Der Guide folgt ihnen, die Plätze sind geschätzt.",
-   "quellen": [
-    "Q2",
-    "Q4",
-    "Q8"
-   ],
+   "text": "Im Top-Log stand die Gruppe nahe der Matriarch. Hardstuck und MetaBattle stellen sie an den Patriarch. Der Guide folgt ihnen, die Plätze sind geschätzt.",
+   "quellen": ["Q4", "Q6", "Q8"],
    "bezug": [
     "schritt:wyvern"
    ]

@@ -5,9 +5,7 @@
  "anzeige_name": "Spear Mechanist",
  "rolle": "condi_dps",
  "nur_bosse": [],
- "einsteiger": false,
  "empfohlen": false,
- "schwierigkeit": 1,
  "leicht": "wenig_tasten",
  "chatcode": "[&DQMGOyY5RhUNGwAAEBsAABobAAAOGwAACRsAAAAAAAAAAAAAAAAAAAAAAAABCQEA]",
  "build": {

@@ -2,11 +2,11 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raidkompass.schema/build.schema.json",
   "title": "Raid-Build",
-  "description": "Eine Datei je Build unter konfig/builds/ (Snow-Crows-Fakten, eigene) oder konfig/builds/metabattle/ (CC BY-SA 4.0). Namen, Symbole und Chatcode fuellt builds_pflege aufloesen. anzeige-Schluessel: <art>:<id> mit art spez, trait, skill, werte, item (IDs aus verschiedenen Endpunkten koennen gleich sein); Widergaenger zusaetzlich legende:<LegendN> mit Name und Symbol der Wechsel-Fertigkeit.",
+  "description": "Eine Datei je Build unter konfig/builds/ (Videos, eigene) oder im Lizenzordner der Quelle (konfig/build_quellen.json: metabattle/, aw2/). Namen, Symbole und Chatcode fuellt builds_pflege aufloesen. anzeige-Schluessel: <art>:<id> mit art spez, trait, skill, werte, item (IDs aus verschiedenen Endpunkten koennen gleich sein); Widergaenger zusaetzlich legende:<LegendN> mit Name und Symbol der Wechsel-Fertigkeit.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "klasse", "spezialisierung", "anzeige_name", "rolle", "nur_bosse", "einsteiger", "empfohlen",
-               "schwierigkeit", "chatcode", "build", "pflicht", "alternativen", "ausruestung", "anzeige", "texte",
+  "required": ["id", "klasse", "spezialisierung", "anzeige_name", "rolle", "nur_bosse", "empfohlen", "chatcode",
+               "build", "pflicht", "alternativen", "ausruestung", "anzeige", "texte",
                "links", "quelle", "balance_stand", "pruefung", "richtwert"],
   "$defs": {
     "id": {"type": "integer", "minimum": 1},
@@ -43,9 +43,7 @@
     "anzeige_name": {"$ref": "#/$defs/text"},
     "rolle": {"enum": ["power_dps", "condi_dps", "quick_dps", "alac_dps", "quick_heal", "alac_heal", "kiter", "hand_kite"]},
     "nur_bosse": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
-    "einsteiger": {"type": "boolean"},
-    "empfohlen": {"type": "boolean"},
-    "schwierigkeit": {"enum": [1, 2, 3]},
+    "empfohlen": {"type": "boolean", "description": "Fang hiermit an: unsere eigene Wahl je Klasse"},
     "leicht": {
       "enum": ["wenig_tasten", "einfache_rotation"],
       "description": "Low-Intensity-Build: wenig_tasten = hoechstens sechs Tasten im Kern (Video oder Golem-Log), einfache_rotation = einfache Abfolge, aber mehr Tasten. Fehlt bei allen anderen Builds."
@@ -160,7 +158,7 @@
       "additionalProperties": false,
       "required": ["art", "url", "abgerufen", "stand_quelle", "lizenz"],
       "properties": {
-        "art": {"enum": ["snowcrows_fakten", "metabattle", "eigen", "video"]},
+        "art": {"enum": ["video", "metabattle", "aw2", "eigen"]},
         "ersteller": {"type": "string", "minLength": 1, "description": "Name des Kanals, nur und immer bei art video"},
         "url": {"$ref": "#/$defs/url"},
         "abgerufen": {"$ref": "#/$defs/datum"},

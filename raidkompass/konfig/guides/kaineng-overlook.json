@@ -43,7 +43,8 @@
    "titel": "Snow Crows: Kaineng Overlook CM",
    "url": "https://snowcrows.com/guides/strikes/end-of-dragons/kaineng-overlook-cm",
    "datum": "2024-04-13",
-   "abruf": "2026-12-20"
+   "abruf": "2026-12-20",
+   "nur_link": true
   },
   "Q4": {
    "titel": "Elite Insights: KainengOverlook.cs (Radien, Zeiten)",

@@ -50,7 +50,8 @@
   "Q7": {
    "titel": "Snow Crows: Siege the Stronghold",
    "url": "https://snowcrows.com/guides/raids/stronghold-faithful/siege-the-stronghold",
-   "abruf": "2026-12-13"
+   "abruf": "2026-12-13",
+   "nur_link": true
   },
   "Q8": {
    "titel": "Guild Wars 2 Wiki: Stronghold of the Faithful",
@@ -2293,29 +2294,14 @@
    "was": "Nach Turm 5 erscheint McLeod im Burghof und springt zum entferntesten Spieler.",
    "szenen": {
     "dps": {
-     "satz": "Stell dich mit der Gruppe in die Hofmitte, steh nie vor McLeod. Bleibt einer weit weg, springt McLeod zu ihm.",
-     "kurz": "Geh in die Hofmitte, steh nie vor McLeod.",
+     "satz": "Stell dich mit der Gruppe in die Hofmitte, dicht an McLeod. Bleibt einer weit weg, springt McLeod zu ihm.",
+     "kurz": "Geh in die Hofmitte, dicht an McLeod.",
      "objekte": [
       {
        "art": "boss",
        "ort": "mcleod",
        "text": "McLeod",
        "mechanik": "mcleod"
-      },
-      {
-       "art": "kegel",
-       "ort": "mcleod",
-       "richtung": 0,
-       "breite": 80,
-       "r": 300,
-       "farbe": "rot",
-       "text": "Schlag",
-       "mechanik": "mcleod",
-       "verhalten": {
-        "art": "fest",
-        "beleg": "McLeod schlägt in einen Kegel nach vorn, deshalb steht niemand vor ihm.",
-        "quelle": "Q7"
-       }
       },
       {
        "art": "spieler",
@@ -2358,8 +2344,8 @@
      "kurz": "Töte die Wargs im Burghof."
     },
     "portal": {
-     "satz": "Stell dich mit der Gruppe in die Hofmitte, steh nie vor McLeod.",
-     "kurz": "Geh in die Hofmitte, steh nie vor McLeod."
+     "satz": "Stell dich mit der Gruppe in die Hofmitte, dicht an McLeod.",
+     "kurz": "Geh in die Hofmitte, dicht an McLeod."
     }
    }
   },
@@ -2493,11 +2479,11 @@
    "form": "boss",
    "text": {
     "name": "McLeod the Silent",
-    "was": "Der Gegner im Burghof. Er springt zum entferntesten Spieler und schlägt nach vorn."
+    "was": "Der Gegner im Burghof. Er springt zum entferntesten Spieler."
    },
    "art": "wissen",
-   "info": "McLeod springt zum entferntesten Spieler und schlägt nach vorn.",
-   "tun": "Steh in der Hofmitte, nie vor ihm.",
+   "info": "McLeod springt zum entferntesten Spieler.",
+   "tun": "Steh in der Hofmitte, dicht bei ihm.",
    "verhalten": {
     "art": "fest",
     "beleg": "McLeod erscheint in der Hofmitte und bleibt dort stehen, bis er zum Fernsten springt.",
@@ -2688,23 +2674,10 @@
  ],
  "unklar": [
   {
-   "id": "verfolger-zahl",
-   "thema": "White Mantle Seeker bei Zähler 0",
-   "text": "Snow Crows nennt vier White Mantle Seeker, das Wiki fünf.",
-   "quellen": [
-    "Q7",
-    "Q8"
-   ],
-   "bezug": [
-    "mechanik:ueberwacht"
-   ]
-  },
-  {
    "id": "mcleod-platz",
    "thema": "Platz bei McLeod",
-   "text": "Snow Crows: am Tor für Anfänger, in der Hofmitte schneller. Areki Mirai: Hofmitte, die Regel mit dem Tor ist überholt.",
+   "text": "Areki Mirai stellt die Gruppe in die Hofmitte. Die alte Regel, am Tor zu stehen, nennt sie überholt.",
    "quellen": [
-    "Q7",
     "Q6"
    ],
    "bezug": [

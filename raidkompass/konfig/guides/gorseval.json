@@ -43,7 +43,8 @@
    "titel": "Snow Crows: Gorseval",
    "url": "https://snowcrows.com/guides/raids/spirit-vale/gorseval",
    "datum": "2024-06-06",
-   "abruf": "2026-12-13"
+   "abruf": "2026-12-13",
+   "nur_link": true
   },
   "Q4": {
    "titel": "Elite Insights: Gorseval.cs (Mitte, Radien, Geister-Orte)",
@@ -1835,8 +1836,8 @@
    "tun": "Steh hinter ihm und greif ihn an.",
    "verhalten": {
     "art": "fest",
-    "beleg": "Gorseval bleibt während des Splits in der Mitte.",
-    "quelle": "Q3"
+    "beleg": "Das Wiki: Beim Phasenwechsel geht Gorseval zurück in die Mitte der Arena.",
+    "quelle": "Q5"
    }
   },
   {
@@ -1951,7 +1952,7 @@
    "verhalten": {
     "art": "fest",
     "beleg": "Der orange Kreis erscheint an deiner Position und bleibt dort.",
-    "quelle": "Q3"
+    "quelle": "Q1"
    },
    "zeit": {
     "lebt": 2000,
@@ -2095,37 +2096,21 @@
   {
    "id": "world-eater-dauer",
    "thema": "Dauer von World Eater",
-   "text": "Elite Insights zeigt 10 Sekunden Wirkzeit, Hardstuck und Snow Crows nennen 13 Sekunden.",
+   "text": "Elite Insights zeigt 10 Sekunden Wirkzeit, Hardstuck nennt 13 Sekunden.",
    "quellen": [
     "Q4",
-    "Q1",
-    "Q3"
+    "Q1"
    ],
    "bezug": [
     "mechanik:world_eater"
    ]
   },
   {
-   "id": "world-eater-ausloeser",
-   "thema": "Wann World Eater kommt",
-   "text": "Snow Crows: etwa 25 Sekunden nach dem Ende von Ghastly Rampage. Hardstuck und Wiki: wenn ein Geist Gorseval erreicht.",
-   "quellen": [
-    "Q3",
-    "Q1",
-    "Q5"
-   ],
-   "bezug": [
-    "mechanik:world_eater",
-    "mechanik:Spirit Buff"
-   ]
-  },
-  {
    "id": "ei-ausweichen",
    "thema": "Ei ausweichen",
-   "text": "Laut Hardstuck kann man dem Ei nicht ausweichen. Hardstuck und Snow Crows raten trotzdem, aus dem Kreis zu treten.",
+   "text": "Laut Hardstuck kann man dem Ei nicht ausweichen. Hardstuck rät trotzdem, aus dem Kreis zu treten.",
    "quellen": [
-    "Q1",
-    "Q3"
+    "Q1"
    ],
    "bezug": [
     "mechanik:Egg",

@@ -442,7 +442,7 @@ const GuideSzenen = (() => {
     const ml = listeVon(ansicht.a);
     return [ansicht.eingebettet ? null : LeadPlan.leiste(ansicht), b.kopfZeichnen(ansicht), listeKarte(ansicht, b, ml), ablaufKarte(ansicht, b, ml),
       szeneKarte(ansicht, b, ml), b.cmKarte(ansicht), b.mechanikKarte(ansicht, t("alle_mechaniken")), b.geplantKarte(ansicht), b.cheeseKarte(ansicht),
-      b.videoKarte(ansicht), b.verwaistKarte(ansicht), LeadPlan.ohnePlatz(ansicht)].filter(Boolean);
+      b.videoKarte(ansicht), b.verwaistKarte(ansicht), LeadPlan.ohnePlatz(ansicht), b.mehrZeile(ansicht)].filter(Boolean);
   }
 
   /**

@@ -1,0 +1,288 @@
+{
+ "id": "guardian-firebrand-quick-heal",
+ "klasse": "Guardian",
+ "spezialisierung": "Firebrand",
+ "anzeige_name": "Quickness Heal Firebrand",
+ "rolle": "quick_heal",
+ "nur_bosse": [],
+ "empfohlen": false,
+ "chatcode": "[&DQExJS4qPjpLFwAAehYAAEkBAABTFwAAiRIAAAAAAAAAAAAAAAAAAAAAAAADWQAFAFcAAA==]",
+ "build": {
+  "spez": [
+   {
+    "id": 49,
+    "wahl": [
+     1,
+     1,
+     2
+    ],
+    "traits": [
+     1899,
+     557,
+     558
+    ]
+   },
+   {
+    "id": 46,
+    "wahl": [
+     2,
+     2,
+     2
+    ],
+    "traits": [
+     625,
+     610,
+     554
+    ]
+   },
+   {
+    "id": 62,
+    "wahl": [
+     2,
+     2,
+     3
+    ],
+    "traits": [
+     2101,
+     2076,
+     2159
+    ]
+   }
+  ],
+  "heal": 41714,
+  "utilities": [
+   40915,
+   9175,
+   45460
+  ],
+  "elite": 29965,
+  "legenden": [],
+  "tiere": [],
+  "waffen": [
+   {
+    "satz": 1,
+    "haupt": "Staff",
+    "neben": null
+   },
+   {
+    "satz": 2,
+    "haupt": "Axe",
+    "neben": "Shield"
+   }
+  ]
+ },
+ "pflicht": {
+  "traits": [],
+  "skills": [],
+  "waffen": []
+ },
+ "alternativen": {},
+ "ausruestung": {
+  "werte": [
+   {
+    "plaetze": [
+     "Helm",
+     "Shoulders",
+     "Coat",
+     "Gloves",
+     "Leggings",
+     "Boots",
+     "WeaponA1",
+     "WeaponA2",
+     "WeaponB1",
+     "WeaponB2"
+    ],
+    "erlaubt": [
+     1363
+    ]
+   },
+   {
+    "plaetze": [
+     "Backpack",
+     "Amulet",
+     "Accessory1",
+     "Accessory2",
+     "Ring1",
+     "Ring2"
+    ],
+    "erlaubt": [
+     1345
+    ]
+   }
+  ],
+  "rune": [
+   24842
+  ],
+  "sigille": [
+   {
+    "satz": 1,
+    "erlaubt": [
+     74326,
+     72339
+    ]
+   },
+   {
+    "satz": 2,
+    "erlaubt": [
+     74326,
+     72339
+    ]
+   }
+  ],
+  "relikt": [
+   99965
+  ],
+  "infusionen": [
+   86180
+  ],
+  "essen": [
+   68634
+  ],
+  "verbrauch": [
+   67528
+  ]
+ },
+ "anzeige": {
+  "item:24842": {
+   "name": "Überlegene Rune des Mönchs",
+   "icon": "https://render.guildwars2.com/file/E028F4BC03E9EC36A368712463D824CEC30FCCDA/220738.png"
+  },
+  "item:67528": {
+   "name": "Ertragreiches Wartungsöl",
+   "icon": "https://render.guildwars2.com/file/BA57FF7A052FFE37669F97A815BD28089FCFF0AD/219367.png"
+  },
+  "item:68634": {
+   "name": "Köstliches Reisbällchen",
+   "icon": "https://render.guildwars2.com/file/3FF95B9A7DA10501B9BA5AB7FEB24BFF65357B24/1341426.png"
+  },
+  "item:72339": {
+   "name": "Überlegenes Sigill der Konzentration",
+   "icon": "https://render.guildwars2.com/file/C501D2CCF95A7B59F15EEDEF9C7D42C2DECE48E7/1201533.png"
+  },
+  "item:74326": {
+   "name": "Überlegenes Sigill der Transferenz",
+   "icon": "https://render.guildwars2.com/file/7A2021FB079CE4FC3A469CAE2B6E6273000E7D45/1201535.png"
+  },
+  "item:86180": {
+   "name": "Mystische +9 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/4F62FCB59814EF5F4DFDFBE7C4B6253F31BC587F/1465587.png"
+  },
+  "item:99965": {
+   "name": "Relikt des Schwarms",
+   "icon": "https://render.guildwars2.com/file/2F7AE267BA29B35DEC7F2C0FCE5C30D806E31E0D/3122350.png"
+  },
+  "skill:29965": {
+   "name": "\"Spürt meinen Zorn!\"",
+   "icon": "https://render.guildwars2.com/file/B743B8DDF91DBC0239460877775FBE7BD36F6873/103702.png"
+  },
+  "skill:40915": {
+   "name": "Mantra der Wirksamkeit",
+   "icon": "https://render.guildwars2.com/file/B4CB1901D4577CCCBBD315D833FE02C7B748BBC3/1770490.png"
+  },
+  "skill:41714": {
+   "name": "Mantra des Trostes",
+   "icon": "https://render.guildwars2.com/file/9E64514AF3280620040C0DBC61A7AABB0F765E54/1770463.png"
+  },
+  "skill:45460": {
+   "name": "Mantra der Lehren",
+   "icon": "https://render.guildwars2.com/file/B304FBFE03030A1E2A07D8150CFB2A9EA24BE37E/1770487.png"
+  },
+  "skill:9175": {
+   "name": "Bogen der Wahrheit",
+   "icon": "https://render.guildwars2.com/file/D6B3F74013A80F14BADF5D2D0D1D9E40D64F9C04/103671.png"
+  },
+  "spez:46": {
+   "name": "Tugenden",
+   "icon": "https://render.guildwars2.com/file/E165042F92999B3BEFA91E280CB807F62EF30218/1011998.png"
+  },
+  "spez:49": {
+   "name": "Ehre",
+   "icon": "https://render.guildwars2.com/file/A4C0E39152B005EE226DA56D010DEEABB1ADBF2B/1011995.png"
+  },
+  "spez:62": {
+   "name": "Aufwiegler",
+   "icon": "https://render.guildwars2.com/file/6D18B2D3EE0BFA0E4BC851A7D3C39D4330250916/1769890.png"
+  },
+  "trait:1899": {
+   "name": "Verstärktes Bollwerk",
+   "icon": "https://render.guildwars2.com/file/504B1F9EF89652FD5A00D52DE52A52B7023043E9/1012402.png"
+  },
+  "trait:2076": {
+   "name": "Strammes Tempo",
+   "icon": "https://render.guildwars2.com/file/50F01C5E76B37D0AE93C0E07EA0F675B270950D0/1769943.png"
+  },
+  "trait:2101": {
+   "name": "Enthüllung",
+   "icon": "https://render.guildwars2.com/file/3D80FCC2D64D10B566185CFA94CE681FE73BD237/1769942.png"
+  },
+  "trait:2159": {
+   "name": "Erlösung",
+   "icon": "https://render.guildwars2.com/file/1496F706100F1E16C5E3F76466C51D1DEF29C4FA/1769947.png"
+  },
+  "trait:554": {
+   "name": "Schlachtpräsenz",
+   "icon": "https://render.guildwars2.com/file/33B6DF1FB0AB7C497E3C5467EA22C8ABFFC83D17/1012445.png"
+  },
+  "trait:557": {
+   "name": "Ehrenstab",
+   "icon": "https://render.guildwars2.com/file/4B04DDA13B459179E500052B03B39579093BAD18/1012405.png"
+  },
+  "trait:558": {
+   "name": "Schrift der Beharrlichkeit",
+   "icon": "https://render.guildwars2.com/file/663CB2609609A546744620D72EBD7ECEC9020FA6/1012409.png"
+  },
+  "trait:610": {
+   "name": "Absolute Entschlossenheit",
+   "icon": "https://render.guildwars2.com/file/FD1ED24CEFFABCD52D22CC1F955094E80C0C3C9B/1012442.png"
+  },
+  "trait:625": {
+   "name": "Entschlossenes Unterbewusstsein",
+   "icon": "https://render.guildwars2.com/file/BB3C57FD1467961118ACB5FDE84F39D965C9670B/1012439.png"
+  },
+  "werte:1345": {
+   "name": "Verheerender",
+   "attribute": [
+    "Power",
+    "Healing",
+    "BoonDuration"
+   ]
+  },
+  "werte:1363": {
+   "name": "Verheerender",
+   "attribute": [
+    "Power",
+    "Healing",
+    "BoonDuration"
+   ]
+  }
+ },
+ "texte": {
+  "kurz": "Du heilst mit Mantras und Folianten und gibst Quickness, Macht und Wut.",
+  "so_spielst_du": [
+   "Halt deine Gruppe eng bei dir, dann wirken Heilung und Mantras voll.",
+   "Öffne bei viel Schaden F2, deinen Folianten für Heilung.",
+   "Nimm F3, den Folianten für Stabilität.",
+   "Drei Fertigkeiten je Foliant reichen meistens, danach schließ ihn wieder.",
+   "Mehr Tipps stehen auf der MetaBattle-Seite."
+  ],
+  "ueben": "Üb am Golem, Quickness dauerhaft zu halten. Schau dabei auf deine Boon-Leiste."
+ },
+ "links": {
+  "rotation": "https://metabattle.com/wiki/Build:Firebrand_-_Quickness_Support_Healer",
+  "weitere": []
+ },
+ "quelle": {
+  "art": "metabattle",
+  "url": "https://metabattle.com/wiki/Build:Firebrand_-_Quickness_Support_Healer",
+  "abgerufen": "2026-12-30",
+  "stand_quelle": "Seite bearbeitet am 2026-11-17",
+  "lizenz": "CC BY-SA 4.0"
+ },
+ "balance_stand": "2026-11-10",
+ "pruefung": {
+  "datum": "2026-12-30",
+  "status": "ok",
+  "faktencheck": "faktencheck-builds-ohne-sc.md#guardian-firebrand-quick-heal"
+ },
+ "richtwert": null
+}

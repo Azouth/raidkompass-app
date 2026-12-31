@@ -5,9 +5,7 @@
  "anzeige_name": "Quickness Greatsword Berserker",
  "rolle": "quick_dps",
  "nur_bosse": [],
- "einsteiger": false,
  "empfohlen": false,
- "schwierigkeit": 1,
  "leicht": "einfache_rotation",
  "chatcode": "[&DQIEGws1EhnyEgAAxBIAAKkAAADXEgAAwhIAAAAAAAAAAAAAAAAAAAAAAAACMgAJAQA=]",
  "build": {

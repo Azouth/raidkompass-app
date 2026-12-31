@@ -17,7 +17,8 @@
   "Q3": {
    "titel": "Snow Crows: Special Forces Training Area",
    "url": "https://snowcrows.com/guides/getting-started/special-forces-area",
-   "abruf": "2026-12-13"
+   "abruf": "2026-12-13",
+   "nur_link": true
   },
   "Q4": {
    "titel": "Hardstuck: Guide to 10-player content",

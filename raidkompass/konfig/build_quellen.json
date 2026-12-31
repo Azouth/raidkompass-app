@@ -1,0 +1,15 @@
+{
+ "_zweck": "Herkunft der Raid-Builds (quelle.art in konfig/builds/): ordner = Unterordner unter konfig/builds/ (leer = oberste Ebene), hosts = erlaubte Hosts fuer quelle.url und die Beschriftung des Rotations-Knopfs, lizenz = Name und Adresse der Lizenz (null = keine Inhalts-Lizenz, Build-Daten aus Videos), geaendert = wir haben gekuerzt, uebersetzt und ergaenzt (Hinweis nach CC 4.0 Abschnitt 3(a)). danke: Ersteller, deren Videos wir nutzen, mit Kanal (YouTube-oEmbed author_url, 2026-12-30).",
+ "arten": {
+  "video": {"ordner": "", "hosts": ["youtube.com"], "lizenz": null, "geaendert": false},
+  "metabattle": {"ordner": "metabattle", "hosts": ["metabattle.com"],
+   "lizenz": {"name": "CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/"}, "geaendert": true},
+  "aw2": {"ordner": "aw2", "hosts": ["aw2.help"],
+   "lizenz": {"name": "CC BY-NC-SA 4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, "geaendert": true},
+  "eigen": {"ordner": "", "hosts": [], "lizenz": null, "geaendert": false}
+ },
+ "danke": [
+  {"name": "MrMystic", "kanal": "https://www.youtube.com/@MrMystic1"},
+  {"name": "Nick The Infamous", "kanal": "https://www.youtube.com/@NickTheInfamous"}
+ ]
+}

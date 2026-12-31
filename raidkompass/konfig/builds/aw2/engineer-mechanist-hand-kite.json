@@ -1,0 +1,282 @@
+{
+ "id": "engineer-mechanist-hand-kite",
+ "klasse": "Engineer",
+ "spezialisierung": "Mechanist",
+ "anzeige_name": "Hand-Kite Mechanist",
+ "rolle": "hand_kite",
+ "nur_bosse": [
+  "deimos"
+ ],
+ "empfohlen": false,
+ "chatcode": "[&DQMvOR0/RioUAQAAXgEAAGABAACKAQAAmAEAAAAAAAAAAAAAAAAAAAAAAAACNQBXAAA=]",
+ "build": {
+  "spez": [
+   {
+    "id": 47,
+    "wahl": [
+     1,
+     2,
+     3
+    ],
+    "traits": [
+     394,
+     1834,
+     1916
+    ]
+   },
+   {
+    "id": 29,
+    "wahl": [
+     3,
+     3,
+     3
+    ],
+    "traits": [
+     521,
+     470,
+     1854
+    ]
+   },
+   {
+    "id": 70,
+    "wahl": [
+     2,
+     2,
+     2
+    ],
+    "traits": [
+     2296,
+     2276,
+     2281
+    ]
+   }
+  ],
+  "heal": 5834,
+  "utilities": [
+   5861,
+   5865,
+   5904
+  ],
+  "elite": 30800,
+  "legenden": [],
+  "tiere": [],
+  "waffen": [
+   {
+    "satz": 1,
+    "haupt": "Mace",
+    "neben": "Shield"
+   }
+  ]
+ },
+ "pflicht": {
+  "traits": [],
+  "skills": [],
+  "waffen": []
+ },
+ "alternativen": {},
+ "ausruestung": {
+  "werte": [
+   {
+    "plaetze": [
+     "Helm",
+     "Shoulders",
+     "Coat",
+     "Gloves",
+     "Leggings",
+     "Boots",
+     "WeaponA1",
+     "WeaponA2",
+     "WeaponB1",
+     "WeaponB2"
+    ],
+    "erlaubt": [
+     1363
+    ]
+   },
+   {
+    "plaetze": [
+     "Backpack",
+     "Amulet",
+     "Accessory1",
+     "Accessory2",
+     "Ring1",
+     "Ring2"
+    ],
+    "erlaubt": [
+     1430
+    ]
+   }
+  ],
+  "rune": [
+   24857
+  ],
+  "sigille": [
+   {
+    "satz": 1,
+    "erlaubt": [
+     74326,
+     72339
+    ]
+   }
+  ],
+  "relikt": [
+   100934
+  ],
+  "infusionen": [],
+  "essen": [
+   81621,
+   68634,
+   43358
+  ],
+  "verbrauch": [
+   87329
+  ]
+ },
+ "anzeige": {
+  "item:100934": {
+   "name": "Relikt des Verteidigers",
+   "icon": "https://render.guildwars2.com/file/E854AFDE03F40ED335C0A30DE90BD9973612BD75/3122343.png"
+  },
+  "item:24857": {
+   "name": "Überlegene Rune der Zuflucht",
+   "icon": "https://render.guildwars2.com/file/7C142C0B6558D2DCDB01E580A04321302F4F5B40/220742.png"
+  },
+  "item:43358": {
+   "name": "Kralkaschokoriegel",
+   "icon": "https://render.guildwars2.com/file/3F7B6B76D80F2463983008022D9FA9C40546F6B9/598585.png"
+  },
+  "item:68634": {
+   "name": "Köstliches Reisbällchen",
+   "icon": "https://render.guildwars2.com/file/3FF95B9A7DA10501B9BA5AB7FEB24BFF65357B24/1341426.png"
+  },
+  "item:72339": {
+   "name": "Überlegenes Sigill der Konzentration",
+   "icon": "https://render.guildwars2.com/file/C501D2CCF95A7B59F15EEDEF9C7D42C2DECE48E7/1201533.png"
+  },
+  "item:74326": {
+   "name": "Überlegenes Sigill der Transferenz",
+   "icon": "https://render.guildwars2.com/file/7A2021FB079CE4FC3A469CAE2B6E6273000E7D45/1201535.png"
+  },
+  "item:81621": {
+   "name": "Austern mit Pesto",
+   "icon": "https://render.guildwars2.com/file/FC285F634C3F495756BBDA4CCE4E151D5C09C72C/1729211.png"
+  },
+  "item:87329": {
+   "name": "Holografische Super-Hähnchenkeule",
+   "icon": "https://render.guildwars2.com/file/63FAF44C68E9CB42FAC30B062D0B0E964F02FFE7/1964003.png"
+  },
+  "skill:30800": {
+   "name": "Elite-Mörserkit",
+   "icon": "https://render.guildwars2.com/file/0EC010DE95064B13B756C11F94CB040DFACD627B/103443.png"
+  },
+  "skill:5834": {
+   "name": "Elixier H",
+   "icon": "https://render.guildwars2.com/file/0FEB2FD10B5FE9CC4A3204A87A043AE45DD756F3/103409.png"
+  },
+  "skill:5861": {
+   "name": "Elixier S",
+   "icon": "https://render.guildwars2.com/file/0E9264100B0A6A13395EF6083534E6DFB64C0BD8/103415.png"
+  },
+  "skill:5865": {
+   "name": "Hilfsschutzbrille",
+   "icon": "https://render.guildwars2.com/file/4ED8F42447B076AF1DD410430974C7BE7A0F7F61/103417.png"
+  },
+  "skill:5904": {
+   "name": "Werkzeugkit",
+   "icon": "https://render.guildwars2.com/file/A70C929E10EE010851B3FF5FCCBAE5630496B746/103427.png"
+  },
+  "spez:29": {
+   "name": "Alchemie",
+   "icon": "https://render.guildwars2.com/file/2AD4CD9B66F349A6CBC006A14848CF531E97396D/1011988.png"
+  },
+  "spez:47": {
+   "name": "Erfindungen",
+   "icon": "https://render.guildwars2.com/file/91F9AF48FA1DDEB66A449095A4E1A6E901AE203D/1011992.png"
+  },
+  "spez:70": {
+   "name": "Mech-Lenker",
+   "icon": "https://render.guildwars2.com/file/F86CDF34404C0B5A01CD0CBB9D7D0DC1D8CC48CF/2503608.png"
+  },
+  "trait:1834": {
+   "name": "Beruhigende Detonation",
+   "icon": "https://render.guildwars2.com/file/5E0C5F9FBA57D5C80109241602BE4A76A917A708/1012370.png"
+  },
+  "trait:1854": {
+   "name": "Kettenreaktivität",
+   "icon": "https://render.guildwars2.com/file/09CAECBD623B9DD4BB97E24795B99B27EC0240EC/1012338.png"
+  },
+  "trait:1916": {
+   "name": "Medizinisches Streufeld",
+   "icon": "https://render.guildwars2.com/file/4B4FA8FEC9F830DC75F8D1532AE6490B09326D98/1012374.png"
+  },
+  "trait:2276": {
+   "name": "Mech-Rahmen: Kanalisierende Leitungen",
+   "icon": "https://render.guildwars2.com/file/EA4C0233E57A24A4C4417C0CC955B2D8C12D5B34/2503625.png"
+  },
+  "trait:2281": {
+   "name": "Mech-Kern: Barriere-Antrieb",
+   "icon": "https://render.guildwars2.com/file/EEE0C0D90EB9E244B3F11BA0AF7C77E3D83AF576/2503627.png"
+  },
+  "trait:2296": {
+   "name": "Mech-Arme: Mächtige Treiber",
+   "icon": "https://render.guildwars2.com/file/2542CD9B2273C1EE29F306ED9B6FC0E0A92C7F02/2503621.png"
+  },
+  "trait:394": {
+   "name": "Überschild",
+   "icon": "https://render.guildwars2.com/file/F90CB6E3E23B6ECB761C062D92507799694CF4D2/1012366.png"
+  },
+  "trait:470": {
+   "name": "Entladungszone",
+   "icon": "https://render.guildwars2.com/file/C971920D6D5A5A66BECBD361B0B118E20AB1FCC4/1012335.png"
+  },
+  "trait:521": {
+   "name": "Krankenversicherung",
+   "icon": "https://render.guildwars2.com/file/2816FDC0BB196C164646425734AB9205A2750A95/1012332.png"
+  },
+  "werte:1363": {
+   "name": "Verheerender",
+   "attribute": [
+    "Power",
+    "Healing",
+    "BoonDuration"
+   ]
+  },
+  "werte:1430": {
+   "name": "Spendabler",
+   "attribute": [
+    "Toughness",
+    "Healing",
+    "BoonDuration"
+   ]
+  }
+ },
+ "texte": {
+  "kurz": "Du kitest bei Deimos die Hände, dein Mech bleibt bei dir.",
+  "so_spielst_du": [
+   "Stell vor dem Kampf deinen Mech auf friedlich und Hilfsschutzbrille auf Automatik.",
+   "Steh immer auf der anderen Seite der Plattform als die Gruppe.",
+   "Blockier Hände mit Zahnradschild oder Elixier S und weich zur Seite aus.",
+   "Heb Statikschild für die große Explosion auf und nutz ihn sonst nie.",
+   "Drück F2 und F3 selbst, dein Mech macht es nicht."
+  ],
+  "ueben": "Spiel den Kampf erst ein paar Mal in einer anderen Rolle. Übernimm die Aufgabe dann mit einer erfahrenen Gruppe."
+ },
+ "links": {
+  "rotation": "https://aw2.help/builds/hk-mechanist/",
+  "weitere": []
+ },
+ "quelle": {
+  "art": "aw2",
+  "url": "https://aw2.help/builds/hk-mechanist/",
+  "abgerufen": "2026-12-30",
+  "stand_quelle": "Beitrag vom 2025-08-13, Balance-Kennung 2026-11",
+  "lizenz": "CC BY-NC-SA 4.0"
+ },
+ "balance_stand": "2026-11-10",
+ "pruefung": {
+  "datum": "2026-12-30",
+  "status": "ok",
+  "faktencheck": "faktencheck-builds-ohne-sc.md#engineer-mechanist-hand-kite"
+ },
+ "richtwert": null
+}

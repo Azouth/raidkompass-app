@@ -1,0 +1,319 @@
+{
+ "id": "revenant-herald-quick-power-dps",
+ "klasse": "Revenant",
+ "spezialisierung": "Herald",
+ "anzeige_name": "Quickness Power Herald",
+ "rolle": "quick_dps",
+ "nur_bosse": [],
+ "empfohlen": false,
+ "chatcode": "[&DQkDNg8qNBYAAAAAAAAAAAAAAAAAAAAAAAAAAAECAAAAAAAAAAAAAAAAAAACWgBZAAA=]",
+ "build": {
+  "spez": [
+   {
+    "id": 3,
+    "wahl": [
+     2,
+     1,
+     3
+    ],
+    "traits": [
+     1761,
+     1774,
+     1719
+    ]
+   },
+   {
+    "id": 15,
+    "wahl": [
+     2,
+     2,
+     2
+    ],
+    "traits": [
+     1767,
+     1765,
+     1800
+    ]
+   },
+   {
+    "id": 52,
+    "wahl": [
+     2,
+     1,
+     1
+    ],
+    "traits": [
+     1806,
+     1738,
+     1746
+    ]
+   }
+  ],
+  "heal": 27220,
+  "utilities": [
+   28379,
+   27014,
+   26644
+  ],
+  "elite": 27760,
+  "legenden": [
+   "Legend1",
+   "Legend2"
+  ],
+  "tiere": [],
+  "waffen": [
+   {
+    "satz": 1,
+    "haupt": "Sword",
+    "neben": "Sword"
+   },
+   {
+    "satz": 2,
+    "haupt": "Staff",
+    "neben": null
+   }
+  ]
+ },
+ "pflicht": {
+  "traits": [],
+  "skills": [],
+  "waffen": []
+ },
+ "alternativen": {},
+ "ausruestung": {
+  "werte": [
+   {
+    "plaetze": [
+     "Helm",
+     "Shoulders",
+     "Coat",
+     "Gloves",
+     "Leggings",
+     "Boots",
+     "WeaponA1",
+     "WeaponA2",
+     "WeaponB1",
+     "WeaponB2"
+    ],
+    "erlaubt": [
+     161
+    ]
+   },
+   {
+    "plaetze": [
+     "Backpack"
+    ],
+    "erlaubt": [
+     1697
+    ]
+   },
+   {
+    "plaetze": [
+     "Amulet",
+     "Accessory1",
+     "Accessory2",
+     "Ring1",
+     "Ring2"
+    ],
+    "erlaubt": [
+     584
+    ]
+   }
+  ],
+  "rune": [
+   74978
+  ],
+  "sigille": [
+   {
+    "satz": 1,
+    "erlaubt": [
+     24615,
+     24554
+    ]
+   },
+   {
+    "satz": 2,
+    "erlaubt": [
+     24615,
+     24554
+    ]
+   }
+  ],
+  "relikt": [
+   100916
+  ],
+  "infusionen": [
+   37131
+  ],
+  "essen": [
+   91734,
+   41569
+  ],
+  "verbrauch": [
+   9443
+  ]
+ },
+ "anzeige": {
+  "item:100916": {
+   "name": "Relikt des Diebes",
+   "icon": "https://render.guildwars2.com/file/3523AC08EB04347CF371E9A91F4B985D12FB4ED3/3122371.png"
+  },
+  "item:24554": {
+   "name": "Überlegenes Sigill der Luft",
+   "icon": "https://render.guildwars2.com/file/C337CC61DF2F5EE44B7D053EFF33059111024444/220676.png"
+  },
+  "item:24615": {
+   "name": "Überlegenes Sigill der Heftigkeit",
+   "icon": "https://render.guildwars2.com/file/D7420E430D002E07382035EF0D0F77370C4EE6B8/220662.png"
+  },
+  "item:37131": {
+   "name": "Mächtige +9 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/139A310703925D3B176BD4EA16B8E511D87A752E/1465589.png"
+  },
+  "item:41569": {
+   "name": "Schüssel mit süßer scharfer Butternusskürbissuppe",
+   "icon": "https://render.guildwars2.com/file/FD0A2497B8C711A73AE9A6020118A895091E68E5/561719.png"
+  },
+  "item:74978": {
+   "name": "Überlegene Rune des Drachenjägers",
+   "icon": "https://render.guildwars2.com/file/E698E699D9A75AC90CA47A3FBA0259216C29041D/1201528.png"
+  },
+  "item:91734": {
+   "name": "Vakuumgegartes Schnitzel mit Pfefferkornkruste",
+   "icon": "https://render.guildwars2.com/file/EBFB0A55087C48E905D4ED9E6BE549DA6D9560F4/2191071.png"
+  },
+  "item:9443": {
+   "name": "Überlegener Wetzstein",
+   "icon": "https://render.guildwars2.com/file/91AC9F70D30C5E3E22635DF4F30CAFA1F6F803A0/219361.png"
+  },
+  "legende:Legend1": {
+   "name": "Legendäre Drachenform",
+   "icon": "https://render.guildwars2.com/file/27B5D1D4127A2EE73866E54F5A43E9102618B90B/1058605.png"
+  },
+  "legende:Legend2": {
+   "name": "Legendäre Assassinenform",
+   "icon": "https://render.guildwars2.com/file/67CDD35F6BC3072E0837715A5E0A90646529BAA2/1030005.png"
+  },
+  "skill:26644": {
+   "name": "Aspekt der Stärke",
+   "icon": "https://render.guildwars2.com/file/26296CDACD6C4E4A785F305D47523029786B79B9/1013013.png"
+  },
+  "skill:27014": {
+   "name": "Aspekt der Elemente",
+   "icon": "https://render.guildwars2.com/file/C1EC3E559DFB120A41FD3750DABD616BBA9172F9/1013012.png"
+  },
+  "skill:27220": {
+   "name": "Aspekt des Lichts",
+   "icon": "https://render.guildwars2.com/file/1F723B516AC5B614943543EECE6938E13349B90E/1012991.png"
+  },
+  "skill:27760": {
+   "name": "Aspekt des Chaos",
+   "icon": "https://render.guildwars2.com/file/E5F7EC66C065EAB56631BA0CD1CF6F4D03B89270/1012986.png"
+  },
+  "skill:28379": {
+   "name": "Aspekt der Dunkelheit",
+   "icon": "https://render.guildwars2.com/file/15A4F87D0E05936FF96B60F8745ADB513C5308E3/1013011.png"
+  },
+  "spez:15": {
+   "name": "Verwüstung",
+   "icon": "https://render.guildwars2.com/file/C95CAFC4DC0D2AF5DB0C66CB0E0B0FA699E45D6C/1029932.png"
+  },
+  "spez:3": {
+   "name": "Beschwörung",
+   "icon": "https://render.guildwars2.com/file/2C4DCE5C0C255F32B51DCF9E4360106823EAF926/1012018.png"
+  },
+  "spez:52": {
+   "name": "Herold",
+   "icon": "https://render.guildwars2.com/file/78496E9E95C46527F8E0B974530A07A017DC9B79/1058520.png"
+  },
+  "trait:1719": {
+   "name": "Aufgewühlte Nebel",
+   "icon": "https://render.guildwars2.com/file/EAEF09AF62A04394DB04BD555D2FEAAEA9E608E5/1012685.png"
+  },
+  "trait:1738": {
+   "name": "Geteilte Ermächtigung",
+   "icon": "https://render.guildwars2.com/file/1F09ADF696D0DC9C900DB8040F98A0BD57D303CB/1058539.png"
+  },
+  "trait:1746": {
+   "name": "Erhöhtes Mitgefühl",
+   "icon": "https://render.guildwars2.com/file/07A728FDFD275D406F255B08A26BBDCB37F6EE1F/2029284.png"
+  },
+  "trait:1761": {
+   "name": "Steigende Flut",
+   "icon": "https://render.guildwars2.com/file/9003FBF9A0ED253A97A5DD1599D74F9305135363/1058538.png"
+  },
+  "trait:1765": {
+   "name": "Schlechter Ruf",
+   "icon": "https://render.guildwars2.com/file/1A720EC19CEDF654EDECB4616512F6CDF6A4BF06/1029959.png"
+  },
+  "trait:1767": {
+   "name": "Ahnungslose Schläge",
+   "icon": "https://render.guildwars2.com/file/5896E49C6509BCADF1484C693ACBE2F82239AF40/1029956.png"
+  },
+  "trait:1774": {
+   "name": "Geistersegen",
+   "icon": "https://render.guildwars2.com/file/62279406A52F47A00CE7BFFB43D405907A67A60F/1012681.png"
+  },
+  "trait:1800": {
+   "name": "Schnelle Ausschaltung",
+   "icon": "https://render.guildwars2.com/file/B0A7D5466C0E20764CB5CA305BD21F35BEE96303/1029961.png"
+  },
+  "trait:1806": {
+   "name": "Zentraler Wert",
+   "icon": "https://render.guildwars2.com/file/62C2F3EAEF34D71657DB12D5ED6475992D6534F3/1058540.png"
+  },
+  "werte:161": {
+   "name": "Berserkerhafter",
+   "attribute": [
+    "Power",
+    "Precision",
+    "CritDamage"
+   ]
+  },
+  "werte:1697": {
+   "name": "Drachen-",
+   "attribute": [
+    "Power",
+    "Precision",
+    "Vitality",
+    "CritDamage"
+   ]
+  },
+  "werte:584": {
+   "name": "Berserkerhafter",
+   "attribute": [
+    "Power",
+    "Precision",
+    "CritDamage"
+   ]
+  }
+ },
+ "texte": {
+  "kurz": "Du machst Power-Schaden mit zwei Schwertern und gibst Quickness, Wut und Macht.",
+  "so_spielst_du": [
+   "Halt in jeder Legende eine Sechs-Energie-Fertigkeit aktiv, das gibt Quickness.",
+   "In der Drachenform kommen fast alle anderen Boons von den Aspekten.",
+   "Wechsle die Legende, sobald es geht.",
+   "Die genaue Reihenfolge steht auf der MetaBattle-Seite."
+  ],
+  "ueben": "Üb am Golem, Quickness dauerhaft zu halten. Schau dabei auf deine Boon-Leiste."
+ },
+ "links": {
+  "rotation": "https://metabattle.com/wiki/Build:Herald_-_Quickness_Support_Power_DPS",
+  "weitere": []
+ },
+ "quelle": {
+  "art": "metabattle",
+  "url": "https://metabattle.com/wiki/Build:Herald_-_Quickness_Support_Power_DPS",
+  "abgerufen": "2026-12-30",
+  "stand_quelle": "Seite bearbeitet am 2026-08-22",
+  "lizenz": "CC BY-SA 4.0"
+ },
+ "balance_stand": "2026-07-15",
+ "pruefung": {
+  "datum": "2026-12-30",
+  "status": "quelle_alt",
+  "faktencheck": "faktencheck-builds-ohne-sc.md#revenant-herald-quick-power-dps"
+ },
+ "richtwert": null
+}

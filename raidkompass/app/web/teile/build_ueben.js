@@ -1,5 +1,5 @@
 /* Unterreiter "Spielen und ueben" der Build-Seite: eigene Spielsaetze aus der Build-Datei, Knopf zur Rotation im
-   Browser (Snow Crows, sonst MetaBattle), Weg zum Test-Golem, Richtwert aus dem Raid (Wingman-Mitte mit Basis)
+   Browser (Beschriftung nach `quelle_info.rotation` aus Python: Video, MetaBattle, aw2), Weg zum Test-Golem, Richtwert aus dem Raid (Wingman-Mitte mit Basis)
    und, falls vorhanden, der eigene beste Golem-Wert (`golem_bestwert` {dps, datum}). Alle Texte per textContent.
    - `BuildUeben.zeichnen(ziel, build)`. */
 
@@ -8,15 +8,6 @@ const BuildUeben = (() => {
   const t = (s, w) => App.t(`builds_ueben.${s}`, w);
   const GOLEM = "test-golem";
   const HEILER = new Set(["quick_heal", "alac_heal"]);
-  const QUELLEN = { "snowcrows.com": "snowcrows", "metabattle.com": "metabattle", "youtube.com": "video" };
-
-  /** Welche Seite der Rotations-Link oeffnet (nur fuer die Beschriftung; Python prueft die Adresse selbst). */
-  function quelle(url) {
-    let host = "";
-    try { host = new URL(url).hostname.replace(/^www\./, ""); } catch { host = ""; }
-    return QUELLEN[host] || "andere";
-  }
-
   /** "2026-12-01" als "01.12.2026"; andere Angaben (z. B. eine Era) bleiben, wie sie sind. */
   const datum = (wert) => Darstellung.tagOder(wert, "–");
 
@@ -24,7 +15,7 @@ const BuildUeben = (() => {
   function spielen(b) {
     const meldung = el("p", "klein bd-meldung", "");
     meldung.setAttribute("role", "status");
-    const rotation = knopf(`${t(`rotation.${quelle(b.links.rotation)}`, { name: b.quelle.ersteller || "" })} ↗`, async () => {
+    const rotation = knopf(`${t(`rotation.${b.quelle_info.rotation}`, { name: b.quelle.ersteller || "" })} ↗`, async () => {
       const r = await App.api("build_link_oeffnen", b.id, "rotation");
       meldung.textContent = r.fehler ? t("link_fehler") : "";
     });

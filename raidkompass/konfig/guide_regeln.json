@@ -58,6 +58,8 @@
  "_endungen": "Wortendungen (regulaerer Ausdruck), mit denen die Guide-Seite einen Begriff noch als ganzes Wort erkennt (Dom.begriffe mit ganzeWoerter): deutsche (e, n, en, s, es) und englische (s, es, d, ed, ing), dazu faellt ein Schluss-e vor ing weg (kite, kiting); Gross/klein ist egal. guide_pruefen sucht Begriffe mit denselben Endungen, das Uebersetzungswerkzeug mit derselben Regel (guides.wortmuster). dom.js hat denselben Wert als Standard fuer die anderen Seiten, ein Test haelt beide gleich.",
  "video_hosts": ["www.youtube.com", "youtube.com", "youtu.be"],
  "_video_hosts": "Nur diese Hosts oeffnet video_oeffnen im Browser; kein Einbetten, keine Vorschaubilder.",
+ "mehr_zum_boss": [{"host": "wiki.guildwars2.com", "name": "Wiki"}, {"host": "hardstuck.gg", "name": "Hardstuck"}, {"host": "snowcrows.com", "name": "Snow Crows"}],
+ "_mehr_zum_boss": "Zeile 'Mehr zum Boss' am Ende der Guide-Seite (SC-15, F11): je Host der erste Eintrag aus quellen (nach Nummer), in dieser Reihenfolge. Snow Crows steht dort nur als Link (nur_link), nie als Beleg. quelle_oeffnen oeffnet nur diese Adressen.",
  "farben": {
   "gruen": {"wort": "Grün", "muster": "punkte"},
   "blau": {"wort": "Blau", "muster": "wellen"},

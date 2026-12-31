@@ -45,7 +45,8 @@
    "titel": "Snow Crows: Bandit Trio",
    "url": "https://snowcrows.com/guides/raids/salvation-pass/bandit-trio",
    "datum": "2023-06-18",
-   "abruf": "2026-12-13"
+   "abruf": "2026-12-13",
+   "nur_link": true
   },
   "Q4": {
    "titel": "Elite Insights: BanditTrio.cs (Karte, Radien)",
@@ -674,7 +675,7 @@
    "sab_cc": {
     "x": -1250,
     "y": -9550,
-    "quelle": "Q3",
+    "quelle": "Q1",
     "beispiel": true
    },
    "am_kaefig": {
@@ -692,7 +693,7 @@
    "zane_sued": {
     "x": -30,
     "y": -11720,
-    "quelle": "Q3",
+    "quelle": "Q1",
     "beispiel": true
    },
    "zwischen_zane_kaefig": {
@@ -704,43 +705,43 @@
    "kite_1": {
     "x": -1650,
     "y": -8450,
-    "quelle": "Q3",
+    "quelle": "Q1",
     "beispiel": true
    },
    "wirbel_west": {
     "x": -1950,
     "y": -9000,
-    "quelle": "Q3",
+    "quelle": "geschaetzt",
     "beispiel": true
    },
    "wirbel_nord": {
     "x": -1950,
     "y": -8500,
-    "quelle": "Q3",
+    "quelle": "geschaetzt",
     "beispiel": true
    },
    "kite_2": {
     "x": -1950,
     "y": -8150,
-    "quelle": "Q3",
+    "quelle": "Q1",
     "beispiel": true
    },
    "kite_3": {
     "x": -1950,
     "y": -7600,
-    "quelle": "Q3",
+    "quelle": "Q1",
     "beispiel": true
    },
    "moerser_1_platz": {
     "x": 2000,
     "y": -10180,
-    "quelle": "Q3",
+    "quelle": "Q1",
     "beispiel": true
    },
    "wirbel_du_0": {
     "x": -1234,
     "y": -8716,
-    "quelle": "Q3",
+    "quelle": "Q1",
     "beispiel": true
    }
   },
@@ -749,7 +750,7 @@
     "ort": "start_turm",
     "richtung": 320,
     "text": "Start: Turm am Tor rechts",
-    "quelle": "Q3"
+    "quelle": "geschaetzt"
    },
    "merkpunkte": [
     {
@@ -1477,7 +1478,7 @@
    "verhalten": {
     "art": "fest",
     "beleg": "Berg erscheint am Tor rechts und bleibt dort stehen, der Tank dreht ihn vom Käfig weg.",
-    "quelle": "Q3"
+    "quelle": "Q1"
    }
   },
   {
@@ -1493,7 +1494,7 @@
    "verhalten": {
     "art": "fest",
     "beleg": "Zane erscheint am Tor unten und bleibt dort stehen, die Gruppe steht unterhalb von ihm.",
-    "quelle": "Q3"
+    "quelle": "Q1"
    }
   },
   {
@@ -1509,7 +1510,7 @@
    "verhalten": {
     "art": "fest",
     "beleg": "Narella erscheint oben links im Lager und bleibt dort stehen.",
-    "quelle": "Q3"
+    "quelle": "Q1"
    }
   },
   {
@@ -1526,7 +1527,7 @@
    "verhalten": {
     "art": "bewegt",
     "beleg": "Der Saboteur läuft vom Rand zum Käfig und legt dort seine Bombe.",
-    "quelle": "Q3"
+    "quelle": "Q1"
    }
   },
   {
@@ -1577,7 +1578,7 @@
    "verhalten": {
     "art": "fest",
     "beleg": "Zane schießt in einen festen Kegel vor sich; die Gruppe steht unterhalb, der Kegel zeigt vom Käfig weg.",
-    "quelle": "Q3"
+    "quelle": "Q1"
    },
    "breite": 81,
    "zeit": {
@@ -1621,7 +1622,7 @@
    "verhalten": {
     "art": "folgt",
     "beleg": "Die Feuerwirbel heften sich an zufällige Spieler und ziehen ihnen hinterher; man kitet sie von der Gruppe weg.",
-    "quelle": "Q3"
+    "quelle": "Q1"
    }
   },
   {
@@ -1647,7 +1648,7 @@
    "verhalten": {
     "art": "fest",
     "beleg": "Narella speit ihr Feuer in einen Kegel vor sich.",
-    "quelle": "Q3"
+    "quelle": "Q1"
    }
   },
   {
@@ -1694,7 +1695,7 @@
    {
     "thema": "Aufteilung",
     "heute": "Ein Teil kümmert sich oben um Scharfschützen, Bienenkörbe und Ölfässer. Der Rest steht unten am Tor rechts.",
-    "quelle": "Q3",
+    "quelle": "Q1",
     "sicherheit": "sicher"
    },
    {
@@ -1790,7 +1791,6 @@
    "thema": "Ort der Bienenkörbe und Ölfässer",
    "text": "Ölfässer werfen die Werfer im Median 480 Einheiten nördlich von Narella (31 Würfe). Wo Bienenkörbe und Fässer liegen, ist nicht gemessen.",
    "quellen": [
-    "Q3",
     "L3"
    ],
    "bezug": [
@@ -1801,19 +1801,17 @@
  "geklaert": [
   {
    "id": "narella-tor",
-   "text": "Narella stand im Top-Log im Nordwesten des Lagers. Snow Crows (Nordwesten) und Hardstuck (Westtor) meinen dasselbe Tor.",
+   "text": "Narella stand im Top-Log im Nordwesten des Lagers. Hardstuck nennt das Westtor, das ist dasselbe Tor.",
    "quellen": [
     "L2",
-    "Q3",
     "Q1"
    ]
   },
   {
    "id": "zeitplan-saboteur",
-   "text": "Das Wiki nennt je Ereignis Warnung und Beginn: erster Saboteur 6:25 und 6:03, erster Mörser 5:23 und 5:05. Snow Crows nennt die Warnung, Hardstuck den Beginn.",
+   "text": "Das Wiki nennt je Ereignis Warnung und Beginn: erster Saboteur 6:25 und 6:03, erster Mörser 5:23 und 5:05. Hardstuck nennt den Beginn.",
    "quellen": [
     "Q5",
-    "Q3",
     "Q1"
    ]
   },
@@ -1935,7 +1933,7 @@
       "art": "du",
       "text": "Du",
       "beispiel": true,
-      "quelle": "Q3",
+      "quelle": "Q1",
       "zeige_weg": true,
       "weg": [
        {
@@ -2698,7 +2696,7 @@
       "art": "du",
       "text": "Du",
       "beispiel": true,
-      "quelle": "Q3",
+      "quelle": "Q1",
       "weg": [
        {
         "t": 0,
@@ -3080,7 +3078,7 @@
       "art": "du",
       "text": "Du",
       "beispiel": true,
-      "quelle": "Q3",
+      "quelle": "Q1",
       "zeige_weg": true,
       "weg": [
        {
@@ -3118,7 +3116,7 @@
       "text": "Feuerwirbel",
       "legende": "Feuerwirbel",
       "beispiel": true,
-      "quelle": "Q3",
+      "quelle": "Q1",
       "weg": [
        {
         "t": 0,
@@ -3150,7 +3148,7 @@
       "legende": "Feuerwirbel",
       "symbol": "wirbel",
       "beispiel": true,
-      "quelle": "Q3",
+      "quelle": "Q1",
       "weg": [
        {
         "t": 0,

@@ -251,6 +251,9 @@
 .gd-video-pfeil { color: var(--akzent-hell); font-size: 18px; }
 .gd-meldung { margin: 8px 0 0; font-size: 14px; color: var(--text-gedaempft); }
 .gd-meldung:empty { display: none; }
+/* Linkzeile am Seitenende: leise wie eine Fusszeile, die Links bleiben im Satzfluss. */
+.gd-mehr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 4px 0 0; color: var(--text-gedaempft); }
+.gd-mehr .gd-meldung { margin: 0; }
 
 /* ---------- Uebung ohne Bosskampf (Test-Golem) ---------- */
 .gd-wegmarken { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }

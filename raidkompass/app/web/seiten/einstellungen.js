@@ -82,8 +82,12 @@
 
   function lizenzKarte(l) {
     if (l.fehler) return karte(App.t("einstellungen.lizenzen_titel"), el("p", "klein", Darstellung.fehlerText(l.fehler)));
-    const kopf = mit("tr", "", ...["lizenz_name", "lizenz_zweck", "lizenz_lizenz"].map((k) => el("th", "", App.t(`einstellungen.${k}`))));
-    const zeilen = l.programme.map((p) => mit("tr", "", el("td", "", p.name), el("td", "", p.zweck), el("td", "", p.lizenz)));
+    /** Tabelle Name, Wofuer, Lizenz; `erste` ist die Ueberschrift der ersten Spalte. */
+    const tabelle = (erste, liste) => {
+      const kopf = mit("tr", "", ...[erste, "lizenz_zweck", "lizenz_lizenz"].map((k) => el("th", "", App.t(`einstellungen.${k}`))));
+      const zeilen = liste.map((p) => mit("tr", "", el("td", "", p.name), el("td", "", p.zweck), el("td", "", p.lizenz)));
+      return mit("div", "quer", mit("table", "tabelle dicht", mit("thead", "", kopf), mit("tbody", "", ...zeilen)));
+    };
     const text = el("pre", "einst-lizenztext", l.ei_text || App.t("einstellungen.ei_text_fehlt"));
     text.hidden = true;
     const zeigen = knopf(App.t("einstellungen.ei_text_knopf"), () => { text.hidden = !text.hidden; });
@@ -91,8 +95,9 @@
     zeigen.addEventListener("click", () => zeigen.setAttribute("aria-expanded", String(!text.hidden)));
     // Zugeklappt, weil die Liste kaum jemand braucht und sie sonst der laengste Block der Seite waere.
     return Mitglied.karteOderZu(App.t("einstellungen.lizenzen_titel"), true, el("p", "klein", App.t("einstellungen.lizenzen_text")),
-      mit("div", "quer", mit("table", "tabelle dicht", mit("thead", "", kopf), mit("tbody", "", ...zeilen))),
-      mit("div", "knoepfe", zeigen), text);
+      tabelle("lizenz_name", l.programme), mit("div", "knoepfe", zeigen), text,
+      el("h3", "einst-inhalte-titel", App.t("einstellungen.inhalte_titel")), el("p", "klein", App.t("einstellungen.inhalte_text")),
+      tabelle("inhalt_name", l.inhalte));
   }
 
   function loeschenKarte() {

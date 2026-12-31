@@ -42,7 +42,8 @@
   "Q3": {
    "titel": "Snow Crows: Cairn the Indomitable",
    "url": "https://snowcrows.com/guides/raids/bastion-penitent/cairn-the-indomitable",
-   "abruf": "2026-12-13"
+   "abruf": "2026-12-13",
+   "nur_link": true
   },
   "Q4": {
    "titel": "Elite Insights: Cairn.cs (Radien, Wellen, Agony)",
@@ -1461,7 +1462,7 @@
    {
     "thema": "Greens",
     "heute": "Im Normalmodus überspringen Gruppen sie oft: Stability verhindert das Hochschleudern, die Stacks nehmen sie in Kauf.",
-    "quelle": "Q3",
+    "quelle": "Q1",
     "sicherheit": "wahrscheinlich"
    },
    {
@@ -1491,7 +1492,7 @@
    "ausloeser": "Ein Green erscheint und die Stability liegt auf der Gruppe.",
    "abbruch": "Die Stability fehlt kurz vor dem Zünden.",
    "rueckfall": "Geht sofort in den Green, wie sonst auch.",
-   "quelle": "Q3",
+   "quelle": "Q1",
    "modus": "normal"
   }
  ],
@@ -1540,10 +1541,8 @@
   {
    "id": "g_a570_agony-abstand",
    "thema": "Wen der Agony-Kreis wie stark trifft",
-   "text": "Snow Crows nennt den Nächsten, Mittleren und Entferntesten, aber keinen Bezugspunkt. Hier steht der Abstand zum Träger. Das ist nicht belegt.",
-   "quellen": [
-    "Q3"
-   ],
+   "text": "Elite Insights vermutet: Der Träger trifft zuerst den Nächsten in seinem Kreis mit 25 %. Dann folgen in einer Kette 50 und 75 %. Hier steht der Abstand zum Träger, das ist nicht belegt.",
+   "quellen": ["Q4"],
    "bezug": [
     "mechanik:Agony 25",
     "mechanik:Agony 50",
@@ -1556,8 +1555,7 @@
    "id": "g_stapelplatz",
    "text": "Keine feste Himmelsrichtung: Die Gruppe wählt eine Linie, der Lead setzt Marker, die Agony-Träger nehmen die anderen Linien. Laut Raid-Lead (2026-12-14) nutzen Gruppen dafür Marker-Packs für Blish HUD. Oben rechts in der Skizze ist ein Beispiel aus euren Logs.",
    "quellen": [
-    "L1",
-    "Q3"
+    "L1"
    ]
   },
   {
@@ -1574,7 +1572,6 @@
    "text": "Agony-Träger stehen im Median 300 von der Mitte und 340 von der Gruppe, etwa eine Vierteldrehung um Cairn versetzt (70 Fälle in 10 eigenen Logs).",
    "quellen": [
     "L3",
-    "Q3",
     "Q2"
    ]
   }

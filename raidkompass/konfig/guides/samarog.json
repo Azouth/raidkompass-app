@@ -43,7 +43,8 @@
    "titel": "Snow Crows: Samarog",
    "url": "https://snowcrows.com/guides/raids/bastion-penitent/samarog",
    "datum": "2023-06-14",
-   "abruf": "2026-12-13"
+   "abruf": "2026-12-13",
+   "nur_link": true
   },
   "Q4": {
    "titel": "Elite Insights: Samarog.cs (Speere, grüne Kreise)",
@@ -812,31 +813,31 @@
    "welle_vorn": {
     "x": -3740,
     "y": 2935,
-    "quelle": "Q3",
+    "quelle": "Q1",
     "beispiel": true
    },
    "schwung_hinten": {
     "x": -3687,
     "y": 3202,
-    "quelle": "Q3",
+    "quelle": "Q1",
     "beispiel": true
    },
    "schlag_vorn": {
     "x": -4054,
     "y": 2768,
-    "quelle": "Q3",
+    "quelle": "Q1",
     "beispiel": true
    },
    "sturm_weg": {
     "x": -3850,
     "y": 2930,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "sturm_seite": {
     "x": -3870,
     "y": 3250,
-    "quelle": "Q3",
+    "quelle": "Q2",
     "beispiel": true
    },
    "schwung_gestossen": {
@@ -1166,7 +1167,7 @@
    "welle_gestossen": {
     "x": -4014,
     "y": 2813,
-    "quelle": "Q3",
+    "quelle": "Q1",
     "beispiel": true
    }
   },
@@ -2681,8 +2682,8 @@
    "tun": "Halt Abstand zu Speeren am Boden.",
    "verhalten": {
     "art": "fest",
-    "beleg": "Der eingeschlagene Speer bleibt als orange Kreis am Boden und pulst dort regelmäßig.",
-    "quelle": "Q3"
+    "beleg": "Hardstuck: Der eingeschlagene Speer bleibt am Boden und schadet jedem, der hineingeht.",
+    "quelle": "Q1"
    }
   },
   {
@@ -2746,8 +2747,8 @@
    "tun": "Weich beiden Schwüngen aus oder hol dir Stability.",
    "verhalten": {
     "art": "fest",
-    "beleg": "Der Schwung trifft als Fächer vor Samarog, er schwingt zweimal an derselben Stelle.",
-    "quelle": "Q3"
+    "beleg": "Hardstuck: Der Schwung trifft in Bögen vor Samarog, zweimal hintereinander.",
+    "quelle": "Q1"
    },
    "r": 600,
    "breite": 180,
@@ -2767,8 +2768,8 @@
    "tun": "Geh seitlich aus dem Bereich vor ihm.",
    "verhalten": {
     "art": "fest",
-    "beleg": "Der Schlag trifft die Fläche direkt vor Samarog und bleibt dort.",
-    "quelle": "Q3"
+    "beleg": "Hardstuck: Der Schlag trifft vor Samarog; hinter ihm bist du sicher.",
+    "quelle": "Q1"
    },
    "r": 900,
    "breite": 30,
@@ -2807,8 +2808,8 @@
    },
    {
     "thema": "Aufstellung",
-    "heute": "Der Tank steht oberhalb oder unterhalb, die Gruppe hinter Samarog.",
-    "quelle": "Q3",
+    "heute": "Der Tank hält Samarog in der Mitte, die Gruppe steht hinter ihm.",
+    "quelle": "Q1",
     "sicherheit": "sicher"
    },
    {
@@ -2879,9 +2880,8 @@
   {
    "id": "g_a572_schlag-speere",
    "thema": "Wie Samarog nach vorn schlägt",
-   "text": "Snow Crows und Hardstuck nennen einen Speer. Das Wiki beschreibt beide Speere. Der Text sagt nur: schlägt nach vorn.",
+   "text": "Hardstuck nennt einen Speer, das Wiki beide Speere. Der Text sagt nur: schlägt nach vorn.",
    "quellen": [
-    "Q3",
     "Q1",
     "Q5"
    ],
@@ -4661,7 +4661,7 @@
       "art": "du",
       "text": "Du",
       "beispiel": true,
-      "quelle": "Q3",
+      "quelle": "Q1",
       "zeige_weg": true,
       "weg": [
        {
@@ -5072,7 +5072,7 @@
       "art": "du",
       "text": "Du",
       "beispiel": true,
-      "quelle": "Q3",
+      "quelle": "Q1",
       "zeige_weg": true,
       "weg": [
        {
@@ -5093,7 +5093,7 @@
       "art": "du",
       "text": "Du",
       "beispiel": true,
-      "quelle": "Q3",
+      "quelle": "Q1",
       "zeige_weg": true,
       "weg": [
        {
@@ -5272,7 +5272,7 @@
       "art": "du",
       "text": "Du",
       "beispiel": true,
-      "quelle": "Q3",
+      "quelle": "Q2",
       "zeige_weg": true,
       "weg": [
        {
@@ -5305,7 +5305,7 @@
       "art": "du",
       "text": "Du",
       "beispiel": true,
-      "quelle": "Q3",
+      "quelle": "Q2",
       "zeige_weg": true,
       "weg": [
        {

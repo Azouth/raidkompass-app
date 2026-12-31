@@ -1,5 +1,5 @@
 {
-  "hinweis": "Mitgelieferte Programme fuer die Seite Einstellungen > Lizenzen. Lizenzen aus den Paketangaben (importlib.metadata). Healing Stats und Boon Table liefert die App nicht mit.",
+  "hinweis": "Mitgelieferte Programme und fremde Inhalte (inhalte: Build-Daten, Videos, Links) fuer die Seite Einstellungen > Lizenzen. Lizenzen aus den Paketangaben (importlib.metadata). Healing Stats und Boon Table liefert die App nicht mit.",
   "programme": [
     {"name": "Elite Insights", "zweck": "wertet die arcdps-Logs auf deinem PC aus", "lizenz": "MIT"},
     {"name": ".NET-Laufzeit", "zweck": "braucht Elite Insights zum Laufen", "lizenz": "MIT"},
@@ -20,8 +20,14 @@
     {"name": "clr-loader, cffi", "zweck": "Teile von pythonnet", "lizenz": "MIT"},
     {"name": "pycparser", "zweck": "Teil von cffi", "lizenz": "BSD-3-Clause"},
     {"name": "PyInstaller", "zweck": "baut die App zu einer Exe", "lizenz": "GPL-2.0 mit Ausnahme für gebaute Programme"},
-    {"name": "MetaBattle (Build-Daten)", "zweck": "Vorlagen und Beschreibungen der Raid-Builds unter konfig/builds/metabattle", "lizenz": "CC BY-SA 4.0"},
     {"name": "arcdps Healing Stats", "zweck": "nicht mitgeliefert: auf Wunsch von der offiziellen Seite (GitHub) geladen", "lizenz": "MIT"},
     {"name": "arcdps Boon Table", "zweck": "nicht mitgeliefert: auf Wunsch von der offiziellen Seite (GitHub) geladen", "lizenz": "MIT"}
+  ],
+  "inhalte": [
+    {"name": "MetaBattle", "zweck": "Build-Daten der Raid-Builds unter konfig/builds/metabattle, von uns gekürzt, übersetzt und ergänzt", "lizenz": "CC BY-SA 4.0"},
+    {"name": "Accessibility Wars (aw2.help)", "zweck": "Build-Daten unter konfig/builds/aw2, von uns gekürzt, übersetzt und ergänzt; nicht für kommerzielle Zwecke", "lizenz": "CC BY-NC-SA 4.0"},
+    {"name": "MrMystic", "zweck": "Danke: Builds aus seinen Videos, Texte von uns", "lizenz": "Namensnennung mit Link"},
+    {"name": "Nick The Infamous", "zweck": "Danke: Builds aus seinen Videos, Texte von uns", "lizenz": "Namensnennung mit Link"},
+    {"name": "Snow Crows", "zweck": "nur Links auf ihre Build- und Guide-Seiten", "lizenz": "nur Link"}
   ]
 }

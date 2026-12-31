@@ -201,13 +201,14 @@ class SystemApi:
 
     @fehler_abfangen
     def lizenzen(self) -> dict:
-        """Mitgelieferte Programme mit Lizenz; der Text der EI-Lizenz kommt aus dem EI-Ordner."""
+        """Mitgelieferte Programme und fremde Inhalte (Build-Daten, Videos, Links) mit Lizenz; der
+        Text der EI-Lizenz kommt aus dem EI-Ordner."""
         lizenzen = sprache.ueberlagern("lizenzen", "lizenzen", konfig_datei("lizenzen.json"))
         liste = lizenzen["programme"]
         exe = ei_exe()
         datei = exe.parent / "LICENSE-EI.txt" if exe else None
         text = datei.read_text(encoding="utf8") if datei and datei.is_file() else None
-        return {"programme": liste, "ei_text": text}
+        return {"programme": liste, "inhalte": lizenzen["inhalte"], "ei_text": text}
 
     @fehler_abfangen
     def app_beenden(self) -> dict:

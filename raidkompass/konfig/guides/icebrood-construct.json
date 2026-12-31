@@ -32,7 +32,8 @@
    "titel": "Snow Crows: Shiverpeaks Pass",
    "url": "https://snowcrows.com/guides/strikes/icebrood-saga/shiverpeak-pass",
    "datum": "2025-12-30",
-   "abruf": "2026-12-22"
+   "abruf": "2026-12-22",
+   "nur_link": true
   },
   "Q2": {
    "titel": "Hardstuck: Shiverpeaks Pass",
@@ -1276,8 +1277,8 @@
    "legende": "Welle",
    "verhalten": {
     "art": "waechst",
-    "beleg": "Snow Crows: Die Welle läuft vom Einschlag nach außen, bis 1200 weit.",
-    "quelle": "Q1"
+    "beleg": "Elite Insights: Die Welle läuft vom Einschlag nach außen, bis 1200 weit.",
+    "quelle": "Q4"
    },
    "zeit": {
     "erstes": 1894,
@@ -1637,7 +1638,6 @@
    "thema": "Größe des roten Kreises",
    "text": "Keine Quelle nennt den Radius. In Logs trafen Kristalle Spieler bis rund 190 vom Ziel. Darum gibt es dazu keine Szene.",
    "quellen": [
-    "Q1",
     "L2"
    ],
    "bezug": [
@@ -1813,7 +1813,7 @@
         "legende": "Springen",
         "beleg": {
          "quelle": "Q2",
-         "satz": "Hardstuck und Snow Crows: Über die Welle kannst du springen."
+         "satz": "Hardstuck: Über die Welle kannst du springen."
         }
        },
        {
@@ -1823,7 +1823,7 @@
         "legende": "Springen",
         "beleg": {
          "quelle": "Q2",
-         "satz": "Hardstuck und Snow Crows: Über die Welle kannst du springen."
+         "satz": "Hardstuck: Über die Welle kannst du springen."
         }
        }
       ],
@@ -2083,7 +2083,7 @@
         "legende": "Springen",
         "beleg": {
          "quelle": "Q2",
-         "satz": "Hardstuck und Snow Crows: Über die Welle kannst du springen."
+         "satz": "Hardstuck: Über die Welle kannst du springen."
         }
        }
       ],
@@ -3032,8 +3032,8 @@
        "stabil"
       ],
       "beleg": {
-       "quelle": "Q1",
-       "satz": "Snow Crows: Stability verhindert das Umwerfen."
+       "quelle": "Q5",
+       "satz": "Das Wiki: Stability oder ein Stunbreak heben das Umwerfen auf."
       }
      },
      {
@@ -3271,8 +3271,8 @@
        "stabil"
       ],
       "beleg": {
-       "quelle": "Q1",
-       "satz": "Snow Crows: Stability verhindert das Umwerfen, Aegis auch den Schaden."
+       "quelle": "L2",
+       "satz": "Log T4: Nur Spieler ohne Stability flogen weg."
       }
      },
      {
@@ -3287,8 +3287,8 @@
       "von": 4300,
       "beispiel": true,
       "beleg": {
-       "quelle": "Q1",
-       "satz": "Snow Crows: Stability verhindert das Umwerfen, Aegis auch den Schaden."
+       "quelle": "L2",
+       "satz": "Log T4: Nur Spieler ohne Stability flogen weg."
       }
      },
      {
@@ -3856,8 +3856,8 @@
        "halten"
       ],
       "beleg": {
-       "quelle": "Q1",
-       "satz": "Snow Crows: Stability gegen das Umwerfen, Protection gegen den Schaden."
+       "quelle": "Q5",
+       "satz": "Das Wiki: Stability gegen das Hochschleudern, Protection gegen den Schaden."
       }
      },
      {
@@ -3872,8 +3872,8 @@
       "von": 10200,
       "beispiel": true,
       "beleg": {
-       "quelle": "Q1",
-       "satz": "Snow Crows: Stability gegen das Umwerfen, Protection gegen den Schaden."
+       "quelle": "Q5",
+       "satz": "Das Wiki: Stability gegen das Hochschleudern, Protection gegen den Schaden."
       }
      }
     ],

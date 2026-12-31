@@ -37,7 +37,8 @@
    "titel": "Snow Crows: Twisted Castle",
    "url": "https://snowcrows.com/guides/raids/stronghold-of-the-faithful/twisted-castle",
    "datum": "2023-09-05",
-   "abruf": "2026-12-13"
+   "abruf": "2026-12-13",
+   "nur_link": true
   },
   "Q3": {
    "titel": "GuildJen: Stronghold of the Faithful (Wing 3) Raid Guide",
@@ -1131,13 +1132,13 @@
    "statue_beruehrt": {
     "x": -3770,
     "y": -888,
-    "quelle": "Q2",
+    "quelle": "Q4",
     "beispiel": true
    },
    "statue_du_f": {
     "x": -3650,
     "y": -900,
-    "quelle": "Q2",
+    "quelle": "Q4",
     "beispiel": true
    }
   },
@@ -1250,7 +1251,7 @@
    "verhalten": {
     "art": "fest",
     "beleg": "Die Spukstatue bleibt stehen, solange ein Spieler sie ansieht; sonst rennt sie auf Spieler zu. Die Karte zeigt sie angesehen, ihre Orte sind geschätzt.",
-    "quelle": "Q2"
+    "quelle": "Q4"
    }
   },
   {
@@ -1823,8 +1824,8 @@
       "bis": 4000,
       "legende": "Hände eintauchen",
       "beleg": {
-       "quelle": "Q2",
-       "satz": "Snow Crows: Hände eintauchen nimmt 10 Stacks, danach Leave anklicken; in 16 Logs genau minus 10 (L2)."
+       "quelle": "Q4",
+       "satz": "Hardstuck: Hände eintauchen nimmt 10 Stacks; in 16 Logs genau minus 10 (L2)."
       }
      },
      {

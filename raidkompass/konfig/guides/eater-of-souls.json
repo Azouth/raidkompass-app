@@ -32,7 +32,8 @@
    "titel": "Snow Crows: Statues of Grenth",
    "url": "https://snowcrows.com/guides/raids/hall-of-chains/statues-of-grenth",
    "datum": "2023-08-24",
-   "abruf": "2026-12-13"
+   "abruf": "2026-12-13",
+   "nur_link": true
   },
   "Q2": {
    "titel": "Hardstuck: Statues of Grenth",
@@ -137,7 +138,7 @@
   },
   {
    "wort": "Kotze",
-   "erklaerung": "Ein Fächer vor dem Eater bis fast zum Rand, auf einen Spieler außer dem Tank. Danach bleibt eine grüne Pfütze. Stellt den Eater zwischen Domino und Gruppe."
+   "erklaerung": "Ein Fächer vor dem Eater bis fast zum Rand. Danach bleibt eine grüne Pfütze. Stellt den Eater zwischen Domino und Gruppe."
   },
   {
    "wort": "Welle",
@@ -998,7 +999,7 @@
        "verhalten": {
         "art": "bewegt",
         "beleg": "Beim Wurf fliegt die Lichtkugel auf den leuchtenden Domino.",
-        "quelle": "Q1"
+        "quelle": "Q6"
        }
       },
       {
@@ -1074,7 +1075,7 @@
      ]
     },
     "heiler": {
-     "satz": "Geh mit zur Spinne und heil dort. Bleib aus dem Netz und nie vor dem Eater. Seine Kotze trifft einen zufälligen Spieler außer dem Tank.",
+     "satz": "Geh mit zur Spinne und heil dort. Bleib aus dem Netz und nie vor dem Eater.",
      "kurz": "Geh mit zur Spinne, heil dort, meide Netz und Kotze.",
      "objekte": [
       {
@@ -1305,7 +1306,7 @@
        "verhalten": {
         "art": "bewegt",
         "beleg": "Beim Wurf fliegt die Lichtkugel auf den leuchtenden Domino.",
-        "quelle": "Q1"
+        "quelle": "Q6"
        }
       },
       {
@@ -1510,7 +1511,7 @@
       "verhalten": {
        "art": "bewegt",
        "beleg": "Beim Wurf fliegt die Lichtkugel auf den leuchtenden Domino.",
-       "quelle": "Q1"
+       "quelle": "Q6"
       }
      },
      {
@@ -1666,12 +1667,12 @@
    "farbe": "gelb",
    "quelle": "Q4",
    "art": "ausweichen",
-   "info": "Der Eater speit einen weiten Fächer auf einen Spieler außer dem Tank.",
+   "info": "Der Eater speit einen weiten Fächer vor sich.",
    "tun": "Geh seitlich aus der Kotze.",
    "verhalten": {
     "art": "fest",
-    "beleg": "Der Fächer liegt vor dem Eater auf dem gewählten Spieler und hinterlässt eine grüne Pfütze.",
-    "quelle": "Q1"
+    "beleg": "Elite Insights zeichnet die Kotze als Fächer vor dem Eater; danach liegt sie als Pfütze am Boden.",
+    "quelle": "Q4"
    },
    "breite": 60,
    "zeit": {
@@ -1697,8 +1698,8 @@
    "tun": "Töte sie, heb eine Lichtkugel auf.",
    "verhalten": {
     "art": "fest",
-    "beleg": "Die Skizze zeigt die Spinne an einem Beispielort, an dem sie nach dem Erscheinen steht.",
-    "quelle": "Q1"
+    "beleg": "Hardstuck: Die Spinne erscheint am Rand der Plattform; die Skizze zeigt einen Beispielort.",
+    "quelle": "Q2"
    }
   },
   {
@@ -1718,7 +1719,7 @@
    "verhalten": {
     "art": "fest",
     "beleg": "Nach dem Tod der Spinne liegen die Lichtkugeln am Boden, bis jemand sie aufhebt.",
-    "quelle": "Q1"
+    "quelle": "Q6"
    }
   },
   {
@@ -1913,45 +1914,6 @@
  ],
  "unklar": [
   {
-   "id": "orb-zahl",
-   "thema": "18 oder 20 Seelenkugeln",
-   "text": "Snow Crows nennt 18 Seelenkugeln, Hardstuck, GuildJen und das Wiki 20. Die Seite folgt 20, das passt zu vier Sammlern mit je fünf.",
-   "quellen": [
-    "Q1",
-    "Q2",
-    "Q6"
-   ],
-   "bezug": [
-    "mechanik:fackeln"
-   ]
-  },
-  {
-   "id": "g_a576_spinne-takt",
-   "thema": "Wann die nächste Spinne kommt",
-   "text": "Das Wiki nennt 10 Sekunden nach dem Tod, Snow Crows 15. Hardstuck nennt keine Zahl.",
-   "quellen": [
-    "Q6",
-    "Q1"
-   ],
-   "bezug": [
-    "mechanik:spinne"
-   ]
-  },
-  {
-   "id": "green-takt",
-   "thema": "Wie oft Greens kommen",
-   "text": "Snow Crows nennt etwa 35 Sekunden, GuildJen und das Wiki etwa 50. Euer Kill passt zu 50: Kreise bei 0:44, 1:34, 2:24 und 3:11.",
-   "quellen": [
-    "Q1",
-    "Q3",
-    "Q6",
-    "L2"
-   ],
-   "bezug": [
-    "mechanik:green"
-   ]
-  },
-  {
    "id": "domino-lage",
    "thema": "Lage der Dominos",
    "text": "Die vier Steine sind aus dem Kartenbild abgemessen, nicht im Spiel geprüft. Welcher leuchtet, ist nicht belegt.",
@@ -2001,7 +1963,6 @@
    "thema": "Wie viele in einen Green gehen",
    "text": "Plan 0-5 schickt fünf in den zweiten Kreis, Plan 2-2 je zwei in jeden. Euer Kill lief anders: drei Kreise mit einem Spieler, der vierte mit zwei.",
    "quellen": [
-    "Q1",
     "Q3",
     "Q10",
     "L2"
@@ -2016,7 +1977,6 @@
    "thema": "Wo die Netzkreise liegen",
    "text": "Die Netzkreise treffen den fernsten Spieler. Ihre Lage in der Skizze ist nur ein Beispiel.",
    "quellen": [
-    "Q1",
     "Q4"
    ],
    "bezug": [
@@ -2028,7 +1988,6 @@
    "thema": "Wo die Kotze-Pfütze liegt",
    "text": "Ort und Größe der Pfütze sind nicht belegt. Die Skizze zeigt ein Beispiel.",
    "quellen": [
-    "Q1",
     "Q4"
    ],
    "bezug": [
@@ -2114,7 +2073,7 @@
        "richtig"
       ],
       "beispiel": true,
-      "quelle": "Q1",
+      "quelle": "Q2",
       "weg": [
        {
         "t": 0,
@@ -2150,7 +2109,7 @@
        "falsch"
       ],
       "beispiel": true,
-      "quelle": "Q1",
+      "quelle": "Q2",
       "weg": [
        {
         "t": 0,
@@ -2659,7 +2618,7 @@
        "falsch"
       ],
       "beispiel": true,
-      "quelle": "Q1",
+      "quelle": "Q2",
       "weg": [
        {
         "t": 0,

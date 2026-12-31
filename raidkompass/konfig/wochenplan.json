@@ -57,7 +57,7 @@
     "woche_mit_tagen_max": 1305,
     "truhe_aufgaben": 6,
     "ruhm_obergrenze": 1300,
-    "_ruhm_obergrenze": "Ab diesem Guthaben an Astralem Ruhm lassen sich keine Belohnungen mehr abholen (Snow Crows, Faktencheck: vorher ausgeben).",
+    "_ruhm_obergrenze": "Ab diesem Guthaben an Astralem Ruhm lassen sich keine erledigten Ziele mehr abholen (Wiki: Astral Acclaim, hoechstens 1300 gespeichert; vorher ausgeben).",
     "angebote": [20, 21],
     "_angebote": "Angebote aus /v2/wizardsvault/listings, die der Wochenplan zeigt: 20 Aufgestiegene Ruestungstruhe, 21 Aufgestiegene Waffentruhe (Stand 2026-12-14). Neue Saison: IDs pruefen."
   },

@@ -1,0 +1,303 @@
+{
+ "id": "elementalist-weaver-condi-dps",
+ "klasse": "Elementalist",
+ "spezialisierung": "Weaver",
+ "anzeige_name": "Condi Weaver",
+ "rolle": "condi_dps",
+ "nur_bosse": [],
+ "empfohlen": false,
+ "chatcode": "[&DQYfJRomOBV0AAAANRcAAMsAAAByAAAAEhcAAAAAAAAAAAAAAAAAAAAAAAACNgBnAAA=]",
+ "build": {
+  "spez": [
+   {
+    "id": 31,
+    "wahl": [
+     1,
+     1,
+     2
+    ],
+    "traits": [
+     296,
+     325,
+     294
+    ]
+   },
+   {
+    "id": 26,
+    "wahl": [
+     2,
+     1,
+     2
+    ],
+    "traits": [
+     1507,
+     275,
+     287
+    ]
+   },
+   {
+    "id": 56,
+    "wahl": [
+     1,
+     1,
+     1
+    ],
+    "traits": [
+     2177,
+     2180,
+     2131
+    ]
+   }
+  ],
+  "heal": 5503,
+  "utilities": [
+   40183,
+   5542,
+   5502
+  ],
+  "elite": 43638,
+  "legenden": [],
+  "tiere": [],
+  "waffen": [
+   {
+    "satz": 1,
+    "haupt": "Pistol",
+    "neben": "Warhorn"
+   }
+  ]
+ },
+ "pflicht": {
+  "traits": [],
+  "skills": [],
+  "waffen": []
+ },
+ "alternativen": {},
+ "ausruestung": {
+  "werte": [
+   {
+    "plaetze": [
+     "Helm",
+     "Shoulders",
+     "Coat",
+     "Gloves",
+     "Leggings",
+     "Boots",
+     "WeaponA1",
+     "WeaponA2",
+     "WeaponB1",
+     "WeaponB2"
+    ],
+    "erlaubt": [
+     1153
+    ]
+   },
+   {
+    "plaetze": [
+     "Backpack"
+    ],
+    "erlaubt": [
+     1064
+    ]
+   },
+   {
+    "plaetze": [
+     "Amulet",
+     "Accessory1",
+     "Accessory2",
+     "Ring1",
+     "Ring2"
+    ],
+    "erlaubt": [
+     1130
+    ]
+   }
+  ],
+  "rune": [
+   67339
+  ],
+  "sigille": [
+   {
+    "satz": 1,
+    "erlaubt": [
+     44944,
+     44950
+    ]
+   }
+  ],
+  "relikt": [
+   109942
+  ],
+  "infusionen": [
+   37130
+  ],
+  "essen": [
+   12464,
+   43361
+  ],
+  "verbrauch": [
+   77567,
+   43449
+  ]
+ },
+ "anzeige": {
+  "item:109942": {
+   "name": "Relikt des Letzten Tyrannen",
+   "icon": "https://render.guildwars2.com/file/DC0E5B235AA36102E0A9A9D32AAB24169B2CAE59/3806032.png"
+  },
+  "item:12464": {
+   "name": "Seltene Gemüsepizza",
+   "icon": "https://render.guildwars2.com/file/E9D55361679172330E9F08706820A180DD1D145A/433653.png"
+  },
+  "item:37130": {
+   "name": "Unheilvolle +9 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/22931193A9D4044C0407BC039902AA0FE0EB0F0A/1465588.png"
+  },
+  "item:43361": {
+   "name": "Koikuchen",
+   "icon": "https://render.guildwars2.com/file/F8C4AB76DD1168DE7E395AA644D978A294547D20/598588.png"
+  },
+  "item:43449": {
+   "name": "Wirkungsvoller Meister-Abstimmkristall",
+   "icon": "https://render.guildwars2.com/file/071410D26DC8480BA014C84A05EC7BE4DA0FDA5A/219373.png"
+  },
+  "item:44944": {
+   "name": "Überlegenes Sigill der Explosion",
+   "icon": "https://render.guildwars2.com/file/7ABFCEDF80329157F734FD56B293765D9B940FAD/619703.png"
+  },
+  "item:44950": {
+   "name": "Überlegenes Sigill der Bosheit",
+   "icon": "https://render.guildwars2.com/file/797D052CB4EA63A61A3225962128D197ACB3ED17/619709.png"
+  },
+  "item:67339": {
+   "name": "Überlegene Rune des Fallenstellers",
+   "icon": "https://render.guildwars2.com/file/4A322301EDD61898193B9B94A0A6A1F1DC06BF24/866844.png"
+  },
+  "item:77567": {
+   "name": "Abstimmungs-Eiszapfen",
+   "icon": "https://render.guildwars2.com/file/05A70B2FEFB3B4F31365309F464C3E2CC9D99427/1322537.png"
+  },
+  "skill:40183": {
+   "name": "Uranfängliche Haltung",
+   "icon": "https://render.guildwars2.com/file/9A03F9CFBBE6154A41B1B5CAC4060092C11FABDA/1770332.png"
+  },
+  "skill:43638": {
+   "name": "Sich selbst weben",
+   "icon": "https://render.guildwars2.com/file/E656D3A8B1339603A70BBB7237F2BA004258ED55/1770326.png"
+  },
+  "skill:5502": {
+   "name": "Glyphe der geringeren Elementare",
+   "icon": "https://render.guildwars2.com/file/45EC55C8CBDA67763A27690F38AD13D9A806F9ED/103320.png"
+  },
+  "skill:5503": {
+   "name": "Siegel der Wiederherstellung",
+   "icon": "https://render.guildwars2.com/file/3FA4D3DCA80A06036E7F6C77E84D94466D157766/103321.png"
+  },
+  "skill:5542": {
+   "name": "Siegel des Feuers",
+   "icon": "https://render.guildwars2.com/file/78F000A3121FCFF9B56EA62625186F0E06D8A458/103340.png"
+  },
+  "spez:26": {
+   "name": "Erde",
+   "icon": "https://render.guildwars2.com/file/BA6BC962A7ABA1330B3AC4141299397C0036559F/1011985.png"
+  },
+  "spez:31": {
+   "name": "Feuer",
+   "icon": "https://render.guildwars2.com/file/B4BDAB2452DEF1A34615DDC4F30A157DADC743C5/1011986.png"
+  },
+  "spez:56": {
+   "name": "Weber",
+   "icon": "https://render.guildwars2.com/file/02FAA82BF2F5BF3E3AD89BCF05FF56B4C86139F4/1769888.png"
+  },
+  "trait:1507": {
+   "name": "Gerillte Steine",
+   "icon": "https://render.guildwars2.com/file/0A2B6F1BC25AC118B67DC31F9A0BA6427ABB6A6A/1012295.png"
+  },
+  "trait:2131": {
+   "name": "Elemente der Rage",
+   "icon": "https://render.guildwars2.com/file/4269910A34FB0FB861DAE2A13229D594523B0BA0/1769921.png"
+  },
+  "trait:2177": {
+   "name": "Überlegene Elemente",
+   "icon": "https://render.guildwars2.com/file/0017B2083219583F0150B537B0B8B54A3A7E3228/1769915.png"
+  },
+  "trait:2180": {
+   "name": "Tapferkeit des Meisters",
+   "icon": "https://render.guildwars2.com/file/28BEBF776AF9FDBEF0BDF8B715265AE724E40878/1769923.png"
+  },
+  "trait:275": {
+   "name": "Stärke des Steins",
+   "icon": "https://render.guildwars2.com/file/567BA00AEB795B5021E5924CC3511DE3AAC26438/1012297.png"
+  },
+  "trait:287": {
+   "name": "In Stein gemeißelt",
+   "icon": "https://render.guildwars2.com/file/5160CCF906702A4478C533EF5DA6BD02956E9378/1012301.png"
+  },
+  "trait:294": {
+   "name": "Kraft des Pyromanten",
+   "icon": "https://render.guildwars2.com/file/998095CB1FD2CF0164B8A36BABFDB911DF08DB02/1012313.png"
+  },
+  "trait:296": {
+   "name": "Brennende Präzision",
+   "icon": "https://render.guildwars2.com/file/774471FA3841BB90EB6F935A76D8017A0C4B005E/1012306.png"
+  },
+  "trait:325": {
+   "name": "Brennende Rage",
+   "icon": "https://render.guildwars2.com/file/AB4E6CB3066DFF2D3C179B026C9BC371799E5D67/2175045.png"
+  },
+  "werte:1064": {
+   "name": "Finsterer",
+   "attribute": [
+    "Power",
+    "Precision",
+    "ConditionDamage"
+   ]
+  },
+  "werte:1130": {
+   "name": "Viperhafter",
+   "attribute": [
+    "Power",
+    "Precision",
+    "ConditionDamage",
+    "ConditionDuration"
+   ]
+  },
+  "werte:1153": {
+   "name": "Viperhafter",
+   "attribute": [
+    "Power",
+    "Precision",
+    "ConditionDamage",
+    "ConditionDuration"
+   ]
+  }
+ },
+ "texte": {
+  "kurz": "Du machst Zustandsschaden mit Brennen und Blutung und wechselst ständig die Einstimmung.",
+  "so_spielst_du": [
+   "Ruf vor dem Kampf in Feuer so viele Elementare wie möglich.",
+   "Starte in Feuer und nutz gleich Sich selbst weben.",
+   "Wechsle dann schnell die Einstimmungen und nutz starke Fertigkeiten mit kurzer Abklingzeit.",
+   "Merk dir die Kugeln der Pistole, sie verstärken bestimmte Fertigkeiten.",
+   "Die genaue Reihenfolge steht auf der MetaBattle-Seite."
+  ],
+  "ueben": "Spiel die Abfolge der Quellseite am Golem erst langsam nach. Vergleich danach deinen DPS mit dem letzten Mal."
+ },
+ "links": {
+  "rotation": "https://metabattle.com/wiki/Build:Weaver_-_Condi_DPS",
+  "weitere": []
+ },
+ "quelle": {
+  "art": "metabattle",
+  "url": "https://metabattle.com/wiki/Build:Weaver_-_Condi_DPS",
+  "abgerufen": "2026-12-30",
+  "stand_quelle": "Seite bearbeitet am 2026-12-25",
+  "lizenz": "CC BY-SA 4.0"
+ },
+ "balance_stand": "2026-11-10",
+ "pruefung": {
+  "datum": "2026-12-30",
+  "status": "ok",
+  "faktencheck": "faktencheck-builds-ohne-sc.md#elementalist-weaver-condi-dps"
+ },
+ "richtwert": null
+}

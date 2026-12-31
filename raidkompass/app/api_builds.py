@@ -15,6 +15,7 @@ from raidkompass import (
     build_abgleich,
     build_referenz,
     gw2api,
+    snowcrows_links,
     symbole,
     verlauf,
 )
@@ -30,7 +31,9 @@ from raidkompass.gw2modelle import ABLAGE, BAUPLAENE, LEGENDAER, Inventar, Skill
 
 SEITEN_FELDER = ("status", "stand", "alt", "fehlende_rechte")
 # Links, die die Build-Seite im Browser oeffnen darf: Art -> (Bereich, Feld) in der Build-Datei.
+# Die Lizenz-Adresse kommt nicht aus der Datei, sondern aus `build_quellen.json` (eigene Art).
 LINKS = {"rotation": ("links", "rotation"), "quelle": ("quelle", "url")}
+LIZENZ = "lizenz"
 
 
 class BuildsApi:
@@ -103,6 +106,10 @@ class BuildsApi:
             "wird_geprueft": geprueft,
             "empfohlen": b["empfohlen"] and not geprueft,
             "quelle_alt": build_referenz.quelle_alt_seit(b, termine, heute),
+            "quelle_info": build_referenz.quelle_info(b),
+            "sonderwerte": build_referenz.sonderwerte(b),
+            "ersatz": build_referenz.ersatz(b),
+            "snowcrows_platz": build_referenz.snowcrows_platz(b),
             "symbole": symbol,
             **self._golem_bestwert(b["spezialisierung"]),
         }
@@ -358,20 +365,50 @@ class BuildsApi:
 
     @geheim_abfangen
     def build_link_oeffnen(self, build_id: str, art: str) -> dict:
-        """Oeffnet Rotation (`links.rotation`) oder Quelle (`quelle.url`) eines Builds im Browser,
-        nie im App-Fenster. Die Adresse kommt nur aus der Build-Datei, `art` waehlt dort aus."""
-        if art not in LINKS or not isinstance(build_id, str):
+        """Oeffnet Rotation (`links.rotation`), Quelle (`quelle.url`) oder die Lizenz der Quelle
+        (`build_quellen.json`) eines Builds im Browser, nie im App-Fenster. `art` waehlt nur aus;
+        die Adresse kommt aus Build-Datei oder Konfig."""
+        if (art not in LINKS and art != LIZENZ) or not isinstance(build_id, str):
             return {"fehler": "ungueltig"}
         b = build_referenz.finden(build_referenz.laden(), build_id)
         if b is None:
             return {"fehler": "unbekannt"}
-        bereich, feld = LINKS[art]
-        adresse = b[bereich][feld]
+        if art == LIZENZ:
+            lizenz = build_referenz.quellen()["arten"][b["quelle"]["art"]]["lizenz"]
+            adresse = lizenz["url"] if lizenz else None
+        else:
+            bereich, feld = LINKS[art]
+            adresse = b[bereich][feld]
+        return self._https_oeffnen(adresse)
+
+    def _https_oeffnen(self, adresse: object) -> dict:
+        """Oeffnet eine Adresse aus Datei oder Konfig im Browser, nur mit https."""
         # Das Schema verlangt https schon; die App prueft es trotzdem, bevor sie etwas oeffnet.
         if not isinstance(adresse, str) or not adresse.startswith("https://"):
             return {"fehler": "ungueltig"}
         self._browser(adresse)
         return {"ok": True}
+
+    @geheim_abfangen
+    def snowcrows_platz_oeffnen(self, platz_id: str) -> dict:
+        """Oeffnet die Benchmark-Variante eines Raid-Platzes bei Snow Crows im Browser. Die Adresse
+        kommt nur aus `snowcrows.json` und muss auf deren Host zeigen."""
+        adresse = snowcrows_links.platz_adresse(platz_id) if isinstance(platz_id, str) else None
+        if not snowcrows_links.erlaubt(adresse):
+            return {"fehler": "ungueltig"}
+        self._browser(adresse)
+        return {"ok": True}
+
+    @geheim_abfangen
+    def builds_kanal_oeffnen(self, name: str) -> dict:
+        """Oeffnet den Kanal eines Erstellers aus der Danke-Liste (`build_quellen.json`) im
+        Browser; `name` waehlt nur aus der Liste."""
+        kanal = next(
+            (d["kanal"] for d in build_referenz.quellen()["danke"] if d["name"] == name), None
+        )
+        if kanal is None:
+            return {"fehler": "ungueltig"}
+        return self._https_oeffnen(kanal)
 
 
 def _lage(teile: dict[str, Antwort], gruppe: str | None, werte: str | None) -> bezugswege.Lage:

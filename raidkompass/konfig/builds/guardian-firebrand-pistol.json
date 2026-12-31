@@ -5,9 +5,7 @@
  "anzeige_name": "Pistol Firebrand",
  "rolle": "condi_dps",
  "nur_bosse": [],
- "einsteiger": false,
  "empfohlen": false,
- "schwierigkeit": 2,
  "leicht": "einfache_rotation",
  "chatcode": "[&DQEqPhAaPhZLFwAAFRcAAEwBAAAxAQAAGBYAAAAAAAAAAAAAAAAAAAAAAAACNgBmAAA=]",
  "build": {

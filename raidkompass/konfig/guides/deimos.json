@@ -28,7 +28,8 @@
   "Q3": {
    "titel": "Snow Crows: Deimos",
    "url": "https://snowcrows.com/guides/raids/bastion-penitent/deimos",
-   "abruf": "2026-12-13"
+   "abruf": "2026-12-13",
+   "nur_link": true
   },
   "Q4": {
    "titel": "Elite Insights: Deimos.cs (Arena, Radien, Fächer)",
@@ -3827,8 +3828,8 @@
    "tun": "Geh sofort aus dem Dreieck.",
    "verhalten": {
     "art": "fest",
-    "beleg": "Das große Dreieck liegt fest am Boden der Dämonischen Ebene; wer darin steht, fliegt von der Plattform.",
-    "quelle": "Q3"
+    "beleg": "Das Wiki: Ein oranges Dreieck am Boden zeigt den langsamen Hammerschlag an; wer getroffen wird, fliegt von der Plattform.",
+    "quelle": "Q10"
    }
   },
   {
@@ -3893,7 +3894,7 @@
    "verhalten": {
     "art": "fest",
     "beleg": "Die fünf Hände entstehen nacheinander unter dem entferntesten Spieler und bleiben dort liegen.",
-    "quelle": "Q3"
+    "quelle": "Q10"
    },
    "zeit": {
     "takt": 10000,
@@ -3955,7 +3956,7 @@
    "verhalten": {
     "art": "laedt",
     "beleg": "Der orange Warnkreis füllt sich drei Sekunden lang, dann fällt das Öl.",
-    "quelle": "Q3"
+    "quelle": "Q4"
    },
    "zeit": {
     "takt": 15000,
@@ -4128,10 +4129,9 @@
   {
    "id": "g_a574_10-prozent-schlag",
    "thema": "Wie du die Schläge ab 10 % überstehst",
-   "text": "Hardstuck: den ersten beiden Schlägen ausweichen. Snow Crows: Ausweichen reicht nicht, nur Aegis oder ein Block hilft.",
+   "text": "Hardstuck: den ersten beiden Schlägen zur Seite ausweichen, dem dritten mit der Ausweichrolle. Ob ein Block reicht, sagt keine andere Quelle.",
    "quellen": [
-    "Q1",
-    "Q3"
+    "Q1"
    ],
    "bezug": [
     "mechanik:10% Smash"
@@ -4140,10 +4140,8 @@
   {
    "id": "g_hammer-dreieck",
    "thema": "Ort und Größe des Hammer-Dreiecks",
-   "text": "Keine Quelle nennt Ort oder Größe, darum ist das Dreieck nicht gezeichnet.",
-   "quellen": [
-    "Q3"
-   ],
+   "text": "Das Wiki nennt das Dreieck, aber weder Ort noch Größe. Darum ist es nicht gezeichnet.",
+   "quellen": ["Q10"],
    "bezug": [
     "mechanik:hammer"
    ]
@@ -4153,8 +4151,7 @@
    "thema": "Furcht auf Pride",
    "text": "Dass Pride mit Furcht schneller läuft, steht in keiner gelesenen Quelle.",
    "quellen": [
-    "Q1",
-    "Q3"
+    "Q1"
    ],
    "bezug": [
     "schritt:vorlauf"
@@ -4170,18 +4167,6 @@
    "bezug": [
     "kopf",
     "modus:cm"
-   ]
-  },
-  {
-   "id": "handkiter-platz",
-   "thema": "Platz des Handkiters",
-   "text": "Snow Crows nennt den Rand oben, unsere Logs zeigen ihn in jedem Abschnitt oben rechts.",
-   "quellen": [
-    "Q3",
-    "L1"
-   ],
-   "bezug": [
-    "ort:kiter_100"
    ]
   },
   {
@@ -4213,7 +4198,6 @@
    "thema": "Wie viele gehen in den Portalkreis",
    "text": "Die Guides nennen keine Zahl, nur wer unten bleibt. Das sind Tank und Handkiter, ab 60 % auch der Öl-Kiter. In unseren Logs waren 8 s nach dem Portalkreis 3 bis 9 Spieler unten, meist 7 oder 8.",
    "quellen": [
-    "Q3",
     "L1"
    ],
    "bezug": [
@@ -4224,10 +4208,9 @@
  "geklaert": [
   {
    "id": "signet-staerke",
-   "text": "Deimos nimmt im Signet 200 % mehr Schaden (Hardstuck, Snow Crows, Wiki-Effekt); Elite Insights zeigt nur +100 % an.",
+   "text": "Deimos nimmt im Signet 200 % mehr Schaden (Hardstuck, Wiki-Effekt); Elite Insights zeigt nur +100 % an.",
    "quellen": [
-    "Q1",
-    "Q3"
+    "Q1"
    ]
   },
   {

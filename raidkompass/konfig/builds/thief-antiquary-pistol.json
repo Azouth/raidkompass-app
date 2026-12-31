@@ -5,9 +5,7 @@
  "anzeige_name": "Pistol Antiquary",
  "rolle": "power_dps",
  "nur_bosse": [],
- "einsteiger": false,
- "empfohlen": false,
- "schwierigkeit": 1,
+ "empfohlen": true,
  "leicht": "wenig_tasten",
  "chatcode": "[&DQUcPSMfTT6FAAAAWAEAAFcBAAAzAQAAfB0AAAAAAAAAAAAAAAAAAAAAAAABNgAA]",
  "build": {

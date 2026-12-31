@@ -38,7 +38,8 @@
    "titel": "Snow Crows: Old Lion's Court CM",
    "url": "https://snowcrows.com/guides/strikes/old-lions-court-cm",
    "datum": "2026-11-10",
-   "abruf": "2026-12-20"
+   "abruf": "2026-12-20",
+   "nur_link": true
   },
   "Q3": {
    "titel": "Hardstuck: Old Lion's Court",
@@ -3801,17 +3802,6 @@
  ],
  "unklar": [
   {
-   "id": "innenkreis",
-   "thema": "Innenkreis im Pflaster",
-   "text": "Snow Crows setzt dort Marker. Keine Quelle nennt seine Größe, darum fehlt er in der Zeichnung.",
-   "quellen": [
-    "Q2"
-   ],
-   "bezug": [
-    "kopf"
-   ]
-  },
-  {
    "id": "flaechen-dauer",
    "thema": "Wie lange rote Flächen im Normalmodus liegen",
    "text": "Das Wiki nennt eine Minute. In den Logs lagen sie nach dem Wachsen noch bis zu 80 Sekunden.",
@@ -3855,8 +3845,7 @@
    "text": "Neun von neun Puzzles in drei CM-Logs passen zu einer Regel. Es zählt nur, wo Arsenite steht und wohin er schaut.",
    "quellen": [
     "L3",
-    "Q1",
-    "Q2"
+    "Q1"
    ]
   },
   {

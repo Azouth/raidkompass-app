@@ -1,5 +1,5 @@
 {
- "_zweck": "Raid-Builds: Reihenfolge der Klassen mit Chatcode-Nummer (`code` aus /v2/professions) und Symbol (Adresse von render.guildwars2.com, aus /v2/professions icon_big), Rollen in Anzeige-Reihenfolge (Texte in de.json builds_einstieg.rollen.<id>), Sonderrollen (nur fuer bestimmte Bosse), Fragen von 'Hilf mir waehlen' (Option -> Rollen; 'weiss_nicht' = Schaden) und die Waffen-Nummern im Build-Chatcode (Wiki 'Chat link format', 17 Eintraege; /v2/professions nennt sie nicht). Namen der Klassen stehen in de.json builds.klassen.<id>.",
+ "_zweck": "Raid-Builds: Reihenfolge der Klassen mit Chatcode-Nummer (`code` aus /v2/professions) und Symbol (Adresse von render.guildwars2.com, aus /v2/professions icon_big), Rollen in Anzeige-Reihenfolge (Texte in de.json builds_einstieg.rollen.<id>), Sonderrollen (nur fuer bestimmte Bosse), Fragen von 'Hilf mir waehlen' (Option -> Rollen; 'weiss_nicht' = Schaden) und die Waffen-Nummern im Build-Chatcode (Wiki 'Chat link format', 17 Eintraege; /v2/professions nennt sie nicht). Namen der Klassen stehen in de.json builds.klassen.<id>. standardwerte: Wertekombinationen, die als normale Ausruestung gelten (Vergleich als Attributmenge der GW2-API, weil jede Kombination je Item-Art mehrere IDs hat; Berserker's und Assassin's sowie Sinister und Rampager's haben dieselbe Menge, /v2/itemstats 2026-12-30). Alles andere zeigt die App als 'Eigene Ausruestung'.",
  "klassen": [
   {
    "id": "Guardian",
@@ -61,6 +61,139 @@
   "kiter",
   "hand_kite"
  ],
+ "standardwerte": [
+  {
+   "name": "Berserker's / Assassin's",
+   "attribute": [
+    "Power",
+    "Precision",
+    "CritDamage"
+   ]
+  },
+  {
+   "name": "Viper's",
+   "attribute": [
+    "Power",
+    "Precision",
+    "ConditionDamage",
+    "ConditionDuration"
+   ]
+  },
+  {
+   "name": "Sinister / Rampager's",
+   "attribute": [
+    "Power",
+    "Precision",
+    "ConditionDamage"
+   ]
+  }
+ ],
+ "_bezug": "Sonderwerte im Handelsposten: je Wertekombination (Attributmenge wie bei standardwerte) die Gruppen aus ausruestung.json, die es dort exotisch auf Stufe 80 zu kaufen gibt (GW2-API /v2/commerce/prices und /v2/items, Seltenheit Exotic, Stufe 80, infix_upgrade, 2026-12-30). Den Suchnamen je Gruppe nennt de.json builds.bezug.<id>.<gruppe>. Ruecken fand die Abfrage bei keiner Kombination; dann den vorhandenen behalten. Eine Gruppe ohne Eintrag gibt es nicht exotisch zu kaufen.",
+ "bezug": [
+  {
+   "id": "harrier",
+   "attribute": [
+    "BoonDuration",
+    "Healing",
+    "Power"
+   ],
+   "kaufbar": [
+    "ruestung",
+    "waffe",
+    "schmuck"
+   ]
+  },
+  {
+   "id": "minstrel",
+   "attribute": [
+    "BoonDuration",
+    "Healing",
+    "Toughness",
+    "Vitality"
+   ],
+   "kaufbar": [
+    "ruestung",
+    "waffe",
+    "schmuck"
+   ]
+  },
+  {
+   "id": "magi",
+   "attribute": [
+    "Healing",
+    "Precision",
+    "Vitality"
+   ],
+   "kaufbar": [
+    "ruestung",
+    "waffe"
+   ]
+  },
+  {
+   "id": "giver",
+   "attribute": [
+    "BoonDuration",
+    "Healing",
+    "Toughness"
+   ],
+   "kaufbar": [
+    "ruestung",
+    "waffe"
+   ]
+  },
+  {
+   "id": "dragon",
+   "attribute": [
+    "CritDamage",
+    "Power",
+    "Precision",
+    "Vitality"
+   ],
+   "kaufbar": [
+    "ruestung",
+    "waffe",
+    "schmuck"
+   ]
+  },
+  {
+   "id": "diviner",
+   "attribute": [
+    "BoonDuration",
+    "CritDamage",
+    "Power",
+    "Precision"
+   ],
+   "kaufbar": [
+    "ruestung",
+    "waffe",
+    "schmuck"
+   ]
+  },
+  {
+   "id": "ritualist",
+   "attribute": [
+    "BoonDuration",
+    "ConditionDamage",
+    "ConditionDuration",
+    "Vitality"
+   ],
+   "kaufbar": [
+    "ruestung",
+    "waffe",
+    "schmuck"
+   ]
+  }
+ ],
+ "_bezug_schmuck": "Gruppen aus ausruestung.json, die der Hinweis zusammen Schmuck nennt.",
+ "bezug_schmuck": [
+  "amulett",
+  "accessoire",
+  "ring"
+ ],
+ "_ersatz": "Builds mit Sonderwerten, die auch mit einem Standardwert gehen (Build-id -> Wert, Text in de.json builds.bezug.ersatz.<wert>). revenant-renegade-power: Berserker's geht auch, etwas weniger Schaden (eigene Einschaetzung vom 2026-12-30).",
+ "ersatz": {
+  "revenant-renegade-power": "berserker"
+ },
  "hilf_mir_waehlen": {
   "ziel": {
    "schaden": [

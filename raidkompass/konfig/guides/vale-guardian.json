@@ -28,7 +28,8 @@
   "Q3": {
    "titel": "Snow Crows: Vale Guardian",
    "url": "https://snowcrows.com/guides/raids/spirit-vale/vale-guardian",
-   "abruf": "2026-12-11"
+   "abruf": "2026-12-11",
+   "nur_link": true
   },
   "Q4": {
    "titel": "Elite Insights: ValeGuardian.cs (Arena, Radien, Green)",
@@ -823,7 +824,7 @@
        "verhalten": {
         "art": "bewegt",
         "beleg": "Die Gruppe zieht den grünen Wächter zu Blau.",
-        "quelle": "Q3"
+        "quelle": "Q1"
        }
       },
       {
@@ -1156,7 +1157,7 @@
       "verhalten": {
        "art": "bewegt",
        "beleg": "Die Gruppe zieht den grünen Wächter zu Blau.",
-       "quelle": "Q3"
+       "quelle": "Q1"
       }
      },
      {
@@ -1506,7 +1507,7 @@
        "verhalten": {
         "art": "bewegt",
         "beleg": "Die Gruppe zieht den grünen Wächter zu Blau.",
-        "quelle": "Q3"
+        "quelle": "Q1"
        }
       },
       {
@@ -1839,7 +1840,7 @@
       "verhalten": {
        "art": "bewegt",
        "beleg": "Die Gruppe zieht den grünen Wächter zu Blau.",
-       "quelle": "Q3"
+       "quelle": "Q1"
       }
      },
      {
@@ -2463,9 +2464,8 @@
   {
    "id": "sektor-takt",
    "thema": "Wechsel am Ende",
-   "text": "Snow Crows nennt 15 Sekunden, unsere Logs zeigen 16 bis 17. Richte dich nach dem Leuchten am Boden.",
+   "text": "Das Wiki nennt 17 Sekunden, unsere Logs zeigen 16 bis 17 Sekunden. Richte dich nach dem Leuchten am Boden.",
    "quellen": [
-    "Q3",
     "L1",
     "Q7"
    ],

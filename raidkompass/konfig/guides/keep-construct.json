@@ -42,7 +42,8 @@
   "Q3": {
    "titel": "Snow Crows: Keep Construct",
    "url": "https://snowcrows.com/guides/raids/stronghold-faithful/keep-construct",
-   "abruf": "2026-12-13"
+   "abruf": "2026-12-13",
+   "nur_link": true
   },
   "Q4": {
    "titel": "Elite Insights: KeepConstruct.cs (Radien, Klingen, Trümmer)",
@@ -854,7 +855,7 @@
    "ku_falsch_du": {
     "x": -3700,
     "y": 8700,
-    "quelle": "Q3",
+    "quelle": "Q5",
     "beispiel": true
    },
    "tr_kc": {
@@ -3274,7 +3275,6 @@
    "text": "Die grünen Kreise lagen in allen drei Wellen am selben Ort. Welcher Marker zu welchem Kreis gehört, legt die Gruppe fest.",
    "quellen": [
     "L5",
-    "Q3",
     "Q1"
    ],
    "bezug": [
@@ -3286,9 +3286,8 @@
   {
    "id": "magic-blast-stapel",
    "thema": "Magic Blast: wie viele Stacks",
-   "text": "Snow Crows nennt 15 Stacks gefährlich, 30 tödlich. Hardstuck und GuildJen nennen über 20 Stacks einen wahrscheinlichen Wipe.",
+   "text": "Hardstuck und GuildJen nennen über 20 Stacks einen wahrscheinlichen Wipe.",
    "quellen": [
-    "Q3",
     "Q1",
     "Q2"
    ],
@@ -3311,9 +3310,8 @@
   {
    "id": "g_klingen-farbe",
    "thema": "Farbe der Klingen",
-   "text": "Snow Crows nennt die drehenden Streifen orange, Hardstuck und Elite Insights rosa. Die Skizze zeigt sie rosa.",
+   "text": "Hardstuck und Elite Insights nennen die drehenden Streifen rosa. Die Skizze zeigt sie rosa.",
    "quellen": [
-    "Q3",
     "Q1",
     "Q4"
    ],
@@ -5553,7 +5551,7 @@
       "art": "du",
       "text": "Du",
       "beispiel": true,
-      "quelle": "Q3",
+      "quelle": "Q5",
       "zeige_weg": true,
       "nur_in": [
        "fremde"

@@ -5,9 +5,7 @@
  "anzeige_name": "Hammer Untamed",
  "rolle": "power_dps",
  "nur_bosse": [],
- "einsteiger": false,
  "empfohlen": false,
- "schwierigkeit": 1,
  "leicht": "wenig_tasten",
  "chatcode": "[&DQQIFx45SDd5AAAAtQAAAJoAAACsAQAADxsAAC8AAAAAAAAAAAAAAAAAAAABMwAA]",
  "build": {

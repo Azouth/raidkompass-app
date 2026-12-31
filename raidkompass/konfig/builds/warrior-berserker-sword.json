@@ -5,9 +5,7 @@
  "anzeige_name": "Sword Berserker",
  "rolle": "condi_dps",
  "nur_bosse": [],
- "einsteiger": false,
  "empfohlen": false,
- "schwierigkeit": 1,
  "leicht": "einfache_rotation",
  "chatcode": "[&DQIEHyQ+EibyEgAA3BIAAK8AAADXEgAAwhIAAAAAAAAAAAAAAAAAAAAAAAABWgAA]",
  "build": {

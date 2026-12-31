@@ -1,0 +1,311 @@
+{
+ "id": "revenant-herald-hand-kite",
+ "klasse": "Revenant",
+ "spezialisierung": "Herald",
+ "anzeige_name": "Hand-Kite Herald",
+ "rolle": "hand_kite",
+ "nur_bosse": [
+  "deimos"
+ ],
+ "empfohlen": false,
+ "chatcode": "[&DQkOKQwZNC0AAAAAAAAAAAAAAAAAAAAAAAAAAAEGAAAAAAAAAAAAAAAAAAADNQBXAFkAAA==]",
+ "build": {
+  "spez": [
+   {
+    "id": 14,
+    "wahl": [
+     1,
+     2,
+     2
+    ],
+    "traits": [
+     1793,
+     1726,
+     1720
+    ]
+   },
+   {
+    "id": 12,
+    "wahl": [
+     1,
+     2,
+     1
+    ],
+    "traits": [
+     1823,
+     1817,
+     1815
+    ]
+   },
+   {
+    "id": 52,
+    "wahl": [
+     1,
+     3,
+     2
+    ],
+    "traits": [
+     1813,
+     1730,
+     1772
+    ]
+   }
+  ],
+  "heal": 27220,
+  "utilities": [
+   28379,
+   27014,
+   26644
+  ],
+  "elite": 27760,
+  "legenden": [
+   "Legend1",
+   "Legend6"
+  ],
+  "tiere": [],
+  "waffen": [
+   {
+    "satz": 1,
+    "haupt": "Mace",
+    "neben": "Shield"
+   },
+   {
+    "satz": 2,
+    "haupt": "Staff",
+    "neben": null
+   }
+  ]
+ },
+ "pflicht": {
+  "traits": [],
+  "skills": [],
+  "waffen": []
+ },
+ "alternativen": {},
+ "ausruestung": {
+  "werte": [
+   {
+    "plaetze": [
+     "Helm",
+     "Shoulders",
+     "Coat",
+     "Gloves",
+     "Leggings",
+     "Boots",
+     "WeaponA1",
+     "WeaponA2",
+     "WeaponB1",
+     "WeaponB2"
+    ],
+    "erlaubt": [
+     1363
+    ]
+   },
+   {
+    "plaetze": [
+     "Backpack",
+     "Amulet",
+     "Accessory1",
+     "Accessory2",
+     "Ring1",
+     "Ring2"
+    ],
+    "erlaubt": [
+     1345
+    ]
+   }
+  ],
+  "rune": [
+   24842
+  ],
+  "sigille": [
+   {
+    "satz": 1,
+    "erlaubt": [
+     44947,
+     72339
+    ]
+   },
+   {
+    "satz": 2,
+    "erlaubt": [
+     44947,
+     72339
+    ]
+   }
+  ],
+  "relikt": [
+   100934
+  ],
+  "infusionen": [
+   37125
+  ],
+  "essen": [
+   91737,
+   81621
+  ],
+  "verbrauch": [
+   9461,
+   77632
+  ]
+ },
+ "anzeige": {
+  "item:100934": {
+   "name": "Relikt des Verteidigers",
+   "icon": "https://render.guildwars2.com/file/E854AFDE03F40ED335C0A30DE90BD9973612BD75/3122343.png"
+  },
+  "item:24842": {
+   "name": "Überlegene Rune des Mönchs",
+   "icon": "https://render.guildwars2.com/file/E028F4BC03E9EC36A368712463D824CEC30FCCDA/220738.png"
+  },
+  "item:37125": {
+   "name": "Heilende +9 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/4F62FCB59814EF5F4DFDFBE7C4B6253F31BC587F/1465587.png"
+  },
+  "item:44947": {
+   "name": "Überlegenes Sigill der Erneuerung",
+   "icon": "https://render.guildwars2.com/file/F3F0730D5FEE09A7340E2E24E35A7AF304EDAAB7/619706.png"
+  },
+  "item:72339": {
+   "name": "Überlegenes Sigill der Konzentration",
+   "icon": "https://render.guildwars2.com/file/C501D2CCF95A7B59F15EEDEF9C7D42C2DECE48E7/1201533.png"
+  },
+  "item:77632": {
+   "name": "Pfefferminzöl",
+   "icon": "https://render.guildwars2.com/file/C9BD6C007004E3542F74C7623E92EAAF0D7C4135/1322538.png"
+  },
+  "item:81621": {
+   "name": "Austern mit Pesto",
+   "icon": "https://render.guildwars2.com/file/FC285F634C3F495756BBDA4CCE4E151D5C09C72C/1729211.png"
+  },
+  "item:91737": {
+   "name": "Schüssel mit gewürztem Fruchtsalat",
+   "icon": "https://render.guildwars2.com/file/7CEC58DD0758464F3F66EFCF4C9E1152FE1D14E9/2191057.png"
+  },
+  "item:9461": {
+   "name": "Meister-Wartungsöl",
+   "icon": "https://render.guildwars2.com/file/BA57FF7A052FFE37669F97A815BD28089FCFF0AD/219367.png"
+  },
+  "legende:Legend1": {
+   "name": "Legendäre Drachenform",
+   "icon": "https://render.guildwars2.com/file/27B5D1D4127A2EE73866E54F5A43E9102618B90B/1058605.png"
+  },
+  "legende:Legend6": {
+   "name": "Legendäre Zentaurenform",
+   "icon": "https://render.guildwars2.com/file/6CFF31B50AA00CAF3D35A02562964802B55AD292/1024105.png"
+  },
+  "skill:26644": {
+   "name": "Aspekt der Stärke",
+   "icon": "https://render.guildwars2.com/file/26296CDACD6C4E4A785F305D47523029786B79B9/1013013.png"
+  },
+  "skill:27014": {
+   "name": "Aspekt der Elemente",
+   "icon": "https://render.guildwars2.com/file/C1EC3E559DFB120A41FD3750DABD616BBA9172F9/1013012.png"
+  },
+  "skill:27220": {
+   "name": "Aspekt des Lichts",
+   "icon": "https://render.guildwars2.com/file/1F723B516AC5B614943543EECE6938E13349B90E/1012991.png"
+  },
+  "skill:27760": {
+   "name": "Aspekt des Chaos",
+   "icon": "https://render.guildwars2.com/file/E5F7EC66C065EAB56631BA0CD1CF6F4D03B89270/1012986.png"
+  },
+  "skill:28379": {
+   "name": "Aspekt der Dunkelheit",
+   "icon": "https://render.guildwars2.com/file/15A4F87D0E05936FF96B60F8745ADB513C5308E3/1013011.png"
+  },
+  "spez:12": {
+   "name": "Erlösung",
+   "icon": "https://render.guildwars2.com/file/0F0144B0E123163E0454B0C3D532282555BE7CE5/1029934.png"
+  },
+  "spez:14": {
+   "name": "Verderbnis",
+   "icon": "https://render.guildwars2.com/file/FF4CBE97A807903DF3495E0ECC380E080291C698/1029931.png"
+  },
+  "spez:52": {
+   "name": "Herold",
+   "icon": "https://render.guildwars2.com/file/78496E9E95C46527F8E0B974530A07A017DC9B79/1058520.png"
+  },
+  "trait:1720": {
+   "name": "Boshafte Hartnäckigkeit",
+   "icon": "https://render.guildwars2.com/file/75E2EF317AFEF4C5303ACF7EB0D13EE896DD2262/2261510.png"
+  },
+  "trait:1726": {
+   "name": "Dämonischer Widerstand",
+   "icon": "https://render.guildwars2.com/file/ECAAB201A864A10C54A2A0027C335B647F3F49DA/2029283.png"
+  },
+  "trait:1730": {
+   "name": "Abhärtende Beharrlichkeit",
+   "icon": "https://render.guildwars2.com/file/24682D5C432BB44FE807C5380DA4E8FAFC9FC678/1058537.png"
+  },
+  "trait:1772": {
+   "name": "Drakonisches Echo",
+   "icon": "https://render.guildwars2.com/file/F67AF8A1C7923504487AE5FB0F222DD213F99623/1058536.png"
+  },
+  "trait:1793": {
+   "name": "Akolyth der Pein",
+   "icon": "https://render.guildwars2.com/file/67FF4CDD0605750C7E4FEBE9AB51EDF8FEEBFD5E/2261509.png"
+  },
+  "trait:1813": {
+   "name": "Ruhe des Ältesten",
+   "icon": "https://render.guildwars2.com/file/ED0E15AFDDD1F944A09A561B290A1BCB36F799E1/1058541.png"
+  },
+  "trait:1815": {
+   "name": "Großzügiger Überfluss",
+   "icon": "https://render.guildwars2.com/file/0F2DC0620428E1235AE6DFA4F0947C5DBE2FB076/2128013.png"
+  },
+  "trait:1817": {
+   "name": "Unverwüstlicher Geist",
+   "icon": "https://render.guildwars2.com/file/181F40F0C0E261E457010DA1D9144D680B0E0415/1012709.png"
+  },
+  "trait:1823": {
+   "name": "Harmonie der Herbeirufung",
+   "icon": "https://render.guildwars2.com/file/4BA0B6F2AD93F72CA3D5C3C40D30B40B14920825/2128015.png"
+  },
+  "werte:1345": {
+   "name": "Verheerender",
+   "attribute": [
+    "Power",
+    "Healing",
+    "BoonDuration"
+   ]
+  },
+  "werte:1363": {
+   "name": "Verheerender",
+   "attribute": [
+    "Power",
+    "Healing",
+    "BoonDuration"
+   ]
+  }
+ },
+ "texte": {
+  "kurz": "Du kitest bei Deimos die Hände und hältst dich selbst am Leben.",
+  "so_spielst_du": [
+   "Wechsle die Legende, sobald es geht, das hält Widerstand oben.",
+   "Halt Aspekt der Natur die ganze Zeit aktiv.",
+   "Blockier jede zweite Welle Hände mit Abwehrender Riss.",
+   "Heil dich durch die übrigen Wellen mit Ventaris Wille und Natürliche Harmonie.",
+   "Was du sonst tun musst, steht in unserem Deimos-Guide."
+  ],
+  "ueben": "Spiel den Kampf erst ein paar Mal in einer anderen Rolle. Übernimm die Aufgabe dann mit einer erfahrenen Gruppe."
+ },
+ "links": {
+  "rotation": "https://metabattle.com/wiki/Build:Herald_-_Hand_Kiter",
+  "weitere": []
+ },
+ "quelle": {
+  "art": "metabattle",
+  "url": "https://metabattle.com/wiki/Build:Herald_-_Hand_Kiter",
+  "abgerufen": "2026-12-30",
+  "stand_quelle": "Seite bearbeitet am 2026-08-27",
+  "lizenz": "CC BY-SA 4.0"
+ },
+ "balance_stand": "2026-07-15",
+ "pruefung": {
+  "datum": "2026-12-30",
+  "status": "quelle_alt",
+  "faktencheck": "faktencheck-builds-ohne-sc.md#revenant-herald-hand-kite"
+ },
+ "richtwert": null
+}

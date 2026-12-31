@@ -76,6 +76,30 @@
 .bd-reiter { margin: 16px 0; }
 .bd-lizenz, .ch-arenanet { font-size: 14px; }
 .bd-lizenz { color: var(--text-gedaempft); }
+/* Eigene Ausruestung: Satz unter den Marken, darunter je Gruppe der Suchname im Handelsposten. */
+.bd-bezug { margin: 12px 0 0; }
+.bd-bezug p { margin: 0; }
+.bd-bezug-wege { margin: 6px 0 0; padding-left: 22px; color: var(--text-gedaempft); line-height: 1.5; }
+.bd-bezug .klein { margin-top: 6px; color: var(--text-gedaempft); }
+.bd-sc-zeile { margin: 12px 0 0; }
+
+/* Benchmark-Plaetze bei Snow Crows (Klassenseite) und Dank an die Ersteller (Einstieg) */
+.bd-sc-platz {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-klein);
+}
+.bd-sc-platz .bd-marken { align-items: center; }
+.bd-sc-platz .bd-sc-zeile { margin: 0; }
+/* Hinweise (kein eigener Build, siehe) in eigener Zeile unter Rolle und Link. */
+.bd-sc-platz > .klein:not(.bd-sc-zeile) { flex-basis: 100%; color: var(--text-gedaempft); }
+.bd-snowcrows .bd-liste { margin-top: 10px; }
+.bd-danke .knoepfe { margin-top: 8px; }
 
 /* Unterreiter Build; Titel mit Fachwort ("Linien ? und Traits ?") als Fliesstext statt Flex-Reihe. */
 .bd-teil .karte-titel { display: block; }

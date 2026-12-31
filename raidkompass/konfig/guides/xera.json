@@ -42,7 +42,8 @@
   "Q3": {
    "titel": "Snow Crows: Xera",
    "url": "https://snowcrows.com/guides/raids/stronghold-faithful/xera",
-   "abruf": "2026-12-13"
+   "abruf": "2026-12-13",
+   "nur_link": true
   },
   "Q4": {
    "titel": "Elite Insights: Xera.cs (Radien, Schwerkraft, Kuppel)",
@@ -340,7 +341,7 @@
    "knopf_du": {
     "x": -4892,
     "y": -3058,
-    "quelle": "Q3",
+    "quelle": "Q1",
     "beispiel": true
    },
    "ankunft": {
@@ -484,19 +485,19 @@
    "schwer_du": {
     "x": -2718,
     "y": -3328,
-    "quelle": "Q3",
+    "quelle": "Q1",
     "beispiel": true
    },
    "schwer_bogen": {
     "x": -2943,
     "y": -2864,
-    "quelle": "Q3",
+    "quelle": "Q1",
     "beispiel": true
    },
    "schwer_sicher": {
     "x": -3367,
     "y": -2953,
-    "quelle": "Q3",
+    "quelle": "Q1",
     "beispiel": true
    },
    "schieb_1": {
@@ -598,13 +599,13 @@
    "laser_du": {
     "x": -3544,
     "y": -2547,
-    "quelle": "Q3",
+    "quelle": "Q1",
     "beispiel": true
    },
    "laser_seite": {
     "x": -3391,
     "y": -2419,
-    "quelle": "Q3",
+    "quelle": "Q1",
     "beispiel": true
    },
    "kuppel": {
@@ -1280,8 +1281,8 @@
    "tun": "Geh rechtzeitig auf die andere Hälfte.",
    "verhalten": {
     "art": "fest",
-    "beleg": "Das rosa Feld deckt 7 Sekunden eine halbe Plattform ab und erscheint dann an der nächsten Stelle des festen Musters.",
-    "quelle": "Q3"
+    "beleg": "Elite Insights: Das rosa Feld liegt 7 Sekunden auf einer halben Plattform, dann schleudert es hoch. Laut Hardstuck folgt es einem festen Muster.",
+    "quelle": "Q4"
    },
    "breite": 180,
    "zeit": {
@@ -1302,8 +1303,8 @@
    "tun": "Halt Abstand zu den Laser-Kugeln.",
    "verhalten": {
     "art": "bewegt",
-    "beleg": "Der Laser in der Mitte schickt rote Kugeln quer über die Plattform nach außen zum Rand.",
-    "quelle": "Q3"
+    "beleg": "Hardstuck: Der Laser in der Mitte schickt Kugeln nach außen, die bei Berührung explodieren.",
+    "quelle": "Q1"
    },
    "zeit": {
     "lebt": 6000,
@@ -1342,8 +1343,8 @@
    "tun": "Setz die Kuppel kurz vor dem Einschlag und stell dich hinein.",
    "verhalten": {
     "art": "fest",
-    "beleg": "Die Intervention setzt eine große Kuppel an eine Stelle, unter der die Gruppe steht.",
-    "quelle": "Q3"
+    "beleg": "Hardstuck: Die Intervention setzt eine Barriere, unter der die Gruppe die tödliche Explosion übersteht.",
+    "quelle": "Q1"
    },
    "zeit": {
     "lebt": 6000,
@@ -2144,7 +2145,7 @@
       "art": "du",
       "text": "Du",
       "beispiel": true,
-      "quelle": "Q3",
+      "quelle": "Q1",
       "zeige_weg": true,
       "nur_in": [
        "rueber"
@@ -2209,7 +2210,7 @@
       "art": "du",
       "text": "Du",
       "beispiel": true,
-      "quelle": "Q3",
+      "quelle": "Q1",
       "nur_in": [
        "bleiben"
       ],
@@ -2682,7 +2683,7 @@
       "art": "du",
       "text": "Du",
       "beispiel": true,
-      "quelle": "Q3",
+      "quelle": "Q1",
       "zeige_weg": true,
       "nur_in": [
        "seite"
@@ -2726,7 +2727,7 @@
       "art": "du",
       "text": "Du",
       "beispiel": true,
-      "quelle": "Q3",
+      "quelle": "Q1",
       "nur_in": [
        "stehen"
       ],
@@ -3783,8 +3784,7 @@
    "thema": "Lage der Tank-Marker",
    "text": "Pfeil, Kreis und Herz stammen aus einem Video. Quadrat und Stern sind nicht belegt. Der Guide nennt nur den nächsten Marker.",
    "quellen": [
-    "Q8",
-    "Q3"
+    "Q8"
    ],
    "bezug": [
     "schritt:erste",
@@ -3795,10 +3795,9 @@
  "geklaert": [
   {
    "id": "intervention-prozente",
-   "text": "Im Top-Log kommt die Intervention bei 37,5, 17,5 und 10,2 % Leben, also nach den Schwellen 40, 20 und 10 % (Snow Crows), nicht 35 und 15 % (Hardstuck).",
+   "text": "Im Top-Log kommt die Intervention bei 37,5, 17,5 und 10,2 % Leben, also kurz nach 40, 20 und 10 %, nicht bei 35 und 15 % (Hardstuck).",
    "quellen": [
     "Q6",
-    "Q3",
     "Q1"
    ]
   },

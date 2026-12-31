@@ -1,0 +1,319 @@
+{
+ "id": "mesmer-troubadour-quick-heal",
+ "klasse": "Mesmer",
+ "spezialisierung": "Troubadour",
+ "anzeige_name": "Quickness Heal Troubadour",
+ "rolle": "quick_heal",
+ "nur_bosse": [],
+ "empfohlen": false,
+ "chatcode": "[&DQctOhcqSRptAQAAaQEAAFMdAACEHQAAbR0AAAAAAAAAAAAAAAAAAAAAAAADVgBXAFUAAA==]",
+ "build": {
+  "spez": [
+   {
+    "id": 45,
+    "wahl": [
+     2,
+     2,
+     3
+    ],
+    "traits": [
+     675,
+     668,
+     1687
+    ]
+   },
+   {
+    "id": 23,
+    "wahl": [
+     2,
+     2,
+     2
+    ],
+    "traits": [
+     738,
+     740,
+     1866
+    ]
+   },
+   {
+    "id": 73,
+    "wahl": [
+     2,
+     2,
+     1
+    ],
+    "traits": [
+     2326,
+     2367,
+     2353
+    ]
+   }
+  ],
+  "heal": 10213,
+  "utilities": [
+   10211,
+   76850,
+   76611
+  ],
+  "elite": 76971,
+  "legenden": [],
+  "tiere": [],
+  "waffen": [
+   {
+    "satz": 1,
+    "haupt": "Scepter",
+    "neben": "Shield"
+   },
+   {
+    "satz": 2,
+    "haupt": "Rifle",
+    "neben": null
+   }
+  ]
+ },
+ "pflicht": {
+  "traits": [],
+  "skills": [],
+  "waffen": []
+ },
+ "alternativen": {},
+ "ausruestung": {
+  "werte": [
+   {
+    "plaetze": [
+     "Helm",
+     "Shoulders",
+     "Coat",
+     "Gloves",
+     "Boots",
+     "WeaponA1",
+     "WeaponA2",
+     "WeaponB1",
+     "WeaponB2"
+    ],
+    "erlaubt": [
+     1363
+    ]
+   },
+   {
+    "plaetze": [
+     "Leggings"
+    ],
+    "erlaubt": [
+     1123
+    ]
+   },
+   {
+    "plaetze": [
+     "Backpack",
+     "Amulet",
+     "Accessory2",
+     "Ring1",
+     "Ring2"
+    ],
+    "erlaubt": [
+     1134
+    ]
+   },
+   {
+    "plaetze": [
+     "Accessory1"
+    ],
+    "erlaubt": [
+     1345
+    ]
+   }
+  ],
+  "rune": [
+   24842
+  ],
+  "sigille": [
+   {
+    "satz": 1,
+    "erlaubt": [
+     74326,
+     24639
+    ]
+   },
+   {
+    "satz": 2,
+    "erlaubt": [
+     74326,
+     24639
+    ]
+   }
+  ],
+  "relikt": [
+   99965
+  ],
+  "infusionen": [
+   37125
+  ],
+  "essen": [
+   68634
+  ],
+  "verbrauch": [
+   67528
+  ]
+ },
+ "anzeige": {
+  "item:24639": {
+   "name": "Überlegenes Sigill der Lähmung",
+   "icon": "https://render.guildwars2.com/file/0C1378BB6AADCB1C157332776C3476EBC66CD2DA/220665.png"
+  },
+  "item:24842": {
+   "name": "Überlegene Rune des Mönchs",
+   "icon": "https://render.guildwars2.com/file/E028F4BC03E9EC36A368712463D824CEC30FCCDA/220738.png"
+  },
+  "item:37125": {
+   "name": "Heilende +9 Qual-Infusion",
+   "icon": "https://render.guildwars2.com/file/4F62FCB59814EF5F4DFDFBE7C4B6253F31BC587F/1465587.png"
+  },
+  "item:67528": {
+   "name": "Ertragreiches Wartungsöl",
+   "icon": "https://render.guildwars2.com/file/BA57FF7A052FFE37669F97A815BD28089FCFF0AD/219367.png"
+  },
+  "item:68634": {
+   "name": "Köstliches Reisbällchen",
+   "icon": "https://render.guildwars2.com/file/3FF95B9A7DA10501B9BA5AB7FEB24BFF65357B24/1341426.png"
+  },
+  "item:74326": {
+   "name": "Überlegenes Sigill der Transferenz",
+   "icon": "https://render.guildwars2.com/file/7A2021FB079CE4FC3A469CAE2B6E6273000E7D45/1201535.png"
+  },
+  "item:99965": {
+   "name": "Relikt des Schwarms",
+   "icon": "https://render.guildwars2.com/file/2F7AE267BA29B35DEC7F2C0FCE5C30D806E31E0D/3122350.png"
+  },
+  "skill:10211": {
+   "name": "Mantra der Schmerzen",
+   "icon": "https://render.guildwars2.com/file/440570B77C68F009A4EB6C0C0FFD3BE00FC11E96/103742.png"
+  },
+  "skill:10213": {
+   "name": "Mantra der Gesundung",
+   "icon": "https://render.guildwars2.com/file/73CCCC9F09D026A016C5D760EA952B59C8AAF8F0/103744.png"
+  },
+  "skill:76611": {
+   "name": "Geschichte des Ehrbaren Halunken",
+   "icon": "https://render.guildwars2.com/file/37EF1C69AC3D935333FCD8FC637729CEBE2A460E/3680165.png"
+  },
+  "skill:76850": {
+   "name": "Geschichte der Seelenhüterin",
+   "icon": "https://render.guildwars2.com/file/AC9DC59D1CEF42DFD47CED6CE429041C7FADBBE7/3680164.png"
+  },
+  "skill:76971": {
+   "name": "Geschichte der Erhabenen Königin",
+   "icon": "https://render.guildwars2.com/file/3FE0BC0317E63419FBCCC374A0D0A358E3A225F7/3680157.png"
+  },
+  "spez:23": {
+   "name": "Inspiration",
+   "icon": "https://render.guildwars2.com/file/BCC2C316C4FC2823679E0FD062C5A87E96E460CC/1012004.png"
+  },
+  "spez:45": {
+   "name": "Chaos",
+   "icon": "https://render.guildwars2.com/file/7FD4DF076AFB31793EFA07220B35B427B3D406C3/1012000.png"
+  },
+  "spez:73": {
+   "name": "Troubadour",
+   "icon": "https://render.guildwars2.com/file/0FDD99E8B7A7FB4B06186C0756E02C0515520F75/3679899.png"
+  },
+  "trait:1687": {
+   "name": "Ertragreiche Ernüchterung",
+   "icon": "https://render.guildwars2.com/file/CC2E110B0C40A8D3AF607F59099856760CA5E9DC/1012470.png"
+  },
+  "trait:1866": {
+   "name": "Wiederherstellende Illusionen",
+   "icon": "https://render.guildwars2.com/file/99A30379D5040427FD0FBC5DEDB6950376AB5B1C/1012526.png"
+  },
+  "trait:2326": {
+   "name": "Erzähler",
+   "icon": "https://render.guildwars2.com/file/77005B6DA7C4266CECE0BABD357E0F283D3E7F53/3679971.png"
+  },
+  "trait:2353": {
+   "name": "Fortissimo",
+   "icon": "https://render.guildwars2.com/file/57A93CAD1CDC7A45BA3B3BEB1739BDC7765109D6/3679973.png"
+  },
+  "trait:2367": {
+   "name": "Partylöwe",
+   "icon": "https://render.guildwars2.com/file/0D59A15F3F7F2671456A36C41A1737A94F050665/3679968.png"
+  },
+  "trait:668": {
+   "name": "Chaotische Übertragung",
+   "icon": "https://render.guildwars2.com/file/C86C0AD576C6DDBBCC08D0110930E46FBC269908/1012466.png"
+  },
+  "trait:675": {
+   "name": "Illusionäre Verteidigung",
+   "icon": "https://render.guildwars2.com/file/0E25FD2E32E05D360DB1785818965A4439C1F445/1012463.png"
+  },
+  "trait:738": {
+   "name": "Wiederherstellende Mantras",
+   "icon": "https://render.guildwars2.com/file/2636BEBF0E35923BC4407739D0DC7DC223932F0C/1012523.png"
+  },
+  "trait:740": {
+   "name": "Ego-Wiederherstellung",
+   "icon": "https://render.guildwars2.com/file/A2B419927562110402010EEF084BF953905D54E5/1012529.png"
+  },
+  "werte:1123": {
+   "name": "Minnesängerischer",
+   "attribute": [
+    "Toughness",
+    "Vitality",
+    "Healing",
+    "BoonDuration"
+   ]
+  },
+  "werte:1134": {
+   "name": "Minnesängerischer",
+   "attribute": [
+    "Toughness",
+    "Vitality",
+    "Healing",
+    "BoonDuration"
+   ]
+  },
+  "werte:1345": {
+   "name": "Verheerender",
+   "attribute": [
+    "Power",
+    "Healing",
+    "BoonDuration"
+   ]
+  },
+  "werte:1363": {
+   "name": "Verheerender",
+   "attribute": [
+    "Power",
+    "Healing",
+    "BoonDuration"
+   ]
+  }
+ },
+ "texte": {
+  "kurz": "Du heilst und gibst Quickness, Macht und Wut über deine Instrumente.",
+  "so_spielst_du": [
+   "Nutz Lebhafte Laute oder Crescendo für Quickness und Macht.",
+   "Setz Geschichte der Seelenhüterin ein, sobald sie bereit ist.",
+   "Nutz zwei Geschichten fast ohne Pause, das hält Schutz oben.",
+   "Mehr Tipps stehen auf der MetaBattle-Seite."
+  ],
+  "ueben": "Üb am Golem, Quickness dauerhaft zu halten. Schau dabei auf deine Boon-Leiste."
+ },
+ "links": {
+  "rotation": "https://metabattle.com/wiki/Build:Troubadour_-_Quickness_Support_Healer",
+  "weitere": []
+ },
+ "quelle": {
+  "art": "metabattle",
+  "url": "https://metabattle.com/wiki/Build:Troubadour_-_Quickness_Support_Healer",
+  "abgerufen": "2026-12-30",
+  "stand_quelle": "Seite bearbeitet am 2026-09-13",
+  "lizenz": "CC BY-SA 4.0"
+ },
+ "balance_stand": "2026-07-15",
+ "pruefung": {
+  "datum": "2026-12-30",
+  "status": "quelle_alt",
+  "faktencheck": "faktencheck-builds-ohne-sc.md#mesmer-troubadour-quick-heal"
+ },
+ "richtwert": null
+}

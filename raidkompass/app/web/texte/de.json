@@ -473,15 +473,70 @@
     "quelle_alt": "{quelle} hat diesen Build seit dem Patch vom {datum} noch nicht aktualisiert. Kleine Änderungen sind möglich.",
     "quelle_alt_video": "{quelle} hat diesen Build vor dem Patch vom {datum} gezeigt. Er sollte noch funktionieren, macht aber vielleicht etwas weniger Schaden.",
     "empfohlen": "Empfohlen",
-    "einsteiger": "Für Einsteiger",
-    "schwierigkeit": {
-      "1": "leicht zu lernen",
-      "2": "mittelschwer",
-      "3": "schwer zu lernen"
-    },
     "leicht": {
       "wenig_tasten": "Wenig Tasten",
       "einfache_rotation": "Einfache Rotation"
+    },
+    "bezug": {
+      "pill": "Eigene Ausrüstung",
+      "satz": "Braucht eigene Ausrüstung: {liste}.",
+      "eintrag": "„{name}“ an {gruppen} ({teile} Teile)",
+      "eintrag_eins": "„{name}“ an {gruppen} (1 Teil)",
+      "suchen": "{gruppe} „{name}“: Such im Handelsposten nach „{suche}“.",
+      "nicht_kaufbar": "{gruppe} „{name}“ gibt es nicht exotisch zu kaufen. Behalte erst mal, was du hast.",
+      "gruppe": {
+        "ruestung": "Rüstung",
+        "waffe": "Waffen",
+        "schmuck": "Schmuck",
+        "ruecken": "Rücken"
+      },
+      "name": {
+        "harrier": "Verheerend",
+        "minstrel": "Minnesängerisch",
+        "magi": "Magisch",
+        "giver": "Spendabel",
+        "dragon": "Drachen",
+        "diviner": "Wahrsagerisch",
+        "ritualist": "Ritualisten"
+      },
+      "suche": {
+        "harrier": {
+          "ruestung": "Verheerende",
+          "waffe": "des Abbruchs",
+          "schmuck": "Brandfunken-"
+        },
+        "minstrel": {
+          "ruestung": "Minnesängerische",
+          "waffe": "Minnesängerische",
+          "schmuck": "Süßwasserperlen-Orichalcum-"
+        },
+        "magi": {
+          "ruestung": "Magische",
+          "waffe": "Magische"
+        },
+        "giver": {
+          "ruestung": "Spendable",
+          "waffe": "Spendable"
+        },
+        "dragon": {
+          "ruestung": "Drachen-",
+          "waffe": "Jade-Tech-",
+          "schmuck": "Jade-Orichalcum-"
+        },
+        "diviner": {
+          "ruestung": "Wahrsagerische",
+          "waffe": "Wahrsagerische",
+          "schmuck": "Serpentit-Orichalcum-"
+        },
+        "ritualist": {
+          "ruestung": "Ritualisten-",
+          "waffe": "Schattenschlangen-",
+          "schmuck": "Polierharz-Orichalcum-"
+        }
+      },
+      "ersatz": {
+        "berserker": "Normale Berserker-Werte gehen auch, mit etwas Schadensverlust."
+      }
     },
     "unterreiter": {
       "build": "Build",
@@ -517,11 +572,13 @@
     "ersteller": "Build von {name}",
     "quelle_art": {
       "video": "Video",
-      "snowcrows_fakten": "Snow Crows",
       "metabattle": "MetaBattle",
+      "aw2": "Accessibility Wars",
       "eigen": "Raidkompass"
     },
-    "lizenz": "Build-Daten von MetaBattle, von uns gekürzt und übersetzt. Lizenz: {lizenz}.",
+    "lizenz": "Build von {quelle}, von uns gekürzt, übersetzt und mit eigenen Texten ergänzt.",
+    "lizenz_quelle": "Zur Quelle",
+    "lizenz_name": "Lizenz: {lizenz}",
     "begriff": {
       "li": {
         "wort": "Low Intensity",
@@ -586,6 +643,10 @@
       "kits": {
         "wort": "Kits",
         "erklaerung": "Werkzeugtaschen des Ingenieurs, zum Beispiel das Granatenkit. Ein Kit ersetzt kurz deine Waffe."
+      },
+      "ausruestung": {
+        "wort": "eigene Ausrüstung",
+        "erklaerung": "Standard sind Berserker (Power) und Viper (Condi). Andere Werte kaufst du extra. Exotisch aus dem Handelsposten reicht für den Anfang."
       }
     },
     "attribute": {
@@ -753,6 +814,19 @@
       },
       "andere_werte": "andere Werte",
       "nur_ein_satz": "Der Build nutzt nur einen Waffen-Satz."
+    },
+    "snowcrows": {
+      "titel": "Benchmark bei Snow Crows",
+      "satz": "Die Builds dort sind für Geübte: meist mehr Tasten und eigene Ausrüstung.",
+      "link": "Benchmark-Variante bei Snow Crows ansehen",
+      "ansehen": "Ansehen",
+      "kein_eigener": "Dafür haben wir keinen eigenen Build.",
+      "siehe": "Die gleiche Aufgabe übernimmt bei uns:"
+    },
+    "danke": {
+      "titel": "Danke",
+      "satz": "Viele Builds hier kommen aus den Videos dieser Ersteller. Danke fürs Erstellen!",
+      "kanal": "{name}: Kanal ansehen"
     }
   },
   "fehler": {
@@ -1785,8 +1859,8 @@
     "golem_knopf": "Anleitung zum Test-Golem",
     "rotation": {
       "video": "Video von {name}",
-      "snowcrows": "Rotation bei Snow Crows",
       "metabattle": "Build bei MetaBattle",
+      "aw2": "Build bei Accessibility Wars",
       "andere": "Rotation im Browser"
     },
     "browser_satz": "Öffnet sich im Browser, auf Englisch.",
@@ -2548,6 +2622,9 @@
     "lizenz_lizenz": "Lizenz",
     "ei_text_knopf": "Lizenz von Elite Insights",
     "ei_text_fehlt": "Der Lizenztext von Elite Insights liegt in dieser Version nicht bei.",
+    "inhalte_titel": "Inhalte und Dank",
+    "inhalte_text": "Build-Daten und Ideen, die wir von anderen übernehmen oder verlinken.",
+    "inhalt_name": "Von wem",
     "loeschen_titel": "Lokale Daten löschen",
     "loeschen_text": "Löscht Auswertungen, Zwischenspeicher und Einstellungen auf diesem PC. Deine Logs von arcdps bleiben. Danach meldest du dich neu an.",
     "loeschen_knopf": "Lokale Daten löschen …",
@@ -4012,6 +4089,8 @@
     "rueckfall_feld": "Ersatzplan, wenn es schiefgeht",
     "videos_titel": "Videos",
     "videos_unter": "Öffnen sich im Browser, nicht in der App",
+    "mehr_zum_boss": "Mehr zum Boss:",
+    "mehr_fehler": "Der Link ging nicht auf. Versuch es gleich noch mal.",
     "video_art": {
       "erklaerung": "Erklärung",
       "pov": "Spielersicht",
