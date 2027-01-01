@@ -14,7 +14,7 @@ from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from raidkompass import einstellungen
+from raidkompass import einstellungen, serverzeit
 from raidkompass.app.diagnose import bereinigen
 from raidkompass.app.stufen import Stand
 from raidkompass.dateien import atomar_schreiben
@@ -23,9 +23,6 @@ from raidkompass.pfade import ereignis_schema
 from raidkompass.version import VERSION
 
 DATEINAME = "ereignisse.jsonl"
-
-
-ZEITFORMAT = "%Y-%m-%dT%H:%M:%SZ"  # Format des Servers, z. B. 2026-12-11T19:59:00Z
 
 
 def _jetzt() -> datetime:
@@ -76,7 +73,7 @@ class Ereignisse:
                 "nr": nr,
                 "art": art,
                 "sv": max(definition["sv"]),
-                "zeit": self._jetzt().strftime(ZEITFORMAT),
+                "zeit": self._jetzt().strftime(serverzeit.FORMAT),
                 "daten": felder,
                 "konto": konto,
             }
@@ -85,6 +82,10 @@ class Ereignisse:
                 f.write(json.dumps(eintrag, ensure_ascii=False) + "\n")
         self.neu.set()
         return eintrag
+
+    def feld(self, art: str, name: str) -> dict:
+        """Beschreibung eines Felds im Schema (Typ und Grenzen)."""
+        return self._schema["arten"][art]["felder"][name]
 
     def fehler(self, code: str, modul: str, zeile: int) -> dict | None:
         """Meldet eine Ausnahme, gedrosselt (Unterdrueckte zaehlen beim naechsten Mal mit, bei
@@ -115,7 +116,7 @@ class Ereignisse:
         Raeumt dabei auf: ohne Konto, zu alt oder (bei bekanntem Konto) von einem anderen Konto.
         """
         konto = self.stufen.konto
-        grenze_zeit = (self._jetzt() - self._max_alter).strftime(ZEITFORMAT)
+        grenze_zeit = (self._jetzt() - self._max_alter).strftime(serverzeit.FORMAT)
         with self._sperre:
             alle = self._lesen()
             bleiben = [

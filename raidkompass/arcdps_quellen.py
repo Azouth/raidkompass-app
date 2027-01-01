@@ -228,7 +228,7 @@ def konfig_laden(umgebung: dict | None = None, roh: dict | None = None) -> dict:
     """Liest und prueft `arcdps_einrichten.json`; mit gueltigem Testhaken zeigt alles dorthin. `roh`
     ersetzt die Datei (Tests). Im Testmodus ist nur noch der Host des Testservers erlaubt.
     """
-    kfg = copy.deepcopy(roh) if roh is not None else konfig_datei("arcdps_einrichten.json")
+    kfg = copy.deepcopy(roh if roh is not None else konfig_datei("arcdps_einrichten.json"))
     _konfig_pruefen(kfg)
     basis = testbasis(umgebung)
     if basis:

@@ -6,27 +6,27 @@ Balance-Termin oder `pruefung.status` ist weder `ok` noch `quelle_alt`; solche B
 
 from __future__ import annotations
 
+import functools
 import json
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from raidkompass import ausruestung, build_abgleich, snowcrows_links, sprache
+from raidkompass import build_abgleich, snowcrows_links, sprache
 from raidkompass.konfig import konfig_datei, konfig_pfad
 
 ORDNER = "builds"
 QUELLE_ALT = "quelle_alt"
-QUELLEN = "build_quellen.json"
 
 
-def quellen() -> dict:
-    """Herkunft der Builds: Ordner, Hosts, Lizenz je `quelle.art` und die Danke-Liste."""
-    return konfig_datei(QUELLEN)
+def ordner() -> Path:
+    """Ordner der eingebauten Builds. Tests ersetzen ihn durch feste Muster-Builds."""
+    return konfig_pfad(ORDNER)
 
 
 def dateien(wurzel: Path | None = None) -> dict[str, dict]:
     """Alle Build-Dateien als {relativer Pfad: Inhalt}, z. B. `metabattle/heal-firebrand.json`."""
-    wurzel = wurzel or konfig_pfad(ORDNER)
+    wurzel = wurzel or ordner()
     return {
         p.relative_to(wurzel).as_posix(): json.loads(p.read_text(encoding="utf8"))
         for p in sorted(wurzel.rglob("*.json"))
@@ -34,17 +34,27 @@ def dateien(wurzel: Path | None = None) -> dict[str, dict]:
 
 
 def laden(wurzel: Path | None = None) -> list[dict]:
-    """Alle Builds, sortiert nach Klasse, Rolle und Name; Texte in der Sprache der App."""
+    """Alle Builds, sortiert nach Klasse, Rolle und Name; Texte in der Sprache der App. Die Builds
+    sind geteilt, darum nie veraendern."""
+    return list(_laden_in(wurzel or ordner(), sprache.aktuell()))
+
+
+@functools.lru_cache(maxsize=8)
+def _laden_in(wurzel: Path, code: str) -> tuple[dict, ...]:
+    """Builds aus `wurzel` in der Sprache `code`, einmal je Ordner und Sprache gelesen: jede
+    Build-Seite und jeder Abgleich braucht alle."""
     regeln = konfig_datei("raid_builds.json")
     klassen = [k["id"] for k in regeln["klassen"]]
     rollen = regeln["rollen"]
     builds = [
-        sprache.ueberlagern("builds", pfad.removesuffix(".json"), b)
+        sprache.ueberlagern("builds", pfad.removesuffix(".json"), b, code)
         for pfad, b in dateien(wurzel).items()
     ]
-    return sorted(
-        builds,
-        key=lambda b: (klassen.index(b["klasse"]), rollen.index(b["rolle"]), b["anzeige_name"]),
+    return tuple(
+        sorted(
+            builds,
+            key=lambda b: (klassen.index(b["klasse"]), rollen.index(b["rolle"]), b["anzeige_name"]),
+        )
     )
 
 
@@ -111,7 +121,7 @@ def _bezug(attribute: set, plaetze: list[str], regeln: dict) -> dict:
     den Texten; None, wenn die Kombination nicht in `bezug` steht (dann nichts kaufbar)."""
     eintrag = next((e for e in regeln["bezug"] if set(e["attribute"]) == attribute), None)
     kaufbar = set(eintrag["kaufbar"]) if eintrag else set()
-    arten = ausruestung.regeln_laden()["plaetze"]
+    arten = konfig_datei("ausruestung.json")["plaetze"]
     zaehlung: dict[str, int] = {}
     for platz in plaetze:
         art = arten[platz]
@@ -135,7 +145,7 @@ def ersatz(build: dict, regeln: dict | None = None) -> str | None:
 def quelle_info(build: dict) -> dict:
     """Was die Oberflaeche zur Quelle braucht, aus `build_quellen.json` (nie aus der Datei):
     Lizenzname, ob wir geaendert haben, und welche Seite der Rotations-Knopf oeffnet."""
-    arten = quellen()["arten"]
+    arten = konfig_datei("build_quellen.json")["arten"]
     art = arten[build["quelle"]["art"]]
     host = (urlsplit(build["links"]["rotation"]).hostname or "").removeprefix("www.")
     rotation = next((a for a, q in arten.items() if host in q["hosts"]), "andere")
@@ -208,7 +218,7 @@ def uebersicht(builds: list[dict], termine: list[str], heute: date) -> dict:
         "rollen": regeln["rollen"],
         "sonderrollen": regeln["sonderrollen"],
         "hilf_mir_waehlen": regeln["hilf_mir_waehlen"],
-        "danke": [d["name"] for d in quellen()["danke"]],
+        "danke": [d["name"] for d in konfig_datei("build_quellen.json")["danke"]],
     }
 
 

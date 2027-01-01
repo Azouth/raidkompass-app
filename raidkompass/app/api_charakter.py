@@ -13,11 +13,11 @@ import threading
 from collections.abc import Callable
 from pathlib import Path
 
-from raidkompass import ausruestung, gw2api, tresor
+from raidkompass import eingabe, gw2api, tresor
 from raidkompass.app.abruf import Abrufer
 from raidkompass.dateien import atomar_schreiben
 from raidkompass.gw2api import Antwort, Gw2Api
-from raidkompass.konfig import Konfig
+from raidkompass.konfig import Konfig, konfig_datei
 
 log = logging.getLogger("raidkompass")
 _ZUGANG = threading.Lock()
@@ -210,7 +210,7 @@ class CharakterApi:
         Charaktere darunter werden gezaehlt (`unter_80`), nicht still weggelassen.
         """
         gw2 = self._gw2_zugang()
-        stufe_min = ausruestung.regeln_laden()["stufe_min"]
+        stufe_min = konfig_datei("ausruestung.json")["stufe_min"]
         namen = gw2.hole("charaktere", gw2api.CHARAKTERE)
         if namen.daten is None:
             return seitendaten(namen, charaktere=[], unter_80=0, auswahl={}, vorlagen=[])
@@ -268,7 +268,7 @@ def vorlage_waehlen(vorlagen: list[dict], tab: object) -> dict | None:
 
 def _vorlage_gueltig(vorlage: object) -> bool:
     """Nummer einer Ausruestungsvorlage (1 bis 100, wie `gw2api.Vorlage.tab`)."""
-    return isinstance(vorlage, int) and not isinstance(vorlage, bool) and 1 <= vorlage <= 100
+    return eingabe.ganz(vorlage, 1, 100)
 
 
 def rechte_bewerten(vorhanden: list[str], liste: dict) -> dict:

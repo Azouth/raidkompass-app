@@ -147,9 +147,7 @@
       feld.placeholder = App.t("hilfe.nachricht_platzhalter");
       const label = el("label", "label", App.t("hilfe.nachricht_label", { name }));
       label.htmlFor = feld.id;
-      const meldung = el("p", "zugang-meldung");
-      meldung.hidden = true;
-      meldung.setAttribute("role", "alert");
+      const meldung = Dom.meldung();
       const senden = knopf(App.t("hilfe.senden"), async () => {
         senden.disabled = true;
         const antwort = await App.api("hilfe_hinweis", p.sitzung, "nachricht", feld.value);

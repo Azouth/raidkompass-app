@@ -100,8 +100,7 @@ const Update = (() => {
       knoepfe.querySelectorAll(".knopf").forEach((k) => { k.disabled = true; });
       teil.querySelectorAll(".zugang-rueckfall").forEach((alt) => alt.remove());
       if (neu) neu.hidden = false;
-      meldung.hidden = false;
-      meldung.textContent = App.t("update.laedt", { prozent: 0 });
+      Dom.melden(meldung, App.t("update.laedt", { prozent: 0 }));
       let z = await App.api("update_laden");
       spur.hidden = false;
       bitteWarten.hidden = false;
@@ -177,20 +176,8 @@ const Update = (() => {
   function zeigen() {
     if (!verfuegbar()) return;
     if (!fenster) {
-      fenster = el("div", "zugang-overlay update-overlay");
-      fenster.setAttribute("role", "dialog");
-      fenster.setAttribute("aria-modal", "true");
-      fenster.setAttribute("aria-labelledby", "update-titel");
-      document.body.appendChild(fenster);
-      // Tastenkuerzel der Huelle (Reiter wechseln) duerfen hinter dem Fenster nicht wirken; Esc heisst "Spaeter".
-      document.addEventListener("keydown", (e) => {
-        if (!offen()) return;
-        // Liegt ein anderer Dialog darueber (Hilfe-Angebot) und hat den Fokus, gehoert die Taste ihm.
-        const anderer = e.target.closest && e.target.closest("[role=dialog]");
-        if (anderer && !fenster.contains(anderer)) return;
-        if (e.key === "Escape" && !laeuft) spaeter();
-        e.stopImmediatePropagation();
-      }, true);
+      // Esc heisst "Spaeter", nur nicht waehrend des Ladens.
+      fenster = Fenster.anlegen("zugang-overlay update-overlay flaeche", { rang: 1, titel: "update-titel", beiEsc: () => { if (!laeuft) spaeter(); } });
     }
     const karte = el("div", "zugang-karte update-karte");
     const marke = el("div", "zugang-marke");
@@ -198,10 +185,8 @@ const Update = (() => {
     const h = el("h1", "", App.t("update.titel"));
     h.id = "update-titel";
     karte.append(marke, h, ...teile(status, false, null));
-    fenster.replaceChildren(karte);
-    fenster.hidden = false;
-    const huelle = document.querySelector(".huelle");
-    if (huelle) huelle.inert = true;
+    Fenster.inhalt(fenster, karte);
+    Fenster.oeffnen(fenster);
     // Fokus auf die Karte, nicht auf "Jetzt aktualisieren": das Fenster kann waehrend einer Eingabe
     // aufspringen, ein Enter fuer die App darf dann kein Update starten.
     karte.tabIndex = -1;
@@ -209,15 +194,11 @@ const Update = (() => {
     kopfKnopf();
   }
 
-  function offen() {
-    return fenster !== null && !fenster.hidden;
-  }
+  const offen = () => Fenster.offen(fenster);
 
   function spaeter() {
     verschoben = status && status.version;
-    if (fenster) fenster.hidden = true;
-    const huelle = document.querySelector(".huelle");
-    if (huelle && !Zugang.offen()) huelle.inert = false;
+    if (fenster) Fenster.schliessen(fenster);
     kopfKnopf();
   }
 
@@ -258,7 +239,7 @@ const Update = (() => {
   /** Zeigt das Fenster, sobald kein Zugang-Overlay (Anmeldung, Einfuehrung) mehr offen ist. */
   function bereitZeigen() {
     if (Zugang.offen()) {
-      setTimeout(bereitZeigen, 2000);
+      Zugang.nachZu(bereitZeigen);
       return;
     }
     if (!offen() && status && status.version !== verschoben) zeigen();
@@ -305,7 +286,7 @@ const Update = (() => {
    * dann nicht noch einmal auf, oben rechts bleibt der Knopf "Neue Version".
    */
   function angebotZeigen(zeigenIm, zurueck) {
-    if (fenster) fenster.hidden = true; // ein Fenster genuegt
+    if (fenster) Fenster.schliessen(fenster); // ein Fenster genuegt
     const ziel = status.version;
     zeigenIm(App.t("update.titel"), teile(status, false, null, null, () => {
       verschoben = ziel;
@@ -321,7 +302,7 @@ const Update = (() => {
    * Version selbst; findet es keine, erscheint gleich der Rueckfall.
    */
   function pflichtZeigen(zeigenIm, stand) {
-    if (fenster) fenster.hidden = true; // ein Fenster genuegt; der Fortschritt laeuft in Python weiter
+    if (fenster) Fenster.schliessen(fenster); // ein Fenster genuegt; der Fortschritt laeuft in Python weiter
     const suche = el("p", "zugang-warten", App.t("update.sucht"));
     suche.setAttribute("aria-live", "polite");
     zeigenIm(App.t("update.pflicht_titel"), [el("p", "zugang-text", App.t("update.pflicht_grund")), suche]);
@@ -336,5 +317,5 @@ const Update = (() => {
     })();
   }
 
-  return { starten, pruefen, pflichtZeigen, angebot, angebotZeigen, offen };
+  return { starten, pruefen, pflichtZeigen, angebot, angebotZeigen };
 })();

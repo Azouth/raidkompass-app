@@ -3,7 +3,7 @@
    geprueft. Die Seite sucht und erbt nichts selbst, `guide(slug).ansicht` liefert alles aufgeloest. */
 
 (() => {
-  const { el, mit } = Dom;
+  const { el, mit, knopf } = Dom;
   // Texte ohne Laengengrenze (Grafik.text); die Engine kuerzt ihre auf Beschriftungslaenge.
   const { istObjekt, text } = Grafik;
   const { eigen, liste } = ArenaGrund.pruefen;
@@ -46,14 +46,6 @@
   }
 
   /* ---------------------------------------------------------------- kleine Bausteine */
-
-  function knopf(klasse, inhalt, aktion, fokus) {
-    const k = mit("button", klasse, ...inhalt);
-    k.type = "button";
-    if (fokus) k.dataset.fokus = fokus;
-    k.addEventListener("click", aktion);
-    return k;
-  }
 
   /** Karte mit Titel und kurzer Unterzeile rechts; `id` ist das Sprungziel eines Abschnitts. */
   function karte(id, titel, unter, ...inhalt) {
@@ -109,7 +101,7 @@
       const marke = STAND[stand] ? standPill(stand, true) : stand === OHNE_MARKE || stand === undefined ? null : el("span", "gd-arbeit", t("stand_kurz.arbeit"));
       const name = el("span", "gd-boss-name", text(eigen(b, "name")) || bSlug);
       const fuss = mit("span", "gd-boss-fuss", schwierigkeitZeichnen(eigen(b, "schwierigkeit")), marke);
-      const zeile = knopf("gd-boss", [name, fuss], () => App.oeffnen("guides", { slug: bSlug }));
+      const zeile = knopf([name, fuss], () => App.oeffnen("guides", { slug: bSlug }), { klasse: "gd-boss" });
       zeile.dataset.slug = bSlug;
       zeile.dataset.suche = suchText(b);
       gruppe.append(zeile);
@@ -182,7 +174,7 @@
 
   /** Zurueck zur Uebersicht aller Guides (neben einem offenen Guide steht keine Liste). */
   function zurueckZurListe() {
-    return knopf("knopf gd-zur-liste", [t("alle_bosse")], () => App.oeffnen("guides", {}));
+    return knopf(t("alle_bosse"), () => App.oeffnen("guides", {}), { klasse: "knopf gd-zur-liste" });
   }
 
   /* ---------------------------------------------------------------- Detail: Zustand */
@@ -286,7 +278,7 @@
     const ort = gruppe === "weitere" ? t("encounter_einzeln") : gruppe ? t("encounter_ort", { gruppe: t(`encounter_gruppen.${gruppe}`) }) : Number.isInteger(nr) ? t("wing_boss", { wing, nr: App.zahl(nr) }) : t("wing_kurz", { wing });
     const modi = MODI.filter((m) => istObjekt(eigen(eigen(g, "modi"), m)));
     const wahl = mit("div", "gd-modi", ...modi.map((m) => {
-      const k = knopf(`chip${m === zustand.modus ? " an" : ""}`, [modusName(m)], () => ansicht.setzen({ modus: m }), `modus:${m}`);
+      const k = knopf(modusName(m), () => ansicht.setzen({ modus: m }), { klasse: `chip${m === zustand.modus ? " an" : ""}`, daten: { fokus: `modus:${m}` } });
       k.setAttribute("aria-pressed", String(m === zustand.modus));
       return k;
     }));
@@ -294,7 +286,7 @@
     if (modi.length === 1) wahl.append(el("span", "gd-unter", t(gruppe ? "kein_cm" : "ohne_cm")));
     // Nur Admins sehen den Knopf; ob sie schreiben duerfen, prueft der Server trotzdem bei jeder Anfrage.
     if (eigen(daten, "editor") === true && !ansicht.eingebettet) {
-      const bearbeiten = knopf(`knopf${ansicht.editor ? " akzent" : ""}`, [ansicht.editor ? t("eigen.bearbeiten_zu") : t("eigen.bearbeiten")], () => ansicht.editorUmschalten(), "bearbeiten");
+      const bearbeiten = knopf(ansicht.editor ? t("eigen.bearbeiten_zu") : t("eigen.bearbeiten"), () => ansicht.editorUmschalten(), { klasse: `knopf${ansicht.editor ? " akzent" : ""}`, daten: { fokus: "bearbeiten" } });
       bearbeiten.setAttribute("aria-pressed", String(Boolean(ansicht.editor)));
       wahl.append(bearbeiten);
     }
@@ -400,8 +392,7 @@
     for (const r of ansicht.a.rollen) {
       const { id } = r;
       const an = !ansicht.alles && id === zustand.rolle;
-      const k = knopf(`gd-rolle${r.unter ? " gd-unterrolle" : ""}${an ? " an" : ""}`, [el("b", "", text(r.name) || id), el("span", "", text(r.kurz))],
-        () => ansicht.setzen({ rolle: id }, { alles: false }), `rolle:${id}`);
+      const k = knopf([el("b", "", text(r.name) || id), el("span", "", text(r.kurz))], () => ansicht.setzen({ rolle: id }, { alles: false }), { klasse: `gd-rolle${r.unter ? " gd-unterrolle" : ""}${an ? " an" : ""}`, daten: { fokus: `rolle:${id}` } });
       k.setAttribute("aria-pressed", String(an));
       // Plaetze einer Rotation in einen gemeinsamen Rahmen mit dem Namen der Gruppe.
       const rot = r.rotation;
@@ -478,10 +469,10 @@
     const platzFrage = gruppeOhnePlatz(ansicht) ? el("p", "gd-rotation-satz", t("rotation_platz_waehlen")) : null;
     const satzKasten = mit("div", "gd-satz", rotationZeile(ansicht, rolle, rotation),
       unserSatz ? Dom.pill(t("eigen.bei_uns"), "akzent") : null, unserSatz || satz || t("ohne_satz"), platzFrage,
-      bei && bei.satz ? knopf("text-link gd-standard", [ansicht.standardZeigen ? t("eigen.unser_satz") : t("eigen.standard_zeigen")], () => {
+      bei && bei.satz ? knopf(ansicht.standardZeigen ? t("eigen.unser_satz") : t("eigen.standard_zeigen"), () => {
         ansicht.standardZeigen = !ansicht.standardZeigen;
         ansicht.setzen({});
-      }, "standard") : null,
+      }, { klasse: "text-link gd-standard", daten: { fokus: "standard" } }) : null,
       bei && bei.notiz ? beiUnsKasten(bei.notiz) : null,
       LeadPlan.notiz(ansicht, { art: "schritt", id: zustand.schritt }), LeadPlan.notiz(ansicht, { art: "rolle", id: zustand.rolle }));
     satzKasten.setAttribute("aria-live", "polite");
@@ -489,7 +480,7 @@
     const steuer = mit("div", "gd-steuer",
       mit("div", "gd-arena-kopf", mit("span", "gd-arena-titel", t("arena"), Dom.pill(t("fan_grafik"))), bedien,
         GuideSzenen.listeVon(ansicht.a) && !ansicht.eingebettet
-          ? knopf("text-link sz-szenen-link", [App.t("guide_szenen.szenen_ansicht")], () => ansicht.setzen({ ansicht: "szenen" }), "szenen-ansicht") : null),
+          ? knopf(App.t("guide_szenen.szenen_ansicht"), () => ansicht.setzen({ ansicht: "szenen" }), { klasse: "text-link sz-szenen-link", daten: { fokus: "szenen-ansicht" } }) : null),
       ansicht.herkunft ? mit("div", "gd-herkunft", mit("p", "", el("span", "label", t("aus_kampf")), el("b", "", ansicht.herkunft.name),
         ansicht.herkunft.log ? el("span", "gd-logname", t("im_log", { name: ansicht.herkunft.log })) : null),
         el("p", "gd-herkunft-satz", t("aus_kampf_satz"))) : null,
@@ -500,19 +491,18 @@
     ansicht.legendePlatz = el("div", "gd-legende-platz");
     const schrittListe = mit("div", "gd-schritte", ...schritte.map((s, i) => {
       const an = !ansicht.alles && i === index;
-      const k = knopf(`gd-schritt${an ? " an" : ""}`, [el("span", "gd-nr", App.zahl(i + 1)), mit("span", "", el("b", "", text(eigen(s, "titel")) || text(s.id)), el("span", "gd-hp", text(eigen(s, "hp"))))],
-        () => ansicht.setzen({ schritt: text(s.id) }, { alles: false }), `schritt:${text(s.id)}`);
+      const k = knopf([el("span", "gd-nr", App.zahl(i + 1)), mit("span", "", el("b", "", text(eigen(s, "titel")) || text(s.id)), el("span", "gd-hp", text(eigen(s, "hp"))))], () => ansicht.setzen({ schritt: text(s.id) }, { alles: false }), { klasse: `gd-schritt${an ? " an" : ""}`, daten: { fokus: `schritt:${text(s.id)}` } });
       k.setAttribute("aria-pressed", String(an));
       return k;
     }));
     const naechster = eigen(ansicht.daten, "naechster");
     const letzter = index === schritte.length - 1;
-    const zurueck = knopf("knopf", [t("zurueck")], () => ansicht.blaettern(-1), "zurueck");
+    const zurueck = knopf(t("zurueck"), () => ansicht.blaettern(-1), { daten: { fokus: "zurueck" } });
     zurueck.disabled = ansicht.alles || index <= 0;
     const weiterText = letzter && istObjekt(naechster) ? t("naechster_boss", { name: text(naechster.name) }) : t("weiter");
-    const weiter = knopf("knopf akzent", [weiterText], () => ansicht.blaettern(1), "weiter");
+    const weiter = knopf(weiterText, () => ansicht.blaettern(1), { klasse: "knopf akzent", daten: { fokus: "weiter" } });
     weiter.disabled = ansicht.alles || (letzter && !istObjekt(naechster));
-    const alles = knopf(`chip${ansicht.alles ? " an" : ""}`, [ansicht.alles ? t("alles_zurueck") : t("alles")], () => ansicht.setzen({}, { alles: !ansicht.alles }), "alles");
+    const alles = knopf(ansicht.alles ? t("alles_zurueck") : t("alles"), () => ansicht.setzen({}, { alles: !ansicht.alles }), { klasse: `chip${ansicht.alles ? " an" : ""}`, daten: { fokus: "alles" } });
     alles.setAttribute("aria-pressed", String(ansicht.alles));
     const rechts = mit("div", "gd-rechts", schrittListe,
       mit("div", "gd-nav", zurueck, weiter),
@@ -563,10 +553,10 @@
   function schritteMit(ansicht, schluessel) {
     const treffer = ansicht.schritte.filter((s) => s.mechaniken.map(text).includes(schluessel));
     if (!treffer.length) return null;
-    return mit("div", "gd-kachel-schritte", el("span", "label", t("kommt_in")), ...treffer.map((s) => knopf("text-link", [text(eigen(s, "titel")) || text(s.id)], () => {
+    return mit("div", "gd-kachel-schritte", el("span", "label", t("kommt_in")), ...treffer.map((s) => knopf(text(eigen(s, "titel")) || text(s.id), () => {
       ansicht.setzen({ schritt: text(s.id) }, { alles: false });
       springen(ansicht, "schritte");
-    }, `kachel-schritt:${schluessel}:${text(s.id)}`)));
+    }, { klasse: "text-link", daten: { fokus: `kachel-schritt:${schluessel}:${text(s.id)}` } })));
   }
 
   /** Pille "nur CM" als Element; Darstellung liefert sie als HTML, wie in der Auswertung (gleiche Pille an beiden Orten). */
@@ -730,7 +720,7 @@
       const angaben = [text(eigen(v, "kanal")), datum(eigen(v, "datum")), ["erklaerung", "pov", "rekord"].includes(art) ? t(`video_art.${art}`) : "",
         MODI.includes(modus) ? modusName(modus) : "", zeit].filter(Boolean).join(" · ");
       const unser = herkunft === "eigen";
-      return knopf("gd-video", [mit("span", "", mit("b", "", unser ? Dom.pill(t("eigen.bei_uns"), "akzent") : null, text(eigen(v, "titel")) || "–"), el("span", "gd-quelle", angaben)), el("span", "gd-video-pfeil", "↗")], async () => {
+      return knopf([mit("span", "", mit("b", "", unser ? Dom.pill(t("eigen.bei_uns"), "akzent") : null, text(eigen(v, "titel")) || "–"), el("span", "gd-quelle", angaben)), el("span", "gd-video-pfeil", "↗")], async () => {
         // Im Editor zeigt die Liste den Entwurf; seine Videos kennt Python erst nach dem Veroeffentlichen.
         if (unser && ansicht.editor) {
           meldung.textContent = t("eigen.video_entwurf");
@@ -738,7 +728,7 @@
         }
         const antwort = await App.api("video_oeffnen", ansicht.zustand.slug, nr, herkunft);
         meldung.textContent = antwort.fehler ? t("video_fehler") : t("video_offen");
-      });
+      }, { klasse: "gd-video" });
     };
     const zeilen = [...unsere.map(zeile("eigen")), ...videos.map(zeile("standard"))].filter(Boolean);
     return karte("videos", t("videos_titel"), t("videos_unter"), mit("div", "gd-videos", ...zeilen), meldung);
@@ -771,7 +761,7 @@
 
   /** Bausteine dieser Seite fuer die Szenen-Ansicht (seiten/guide_szenen.js), damit Kopf und Karten gleich bleiben. */
   const BAUSTEINE = {
-    knopf, karte, beiUns, kopfZeichnen, cmKarte, mechanikKarte, geplantKarte, cheeseKarte, videoKarte, mehrZeile, verwaistKarte,
+    karte, beiUns, kopfZeichnen, cmKarte, mechanikKarte, geplantKarte, cheeseKarte, videoKarte, mehrZeile, verwaistKarte,
     kartenArt: (art) => KARTEN_ARTEN[art] ?? null,
   };
 
@@ -1002,10 +992,10 @@
       const status = el("span", "gd-kopiert");
       status.setAttribute("aria-live", "polite");
       // Die erste Wegmarke ist der empfohlene Weg, darum hervorgehoben; eine Meldung gilt nur fuer den letzten Code.
-      const k = knopf(i === 0 ? "knopf akzent" : "knopf", [t("uebung.kopieren")], async () => {
+      const k = knopf(t("uebung.kopieren"), async () => {
         for (const alt of status.closest(".gd-wegmarken")?.querySelectorAll(".gd-kopiert") || []) alt.textContent = "";
         status.textContent = (await Dom.kopieren(code)) ? t("uebung.kopiert") : t("uebung.kopier_fehler");
-      }, `kopieren:${i}`);
+      }, { klasse: i === 0 ? "knopf akzent" : "knopf", daten: { fokus: `kopieren:${i}` } });
       k.setAttribute("aria-label", t("uebung.kopieren_name", { name: text(eigen(w, "name")) }));
       const hinweis = text(eigen(w, "hinweis"));
       return mit("div", "gd-wegmarke", mit("span", "gd-wegmarke-name ohne-begriff", el("b", "", text(eigen(w, "name"))),

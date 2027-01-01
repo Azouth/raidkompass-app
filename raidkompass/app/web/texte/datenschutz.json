@@ -1,10 +1,10 @@
 {
  "hinweis": "Datenschutzhinweis der App und der Server-Seite /datenschutz. Platzhalter {verantwortlicher}, {anschrift}, {email} und {stand} kommen aus app.json. Neue Inhalte brauchen eine neue Version.",
- "version": 21,
+ "version": 22,
  "_textversionen": "Version je Zustimmungstext. Die App schickt sie mit jeder Wahl an den Server (Nachweis nach Art. 7 Abs. 1). Aendert sich ein Text, steigt seine Nummer; tests/app/test_018_textversionen.py haelt dafuer den Fingerabdruck jedes Texts fest.",
  "textversionen": {
   "fehler": 3,
-  "freiwillig": 3,
+  "freiwillig": 4,
   "hilfesitzung": 1,
   "bedingungen": 6,
   "notizen_senden": 2
@@ -16,7 +16,7 @@
    "name": "Konto und Zugang",
    "stufe": "pflicht",
    "was": "Discord-ID, Discord-Name, Rolle (Betreiber oder Mitglied), Sperre durch den Betreiber mit Grund, erste und letzte Anmeldung, Tag des letzten Kontakts. Ohne Gilde: seit wann, und welche Gilde dir den Beitritt anbietet, mit deiner Antwort",
-   "wozu": "Zugang zu Raidkompass",
+   "wozu": "Zugang zu Raidkompass; den Tag des letzten Kontakts auch für die Löschung nach 12 Monaten und für die Anzeige für den Admin",
    "wer": "der Betreiber; die Verwalter deiner Gilde sehen nur deinen Namen",
    "grundlage": "lit. b, Sperre lit. f",
    "wie_lange": "bis du dein Konto löschst; nach 12 Monaten ohne Kontakt automatisch; wartest du nur auf Freischaltung, nach 30 Tagen. Ein Angebot zum Beitritt, bis du beitrittst oder den Discord-Server verlässt"
@@ -65,11 +65,11 @@
    "id": "betreiber_anzeige",
    "name": "Anzeige für den Admin",
    "stufe": "betreiber_anzeige",
-   "was": "Anzeige „verbunden“ und die zuletzt bekannte App-Version",
-   "wozu": "Überblick, wer welche Version nutzt",
-   "wer": "nur der Betreiber (Seite „Admin“)",
+   "was": "Anzeige „verbunden“, die zuletzt bekannte App-Version und der Tag, an dem du zuletzt da warst",
+   "wozu": "Überblick, wer Raidkompass nutzt und mit welcher Version",
+   "wer": "nur der Betreiber (Seite „Admin“), nie deine Gilde",
    "grundlage": "lit. f",
-   "wie_lange": "Verbindung nur jetzt; Version bis zur nächsten; Widerspruch löscht sie sofort"
+   "wie_lange": "Verbindung nur jetzt; Version bis zur nächsten; der Tag wie bei „Konto und Zugang“. Widerspruch löscht die Version sofort und blendet den Tag aus; ein Nein zu „Mehr Infos“ blendet den Tag ebenso aus"
   },
   {
    "id": "fehler",
@@ -85,8 +85,8 @@
    "id": "freiwillig",
    "name": "Mehr Infos für den Admin",
    "stufe": "freiwillig",
-   "was": "Ausgewertete Kämpfe (Boss, Modus, Zeit), nicht auswertbare Logs (Anzahl, Grund), App-Starts, App- und Spiel-Updates, wann du die App zuletzt offen hattest und benutzt hast, deine Einrichtung (Prüfergebnis, Versionen und Einstellungen der Zusatzprogramme, Zahl und Größe der Logs, nie Pfade); ob die App gerade offen ist, seit wann und ob du sie benutzt; ob du die Einführung fertig hast; das Ergebnis von „Für mich einrichten“",
-   "wozu": "dir schneller helfen: der Betreiber sieht es auf seiner Seite „Admin“",
+   "was": "Nutzung und Einrichtung: nicht auswertbare neue Logs (Grund), App-Starts und App-Updates, wann du die App zuletzt offen hattest und benutzt hast, deine Einrichtung (Prüfergebnis, Versionen und Einstellungen der Zusatzprogramme, Zahl und Größe der Logs, nie Pfade); ob die App gerade offen ist, seit wann und ob du sie benutzt; bis zu welchem Schritt du die Einführung gemacht hast; ob „Jetzt einrichten“ für arcdps geklappt hat, sonst der Grund",
+   "wozu": "dir bei der Einrichtung helfen und die App verbessern: der Betreiber sieht es auf seiner Seite „Admin“",
    "wer": "nur der Betreiber, nie deine Gilde",
    "grundlage": "lit. a",
    "wie_lange": "Ereignisse 30 Tage; Einrichtung und Zeitpunkte nur der letzte Stand; Abschalten löscht sofort"
@@ -336,13 +336,13 @@
   ]
  },
  "titel": "Datenschutzhinweis",
- "stand": "Stand: {stand}, Version 21",
+ "stand": "Stand: {stand}, Version 22",
  "kurz_titel": "Kurz gesagt",
  "kurz": [
   "Deine Logs bleiben auf deinem PC, die App wertet sie dort aus. Zahlen daraus bekommt der Server nur in drei Fällen: mit deinem Ja, in einer Hilfesitzung oder für den Rückblick eines Raid-Termins.",
   "Aus deinen Logs gehen keine Namen und Werte deiner Mitspieler an den Server. Ausnahme: was ein Raid-Lead selbst in Notizen und Zeichnungen an seine Gruppe schreibt.",
-  "Der Server kennt deinen Discord-Namen, deine Gilden und deine Rolle darin. Er sieht, ob deine App gerade verbunden ist und welche Version sie hat.",
-  "Fehlerberichte schickt die App nur mit deinem Ja. Für Angaben wie Boss und Kampfzeit gibt es eine eigene Zustimmung unter „Mehr Infos“.",
+  "Der Server kennt deinen Discord-Namen, deine Gilden und deine Rolle darin. Er sieht, ob deine App gerade verbunden ist und welche Version sie hat. Der Admin sieht das auch, dazu den Tag, an dem du zuletzt da warst; dem kannst du widersprechen.",
+  "Fehlerberichte schickt die App nur mit deinem Ja. Für Angaben zu Nutzung und Einrichtung gibt es eine eigene Zustimmung unter „Mehr Infos“.",
   "Unter „Mein Konto“ lädst du deine Daten herunter. Dort änderst du deine Wahl oder löschst dein Konto.",
   "Richtest du „Mein Charakter“ ein, speichert die App deinen GW2-API-Schlüssel nur auf deinem PC und schickt ihn nur an ArenaNet.",
   "Für Downloads und „Mein Charakter“ fragt die App direkt bei fremden Seiten wie GitHub und ArenaNet. Die sehen deine IP-Adresse.",
@@ -376,7 +376,7 @@
   {
    "titel": "Was liegt auf dem Server, wofür und wie lange?",
    "absaetze": [
-    "Gesetzlich musst du nichts angeben. Ohne Discord-Anmeldung geht die App mit Server aber nicht. „Nur mit deinem Ja“ und „Nur wenn du es einschaltest“ sind freiwillig. Sagst du Nein, läuft die App genauso.",
+    "Gesetzlich musst du nichts angeben. Ohne Discord-Anmeldung geht die App mit Server aber nicht. „Nur mit deinem Ja“ und „Nur wenn du es einschaltest“ sind freiwillig. Sagst du Nein, läuft die App genauso. Die Anzeige für den Admin kommt ohne Frage; ihr kannst du widersprechen (unten unter „Widerspruch“).",
     "Zum Raidkompass-Team gehören der Betreiber (der Verantwortliche oben) und Menschen, die ihm helfen. Zurzeit ist das nur der Betreiber. Nur er hat in der App die Seite „Admin“. Kommt jemand dazu, steht es vorher hier. Was deine Gilde sieht, steht unter „Gilden“. Die Rechtsgrundlage jeder Zeile steht unten unter „Rechtliches im Detail“.",
     "Beim Raid-Abend sehen die freigeschalteten Mitglieder der Gilde den Namen des Leads, bis der Abend endet. Notizen, Marker und Zeichnungen sehen sie erst, wenn der Lead „An Gruppe senden“ klickt; vorher geht nichts hinaus, auch nicht beim Start. Läuft „Gruppe schaut mit“, gehen nach dem ersten Senden neue Zeichnungen und Marker von selbst hinaus, neue Notizen und Beschriftungen nicht. Vor dem ersten Senden in einem Abend zeigt die App die Warnung „Alle in deiner Gilde lesen mit“. Der Lead bestätigt, dass er für seine Texte und Zeichnungen verantwortlich ist. Den gesendeten Plan hält der Server nur bis zum Ende des Abends. Dass ein Log zu einem Abend passt, schützt den Plan nicht: Jeder Freigeschaltete der Gilde kann ihn abrufen. Schreib darum keine privaten Dinge in Notizen oder Zeichnungen.",
     "Mit dem Haken „Meine Konten zuordnen“ schickt die App ein Kürzel deiner Konten mit. Das Kürzel ist pseudonymisiert: Wer dein Konto kennt, kann es nachrechnen, sonst erkennt es niemand. Jeder Abend bekommt ein neues Salz. Kontonamen sieht der Server nie.",
@@ -473,7 +473,7 @@
     "lit. a: deine Zustimmung, auch für Technik-Infos im Ticket",
     "lit. b: damit du die App und die Funktionen deiner Gilde nutzen kannst (Nutzungsbedingungen)",
     "lit. c: ich muss nachweisen können, was du erlaubt hast; soweit der Digital Services Act gilt, auch Meldungen zu Notizen, Zeichnungen, Fragen und Antworten",
-    "lit. f: berechtigtes Interesse, also Betrieb, Schutz vor Missbrauch, Zugang zu deiner Gilde, Nachweise und Hilfe für dich"
+    "lit. f: berechtigtes Interesse, also Betrieb, Schutz vor Missbrauch, Zugang zu deiner Gilde, Nachweise, Hilfe für dich und der Überblick des Betreibers, wer Raidkompass nutzt"
    ],
    "rechtliches": true
   },
@@ -492,7 +492,7 @@
    "titel": "Widerspruch",
    "hervorheben": true,
    "absaetze": [
-    "Wo ich mich auf lit. f stütze, kannst du jederzeit widersprechen. Der Anzeige für den Admin widersprichst du unter „Mein Konto“. Der Server löscht dann die gespeicherte Version sofort. Für alles andere genügt eine E-Mail an {email}.",
+    "Wo ich mich auf lit. f stütze, kannst du jederzeit widersprechen. Der Anzeige für den Admin widersprichst du unter „Mein Konto“. Der Server löscht dann die gespeicherte Version sofort, und der Admin sieht nicht mehr, an welchem Tag du zuletzt da warst. Ein Nein zu „Mehr Infos“ gilt für diesen Tag ebenso als Widerspruch. Für alles andere genügt eine E-Mail an {email}.",
     "Widersprichst du, höre ich auf. Ausnahme: Es gibt zwingende Gründe, etwa der Schutz vor Missbrauch bei einer Sperre. Das prüfe ich in deinem Fall und sage dir Bescheid."
    ]
   },

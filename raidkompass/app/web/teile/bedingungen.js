@@ -21,12 +21,9 @@ const Bedingungen = (() => {
 
   /** Teile der Overlay-Karte; `fertig(zugang)` bekommt nach "Annehmen" den neuen Zugang, nach "Später" null. */
   function teile(fertig) {
-    const meldung = el("p", "zugang-meldung");
-    meldung.hidden = true;
-    meldung.setAttribute("role", "alert");
+    const meldung = Dom.meldung();
     const melden = (text) => {
-      meldung.textContent = text;
-      meldung.hidden = false;
+      Dom.melden(meldung, text);
     };
     const haken = el("input");
     haken.type = "checkbox";

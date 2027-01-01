@@ -224,7 +224,7 @@ def linien_ende(start, ziel, laenge=None) -> tuple:
 
 def _laenge(roh: dict, mechaniken: dict):
     """Feste Laenge eines Strahls: an der Flaeche, sonst an ihrer Karte."""
-    karte = _objekt(mechaniken.get(text(roh.get("mechanik"))[:160]))
+    karte = _objekt(mechaniken.get(guide_ansicht.verweis(roh.get("mechanik"))))
     return roh.get("laenge", karte.get("laenge"))
 
 
@@ -328,7 +328,7 @@ def akteur_da(akteur: dict, t: float, variante: str | None = None) -> bool:
 def _flaeche(welt, mechaniken, uhr: Uhr, akteure: dict, roh: dict, welle_innen=None) -> dict:
     """Flaeche mit Lage, Sichtbarkeit und Schluesselbildern (Ableitungen). Eine Welle
     ohne `r_innen` ist ein Band am Rand: Innenradius `welle_innen` mal r (guide_regeln szene)."""
-    karte = _objekt(mechaniken.get(text(roh.get("mechanik"))[:160]))
+    karte = _objekt(mechaniken.get(guide_ansicht.verweis(roh.get("mechanik"))))
     zeit = _objekt(_feld(karte, "zeit"))
     von = _zahl(roh.get("von"), 0) or 0
     an = text(roh.get("an")) or None
@@ -713,7 +713,7 @@ def _wuerfe(welt, mechaniken, uhr: Uhr, akteure: dict, roh: dict) -> list[dict]:
     Quelle, als eigene Flaeche `<id>_<n>`, der `lebt` lang gerade nach aussen fliegt. Ein Flug
     ueber das Szenenende endet dort.
     """
-    karte = _objekt(mechaniken.get(text(roh.get("mechanik"))[:160]))
+    karte = _objekt(mechaniken.get(guide_ansicht.verweis(roh.get("mechanik"))))
     flug = _zahl(_objekt(karte.get("zeit")).get("lebt"), 1)
     takt = _zahl(roh.get("wurf_takt"), 50, 60000)
     von, bis = _zahl(roh.get("von"), 0) or 0, _zahl(roh.get("bis"), 0)
@@ -1044,20 +1044,3 @@ def liste_bauen(guide: dict, welt, mechaniken: dict, regeln: dict, arena: dict) 
 def _gilt_in(schritt: dict, modus: str) -> bool:
     nur = _liste(schritt.get("nur_in"))
     return not nur or modus in nur
-
-
-def eintrag_fuer(rueck: dict, ziel: dict) -> dict | None:
-    """Wohin ein altes Sprungziel (`guides.ziel`) in der neuen Ansicht fuehrt: Karte -> Eintrag,
-    sonst die Rolle, sonst der Abschnitt im Ablauf, sonst None (die Karte leuchtet dann in "Alle
-    Mechaniken").
-    """
-    rollen = rueck.get("rollen", {}).get(_feld(ziel, "rolle"), [])
-    eintrag = rueck.get("karten", {}).get(_feld(ziel, "mechanik"))
-    if eintrag:
-        passend = next((r for r in rollen if r["eintrag"] == eintrag), None)
-        return dict(passend) if passend else {"eintrag": eintrag}
-    schritt = _feld(ziel, "schritt")
-    im_schritt = rueck.get("schritte", {}).get(schritt, [])
-    if rollen:
-        return dict(next((r for r in rollen if r["eintrag"] in im_schritt), rollen[0]))
-    return {"ablauf": schritt} if schritt in rueck.get("schritte", {}) else None

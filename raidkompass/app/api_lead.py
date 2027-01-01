@@ -11,7 +11,16 @@ from datetime import UTC, datetime
 
 from kern.ui.api_basis import fehler_abfangen
 
-from raidkompass import abend, abend_lage, einstellungen, guides, katalog, noten, zusammenfassung
+from raidkompass import (
+    abend,
+    abend_lage,
+    einstellungen,
+    guides,
+    katalog,
+    noten,
+    serverzeit,
+    zusammenfassung,
+)
 from raidkompass.app.betrieb import Betrieb
 from raidkompass.app.zugang import FREI
 from raidkompass.bericht import BerichtFehler, bericht_fuer
@@ -93,7 +102,7 @@ class LeadApi:
         # Filtert die Kategorien schon vor `abend.abend`, damit fuer Golem- und Training-Kaempfe
         # kein Bericht gerechnet wird und `ohne_bericht` nur echte Luecken zaehlt.
         im_fenster = self._db.kaempfe_zeitraum(
-            abend.utc_text(fenster.von), abend.utc_text(fenster.bis)
+            serverzeit.text(fenster.von), serverzeit.text(fenster.bis)
         )
         kaempfe = [
             k

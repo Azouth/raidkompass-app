@@ -14,7 +14,7 @@ from fractions import Fraction
 from itertools import combinations, product
 
 from raidkompass import ausruestung
-from raidkompass.konfig import geteilt
+from raidkompass.konfig import konfig_datei
 
 KUPFER_JE_SILBER = 100
 # Eigene Infusionen gleicher Stufe: angelegte bleiben zuerst, dann ausgebaute, dann Bestand.
@@ -24,14 +24,9 @@ HERKUNFT = ("angelegt", "ausgebaut", "bestand")
 # ---------------------------------------------------------------- Grundlagen
 
 
-def regeln_laden() -> dict:
-    """Regeln aus `konfig/qualwiderstand.json`, geteilt (`konfig.geteilt`), darum nie veraendern."""
-    return geteilt("qualwiderstand.json")
-
-
 def bedarf(stufe: int, regeln: dict | None = None) -> int:
     """Noetiger Qual-Widerstand fuer eine Fraktalstufe (0 unter Stufe 20)."""
-    f = (regeln or regeln_laden())["formel"]
+    f = (regeln or konfig_datei("qualwiderstand.json"))["formel"]
     stufe = min(stufe, f["hoechststufe"])
     if stufe < f["ab_stufe"]:
         return 0
@@ -42,7 +37,7 @@ def bedarf(stufe: int, regeln: dict | None = None) -> int:
 
 def bereit_bis(wert: int, regeln: dict | None = None) -> int:
     """Hoechste Fraktalstufe, fuer die `wert` AR reichen."""
-    regeln = regeln or regeln_laden()
+    regeln = regeln or konfig_datei("qualwiderstand.json")
     stufen = range(1, regeln["formel"]["hoechststufe"] + 1)
     return max(s for s in stufen if bedarf(s, regeln) <= wert)
 
@@ -109,7 +104,7 @@ def _teile(vorlage: dict, items: dict, regeln: dict, slots: list[str]) -> tuple[
 def ar(vorlage: dict, items: dict, regeln: dict | None = None) -> dict:
     """AR der Vorlage (erster Waffensatz), `bereit_bis` (hoechste Fraktalstufe dafuer), Plaetze je
     Teil und Zahl nicht bewerteter Teile."""
-    regeln = regeln or regeln_laden()
+    regeln = regeln or konfig_datei("qualwiderstand.json")
     teile, nicht_bewertet = _teile(vorlage, items, regeln, regeln["plaetze"]["zaehlen"])
     wert = sum(sum(t["stufen"]) for t in teile)
     return {
@@ -134,7 +129,7 @@ def moegliche_aktionen(teile: list[dict], regeln: dict) -> tuple[list[tuple[str,
     """Platz-Aktionen `(art, slot)`, die an diesen Teilen gehen; dazu, ob ein Ring unklar blieb.
     Ringe: aufgestiegen mit weniger als 3 Plaetzen; Ruecken: aufgestiegen, 1 Platz.
     """
-    ring = ausruestung.regeln_laden()["ring"]
+    ring = konfig_datei("ausruestung.json")["ring"]
     regel = regeln["aktionen"]
     ist_ring, ist_ruecken = regel["ring_einstimmen"]["teil"], regel["ruecken_infundieren"]["teil"]
     aktionen, unklar = [], False
@@ -300,7 +295,7 @@ def plan(
     der Plan ohne und nennt sie in `hinweise`; `mischung` ist die billigste Mischung aller
     Stufen, falls billiger.
     """
-    regeln = regeln or regeln_laden()
+    regeln = regeln or konfig_datei("qualwiderstand.json")
     basis = ar(vorlage, items, regeln)
     z = regeln["ziel"]
     standard = ziel_standard(basis["bereit_bis"], fraktalstufe, regeln)
@@ -355,7 +350,7 @@ def plan(
 
     relikte_da = None
     if brieftasche is not None:
-        relikte_da = brieftasche.get(geteilt("waehrungen.json")["ids"]["relikte"], 0)
+        relikte_da = brieftasche.get(konfig_datei("waehrungen.json")["ids"]["relikte"], 0)
     ids, bestand = regeln["infusionen"], bestand or {}
     infusionen = range(ids["erste_id"], ids["letzte_id"] + 1)
     umgebung = {

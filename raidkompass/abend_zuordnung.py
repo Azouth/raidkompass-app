@@ -9,9 +9,9 @@ from __future__ import annotations
 import hashlib
 import hmac
 from collections.abc import Iterable, Sequence
-from datetime import UTC, datetime
 
-ZEIT_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
+from raidkompass import serverzeit
+
 # Server und Mitglied tragen dieselbe Zeichenfolge als Salz; ein Entschluesseln waere nur ein
 # weiterer Fehlerweg (Salz kaputt) ohne Gewinn.
 KONTEN_MAX = 3
@@ -42,14 +42,6 @@ def kuerzel_der_konten(konten: Iterable[str], salz: str) -> list[str]:
     return [kuerzel(k, salz) for k in list(gesehen.values())[:KONTEN_MAX]]
 
 
-def epoche(text: object) -> float | None:
-    """Epoche in Sekunden aus `2026-12-18T19:02:11Z`; None bei allem anderen."""
-    try:
-        return datetime.strptime(text, ZEIT_FORMAT).replace(tzinfo=UTC).timestamp()  # type: ignore[arg-type]
-    except (TypeError, ValueError):
-        return None
-
-
 def vorschlag(
     abende: Sequence[dict],
     konten_neuestes_log: Iterable[str],
@@ -68,7 +60,7 @@ def vorschlag(
     log_server = log_zeit + versatz
     treffer = []
     for abend in abende:
-        start = epoche(abend.get("start"))
+        start = serverzeit.sekunden(abend.get("start"))
         gemeldet = abend.get("kuerzel")
         salz = abend.get("salz")
         if start is None or not gemeldet or not isinstance(salz, str):

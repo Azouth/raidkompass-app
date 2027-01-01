@@ -16,9 +16,9 @@ from coach_server.entscheidungen import art_erlaubt, stufen
 from coach_server.uhr import text_zeit, zeit_text
 
 SCHEMA_PFAD = Path(__file__).with_name("schema") / "ereignisse.json"
-# Arten, die in der Karte des Leitstands stehen (letzter Kampf, letzter Fehler): Nach dem Speichern
-# bekommt der Leitstand die ganze neue Karte, damit er nichts selbst zusammenrechnen muss.
-KARTEN_ARTEN = frozenset({"kampf", "fehler"})
+# Arten, die in der Karte des Leitstands stehen (Einfuehrung, letzter Fehler): Nach dem Speichern
+# bekommt der Leitstand die ganze neue Karte, damit er nichts selbst zusammenrechnet.
+KARTEN_ARTEN = frozenset({"assistent", "fehler"})
 
 
 class Schema:
@@ -27,6 +27,7 @@ class Schema:
     def __init__(self, pfad: str | Path = SCHEMA_PFAD):
         self.daten = json.loads(Path(pfad).read_text(encoding="utf-8"))
         self.arten: dict = self.daten["arten"]
+        self.entfernt: list[str] = self.daten["entfernt"]
 
     def pruefen(self, art: object, sv: object, daten: object, von: str = "app") -> dict | None:
         """Gibt die bereinigten Daten zurueck oder None, wenn Art, `sv` oder ein Wert nicht passt.
@@ -214,9 +215,16 @@ class Ereignisse:
         return {"eintraege": eintraege, "gesamt": gesamt, "seite": seite}
 
     def bereinigen(self) -> int:
-        """Loescht Ereignisse, die aelter sind als die Aufbewahrungsfrist (30 Tage)."""
+        """Loescht Ereignisse, die aelter sind als die Aufbewahrungsfrist (30 Tage), und alle
+        Ereignisse entfernter Arten: Sie gehoeren zu keiner Stufe mehr, darum loeschte sie
+        sonst auch ein Nein nicht.
+        """
         grenze = zeit_text(
             self._d.uhr.jetzt() - timedelta(days=self._d.betrieb["aufbewahrung_tage"])
         )
         with self._d.db.verbinden() as c:
-            return c.execute("DELETE FROM ereignisse WHERE empfangen < ?", (grenze,)).rowcount
+            alt = c.execute("DELETE FROM ereignisse WHERE empfangen < ?", (grenze,)).rowcount
+            weg = c.executemany(
+                "DELETE FROM ereignisse WHERE art = ?", [(art,) for art in self.schema.entfernt]
+            ).rowcount
+            return alt + weg

@@ -102,7 +102,7 @@
       t.ersteller_name ? `<span class="pill">${App.th("termine.kopf.lead", { name: t.ersteller_name })}</span>` : "",
       t.status === "abgesagt" ? `<span class="pill rot">${App.th("termine.status.abgesagt")}</span>` : "",
       t.status === "vorbei" ? `<span class="pill grau">${App.th("termine.status.vorbei")}</span>` : "",
-      t.status === "laeuft" ? `<span class="pill gruen">${t.laeuft_seit ? App.th("termine.kopf.laeuft_seit", { zeit: T.uhr(t.laeuft_seit) }) : App.th("termine.status.laeuft")}</span>` : "",
+      t.status === "laeuft" ? `<span class="pill gruen">${t.laeuft_seit ? App.th("termine.kopf.laeuft_seit", { zeit: Darstellung.uhrzeit(t.laeuft_seit, "") }) : App.th("termine.status.laeuft")}</span>` : "",
       t.status === "offen" && !t.anmelden_offen ? `<span class="pill gelb">${App.th("termine.kopf.zu")}</span>` : "",
       eigenerStatus(t),
     ].join("");

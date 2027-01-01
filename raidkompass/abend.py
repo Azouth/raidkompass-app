@@ -15,9 +15,9 @@ import sys
 from collections import defaultdict
 from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
-from datetime import UTC, date, datetime, timedelta, tzinfo
+from datetime import date, datetime, timedelta, tzinfo
 
-from raidkompass import katalog, noten, tode
+from raidkompass import eingabe, katalog, noten, serverzeit, tode
 from raidkompass.konfig import konfig_datei
 from raidkompass.tode import UNBEKANNT
 
@@ -73,17 +73,6 @@ def _datum(zeit: datetime, cfg: Mapping) -> str:
     return (zeit.astimezone(_zone()) - timedelta(hours=cfg["grenze_h"])).date().isoformat()
 
 
-def abend_datum(start_utc: str, cfg: Mapping | None = None) -> str | None:
-    """Datum des Abends, zu dem ein Kampfbeginn gehoert; None ohne gueltige Zeit."""
-    zeit = _als_utc(start_utc)
-    return None if zeit is None else _datum(zeit, einstellungen() if cfg is None else cfg)
-
-
-def utc_text(zeit: datetime) -> str:
-    """Zeitpunkt als `YYYY-MM-DDTHH:MM:SSZ` (Form der Datenbank)."""
-    return zeit.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
-
-
 def zeitraum(datum: str, cfg: Mapping | None = None) -> tuple[str, str]:
     """UTC-Grenzen [von, bis) eines Tag-Abends fuer `Datenbank.kaempfe_zeitraum`."""
     cfg = einstellungen() if cfg is None else cfg
@@ -93,7 +82,7 @@ def zeitraum(datum: str, cfg: Mapping | None = None) -> tuple[str, str]:
         wand = datetime(t.year, t.month, t.day, int(cfg["grenze_h"]))
         zone = _zone()
         lokal = wand.replace(tzinfo=zone) if zone else wand.astimezone()
-        return utc_text(lokal)
+        return serverzeit.text(lokal)
 
     return grenze(tag), grenze(tag + timedelta(days=1))
 
@@ -141,9 +130,9 @@ def gestartete_fenster(
                 datum=_datum(start, cfg),
                 von=von,
                 bis=bis,
-                start_utc=utc_text(start),
-                ende_utc=None if laeuft else utc_text(bis),
-                auto_ende_utc=utc_text(auto),
+                start_utc=serverzeit.text(start),
+                ende_utc=None if laeuft else serverzeit.text(bis),
+                auto_ende_utc=serverzeit.text(auto),
                 laeuft=laeuft,
             )
         )
@@ -660,9 +649,7 @@ def _spieler(berichte: Sequence[Mapping]) -> list[dict]:
                 "name": s.get("name") or "",
                 "namen": namen,
                 "konto": s.get("konto") or "",
-                "gruppe": gruppe
-                if isinstance(gruppe, int) and not isinstance(gruppe, bool)
-                else None,
+                "gruppe": gruppe if eingabe.ganz(gruppe) else None,
                 "versuche": teilnahme[schluessel],
             }
     return sorted(je.values(), key=lambda s: (s["gruppe"] is None, s["gruppe"] or 0, s["name"]))

@@ -11,7 +11,7 @@ from pathlib import Path
 
 from kern.ui.api_basis import fehler_abfangen
 
-from raidkompass import einstellungen, gw2_ordner, lokale_daten, sprache
+from raidkompass import eingabe, einstellungen, gw2_ordner, lokale_daten, sprache
 from raidkompass.app import diagnose
 from raidkompass.app.api_lead import abend_offen_gueltig
 from raidkompass.app.betrieb import Betrieb
@@ -179,6 +179,15 @@ class SystemApi:
         """
         einstellungen.einfuehrung_fertig(self._konfig.daten_ordner)
         self._betrieb.ereignisse.ereignis("assistent", fertig=True)
+        return {"ok": True}
+
+    @fehler_abfangen
+    def assistent_schritt(self, schritt: int) -> dict:
+        """Schritt, den die Einfuehrung gerade zeigt; als Ereignis nur mit Stufe `freiwillig`."""
+        letzter = self._betrieb.ereignisse.feld("assistent", "schritt")["max"]
+        if not eingabe.ganz(schritt, 1, letzter):
+            return {"fehler": "ungueltig"}
+        self._betrieb.assistent_schritt(schritt)
         return {"ok": True}
 
     @fehler_abfangen

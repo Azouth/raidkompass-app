@@ -26,8 +26,10 @@ from raidkompass.app.api_charakter import (
     seitendaten,
     vorlage_waehlen,
 )
+from raidkompass.app.api_guides import boss_namen
 from raidkompass.gw2api import Antwort
 from raidkompass.gw2modelle import ABLAGE, BAUPLAENE, LEGENDAER, Inventar, Skill, Trait
+from raidkompass.konfig import konfig_datei
 
 SEITEN_FELDER = ("status", "stand", "alt", "fehlende_rechte")
 # Links, die die Build-Seite im Browser oeffnen darf: Art -> (Bereich, Feld) in der Build-Datei.
@@ -62,7 +64,8 @@ class BuildsApi:
     @geheim_abfangen
     def builds_uebersicht(self) -> dict:
         """Klassen, Rollen, Fragen und je Klasse die Builds; mit Schluessel die eigenen Charaktere
-        je Klasse ("Du hast: <Name>"). Kommen sie noch, laedt die Seite nach `nachladen_ms` neu."""
+        je Klasse ("Du hast: <Name>"). Kommen sie noch, laedt die Seite nach `nachladen_ms` neu.
+        `bossnamen` (Slug -> Name) fuer Builds, die nur fuer bestimmte Bosse gedacht sind."""
         builds = build_referenz.laden()
         termine = build_referenz.balance_termine()
         uebersicht = build_referenz.uebersicht(builds, termine, date.today())
@@ -77,6 +80,7 @@ class BuildsApi:
             **seite,
             **uebersicht,
             "eingerichtet": eigene is not None,
+            "bossnamen": boss_namen(),
             "symbole": symbol,
             "nachladen_ms": self._gw2_zugang().kfg["nachladen_ms"],
         }
@@ -119,7 +123,7 @@ class BuildsApi:
         waren, speichert die Datenbank nicht; es zaehlen Kills am Standard-Golem nach dem letzten
         Golem-Bruch.
         """
-        regel = build_abgleich.regeln_laden()["golem"]
+        regel = konfig_datei("build_abgleich.json")["golem"]
         brueche = [
             p
             for p in verlauf.patches_laden()
@@ -163,26 +167,13 @@ class BuildsApi:
             b, wahl["name"], klasse_von, build_tab, ausruestung_tab, geprueft
         )
 
-    @geheim_abfangen
-    def bester_charakter(self, build_id: str) -> dict:
-        """Vorschlag: der Charakter der Klasse, dessen bester Build-Tab am besten passt
-        (`build_abgleich.bau_wertung`); solange Build-Tabs laden, der erste der Klasse."""
-        b = build_referenz.finden(build_referenz.laden(), build_id)
-        if b is None:
-            return {"fehler": "unbekannt"}
-        eigene = self._eigene_charaktere()
-        if eigene is None:
-            return {**seitendaten(Antwort("aus")), "name": None}
-        wahl = self._bester(b, eigene["je_klasse"], None)
-        return {**eigene["seite"], **wahl["seite"], "name": wahl["name"]}
-
     def _bester(self, b: dict, je_klasse: dict[str, list[str]], name: str | None) -> dict:
         """Gewaehlter Name der Klasse, sonst der mit der besten Wertung; mit Seitendaten der
         Build-Tabs (laedt, Rechte)."""
         passende = je_klasse.get(b["klasse"], [])
         if name in passende or len(passende) < 2:
             return {"name": _waehlen(je_klasse, b["klasse"], name), "seite": {}}
-        gw2, regeln = self._gw2_zugang(), build_abgleich.regeln_laden()
+        gw2, regeln = self._gw2_zugang(), konfig_datei("build_abgleich.json")
         tabs = {n: gw2.hole("bauplaene", BAUPLAENE, pfad={"name": n}) for n in passende}
         seite = seitendaten(gw2api.zusammen(list(tabs.values()), lambda _: None))
         seite = {k: seite[k] for k in ("status", "fehlende_rechte")}
@@ -329,7 +320,7 @@ class BuildsApi:
     def _lage_laden(self) -> dict[str, Antwort]:
         """Lage fuer die Wege der Befund-Arten des Abgleichs, wie im Unterreiter Ausruestung."""
         gw2 = self._gw2_zugang()
-        preis_ids, vault_ids = _wege_ids(set(build_abgleich.regeln_laden()["arten"]))
+        preis_ids, vault_ids = _wege_ids(set(konfig_datei("build_abgleich.json")["arten"]))
         return {
             "konto": gw2.hole("konto", gw2api.Konto),
             "brieftasche": gw2.hole("brieftasche", gw2api.BRIEFTASCHE),
@@ -374,7 +365,7 @@ class BuildsApi:
         if b is None:
             return {"fehler": "unbekannt"}
         if art == LIZENZ:
-            lizenz = build_referenz.quellen()["arten"][b["quelle"]["art"]]["lizenz"]
+            lizenz = konfig_datei("build_quellen.json")["arten"][b["quelle"]["art"]]["lizenz"]
             adresse = lizenz["url"] if lizenz else None
         else:
             bereich, feld = LINKS[art]
@@ -404,7 +395,8 @@ class BuildsApi:
         """Oeffnet den Kanal eines Erstellers aus der Danke-Liste (`build_quellen.json`) im
         Browser; `name` waehlt nur aus der Liste."""
         kanal = next(
-            (d["kanal"] for d in build_referenz.quellen()["danke"] if d["name"] == name), None
+            (d["kanal"] for d in konfig_datei("build_quellen.json")["danke"] if d["name"] == name),
+            None,
         )
         if kanal is None:
             return {"fehler": "ungueltig"}

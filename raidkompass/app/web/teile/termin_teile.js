@@ -53,12 +53,6 @@ const TerminTeile = (() => {
     return `${tag.replace(",", "")} · ${uhr}`;
   }
 
-  /** Nur die Uhrzeit "19:02" (Ortszeit dieses PCs); kaputte Zeit: leer. */
-  function uhr(iso) {
-    const d = new Date(iso);
-    return Number.isNaN(d.getTime()) ? "" : App.datum(d, { hour: "2-digit", minute: "2-digit" });
-  }
-
   /** "heute", "morgen", "in 3 Tagen" (Kalendertage dieses PCs), danach leer. */
   function relativ(beginn, jetzt = new Date()) {
     const d = new Date(beginn);
@@ -178,5 +172,5 @@ const TerminTeile = (() => {
     }
   }
 
-  return { GRUPPEN, ROLLE_SYMBOL, symbol, token, klassenName, rolleName, gruppeName, zeit, zoneName, uhr, relativ, summe, frei, freiText, slot, aufstellung };
+  return { GRUPPEN, ROLLE_SYMBOL, symbol, token, klassenName, rolleName, gruppeName, zeit, zoneName, relativ, summe, frei, freiText, slot, aufstellung };
 })();

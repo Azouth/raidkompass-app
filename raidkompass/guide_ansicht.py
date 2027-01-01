@@ -44,6 +44,8 @@ MIT_RADIUS = ("kreis", "ring", "kegel", "keile", "kugel", "bodenfeld")
 # Breite eines Strahls ohne Angabe (wie strahl() in arena_teile.js).
 STRAHL_BREITE = 100
 LOG_QUELLE = re.compile(r"L[0-9]+")
+# Schutzgrenze fuer Verweise aus fremden Guides (Mechanik-Namen, Log-Quellen), kein Stellwert.
+VERWEIS_MAX = 160
 GEMESSEN, UNGEFAEHR = "gemessen", "ungefaehr"
 HAUPT, NEBEN = "haupt", "neben"
 # Orte, zu denen ein Spieler laufen soll: nur sie tragen `herkunft` (Regel "Klammern nur am Ziel").
@@ -149,7 +151,7 @@ class Welt:
             if not isinstance(benannt, dict):
                 return None
             xy = self.punkt({k: benannt.get(k) for k in ("x", "y", "winkel", "anteil")})
-            gemessen = LOG_QUELLE.fullmatch(text(benannt.get("quelle"))[:160])
+            gemessen = LOG_QUELLE.fullmatch(text(benannt.get("quelle"))[:VERWEIS_MAX])
             return None if xy is None else (xy, GEMESSEN if gemessen else UNGEFAEHR)
         xy = self.punkt(angabe)
         return None if xy is None else (xy, UNGEFAEHR)
@@ -186,11 +188,18 @@ def figuren_orte(welt: Welt, objekte: list) -> dict:
     return lokal
 
 
+def verweis(wert) -> str:
+    """Name einer Mechanik als Verweisziel (`ei_name`, `id`, `mechanik` eines Objekts), gekuerzt
+    wie alle Verweise: fremde Guides koennen beliebig lange Texte schicken.
+    """
+    return text(wert)[:VERWEIS_MAX]
+
+
 def mechaniken_je_name(guide: dict) -> dict:
     """Mechaniken je `ei_name` oder `id` (die erste gewinnt), Verweisziel von `objekt.mechanik`."""
     aus: dict = {}
     for m in _liste(_feld(guide, "mechaniken")):
-        name = text(_feld(m, "ei_name"))[:160] or text(_feld(m, "id"))[:160]
+        name = verweis(_feld(m, "ei_name")) or verweis(_feld(m, "id"))
         if name and name not in aus:
             aus[name] = m
     return aus
@@ -214,7 +223,7 @@ def objekt_aufloesen(welt: Welt, objekt, mechaniken: dict, lokal: dict | None = 
         aus["herkunft"] = (
             UNGEFAEHR if objekt.get("beispiel") is True else herkunft.get(anker, GEMESSEN)
         )
-    mechanik = mechaniken.get(text(objekt.get("mechanik"))[:160])
+    mechanik = mechaniken.get(verweis(objekt.get("mechanik")))
     if isinstance(mechanik, dict):
         for feld in VORGABEN:
             # Ein Pfeil zeigt eine Bewegung, nicht die Flaeche seiner Mechanik: deren Legendenwort
@@ -398,7 +407,7 @@ def arena(
 def gelaende_ansicht(gelaende: dict) -> dict:
     """`arena.gelaende` fuer teile/gelaende.js: Art und Stil, dazu `werte` aus `gelaende.json`
     (`allgemein` plus der Stil). Ein unbekannter Stil liefert nur `allgemein`."""
-    stile = guides.gelaende_stile()
+    stile = konfig_datei("gelaende.json")
     werte = {**stile["allgemein"], **stile["stile"].get(gelaende.get("stil"), {})}
     return {**gelaende, "werte": werte}
 

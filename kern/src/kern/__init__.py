@@ -2,4 +2,4 @@
 Spielspezifisches liegt in den Projekten, die diese Bausteine nutzen.
 """
 
-__version__ = "0.3.4"
+__version__ = "0.3.5"

@@ -15,11 +15,9 @@ import sqlite3
 import threading
 import time
 from collections.abc import Callable
-from datetime import UTC, datetime
 from pathlib import Path
 
-from raidkompass import einstellungen, guide_eigen
-from raidkompass.abend_zuordnung import epoche
+from raidkompass import eingabe, einstellungen, guide_eigen, serverzeit
 from raidkompass.app.server_verbindung import ServerNichtErreichbar, ServerVerbindung
 from raidkompass.dateien import atomar_schreiben
 from raidkompass.datenbank import Datenbank
@@ -27,7 +25,6 @@ from raidkompass.konfig import konfig_datei
 
 log = logging.getLogger(__name__)
 
-ZEIT_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 MODI = ("normal", "cm", "lcm")
 HEX64 = re.compile(r"[0-9a-f]{64}")
 CACHE_NAME = re.compile(r"abend_(\d+)\.json")
@@ -65,11 +62,6 @@ OEFFENTLICH = (
 )
 
 
-def _ganzzahl(wert: object) -> bool:
-    """Ganze Zahl, aber kein Wahrheitswert."""
-    return isinstance(wert, int) and not isinstance(wert, bool)
-
-
 def _eintrag(roh: object) -> dict | None:
     """Ein Abend aus einer Server-Nachricht (Vertrag 4.2) oder None, wenn etwas nicht stimmt."""
     if not isinstance(roh, dict):
@@ -77,12 +69,12 @@ def _eintrag(roh: object) -> dict | None:
     zahlen = [roh.get(k) for k in ("id", "lead_id", "plan_version")]
     texte = [roh.get(k) for k in ("lead_name", "start", "auto_ende", "salz")]
     kuerzel = roh.get("kuerzel")
-    if not all(_ganzzahl(z) for z in zahlen) or zahlen[0] < 1 or zahlen[2] < 0:
+    if not all(eingabe.ganz(z) for z in zahlen) or zahlen[0] < 1 or zahlen[2] < 0:
         return None
     if (
         not all(isinstance(t, str) for t in texte)
-        or epoche(texte[1]) is None
-        or epoche(texte[2]) is None
+        or serverzeit.sekunden(texte[1]) is None
+        or serverzeit.sekunden(texte[2]) is None
     ):
         return None
     if not isinstance(kuerzel, list) or len(kuerzel) > 3:
@@ -91,7 +83,7 @@ def _eintrag(roh: object) -> dict | None:
         return None
     # Termin; ein aelterer Server schickt die Felder nicht, dann ohne Termin.
     termin_id, titel = roh.get("termin_id"), roh.get("termin_titel")
-    if termin_id is not None and (not _ganzzahl(termin_id) or termin_id < 1):
+    if termin_id is not None and (not eingabe.ganz(termin_id) or termin_id < 1):
         return None
     if titel is not None and not isinstance(titel, str):
         return None
@@ -143,10 +135,6 @@ def _entfernt_pruefen(roh: object) -> list[dict]:
     ]
 
 
-def _jetzt_utc() -> str:
-    return datetime.now(UTC).strftime(ZEIT_FORMAT)
-
-
 class AbendStand:
     """Abende des Servers, wie diese App sie kennt (Nummern der Server-Abende, Vertrag 4.2)."""
 
@@ -182,7 +170,7 @@ class AbendStand:
         self._abruf_fertig = threading.Condition(self._sperre)
         self._kopien: dict[int, dict] = {}
         wahl = einstellungen.laden(self._ordner).get("abend_gewaehlt")
-        self._gewaehlt: int | None = wahl if _ganzzahl(wahl) else None
+        self._gewaehlt: int | None = wahl if eingabe.ganz(wahl) else None
 
     # ------------------------------------------------------------ Lesen
 
@@ -310,17 +298,17 @@ class AbendStand:
         if not isinstance(roh, list):
             return
         abende = [e for e in map(_eintrag, roh[: self._cfg["abende_max"]]) if e]
-        serverzeit = epoche(zeit)
+        stand_s = serverzeit.sekunden(zeit)
         with self._sperre:
             if (
-                serverzeit is not None
+                stand_s is not None
                 and self._stand_epoche is not None
-                and serverzeit < self._stand_epoche
+                and stand_s < self._stand_epoche
             ):
                 return
-            if serverzeit is not None:
-                self._stand_epoche = serverzeit
-                self._versatz = serverzeit - time.time()
+            if stand_s is not None:
+                self._stand_epoche = stand_s
+                self._versatz = stand_s - time.time()
             self._abende = abende
             self._kennt = kennt
             nummern = {a["id"] for a in abende}
@@ -379,7 +367,7 @@ class AbendStand:
             for z in zeilen:
                 offen = z["server_id"] is not None and z["ende_utc"] is None
                 if offen and z["server_id"] not in laufend:
-                    self._db.abend_beenden(z["id"], _jetzt_utc())
+                    self._db.abend_beenden(z["id"], serverzeit.jetzt())
             for a in abende:
                 if ich is not None and a["lead_id"] == ich and a["id"] not in bekannt:
                     self._db.abend_anlegen(a["start"], a["auto_ende"], a["id"], bool(a["kuerzel"]))
@@ -490,7 +478,7 @@ class AbendStand:
         except ServerNichtErreichbar:
             return
         plaene = _plaene_pruefen(antwort.get("plaene"))
-        if plaene is None or not _ganzzahl(antwort.get("plan_version")):
+        if plaene is None or not eingabe.ganz(antwort.get("plan_version")):
             if antwort.get("fehler") == "unbekannt":
                 with self._sperre:  # der Abend ist weg: die Liste gleich neu holen
                     self._letzte_abfrage = None
@@ -525,7 +513,7 @@ class AbendStand:
             if (
                 plaene is None
                 or daten.get("abend_id") != nummer
-                or not _ganzzahl(daten.get("plan_version"))
+                or not eingabe.ganz(daten.get("plan_version"))
             ):
                 raise ValueError("falsche Form")
         except FileNotFoundError:
@@ -564,7 +552,7 @@ class AbendStand:
         if code not in BEKANNTE_FEHLER:
             return {"fehler": "unerwartet"}
         ab = antwort.get("ab")
-        if code == "zu_frueh" and isinstance(ab, str) and epoche(ab) is not None:
+        if code == "zu_frueh" and isinstance(ab, str) and serverzeit.sekunden(ab) is not None:
             return {"fehler": code, "ab": ab[:20]}  # Start aus dem Termin erst ab dieser Zeit
         meldungen = antwort.get("meldungen")
         if isinstance(meldungen, list):
@@ -663,7 +651,7 @@ class AbendStand:
         if antwort.get("fehler") == "veraltet":
             self._version_merken(eigener["id"], antwort.get("plan_version"))
             return {"fehler": "veraltet"}
-        if not _ganzzahl(antwort.get("plan_version")):
+        if not eingabe.ganz(antwort.get("plan_version")):
             return self._fehler(antwort)
         with self._sperre:
             version = antwort["plan_version"]
@@ -675,7 +663,7 @@ class AbendStand:
 
     def _version_merken(self, nummer: int, version: object) -> None:
         """Eine neuere Planversion als die der Liste (aus einer 409-Antwort) gilt sofort."""
-        if not _ganzzahl(version):
+        if not eingabe.ganz(version):
             return
         with self._sperre:
             for a in self._abende:

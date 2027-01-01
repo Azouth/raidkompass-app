@@ -10,10 +10,11 @@ verarbeitete Dateien werden nicht erneut gelesen.
 from __future__ import annotations
 
 import hashlib
+import os
 import sys
 import time
 import zipfile
-from collections.abc import Callable, Collection
+from collections.abc import Callable, Collection, Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -33,10 +34,27 @@ class Gefunden:
     sha256: str
 
 
+def _log_eintraege(ordner: Path, endungen: Collection[str] | None) -> Iterator[os.DirEntry]:
+    """Verzeichniseintraege aller Log-Dateien unter `ordner`, ohne Verknuepfungen zu folgen."""
+    endungen = tuple(
+        e.lower() for e in endungen or konfig_datei("app.json")["spiel"]["log_endungen"]
+    )
+    offen = [ordner]
+    while offen:
+        try:
+            with os.scandir(offen.pop()) as eintraege:
+                for eintrag in eintraege:
+                    if eintrag.is_dir(follow_symlinks=False):
+                        offen.append(eintrag.path)
+                    elif eintrag.name.lower().endswith(endungen) and eintrag.is_file():
+                        yield eintrag
+        except OSError:
+            continue
+
+
 def log_dateien(ordner: Path, endungen: Collection[str] | None = None) -> list[Path]:
     """Alle Log-Dateien unter `ordner` (rekursiv, arcdps legt Unterordner je Boss an)."""
-    endungen = tuple(endungen or konfig_datei("app.json")["spiel"]["log_endungen"])
-    return [p for p in ordner.rglob("*") if p.suffix.lower() in endungen and p.is_file()]
+    return [Path(eintrag.path) for eintrag in _log_eintraege(ordner, endungen)]
 
 
 def ist_fertiges_log(pfad: Path) -> bool:
@@ -89,8 +107,17 @@ class Waechter:
         """Ein Rundgang: gibt die Logs zurueck, die jetzt neu und fertig sind."""
         jetzt = self._uhr()
         fertig = []
-        for pfad in log_dateien(ordner):
+        for eintrag in _log_eintraege(ordner, None):
+            # Der Verzeichniseintrag liefert Groesse und Zeit ohne eigenen Dateizugriff. Fuer eine
+            # Datei, die arcdps noch offen hat, kann er unter Windows veraltet sein: darum filtert
+            # er nur Bekanntes und Altes aus, Kandidaten werden frisch gelesen.
             try:
+                vorab = eintrag.stat()
+                if (eintrag.path, vorab.st_size, vorab.st_mtime) in self._erledigt:
+                    continue
+                if self._fruehestens is not None and vorab.st_mtime < self._fruehestens:
+                    continue
+                pfad = Path(eintrag.path)
                 stat = pfad.stat()
             except OSError:
                 continue

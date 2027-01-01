@@ -6,8 +6,7 @@
    `bis` begrenzen die Anwesenheit, `nur_in` zeigt ein Teil nur in genannten Varianten. */
 
 const SzeneZeit = (() => {
-  const istZahl = (v) => typeof v === "number" && Number.isFinite(v);
-  const liste = (v) => (Array.isArray(v) ? v : []);
+  const { istZahl, liste } = ArenaGrund.pruefen;
 
   /** Gilt ein Teil mit `nur_in` in der Variante? Ohne `nur_in` gilt es immer. */
   function inVariante(teil, variante) {

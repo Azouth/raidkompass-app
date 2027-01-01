@@ -1526,8 +1526,7 @@ const Gelaende = (() => {
   // ---------------------------------------------------------------------------------------------------------------
   // Schnittstelle: holen, einsetzen, Quelle waehlen, Cache
 
-  const istObjekt = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
-  const istZahl = (v) => typeof v === "number" && Number.isFinite(v);
+  const { istObjekt, istZahl } = ArenaGrund.pruefen;
   const cache = new Map();
   let erzwungen = null;
 

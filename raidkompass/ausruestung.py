@@ -8,12 +8,7 @@ from __future__ import annotations
 
 from collections import Counter
 
-from raidkompass.konfig import geteilt
-
-
-def regeln_laden() -> dict:
-    """Regeln aus `konfig/ausruestung.json`, geteilt (`konfig.geteilt`), darum nie veraendern."""
-    return geteilt("ausruestung.json")
+from raidkompass.konfig import konfig_datei
 
 
 def tuev(
@@ -29,7 +24,7 @@ def tuev(
     """Befunde einer Vorlage. `stufe` unter `stufe_min` heisst: noch nichts bewerten. `relikt` None
     heisst unbekannt (kein Recht, nicht geladen), dann gibt es dazu keinen Befund.
     """
-    regeln = regeln or regeln_laden()
+    regeln = regeln or konfig_datei("ausruestung.json")
     if stufe is not None and stufe < regeln["stufe_min"]:
         return _ergebnis([], [], Counter(), ["unter_80"], regeln, relikt)
     belegt, nicht, nicht_plaetze, vorhanden = _einordnen(vorlage, items, regeln)
@@ -53,7 +48,7 @@ def getragen(vorlage: dict, items: dict[int, dict], regeln: dict | None = None) 
     """Bewertbare Teile einer Vorlage fuer das Bild der Ausruestung; dieselbe Auswahl wie die
     `plaetze` des TUeV (unbekannte Items und nicht bewertete Plaetze fehlen).
     """
-    regeln = regeln or regeln_laden()
+    regeln = regeln or konfig_datei("ausruestung.json")
     belegt = _einordnen(vorlage, items, regeln)[0]
     return [_getragen_eintrag(p, i, regeln) for p, (_, i) in belegt.items()]
 
@@ -79,7 +74,7 @@ def leere_plaetze(
     """Plaetze ohne angelegtes Teil, die ein Befund `platz_leer` waeren. Gemeinsame Stelle fuer den
     TUeV und den Qual-Widerstand-Planer; ein Platz mit unbekanntem Item ist nicht leer.
     """
-    regeln = regeln or regeln_laden()
+    regeln = regeln or konfig_datei("ausruestung.json")
     belegt, _, _, vorhanden = _einordnen(vorlage, items, regeln)
     return _leer(belegt, vorhanden, klasse, regeln)
 
@@ -88,7 +83,7 @@ def unter_ziel(vorlage: dict, items: dict[int, dict], regeln: dict | None = None
     """Plaetze mit einem Teil unter `seltenheit_ziel` (Exotisch und schlechter); solche Teile haben
     keinen Infusionsplatz. Unbekannte Items zaehlen nicht.
     """
-    regeln = regeln or regeln_laden()
+    regeln = regeln or konfig_datei("ausruestung.json")
     belegt = _einordnen(vorlage, items, regeln)[0]
     return [
         platz
@@ -204,7 +199,7 @@ def ring_varianten(item: dict, ring: dict | None = None) -> tuple[bool, bool]:
     Liste heisst "weder noch"); nur ohne Flag-Liste zaehlt der Name. Der Planer nutzt dieselbe
     Regel.
     """
-    ring = ring or regeln_laden()["ring"]
+    ring = ring or konfig_datei("ausruestung.json")["ring"]
     flags = item.get("flags")
     if flags is not None:
         return ring["flag_eingestimmt"] in flags, ring["flag_infundiert"] in flags

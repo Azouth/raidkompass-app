@@ -3,7 +3,7 @@
    laden oder zuruecknehmen. Fremde Texte nur per textContent oder value. */
 
 const GuideEditor = (() => {
-  const { el, mit } = Dom;
+  const { el, mit, knopf } = Dom;
   const { istObjekt, text } = Grafik;
   const { eigen, liste } = ArenaGrund.pruefen;
   const t = (schluessel, werte) => App.t(`guides.eigen.${schluessel}`, werte);
@@ -54,14 +54,6 @@ const GuideEditor = (() => {
   function zeitText(wert) {
     const zeit = new Date(text(wert));
     return Number.isNaN(zeit.getTime()) ? "" : App.datum(zeit, { dateStyle: "medium", timeStyle: "short" });
-  }
-
-  function knopf(inhalt, aktion, klasse = "knopf", name = "") {
-    const k = el("button", klasse, inhalt);
-    k.type = "button";
-    if (name) k.dataset.gde = name;
-    k.addEventListener("click", aktion);
-    return k;
   }
 
   /** Eingabe mit Beschriftung; `zeilen` > 1 gibt ein mehrzeiliges Feld. */
@@ -192,7 +184,7 @@ const GuideEditor = (() => {
             delete ed.entwurf.schritte[e.schritt][e.rolle];
             geaendert();
             verwaistZeichnen();
-          }, "knopf gde-klein"))));
+          }, { klasse: "knopf gde-klein" }))));
     }
 
     /* ------------------------------------------------ Listen: Taktik-Punkte, Tricks, Videos */
@@ -205,7 +197,7 @@ const GuideEditor = (() => {
         zeichnen();
         const letzte = box.lastElementChild && box.lastElementChild.querySelector("input, textarea");
         if (letzte) letzte.focus();
-      }, "knopf", `neu-${name}`);
+      }, { daten: { gde: `neu-${name}` } });
       const eintraege = () => {
         if (!Array.isArray(ed.entwurf[name])) ed.entwurf[name] = [];
         return ed.entwurf[name];
@@ -218,7 +210,7 @@ const GuideEditor = (() => {
             alle.splice(i, 1);
             geaendert();
             zeichnen();
-          }, "knopf gde-klein"));
+          }, { klasse: "knopf gde-klein" }));
         }));
         plus.disabled = Number.isInteger(eigen(anzahl, name)) && alle.length >= anzahl[name];
       }
@@ -279,8 +271,8 @@ const GuideEditor = (() => {
           mit("div", "gde-version-kopf", el("b", "", t("version", { version: App.zahl(nr) })), Dom.pill(t(`status.${zustand}`), zustand === "aktiv" ? "gruen" : "grau")),
           el("span", "gde-zeit", [zeitText(eigen(v, "zeit")), text(eigen(v, "autor"))].filter(Boolean).join(" · ")),
           mit("div", "gde-version-knoepfe",
-            knopf(t("laden"), () => laden(nr), "knopf gde-klein", `laden-${nr}`),
-            zustand === "aktiv" ? null : knopf(zustand === "alt" ? t("zurueck_auf") : t("veroeffentlichen_kurz"), () => veroeffentlichen(nr), "knopf gde-klein", `veroeffentlichen-${nr}`)));
+            knopf(t("laden"), () => laden(nr), { klasse: "knopf gde-klein", daten: { gde: `laden-${nr}` } }),
+            zustand === "aktiv" ? null : knopf(zustand === "alt" ? t("zurueck_auf") : t("veroeffentlichen_kurz"), () => veroeffentlichen(nr), { klasse: "knopf gde-klein", daten: { gde: `veroeffentlichen-${nr}` } })));
         return zeile;
       }).filter(Boolean));
       if (!versionenBox.children.length) versionenBox.append(el("li", "gde-hinweis", t("keine_versionen")));
@@ -344,9 +336,9 @@ const GuideEditor = (() => {
       standSetzen(antwort);
       melden(el("p", "", t("zurueckgenommen")));
       await umgebung.eigenNeu();
-    }, "knopf", "zuruecknehmen");
+    }, { daten: { gde: "zuruecknehmen" } });
 
-    const speichernKnopf = knopf(t("speichern"), speichern, "knopf", "speichern");
+    const speichernKnopf = knopf(t("speichern"), speichern, { daten: { gde: "speichern" } });
     const aktionen = mit("div", "gde-aktionen",
       speichernKnopf,
       knopf(t("veroeffentlichen"), async () => {
@@ -354,11 +346,11 @@ const GuideEditor = (() => {
         const neueste = liste(eigen(stand, "versionen")).map((v) => eigen(v, "version")).find(Number.isInteger);
         const version = ungespeichert || !neueste ? await speichern() : neueste;
         if (version) await veroeffentlichen(version);
-      }, "knopf akzent", "veroeffentlichen"),
+      }, { klasse: "knopf akzent", daten: { gde: "veroeffentlichen" } }),
       zuruecknehmen);
 
     ed.element.append(
-      mit("div", "gde-kopf", titel, knopf(t("schliessen"), () => ansicht.editorUmschalten(), "knopf gde-klein", "schliessen")),
+      mit("div", "gde-kopf", titel, knopf(t("schliessen"), () => ansicht.editorUmschalten(), { klasse: "knopf gde-klein", daten: { gde: "schliessen" } })),
       el("p", "gde-hinweis", t("einleitung")),
       status, aktionen, meldung,
       schrittBox, taktik.bereich, cheese.bereich, videos.bereich, verwaistBox,
@@ -371,5 +363,5 @@ const GuideEditor = (() => {
     return ed;
   }
 
-  return { anlegen, aufraeumen };
+  return { anlegen };
 })();

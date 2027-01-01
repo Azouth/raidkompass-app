@@ -14,13 +14,25 @@ const Darstellung = (() => {
   /** Mittlere Breite eines Zeichens der Diagramm-Beschriftung (15 px Schrift) im viewBox-Mass, zum Vermeiden von Ueberlappung. */
   const ZEICHEN_PX = 8.5;
 
-  /** Datum und Uhrzeit in der Ortszeit, kurz ("11.12. 20:41") oder mit Jahr ("11.12.2026 20:41"). */
+  /**
+   * Datum und Uhrzeit in der Ortszeit, kurz ("11.12. 20:41") oder mit Jahr ("11.12.2026 20:41"), aus ISO-Text oder
+   * Millisekunden; ohne gueltigen Wert "–".
+   */
   function datum(iso, mitJahr = false) {
-    if (!iso) return "–";
     // Getrennt formatiert, weil toLocaleString ein Komma hinter den Punkt setzt ("11.12., 20:41").
-    const d = new Date(iso);
+    const d = new Date(iso && (typeof iso === "string" || typeof iso === "number") ? iso : NaN);
+    if (Number.isNaN(d.getTime())) return "–";
     const tagTeil = App.datum(d, { day: "2-digit", month: "2-digit", ...(mitJahr ? { year: "numeric" } : {}) });
     return `${tagTeil} ${App.datum(d, { hour: "2-digit", minute: "2-digit" })}`;
+  }
+
+  // Nur ein ISO-Zeitpunkt mit Uhrzeit gilt; Date() liest sonst auch Text wie "0" als Datum.
+  const ISO_ZEIT = /^\d{4}-\d\d-\d\d[T ]\d\d:\d\d/;
+
+  /** Uhrzeit "19:02" in Ortszeit aus einem ISO-Zeitpunkt (z. B. Serverzeit in UTC); ohne gueltigen Wert `leer`. */
+  function uhrzeit(iso, leer = "–") {
+    const d = new Date(typeof iso === "string" && ISO_ZEIT.test(iso) ? iso : "");
+    return Number.isNaN(d.getTime()) ? leer : App.datum(d, { hour: "2-digit", minute: "2-digit" });
   }
 
   /**
@@ -86,11 +98,6 @@ const Darstellung = (() => {
     if (tode > 0) return `<span class="pill rot" title="${titel}"><span class="zeichen" aria-hidden="true">✕</span> ${text}</span>`;
     if (downs > 0) return `<span class="pill gelb" title="${titel}"><span class="zeichen" aria-hidden="true">!</span> ${text}</span>`;
     return `<span class="mono" title="${titel}">${text}</span>`;
-  }
-
-  /** Sortierwert fuer Downs und Tode: Tode zaehlen schwerer als Downs. */
-  function downsTodeWert(downs, tode) {
-    return Number(tode) * 100 + Number(downs);
   }
 
   /**
@@ -373,5 +380,5 @@ const Darstellung = (() => {
     });
   }
 
-  return { klappenMerken, nachladen, nachladenStoppen, still, querHinweise, guideLink, guideVerdrahten, dauer, datum, tag, tagOder, jeZahl, prozent, ergebnisPill, modusPill, nurCmPille, downsTode, downsTodeText, downsTodeWert, dpsEinordnung, dpsBasis, anteilHinweis, kategorieText, auswertungsKarte, hinweisKarte, fehlerText, fehlerKarte, svg, diagramm, trendPill };
+  return { klappenMerken, nachladen, nachladenStoppen, still, querHinweise, guideLink, guideVerdrahten, dauer, datum, uhrzeit, tag, tagOder, jeZahl, prozent, ergebnisPill, modusPill, nurCmPille, downsTode, downsTodeText, dpsEinordnung, dpsBasis, anteilHinweis, kategorieText, auswertungsKarte, hinweisKarte, fehlerText, fehlerKarte, svg, diagramm, trendPill };
 })();

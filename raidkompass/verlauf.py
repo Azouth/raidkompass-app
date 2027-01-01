@@ -10,6 +10,8 @@ mit dem neuesten Abschnitt.
 from __future__ import annotations
 
 import statistics
+from bisect import bisect_left
+from collections import defaultdict
 from collections.abc import Sequence
 from dataclasses import dataclass
 
@@ -129,6 +131,46 @@ def berechnen(
     }
 
 
+class MedianBasis:
+    """Vergleichsbasis "gegen Median" fuer viele Kaempfe einer Reihe. Die Kills werden einmal je
+    Abschnitt nach Datum sortiert; sonst ginge jeder Kampf die ganze Reihe durch (quadratisch).
+    """
+
+    def __init__(
+        self,
+        punkte: Sequence[Punkt],
+        patches: Sequence[dict] | None = None,
+        kategorie: str | None = None,
+        g: dict | None = None,
+    ) -> None:
+        self._patches = patches_laden() if patches is None else list(patches)
+        self._kategorie = kategorie
+        self._g = g or grenzen()
+        self._kills: dict[int, list[Punkt]] = defaultdict(list)
+        for p in sorted((p for p in punkte if p.erfolg), key=lambda p: p.datum):
+            self._kills[abschnitt(p, self._patches, kategorie)].append(p)
+        self._daten = {n: [p.datum for p in reihe] for n, reihe in self._kills.items()}
+
+    def vor(self, aktuell: Punkt) -> tuple[float, int] | None:
+        """Median der Kills vor einem Kampf und ihre Zahl. Nur Kills im selben Abschnitt mit
+        frueherem Datum, hoechstens `median_letzte`; unter `vergleich_min` None.
+        """
+        nummer = abschnitt(aktuell, self._patches, self._kategorie)
+        reihe = self._kills.get(nummer, [])
+        bis = bisect_left(self._daten.get(nummer, []), aktuell.datum)
+        werte = [p.wert for p in reihe[max(bis - self._g["median_letzte"], 0) : bis]]
+        if len(werte) < self._g["vergleich_min"]:
+            return None
+        return _mittel(werte), len(werte)
+
+    def gegen(self, aktuell: Punkt) -> float | None:
+        """Wert des Kampfes in Prozent des Medians der Kills vor ihm (100 = gleich), sonst None."""
+        basis = self.vor(aktuell)
+        if basis is None or not basis[0]:
+            return None
+        return aktuell.wert / basis[0] * 100
+
+
 def median_vor(
     punkte: Sequence[Punkt],
     aktuell: Punkt,
@@ -136,25 +178,8 @@ def median_vor(
     kategorie: str | None = None,
     g: dict | None = None,
 ) -> tuple[float, int] | None:
-    """Median der Kills vor einem Kampf und ihre Zahl: die Vergleichsbasis fuer "gegen Median". Nur
-    Kills im selben Abschnitt ohne den Kampf selbst, hoechstens `median_letzte`; unter
-    `vergleich_min` None.
-    """
-    patches = patches_laden() if patches is None else list(patches)
-    g = g or grenzen()
-    nummer = abschnitt(aktuell, patches, kategorie)
-    vorher = sorted(
-        (
-            p
-            for p in punkte
-            if p.erfolg and p.datum < aktuell.datum and abschnitt(p, patches, kategorie) == nummer
-        ),
-        key=lambda p: p.datum,
-    )
-    werte = [p.wert for p in vorher][-g["median_letzte"] :]
-    if len(werte) < g["vergleich_min"]:
-        return None
-    return _mittel(werte), len(werte)
+    """`MedianBasis.vor` fuer einen einzelnen Kampf."""
+    return MedianBasis(punkte, patches, kategorie, g).vor(aktuell)
 
 
 def gegen_median(
@@ -164,11 +189,8 @@ def gegen_median(
     kategorie: str | None = None,
     g: dict | None = None,
 ) -> float | None:
-    """Wert des Kampfes in Prozent des Medians der Kills vor ihm (100 = gleich), sonst None."""
-    basis = median_vor(punkte, aktuell, patches, kategorie, g)
-    if basis is None or not basis[0]:
-        return None
-    return aktuell.wert / basis[0] * 100
+    """`MedianBasis.gegen` fuer einen einzelnen Kampf."""
+    return MedianBasis(punkte, patches, kategorie, g).gegen(aktuell)
 
 
 def main() -> int:

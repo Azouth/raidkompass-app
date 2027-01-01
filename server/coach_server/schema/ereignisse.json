@@ -1,27 +1,24 @@
 {
   "schema": 1,
   "_stufe": "Jede Art der App hat eine Stufe des Datenschutzes: fehler (Fehlerberichte, nur nach Ja) oder freiwillig (nur nach Einschalten unter Mein Konto). Die Auswertung steht nur in coach_server/entscheidungen.py und raidkompass/app/stufen.py.",
+  "_sv": "Die App sendet je Art die hoechste sv; ein Server ohne diese sv verwirft das Ereignis. assistent sv 2 bringt den erreichten Schritt der ersten Einfuehrung, damit ein alter Server ihn nicht als fertig zeigt.",
+  "_entfernt": "Arten, die die App nicht mehr sendet. Der Server nimmt sie nicht mehr an und loescht gespeicherte bei jeder Bereinigung.",
+  "entfernt": ["kampf", "import", "spiel_update"],
   "arten": {
     "app_start": {"von": "app", "stufe": "freiwillig", "sv": [1], "felder": {
       "version": {"typ": "text", "max": 20}}},
-    "kampf": {"von": "app", "stufe": "freiwillig", "sv": [1], "felder": {
-      "boss_id": {"typ": "zahl", "min": 0, "max": 100000000}, "boss": {"typ": "text", "max": 60},
-      "modus": {"typ": "wahl", "werte": ["normal", "cm", "lcm"]}}},
-    "import": {"von": "app", "stufe": "freiwillig", "sv": [1], "felder": {
-      "ok": {"typ": "zahl", "min": 0, "max": 1000000}, "abgelehnt": {"typ": "zahl", "min": 0, "max": 1000000},
-      "fehler": {"typ": "zahl", "min": 0, "max": 1000000}}},
     "log_problem": {"von": "app", "stufe": "freiwillig", "sv": [1], "felder": {
       "grund": {"typ": "wahl", "werte": ["zu_kurz", "keine_ziele", "ei_fehler", "zeitlimit", "defekt"]}}},
     "einrichtung": {"von": "app", "stufe": "freiwillig", "sv": [1], "felder": {
       "ampel": {"typ": "wahl", "werte": ["gruen", "gelb", "rot", "grau"]},
       "rot": {"typ": "liste", "max": 30, "text_max": 40}, "gelb": {"typ": "liste", "max": 30, "text_max": 40}}},
-    "spiel_update": {"von": "app", "stufe": "freiwillig", "sv": [1], "felder": {"build": {"typ": "zahl", "min": 0, "max": 100000000}}},
     "update": {"von": "app", "stufe": "freiwillig", "sv": [1], "felder": {
       "von": {"typ": "text", "max": 20}, "nach": {"typ": "text", "max": 20}}},
     "fehler": {"von": "app", "stufe": "fehler", "sv": [1], "felder": {
       "code": {"typ": "text", "max": 40}, "modul": {"typ": "text", "max": 40}, "version": {"typ": "text", "max": 20},
       "zeile": {"typ": "zahl", "min": 0, "max": 1000000}, "anzahl": {"typ": "zahl", "min": 1, "max": 1000000}}},
-    "assistent": {"von": "app", "stufe": "freiwillig", "sv": [1], "felder": {"fertig": {"typ": "ja_nein"}}},
+    "assistent": {"von": "app", "stufe": "freiwillig", "sv": [1, 2], "felder": {"fertig": {"typ": "ja_nein"},
+      "schritt": {"typ": "zahl", "min": 1, "max": 5}}},
     "arcdps_einrichtung": {"von": "app", "stufe": "freiwillig", "sv": [1], "felder": {
       "ergebnis": {"typ": "wahl", "werte": ["ok", "abgelehnt", "fehler", "rueckgaengig"]},
       "grund": {"typ": "wahl", "werte": ["spiel_fehlt", "spiel_laeuft", "keine_schreibrechte", "fremder_lader",

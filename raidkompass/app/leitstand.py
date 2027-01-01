@@ -17,7 +17,6 @@ PROBLEME = (
     "einrichtung_gelb",
     "fehler",
     "version_alt",
-    "kein_log",
 )
 
 
@@ -49,7 +48,6 @@ def statuswort(karte: dict) -> str:
 def probleme(
     karte: dict,
     jetzt: datetime,
-    raidbeginn: datetime | None,
     neueste: tuple[int, ...] | None,
     grenzen: dict,
 ) -> list[str]:
@@ -72,14 +70,6 @@ def probleme(
     eigene = version(karte.get("version"))
     if eigene and neueste and eigene < neueste:
         gefunden.add("version_alt")
-    # "Kein Log" nur mit Kampf-Daten (erkennbar an `aktiv`, das nur bei Stufe freiwillig gesetzt
-    # ist): sonst waere "kein Kampf bekannt" ein falscher Alarm.
-    if karte.get("online") and karte.get("aktiv") is not None and raidbeginn is not None:
-        seit = max(raidbeginn, zeit(karte.get("online_seit")) or raidbeginn)
-        kampf = zeit((karte.get("letzter_kampf") or {}).get("zeit"))
-        ohne_kampf = kampf is None or kampf < raidbeginn
-        if ohne_kampf and jetzt - seit > timedelta(minutes=grenzen["raid_puffer_min"]):
-            gefunden.add("kein_log")
     return [p for p in PROBLEME if p in gefunden]
 
 
@@ -99,7 +89,6 @@ def _rang(eintrag: dict) -> int:
 def bewerten(
     karten: list[dict],
     jetzt: datetime,
-    raidbeginn: datetime | None,
     eigene_version: str,
     grenzen: dict,
 ) -> list[dict]:
@@ -115,7 +104,7 @@ def bewerten(
         {
             **k,
             "statuswort": statuswort(k),
-            "probleme": probleme(k, jetzt, raidbeginn, neueste, grenzen),
+            "probleme": probleme(k, jetzt, neueste, grenzen),
         }
         for k in karten
     ]

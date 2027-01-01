@@ -13,6 +13,8 @@ import unicodedata
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from raidkompass import eingabe
+
 REGELN_PFAD = Path(__file__).resolve().parent / "konfig" / "guide_regeln.json"
 DATUM_MUSTER = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 LISTEN = ("taktik", "cheese", "videos")
@@ -177,8 +179,7 @@ def _wert(typ: str, feld: str, wert: object):
         erlaubt = e["modi"] if typ == "modus" else e["video_arten"]
         return wert if wert in erlaubt else Fehler(f"erlaubt: {', '.join(erlaubt)}")
     if typ == "sekunde":
-        gueltig = isinstance(wert, int) and not isinstance(wert, bool)
-        if gueltig and 0 <= wert <= e["zeitmarke_max_s"]:
+        if eingabe.ganz(wert, 0, e["zeitmarke_max_s"]):
             return wert
         return Fehler(f"ganze Zahl 0 bis {e['zeitmarke_max_s']}")
     if typ == "datum":

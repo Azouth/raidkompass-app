@@ -11,10 +11,10 @@ from collections.abc import Callable
 
 from kern.ui.api_basis import fehler_abfangen
 
-from raidkompass import einstellungen, guides, sprache
+from raidkompass import eingabe, einstellungen, guides, sprache
 from raidkompass.app.api_hilfe import inhalt_pruefen
 from raidkompass.app.betrieb import Betrieb
-from raidkompass.app.server_verbindung import ServerNichtErreichbar
+from raidkompass.app.server_verbindung import ServerNichtErreichbar, server_aufruf
 from raidkompass.app.speichern import export_speichern
 from raidkompass.app.spiegel_zuschnitt import Kontext
 from raidkompass.app.stufen import STUFEN, textversionen
@@ -99,7 +99,9 @@ class KontoApi:
         angebote = [a["id"] for a in mitglied.get("angebote", [])]
         if type(gilde_id) is not int or gilde_id not in angebote or type(beitreten) is not bool:
             return {"fehler": "ungueltig"}
-        antwort = self._server_aufruf(lambda s: s.gilde_angebot(gilde_id, beitreten))
+        antwort = server_aufruf(
+            self._betrieb.server, lambda s: s.gilde_angebot(gilde_id, beitreten)
+        )
         if antwort.get("fehler"):
             return {"fehler": antwort["fehler"]}
         return {"ok": True, "zugang": self.zustand(neu=True)}
@@ -224,10 +226,14 @@ class KontoApi:
         App; der Server nimmt die Fassung "ab 18" nur mit dem Haken an.
         """
         version = textversionen()["bedingungen"]
-        alter = self._server_aufruf(lambda s: s.entscheidung_setzen("alter_18", True, version))
+        alter = server_aufruf(
+            self._betrieb.server, lambda s: s.entscheidung_setzen("alter_18", True, version)
+        )
         if alter.get("fehler"):
             return alter
-        return self._server_aufruf(lambda s: s.entscheidung_setzen("bedingungen", True, version))
+        return server_aufruf(
+            self._betrieb.server, lambda s: s.entscheidung_setzen("bedingungen", True, version)
+        )
 
     @fehler_abfangen
     def abmelden(self) -> dict:
@@ -253,19 +259,19 @@ class KontoApi:
     @fehler_abfangen
     def konto(self) -> dict:
         """Mein Konto: genau die Daten, die der Admin ueber mich sieht (`GET /v1/konto`)."""
-        return self._server_aufruf(lambda s: s.konto())
+        return server_aufruf(self._betrieb.server, lambda s: s.konto())
 
     @fehler_abfangen
     def konto_ereignisse(self, seite: int = 0) -> dict:
         """Eine Seite der eigenen Zeitleiste."""
-        if not (isinstance(seite, int) and not isinstance(seite, bool) and 0 <= seite < 10_000):
+        if not eingabe.ganz(seite, 0, 9_999):
             return {"fehler": "ungueltig"}
-        return self._server_aufruf(lambda s: s.konto_ereignisse(seite))
+        return server_aufruf(self._betrieb.server, lambda s: s.konto_ereignisse(seite))
 
     @fehler_abfangen
     def konto_export(self) -> dict:
         """ "Meine Daten herunterladen": Export vom Server, gespeichert, wo das Mitglied waehlt."""
-        antwort = self._server_aufruf(lambda s: s.konto_export())
+        antwort = server_aufruf(self._betrieb.server, lambda s: s.konto_export())
         if "fehler" in antwort:
             return antwort
         return export_speichern(self._fenster, antwort, "raidkompass-meine-daten")
@@ -273,13 +279,13 @@ class KontoApi:
     @fehler_abfangen
     def konto_loeschen(self) -> dict:
         """Loescht das Konto beim Server; danach ist die App abgemeldet (Login-Overlay)."""
-        antwort = self._server_aufruf(lambda s: s.konto_loeschen())
+        antwort = server_aufruf(self._betrieb.server, lambda s: s.konto_loeschen())
         return self._abgemeldet() if antwort.get("ok") else antwort
 
     @fehler_abfangen
     def entscheidungen(self) -> dict:
         """Eigene Stufen und Entscheidungen vom Server (Mein Konto)."""
-        return self._server_aufruf(lambda s: s.entscheidungen())
+        return server_aufruf(self._betrieb.server, lambda s: s.entscheidungen())
 
     @fehler_abfangen
     def entscheidung_setzen(self, art: str, wert: bool) -> dict:
@@ -290,7 +296,9 @@ class KontoApi:
         if not isinstance(wert, bool) or art not in (*STUFEN, "bedingungen"):
             return {"fehler": "ungueltig"}
         version = None if art == "betreiber_anzeige" else textversionen()[art]
-        antwort = self._server_aufruf(lambda s: s.entscheidung_setzen(art, wert, version))
+        antwort = server_aufruf(
+            self._betrieb.server, lambda s: s.entscheidung_setzen(art, wert, version)
+        )
         if "stufen" in antwort:  # sofort wirksam, nicht erst mit der Nachricht des Servers
             mitglied = self._betrieb.zugang.stand().get("mitglied") or {}
             if art == "freiwillig" and mitglied.get("freiwillig_neu"):
@@ -319,15 +327,6 @@ class KontoApi:
         arenanet = konfig_datei("gw2api.json")["pflichthinweis"]
         return {**werte, "impressum": app.get("impressum"), "arenanet": arenanet}
 
-    def _server_aufruf(self, aufruf) -> dict:
-        """Fuehrt einen Serveraufruf aus; ohne Server oder Netz kommt ein Fehlercode zurueck."""
-        if self._betrieb.server is None:
-            return {"fehler": "kein_server"}
-        try:
-            return aufruf(self._betrieb.server)
-        except ServerNichtErreichbar as fehler:
-            return {"fehler": fehler.code}
-
     @fehler_abfangen
     def ansicht_melden(self, ansicht: dict) -> dict:
         """Aktuelle Ansicht (Reiter, Titel, Boss); hinaus geht sie nur in einer Hilfesitzung. Den
@@ -338,8 +337,7 @@ class KontoApi:
             return {"fehler": "ungueltig"}
         sauber = {k: _text(ansicht.get(k), n) for k, n in ANSICHT_TEXTE.items()}
         boss = ansicht.get("boss_id")
-        ganz = isinstance(boss, int) and not isinstance(boss, bool) and 0 <= boss < 2**53
-        sauber["boss_id"] = boss if ganz else None
+        sauber["boss_id"] = boss if eingabe.ganz(boss, 0, eingabe.NUMMER_MAX) else None
         cfg = konfig_datei("app.json")["hilfe"]
         inhalt = ansicht.get("inhalt")
         seite = inhalt.get("seite") if isinstance(inhalt, dict) else None

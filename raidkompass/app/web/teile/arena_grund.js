@@ -609,28 +609,28 @@ const ArenaGrund = (() => {
     if (rand === "lava") return el("path", { d: linie, class: "rand-lava", stroke: lw.muster("gefahr", "orange"), "fill-rule": u.regel });
     if (rand !== "dornen") {
       const holz = stoff === "holz" && u.ecken;
-      const ton = ["gold", "augen"].includes(stoff) ? "#ffd986" : holz ? "#ffc575" : "#d6ece7";
-      if (rand === "kante" && stoff === "gold") return el("path", { d: linie, fill: "none", stroke: ton, "stroke-width": .36 });
+      const ton = ["gold", "augen"].includes(stoff) ? "saum-gold" : holz ? "saum-holz" : "saum-hell";
+      if (rand === "kante" && stoff === "gold") return el("path", { d: linie, fill: "none", class: ton, "stroke-width": .36 });
       const tief = rand === "abgrund" || (rand === "kante" && lw.stil === "festung");
       const saum = el("g", { fill: "none", "stroke-linejoin": "round" },
-        el("path", { d: linie, stroke: "#030810", "stroke-width": 2.2, transform: "translate(0 .55)" }),
+        el("path", { d: linie, class: "saum-schatten", "stroke-width": 2.2, transform: "translate(0 .55)" }),
         el("path", { d: linie, class: `rand-${rand}` }),
-        el("path", { d: linie, stroke: ton, "stroke-width": .24 }));
+        el("path", { d: linie, class: ton, "stroke-width": .24 }));
       if (tief) {
-        for (const [breite, dy, farbe] of [[3, 1, "#161c29"], [4, 1.5, "#03050bd0"], [6, 2, "#05041660"]]) {
-          saum.prepend(el("path", { d: linie, stroke: farbe, "stroke-width": breite, transform: "translate(0 " + dy + ")" }));
+        for (const [breite, dy, stufe] of [[3, 1, 1], [4, 1.5, 2], [6, 2, 3]]) {
+          saum.prepend(el("path", { d: linie, class: `saum-tief-${stufe}`, "stroke-width": breite, transform: "translate(0 " + dy + ")" }));
         }
-        saum.append(el("path", { d: linie, stroke: ton, "stroke-width": .55, "stroke-dasharray": ".12 2.8" }));
+        saum.append(el("path", { d: linie, class: ton, "stroke-width": .55, "stroke-dasharray": ".12 2.8" }));
       }
       if (stoff === "barriere" || stoff === "palisade") {
         saum.append(el("path", { d: linie, "stroke-width": 1.65, "stroke-dasharray": ".55 .15",
-          stroke: stoff === "barriere" ? "#ff5226" : "#cf9356" }));
+          class: `saum-${stoff}` }));
       }
       if (stoff === "augen" && u.mr) {
-        saum.append(el("path", { d: linie, stroke: ton, "stroke-width": .4 }));
+        saum.append(el("path", { d: linie, class: ton, "stroke-width": .4 }));
         for (let i = 0; i < 8; i++) {
           const [cx, cy] = polar(u.mx, u.my, u.mr - 1.3, i * 45);
-          saum.append(el("circle", { cx, cy, r: .88, fill: "#44cfff", stroke: "#152650", "stroke-width": .42 }));
+          saum.append(el("circle", { cx, cy, r: .88, class: "saum-auge", "stroke-width": .42 }));
         }
       }
       if (holz) {
@@ -649,7 +649,7 @@ const ArenaGrund = (() => {
     if (u.ecken) {
       const h = breite ? lw.proj.laenge(breite) : 1.6;
       const speere = el("g", {}, el("path", { d: dornenAnKanten(u.ecken, [u.x, u.y], h), class: "rand-dornen" }));
-      if (breite) speere.append(el("path", { d: linie, fill: "none", stroke: "#ffc376", "stroke-width": .55 }));
+      if (breite) speere.append(el("path", { d: linie, fill: "none", class: "dornen-kante", "stroke-width": .55 }));
       return speere;
     }
     const n = Math.max(12, Math.round((2 * Math.PI * u.r) / 3));
@@ -811,27 +811,27 @@ const ArenaGrund = (() => {
   /** Gravuren folgen dem Radius der Bodenform und den gemessenen Siegelorten. */
   function gravur(art, u, siegel = []) {
     const g = el("g", { transform: `translate(${u.x} ${u.y}) scale(${u.r / 100})`,
-      fill: "none", stroke: "#d4c396", "stroke-width": .55, "stroke-linejoin": "round" });
+      fill: "none", class: "gravur", "stroke-width": .55, "stroke-linejoin": "round" });
     if (art === "thron") {
-      g.append(el("circle", { r: 99, fill: "#142b30", stroke: "#d8efe0", "stroke-width": 5 }),
-        el("path", { d: "M-57 -36L-24 -17L0 -58L24 -17L57 -36L49 39H-49ZM-49 20H49", fill: "#74ccc2", stroke: "#081618", "stroke-width": 6 }));
+      g.append(el("circle", { r: 99, class: "gravur-thron-grund", "stroke-width": 5 }),
+        el("path", { d: "M-57 -36L-24 -17L0 -58L24 -17L57 -36L49 39H-49ZM-49 20H49", class: "gravur-thron-krone", "stroke-width": 6 }));
     } else if (art === "rune") {
-      g.append(el("circle", { r: 98, fill: "#132e28", stroke: "#060f12", "stroke-width": 3 }),
-        el("circle", { r: 94, stroke: "#7fb68b", "stroke-width": 1.6 }));
+      g.append(el("circle", { r: 98, class: "gravur-rune-grund", "stroke-width": 3 }),
+        el("circle", { r: 94, class: "gravur-rune-ring", "stroke-width": 1.6 }));
       for (let i = 0; i < 4; i++) {
-        const blatt = el("g", { transform: `rotate(${i * 90})`, stroke: "#061511", "stroke-width": 2 });
+        const blatt = el("g", { transform: `rotate(${i * 90})`, class: "gravur-blatt", "stroke-width": 2 });
         for (const seite of [-1, 1]) blatt.append(el("path", {
           d: "M0 -14Q-4 -46 0 -89Q19 -74 13 -48Q16 -67 34 -74Q33 -44 12 -32Q27 -43 34 -40Q27 -19 0 -14Z",
-          fill: "#4b9963", transform: `scale(${seite} 1)`
-        }), el("path", { d: "M0 -18Q9 -37 28 -63M3 -28L2 -77", stroke: "#98cf80", "stroke-width": 1.4, transform: `scale(${seite} 1)` }));
+          class: "gravur-blatt-flaeche", transform: `scale(${seite} 1)`
+        }), el("path", { d: "M0 -18Q9 -37 28 -63M3 -28L2 -77", class: "gravur-blatt-ader", "stroke-width": 1.4, transform: `scale(${seite} 1)` }));
         g.append(blatt, el("path", {
           d: "M0 -94L3 -80L2 -32H10L12 -28H2V-16H-2V-28H-12L-10 -32H-2L-3 -80ZM0 -84V-34",
-          transform: `rotate(${i * 90 + 45})`, fill: "#a7e790", stroke: "#07170f", "stroke-width": 1.5 }));
+          transform: `rotate(${i * 90 + 45})`, class: "gravur-schwert", "stroke-width": 1.5 }));
       }
     } else if (art === "halle") {
       for (let i = 0; i < 28; i++) g.append(el("path", {
         d: "M-10 -99V-107H10V-99ZM-7 -101V-105H7V-101M-2 -99V-93H0",
-        transform: `rotate(${i * 360 / 28})`, fill: "#112b2b", stroke: "#41635f", opacity: .75 }));
+        transform: `rotate(${i * 360 / 28})`, class: "gravur-zinne", opacity: .75 }));
       const winkel = (q) => Math.atan2(q.y - u.y, q.x - u.x);
       const spitzen = [...siegel].sort((a, b) => winkel(a) - winkel(b));
       const stern = spitzen.flatMap((q, i) => {
@@ -839,7 +839,7 @@ const ArenaGrund = (() => {
         const w = (a + b) / 2 + (b < a ? Math.PI : 0);
         return [[100 * (q.x - u.x) / u.r, 100 * (q.y - u.y) / u.r], [36 * Math.cos(w), 36 * Math.sin(w)]];
       });
-      if (stern.length >= 6) g.append(el("path", { d: vieleckPfad(stern), stroke: "#629084", fill: "#103330", opacity: .62 }));
+      if (stern.length >= 6) g.append(el("path", { d: vieleckPfad(stern), class: "gravur-stern", opacity: .62 }));
     }
     return g;
   }
@@ -863,12 +863,12 @@ const ArenaGrund = (() => {
         const [a, t] = mitte(j, i);
         d += `M${p([a - b / 2, t + h / 2])}v${-h}l${b / 2} ${-h / 2}l${b / 2} ${h / 2}`;
       }
-      return el("path", { d, fill: "none", stroke: "#ffe6b7", "stroke-width": .12, opacity: .46 });
+      return el("path", { d, fill: "none", class: "bodenmuster-linie", "stroke-width": .12, opacity: .46 });
     }
     if (bm === "domino") {
       const g = el("g");
       for (const [a, b] of [...u.ecken, [x, y]]) g.append(el("circle", {
-        cx: (a + x) / 2, cy: (b + y) / 2, r: r / 9, fill: "#101421", stroke: "#e5d9bb", "stroke-width": .18 }));
+        cx: (a + x) / 2, cy: (b + y) / 2, r: r / 9, class: "bodenmuster-punkt", "stroke-width": .18 }));
       return g;
     }
     if (!["blatt", "ornament", "speichen"].includes(bm)) return bodenmuster(bm, { x, y, r }, start, lw.stil === "ruine");
@@ -920,13 +920,13 @@ const ArenaGrund = (() => {
         bild.dataset.legende = schluessel;
       }
       if (stoff || z.farbe || z.art !== "normal") bild.append(el("path", {
-        d: u.d, "fill-rule": u.regel, class: stoff ? null : `form-farbe f-${farbe}`,
-        fill: stoff ? materialMuster(lw.ziel, stoff) : null, stroke: stoff ? "#030714" : "#fff3c2",
+        d: u.d, "fill-rule": u.regel, class: stoff ? "zustand-stoff" : `zustand-farbe form-farbe f-${farbe}`,
+        fill: stoff ? materialMuster(lw.ziel, stoff) : null,
         "stroke-width": .48, "stroke-dasharray": z.art === "warnung" ? ".8 .35" : null }));
       // Mulden nur an Formen mit Ecken (Kreis: keine).
       if (z.mulden && form.muster === "domino" && u.ecken) {
         for (const [a, b] of [...u.ecken, [u.x, u.y]].slice(0, z.mulden)) bild.append(el("circle", {
-          cx: (a + u.x) / 2, cy: (b + u.y) / 2, r: u.r / 10, fill: "#ffe97c", stroke: "#161120", "stroke-width": .2 }));
+          cx: (a + u.x) / 2, cy: (b + u.y) / 2, r: u.r / 10, class: "zustand-mulde", "stroke-width": .2 }));
       }
       folge.append(bild);
     }
@@ -982,7 +982,7 @@ const ArenaGrund = (() => {
       g.append(randBild);
     }
     lw.formRaender.push({ anschluss: eigen(form, "anschluss") === true, d: u.d, regel, raender: [formRand, randBild].filter(Boolean) });
-    if (form.zeitfenster) g.prepend(el("path", { d: u.d, "fill-rule": regel, fill: "#464452" }));
+    if (form.zeitfenster) g.prepend(el("path", { d: u.d, "fill-rule": regel, class: "zeitfenster-grund" }));
     if (form.zustaende || form.kacheln || form.zeitfenster) {
       g.dataset.formZeit = start - 1;
       formZustaende(lw, g, form, u);

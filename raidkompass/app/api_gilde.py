@@ -11,8 +11,8 @@ from collections.abc import Callable
 
 from kern.ui.api_basis import fehler_abfangen
 
-from raidkompass import sprache
-from raidkompass.app.api_admin import ganzzahl, gilde_grenzen
+from raidkompass import eingabe, sprache
+from raidkompass.app.api_admin import gilde_grenzen
 from raidkompass.app.betrieb import Betrieb
 from raidkompass.app.server_verbindung import ServerNichtErreichbar
 from raidkompass.konfig import adresse_sicher, konfig_datei
@@ -141,7 +141,7 @@ class GildeApi:
     @fehler_abfangen
     def glocke_gelesen(self, bis_id: int) -> dict:
         """Eintraege bis `bis_id` gelesen; die Zahl im Kopf kommt mit dem naechsten hello."""
-        nummer = ganzzahl(bis_id)
+        nummer = eingabe.nummer(bis_id)
         if nummer is None:
             return {"fehler": "ungueltig"}
         return self._gilde_aufruf(lambda s: s.glocke_gelesen(nummer), neu_fragen=True)
@@ -154,7 +154,7 @@ class GildeApi:
     @fehler_abfangen
     def gilde_regeln_annehmen(self, version: int) -> dict:
         """Regeln in der gezeigten Version annehmen."""
-        nummer = ganzzahl(version)
+        nummer = eingabe.nummer(version)
         if nummer is None:
             return {"fehler": "ungueltig"}
         return self._gilde_aufruf(lambda s: s.gilde_regeln_annehmen(nummer), neu_fragen=True)
@@ -187,7 +187,7 @@ class GildeApi:
     @fehler_abfangen
     def gilde_mitglied(self, mitglied_id: int, status: str | None, rolle: str | None) -> dict:
         """Freischalten, ablehnen, sperren oder Rolle setzen (genau eins)."""
-        nummer = ganzzahl(mitglied_id)
+        nummer = eingabe.nummer(mitglied_id)
         if nummer is None or (status is None) == (rolle is None):
             return {"fehler": "ungueltig"}
         if (status is not None and status not in STATUS) or (
@@ -202,7 +202,7 @@ class GildeApi:
         self, mitglied_id: int, recht: str, an: bool, bis: str | None, grund: str | None
     ) -> dict:
         """Rechte-Haken eines Mitglieds der aktiven Gilde."""
-        nummer = ganzzahl(mitglied_id)
+        nummer = eingabe.nummer(mitglied_id)
         koerper = recht_pruefen(recht, an, bis, grund)
         if nummer is None or koerper is None:
             return {"fehler": "ungueltig"}
@@ -255,7 +255,7 @@ class GildeApi:
     @fehler_abfangen
     def gilde_nachricht(self, text: str, mitglied_id: int | None = None) -> dict:
         """Nachricht an ein Mitglied oder alle Mitglieder der aktiven Gilde."""
-        nummer = None if mitglied_id is None else ganzzahl(mitglied_id)
+        nummer = None if mitglied_id is None else eingabe.nummer(mitglied_id)
         grenze = _cfg()["nachricht_max"]
         if not isinstance(text, str) or not text.strip() or len(text) > grenze:
             return {"fehler": "ungueltig"}
@@ -274,8 +274,8 @@ class GildeApi:
         grund: str | None,
     ) -> dict:
         """Betreiber: Rechte-Haken einer Person in einer Gilde (kontoweit ohne Gilde)."""
-        nummer = ganzzahl(mitglied_id)
-        gilde = None if gilde_id is None else ganzzahl(gilde_id)
+        nummer = eingabe.nummer(mitglied_id)
+        gilde = None if gilde_id is None else eingabe.nummer(gilde_id)
         koerper = recht_pruefen(recht, an, bis, grund)
         if nummer is None or koerper is None or (gilde_id is not None and gilde is None):
             return {"fehler": "ungueltig"}
@@ -285,8 +285,8 @@ class GildeApi:
     @fehler_abfangen
     def admin_nachricht(self, text: str, mitglied_id: int | None, gilde_id: int | None) -> dict:
         """Betreiber: Nachricht an eine Person oder an alle Freien einer Gilde (genau eins)."""
-        person = None if mitglied_id is None else ganzzahl(mitglied_id)
-        gilde = None if gilde_id is None else ganzzahl(gilde_id)
+        person = None if mitglied_id is None else eingabe.nummer(mitglied_id)
+        gilde = None if gilde_id is None else eingabe.nummer(gilde_id)
         grenze = _cfg()["nachricht_max"]
         if not isinstance(text, str) or not text.strip() or len(text) > grenze:
             return {"fehler": "ungueltig"}
@@ -297,7 +297,7 @@ class GildeApi:
     @fehler_abfangen
     def admin_gilde_pause(self, gilde_id: int, pausieren: bool, grund: str | None = None) -> dict:
         """Betreiber: Gilde pausieren (Grund Pflicht, DSA Art. 17) oder fortsetzen (ohne Grund)."""
-        nummer = ganzzahl(gilde_id)
+        nummer = eingabe.nummer(gilde_id)
         if nummer is None or not isinstance(pausieren, bool):
             return {"fehler": "ungueltig"}
         if not pausieren:
@@ -311,7 +311,7 @@ class GildeApi:
     def admin_gilde_beenden(self, gilde_id: int, grund: str) -> dict:
         """Betreiber: Gilde beenden mit Grund (nicht rueckgaengig; der Server loescht ihre Daten
         sofort)."""
-        nummer = ganzzahl(gilde_id)
+        nummer = eingabe.nummer(gilde_id)
         if nummer is None:
             return {"fehler": "ungueltig"}
         text = _grund_pruefen(grund)

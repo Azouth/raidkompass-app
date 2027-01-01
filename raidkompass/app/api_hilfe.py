@@ -13,7 +13,7 @@ from collections.abc import Callable
 
 from kern.ui.api_basis import fehler_abfangen
 
-from raidkompass import guides, lead_plan
+from raidkompass import eingabe, guides, lead_plan
 from raidkompass.app.betrieb import Betrieb
 from raidkompass.app.server_verbindung import ServerNichtErreichbar
 from raidkompass.app.spiegel_zuschnitt import Kontext, gurt_trifft, zuschneiden
@@ -23,13 +23,6 @@ from raidkompass.version import VERSION
 
 TICKET_STATUS = ("offen", "in_arbeit", "erledigt")
 ZIEL_MUSTER = re.compile(r"[a-z0-9_:-]{1,40}")
-
-
-def _nummer(wert: object) -> int | None:
-    """Positive ganze Zahl (keine Wahrheitswerte), sonst None."""
-    if isinstance(wert, int) and not isinstance(wert, bool) and 0 < wert < 2**53:
-        return wert
-    return None
 
 
 def _text(wert: object, maximal: int) -> str | None:
@@ -143,7 +136,7 @@ class HilfeApi:
     """Mixin; die nutzende Klasse setzt `_betrieb` in `__init__`."""
 
     _betrieb: Betrieb
-    _kontext: dict | None = None  # Kontext, den das Formular zuletzt gezeigt hat
+    _ticket_kontext: dict | None = None  # Kontext, den das Formular zuletzt gezeigt hat
 
     def _aufruf(self, aufruf) -> dict:
         """Serveraufruf; ohne Server oder Netz kommt ein Fehlercode zurueck."""
@@ -182,14 +175,14 @@ class HilfeApi:
         einrichtung = self._betrieb.einrichtung or {}
         punkte = einrichtung.get("punkte") or []
         codes = [p.get("code") for p in punkte if p.get("stufe") in ("rot", "gelb")]
-        self._kontext = {
+        self._ticket_kontext = {
             "version": VERSION,
             "seiten": seiten[: cfg["letzte_seiten"]],
             "ampel": einrichtung.get("ampel"),
             "codes": [c for c in codes if isinstance(c, str)][: cfg["codes_max"]],
         }
         vorschlag = cfg["bereich_je_seite"].get(laengste, cfg["bereiche"][-1])
-        return {**self._kontext, "bereiche": cfg["bereiche"], "bereich": vorschlag}
+        return {**self._ticket_kontext, "bereiche": cfg["bereiche"], "bereich": vorschlag}
 
     @fehler_abfangen
     def ticket_anlegen(
@@ -205,7 +198,7 @@ class HilfeApi:
             return {"fehler": "ungueltig"}
         if gw2_schluessel_drin(sauber):
             return {"fehler": "gw2_schluessel"}
-        alles = self._kontext or self.hilfe_kontext()
+        alles = self._ticket_kontext or self.hilfe_kontext()
         kontext = {k: w for k, w in alles.items() if technik and w}
         if "seiten" in kontext and seiten_pruefen(kontext["seiten"]) is None:
             del kontext["seiten"]
@@ -241,7 +234,7 @@ class HilfeApi:
     @fehler_abfangen
     def ticket(self, ticket_id: int) -> dict:
         """Ein Ticket mit Verlauf."""
-        nummer = _nummer(ticket_id)
+        nummer = eingabe.nummer(ticket_id)
         if nummer is None:
             return {"fehler": "ungueltig"}
         return self._aufruf(lambda s: s.ticket(nummer))
@@ -249,7 +242,7 @@ class HilfeApi:
     @fehler_abfangen
     def ticket_antworten(self, ticket_id: int, text: str) -> dict:
         """Weitere Nachricht im Ticket (Mitglied oder Team)."""
-        nummer = _nummer(ticket_id)
+        nummer = eingabe.nummer(ticket_id)
         sauber = _text(text, konfig_datei("app.json")["hilfe"]["text_max"])
         if nummer is None or sauber is None:
             return {"fehler": "ungueltig"}
@@ -260,7 +253,7 @@ class HilfeApi:
     @fehler_abfangen
     def ticket_status(self, ticket_id: int, status: str) -> dict:
         """Status setzen: offen, in Arbeit, erledigt (nur Raid-Lead und Admin, Server prueft)."""
-        nummer = _nummer(ticket_id)
+        nummer = eingabe.nummer(ticket_id)
         if nummer is None or status not in TICKET_STATUS:
             return {"fehler": "ungueltig"}
         return self._aufruf(lambda s: s.ticket_status(nummer, status))
@@ -272,7 +265,7 @@ class HilfeApi:
         entscheidet der Server.
         """
         regeln = lead_plan.regeln()
-        ticket, nachricht = _nummer(ticket_id), _nummer(nachricht_id)
+        ticket, nachricht = eingabe.nummer(ticket_id), eingabe.nummer(nachricht_id)
         if ticket is None or nachricht is None or grund not in ("name", "beleidigend", "anderes"):
             return {"fehler": "ungueltig"}
         if not isinstance(text, str):
@@ -288,7 +281,7 @@ class HilfeApi:
     @fehler_abfangen
     def hilfe_anbieten(self, mitglied_id: int) -> dict:
         """Admin bietet einem Mitglied Hilfe an (Leitstand-Karte, Ticket)."""
-        nummer = _nummer(mitglied_id)
+        nummer = eingabe.nummer(mitglied_id)
         if nummer is None:
             return {"fehler": "ungueltig"}
         return self._aufruf(lambda s: s.hilfe_anbieten(nummer))
@@ -298,7 +291,7 @@ class HilfeApi:
         """Annehmen (Mitglied) oder Beitreten (Admin). Die Textversion, die das Mitglied vor dem Ja
         sieht, setzt Python, nie die Oberflaeche.
         """
-        nummer = _nummer(sitzung_id)
+        nummer = eingabe.nummer(sitzung_id)
         if nummer is None:
             return {"fehler": "ungueltig"}
         ja = {"text_version": textversionen()["hilfesitzung"]}
@@ -307,7 +300,7 @@ class HilfeApi:
     @fehler_abfangen
     def hilfe_beenden(self, sitzung_id: int) -> dict:
         """Beenden, Ablehnen ("Nein danke") oder Zurueckziehen."""
-        nummer = _nummer(sitzung_id)
+        nummer = eingabe.nummer(sitzung_id)
         if nummer is None:
             return {"fehler": "ungueltig"}
         return self._aufruf(lambda s: s.hilfe_aktion(nummer, "beenden"))
@@ -315,7 +308,7 @@ class HilfeApi:
     @fehler_abfangen
     def hilfe_hinweis(self, sitzung_id: int, art: str, wert: str) -> dict:
         """Admin: Element hervorheben (`ziel`) oder kurze Nachricht (`text`) an das Mitglied."""
-        nummer = _nummer(sitzung_id)
+        nummer = eingabe.nummer(sitzung_id)
         if nummer is None or not isinstance(wert, str):
             return {"fehler": "ungueltig"}
         if gw2_schluessel_drin(wert):
@@ -331,8 +324,8 @@ class HilfeApi:
     @fehler_abfangen
     def admin_hilfe_ansicht(self, mitglied_id: int, stand: int | None = None) -> dict | None:
         """Letzte Ansicht des Mitglieds in meiner Sitzung; None, wenn seit `stand` unveraendert."""
-        nummer = _nummer(mitglied_id)
-        if nummer is None or (stand is not None and _nummer(stand) is None):
+        nummer = eingabe.nummer(mitglied_id)
+        if nummer is None or (stand is not None and eingabe.nummer(stand) is None):
             return {"fehler": "ungueltig"}
         stand_jetzt = self._stand()
         ansicht = stand_jetzt.spiegel(nummer, stand) if stand_jetzt else None

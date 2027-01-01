@@ -11,6 +11,7 @@ const Assistent = (() => {
   let stand = null;
   let nochmal = false; // aus den Einstellungen gestartet: danach die Seite darunter neu melden
   let pruefung = null; // Ergebnis von Schritt 4, damit "Zurueck" nicht neu prueft
+  let mehrInfos = false; // Schritt 2 zeigt nach "Kurz zum Datenschutz" die Frage nach "Mehr Infos"
 
   const aktiv = () => schritt > 0;
   const t = (name, werte) => App.t(`assistent.${name}`, werte);
@@ -106,8 +107,9 @@ const Assistent = (() => {
   }
 
   /**
-   * Schritt 2: die Anmeldung, danach "Kurz zum Datenschutz". Beide Antworten fuehren zu Schritt 3; ohne Konto (Server
-   * gerade weg) steht nur die Info mit "Verstanden" da. Den Knopf "Datenschutz" ersetzen hier die Links im Text.
+   * Schritt 2: die Anmeldung, danach "Kurz zum Datenschutz" und, wenn das Konto sie noch nie beantwortet hat, die
+   * Frage nach "Mehr Infos". Jede Antwort fuehrt zu Schritt 3; ohne Konto (Server gerade weg) steht nur die Info mit
+   * "Verstanden" da. Den Knopf "Datenschutz" ersetzen hier die Links im Text.
    */
   function s2() {
     if (stand && stand.zugang === "login") {
@@ -118,8 +120,55 @@ const Assistent = (() => {
       Zugang.zeigen(t("s2_titel"), [el("p", "zugang-text", t("s2_ohne_server")), weiterZeile()]);
       return;
     }
-    const teile = DatenschutzKurz.teile("neu", { mitKonto: Boolean(stand.mitglied), wartet: stand.zugang === "wartet", fertig: () => gehen(3) });
+    if (mehrInfos) {
+      mehrInfosFrage();
+      return;
+    }
+    const teile = DatenschutzKurz.teile("neu", { mitKonto: Boolean(stand.mitglied), wartet: stand.zugang === "wartet", fertig: nachDatenschutz });
     Zugang.zeigen(DatenschutzKurz.titel("neu"), teile, false);
+  }
+
+  /** Nach "Kurz zum Datenschutz": die Frage nach "Mehr Infos" nur, wenn das Konto noch nie Ja oder Nein gesagt hat. */
+  async function nachDatenschutz() {
+    const mitglied = stand && stand.mitglied;
+    let offen = false;
+    if (mitglied && !mitglied.freiwillig_neu) {
+      const d = await App.api("entscheidungen");
+      offen = Boolean(d && !d.fehler && Array.isArray(d.entscheidungen) && !d.entscheidungen.some((e) => e.art === "freiwillig"));
+    }
+    if (schritt !== 2) return; // inzwischen weitergeklickt
+    if (!offen) {
+      gehen(3);
+      return;
+    }
+    mehrInfos = true;
+    zeichnen();
+  }
+
+  /**
+   * Frage nach "Mehr Infos" (Einwilligung): zwei gleiche Knoepfe ohne Vorauswahl, "Was genau?" mit dem ganzen Text wie
+   * unter "Mein Konto". "Ueberspringen" laesst die Stufe aus und nichts entschieden.
+   */
+  function mehrInfosFrage() {
+    const meldung = Dom.meldung();
+    const knoepfe = mit("div", "zugang-knoepfe kurz-wahl");
+    async function antworten(ja) {
+      for (const k of knoepfe.querySelectorAll("button")) k.disabled = true;
+      const antwort = await App.api("entscheidung_setzen", "freiwillig", ja);
+      if (!antwort || antwort.fehler) {
+        for (const k of knoepfe.querySelectorAll("button")) k.disabled = false;
+        Dom.melden(meldung, Darstellung.fehlerText(antwort ? antwort.fehler : "unerwartet"));
+        return;
+      }
+      gehen(3);
+    }
+    knoepfe.append(knopf(t("s2_mehr_ja"), () => antworten(true)), knopf(t("s2_mehr_nein"), () => antworten(false)));
+    knoepfe.dataset.fokusNeutral = "1"; // Fokus auf den Titel: Enter entscheidet nichts
+    const genauer = mit("details", "assistent-genauer", el("summary", "", t("s2_mehr_was")),
+      mit("div", "freigabe-zustimmung", ...FreiwilligNeu.zustimmung(), el("p", "", t("s2_mehr_dauer"))));
+    Zugang.zeigen(t("s2_mehr_titel"), [el("p", "zugang-text", t("s2_mehr_frage")),
+      el("p", "zugang-text klein", t("s2_mehr_gleich")), genauer, knoepfe, meldung,
+      weiterZeile(t("s2_mehr_ueberspringen"), false)], false);
   }
 
   /** Bild aus drei Kaesten: Spiel mit arcdps, Log-Datei, Raidkompass (mit dem Logo). */
@@ -330,6 +379,7 @@ const Assistent = (() => {
 
   function gehen(n) {
     Zugang.loginAbbrechen(); // "Zurueck" waehrend des Pruefcodes beendet die Anmeldung sauber
+    mehrInfos = false;
     schritt = Math.max(1, Math.min(GESAMT, n));
     zeichnen();
   }
@@ -341,6 +391,8 @@ const Assistent = (() => {
     SCHRITTE[schritt - 1]();
     // Nur Zahlen: welche Punkte der Pruefung offen sind, ergaenzt Python selbst (spiegel_zuschnitt).
     Hilfe.zustandGeaendert("einfuehrung", { schritt, von: GESAMT });
+    // Python meldet den Schritt nur mit Ja zu "Mehr Infos" und nur beim ersten Durchgang.
+    App.api("assistent_schritt", schritt);
   }
 
   /** "Fertig" (oder "Anleitung zum Test-Golem" mit `ziel`): merkt sich das Ende und zeigt danach die App bzw. die Uebung. */
@@ -368,6 +420,7 @@ const Assistent = (() => {
   function beenden() {
     schritt = 0;
     pruefung = null;
+    mehrInfos = false;
     nochmal = false;
     Zugang.rahmenSetzen(null);
   }
@@ -389,5 +442,5 @@ const Assistent = (() => {
     if (schritt === 2 && vorher && vorher.zugang === "login" && neuerStand.zugang !== "login") zeichnen();
   }
 
-  return { aktiv, starten, stand: standSetzen, zeichnen, abbrechen: beenden };
+  return { aktiv, starten, stand: standSetzen, zeichnen, abbrechen: beenden, gesamt: GESAMT };
 })();

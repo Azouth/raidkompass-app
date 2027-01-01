@@ -258,14 +258,6 @@
     Darstellung.nachladen(seite, ms);
   }
 
-  /** Namen der Bosse aus der Guide-Liste, nur wenn eine Klasse Builds fuer bestimmte Bosse hat. */
-  async function bossNamen(uebersicht, klasse) {
-    const k = (uebersicht.klassen || []).find((x) => x.id === klasse);
-    if (!k || !k.builds.some((b) => b.nur_bosse.length)) return new Map();
-    const liste = await App.api("guide_liste");
-    return new Map([...(liste.wings || []), ...(liste.encounter || [])].flatMap((w) => w.bosse).map((b) => [b.slug, b.name]));
-  }
-
   App.seite({
     id: "builds",
     titelSchluessel: "nav.builds",
@@ -278,8 +270,7 @@
         return { nr, build, teil };
       }
       const uebersicht = await App.api("builds_uebersicht");
-      const bosse = p && p.klasse && !uebersicht.fehler ? await bossNamen(uebersicht, p.klasse) : new Map();
-      return { nr, uebersicht, bosse };
+      return { nr, uebersicht, bosse: new Map(Object.entries(uebersicht.bossnamen || {})) };
     },
     zeichnen(ziel, seite, d, p) {
       if (d.nr !== lauf) return;

@@ -187,7 +187,6 @@
  },
  "ereignisse": {
   "fehler_sperre_min": 60,
-  "import_melden_min": 5,
   "_lokal_max_tage": "Nie gesendete Eintraege der Warteschlange verfallen nach so vielen Tagen",
   "lokal_max_tage": 7
  },
@@ -213,13 +212,7 @@
  "leitstand": {
   "abfrage_ms": 1000,
   "neu_laden_s": 60,
-  "fehler_stunden": 24,
-  "raid_puffer_min": 30,
-  "raid_kategorien": [
-   "Raid",
-   "Raid Encounter",
-   "Fraktal"
-  ]
+  "fehler_stunden": 24
  },
  "impressum": "https://mein.online-impressum.de/raidkompass/",
  "anleitung_arcdps": "https://raidcore.gg/gw2/guides/tools/arcdps/getting-started",
@@ -385,9 +378,9 @@
   "verantwortlicher": "Name des Betreibers",
   "anschrift": "Anschrift des Betreibers",
   "email": "kontakt@server.example",
-  "stand": "2026-12-22",
+  "stand": "2027-01-01",
   "_kurzinfo_version": "Wer die Einfuehrung kennt und eine kleinere Zahl gesehen hat, bekommt einmal das Fenster 'Datenschutz verbessert'. Nur erhoehen, wenn es dazu einen neuen Text gibt.",
-  "kurzinfo_version": 13
+  "kurzinfo_version": 14
  },
  "termine": {
   "_zweck": "Raid-Anmeldung in der App. vorlage = Plaetze je Gruppe fuer einen neuen Termin (Standard 10er); plaetze_max, titel_max, hinweis_max und kann_max wie der Server (termine_modelle.py): die App prueft vorher, der Server entscheidet. rolle_gruppe = welche Rolle welche Plaetze belegt; kann = Auswahl 'kann auch' (Tank und Kite nur dort). abend_start_vor_h = ab so vielen Stunden vor Beginn zeigt der Termin den Knopf 'Raid-Abend starten' (wie der Server, betrieb.json); liste_gueltig_s = so lange nutzt die Startkachel die zuletzt geholte Liste, wenn kein Push kam; abfrage_ohne_live_s = so oft frischt der offene Reiter auf, solange die Live-Verbindung fehlt.",

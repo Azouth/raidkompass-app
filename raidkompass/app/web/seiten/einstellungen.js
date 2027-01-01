@@ -102,26 +102,20 @@
 
   function loeschenKarte() {
     const knoepfe = mit("div", "knoepfe");
-    const rueck = el("p", "zugang-meldung");
-    rueck.hidden = true;
-    rueck.setAttribute("role", "alert");
+    const rueck = Dom.meldung();
     const normal = () => {
       const los = knopf(App.t("einstellungen.loeschen_knopf"), frage);
       los.classList.add("gefahr");
       knoepfe.replaceChildren(los);
     };
     function frage() {
-      const ja = knopf(App.t("einstellungen.loeschen_ja"), async () => {
-        ja.disabled = true;
-        const antwort = await App.api("lokale_daten_loeschen");
-        rueck.hidden = false;
-        rueck.textContent = antwort.fehler ? Darstellung.fehlerText(antwort.fehler) : App.t("einstellungen.loeschen_spaeter");
-        normal();
-      });
-      ja.classList.add("gefahr");
-      const nein = knopf(App.t("konto.abbrechen"), normal);
-      knoepfe.replaceChildren(mit("p", "konto-warnung", App.t("einstellungen.loeschen_frage")), ja, nein);
-      nein.focus(); // zweimal Enter soll nicht versehentlich loeschen
+      Dom.rueckfrage(knoepfe, mit("p", "konto-warnung", App.t("einstellungen.loeschen_frage")),
+        [App.t("einstellungen.loeschen_ja"), async (ja) => {
+          ja.disabled = true;
+          const antwort = await App.api("lokale_daten_loeschen");
+          Dom.melden(rueck, antwort.fehler ? Darstellung.fehlerText(antwort.fehler) : App.t("einstellungen.loeschen_spaeter"));
+          normal();
+        }], [App.t("konto.abbrechen"), normal]);
     }
     normal();
     const text = el("p", "klein", App.t("einstellungen.loeschen_text"));

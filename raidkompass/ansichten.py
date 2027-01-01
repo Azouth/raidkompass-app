@@ -83,7 +83,7 @@ class Ansichten:
 
     def _zeilen(self, wo: str, parameter: dict, ende: str = "") -> list[dict]:
         """Kaempfe mit eigenen Werten als dicts; `wo` und `ende` sind feste SQL-Stuecke."""
-        with self._db.verbinden() as db:
+        with self._db.lesen() as db:
             # Nur feste SQL-Stuecke aus diesem Modul; alle Werte gehen als Parameter.
             sql = f"SELECT {_SPALTEN}{_VON}{wo} {ende}"
             return [dict(z) for z in db.execute(sql, parameter).fetchall()]
@@ -132,7 +132,8 @@ class Ansichten:
         )
         aktuell = Punkt(zeile["start_utc"], zeile["boss_dps"], kampf["erfolg"], zeile["gw2_build"])
         spieler = zeile["spieler_anzahl"]
-        basis = verlauf.median_vor(punkte, aktuell, kategorie=zeile["kategorie"])
+        median = verlauf.MedianBasis(punkte, kategorie=zeile["kategorie"])
+        basis = median.vor(aktuell)
         werte = {
             "spezialisierung": zeile["spezialisierung"],
             # Die Rolle entscheidet, ob der Anteil am Squad-Schaden ein sinnvoller Vergleich ist.
@@ -147,7 +148,7 @@ class Ansichten:
             "alacrity": zeile["alacrity_gruppe"],
             # Downs/Tode nicht hier: die aus `defenses` sind unzuverlaessig; die Seiten zeigen die
             # aus den Episoden des Kampfberichts (`kampf_bewertung`).
-            "gegen_median": verlauf.gegen_median(punkte, aktuell, kategorie=zeile["kategorie"]),
+            "gegen_median": median.gegen(aktuell),
             # Die Zahl hinter "gegen_median", damit die Oberflaeche dieselbe Basis ueberall nennt.
             "median_basis": basis[0] if basis else None,
             "median_basis_n": basis[1] if basis else None,
@@ -187,7 +188,7 @@ class Ansichten:
         letzten `punkte_max` Versuche (true = Kill). Einzelne Versuche holt erst `boss_kaempfe`
         beim Aufklappen, nicht alle auf einmal.
         """
-        with self._db.verbinden() as db:
+        with self._db.lesen() as db:
             zeilen = db.execute(
                 "SELECT boss_id, MAX(boss_name) AS name, kategorie, COUNT(*) AS versuche, "
                 "SUM(erfolg) AS kills, MAX(start_utc) AS letzter FROM kaempfe "
@@ -254,19 +255,19 @@ class Ansichten:
                 reihen[schluessel[z["id"]]].append(_punkt(z))
         patches = verlauf.patches_laden()
         grenzen = verlauf.grenzen()
+        basen: dict[tuple, verlauf.MedianBasis] = {}
         ergebnis = []
         for z in zeilen:
             if nur_kills and not z["erfolg"]:
                 continue
             median = None
             if z["boss_dps"] is not None and schluessel[z["id"]][2] in REIHEN_MASSSTAEBE:
-                median = verlauf.gegen_median(
-                    reihen[schluessel[z["id"]]],
-                    _punkt(z),
-                    patches,
-                    z["kategorie"],
-                    grenzen,
-                )
+                reihe = schluessel[z["id"]]
+                if reihe not in basen:
+                    basen[reihe] = verlauf.MedianBasis(
+                        reihen[reihe], patches, z["kategorie"], grenzen
+                    )
+                median = basen[reihe].gegen(_punkt(z))
             ergebnis.append(self._liste_zeile(z, median, schluessel[z["id"]][2]))
         ergebnis.reverse()
         return {"gesamt": len(ergebnis), "zeilen": ergebnis[:limit]}
@@ -283,7 +284,7 @@ class Ansichten:
 
     def cache_name(self, kampf_id: int) -> str | None:
         """Dateiname des zwischengespeicherten EI-Ergebnisses eines Kampfes (ohne Ordner)."""
-        with self._db.verbinden() as db:
+        with self._db.lesen() as db:
             zeile = db.execute(
                 "SELECT l.json_datei FROM logs l JOIN kaempfe k ON k.log_id = l.id WHERE k.id = ?",
                 (kampf_id,),
@@ -294,7 +295,7 @@ class Ansichten:
 
     def wartende(self, anzahl: int) -> list[dict]:
         """Die naechsten wartenden Logs (Boss-Ordner, Zeit aus dem Dateinamen), ohne Pfade."""
-        with self._db.verbinden() as db:
+        with self._db.lesen() as db:
             zeilen = db.execute(
                 "SELECT id, pfad, geaendert, prioritaet FROM logs WHERE status = 'wartet' "
                 "ORDER BY prioritaet DESC, geaendert DESC, id DESC LIMIT :n",

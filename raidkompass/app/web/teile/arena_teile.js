@@ -1,7 +1,7 @@
 /* Zeichen-Engine der Boss-Guides, Teil 2: zeichnet Figuren, Telegraphen, Bewegung und Texte einer Szene auf die
-   Leinwand aus arena_grund.js, setzt die Beschriftungen ueberlappungsfrei und baut Nordpfeil und Legende.
-   Einstieg: `ArenaTeile.zeichnen(arena, szene, {px, titel, farben, bossname, bossbild})` -> {svg, legende,
-   probleme}. Es gelten die Regeln aus arena_grund.js. */
+   Leinwand aus arena_grund.js. Beschriftungen setzt arena_beschriftung.js, Nordpfeil und Legende baut
+   arena_legende.js; beide laden nach dieser Datei. Einstieg: `ArenaTeile.zeichnen(arena, szene, {px, titel,
+   farben, bossname, bossbild})` -> {svg, legende, probleme}. Es gelten die Regeln aus arena_grund.js. */
 
 const ArenaTeile = (() => {
   const { el, polar, kreisPfad, kegelPfad, bogenPfad, vieleckPfad, zufall, pruefen } = ArenaGrund;
@@ -168,8 +168,8 @@ const ArenaTeile = (() => {
     return {
       teile: [
         el("circle", { r: 8, class: "boss-koerper" }),
-        el("circle", { r: 6.9, stroke: "#ffad7d", "stroke-width": .42, fill: "#681f29" }),
-        ...[0, 90, 180, 270].map((w) => el("path", { d: "M-1.3 -7.3L0 -9.4 1.3 -7.3 0 -6.5Z", fill: "#ffe1aa", transform: `rotate(${w})` })),
+        el("circle", { r: 6.9, class: "boss-scheibe", "stroke-width": .42 }),
+        ...[0, 90, 180, 270].map((w) => el("path", { d: "M-1.3 -7.3L0 -9.4 1.3 -7.3 0 -6.5Z", class: "boss-zacke", transform: `rotate(${w})` })),
         el("path", { d: BOSS_KRONE.hoerner, class: "boss-kern boss-horn" }),
         el("path", { d: BOSS_KRONE.krone, class: "boss-kern" }),
         el("path", { d: BOSS_KRONE.band, class: "boss-krone-band" }),
@@ -391,7 +391,7 @@ const ArenaTeile = (() => {
   /** Du: Punkt im Akzent mit Ring, Beschriftung "Du" (oder `text`) als Pille. */
   function duBild(x, y, s = 1) {
     return el("g", { transform: `translate(${x} ${y}) scale(${s})` },
-      el("circle", { r: 2, class: "du-grund", fill: "#261631" }),
+      el("circle", { r: 2, class: "du-grund" }),
       el("circle", { r: 2, class: "du-ring" }),
       el("path", { d: "M0 -1.6L1.55 0 0 1.6 -1.55 0Z", class: "du-punkt" }));
   }
@@ -505,8 +505,8 @@ const ArenaTeile = (() => {
   function haken(x, y, s) {
     const d = "M-3 -.2L-.9 2 3.3 -2.7";
     return el("g", { transform: `translate(${x} ${y}) scale(${s})`, fill: "none", "stroke-linejoin": "round", "stroke-linecap": "round" },
-      el("path", { d, stroke: "#131222", "stroke-width": 2.1 }),
-      el("path", { d, stroke: "#fffbde", "stroke-width": 1.08 }));
+      el("path", { d, class: "haken-schatten", "stroke-width": 2.1 }),
+      el("path", { d, class: "haken-linie", "stroke-width": 1.08 }));
   }
 
   /** Rundes Zeichen in der Farbe der letzten Klasse von `c` (Spielfarbe `f-<name>` oder Grundton `ton-<name>`,
@@ -576,8 +576,8 @@ const ArenaTeile = (() => {
   const SYMBOL_ZEICHNUNGEN = {
     kugel_strich: (c) => plakette(c, "M0 -2.5V2.5"),
     kugel_ring: (c) => plakette(c, "M0 -2A2 2 0 1 0 .01 -2Z"),
-    ei: (c) => [el("ellipse", { rx: 3.7, ry: 5, fill: "#ffc97333", stroke: "#fff1bd", "stroke-width": .6 }),
-      el("path", { d: "M-3 -2L-1 -3 0 -2 2 -3M-3 2L0 3 3 2", fill: "none", stroke: "#ffcd76", "stroke-width": .4 })],
+    ei: (c) => [el("ellipse", { rx: 3.7, ry: 5, class: "ei-schale", "stroke-width": .6 }),
+      el("path", { d: "M-3 -2L-1 -3 0 -2 2 -3M-3 2L0 3 3 2", fill: "none", class: "ei-riss", "stroke-width": .4 })],
     tafel: (c) => plakette(c, "M-3 -2H3V2H-3ZM-1 -1H1M-1 0H1M0 2V3"),
     rune: (c) => plakette(c, "M0 3V-3L2 0 -2 2V-2L2 2"),
     tor: (c) => plakette(c, "M-3 3V0A3 3 0 0 1 3 0V3H1.5V0A1.5 1.5 0 0 0 -1.5 0V3Z"),
@@ -594,9 +594,9 @@ const ArenaTeile = (() => {
     ...Object.fromEntries(Object.keys(FOLGEN).map((art) => [art, (c, h = KOPF_HOEHE) => folgeZeichen(art, h)])),
 
     pylon: (c) => [
-      el("path", { d: "M-1.7 2.2L-1 -2.8L0 -4L1 -2.8L1.7 2.2Z", fill: "#263343", stroke: "#d9d4c3", "stroke-width": .27 }),
+      el("path", { d: "M-1.7 2.2L-1 -2.8L0 -4L1 -2.8L1.7 2.2Z", class: "pylon-saeule", "stroke-width": .27 }),
       el("path", { d: "M0 -3.5L1.36 -1.6L0 .4L-1.36 -1.6Z M-2.4 2.1H2.4V3.5H-2.4Z", class: c }),
-      el("path", { d: "M0 -2.7V-.5M0 .6V2", stroke: "#fff2bc", "stroke-width": .34 })],
+      el("path", { d: "M0 -2.7V-.5M0 .6V2", class: "pylon-licht", "stroke-width": .34 })],
     kanone: (c) => [el("circle", { r: 1.9, class: "symbol-stein" }), el("rect", { x: 0, y: -0.7, width: 3.4, height: 1.4, rx: 0.3, class: c })],
     // Moerser (Geschuetz, das im Bogen wirft): kurzes, weites Rohr steil nach oben auf einer flachen Bettung, die sein Ende
     // abdeckt; die Kanone liegt waagerecht auf einem runden Stein.
@@ -605,8 +605,8 @@ const ArenaTeile = (() => {
       el("path", { d: "M-3 3.4L-2.2 1.2H2.2L3 3.4Z", class: "symbol-stein" }),
     ],
     statue: () => [
-      el("path", { d: "M-3.1 3L-2  -2Q-1.5 -3.4 0 -4.1Q1.5 -3.4 2 -2L3.1 3 0 4Z", fill: "#8cebd9", stroke: "#071820", "stroke-width": .55 }),
-      el("path", { d: "M-2.1 2.5L-1.4 -1.7L0 -3 1.4 -1.7 2.1 2.5 0 3.2Z", fill: "#102636", stroke: "#fff7cd", "stroke-width": .22 }),
+      el("path", { d: "M-3.1 3L-2  -2Q-1.5 -3.4 0 -4.1Q1.5 -3.4 2 -2L3.1 3 0 4Z", class: "statue-aussen", "stroke-width": .55 }),
+      el("path", { d: "M-2.1 2.5L-1.4 -1.7L0 -3 1.4 -1.7 2.1 2.5 0 3.2Z", class: "statue-innen", "stroke-width": .22 }),
     ],
     saeule: (c) => [el("rect", { x: -1.3, y: -3.2, width: 2.6, height: 6.4, rx: 0.3, class: "symbol-stein" }), el("rect", { x: -1.9, y: -3.8, width: 3.8, height: 1, class: c })],
     knopf: (c) => [el("circle", { r: 2.2, class: "symbol-stein" }), el("circle", { r: 1.2, class: c })],
@@ -679,13 +679,13 @@ const ArenaTeile = (() => {
     pilz: (c) => {
       const blau = c.includes("f-blau");
       return [
-        el("path", { d: "M-1 0H1Q1 2 1.6 3Q0 3.9 -1.6 3Q-1 2 -1 0Z", fill: blau ? "#c9edff" : "#ffd3bc", stroke: "#141322", "stroke-width": .56 }),
+        el("path", { d: "M-1 0H1Q1 2 1.6 3Q0 3.9 -1.6 3Q-1 2 -1 0Z", class: blau ? "pilz-stiel pilz-blau" : "pilz-stiel", "stroke-width": .56 }),
         // Die Klasse nennt die Spielfarbe (Legende, Pruefungen); der Ton des Huts steht im Stil, er geht vor CSS.
         el("path", { d: "M-3.65 .6C-3.7 -4.8 3.7 -4.8 3.65 .6Q0 2 -3.65 .6Z", class: c,
           style: `fill:${blau ? "#1886da" : "#cf3659"};stroke:#180e20;stroke-width:.56;paint-order:normal` }),
-        el("path", { d: "M-3.1 -.2Q-2.1 -4.5 2.55 -1.5Q0 -2 -3.1 -.2", fill: blau ? "#6eeafa" : "#ff9bb2" }),
-        ...[[-2, -.55], [0, -2.22], [2, -.7]].map(([cx, cy]) => el("circle", { cx, cy, r: .54, fill: "#fffae9" })),
-        blau && el("path", { d: "M0 -1.4L1.3 0 0 1.4 -1.3 0Z", fill: "white", stroke: "#265179", "stroke-width": .23 }),
+        el("path", { d: "M-3.1 -.2Q-2.1 -4.5 2.55 -1.5Q0 -2 -3.1 -.2", class: blau ? "pilz-glanz pilz-blau" : "pilz-glanz" }),
+        ...[[-2, -.55], [0, -2.22], [2, -.7]].map(([cx, cy]) => el("circle", { cx, cy, r: .54, class: "pilz-punkt" })),
+        blau && el("path", { d: "M0 -1.4L1.3 0 0 1.4 -1.3 0Z", class: "pilz-raute", "stroke-width": .23 }),
       ].filter(Boolean);
     },
   };
@@ -789,7 +789,7 @@ const ArenaTeile = (() => {
     lw.marken.sort((a, b) => b.s - a.s);
     for (const { n, g, q, s, nummer, f, art } of lw.marken) {
       const gross = s >= MARKE_AB;
-      const b = gross ? 2 * r : textBreite(nummer, schrift) + schrift * .23;
+      const b = gross ? 2 * r : ArenaBeschriftung.textBreite(nummer, schrift) + schrift * .23;
       const h = gross ? 2 * r : schrift * 1.25;
       const dx = 1.85 + b / 2, dy = 1.85 + h / 2;
       const lagen = gross ? MARKEN_LAGEN.map(([a, b]) => [a * s, b * s]) :
@@ -907,7 +907,7 @@ const ArenaTeile = (() => {
       const feld = el("g", { "data-szene-innen": "" }, ...g.childNodes);
       const teilen = innen && g.classList.contains("green");
       if (teilen) {
-        g.append(el("circle", { cx: q.x, cy: q.y, r: rb, fill: "#0a352f" }));
+        g.append(el("circle", { cx: q.x, cy: q.y, r: rb, class: "green-teilen" }));
       }
       g.append(feld);
       const schild = feld.querySelector(".warnschild");
@@ -1029,12 +1029,12 @@ const ArenaTeile = (() => {
       }
     }
     if (o.effekt === "sog") g.append(el("circle", {
-     cx: q.x, cy: q.y, r: rb, stroke: "#fff6ac", fill: "none", "stroke-width": .45, "stroke-dasharray": ".65 .26" }));
+     cx: q.x, cy: q.y, r: rb, class: "effekt-sog", fill: "none", "stroke-width": .45, "stroke-dasharray": ".65 .26" }));
    if (o.effekt === "portal") g.append(...portalTeile(q.x, q.y, rb));
     if (["kern", "licht"].includes(o.effekt)) g.append(el("circle", {
-      cx: q.x, cy: q.y, r: rb * .45, fill: "#fffcee", opacity: .8 }));
-    if (o.effekt === "blase") g.append(el("circle", { cx: q.x, cy: q.y, r: rb, stroke: "#d1faff", fill: "#51cfff55", "stroke-width": .55 }));
-    if (o.effekt === "saeule") g.append(el("path", { d: `M${q.x} ${q.y}v${-rb * 2}`, stroke: "#9affcb", "stroke-width": rb * .5, opacity: .52 }));
+      cx: q.x, cy: q.y, r: rb * .45, class: "effekt-kern", opacity: .8 }));
+    if (o.effekt === "blase") g.append(el("circle", { cx: q.x, cy: q.y, r: rb, class: "effekt-blase", "stroke-width": .55 }));
+    if (o.effekt === "saeule") g.append(el("path", { d: `M${q.x} ${q.y}v${-rb * 2}`, class: "effekt-saeule", "stroke-width": rb * .5, opacity: .52 }));
     // Der Brocken schwebt ueber dem Green und sinkt mit der Fuellung; `data-schwebt` sagt der Sichtpruefung, dass er
     // senkrecht ueber der Flaeche steht. Zackig, denn als glatte hellblaue Raute sah er aus wie die Du-Raute.
     if (o.effekt === "eisbrocken") {
@@ -1212,7 +1212,7 @@ const ArenaTeile = (() => {
       lw.hindernisse.push(kasten(q.x, q.y - rb * .62, marken * rm * 2.6, rm * 2));
       for (let i = 0; i < marken; i++) g.append(el("circle", { cx: q.x + (i - (marken - 1) / 2) * rm * 2.6, cy: q.y - rb * .62, r: rm, class: "boden-spieler" }));
     }
-    const { breite, hoehe } = auspraegung(lw, { art: "anzahl", text: anzahl.wort });
+    const { breite, hoehe } = ArenaBeschriftung.auspraegung(lw, { art: "anzahl", text: anzahl.wort });
     const passt = breite <= rb * 1.6 && hoehe <= rb * 0.9;
     if (passt) lw.beschriftungen.push({ text: anzahl.wort, x: q.x, y: q.y + rb * 0.15, r: 0, fest: true, art: "anzahl", von: g, kreis: { y: q.y, r: rb } });
     else lw.beschriftungen.push({ text: anzahl.wort, x: q.x, y: q.y, r: rb, art: "anzahl", von: g, seite: "oben" });
@@ -1435,8 +1435,8 @@ const ArenaTeile = (() => {
     const f = farbe(lw, o, "orange");
     const feuer = ArenaGrund.materialVon(o) === "feuer";
     if (feuer) {
-      for (const [breite, farbe, deckkraft] of [[4.5, "#ff3b0a", .12], [2, "#ff6218", .28]]) {
-        g.append(el("path", { d, class: "feuersaum", fill: "none", stroke: farbe, "stroke-width": breite, opacity: deckkraft }));
+      for (const [breite, lage, deckkraft] of [[4.5, "aussen", .12], [2, "innen", .28]]) {
+        g.append(el("path", { d, class: `feuersaum feuersaum-${lage}`, fill: "none", "stroke-width": breite, opacity: deckkraft }));
       }
     }
     g.append(...farbFlaeche(lw, o, d, f, "telegraph-flaeche"), el("path", { d, class: `telegraph-rand${fk(f)}` }));
@@ -1635,7 +1635,7 @@ const ArenaTeile = (() => {
   function ziel(lw, o, q, g, k) {
     const r = 2.2 * groesse(o);
     const dx = q.x > lw.proj.breite - 9 ? -4.7 : 3.2;
-    g.append(el("path", { d: `M${q.x} ${q.y}h${dx}`, stroke: "#fff5bc", "stroke-width": .22 }),
+    g.append(el("path", { d: `M${q.x} ${q.y}h${dx}`, class: "ziel-stab", "stroke-width": .22 }),
       ...zielFahne(q.x + dx, q.y, r));
     k.anker = { x: q.x + dx, y: q.y };
     // Hindernis ist nur das Tuch (zielFahne: 0 bis 1,7 r breit, -2,6 r bis -1,7 r hoch): mit Ring und Stange
@@ -1837,7 +1837,7 @@ const ArenaTeile = (() => {
     const mechanik = text(lw.mechanikTexte.get(verweisM));
     if (mechanik) return { satz: mechanik, quelle: "mechanik" };
     const reihe = [...WICHTIG, ...LEGENDE].filter((s) => legende.has(s) && !KEIN_ERKLAERSATZ(s));
-    return reihe.length ? { satz: legendenText(lw, reihe[0]), quelle: "legende" } : { satz: "", quelle: "" };
+    return reihe.length ? { satz: ArenaLegende.legendenText(lw, reihe[0]), quelle: "legende" } : { satz: "", quelle: "" };
   }
 
   /** Erklaerung (kern `App.erklaeren`) an die Gruppe eines beschrifteten Objekts: Titel = Beschriftung. */
@@ -1902,22 +1902,22 @@ const ArenaTeile = (() => {
         for (let y = -1; y <= 1; y++) for (let x = -1; x <= 1; x++) {
           d += `M${q.x + (x - .3) * b} ${q.y + (y + .4) * b}l${b * .3} ${-b}l${b * .3} ${b}Z`;
         }
-        g.append(el("path", { d, class: "spitzen", fill: "#ffe59d", stroke: "#260d16", "stroke-width": .19 }));
+        g.append(el("path", { d, class: "spitzen", "stroke-width": .19 }));
       }
       if (o.effekt === "stabilitaet") g.append(el("g", { transform: `translate(${q.x} ${q.y})` }, ...SYMBOL_ZEICHNUNGEN.aegis("symbol-farbe f-gelb", 0)));
       if (o.effekt === "blase") g.classList.add("vorne");
       if (o.effekt === "licht") {
         const licht = el("g", { "pointer-events": "none", "data-szene": szeneId });
-        for (const r of [7, 5, 3]) licht.append(el("circle", { cx: q.x, cy: q.y, r, fill: "#fff49632" }));
-        licht.append(el("path", { d: kreisPfad(q.x, q.y, 4), fill: "none", stroke: "#fffbd5", "stroke-width": .42, "stroke-dasharray": ".65 1.45" }));
+        for (const r of [7, 5, 3]) licht.append(el("circle", { cx: q.x, cy: q.y, r, class: "licht-schein" }));
+        licht.append(el("path", { d: kreisPfad(q.x, q.y, 4), fill: "none", class: "licht-ring", "stroke-width": .42, "stroke-dasharray": ".65 1.45" }));
         lw.ebene.gefahr.append(licht);
       }
       if (o.zeitfenster) g.dataset.fenster = JSON.stringify(o.zeitfenster);
       if (o.koerper_r && szeneId) {
         const radius = lw.proj.laenge(o.koerper_r);
         lw.ebene.zonen.append(el("g", { "data-szene": szeneId, "pointer-events": "none" },
-          el("circle", { cx: q.x, cy: q.y, r: radius, stroke: "#ffc77b", "stroke-width": .42, fill: "#66251070" }),
-          el("circle", { cx: q.x, cy: q.y, r: radius * .93, stroke: "#ffe3aa", "stroke-width": .65, "stroke-dasharray": ".22 1", fill: "none" })));
+          el("circle", { cx: q.x, cy: q.y, r: radius, class: "koerper-flaeche", "stroke-width": .42 }),
+          el("circle", { cx: q.x, cy: q.y, r: radius * .93, class: "koerper-ring", "stroke-width": .65, "stroke-dasharray": ".22 1", fill: "none" })));
       }
       if (!g.childNodes.length) return r;
       if (szeneId && o.breakbar && ["du", "spieler"].includes(art)) breakbar(lw, q.x, q.y - 2.5, 6, g);
@@ -1985,638 +1985,6 @@ const ArenaTeile = (() => {
     if (fest === "zusatz") for (const h of lw.hindernisse.slice(erstesHindernis)) h.plan = true;
   }
 
-  /* ------------------------------------------------------------ Beschriftung ohne Ueberlappung */
-
-  // Breite in der echten Schrift messen (Canvas, ohne das SVG anzuhaengen); eine feste Schaetzung je Zeichen war
-  // ein Drittel zu breit und schob Namen unnoetig weg.
-  let messer = null;
-  /** Breite eines Texts in Bild-Einheiten bei Schriftgroesse fs (halbfett, etwas Luft). */
-  function textBreite(inhalt, fs) {
-    if (!messer) {
-      messer = document.createElement("canvas").getContext("2d");
-      const familie = getComputedStyle(document.documentElement).getPropertyValue("--schrift").trim() || "sans-serif";
-      messer.font = `600 100px ${familie}`;
-    }
-    return ((messer.measureText(inhalt).width / 100) * fs + fs * 0.1) * 1.04;
-  }
-  const MIT_SCHILD = ["gefahr", "warnung", "sicher"];
-
-  /** Text und Masse einer Beschriftung je Art. */
-  function auspraegung(lw, b) {
-    const fs = lw.fs;
-    if (MIT_SCHILD.includes(b.art)) {
-      const inhalt = b.art === "warnung" || (b.text && lw.fs >= 4) ? b.text : b.text ? t(b.art, { name: b.text }) : t(`${b.art}_allein`);
-      return { inhalt, breite: textBreite(inhalt, fs) + fs * 2, hoehe: fs * 1.6 };
-    }
-    if (b.art === "du" || b.art === "anzahl") return { inhalt: b.text, breite: textBreite(b.text, fs) + fs * 1.2, hoehe: fs * 1.45 };
-    return { inhalt: b.text, breite: textBreite(b.text, fs) + fs * .86, hoehe: fs * 1.49 };
-  }
-
-  /**
-   * Kandidaten fuer die Mitte der Beschriftung, bevorzugte Seite zuerst, Ring um Ring weiter weg (16 Richtungen mit
-   * gleichem Spalt zum Objekt). Eine feste Beschriftung weicht nur wenig aus, erst um ihren Ort, dann auf `orte`.
-   */
-  function kandidaten(lw, b, breite, hoehe) {
-    if (b.fest) {
-      const schritte = [[0, 0], [0, hoehe], [0, -hoehe], [breite / 3, 0], [-breite / 3, 0], [0, 2 * hoehe], [0, -2 * hoehe], [breite / 2, hoehe], [-breite / 2, hoehe], [breite / 2, -hoehe], [-breite / 2, -hoehe]];
-      const orte = [[b.x, b.y], ...(b.orte || [])].flatMap(([x, y]) => schritte.map(([dx, dy]) => [x + dx, y + dy]));
-      const rand = (wert, mass, ende) => Math.min(ende - mass / 2 - .35, Math.max(mass / 2 + .35, wert));
-      // Zwischen den groben Lagen suchen, auch buendig am Bildrand.
-      for (let i = 1; i <= (b.art === "name" ? 22 : 8); i++) for (let j = 0; j < 24; j++) {
-        const [x, y] = polar(b.x, b.y, hoehe * i / 3, 15 * j);
-        orte.push([rand(x, breite, lw.proj.breite), rand(y, hoehe, lw.proj.hoehe)]);
-      }
-      if (lw.fs >= 4) {
-        for (let i = 1; i < lw.proj.hoehe * 2; i++) for (const vor of [-1, 1]) {
-          const y = rand(b.y + vor * i / 2, hoehe, lw.proj.hoehe);
-          for (const x of [b.x, lw.proj.breite / 2, 0, lw.proj.breite]) orte.push([rand(x, breite, lw.proj.breite), y]);
-        }
-      }
-      return orte;
-    }
-    const luft = lw.fs * 0.25;
-    const reihe = b.seite ? [b.seite, ...SEITEN.filter((s) => s !== b.seite)] : SEITEN;
-    const liste_ = [];
-    // Mitte in Richtung (c, n), so weit draussen, dass die naechste Stelle des Kastens `spalt` vom Anker entfernt ist.
-    const lage = (c, n, spalt) => {
-      let [innen, aussen] = [0, spalt + breite + hoehe];
-      for (let i = 0; i < 24; i++) {
-        const t = (innen + aussen) / 2;
-        const luecke = Math.hypot(Math.max(0, Math.abs(c * t) - breite / 2), Math.max(0, Math.abs(n * t) - hoehe / 2));
-        [innen, aussen] = luecke < spalt ? [t, aussen] : [innen, t];
-      }
-      return [c * aussen, n * aussen];
-    };
-    const seiten = { unten: [0, 1], oben: [0, -1], rechts: [1, 0], links: [-1, 0] };
-    const schraeg = [45, 135, 225, 315, 22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5].map((w) => [Math.cos((w * Math.PI) / 180), Math.sin((w * Math.PI) / 180)]);
-    for (const faktor of [1, 1.2, 1.4, 1.6, 1.8, 2, 2.3, 2.6, 2.9, 3.2, 3.6, 4, 4.6]) {
-      const spalt = b.r * faktor + (faktor - 1) * lw.fs + luft;
-      liste_.push(...[...reihe.map((s) => seiten[s]), ...schraeg].map(([c, n]) => lage(c, n, spalt)));
-    }
-    return liste_.map(([dx, dy]) => [b.x + dx, b.y + dy]);
-  }
-
-  /** Eine Beschriftung zeichnen (Mitte x, y); gibt ihre Gruppe zurueck. */
-  function beschriftungZeichnen(lw, b, form, x, y) {
-    const fs = lw.fs;
-    const g = el("g", { class: `beschriftung beschriftung-${b.art}${b.plan ? " beschriftung-plan" : ""}`, "data-art": "beschriftung", "font-size": fs });
-    const schrift = (inhalt, tx, klasse, anker = "middle") => {
-      const e = el("text", { x: tx, y, "font-size": fs, "text-anchor": anker, class: klasse });
-      e.textContent = inhalt;
-      return e;
-    };
-    if (MIT_SCHILD.includes(b.art)) {
-      const x0 = x - form.breite / 2;
-      const ix = x0 + fs * 0.85;
-      g.append(el("rect", { x: x0, y: y - form.hoehe / 2, width: form.breite, height: form.hoehe, rx: fs * 0.45, class: "schild" }));
-      if (b.art === "sicher") {
-        g.append(el("path", { d: `M${p([ix - fs * 0.45, y])}L${p([ix - fs * 0.1, y + fs * 0.35])}L${p([ix + fs * 0.5, y - fs * 0.4])}`, class: "haken" }));
-      } else {
-        g.append(
-          el("path", { d: `M${p([ix, y - fs * 0.6])}L${p([ix + fs * 0.62, y + fs * 0.45])}H${rund(ix - fs * 0.62)}Z`, class: "warn-dreieck" }),
-          el("path", { d: `M${p([ix, y - fs * 0.25])}V${rund(y + fs * 0.1)}M${p([ix, y + fs * 0.26])}v.01`, class: "warn-zeichen" }),
-        );
-      }
-      g.append(schrift(form.inhalt, ix + fs * 0.85, "schild-text", "start"));
-    } else if (b.art === "du" || b.art === "anzahl") {
-      g.append(el("rect", { x: x - form.breite / 2, y: y - form.hoehe / 2, width: form.breite, height: form.hoehe, rx: b.art === "du" ? fs * .38 : form.hoehe / 2, class: `${b.art}-pille` }), schrift(form.inhalt, x, `${b.art}-text`));
-    } else {
-      if (b.figur) g.dataset.figur = b.figur;
-      g.append(el("rect", { x: x - form.breite / 2, y: y - form.hoehe / 2, width: form.breite, height: form.hoehe,
-        rx: fs * .38, class: "namensschild" }), schrift(form.inhalt, x, "arena-text"));
-    }
-    // Die Maus ueber dem Namen zeigt dieselbe Erklaerung wie das Objekt; per Tab erreichbar bleibt nur das Objekt.
-    if (b.von?.hasAttribute?.("data-erklaert")) {
-      App.erklaeren(g, b.von.getAttribute("data-erklaerung-titel"), b.von.getAttribute("data-erklaerung-satz"));
-      for (const name of ["tabindex", "role", "aria-label", "aria-expanded"]) g.removeAttribute(name);
-    }
-    lw.ebene.texte.append(g);
-    return g;
-  }
-
-  /** Naechster Punkt des Kastens k zum Anker der Beschriftung b und sein Abstand zum Anker. */
-  function naechster(b, k) {
-    const nx = Math.max(k.x0, Math.min(b.x, k.x1));
-    const ny = Math.max(k.y0, Math.min(b.y, k.y1));
-    return { nx, ny, abstand: Math.hypot(nx - b.x, ny - b.y) };
-  }
-
-  /** Duenne Linie von der Figur zur Beschriftung, wenn diese weiter ausweichen musste (Zuordnung bleibt klar). */
-  function leitlinie(lw, b, k) {
-    const { nx, ny, abstand } = naechster(b, k);
-    if (b.fest || abstand < b.r + lw.fs * 0.9) return null;
-    const [ax, ay] = [b.x + ((nx - b.x) / abstand) * b.r, b.y + ((ny - b.y) / abstand) * b.r];
-    return lw.ebene.texte.appendChild(el("path", { d: `M${p([ax, ay])}L${p([nx, ny])}`, class: "leitlinie" }));
-  }
-
-  /** Zwischen dicht stehenden Symbolen auch schmale freie Streifen finden. */
-  function zwischenraum(lw, b, form, sperren) {
-    const [w, h] = [form.breite / 2, form.hoehe / 2];
-    let platz, abstand = Infinity;
-    const min = b.r + lw.fs * .24;
-    const kandidaten = [b.y, b.y + min + h, b.y - min - h];
-    for (const k of sperren) kandidaten.push(k.y0 - h - .02, k.y1 + h + .02);
-    for (const y of kandidaten) {
-      if (y < h + .3 || y > lw.proj.hoehe - h - .3 || Math.abs(y - b.y) > h + abstand) continue;
-      const dy = Math.max(0, Math.abs(y - b.y) - h);
-      const innen = Math.sqrt(Math.max(0, min * min - dy * dy));
-      const frei = sperren.filter((k) => y - h < k.y1 && y + h > k.y0).sort((a, b) => a.x0 - b.x0);
-      let links = .31;
-      for (const k of [...frei, { x0: lw.proj.breite - .31 }]) {
-        const rechts = k.x0 - .01;
-        if (rechts - links >= 2 * w) {
-          for (const richtung of [1, -1]) {
-            const ziel = b.x + richtung * (innen ? w + innen : 0);
-            const x = Math.max(links + w, Math.min(ziel, rechts - w));
-            const dist = Math.hypot(Math.max(0, Math.abs(x - b.x) - w), dy);
-            if (dist >= min - .001 && dist < abstand) {
-              abstand = dist;
-              platz = { x, y, k: kasten(x, y, 2 * w, 2 * h), ueberlappung: 0 };
-            }
-          }
-        }
-        links = Math.max(links, k.x1 + .01);
-      }
-    }
-    return platz;
-  }
-
-  /** Kleine Nummern duerfen die Seite wechseln, wenn alle danach weiterhin frei sind. */
-  function platzSchaffen(lw, schild, belegt) {
-    const umzug = lw.hindernisse.filter((h) => h.lagen && flaecheVon(schild, h));
-    const frei = [...belegt, schild];
-    for (const h of umzug) {
-      const k = h.lagen.find((k) => frei.every((b) => !flaecheVon(k, b)) &&
-        lw.hindernisse.every((b) => b === h || b.weich || b.plan || !flaecheVon(k, b)));
-      if (!k) return false;
-      frei.push(k);
-    }
-    umzug.forEach((h, i) => {
-      const k = frei[belegt.length + 1 + i];
-      h.von.setAttribute("transform", `translate(${k.x0 - h.ursprung.x0} ${k.y0 - h.ursprung.y0})`);
-      h.von.setAttribute("data-kasten", [k.x0, k.y0, k.x1, k.y1].map(rund).join(" "));
-      Object.assign(h, k, { von: h.von });
-    });
-    return true;
-  }
-
-  /**
-   * Alle Beschriftungen setzen: feste zuerst, dann "Du", dann Namen. `data-abstand` traegt die Luecke zum Objekt
-   * (Schriftgroessen); findet ein Nebenname keinen Platz, faellt er weg (`verzichtbar`).
-   */
-  function beschriftungenSetzen(lw) {
-    // Titel einer Form steht in ihrer Mitte; nimmt er mehr als ihre halbe Breite ein (kleiner Kreis), deckte er sie zu:
-    // dann steht er daneben wie der Name eines Objekts.
-    for (const b of lw.beschriftungen) {
-      if (b.fest && b.flaeche_r !== undefined && textBreite(b.text, lw.fs) > b.flaeche_r) Object.assign(b, { fest: false, r: b.flaeche_r });
-    }
-    // Marker eines Lead-Plans (`zusatz`) verschieben keine Beschriftung des Guides: der bleibt wie geprueft, die Namen
-    // der Marker kommen zuletzt und suchen sich den Platz, der uebrig ist.
-    const rang = (b) => (b.plan ? 5 : b.fest ? (b.art === "warnung" ? -1 : MIT_SCHILD.includes(b.art) ? 0 : 1) : b.art === "du" ? 2 : b.zuletzt ? 4 : 3);
-    const reihe = [...lw.beschriftungen].sort((a, b) => rang(a) - rang(b));
-    const gesetzt = [];
-    const rahmen = { x0: 0.3, y0: 0.3, x1: lw.proj.breite - 0.3, y1: lw.proj.hoehe - 0.3 };
-    // Bei Platzmangel ist ein Name ueber einem anderen schlechter als keiner. Du, der Boss und feste Texte bleiben;
-    // in einer Szene legt der Player die Namen je Schritt neu.
-    const verzichtbar = (b) => b.art === "name" && !b.fest && b.figur !== "boss" && !b.von?.getAttribute?.("data-szene");
-    // Der Name eines Bosses der Szene entsteht auch, wenn der Boss draussen beginnt: der Player legt ihn je Schritt
-    // neu und blendet ihn aus, solange der Boss draussen steht.
-    const szeneBoss = (b) => b.figur === "boss" && Boolean(b.von?.getAttribute?.("data-szene"));
-    for (const b of reihe) {
-      if (lw.proj.zuschnitt && !imBild(lw, b) && !szeneBoss(b)) continue;
-      // "Endgröße" benennt den Endring; liegt er ganz ausserhalb (die Welle waechst ueber das Bild hinaus), gibt es
-      // nichts zu benennen.
-      if (b.ringtitel && !kreisImBild(lw, b)) continue;
-      const form = auspraegung(lw, b);
-      if (!form.inhalt) continue;
-      const bahnen = b.fest || b.ringtitel || b.formZeit !== undefined ? lw.bahnen : [];
-      let beste = null;
-      for (const [x, y] of kandidaten(lw, b, form.breite, form.hoehe)) {
-        const k = kasten(x, y, form.breite, form.hoehe);
-        if (k.x0 < rahmen.x0 || k.y0 < rahmen.y0 || k.x1 > rahmen.x1 || k.y1 > rahmen.y1) continue;
-        // Beschriftungen duerfen sich nie ueberlappen (doppelt gewichtet), Figuren anderer Objekte moeglichst nicht;
-        // eine Anzahl-Pille meidet zusaetzlich fremde Kreisflaechen (weich).
-        const hindernisse = lw.hindernisse.filter((h) => (h.nurEigen ? h.von === b.von : h.von !== b.von) && !(h.einschub && h.einschub === b.einschub)
-          && (b.plan || !h.plan));
-        const hart = hindernisse.filter((h) => !h.weich);
-        const ueberlappung = gesetzt.reduce((s, h) => s + 2 * flaecheVon(k, h), 0) + hart.reduce((s, h) => s + flaecheVon(k, h), 0);
-        const sanft = b.art === "anzahl" ? hindernisse.filter((h) => h.weich) : bahnen;
-        const weich = sanft.reduce((s, h) => s + flaecheVon(k, h), 0);
-        const besser = !beste || ueberlappung < beste.ueberlappung - 1e-9 || (ueberlappung < beste.ueberlappung + 1e-9 && weich < beste.weich - 1e-9);
-        if (besser) beste = { x, y, k, ueberlappung, weich };
-        if (ueberlappung === 0 && weich === 0) break;
-      }
-      if (lw.dicht && !b.fest && !b.plan && (!beste || naechster(b, beste.k).abstand > b.r + lw.fs)) {
-        const sperren = lw.hindernisse.filter((h) => !h.weich && !h.plan && h.von !== b.von);
-        let nah = zwischenraum(lw, b, form, [...sperren, ...gesetzt]);
-        if (!nah || naechster(b, nah.k).abstand > b.r + 3 * lw.fs) {
-          const fest = [...sperren.filter((k) => !k.lagen), ...gesetzt];
-          for (let i = 0; i < 6; i++) {
-            const hier = zwischenraum(lw, b, form, fest);
-            if (!hier || (nah && naechster(b, hier.k).abstand >= naechster(b, nah.k).abstand)) break;
-            if (platzSchaffen(lw, hier.k, gesetzt)) {
-              nah = hier;
-              break;
-            }
-            const imWeg = sperren.find((h) => h.lagen && flaecheVon(hier.k, h));
-            if (!imWeg) break;
-            fest.push(imWeg);
-          }
-        }
-        if (nah && (!beste || beste.ueberlappung || naechster(b, nah.k).abstand < naechster(b, beste.k).abstand)) beste = nah;
-      }
-      if (b.kreis && (!beste || beste.ueberlappung > 0)) {
-        reihe.push({ ...b, fest: false, y: b.kreis.y, r: b.kreis.r, zuletzt: true, kreis: null });
-        continue;
-      }
-      if ((!beste || beste.ueberlappung > 0) && verzichtbar(b)) continue;
-      if (!beste && szeneBoss(b)) beste = { x: b.x, y: b.y, k: kasten(b.x, b.y, form.breite, form.hoehe), ueberlappung: 0 };
-      if (!beste) {
-        lw.problem("beschriftung", `passt nicht in die Skizze: ${form.inhalt}`);
-        continue;
-      }
-      if (beste.ueberlappung > 0) lw.problem("beschriftung", `ueberdeckt etwas: ${form.inhalt}`);
-      gesetzt.push(beste.k);
-      const linie = leitlinie(lw, b, beste.k);
-      const g = beschriftungZeichnen(lw, b, form, beste.x, beste.y);
-      if (b.weg) for (const e of [g, linie].filter(Boolean)) aufDenWeg(e, b.weg);
-      for (const e of [g, linie].filter(Boolean)) {
-        if (b.von?.dataset?.fenster) e.dataset.fenster = b.von.dataset.fenster;
-        if (b.formZeit !== undefined) e.dataset.formTitel = b.formZeit;
-      }
-      const szeneId = b.von?.getAttribute?.("data-szene");
-      if (szeneId) for (const e of [g, linie].filter(Boolean)) e.setAttribute("data-szene", szeneId);
-      if (!b.fest) g.setAttribute("data-abstand", rund(Math.max(0, naechster(b, beste.k).abstand - b.r) / lw.fs));
-    }
-  }
-
-  /* ------------------------------------------------------------ Nordpfeil und Legende */
-
-  /** Nordpfeil in seiner Ecke (`ArenaGrund.nordEcke`). */
-  function nordpfeil(lw, ecke) {
-    const fs = lw.fs;
-    const groesse = Math.max(3, fs * 1.1);
-    const x = ecke.endsWith("links") ? groesse + 0.6 : lw.proj.breite - groesse - 0.6;
-    const y = ecke.startsWith("oben") ? groesse + 0.6 : lw.proj.hoehe - groesse - fs * 1.3 - 0.6;
-    const w = lw.proj.winkel(90);
-    const g = el(
-      "g",
-      { class: "nordpfeil", "data-art": "nordpfeil" },
-      el("circle", { cx: x, cy: y, r: groesse, class: "nord-kreis" }),
-      el("circle", { cx: x, cy: y, r: groesse * .85, fill: "none", stroke: "#d4b989", "stroke-width": .06 }),
-    );
-    for (const a of [0, 90, 180, 270]) {
-      const spitze = polar(x, y, groesse * 1.1, w + a);
-      const links = polar(x, y, groesse * .16, w + a - 90);
-      const rechts = polar(x, y, groesse * .16, w + a + 90);
-      g.append(el("path", { d: vieleckPfad([links, spitze, rechts, [x, y]]), fill: a ? "#8f7358" : "#ffda88", stroke: "#ffdeaa", "stroke-width": .1 }));
-    }
-    g.append(el("circle", { cx: x, cy: y, r: groesse * .14, fill: "#101522", stroke: "#ffda88", "stroke-width": .16 }));
-    const n = el("text", { x, y: y + groesse + fs * 0.65, "font-size": fs, "text-anchor": "middle", class: "arena-text nord-text" });
-    n.textContent = t("norden");
-    g.append(n);
-    lw.ebene.texte.append(g);
-    hindernis(lw, x, y + fs * 0.6, groesse * 2.2, groesse * 2 + fs * 1.4, g);
-  }
-
-  /** Umriss einer Flaeche im Legendenbild (10 x 10) nach ihrer Gestalt ({d, regel}); null ohne eigene Form (Quadrat). */
-  function legendenForm(gestalt) {
-    if (["kreis", "wechsel"].includes(gestalt)) return { d: kreisPfad(5, 5, 3.9) };
-    if (gestalt === "vieleck") return { d: "M2.2 1.6L8.4 2.6 9 7 4.6 9 1 6.2Z" };
-    if (gestalt === "ring") return { d: kreisPfad(5, 5, 4.1) + kreisPfad(5, 5, 2.1), regel: "evenodd" };
-    if (["kegel", "keile"].includes(gestalt)) return { d: "M5 9.2L1.1 2.4A7.8 7.8 0 0 1 8.9 2.4Z" };
-    if (gestalt === "strahl") return { d: "M.5 7L7 .5 9.5 3 3 9.5Z" };
-    return null;
-  }
-
-  /** Kleines Bild fuer die Legende: dieselben Formen und Muster wie in der Skizze. */
-  function legendenBild(lw, schluessel) {
-    // 28 px: kleiner waren Muster und Zeichen im Kaestchen kaum zu unterscheiden.
-    const svg = el("svg", { viewBox: "0 0 10 10", width: 28, height: 28, class: "legende-bild", "aria-hidden": "true" });
-    const defs = el("defs");
-    svg.append(defs);
-    const ziel = ArenaGrund.musterZiel(defs);
-    const flaecheD = "M1 1H9V9H1Z";
-    if (schluessel === "sog") {
-     svg.append(el("circle", { cx: 5, cy: 5, r: 4, fill: "#943518", stroke: "#fff6ac", "stroke-width": .65, "stroke-dasharray": ".85 .35" }),
-       el("path", { d: "M5 5Q6 3 7 5C8 8 2 9 2.5 4Q3 2 5 2", fill: "none", stroke: "#fff", "stroke-width": .65 }));
-   } else if (schluessel.startsWith("anzeige:")) {
-      const art = schluessel.split(":")[1];
-      if (["springen", "ausweichen"].includes(art)) {
-        // Wie in der Szene: Spur an der Figur unten links, das Zeichen klein darueber.
-        svg.append(el("g", { transform: "translate(7 8.2) scale(.62)" }, ...bewegungsSpur(art, 1, 0)),
-          duBild(7, 8.2, .55),
-          el("g", { transform: "translate(6.6 3.6) scale(.68)" }, ...SYMBOL_ZEICHNUNGEN[art]("", 0)));
-      } else if (["flug", "seele", "hochgezogen", "ei"].includes(art)) {
-        svg.append(el("path", { d: "M3 5L0 2 3 3 5 1 7 3 10 2 7 5 5 9Z", class: "aura-zeichen" }));
-      } else {
-        const d = art === "stapel" ? "M2 3H8M2 7H8M4 1L3 9M7 1L6 9" : "M1 3H9V7H1ZM2 5H6";
-        svg.append(el("path", { d, fill: "none", stroke: "#fff", "stroke-width": 1 }));
-      }
-    } else if (schluessel.startsWith("zustand:")) {
-      // Wie das Zustandsbild auf der Karte (ArenaGrund.formZustaende): Stoff oder Farbe, Warnung gestrichelt.
-      const [, art, farbe] = schluessel.split(":");
-      const stoff = { lava: "lava", sinkt: "wasser", weg: "abgrund" }[art];
-      svg.append(el("path", { d: flaecheD, class: stoff ? null : `form-farbe f-${farbe}`, fill: stoff ? ArenaGrund.materialMuster(ziel, stoff) : null,
-        stroke: stoff ? "#030714" : "#fff3c2", "stroke-width": .6, "stroke-dasharray": art === "warnung" ? "1.2 .5" : null }));
-    } else if (schluessel.startsWith("material:")) {
-      const [, material, farbton, gestalt] = schluessel.split(":");
-      const form = legendenForm(gestalt) || { d: material === "feuer" ? "M.5 7L7 .5 9.5 3 3 9.5Z" : material === "magie" ? kreisPfad(5, 5, 4) : flaecheD };
-      const d = form.d;
-      if (farbton) svg.append(el("path", { d, class: `form-farbe f-${farbton}`, style: "fill-opacity:.9", "fill-rule": form.regel }));
-      svg.append(el("path", { d, fill: ArenaGrund.materialMuster(ziel, material, 0, farbton), stroke: "#fff2cd", "stroke-width": .45,
-        "fill-rule": form.regel, class: `material-feld stoff-${material}` }));
-      if (material === "feuer" && !legendenForm(gestalt)) svg.append(el("path", { d: "M2 8L8 2", stroke: "#fffbab", "stroke-width": 1 }));
-    } else if (schluessel.startsWith("farbe:")) {
-      // Ohne Gestalt im Schluessel (Farbe ohne Namen): die Form, wenn alle Flaechen dieser Farbe gleich geformt sind.
-      const [, f, gestalt, fuellung] = schluessel.split(":");
-      const formen = lw.farbFormen?.get(f);
-      const { d, regel } = legendenForm(gestalt || (formen?.size === 1 ? [...formen][0] : null)) || { d: flaecheD };
-      if (fuellung !== "umriss") {
-        svg.append(el("path", { d, class: `legende-farbe f-${f}`, "fill-rule": regel }));
-        const m = lw.farben.get(f).muster;
-        if (m) svg.append(el("path", { d, fill: ArenaGrund.muster(ziel, m, f), class: "farb-muster", "fill-rule": regel }));
-      }
-      svg.append(el("path", { d, class: `telegraph-rand${fuellung === "umriss" ? " dick" : ""} f-${f}`, "fill-rule": regel }));
-    } else if (schluessel.startsWith("portal:")) {
-      svg.append(...portalTeile(5, 5, 4.2), el("circle", { cx: 5, cy: 5, r: 4.2, class: `telegraph-rand f-${schluessel.slice(7)}` }));
-    } else if (schluessel === "gefressen") {
-      svg.append(...SYMBOL_ZEICHNUNGEN.pilz("f-rot").map((e) => el("g", { transform: "translate(5 5)" }, e)),
-        haken(5, 5, 1.15));
-    } else if (schluessel === "gefahr" || schluessel === "rand:lava") {
-      svg.append(el("path", { d: flaecheD, fill: ArenaGrund.muster(ziel, "gefahr", schluessel === "gefahr" ? "rot" : "orange") }));
-      if (schluessel === "gefahr") svg.append(el("path", { d: "M5 2.2L8 7.6H2Z", class: "warn-dreieck" }));
-    } else if (schluessel === "sicher") {
-      svg.append(el("path", { d: flaecheD, class: "schild" }), el("path", { d: "M2.6 5.2L4.4 7L7.6 3", class: "haken" }));
-    } else if (schluessel === "ungefaehr") {
-      svg.append(ortSaum(5, 5, 4), el("circle", { cx: 5, cy: 5, r: 2.7, class: "legende-rand" }));
-    } else if (schluessel === "waechst" || schluessel === "schrumpft") {
-      svg.append(el("circle", { cx: 5, cy: 5, r: 2.2, class: "legende-rand" }), radial(5, 5, 3.7, schluessel === "schrumpft"));
-    } else if (schluessel === "wechsel") {
-      svg.append(el("circle", { cx: 2.5, cy: 5, r: 2, class: "marker-form" }), el("circle", { cx: 7.5, cy: 5, r: 1.7, class: "wechsel-ring" }));
-    } else if (schluessel === "laeuft") {
-      svg.append(el("rect", { x: 3, y: 1.5, width: 4, height: 7, class: "legende-rand" }), el("path", { d: `M1.5 5L8.5 5${offeneSpitze([1.5, 5], [8.5, 5])}`, class: "lauf-pfeil" }));
-    } else if (schluessel === "dreht") {
-      svg.append(el("path", { d: "M5 5L8.4 5", class: "legende-rand" }), el("path", { d: drehPfeilPfad({ x: 5, y: 5 }, 3.4, 0, 1, 200), class: "dreh-pfeil" }));
-    } else if (schluessel === "wandert") {
-      svg.append(el("circle", { cx: 2, cy: 8, r: 1.6, class: "kugel-kern f-rot" }), el("path", { d: "M3 7L8 2H5M8 2V5", class: "pfeil-linie pfeil-gegner" }));
-    } else if (schluessel === "marker") {
-      svg.append(el("circle", { cx: 5, cy: 5, r: 3.9, class: "marker-grund" }), el("path", { d: vieleckPfad(Array.from({ length: 10 }, (_, i) => polar(5, 5, i % 2 ? 1.2 : 2.7, 90 + i * 36))), class: "marker-form" }));
-    } else if (schluessel === "boss") {
-      svg.append(el("g", { transform: "translate(5 5) scale(0.49)" }, ...bossGestalt().teile));
-    } else if (schluessel === "verbuendet") {
-      svg.append(el("g", { transform: "translate(5 5) scale(0.5)" }, ...verbuendetGestalt().teile));
-    } else if (schluessel === "geschosse") {
-      svg.append(...[[2.4, 6.6], [5, 3.4], [7.6, 6.6]].map(([cx, cy]) => el("circle", { cx, cy, r: 1.2, class: "geschoss" })));
-    } else if (schluessel === "blick") {
-      svg.append(el("circle", { cx: 2.4, cy: 5, r: 1.6, class: "du-punkt" }), el("path", { d: "M7 5L9.6 5", class: "blick-linie" }), el("path", { d: blickPfad(2.4, 5, 2.4, 0), class: "blick-pfeil" }));
-    } else if (schluessel === "eisbrocken") {
-      svg.append(el("g", { transform: "translate(5 8.6) scale(1.6) translate(-5 -8.6)" }, ...eisbrockenTeile(5, 8.6)));
-    } else if (schluessel === "breakbar") {
-      svg.append(el("rect", { x: 1, y: 3.8, width: 8, height: 2.4, rx: 1.2, class: "breakbar-grund" }), el("rect", { x: 1, y: 3.8, width: 5, height: 2.4, rx: 1.2, class: "breakbar-fuellung" }));
-    } else if (schluessel === "gruppe") {
-      svg.append(...gruppenBild(5, 5, 1.29));
-    } else if (schluessel === "spieler") {
-      svg.append(el("circle", { cx: 5, cy: 5, r: 2.6, class: "spieler-punkt" }));
-    } else if (schluessel === "flugbahn") {
-      svg.append(...bahnTeile("M1 8L9 2", "flug", "gelb"));
-    } else if (schluessel === "gefahrenbahn") {
-      svg.append(...bahnTeile("M1 8L9 2", "gefahr", "rot"));
-    } else if (schluessel === "wegvorschau") {
-      svg.append(el("path", { d: "M1.5 8.5L8.5 1.5", class: "pfeil-linie pfeil-laufweg weg-vorschau-linie" }), el("path", { d: "M8.7 1.3L5.9 2.4L7.6 4.1Z", class: "weg-vorschau-spitze" }));
-    } else if (schluessel === "du") {
-      svg.append(duBild(5, 5, 1.95));
-    } else if (schluessel === "ziel") {
-      svg.append(...zielFahne(3.8, 8, 2.2));
-    } else if (schluessel.startsWith("faden:")) {
-      const [, f, bahn] = schluessel.split(":");
-      svg.append(...bahnTeile(fadenPfad({ x: 1, y: 8.5 }, { x: 9, y: 1.5 }, 0, bahn), bahn, f));
-    } else if (schluessel.startsWith("pfeil")) {
-      const art = schluessel === "pfeil" ? "laufweg" : schluessel.slice(6);
-      svg.append(el("path", { d: "M1.5 8.5L7.5 2.5", class: `pfeil-linie pfeil-${art}`, "marker-end": spitze(ziel, (n) => `${ziel.vorsatz}-${n}`, art) }));
-    } else if (schluessel === "eingang") {
-      svg.append(eingangBild("translate(5 6) scale(1.38)"));
-    } else if (schluessel === "merkpunkt") {
-      svg.append(nadelBild("translate(5 9) scale(1.4)"));
-    } else if (schluessel === "ausschnitt") {
-      svg.append(el("path", { d: flaecheD, class: "boden-flaeche" }), el("path", { d: "M3 3H7V7H3Z", class: "ausschnitt-rahmen" }));
-    } else if (schluessel.startsWith("boden:")) {
-      // "hinein" ist ein Teilkreis fuer genau einen Spieler: gleiches Bild, eine Spielermarke statt zwei.
-      const [, typ, farbton] = schluessel.split(":");
-      const einer = typ === "hinein";
-      const art = einer ? "teilen" : typ;
-      const f = farbton || BODEN_FARBE[art];
-      const hilfe = { verlauf: (a) => verlauf(ziel, a, f), gefahr: () => ArenaGrund.muster(ziel, "gefahr", f), muster: null, saat: 7 };
-      // Leuchtender Boden: Strahlen aussen am Rand, darum ein kleinerer Kreis, damit sie im Bild bleiben.
-      const r = art === "leuchtend" ? 3 : 3.9;
-      svg.append(...bodenTeile(art, { d: kreisPfad(5, 5, r), x: 5, y: 5, r, rund: true }, f, hilfe));
-      if (art === "teilen") svg.append(...(einer ? [5] : [3.6, 6.4]).map((cx) => el("circle", { cx, cy: 4.6, r: 0.75, class: "boden-spieler" })));
-    } else if (schluessel === "rand:dornen") {
-      svg.append(el("path", { d: "M1.5 9L2.5 6L3.5 9ZM4 9L5 6L6 9ZM6.5 9L7.5 6L8.5 9Z", class: "rand-dornen" }));
-    } else {
-      svg.append(el("path", { d: "M1 6H9V9H1Z", class: "boden-flaeche" }), el("path", { d: "M1 6H9", class: schluessel.replace(":", "-") }));
-    }
-    return svg;
-  }
-
-  /**
-   * Bild rechts auf einer Mechanik-Karte, dieselbe Zeichnung wie in Skizze und Legende: ein Symbol (`symbol`, Farbe
-   * `farbe`) oder ein Legenden-Zeichen (`legende`). Farben der Legende braucht die Karte nicht, daher ohne Palette.
-   */
-  /** Gegner-Silhouette in einer Spielfarbe als kleines Legendenbild. */
-  function gegnerBild(silhouette, f) {
-    const svg = el("svg", { viewBox: "-10 -11 20 20", class: "legende-bild", "aria-hidden": "true" });
-    svg.append(...addGestalt(silhouette, /^[a-z]+$/.test(f) ? f : "grau").teile.filter(Boolean));
-    return svg;
-  }
-
-  /** Verbuendete in ihrer Gestalt als kleines Legendenbild. */
-  function verbuendetBild(silhouette) {
-    const svg = el("svg", { viewBox: "-10 -11 20 20", class: "legende-bild", "aria-hidden": "true" });
-    svg.append(...verbuendetGestalt(silhouette).teile.filter(Boolean));
-    return svg;
-  }
-
-  function kartenBild(symbol, schluessel, farbe) {
-    if (SYMBOLE.includes(symbol)) {
-      const oben = KOPF_SYMBOLE.includes(symbol) ? -5 - KOPF_HOEHE : -5;
-      const svg = el("svg", { viewBox: `-5 ${oben} 10 10`, class: "legende-bild", "aria-hidden": "true" });
-      // Nur ein Wort wie in der Palette (guide.css .f-<name>), nie ein fremder Klassen-Text.
-      const eigene = typeof farbe === "string" && /^[a-z]+$/.test(farbe) ? farbe : null;
-      svg.append(...SYMBOL_ZEICHNUNGEN[symbol](`symbol-farbe ${symbolKlasse(symbol, eigene, "grau")}`));
-      return svg;
-    }
-    if (!LEGENDE.includes(schluessel) && schluessel !== "marker") return null;
-    return legendenBild({ farben: new Map() }, schluessel);
-  }
-
-  /** Text eines Legenden-Eintrags; `kurz` (Szene) nimmt das kurze Wort, wo es eins gibt. */
-  function legendenText(lw, schluessel, kurz = false) {
-    const name = schluessel.replace(":", "_");
-    // App.t gibt bei fehlendem Text den Schluessel zurueck: dann gilt der lange Text.
-    const kurzText = kurz ? t(`legende_kurz.${name}`) : null;
-    if (kurzText && kurzText !== `arena.legende_kurz.${name}`) return kurzText;
-    if (!schluessel.startsWith("farbe:")) return t(`legende.${name}`);
-    const { wort, muster } = lw.farben.get(schluessel.slice(6));
-    return t("legende.farbe", { farbe: wort, muster: t(`muster.${muster}`) });
-  }
-
-  /**
-   * Legende als DOM: Satz, dann jedes benutzte Zeichen mit Bild und Wort; Farben nur mit Muster, ein blosses Farbwort
-   * erklaert nichts. Mit `max` steht der Rest hinter "Weitere Zeichen"; `kurz` (Szene) ohne Satz.
-   */
-  function legende(lw, arena, satzModus, laengen, max, kurz = false) {
-    const kasten_ = document.createElement("div");
-    kasten_.className = kurz ? "arena-legende kurz" : "arena-legende";
-    const satz = kurz ? "" : regelText(satzModus || eigen(arena, "legende"), "legende", laengen);
-    if (satz) {
-      const absatz = document.createElement("p");
-      absatz.textContent = satz;
-      kasten_.append(absatz);
-    }
-    const farben = [...lw.farben.keys()]
-      .filter((f) => lw.legende.has(`farbe:${f}`) && lw.farben.get(f).muster && (!kurz || lw.freieFarben.has(f)))
-      .map((f) => `farbe:${f}`);
-    const schluessel = [...LEGENDE.filter((s) => lw.legende.has(s)), ...farben];
-    const eintrag = (s, bild, inhalt) => {
-      const li = document.createElement("li");
-      li.dataset.legende = s;
-      const teile = lw.legendeTeile.get(s);
-      if (teile) li.dataset.teile = [...teile].join(" ");
-      if (lw.farbtoene.has(s)) li.dataset.farbton = lw.farbtoene.get(s);
-      const wort = document.createElement("span");
-      wort.textContent = inhalt;
-      li.append(bild, wort);
-      return li;
-    };
-    const eintraege = [];
-    // 28 px wie legendenBild: die volle Legende (Skizze) setzt keine Groesse per CSS, ohne Angabe wurden die Figuren bis
-    // 150 px hoch. Kurzlegende und Karten setzen ihre Groesse weiter per CSS.
-    const figurBild = ({ art, f, silhouette }) => {
-      const svg = art === "add" ? gegnerBild(silhouette, f) : art === "verbuendet" ? verbuendetBild(silhouette) : kartenBild(art, null, f);
-      svg.setAttribute("width", 28);
-      svg.setAttribute("height", 28);
-      return svg;
-    };
-    const symbole = [...lw.symbole].map(([s, e]) => eintrag(s, figurBild(e), e.wort));
-    symbole.push(...[...lw.namen].map(([s, { bild, form, wort, text: standard }]) => eintrag(s, form ? ArenaGrund.formBild(lw, form) : legendenBild(lw, bild), wort || t(standard))));
-    if (kurz) {
-      const figuren = ["boss", "du", "gruppe", "spieler"].filter((s) => schluessel.includes(s));
-      eintraege.push(...figuren.map((s) => eintrag(s, legendenBild(lw, s), legendenText(lw, s, true))), ...symbole);
-    }
-    for (const s of WICHTIG) {
-      if (s !== "anzahl") {
-        if (schluessel.includes(s) && !(kurz && s === "du")) eintraege.push(eintrag(s, legendenBild(lw, s), legendenText(lw, s, kurz)));
-        continue;
-      }
-      // Anzahl-Pillen: die Pille selbst als Bild, damit "4 Spieler" und "4+ Spieler" genau so aussehen wie in der Skizze.
-      const pillen = [...lw.anzahlen].map(([wort, erklaerung]) => {
-        const pille = document.createElement("span");
-        pille.className = "legende-pille";
-        pille.textContent = wort;
-        return { wort, erklaerung, pille, teile: lw.legendeTeile.get(`anzahl:${wort}`) };
-      });
-      if (!kurz || pillen.length < 2) {
-        for (const { wort, erklaerung, pille } of pillen) eintraege.push(eintrag(`anzahl:${wort}`, pille, erklaerung));
-        continue;
-      }
-      // Kurzlegende: alle Pillen in einem Eintrag, sonst standen "ab 4x", "ab 2x" und "ab 1x" als drei Eintraege da.
-      // Der Player blendet die aus, deren Teile im Schritt fehlen.
-      const bild = document.createElement("span");
-      bild.className = "legende-pillen";
-      for (const { pille, teile } of pillen) {
-        if (teile) pille.dataset.teile = [...teile].join(" ");
-        bild.append(pille);
-      }
-      const li = eintrag("anzahl", bild, t("legende.anzahl_mehrere"));
-      if (pillen.every((x) => x.teile)) li.dataset.teile = [...new Set(pillen.flatMap((x) => [...x.teile]))].join(" ");
-      eintraege.push(li);
-    }
-    const rest = schluessel.filter((s) => !WICHTIG.includes(s) && !(kurz && ["boss", "gruppe", "spieler"].includes(s)));
-    eintraege.push(...rest.map((s) => eintrag(s, legendenBild(lw, s), legendenText(lw, s, kurz))));
-    if (!kurz) eintraege.push(...symbole);
-    // Zeichen der Karte (Formen und feste Objekte, `kartenteil`): in der Kurzlegende klein in der Zeile "Karte: ...";
-    // der Player zeigt nur, was im Bild liegt.
-    const karte = kurz ? new Set([...lw.svg.querySelectorAll("[data-karte]")].flatMap((e) => e.dataset.karte.split("|"))) : new Set();
-    // Ein Wort steht genau einmal da: eine Gift-Flaeche namens "Giftboden" stand sonst auch als Bodenart mit
-    // demselben Wort darin. Der Name der Flaeche gewinnt, sein Bild ist ihres.
-    const jeWort = new Map();
-    for (const li of eintraege) {
-      const wort = li.textContent.trim().toLowerCase();
-      const alt = jeWort.get(wort);
-      if (!alt) {
-        jeWort.set(wort, li);
-        continue;
-      }
-      const behalten = li.dataset.legende.startsWith("name:") && !alt.dataset.legende.startsWith("symbol:") ? li : alt;
-      const [mit, ohne] = [[alt, li].find((x) => x.dataset.teile), [alt, li].find((x) => !x.dataset.teile)];
-      if (!ohne) behalten.dataset.teile = [...new Set(`${alt.dataset.teile} ${li.dataset.teile}`.split(" "))].join(" ");
-      else if (mit && karte.has(ohne.dataset.legende)) Object.assign(behalten.dataset, { teile: mit.dataset.teile, karte: ohne.dataset.legende });
-      else delete behalten.dataset.teile;
-      jeWort.set(wort, behalten);
-    }
-    // Kurzlegende: Eine Bodenart, die nur benannte Flaechen tragen, erklaert schon deren Name mit demselben Bild,
-    // sonst waeren es zwei Eintraege fuer ein Ding.
-    if (kurz) {
-      const benannt = new Set([...jeWort.values()].filter((li) => li.dataset.legende.startsWith("name:") && li.dataset.teile)
-        .flatMap((li) => li.dataset.teile.split(" ")));
-      for (const [wort, li] of jeWort) {
-        if (li.dataset.legende.startsWith("boden:") && li.dataset.teile?.split(" ").every((id) => benannt.has(id))) jeWort.delete(wort);
-      }
-    }
-    const istKarte = (li) => !li.dataset.teile && (karte.has(li.dataset.legende) || (kurz && li.dataset.legende === "ausschnitt"));
-    const istHilfe = (li) => kurz && HILFEN.includes(li.dataset.legende);
-    const kartenzeile = [...jeWort.values()].filter(istKarte);
-    const hilfenzeile = [...jeWort.values()].filter(istHilfe);
-    eintraege.splice(0, eintraege.length, ...[...jeWort.values()].filter((li) => !istKarte(li) && !istHilfe(li)));
-    const offen = !kurz && Number.isInteger(max) && max > 0 ? max : eintraege.length;
-    const liste_ = (teil) => {
-      const ul = document.createElement("ul");
-      ul.append(...teil);
-      return ul;
-    };
-    if (eintraege.length) kasten_.append(liste_(eintraege.slice(0, offen)));
-    if (eintraege.length > offen) {
-      const mehr = document.createElement("details");
-      mehr.className = "legende-mehr";
-      const kopf = document.createElement("summary");
-      kopf.textContent = t("legende_mehr", { n: eintraege.length - offen });
-      mehr.append(kopf, liste_(eintraege.slice(offen)));
-      kasten_.append(mehr);
-    }
-    // Die Zeilen "Hilfen:" und "Karte:" teilen ein Raster (guide.css): Woerter und Eintraege stehen untereinander.
-    const zeilen = document.createElement("div");
-    zeilen.className = "legende-zeilen";
-    for (const [art, teil] of [["hilfen", hilfenzeile], ["karte", kartenzeile]]) {
-      if (!teil.length) continue;
-      const zeile = document.createElement("div");
-      zeile.className = `legende-zeile legende-${art}`;
-      const wort = document.createElement("span");
-      wort.className = "legende-zeile-wort";
-      wort.textContent = t(`legende_${art}`);
-      zeile.append(wort, liste_(teil));
-      zeilen.append(zeile);
-    }
-    if (zeilen.children.length) kasten_.append(zeilen);
-    return kasten_;
-  }
-
-  /** Einschuebe (Nebenkarten), in denen kein Objekt der Szene liegt: sie und ihre Formen werden nicht gezeichnet. */
-  function leereEinschuebe(lw, objekte) {
-    const benutzt = new Set();
-    for (const o of objekte) {
-      for (const feld of ["ort", "von", "nach", "um"]) {
-        const e = lw.proj.einschubVon(eigen(o, feld));
-        if (e) benutzt.add(e);
-      }
-      for (const punkt of liste(eigen(o, "punkte"))) {
-        const e = lw.proj.einschubVon(punkt);
-        if (e) benutzt.add(e);
-      }
-    }
-    return lw.proj.einschuebe.filter((e) => !benutzt.has(e));
-  }
-
   /* ---------- Rang und Uebersicht ---------- */
 
   /**
@@ -2672,7 +2040,7 @@ const ArenaTeile = (() => {
     titel.textContent = lw.uebersicht || t("uebersicht_titel");
     const rahmen = document.createElement("p");
     rahmen.className = "uebersicht-rahmen";
-    rahmen.append(legendenBild(lw, "ausschnitt"), t("uebersicht_rahmen"));
+    rahmen.append(ArenaLegende.legendenBild(lw, "ausschnitt"), t("uebersicht_rahmen"));
     kasten.append(titel, ArenaGrund.uebersichtZeichnen(lw, arena, eintraege, eigen(szene, "ausschnitt"), anteil), rahmen);
     return kasten;
   }
@@ -2721,7 +2089,7 @@ const ArenaTeile = (() => {
     const auswahl_ = objekte.slice(0, MAX_OBJEKTE);
     // Eine leere Nebenkarte lenkt ab: weg mit ihr und allem, was nur in ihr liegt; der Nordpfeil darf dann in ihre
     // Ecke.
-    const leer = leereEinschuebe(lw, auswahl_.map(([o]) => o));
+    const leer = ArenaLegende.leereEinschuebe(lw, auswahl_.map(([o]) => o));
     const inLeerem = (f) => leer.some((e) => e.form === f || lw.proj.einschubVon(eigen(f, "mitte")) === e);
     formen.slice(0, MAX_FORMEN).forEach((f, i) => {
       if (!inLeerem(f)) kartenteil(lw, () => ArenaGrund.formZeichnen(lw, f, `formen[${i}]`, gefahr, i + 1));
@@ -2749,14 +2117,14 @@ const ArenaTeile = (() => {
     // Ein Ausschnitt ohne Uebersicht wirkt sonst wie die ganze Flaeche.
     if (lw.proj.zuschnitt && !uebersicht) lw.legende.add("ausschnitt");
     const nord = ArenaGrund.nordEcke(lw);
-    nordpfeil(lw, nord);
+    ArenaLegende.nordpfeil(lw, nord);
     markenSetzen(lw);
-    beschriftungenSetzen(lw);
+    ArenaBeschriftung.setzen(lw);
     const fertig = eigen(zusatz, "fertig");
     if (typeof fertig === "function") fertig(lw.svg, lw.proj);
     // Belegte Ecken (Nordpfeil, Einschuebe): der Szenen-Player legt seine Lupe in eine freie.
     const belegt = [nord, ...lw.proj.einschuebe.map((e) => e.ecke)];
-    const kasten_ = legende(lw, arena, eigen(optionen, "legende"), eigen(optionen, "textlaengen"), eigen(optionen, "legende_max"), eigen(optionen, "legende_kurz") === true);
+    const kasten_ = ArenaLegende.legende(lw, arena, eigen(optionen, "legende"), eigen(optionen, "textlaengen"), eigen(optionen, "legende_max"), eigen(optionen, "legende_kurz") === true);
     if (uebersicht) kasten_.prepend(uebersicht);
     return { svg: lw.svg, proj: lw.proj, masken: lw.masken, ecken: belegt, legende: kasten_, probleme: lw.probleme };
   }
@@ -2806,5 +2174,8 @@ const ArenaTeile = (() => {
     return g;
   }
 
-  return { zeichnen, wegvorschau, sprungbahn, bahnTeile, bewegungsSpur, KOPF_ABSTAND, kopfzeichen: (art, farbe = null) => SYMBOL_ZEICHNUNGEN[art](symbolKlasse(art, farbe, "weiss"), 0), fadenPfad, bandPfad, randPfad, ringKernPfad, strahlHalb, strahlDrehPfad, drehPfeilPfad, drehSinn, geschossWinkel, kartenBild, markerBild, bildAdresse, BAUSTEINE: Object.keys(BAUSTEINE), MARKER, SYMBOLE, FOLGEN: Object.keys(FOLGEN), SILHOUETTEN, GROESSEN: Object.keys(GROESSEN), BODEN };
+  return { zeichnen, wegvorschau, sprungbahn, bahnTeile, bewegungsSpur, KOPF_ABSTAND, kopfzeichen: (art, farbe = null) => SYMBOL_ZEICHNUNGEN[art](symbolKlasse(art, farbe, "weiss"), 0), fadenPfad, bandPfad, randPfad, ringKernPfad, strahlHalb, strahlDrehPfad, drehPfeilPfad, drehSinn, geschossWinkel, kartenBild: (...a) => ArenaLegende.kartenBild(...a), markerBild, bildAdresse, MARKER, SYMBOLE, FOLGEN: Object.keys(FOLGEN), SILHOUETTEN, GROESSEN: Object.keys(GROESSEN), BODEN,
+    // Fuer arena_beschriftung.js und arena_legende.js, die nach dieser Datei laden.
+    intern: { BODEN_FARBE, HILFEN, KOPF_HOEHE, KOPF_SYMBOLE, LEGENDE, SEITEN, SYMBOLE, SYMBOL_ZEICHNUNGEN, WICHTIG, addGestalt, aufDenWeg, bahnTeile, bewegungsSpur, blickPfad, bodenTeile, bossGestalt, drehPfeilPfad, duBild, eingangBild, eisbrockenTeile, fadenPfad, flaecheVon, gruppenBild, haken, hindernis, imBild, kasten, kreisImBild, nadelBild, offeneSpitze, ortSaum, p, portalTeile, radial, spitze, symbolKlasse, verbuendetGestalt, verlauf, zielFahne },
+  };
 })();

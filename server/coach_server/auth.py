@@ -161,8 +161,9 @@ async def hello(request: Request) -> dict:
 def _kontakt_vermerken(d, mitglied: Mitglied) -> None:
     """Vermerkt den letzten Kontakt nur als Tagesdatum, hoechstens einmal je Tag.
 
-    Er dient allein der Loeschung nach 12 Monaten ohne Kontakt; eine genaue Uhrzeit braucht
-    dafuer niemand.
+    Er dient der Loeschung nach 12 Monaten ohne Kontakt und, ohne Widerspruch, der Anzeige "zuletzt
+    da" fuer den Betreiber; eine genaue Uhrzeit braucht dafuer niemand. Die Anzeige darf nie
+    zusaetzliche Anfragen der App ausloesen, sie nutzt nur diesen Vermerk.
     """
     heute = d.uhr.jetzt().date().isoformat()
     with d.db.verbinden() as c:

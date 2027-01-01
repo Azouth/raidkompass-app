@@ -553,25 +553,14 @@ def ziel_namen(d: dict, phase: dict) -> list[str]:
 # ---------------------------------------------------------------- Datei-Cache
 
 
-def _log_zu_kampf(db: Datenbank, kampf_id: int) -> dict | None:
-    """Hash, Cache-Datei und Cache-Stand des Logs zu einem Kampf."""
-    with db.verbinden() as verbindung:
-        zeile = verbindung.execute(
-            "SELECT l.hash, l.json_datei, l.cache_stand FROM logs l "
-            "JOIN kaempfe k ON k.log_id = l.id WHERE k.id = ?",
-            (kampf_id,),
-        ).fetchone()
-    return dict(zeile) if zeile and zeile["json_datei"] else None
-
-
 def bericht_fuer(daten_ordner: Path, kampf_id: int, db: Datenbank) -> dict:
     """Bericht eines gespeicherten Kampfes, aus dem Datei-Cache oder neu gerechnet. Wirft
     `BerichtFehler`; andere Ausnahmen heissen, dass das EI-JSON nicht auswertbar ist.
     """
-    log = _log_zu_kampf(db, kampf_id)
-    kampf_zeile = db.kampf(kampf_id)
-    if log is None or kampf_zeile is None:
+    stand = db.bericht_stand(kampf_id)
+    if stand is None:
         raise BerichtFehler(KAMPF_UNBEKANNT)
+    log, kampf_zeile = stand["log"], stand["kampf"]
     cache = Path(daten_ordner) / "cache"
     quelle = cache / Path(log["json_datei"]).name
     if not quelle.is_file():
@@ -580,12 +569,10 @@ def bericht_fuer(daten_ordner: Path, kampf_id: int, db: Datenbank) -> dict:
         "stand": BERICHT_STAND,
         "cache_stand": log["cache_stand"],
         "datei": quelle.name,
-        "bestaetigt": db.rolle_lesen(kampf_id),
-        "vorschlag": db.rolle_vorschlag(kampf_zeile["konto"], kampf_zeile["spezialisierung"])
-        if kampf_zeile.get("konto")
-        else None,
-        "konten": sorted(db.eigene_konten()),
-        "gewaehlt": db.ich_gewaehlt(kampf_id),
+        "bestaetigt": stand["bestaetigt"],
+        "vorschlag": stand["vorschlag"],
+        "konten": sorted(stand["konten"]),
+        "gewaehlt": stand["gewaehlt"],
         "katalog": katalog.boss(int(kampf_zeile["boss_id"])),
         "bewertung": konfig_datei("bewertung.json"),
         # Schwellen der Rollenschaetzung (boon_unklar_ab, heil_stufe): aendern sie sich, gilt die

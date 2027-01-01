@@ -34,17 +34,14 @@ const Vereinbarung = (() => {
    * nach "Annehmen" den neuen Zugang, nach "Später" null.
    */
   function teile(regeln, fertig) {
-    const meldung = el("p", "zugang-meldung");
-    meldung.hidden = true;
-    meldung.setAttribute("role", "alert");
+    const meldung = Dom.meldung();
     const ja = knopf(t("annehmen"), async () => {
       ja.disabled = spaeter.disabled = true;
       const antwort = await App.api("gilde_regeln_annehmen", regeln.version);
       const zugang = antwort && !antwort.fehler ? await App.api("zustand", true) : null;
       ja.disabled = spaeter.disabled = false;
       if (!zugang) {
-        meldung.textContent = Darstellung.fehlerText(antwort ? antwort.fehler : "unerwartet");
-        meldung.hidden = false;
+        Dom.melden(meldung, Darstellung.fehlerText(antwort ? antwort.fehler : "unerwartet"));
         return;
       }
       beantwortet = true;

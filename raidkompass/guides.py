@@ -13,13 +13,12 @@ from pathlib import Path
 
 from raidkompass import sprache
 from raidkompass.kampf import MODI
-from raidkompass.konfig import geteilt, konfig_datei, konfig_pfad
+from raidkompass.konfig import konfig_datei, konfig_pfad
 from raidkompass.pfade import PAKET
 
 ORDNER = "guides"
 UEBUNGEN = "uebungen"
 REGELN = "guide_regeln.json"
-GELAENDE = "gelaende.json"
 GUIDE_LISTE = "guide_liste.json"
 SCHWIERIGKEIT = "guide_schwierigkeit.json"
 SLUG_MUSTER = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
@@ -33,14 +32,14 @@ ABSCHNITT_UEBERSICHT = "uebersicht"
 
 
 def regeln() -> dict:
-    """`guide_regeln.json` mit Begriffen in der Sprache der App, geteilt (`konfig.geteilt`), darum
+    """`guide_regeln.json` mit Begriffen in der Sprache der App, geteilt, darum
     nie veraendern."""
     return _regeln(sprache.aktuell())
 
 
 @functools.cache
 def _regeln(code: str) -> dict:
-    return sprache.ueberlagern("guide_regeln", "guide_regeln", geteilt(REGELN), code)
+    return sprache.ueberlagern("guide_regeln", "guide_regeln", konfig_datei(REGELN), code)
 
 
 def wortmuster(wort: str) -> re.Pattern:
@@ -53,11 +52,6 @@ def wortmuster(wort: str) -> re.Pattern:
     if wort.lower().endswith("e"):
         formen.append(re.escape(wort[:-1]) + "ing" + grenze)
     return re.compile(rf"(?<![^\W\d_])(?<!-)(?:{'|'.join(formen)})", re.IGNORECASE)
-
-
-def gelaende_stile() -> dict:
-    """`gelaende.json` (Stile des Gelaendes unter den Szenen), geteilt, darum nie veraendern."""
-    return geteilt(GELAENDE)
 
 
 def ordner() -> Path:
@@ -86,6 +80,15 @@ def laden(slug: str) -> dict:
         raise KeyError(f"Kein Guide: {slug!r}")
     guide = json.loads((ordner() / f"{slug}.json").read_text(encoding="utf8"))
     return sprache.ueberlagern("guides", slug, guide)
+
+
+def sicherheit() -> dict[str, str]:
+    """`sicherheit` (entwurf, geprueft, gruppe) je eingebautem Guide; liest die Dateien ohne
+    Uebersetzung, weil die Guide-Liste nur dieses Feld braucht."""
+    return {
+        p.stem: json.loads(p.read_text(encoding="utf8"))["sicherheit"]
+        for p in ordner().glob("*.json")
+    }
 
 
 def uebungen_ordner() -> Path:

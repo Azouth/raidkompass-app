@@ -8,7 +8,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
-from raidkompass import ausruestung, bezugswege
+from raidkompass import bezugswege
 from raidkompass.bestand import Bestand, Fundort
 from raidkompass.konfig import konfig_datei
 
@@ -16,11 +16,6 @@ ZUSTAENDE = ("traegt", "woanders", "fehlt", "unklar")
 WegeFuer = Callable[[str, str | None, str | None], dict]
 # Ergebnis eines Vergleichs im Build-Tab: erfuellt, nicht erfuellt, oder ueber eine Alternative.
 ALTERNATIVE = "alternative"
-
-
-def regeln_laden() -> dict:
-    """Regeln aus `konfig/build_abgleich.json`."""
-    return konfig_datei("build_abgleich.json")
 
 
 @dataclass
@@ -42,7 +37,7 @@ class _Daten:
     @property
     def ausr(self) -> dict:
         """Regeln aus `ausruestung.json` (Plaetze, Waffensaetze, Seltenheiten)."""
-        return ausruestung.regeln_laden()
+        return konfig_datei("ausruestung.json")
 
     def belegt(self) -> dict[str, dict]:
         """Teile der gewaehlten Vorlage je Platz."""
@@ -61,7 +56,7 @@ class _Daten:
 
 
 def _zeile(zid: str, teil: str, stufe: str, ids: list, platz: str | None = None) -> dict:
-    gruppe = ausruestung.regeln_laden()["plaetze"].get(platz) if platz else None
+    gruppe = konfig_datei("ausruestung.json")["plaetze"].get(platz) if platz else None
     return {
         "id": zid,
         "teil": teil,
@@ -292,7 +287,7 @@ def _werte_passen(d: _Daten, teil: dict, erlaubt: list[int]) -> bool:
 
 def wertegruppen(referenz: dict) -> list[dict]:
     """Fuer Anzeige und Abgleich nur belegbare Plaetze zaehlen, etwa keine Nebenhand zum Stab."""
-    d = _Daten(referenz, regeln_laden(), klasse=referenz["klasse"])
+    d = _Daten(referenz, konfig_datei("build_abgleich.json"), klasse=referenz["klasse"])
     typen = _waffen_typen(d)
     arten = d.ausr["plaetze"]
     gruppen = []
@@ -614,7 +609,7 @@ def bau_wertung(referenz: dict, bauplan: dict, regeln: dict | None = None) -> tu
     """Wie gut ein Build-Tab passt: erfuellte muss-Teile, dann alle erfuellten, dann der aktive.
     Vergleichbar per `max`; waehlt Tab und besten Charakter.
     """
-    regeln = regeln or regeln_laden()
+    regeln = regeln or konfig_datei("build_abgleich.json")
     zeilen = _bau_zeilen(_daten(referenz, regeln, build=bauplan["build"]))
     traegt = [z for z in zeilen if z["zustand"] == "traegt"]
     return sum(z["stufe"] == "muss" for z in traegt), len(traegt), bauplan["is_active"]
@@ -624,7 +619,7 @@ def vorschlag_build(
     referenz: dict, bauplaene: list[dict], regeln: dict | None = None
 ) -> int | None:
     """Build-Tab mit der besten `bau_wertung` (bei Gleichstand der kleinste)."""
-    regeln = regeln or regeln_laden()
+    regeln = regeln or konfig_datei("build_abgleich.json")
     if not bauplaene:
         return None
     return max(bauplaene, key=lambda t: (*bau_wertung(referenz, t, regeln), -t["tab"]))["tab"]
@@ -649,7 +644,7 @@ def abgleichen(
     """Abgleich-Ergebnis ohne die Seitendaten, die `app/api_builds.py` anhaengt. Was None ist, gilt
     als nicht gelesen.
     """
-    regeln = regeln or regeln_laden()
+    regeln = regeln or konfig_datei("build_abgleich.json")
     passt = _passt(referenz, charakter, build_tab)
     gewaehlt = (build_tab or {}).get("tab")
     d = _daten(

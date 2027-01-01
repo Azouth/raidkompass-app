@@ -166,3 +166,72 @@
 @keyframes masse-puls { to { fill-opacity: .43; } }
 /* Sichtkegel eines Dings mit Blick (Statue): gestrichelt, ohne Schadensfarbe. */
 .arena-svg .blick-kegel { fill: #ffffff14; stroke: #f4ecff; stroke-width: .3; stroke-dasharray: .8 .5; }
+
+/* Feste Farben der Zeichnung, die arena_grund.js, arena_teile.js und arena_legende.js als Klasse setzen. `:where`
+   haelt die Spezifitaet bei 0 wie bei einem SVG-Attribut: jede Regel oben geht weiter vor. */
+:where(.arena-svg, .legende-bild) :where(.boss-scheibe) { fill: #681f29; stroke: #ffad7d; }
+:where(.arena-svg, .legende-bild) :where(.boss-zacke) { fill: #ffe1aa; }
+:where(.arena-svg, .legende-bild) :where(.du-grund) { fill: #261631; }
+:where(.arena-svg, .legende-bild) :where(.haken-schatten) { stroke: #131222; }
+:where(.arena-svg, .legende-bild) :where(.haken-linie) { stroke: #fffbde; }
+:where(.arena-svg, .legende-bild) :where(.ei-schale) { fill: #ffc97333; stroke: #fff1bd; }
+:where(.arena-svg, .legende-bild) :where(.ei-riss) { stroke: #ffcd76; }
+:where(.arena-svg, .legende-bild) :where(.pylon-saeule) { fill: #263343; stroke: #d9d4c3; }
+:where(.arena-svg, .legende-bild) :where(.pylon-licht) { stroke: #fff2bc; }
+:where(.arena-svg, .legende-bild) :where(.statue-aussen) { fill: #8cebd9; stroke: #071820; }
+:where(.arena-svg, .legende-bild) :where(.statue-innen) { fill: #102636; stroke: #fff7cd; }
+:where(.arena-svg, .legende-bild) :where(.pilz-stiel) { fill: #ffd3bc; stroke: #141322; }
+:where(.arena-svg, .legende-bild) :where(.pilz-stiel.pilz-blau) { fill: #c9edff; }
+:where(.arena-svg, .legende-bild) :where(.pilz-glanz) { fill: #ff9bb2; }
+:where(.arena-svg, .legende-bild) :where(.pilz-glanz.pilz-blau) { fill: #6eeafa; }
+:where(.arena-svg, .legende-bild) :where(.pilz-punkt) { fill: #fffae9; }
+:where(.arena-svg, .legende-bild) :where(.pilz-raute) { fill: white; stroke: #265179; }
+:where(.arena-svg, .legende-bild) :where(.green-teilen) { fill: #0a352f; }
+:where(.arena-svg, .legende-bild) :where(.effekt-sog) { stroke: #fff6ac; }
+:where(.arena-svg, .legende-bild) :where(.effekt-kern) { fill: #fffcee; }
+:where(.arena-svg, .legende-bild) :where(.effekt-blase) { fill: #51cfff55; stroke: #d1faff; }
+:where(.arena-svg, .legende-bild) :where(.effekt-saeule) { stroke: #9affcb; }
+:where(.arena-svg, .legende-bild) :where(.feuersaum-aussen) { stroke: #ff3b0a; }
+:where(.arena-svg, .legende-bild) :where(.feuersaum-innen) { stroke: #ff6218; }
+:where(.arena-svg, .legende-bild) :where(.ziel-stab) { stroke: #fff5bc; }
+:where(.arena-svg, .legende-bild) :where(.spitzen) { fill: #ffe59d; stroke: #260d16; }
+:where(.arena-svg, .legende-bild) :where(.licht-schein) { fill: #fff49632; }
+:where(.arena-svg, .legende-bild) :where(.licht-ring) { stroke: #fffbd5; }
+:where(.arena-svg, .legende-bild) :where(.koerper-flaeche) { fill: #66251070; stroke: #ffc77b; }
+:where(.arena-svg, .legende-bild) :where(.koerper-ring) { stroke: #ffe3aa; }
+:where(.arena-svg, .legende-bild) :where(.nord-innenring) { stroke: #d4b989; }
+:where(.arena-svg, .legende-bild) :where(.nord-zacke) { fill: #8f7358; stroke: #ffdeaa; }
+:where(.arena-svg, .legende-bild) :where(.nord-zacke.nord-norden) { fill: #ffda88; }
+:where(.arena-svg, .legende-bild) :where(.nord-mitte) { fill: #101522; stroke: #ffda88; }
+:where(.arena-svg, .legende-bild) :where(.legende-sog) { fill: #943518; stroke: #fff6ac; }
+:where(.arena-svg, .legende-bild) :where(.legende-weiss) { stroke: #fff; }
+:where(.arena-svg, .legende-bild) :where(.zustand-stoff) { stroke: #030714; }
+:where(.arena-svg, .legende-bild) :where(.zustand-farbe) { stroke: #fff3c2; }
+:where(.arena-svg, .legende-bild) :where(.zustand-mulde) { fill: #ffe97c; stroke: #161120; }
+:where(.arena-svg, .legende-bild) :where(.zeitfenster-grund) { fill: #464452; }
+:where(.arena-svg, .legende-bild) :where(.material-saum) { stroke: #fff2cd; }
+:where(.arena-svg, .legende-bild) :where(.feuer-funke) { stroke: #fffbab; }
+:where(.arena-svg, .legende-bild) :where(.saum-gold) { stroke: #ffd986; }
+:where(.arena-svg, .legende-bild) :where(.saum-holz) { stroke: #ffc575; }
+:where(.arena-svg, .legende-bild) :where(.saum-hell) { stroke: #d6ece7; }
+:where(.arena-svg, .legende-bild) :where(.saum-schatten) { stroke: #030810; }
+:where(.arena-svg, .legende-bild) :where(.saum-tief-1) { stroke: #161c29; }
+:where(.arena-svg, .legende-bild) :where(.saum-tief-2) { stroke: #03050bd0; }
+:where(.arena-svg, .legende-bild) :where(.saum-tief-3) { stroke: #05041660; }
+:where(.arena-svg, .legende-bild) :where(.saum-barriere) { stroke: #ff5226; }
+:where(.arena-svg, .legende-bild) :where(.saum-palisade) { stroke: #cf9356; }
+:where(.arena-svg, .legende-bild) :where(.saum-auge) { fill: #44cfff; stroke: #152650; }
+:where(.arena-svg, .legende-bild) :where(.dornen-kante) { stroke: #ffc376; }
+:where(.arena-svg, .legende-bild) :where(.gravur) { stroke: #d4c396; }
+:where(.arena-svg, .legende-bild) :where(.gravur-thron-grund) { fill: #142b30; stroke: #d8efe0; }
+:where(.arena-svg, .legende-bild) :where(.gravur-thron-krone) { fill: #74ccc2; stroke: #081618; }
+:where(.arena-svg, .legende-bild) :where(.gravur-rune-grund) { fill: #132e28; stroke: #060f12; }
+:where(.arena-svg, .legende-bild) :where(.gravur-rune-ring) { stroke: #7fb68b; }
+:where(.arena-svg, .legende-bild) :where(.gravur-blatt) { stroke: #061511; }
+:where(.arena-svg, .legende-bild) :where(.gravur-blatt-flaeche) { fill: #4b9963; }
+:where(.arena-svg, .legende-bild) :where(.gravur-blatt-ader) { stroke: #98cf80; }
+:where(.arena-svg, .legende-bild) :where(.gravur-schwert) { fill: #a7e790; stroke: #07170f; }
+:where(.arena-svg, .legende-bild) :where(.gravur-zinne) { fill: #112b2b; stroke: #41635f; }
+:where(.arena-svg, .legende-bild) :where(.gravur-stern) { fill: #103330; stroke: #629084; }
+:where(.arena-svg, .legende-bild) :where(.bodenmuster-linie) { stroke: #ffe6b7; }
+:where(.arena-svg, .legende-bild) :where(.bodenmuster-punkt) { fill: #101421; stroke: #e5d9bb; }

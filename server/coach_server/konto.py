@@ -14,7 +14,8 @@ from fastapi import APIRouter, Request
 from coach_server import abende, auskunft, gilden, gilden_antrag, rechte, sprache, termine
 from coach_server.anmeldung import geltender_status, mitglied_aus
 from coach_server.dienste import Dienste, dienste_von
-from coach_server.entscheidungen import STANDARD, setzen, stufen
+from coach_server.eingabe import version_tupel
+from coach_server.entscheidungen import STANDARD, abgelehnt, setzen, stufen
 from coach_server.hilfe_daten import beenden_fuer
 from coach_server.loeschliste import eintragen, lesen, streuwert
 from coach_server.uhr import text_zeit, zeit_text
@@ -46,6 +47,14 @@ def _letztes(c: Connection, mitglied_id: int, art: str) -> dict | None:
     return {"zeit": z["zeit"], **json.loads(z["daten"])} if z else None
 
 
+def _einfuehrung(c: Connection, mitglied_id: int) -> dict | None:
+    """Stand der ersten Einfuehrung aus dem letzten Ereignis `assistent`: fertig oder Schritt."""
+    letztes = _letztes(c, mitglied_id, "assistent")
+    if letztes is None:
+        return None
+    return {"fertig": letztes.get("fertig") is True, "schritt": letztes.get("schritt")}
+
+
 def offene_sitzung(c: Connection, mitglied_id: int) -> Row | None:
     """Offene (angefragte oder aktive) Hilfesitzung des Mitglieds."""
     return c.execute(
@@ -64,6 +73,19 @@ def _hilfe_wort(sitzung: Row | None) -> str | None:
     if sitzung["status"] == "angefragt" and sitzung["gestartet_von"] == "admin":
         return "angeboten"
     return sitzung["status"]
+
+
+def _zuletzt_da(d: Dienste, c: Connection, zeile: Row, a2: bool) -> str | None:
+    """Tag des letzten Kontakts fuer den Betreiber, nur mit Stufe a2. Wer "Mehr Infos" abgelehnt
+    hat, rechnet nicht damit, dass ein Teil davon ohne Frage kommt: sein Nein gilt als Widerspruch.
+    Erst ab der App-Version, die den Hinweis dazu zeigt: Er muss vorher kommen (Art. 13 Abs. 3).
+    """
+    if not a2 or not zeile["letzter_kontakt"] or abgelehnt(c, zeile["id"], "freiwillig"):
+        return None
+    version = version_tupel(zeile["letzte_version"])
+    if version is None or version < version_tupel(d.betrieb["texte"]["zuletzt_da_ab_version"]):
+        return None
+    return zeile["letzter_kontakt"][:10]
 
 
 def zusammenfassung(d: Dienste, c: Connection, zeile: Row) -> dict:
@@ -91,13 +113,14 @@ def zusammenfassung(d: Dienste, c: Connection, zeile: Row) -> dict:
         ],
         "version": zeile["letzte_version"] if a2 else None,
         "online": zustand["online"] if a2 else None,
+        "zuletzt_da": _zuletzt_da(d, c, zeile, a2),
         "einrichtung": einrichtung_kurz(zeile["einrichtung"]) if frei else None,
         "aktiv": zustand["aktiv"] if frei else None,
         "online_seit": zustand["online_seit"] if frei else None,
         "erstellt": zeile["erstellt"],
         "zuletzt_online": zeile["zuletzt_online"] if frei else None,
         "zuletzt_aktiv": zeile["zuletzt_aktiv"] if frei else None,
-        "letzter_kampf": _letztes(c, mid, "kampf") if frei else None,
+        "einfuehrung": _einfuehrung(c, mid) if frei else None,
         "letzter_fehler": _letztes(c, mid, "fehler") if b else None,
         "tickets_offen": c.execute(
             "SELECT COUNT(*) FROM tickets WHERE mitglied_id = ? AND status != 'erledigt'", (mid,)

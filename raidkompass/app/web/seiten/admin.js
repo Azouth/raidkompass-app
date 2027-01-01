@@ -47,7 +47,9 @@
     const zeile = (label, wert) => mit("div", "", el("span", "label", label), el("span", "", wert));
     const zeilen = mit("div", "mk-zeilen",
       zeile(App.t("mitglied.rolle"), Mitglied.rolleVon(m)),
-      zeile(App.t("leitstand.letzter_kampf"), Mitglied.letzterKampf(m.letzter_kampf)),
+      zeile(App.t("mitglied.zuletzt_da"), Darstellung.tag(m.zuletzt_da)),
+      zeile(App.t("mitglied.seit"), Darstellung.tag(m.erstellt)),
+      zeile(App.t("mitglied.einfuehrung"), Mitglied.einfuehrung(m.einfuehrung)),
       zeile(App.t("leitstand.zuletzt_aktiv"), Mitglied.zuletztAktiv(m)));
     const probleme = m.probleme.length ? mit("div", "pillen", ...m.probleme.map(problemPill)) : null;
     // Die Probleme tragen Zeichen und Wort; ein farbiger Rand allein sagte nichts (nie nur Farbe).
@@ -55,7 +57,7 @@
     const fuss = mit("div", "mk-fuss");
     if (m.status === "wartet") {
       const frei = knopf(App.t("leitstand.freischalten"), (e) => { e.stopPropagation(); freischalten(m, frei); }, true);
-      fuss.append(frei, el("span", "klein", App.t("leitstand.wartet_seit", { zeit: Mitglied.zeitText(m.erstellt) })));
+      fuss.append(frei);
     }
     fuss.append(Hilfe.knopfFuer(m), el("span", "mk-details", `${App.t("leitstand.details")} ›`));
     k.append(fuss);
@@ -85,38 +87,6 @@
     }));
   }
 
-  /** Feld Raidbeginn: automatisch (erster eigener Raid-Kampf heute) oder von Hand. */
-  function raidbeginn() {
-    // Textfeld statt type="time": das Zeitfeld des WebView2 folgt der Windows-Sprache und zeigte "--:-- --" (12 Stunden).
-    const eingabe = el("input");
-    eingabe.type = "text";
-    eingabe.inputMode = "numeric";
-    eingabe.maxLength = 5;
-    eingabe.placeholder = App.t("leitstand.raidbeginn_beispiel");
-    eingabe.id = "ls-raidbeginn";
-    // Immer "20:00" (24 Stunden), in jeder Sprache: so liest die Eingabe sie auch zurueck.
-    if (daten.raidbeginn) eingabe.value = App.datum(daten.raidbeginn, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
-    const falsch = el("div", "klein ls-raidbeginn-falsch", App.t("leitstand.raidbeginn_falsch"));
-    falsch.hidden = true;
-    eingabe.addEventListener("change", async () => {
-      const wert = eingabe.value.trim();
-      const gueltig = wert === "" || /^([01]?\d|2[0-3]):[0-5]\d$/.test(wert);
-      falsch.hidden = gueltig;
-      if (!gueltig) return;
-      await App.api("admin_raidbeginn", wert || null);
-      neuZeichnen(true);
-    });
-    const auto = knopf(App.t("leitstand.raidbeginn_auto"), async () => { await App.api("admin_raidbeginn", null); neuZeichnen(true); });
-    auto.hidden = daten.raidbeginn_quelle !== "hand";
-    const label = el("label", "label", App.t("leitstand.raidbeginn"));
-    label.htmlFor = eingabe.id;
-    return mit("div", "feld", label,
-      el("div", "klein", App.t("leitstand.raidbeginn_warnung", { minuten: daten.raid_puffer_min })),
-      mit("div", "ls-raidbeginn", eingabe, auto),
-      falsch,
-      el("div", "klein", App.t(`leitstand.raidbeginn_${daten.raidbeginn_quelle}`)));
-  }
-
   /**
    * Aktive Gilden mit ihrer Art; "ohne Bot" heisst Neuanmeldung bei Discord nach einer Frist. Namen sind fremde
    * Eingabe (nur Text). Ohne Gilden (aelterer Server) nichts.
@@ -139,9 +109,7 @@
    */
   function ohneGildeKarte(stand) {
     const t = (s, w) => App.t(`leitstand.og.${s}`, w);
-    const meldung = el("p", "zugang-meldung");
-    meldung.hidden = true;
-    meldung.setAttribute("role", "alert");
+    const meldung = Dom.meldung();
     const zahl = el("p", "klein", t(stand.konten === 1 ? "konten_1" : "konten_n", { n: App.zahl(stand.konten) }));
     const wahl = mit("div", "chips og-schalter");
     wahl.setAttribute("role", "group");
@@ -151,8 +119,7 @@
       wahl.querySelectorAll("button").forEach((b) => { b.disabled = true; });
       const neu = await App.api("admin_ohne_gilde", offen);
       if (!neu || neu.fehler) {
-        meldung.hidden = false;
-        meldung.textContent = Darstellung.fehlerText(neu ? neu.fehler : "unerwartet");
+        Dom.melden(meldung, Darstellung.fehlerText(neu ? neu.fehler : "unerwartet"));
         wahl.querySelectorAll("button").forEach((b) => { b.disabled = false; });
         return;
       }
@@ -180,9 +147,7 @@
 
   /** Offene Antraege oben, darunter jede Gilde mit Status und App-Nutzern. Namen kommen von Discord: nur als Text. */
   function gildenKarte(u, erledigt = null) {
-    const meldung = el("p", "zugang-meldung");
-    meldung.hidden = true;
-    meldung.setAttribute("role", "alert");
+    const meldung = Dom.meldung();
     const karteEl = karte(App.t("leitstand.gl.titel"), el("p", "klein", App.t("leitstand.gl.unter")),
       erledigt ? el("p", "gl-erledigt", `✓ ${erledigt}`) : null);
     karteEl.id = "ls-gildenliste";
@@ -191,8 +156,7 @@
       knopfEl.disabled = true;
       const neu = await App.api(name, ...werte);
       if (neu.fehler) {
-        meldung.hidden = false;
-        meldung.textContent = Darstellung.fehlerText(neu.fehler);
+        Dom.melden(meldung, Darstellung.fehlerText(neu.fehler));
         knopfEl.disabled = false;
         return;
       }
@@ -215,8 +179,7 @@
       const antwort = await App.api("admin_recht", m.id, KONTO_RECHTE.includes(recht) ? null : gilde.id, recht, an, bis, grund);
       const neu = antwort.fehler ? antwort : await App.api("admin_gilden");
       if (neu.fehler) {
-        meldung.hidden = false;
-        meldung.textContent = Darstellung.fehlerText(neu.fehler);
+        Dom.melden(meldung, Darstellung.fehlerText(neu.fehler));
         knopfEl.disabled = false;
         return;
       }
@@ -387,7 +350,7 @@
     const steuer = document.getElementById("ls-steuer");
     const gitter = document.getElementById("ls-gitter");
     if (!steuer || !gitter || !daten) return;
-    steuer.replaceChildren(mit("div", "steuerleiste", mit("div", "feld", el("div", "label", App.t("leitstand.zeigen")), chips()), raidbeginn(), gilden()));
+    steuer.replaceChildren(mit("div", "steuerleiste", mit("div", "feld", el("div", "label", App.t("leitstand.zeigen")), chips()), gilden()));
     const liste = daten.mitglieder.filter(passt[filter]);
     if (!liste.length) {
       gitter.replaceChildren(el("p", "leer", App.t(daten.mitglieder.length ? "leitstand.leer_filter" : "leitstand.leer")));
@@ -472,15 +435,12 @@
   /* ---------- Detail eines Mitglieds ---------- */
 
   function aktionen(d) {
-    const meldung = el("p", "zugang-meldung");
-    meldung.hidden = true;
-    meldung.setAttribute("role", "alert");
+    const meldung = Dom.meldung();
     const aendern = async (aenderung, knopfEl) => {
       knopfEl.disabled = true;
       const antwort = await App.api("admin_mitglied_aendern", d.id, aenderung);
       if (antwort.fehler) {
-        meldung.hidden = false;
-        meldung.textContent = Darstellung.fehlerText(antwort.fehler);
+        Dom.melden(meldung, Darstellung.fehlerText(antwort.fehler));
         knopfEl.disabled = false;
         return;
       }

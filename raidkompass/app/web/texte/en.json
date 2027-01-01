@@ -1249,7 +1249,7 @@
   },
   "handlungsbedarf": {
    "name": "Needs help",
-   "erklaerung": "The member asked for help, is waiting for approval, or their setup is stuck. Also: errors in the last 24 h, old version, no log since raid start."
+   "erklaerung": "The member asked for help, is waiting for approval, or their setup is stuck. Also: errors in the last 24 h or an old version."
   },
   "freigabe": {
    "name": "Sharing",
@@ -1816,11 +1816,11 @@
  "datenschutz_kurz": {
   "neu_titel": "You're signed in",
   "wartet": "Approval is still pending. Set everything up in the meantime.",
-  "neu_text": "Raidkompass sees whether your app is online and which version it has.",
+  "neu_text": "Raidkompass sees whether your app is online and which version it has. It also sees the day you were last seen.",
   "update_titel": "What's new in privacy",
-  "update_text": "Raid leads now draw in the guide, and the squad sees it live. Members can copy the plan to their PC.",
+  "update_text": "The admin now also sees the day you were last seen. If you objected or said no to \"More info\", they don't.",
   "update_online": "Your logs stay on your PC as before.",
-  "update_ohne_konto": "Raid leads now draw in the guide, and the squad sees it live. You accept the new terms of use when you sign in.",
+  "update_ohne_konto": "With an account, the admin now sees the day you were last seen. Without one, nothing changes for you.",
   "frage": "Can the app report errors?",
   "frage_text": "The Raidkompass team can then fix problems faster. Only this gets reported: which error where in the Raidkompass code, when and how often, app version, your account. No files from you, no names from your logs.",
   "frage_wahl": "Your choice doesn't affect your approval. You can change it anytime under \"My account\".",
@@ -1920,7 +1920,7 @@
  },
  "freiwillig_neu": {
   "titel": "More info: a quick question",
-  "text": "You turned on \"More info for the admin\". Our text about it was too short: it didn't name everything the app reports.",
+  "text": "You turned on \"More info for the admin\". We changed what the app reports for it: no more fights, but the introduction step.",
   "frage": "Keep \"More info\" on?",
   "wahl": "Your choice doesn't affect your approval. Until you answer, the app reports none of this.",
   "ja": "Yes, keep it on",
@@ -1978,11 +1978,14 @@
   "offline_seit": "Offline, last online {vor}",
   "zuletzt_aktiv": "Last active",
   "einrichtung": "Setup",
-  "letzter_kampf": "Last fight",
   "letzter_fehler": "Last error",
   "fehler_text": "{code} in {modul} ({anzahl}×), {zeit}",
-  "kampf_text": "{boss}, {zeit}",
-  "seit": "Account created",
+  "seit": "Signed up",
+  "zuletzt_da": "Last seen",
+  "einfuehrung": "Introduction",
+  "einfuehrung_fertig": "Done",
+  "einfuehrung_schritt": "Step {n} of {gesamt} ({name})",
+  "einfuehrung_angemeldet": "At least step 2 (signed in)",
   "anmeldung": "Last sign-in",
   "gesperrt_bis": "Banned until",
   "unbefristet": "no end date",
@@ -2050,26 +2053,25 @@
   "fehler_ein": "Turn on error reports",
   "fehler_aus": "Turn off error reports",
   "freiwillig_titel": "More info for the admin",
-  "freiwillig_text": "Fights, activity and setup for the operator's \"Admin\" page. It stays off unless you turn it on.",
+  "freiwillig_text": "Usage and setup for the operator's \"Admin\" page. It stays off unless you turn it on.",
   "freiwillig_ja": "Yes, turn on",
   "betreiber_anzeige_titel": "Shown to the admin",
-  "betreiber_anzeige_text": "The admin sees whether your app is connected and which version it runs.",
+  "betreiber_anzeige_text": "The admin sees whether your app is connected and which version it runs. They also see the day you were last seen. Saying no to \"More info\" hides the day.",
   "widersprechen": "Object",
-  "widerspruch_frage": "Really object? The server deletes the stored version right away.",
+  "widerspruch_frage": "Really object? The admin then no longer sees the day you were last seen. The server deletes the stored version right away.",
   "widerspruch_ja": "Yes, object",
   "widerspruch_zurueck": "Withdraw objection",
   "arcdps_knopf": "Set up now",
   "freiwillig_zustimmung": "Then only the operator sees, under \"Admin\":",
   "freiwillig_liste": {
-   "kaempfe": "your fights: boss, mode, time",
-   "logs": "problems with logs: count and reason",
-   "app": "app starts and updates of the app and the game",
+   "logs": "problems with new logs: the reason for each",
+   "app": "app starts and app updates",
    "zuletzt": "whether the app is open, since when, and whether you're using it",
    "zuvor": "when you last had it open and used it",
    "einrichtung": "your setup: check result, versions and settings of the addons",
    "groesse": "number and size of your logs, never paths",
-   "einfuehrung": "whether you've finished the introduction",
-   "arcdps": "the result of \"Set up now\""
+   "einfuehrung": "how far you got in the introduction",
+   "arcdps": "whether \"Set up now\" for arcdps worked, and if not, why"
   },
   "freiwillig_ende": "You can turn it off anytime. The server then deletes this data right away."
  },
@@ -2108,13 +2110,6 @@
    "wartet": "Waiting for approval",
    "hilfe": "Help requested"
   },
-  "raidbeginn": "When does the raid start?",
-  "raidbeginn_auto": "Back to automatic",
-  "raidbeginn_beispiel": "e.g. 20:00",
-  "raidbeginn_falsch": "Enter a 24-hour time, e.g. 20:00.",
-  "raidbeginn_automatisch": "Automatic: your own first raid or fractal fight today.",
-  "raidbeginn_hand": "Set by you.",
-  "raidbeginn_keiner": "No fight of your own yet today. Without a raid start, there's no \"No log since raid start\" alert.",
   "gilden": "Guilds",
   "gilde_ohne_bot": "{name} (no bot)",
   "gilde_ohne_bot_tipp": "No bot on the Discord server. Members sign in to Discord again every {tage} days.",
@@ -2132,16 +2127,13 @@
    "einrichtung_rot": "Setup: error",
    "einrichtung_gelb": "Setup: note",
    "fehler": "Errors in the last 24 h",
-   "version_alt": "Old app version",
-   "kein_log": "No log since raid start"
+   "version_alt": "Old app version"
   },
   "version": "Version {version}",
   "version_unbekannt": "Version unknown",
-  "letzter_kampf": "Last fight",
   "zuletzt_aktiv": "Last active",
   "jetzt": "now",
   "freischalten": "Approve",
-  "wartet_seit": "Registered on {zeit}",
   "oeffnen": "Open details for {name}",
   "leer": "No members yet. Once someone signs in with Discord, they show up here.",
   "leer_filter": "Nobody matches this filter right now.",
@@ -2161,7 +2153,6 @@
   "sperre_bis": "Banned until (empty means no end date)",
   "sperren_ja": "Ban indefinitely",
   "sperren_bis_ja": "Ban until {datum}",
-  "raidbeginn_warnung": "Then the app warns you when someone has no log {minuten} minutes after raid start.",
   "gruppe_jetzt": "Needs you now",
   "gruppe_jetzt_text": "Help requested or waiting for approval",
   "gruppe_rest": "Everyone else",
@@ -2385,20 +2376,11 @@
   "app_start": {
    "v1": "App started (version {version})"
   },
-  "kampf": {
-   "v1": "Fight analyzed: {boss}"
-  },
-  "import": {
-   "v1": "Old logs read in: {ok} analyzed, {abgelehnt} not analyzable, {fehler} with errors"
-  },
   "log_problem": {
    "v1": "Log not analyzable: {grund}"
   },
   "einrichtung": {
    "v1": "Setup checked: {ampel}"
-  },
-  "spiel_update": {
-   "v1": "Game update detected (build {build})"
   },
   "update": {
    "v1": "App updated from {von} to {nach}"
@@ -2407,7 +2389,8 @@
    "v1": "App error: {code} in {modul}, line {zeile}"
   },
   "assistent": {
-   "v1": "Setup wizard finished"
+   "v1": "Setup wizard finished",
+   "v2": "Introduction: {einfuehrung}"
   },
   "anmeldung": {
    "v1": "Signed in"
@@ -2550,6 +2533,14 @@
   "beispiel_quickness_text": "How long your subgroup had quickness.",
   "s2_titel": "Sign in",
   "s2_ohne_server": "This version doesn't need a sign-in.",
+  "s2_mehr_titel": "Your activity in Raidkompass",
+  "s2_mehr_frage": "May we see when and how you use Raidkompass? That includes whether your setup works. This shows us where things get stuck and helps us improve the app.",
+  "s2_mehr_was": "What exactly?",
+  "s2_mehr_dauer": "The server deletes single reports after 30 days. Of the rest, it keeps only the latest state. If you say no, the admin also can't see the day you were last here.",
+  "s2_mehr_gleich": "This is optional. You get the app and our help even if you say no. You can change it anytime under \"More info\" in \"My account\".",
+  "s2_mehr_ja": "Yes, continue",
+  "s2_mehr_nein": "No, continue",
+  "s2_mehr_ueberspringen": "Decide later",
   "s3_titel": "Set up arcdps",
   "s3_bild_spiel": "You play with arcdps",
   "s3_bild_log": "arcdps saves a log",

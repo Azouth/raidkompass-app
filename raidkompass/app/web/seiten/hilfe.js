@@ -9,17 +9,8 @@
   /** Team-Sicht auf ein Ticket: Betreiber (Support) oder Raid-Lead, aber nie auf die eigene Frage. */
   const team = (t) => (Hilfe.ticketTeam() || Hilfe.leadFragen()) && t.mitglied_id !== Hilfe.ich();
 
-  /** Fehlermeldung unter einem Formular (oder leer). */
-  function meldungFeld() {
-    const p = el("p", "zugang-meldung");
-    p.setAttribute("role", "alert");
-    p.hidden = true;
-    return p;
-  }
-  function zeigen(p, fehler) {
-    p.hidden = !fehler;
-    p.textContent = fehler ? Darstellung.fehlerText(fehler) : "";
-  }
+  /** Fehler unter einem Formular zeigen (ohne Fehler: Feld verstecken). */
+  const zeigen = (p, fehler) => Dom.melden(p, fehler && Darstellung.fehlerText(fehler));
 
   /**
    * Warnt davor, den GW2-API-Schluessel zu schicken, nur wenn einer gespeichert ist. Senden mit Schluessel sperrt
@@ -100,7 +91,7 @@
     const technik = haken("hilfe-technik", App.t("hilfe.technik_haken"), null, false);
     const bereich = bereichWahl(kontext);
     const live = haken("hilfe-live", App.t("hilfe.live_haken"), null, false);
-    const meldung = meldungFeld();
+    const meldung = Dom.meldung();
     const ziel = zielWahl();
     const senden = knopf(App.t("hilfe.absenden"), async () => {
       senden.disabled = true;
@@ -158,7 +149,7 @@
    * App verschickt die Datei nie, das Mitglied haengt sie selbst an.
    */
   function diagnoseKarte() {
-    const meldung = meldungFeld();
+    const meldung = Dom.meldung();
     const vorschau = el("pre", "diagnose-vorschau");
     vorschau.hidden = true;
     const speichern = knopf(App.t("hilfe.diagnose_speichern"), async () => {
@@ -289,7 +280,7 @@
       const kontext = Object.entries(t.kontext || {}).map(([k, w]) => `${Mitglied.tOder(`hilfe.kontext_${k}`, k)}: ${kontextText(k, w)}`);
       const grenze = Hilfe.grenzen().text_max || 1000;
       const { feld, zaehler } = textfeld("ticket-antwort", App.t("hilfe.antwort_platzhalter"), grenze, 3);
-      const meldung = meldungFeld();
+      const meldung = Dom.meldung();
       const senden = knopf(App.t("hilfe.antworten"), async () => {
         senden.disabled = true;
         const antwort = await App.api("ticket_antworten", t.id, feld.value);
@@ -300,7 +291,7 @@
       const label = el("label", "label", App.t("hilfe.antwort_label"));
       label.htmlFor = feld.id;
       ziel.append(...[
-        team(t) ? teamAktionen(t, meldungFeld()) : null,
+        team(t) ? teamAktionen(t, Dom.meldung()) : null,
         karte(App.t("hilfe.verlauf_titel"),
           ["wartet", "abgelaufen"].includes(t.live_status) ? el("p", "hilfe-live-stand", App.t(`hilfe.live_${t.live_status}`)) : null,
           kontext.length ? el("p", "klein grau", `${App.t("hilfe.kontext_mit")} ${kontext.join(" · ")}`) : null,

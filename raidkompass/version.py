@@ -2,7 +2,7 @@
 
 import re
 
-VERSION = "1.4.0"
+VERSION = "1.4.1"
 
 
 # Ziffern mit Punkten, Leerraum am Rand ist erlaubt (`int` ignoriert ihn).

@@ -16,6 +16,7 @@ from pathlib import Path
 
 from kern import sqlite_schema
 
+from raidkompass import serverzeit
 from raidkompass.kampf import EigeneWerte, Kampf
 
 DATEINAME = "coach.db"
@@ -176,11 +177,6 @@ _KAMPF_MIT_WERTEN = (
 )
 
 
-def _jetzt() -> str:
-    """Aktuelle UTC-Zeit als Text."""
-    return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
-
-
 class Datenbank:
     """Zugriff auf `coach.db` im Datenordner. Jede Methode oeffnet ihre eigene Verbindung."""
 
@@ -196,13 +192,25 @@ class Datenbank:
         finally:
             verbindung.close()
 
-    @contextmanager
     def verbinden(self):
-        """Verbindung mit Zeilen als Mapping; Transaktion wird bei Erfolg gespeichert."""
+        """Verbindung zum Schreiben, Zeilen als Mapping; die Transaktion gilt erst bei Erfolg.
+        Sie nimmt die Schreibsperre gleich zu Beginn, damit ein Lesen-dann-Schreiben nie an einem
+        inzwischen veralteten Stand scheitert.
+        """
+        return self._transaktion("BEGIN IMMEDIATE")
+
+    def lesen(self):
+        """Verbindung nur zum Lesen: ein fester Stand ohne Schreibsperre. Mit WAL wartet sie nie
+        auf einen laufenden Import, und der Import nie auf sie.
+        """
+        return self._transaktion("BEGIN")
+
+    @contextmanager
+    def _transaktion(self, beginn: str):
         verbindung = sqlite3.connect(self.pfad, timeout=10, isolation_level=None)
         verbindung.row_factory = sqlite3.Row
         verbindung.execute("PRAGMA foreign_keys=ON")
-        verbindung.execute("BEGIN IMMEDIATE")
+        verbindung.execute(beginn)
         try:
             yield verbindung
         except BaseException:
@@ -231,12 +239,12 @@ class Datenbank:
 
     def hash_bekannt(self, hash_: str) -> bool:
         """Ob ein Log mit diesem Hash schon gefuehrt wird (egal in welchem Status)."""
-        with self.verbinden() as db:
+        with self.lesen() as db:
             return db.execute("SELECT 1 FROM logs WHERE hash = ?", (hash_,)).fetchone() is not None
 
     def logs_wartend(self, max_versuche: int, limit: int) -> list[dict]:
         """Wartende Logs: vorgezogene zuerst, dann neueste (nach Datei-Aenderungszeit)."""
-        with self.verbinden() as db:
+        with self.lesen() as db:
             zeilen = db.execute(
                 "SELECT * FROM logs WHERE status = 'wartet' AND versuche < ? "
                 "ORDER BY prioritaet DESC, geaendert DESC, id DESC LIMIT ?",
@@ -253,13 +261,13 @@ class Datenbank:
 
     def log_status(self, log_id: int) -> str | None:
         """Status eines Logs (`wartet`, `fertig`, `abgelehnt`, `fehler`); None, wenn unbekannt."""
-        with self.verbinden() as db:
+        with self.lesen() as db:
             zeile = db.execute("SELECT status FROM logs WHERE id = ?", (log_id,)).fetchone()
         return zeile["status"] if zeile else None
 
     def bekannte_dateien(self) -> set[tuple[str, int, float]]:
         """(Pfad, Groesse, Zeit) aller gefuehrten Logs, damit der Waechter sie nicht neu liest."""
-        with self.verbinden() as db:
+        with self.lesen() as db:
             return {
                 (z["pfad"], z["groesse"], z["geaendert"])
                 for z in db.execute("SELECT pfad, groesse, geaendert FROM logs")
@@ -296,7 +304,7 @@ class Datenbank:
             db.execute(
                 "UPDATE logs SET status = ?, grund = ?, ei_version = ?, eingelesen = ? "
                 "WHERE id = ?",
-                (status, grund, ei_version, _jetzt(), log_id),
+                (status, grund, ei_version, serverzeit.jetzt(), log_id),
             )
 
     # ---------------------------------------------------------------- Kaempfe
@@ -332,13 +340,13 @@ class Datenbank:
             db.execute(
                 "UPDATE logs SET status = 'fertig', grund = '', ei_version = ?, json_datei = ?, "
                 "eingelesen = ?, cache_stand = ? WHERE id = ?",
-                (ei_version, json_datei, _jetzt(), cache_stand, log_id),
+                (ei_version, json_datei, serverzeit.jetzt(), cache_stand, log_id),
             )
         return kampf_id
 
     def kaempfe_zeitraum(self, von_utc: str, bis_utc: str) -> list[dict]:
         """Kaempfe mit Beginn in [von_utc, bis_utc) samt meinen Werten, aelteste zuerst (Abend)."""
-        with self.verbinden() as db:
+        with self.lesen() as db:
             zeilen = db.execute(
                 _KAMPF_MIT_WERTEN + "WHERE k.start_utc >= ? AND k.start_utc < ? "
                 "ORDER BY k.start_utc, k.id",
@@ -348,13 +356,8 @@ class Datenbank:
 
     def kampf(self, kampf_id: int | None = None) -> dict | None:
         """Ein Kampf mit meinen Werten; ohne Nummer der neueste Kampf, bei dem ich vorkomme."""
-        with self.verbinden() as db:
-            zeile = db.execute(
-                _KAMPF_MIT_WERTEN + "WHERE (:id IS NULL AND w.kampf_id IS NOT NULL) OR k.id = :id "
-                "ORDER BY k.start_utc DESC, k.id DESC LIMIT 1",
-                {"id": kampf_id},
-            ).fetchone()
-        return dict(zeile) if zeile else None
+        with self.lesen() as db:
+            return _kampf(db, kampf_id)
 
     def kaempfe(
         self,
@@ -366,7 +369,7 @@ class Datenbank:
         """Seite der Kampfliste (neueste zuerst) und die Gesamtzahl der Treffer."""
         filter_ = {"boss": boss_id, "kills": int(nur_kills)}
         wo = "WHERE (:boss IS NULL OR k.boss_id = :boss) AND (:kills = 0 OR k.erfolg = 1) "
-        with self.verbinden() as db:
+        with self.lesen() as db:
             # `wo` ist ein festes SQL-Stueck; die Werte gehen als Parameter.
             gesamt = db.execute("SELECT COUNT(*) FROM kaempfe k " + wo, filter_).fetchone()[0]  # nosec B608
             zeilen = db.execute(
@@ -378,7 +381,7 @@ class Datenbank:
 
     def problem_logs(self) -> list[dict]:
         """Abgelehnte und fehlerhafte Logs mit Grund, neueste zuerst."""
-        with self.verbinden() as db:
+        with self.lesen() as db:
             zeilen = db.execute(
                 "SELECT id, pfad, status, grund, versuche, geaendert FROM logs "
                 "WHERE status IN ('abgelehnt', 'fehler') ORDER BY geaendert DESC"
@@ -388,14 +391,14 @@ class Datenbank:
     def zaehler(self) -> dict[str, int]:
         """Anzahl der Logs je Status (immer alle vier Schluessel)."""
         ergebnis = dict.fromkeys((STATUS_WARTET, STATUS_FERTIG, STATUS_ABGELEHNT, STATUS_FEHLER), 0)
-        with self.verbinden() as db:
+        with self.lesen() as db:
             for zeile in db.execute("SELECT status, COUNT(*) AS n FROM logs GROUP BY status"):
                 ergebnis[zeile["status"]] = zeile["n"]
         return ergebnis
 
     def letzte_auswertung(self) -> tuple[str, str] | None:
         """(Status, Grund) des zuletzt abgeschlossenen Logs, None wenn es noch keins gibt."""
-        with self.verbinden() as db:
+        with self.lesen() as db:
             zeile = db.execute(
                 "SELECT status, grund FROM logs WHERE status != ? "
                 "ORDER BY eingelesen DESC, id DESC LIMIT 1",
@@ -409,7 +412,7 @@ class Datenbank:
         """Bis zu `n` ausgewertete Logs mit Cache unter `stand`, neueste zuerst; `ausser`: in dieser
         Sitzung aufgegebene Log-Nummern.
         """
-        with self.verbinden() as db:
+        with self.lesen() as db:
             zeilen = db.execute(
                 "SELECT * FROM logs WHERE status = 'fertig' AND cache_stand < ? "
                 "AND id NOT IN (SELECT value FROM json_each(?)) "
@@ -425,7 +428,7 @@ class Datenbank:
 
     def cache_stand_zahlen(self, stand: int) -> dict[str, int]:
         """Ausgewertete Logs gesamt und davon mit einem Cache unter `stand` (Fortschritt)."""
-        with self.verbinden() as db:
+        with self.lesen() as db:
             zeile = db.execute(
                 "SELECT COUNT(*) AS gesamt, COALESCE(SUM(cache_stand < ?), 0) AS alt "
                 "FROM logs WHERE status = 'fertig'",
@@ -435,7 +438,7 @@ class Datenbank:
 
     def kampf_ids_mit_stand(self, stand: int) -> list[int]:
         """Kaempfe, deren Cache mindestens `stand` hat, neueste zuerst (Berichte vorrechnen)."""
-        with self.verbinden() as db:
+        with self.lesen() as db:
             zeilen = db.execute(
                 "SELECT k.id FROM kaempfe k JOIN logs l ON l.id = k.log_id "
                 "WHERE l.cache_stand >= ? ORDER BY k.start_utc DESC, k.id DESC",
@@ -463,32 +466,26 @@ class Datenbank:
             db.execute(
                 "INSERT INTO ich_gewaehlt (kampf_id, konto, zeit) VALUES (?, ?, ?) "
                 "ON CONFLICT (kampf_id) DO UPDATE SET konto = excluded.konto, zeit = excluded.zeit",
-                (kampf_id, konto, _jetzt()),
+                (kampf_id, konto, serverzeit.jetzt()),
             )
             db.execute("DELETE FROM eigene_werte WHERE kampf_id = ?", (kampf_id,))
             _werte_einfuegen(db, kampf_id, werte)
 
     def ich_gewaehlt(self, kampf_id: int) -> str | None:
         """Das Konto, das der Spieler in diesem Kampf als "ich" gewaehlt hat; sonst None."""
-        with self.verbinden() as db:
-            zeile = db.execute(
-                "SELECT konto FROM ich_gewaehlt WHERE kampf_id = ?", (kampf_id,)
-            ).fetchone()
-        return zeile["konto"] if zeile else None
+        with self.lesen() as db:
+            return _ich_gewaehlt(db, kampf_id)
 
     def rolle_lesen(self, kampf_id: int) -> str | None:
         """Die bestaetigte Rolle eines Kampfes; None, wenn nicht gefragt oder nicht beantwortet."""
-        with self.verbinden() as db:
-            zeile = db.execute(
-                "SELECT rolle FROM rollen_bestaetigt WHERE kampf_id = ?", (kampf_id,)
-            ).fetchone()
-        return zeile["rolle"] if zeile else None
+        with self.lesen() as db:
+            return _rolle(db, kampf_id)
 
     def kaempfe_ohne_rolle(self, n: int, ausser: Iterable[int] = ()) -> list[dict]:
         """Bis zu `n` eigene Kaempfe ohne geschaetzte Rolle, neueste zuerst; `ausser`: in dieser
         Sitzung aufgegebene Kampf-Nummern.
         """
-        with self.verbinden() as db:
+        with self.lesen() as db:
             zeilen = db.execute(
                 "SELECT k.id AS kampf_id, w.konto, l.json_datei FROM kaempfe k "
                 "JOIN eigene_werte w ON w.kampf_id = k.id JOIN logs l ON l.id = k.log_id "
@@ -508,15 +505,8 @@ class Datenbank:
 
     def rolle_vorschlag(self, konto: str, spez: str) -> str | None:
         """Letzte bestaetigte Rolle zu Konto und Spezialisierung; sonst None."""
-        with self.verbinden() as db:
-            zeile = db.execute(
-                "SELECT r.rolle FROM rollen_bestaetigt r "
-                "JOIN eigene_werte w ON w.kampf_id = r.kampf_id "
-                "WHERE w.konto = ? AND w.spezialisierung = ? "
-                "ORDER BY r.zeit DESC, r.kampf_id DESC LIMIT 1",
-                (konto, spez),
-            ).fetchone()
-        return zeile["rolle"] if zeile else None
+        with self.lesen() as db:
+            return _rolle_vorschlag(db, konto, spez)
 
     def golem_bestwert(
         self,
@@ -530,7 +520,7 @@ class Datenbank:
         `boss_ids`; nach einem Bruch in `patches.json` nur Kaempfe ab ihm.
         """
         bruch = bruch or {}
-        with self.verbinden() as db:
+        with self.lesen() as db:
             zeile = db.execute(
                 "SELECT w.boss_dps AS dps, k.start_utc AS datum FROM kaempfe k "
                 "JOIN eigene_werte w ON w.kampf_id = k.id "
@@ -553,24 +543,12 @@ class Datenbank:
 
     # ---------------------------------------------------------------- Eigene Konten
 
-    def erster_kampf_seit(self, seit_utc: str, kategorien: list[str]) -> str | None:
-        """Beginn des ersten eigenen Kampfs ab `seit_utc` in den genannten Kategorien. Der Leitstand
-        nimmt ihn als Raidbeginn, Golem-Uebungen davor zaehlen so nicht.
-        """
-        with self.verbinden() as db:
-            zeile = db.execute(
-                "SELECT MIN(k.start_utc) FROM kaempfe k JOIN eigene_werte w ON w.kampf_id = k.id "
-                "WHERE k.start_utc >= ? AND k.kategorie IN (SELECT value FROM json_each(?))",
-                (seit_utc, json.dumps(kategorien)),
-            ).fetchone()
-        return zeile[0] if zeile else None
-
     def konto_merken(self, konto: str) -> None:
         """Merkt ein eigenes GW2-Konto (nur aus Logs des eigenen Ordners aufrufen)."""
         with self.verbinden() as db:
             db.execute(
                 "INSERT OR IGNORE INTO eigene_konten (konto, seit) VALUES (?, ?)",
-                (konto, _jetzt()),
+                (konto, serverzeit.jetzt()),
             )
 
     def abend_anlegen(
@@ -599,14 +577,75 @@ class Datenbank:
 
     def abende(self) -> list[dict]:
         """Alle gestarteten Abende, aeltester zuerst."""
-        with self.verbinden() as db:
+        with self.lesen() as db:
             zeilen = db.execute("SELECT * FROM abende ORDER BY start_utc, id").fetchall()
         return [dict(z) for z in zeilen]
 
     def eigene_konten(self) -> set[str]:
         """Alle bekannten eigenen Konten."""
-        with self.verbinden() as db:
-            return {z["konto"] for z in db.execute("SELECT konto FROM eigene_konten")}
+        with self.lesen() as db:
+            return _eigene_konten(db)
+
+    def bericht_stand(self, kampf_id: int) -> dict | None:
+        """Was der Bericht eines Kampfes aus der Datenbank braucht, aus einem Stand: `log` (hash,
+        json_datei, cache_stand), `kampf`, `bestaetigt`, `vorschlag`, `konten`, `gewaehlt`. None,
+        wenn Kampf oder Cache-Datei fehlen.
+        """
+        with self.lesen() as db:
+            log = db.execute(
+                "SELECT l.hash, l.json_datei, l.cache_stand FROM logs l "
+                "JOIN kaempfe k ON k.log_id = l.id WHERE k.id = ?",
+                (kampf_id,),
+            ).fetchone()
+            kampf = _kampf(db, kampf_id)
+            if log is None or not log["json_datei"] or kampf is None:
+                return None
+            return {
+                "log": dict(log),
+                "kampf": kampf,
+                "bestaetigt": _rolle(db, kampf_id),
+                "vorschlag": _rolle_vorschlag(db, kampf["konto"], kampf["spezialisierung"])
+                if kampf.get("konto")
+                else None,
+                "konten": _eigene_konten(db),
+                "gewaehlt": _ich_gewaehlt(db, kampf_id),
+            }
+
+
+def _kampf(db: sqlite3.Connection, kampf_id: int | None) -> dict | None:
+    zeile = db.execute(
+        _KAMPF_MIT_WERTEN + "WHERE (:id IS NULL AND w.kampf_id IS NOT NULL) OR k.id = :id "
+        "ORDER BY k.start_utc DESC, k.id DESC LIMIT 1",
+        {"id": kampf_id},
+    ).fetchone()
+    return dict(zeile) if zeile else None
+
+
+def _ich_gewaehlt(db: sqlite3.Connection, kampf_id: int) -> str | None:
+    zeile = db.execute("SELECT konto FROM ich_gewaehlt WHERE kampf_id = ?", (kampf_id,)).fetchone()
+    return zeile["konto"] if zeile else None
+
+
+def _rolle(db: sqlite3.Connection, kampf_id: int) -> str | None:
+    zeile = db.execute(
+        "SELECT rolle FROM rollen_bestaetigt WHERE kampf_id = ?", (kampf_id,)
+    ).fetchone()
+    return zeile["rolle"] if zeile else None
+
+
+def _rolle_vorschlag(db: sqlite3.Connection, konto: str, spez: str) -> str | None:
+    zeile = db.execute(
+        "SELECT r.rolle FROM rollen_bestaetigt r "
+        "JOIN eigene_werte w ON w.kampf_id = r.kampf_id "
+        "WHERE w.konto = ? AND w.spezialisierung = ? "
+        "ORDER BY r.zeit DESC, r.kampf_id DESC LIMIT 1",
+        (konto, spez),
+    ).fetchone()
+    return zeile["rolle"] if zeile else None
+
+
+def _eigene_konten(db: sqlite3.Connection) -> set[str]:
+    return {z["konto"] for z in db.execute("SELECT konto FROM eigene_konten")}
 
 
 def _werte_einfuegen(db: sqlite3.Connection, kampf_id: int, werte: EigeneWerte) -> None:

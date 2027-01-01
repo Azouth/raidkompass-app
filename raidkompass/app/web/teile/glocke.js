@@ -150,5 +150,5 @@ const Glocke = (() => {
     if (e.key === "Escape" && feld) schliessen();
   });
 
-  return { element, zahl, schliessen, satz };
+  return { element, zahl, satz };
 })();

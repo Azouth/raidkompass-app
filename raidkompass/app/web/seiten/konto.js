@@ -14,9 +14,7 @@
 
   /** Karte mit Meine Daten herunterladen, Abmelden, Konto loeschen (mit Rueckfrage) und Datenschutz. */
   function kontoKarte() {
-    const meldung = el("p", "zugang-meldung");
-    meldung.hidden = true;
-    meldung.setAttribute("role", "alert");
+    const meldung = Dom.meldung();
     const knoepfe = mit("div", "knoepfe");
     const normal = () => knoepfe.replaceChildren(
       knopf(App.t("konto.export"), herunterladen),
@@ -28,26 +26,21 @@
     async function herunterladen() {
       const antwort = await App.api("konto_export");
       if (antwort.ok === false) return; // Dialog abgebrochen
-      meldung.hidden = false;
-      meldung.textContent = antwort.ok ? App.t("konto.export_gespeichert", { datei: antwort.datei })
-        : Darstellung.fehlerText(antwort.fehler);
+      Dom.melden(meldung, antwort.ok ? App.t("konto.export_gespeichert", { datei: antwort.datei })
+        : Darstellung.fehlerText(antwort.fehler));
     }
     function rueckfrage() {
-      const ja = knopf(App.t("konto.loeschen_ja"), async () => {
-        ja.disabled = true;
-        const antwort = await App.api("konto_loeschen");
-        if (antwort.ok) {
-          Zugang.aktualisieren(antwort.zugang);
-          return;
-        }
-        meldung.hidden = false;
-        meldung.textContent = Darstellung.fehlerText(antwort.fehler);
-        normal();
-      });
-      ja.classList.add("gefahr");
-      const nein = knopf(App.t("konto.abbrechen"), normal);
-      knoepfe.replaceChildren(mit("p", "konto-warnung", App.t("konto.loeschen_frage"), " ", App.t("konto.loeschen_nachweis")), ja, nein);
-      nein.focus(); // zweimal Enter soll nicht versehentlich loeschen
+      Dom.rueckfrage(knoepfe, mit("p", "konto-warnung", App.t("konto.loeschen_frage"), " ", App.t("konto.loeschen_nachweis")),
+        [App.t("konto.loeschen_ja"), async (ja) => {
+          ja.disabled = true;
+          const antwort = await App.api("konto_loeschen");
+          if (antwort.ok) {
+            Zugang.aktualisieren(antwort.zugang);
+            return;
+          }
+          Dom.melden(meldung, Darstellung.fehlerText(antwort.fehler));
+          normal();
+        }], [App.t("konto.abbrechen"), normal]);
     }
     normal();
     const m = (Zugang.stand() || {}).mitglied;
@@ -61,15 +54,12 @@
    * beim Server sofort.
    */
   function freigabenKarte(stufen) {
-    const meldung = el("p", "zugang-meldung");
-    meldung.hidden = true;
-    meldung.setAttribute("role", "alert");
+    const meldung = Dom.meldung();
     async function setzen(art, wert, knopfEl) {
       knopfEl.disabled = true;
       const antwort = await App.api("entscheidung_setzen", art, wert);
       if (antwort.fehler) {
-        meldung.hidden = false;
-        meldung.textContent = Darstellung.fehlerText(antwort.fehler);
+        Dom.melden(meldung, Darstellung.fehlerText(antwort.fehler));
         knopfEl.disabled = false;
         return;
       }
@@ -91,11 +81,8 @@
       return {
         wenn: !wert,
         zeigen(knoepfe, normal) {
-          const ja = knopf(jaText, () => setzen(art, wert, ja));
-          if (gefahr) ja.classList.add("gefahr");
-          const nein = knopf(App.t("konto.abbrechen"), normal);
-          knoepfe.replaceChildren(gefahr ? mit("p", "konto-warnung", text) : mit("div", "freigabe-zustimmung", ...text), ja, nein);
-          nein.focus(); // zweimal Enter soll nichts entscheiden
+          Dom.rueckfrage(knoepfe, gefahr ? mit("p", "konto-warnung", text) : mit("div", "freigabe-zustimmung", ...text),
+            [jaText, (ja) => setzen(art, wert, ja)], [App.t("konto.abbrechen"), normal], { gefahr });
         },
       };
     }

@@ -10,21 +10,20 @@ import logging
 
 from kern.ui.api_basis import fehler_abfangen
 
-from raidkompass import abend, gw2api, rueckblick, termine
+from raidkompass import abend, eingabe, gw2api, rueckblick, serverzeit, termine
 from raidkompass.app.api_charakter import geheim_abfangen
 from raidkompass.app.api_lead import ALLE, gestartete
 from raidkompass.app.betrieb import Betrieb
 from raidkompass.app.server_verbindung import ServerNichtErreichbar, ServerVerbindung
-from raidkompass.ausruestung import regeln_laden
 from raidkompass.bericht import BerichtFehler, bericht_fuer
 from raidkompass.datenbank import Datenbank
 from raidkompass.gw2modelle import BAUPLAENE
-from raidkompass.konfig import Konfig
+from raidkompass.konfig import Konfig, konfig_datei
 
 # Zusatzfelder, die eine Fehlerantwort des Servers an die Seite weitergeben darf (nur Zahlen oder
 # feste Woerter, nie freie Texte).
 FEHLER_ZUSATZ = {
-    "version": lambda w: isinstance(w, int) and not isinstance(w, bool),
+    "version": eingabe.ganz,
     "gruppe": lambda w: w in ("heal", "boon", "dps"),
     "frei_wird": lambda w: w in ("heal", "boon", "dps"),
     "feld": lambda w: isinstance(w, str) and w.isidentifier() and len(w) <= 30,
@@ -32,10 +31,6 @@ FEHLER_ZUSATZ = {
 LEITUNG_IN_GILDE = ("raidlead", "verwalter")
 
 log = logging.getLogger(__name__)
-
-
-def _nummer(wert: object, minimum: int = 1) -> bool:
-    return isinstance(wert, int) and not isinstance(wert, bool) and minimum <= wert <= 2**53
 
 
 def _fehler(roh: dict) -> dict:
@@ -122,7 +117,7 @@ class TermineApi:
     @fehler_abfangen
     def termin(self, termin_id: int) -> dict:
         """Ein Termin mit Aufstellung (`TerminDetail`)."""
-        if not _nummer(termin_id):
+        if not eingabe.ganz(termin_id, 1, 2**53):
             return {"fehler": "ungueltig"}
         return self._termin_aufruf(lambda s: s.termin(termin_id), termine.TerminDetail)
 
@@ -182,7 +177,7 @@ class TermineApi:
                 "nachladen_ms": gw2.kfg["nachladen_ms"],
             }
         kerne = [gw2.hole("kern", gw2api.Kern, pfad={"name": n}) for n in namen.daten]
-        stufe_min = regeln_laden()["stufe_min"]
+        stufe_min = konfig_datei("ausruestung.json")["stufe_min"]
         liste = [
             {"name": k.daten["name"], "klasse": k.daten["profession"]}
             for k in kerne
@@ -236,7 +231,7 @@ class TermineApi:
     def termin_aendern(self, termin_id: int, daten: dict) -> dict:
         """Termin aendern (mit `version`; `nur_pruefen` nennt nur, wer verschoben wuerde)."""
         sauber = termine.termin_eingabe(daten, aendern=True)
-        if not _nummer(termin_id) or sauber is None:
+        if not eingabe.ganz(termin_id, 1, 2**53) or sauber is None:
             return {"fehler": "ungueltig"}
         aufruf = self._termin_aufruf(
             lambda s: s.termin_aendern(termin_id, sauber), termine.TerminAntwort
@@ -246,7 +241,7 @@ class TermineApi:
     @fehler_abfangen
     def termin_absagen(self, termin_id: int, version: int) -> dict:
         """Sagt den Termin ab (Ersteller oder Verwalter)."""
-        if not _nummer(termin_id) or not _nummer(version, 0):
+        if not eingabe.ganz(termin_id, 1, 2**53) or not eingabe.ganz(version, 0, 2**53):
             return {"fehler": "ungueltig"}
         aufruf = self._termin_aufruf(
             lambda s: s.termin_absagen(termin_id, version), termine.TerminAntwort
@@ -258,7 +253,7 @@ class TermineApi:
         """Eigene Anmeldung: {klasse, spez_id, rolle, kann, art, bestaetigt}. Wechselt die Gruppe,
         kommt erst `{fehler: "rueckfrage", gruppe, frei_wird}`; mit `bestaetigt` geht es durch."""
         sauber = termine.anmelde_eingabe(daten)
-        if not _nummer(termin_id) or sauber is None:
+        if not eingabe.ganz(termin_id, 1, 2**53) or sauber is None:
             return {"fehler": "ungueltig"}
         aufruf = self._termin_aufruf(
             lambda s: s.termin_anmelden(termin_id, sauber), termine.AnmeldeAntwort
@@ -268,7 +263,7 @@ class TermineApi:
     @fehler_abfangen
     def termin_abmelden(self, termin_id: int) -> dict:
         """Eigene Anmeldung zurueckziehen."""
-        if not _nummer(termin_id):
+        if not eingabe.ganz(termin_id, 1, 2**53):
             return {"fehler": "ungueltig"}
         aufruf = self._termin_aufruf(lambda s: s.termin_abmelden(termin_id), termine.AnmeldeAntwort)
         return self._geschrieben(aufruf)
@@ -276,7 +271,11 @@ class TermineApi:
     @fehler_abfangen
     def termin_nachruecken(self, termin_id: int, nr: int, version: int) -> dict:
         """Laesst Anmeldung `nr` von Warteliste oder Ersatz auf einen freien Platz."""
-        if not _nummer(termin_id) or not _nummer(nr) or not _nummer(version, 0):
+        if (
+            not eingabe.ganz(termin_id, 1, 2**53)
+            or not eingabe.ganz(nr, 1, 2**53)
+            or not eingabe.ganz(version, 0, 2**53)
+        ):
             return {"fehler": "ungueltig"}
         aufruf = self._termin_aufruf(
             lambda s: s.termin_lead_aktion(termin_id, nr, "nachruecken", {"version": version}),
@@ -287,7 +286,11 @@ class TermineApi:
     @fehler_abfangen
     def termin_entfernen(self, termin_id: int, nr: int, version: int, grund: str = "") -> dict:
         """Nimmt Anmeldung `nr` von der Liste; `grund` ist freiwillig (hoechstens 200 Zeichen)."""
-        if not _nummer(termin_id) or not _nummer(nr) or not _nummer(version, 0):
+        if (
+            not eingabe.ganz(termin_id, 1, 2**53)
+            or not eingabe.ganz(nr, 1, 2**53)
+            or not eingabe.ganz(version, 0, 2**53)
+        ):
             return {"fehler": "ungueltig"}
         if not isinstance(grund, str) or len(grund.strip()) > termine.regeln()["hinweis_max"]:
             return {"fehler": "ungueltig"}
@@ -301,7 +304,7 @@ class TermineApi:
     @fehler_abfangen
     def termin_neu_posten(self, termin_id: int) -> dict:
         """Postet den Termin im Discord neu (Ersteller oder Verwalter)."""
-        if not _nummer(termin_id):
+        if not eingabe.ganz(termin_id, 1, 2**53):
             return {"fehler": "ungueltig"}
         aufruf = self._termin_aufruf(
             lambda s: s.termin_neu_posten(termin_id), termine.TerminAntwort
@@ -311,7 +314,7 @@ class TermineApi:
     @fehler_abfangen
     def termin_loeschen(self, termin_id: int) -> dict:
         """Loescht den Termin ganz (nur Verwalter; der Server prueft es)."""
-        if not _nummer(termin_id):
+        if not eingabe.ganz(termin_id, 1, 2**53):
             return {"fehler": "ungueltig"}
         aufruf = self._termin_aufruf(lambda s: s.termin_loeschen(termin_id), termine.Ok)
         return self._geschrieben(aufruf)
@@ -331,12 +334,12 @@ class TermineApi:
         if fenster is None:
             return {"fehler": "keine_kaempfe"}
         kaempfe = self._db.kaempfe_zeitraum(
-            abend.utc_text(fenster.von), abend.utc_text(fenster.bis)
+            serverzeit.text(fenster.von), serverzeit.text(fenster.bis)
         )
         versuche = abend.versuche_von(kaempfe, fenster.id, cfg, gestartet)
         frueher = [
             k
-            for k in self._db.kaempfe_zeitraum(ALLE[0], abend.utc_text(fenster.von))
+            for k in self._db.kaempfe_zeitraum(ALLE[0], serverzeit.text(fenster.von))
             if k.get("erfolg")
         ]
         entwurf = rueckblick.zusammenfassung(versuche, self._bericht_oder_nichts, frueher)
@@ -356,7 +359,7 @@ class TermineApi:
     def termin_rueckblick(self, termin_id: int, neu: bool = False) -> dict:
         """Vorschau des Rueckblicks: {stand, text, alt, bild_png, entwurf}. Gemerkt je Termin;
         `neu` rechnet aus den Logs neu (etwa nachdem weitere Logs angekommen sind)."""
-        if not _nummer(termin_id) or not isinstance(neu, bool):
+        if not eingabe.ganz(termin_id, 1, 2**53) or not isinstance(neu, bool):
             return {"fehler": "ungueltig"}
         gemerkt = self._betrieb.termine.rueckblick(termin_id)
         if gemerkt is not None and not neu:
@@ -381,7 +384,7 @@ class TermineApi:
     @fehler_abfangen
     def termin_rueckblick_posten(self, termin_id: int) -> dict:
         """Der Bot postet den gespeicherten Entwurf im Discord (Antwort auf den Termin-Post)."""
-        if not _nummer(termin_id):
+        if not eingabe.ganz(termin_id, 1, 2**53):
             return {"fehler": "ungueltig"}
         aufruf = self._termin_aufruf(
             lambda s: s.termin_rueckblick_posten(termin_id), termine.TerminAntwort
@@ -393,7 +396,7 @@ class TermineApi:
     @fehler_abfangen
     def termin_rueckblick_verwerfen(self, termin_id: int) -> dict:
         """ "Nicht posten": der Entwurf bleibt ungepostet, die Karte verschwindet."""
-        if not _nummer(termin_id):
+        if not eingabe.ganz(termin_id, 1, 2**53):
             return {"fehler": "ungueltig"}
         aufruf = self._termin_aufruf(
             lambda s: s.termin_rueckblick_verwerfen(termin_id), termine.TerminAntwort

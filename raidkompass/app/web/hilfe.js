@@ -275,18 +275,24 @@ const Hilfe = (() => {
     return zeilen;
   }
 
+  /** Setzt Leiste oder Meldungen an ihren Platz vor der App: Leiste, dann Meldungen, dann die App. */
+  function einordnen(bereich) {
+    const huelle = document.querySelector(".huelle");
+    const stapel = document.getElementById("hilfe-meldungen");
+    // Liegen die Meldungen gerade in einem Fenster, kommen sie spaeter direkt vor die App, also hinter die Leiste.
+    if (bereich.id === "hilfe-leiste" && stapel && !stapel.closest("dialog")) stapel.before(bereich);
+    else huelle.before(bereich);
+  }
+
   /** Bereich oben (Leiste und Meldungen) vor der App anlegen; die App rueckt darunter. */
   function obenBereich(id, klasse) {
     let bereich = document.getElementById(id);
     if (!bereich) {
       bereich = el("div", klasse);
       bereich.id = id;
-      // Reihenfolge oben: Leiste, dann Meldungen, dann die App.
-      const leiste = document.getElementById("hilfe-leiste");
-      const stapel = document.getElementById("hilfe-meldungen");
-      if (id === "hilfe-leiste") (stapel || document.querySelector(".huelle")).before(bereich);
-      else if (leiste) leiste.after(bereich);
-      else document.querySelector(".huelle").before(bereich);
+      einordnen(bereich);
+      // Meldungen bleiben ueber jedem Fenster sichtbar (beschaedigte Daten auch ueber der Anmeldung).
+      if (id === "hilfe-meldungen") Fenster.obenHalten(bereich, einordnen);
     }
     return bereich;
   }
@@ -322,15 +328,15 @@ const Hilfe = (() => {
     const angebot = e && e.status === "angefragt" && (e.gestartet_von === "admin" || e.admin_id) ? e : null;
     const offen = document.getElementById("hilfe-dialog");
     if (!angebot) {
-      if (offen) offen.remove();
+      Fenster.entfernen(offen);
       dialogFuer = null;
       return;
     }
     if (dialogFuer === angebot.id && offen) return;
-    if (offen) offen.remove();
+    Fenster.entfernen(offen);
     dialogFuer = angebot.id;
     meldungenEntfernen("sitzung"); // "Hilfesitzung beendet" gehoert zur alten Sitzung, nicht zum neuen Angebot
-    // Die Meldungen liegen unter dem Dialog; ein Fehler beim Annehmen steht deshalb im Dialog selbst.
+    // Ein Fehler beim Annehmen steht im Dialog selbst, nahe am Knopf.
     const fehler = el("p", "hilfe-dialog-fehler", "");
     fehler.setAttribute("role", "alert");
     const ja = knopf(App.t("hilfe.annehmen"), () => aktion("hilfe_zusagen", angebot.id, ja, fehler), true);
@@ -341,16 +347,14 @@ const Hilfe = (() => {
     const karte = mit("div", "hilfe-dialog-karte", titel,
       el("p", "", App.t("hilfe.zustimmung", { name })),
       fehler, mit("div", "knoepfe", ja, nein));
-    const dialog = mit("div", "hilfe-dialog", karte);
+    // Esc lehnt ab.
+    const dialog = Fenster.anlegen("hilfe-dialog flaeche", { rang: 1, titel: titel.id, beiEsc: () => nein.click() });
     dialog.id = "hilfe-dialog";
-    dialog.setAttribute("role", "dialog");
-    dialog.setAttribute("aria-modal", "true");
-    dialog.setAttribute("aria-labelledby", titel.id);
-    document.body.append(dialog);
-    // Fokus auf die Karte, nicht auf "Ja, gern": ein Enter, das der App galt, nimmt nichts an. Esc lehnt ab.
+    Fenster.inhalt(dialog, karte);
+    Fenster.oeffnen(dialog);
+    // Fokus auf die Karte, nicht auf "Ja, gern": ein Enter, das der App galt, nimmt nichts an.
     karte.tabIndex = -1;
     karte.focus({ preventScroll: true });
-    dialog.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); nein.click(); } });
   }
 
   /* ---------- Meldungen ---------- */

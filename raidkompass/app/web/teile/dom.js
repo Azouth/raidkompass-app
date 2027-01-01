@@ -17,12 +17,51 @@ const Dom = (() => {
     return e;
   }
 
-  /** Knopf mit Aktion; `akzent` fuer die Hauptaktion. */
-  function knopf(text, aktion, akzent = false) {
-    const k = el("button", akzent ? "knopf akzent" : "knopf", text);
+  /**
+   * Knopf mit Aktion. `inhalt` ist ein Text, ein Element oder eine Liste davon. `art` ist true fuer die Hauptaktion
+   * (akzent) oder { klasse (ganze Klasse, sonst "knopf"), titel (Tooltip und Vorlesename), daten (data-Felder) }.
+   */
+  function knopf(inhalt, aktion, art = false) {
+    const { klasse = art === true ? "knopf akzent" : "knopf", titel = "", daten = {} } = art && art !== true ? art : {};
+    const k = mit("button", klasse, ...[inhalt].flat());
     k.type = "button";
-    k.addEventListener("click", aktion);
+    if (titel) {
+      k.title = titel;
+      k.setAttribute("aria-label", titel);
+    }
+    Object.assign(k.dataset, daten);
+    if (aktion) k.addEventListener("click", aktion);
     return k;
+  }
+
+  /** Leeres Meldungsfeld (Fehler oder Rueckmeldung unter einer Aktion), versteckt bis `melden`. */
+  function meldung(klasse = "", tag = "p") {
+    const m = el(tag, klasse ? `zugang-meldung ${klasse}` : "zugang-meldung");
+    m.setAttribute("role", "alert");
+    m.hidden = true;
+    return m;
+  }
+
+  /** Zeigt `text` im Meldungsfeld; ohne Text wird es wieder versteckt. */
+  function melden(feld, text) {
+    feld.textContent = text || "";
+    feld.hidden = !text;
+  }
+
+  /**
+   * Rueckfrage in `platz` (ersetzt dessen Inhalt): `teile` (Satz, Felder), dann "Ja" und "Nein". `ja` und `nein` sind
+   * [Text, Aktion]; die Ja-Aktion bekommt ihren Knopf. Der Fokus liegt auf `fokus` (z. B. einem Grundfeld) oder auf
+   * "Nein", damit zweimal Enter nie entscheidet. `gefahr` faerbt "Ja" rot; `zeile` setzt beide Knoepfe in eine
+   * eigene Zeile. Liefert den Ja-Knopf.
+   */
+  function rueckfrage(platz, teile, ja, nein, { gefahr = true, fokus = null, zeile = false } = {}) {
+    const jaKnopf = knopf(ja[0], () => ja[1](jaKnopf));
+    if (gefahr) jaKnopf.classList.add("gefahr");
+    const neinKnopf = knopf(nein[0], nein[1]);
+    const knoepfe = zeile ? [mit("div", "knoepfe", jaKnopf, neinKnopf)] : [jaKnopf, neinKnopf];
+    platz.replaceChildren(...[teile].flat().filter(Boolean), ...knoepfe);
+    (fokus || neinKnopf).focus();
+    return jaKnopf;
   }
 
   /**
@@ -171,5 +210,5 @@ const Dom = (() => {
     return new Map(namen.map((name) => [App.t(`begriffe.${name}.name`), name]));
   }
 
-  return { el, mit, knopf, logo, pill, karte, feld, link, begriff, begriffMitText, begriffe, begriffNamen, kopieren };
+  return { el, mit, knopf, meldung, melden, rueckfrage, logo, pill, karte, feld, link, begriff, begriffMitText, begriffe, begriffNamen, kopieren };
 })();

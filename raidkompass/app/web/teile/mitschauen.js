@@ -3,26 +3,12 @@
    im Raid-Abend) und `eigeneMeldungen()`. Alles Fremde nur per textContent. */
 
 const Mitschauen = (() => {
-  const { el, mit, pill } = Dom;
+  const { el, mit, pill, knopf } = Dom;
+  const { uhrzeit } = Darstellung;
   const t = (schluessel, werte) => App.t(`mitschauen.${schluessel}`, werte);
-  const istObjekt = (x) => x !== null && typeof x === "object" && !Array.isArray(x);
-  const zahl = (x) => (Number.isInteger(x) && x >= 0 ? x : 0);
-  const text = (x) => (typeof x === "string" ? x : "");
+  const { istObjekt, text, anzahl: zahl } = Grafik;
   const anzeige = { mitschau_ms: 500, hinweis_ms: 4000 };
   const leisten = new Set();
-
-  function knopf(klasse, inhalt, aktion) {
-    const k = mit("button", klasse, ...(Array.isArray(inhalt) ? inhalt : [inhalt]));
-    k.type = "button";
-    if (aktion) k.addEventListener("click", aktion);
-    return k;
-  }
-
-  /** Uhrzeit "19:02" aus einem UTC-Text des Servers; ohne gueltigen Text "–". */
-  function uhrzeit(utc) {
-    const d = new Date(typeof utc === "string" && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(utc) ? utc : "");
-    return Number.isNaN(d.getTime()) ? "–" : App.datum(d, { hour: "2-digit", minute: "2-digit" });
-  }
 
   /** Datum "24.12." aus einem UTC-Text. */
   function tag(utc) {
@@ -50,7 +36,7 @@ const Mitschauen = (() => {
   /** Schalter "Gruppe schaut mit"; `aus`: abgeschaltet (kein eigener Abend). */
   function schalter(an, aus, beiKlick) {
     const wort = el("span", "ms-wort", an ? t("an") : t("aus"));
-    const k = knopf("ms-schalter", [el("span", "ms-spur"), el("span", "", t("schalter")), wort], beiKlick);
+    const k = knopf([el("span", "ms-spur"), el("span", "", t("schalter")), wort], beiKlick, { klasse: "ms-schalter" });
     k.setAttribute("role", "switch");
     k.setAttribute("aria-checked", String(Boolean(an)));
     k.dataset.fokus = "ms-schalter";
@@ -109,7 +95,7 @@ const Mitschauen = (() => {
     const links = mit("div", "ms-leiste-links", zeile, el("p", "ms-klein", lead ? t("sieht") : t("ohne_abend")));
     const rechts = mit("div", "ms-leiste-rechts");
     const n = zahl(offen.zahl);
-    const senden = knopf("knopf akzent", n ? t("senden_n", { n: App.zahl(n) }) : t("senden"), () => sendenKlick(karte, lage, offen, senden));
+    const senden = knopf(n ? t("senden_n", { n: App.zahl(n) }) : t("senden"), () => sendenKlick(karte, lage, offen, senden), true);
     senden.dataset.fokus = "ms-senden";
     if (!offen.abend) {
       senden.disabled = true;
@@ -177,10 +163,10 @@ const Mitschauen = (() => {
 
   /* ---------------------------------------------------------------- Warnung vor dem Senden */
 
-  /** Natives <dialog>; `fertig(wert)` schliesst und entfernt es. */
+  /** Fenster (teile/fenster.js) je Anlass; Esc schliesst es wie "Abbrechen", danach wird es entfernt. */
   function dialogAnlegen(name) {
-    document.querySelector(`dialog.ms-dialog[data-ms="${name}"]`)?.remove();
-    const d = el("dialog", "ms-dialog");
+    Fenster.entfernen(document.querySelector(`dialog.ms-dialog[data-ms="${name}"]`));
+    const d = Fenster.anlegen("ms-dialog", { rang: 1, beiEsc: () => d.close() });
     d.dataset.ms = name;
     return d;
   }
@@ -203,7 +189,7 @@ const Mitschauen = (() => {
       haken.id = "ms-verstanden";
       const label = mit("label", "ms-haken", haken, el("span", "", t("senden_haken")));
       label.htmlFor = haken.id;
-      const ja = knopf("knopf akzent", t("senden"), () => ende(true));
+      const ja = knopf(t("senden"), () => ende(true), true);
       ja.disabled = true;
       haken.addEventListener("change", () => { ja.disabled = !haken.checked; });
       const bosse = (Array.isArray(offen.bosse) ? offen.bosse : []).filter(istObjekt);
@@ -215,9 +201,8 @@ const Mitschauen = (() => {
         : [];
       d.append(titel, el("p", "", t("senden_satz")), el("p", "", t("senden_kopie")), el("p", "", t("senden_regel")), ...raus,
         label, el("p", "ms-klein", t("senden_einmal")),
-        mit("div", "ms-knoepfe", knopf("knopf", t("senden_abbrechen"), () => ende(false)), ja));
-      document.body.append(d);
-      d.showModal();
+        mit("div", "ms-knoepfe", knopf(t("senden_abbrechen"), () => ende(false)), ja));
+      Fenster.oeffnen(d);
       haken.focus();
     });
   }
@@ -248,14 +233,14 @@ const Mitschauen = (() => {
     const rueck = el("p", "ms-klein");
     rueck.setAttribute("role", "status");
     const name = text(lead) || "?";
-    const abbrechen = knopf("knopf", t("senden_abbrechen"), () => d.close());
-    const los = knopf("knopf akzent", t("melden_knopf"), async () => {
+    const abbrechen = knopf(t("senden_abbrechen"), () => d.close());
+    const los = knopf(t("melden_knopf"), async () => {
       los.disabled = true;
       const grund = d.querySelector('input[name="ms-grund"]:checked')?.value || "anderes";
       const antwort = await senden(grund, frei.value);
       if (antwort && antwort.ok) {
-        const zu = knopf("knopf akzent", t("schliessen"), () => d.close());
-        d.replaceChildren(el("h2", "", t("melden_titel", { was })), el("p", "", t("melden_ok")), mit("div", "ms-knoepfe", zu));
+        const zu = knopf(t("schliessen"), () => d.close(), true);
+        Fenster.inhalt(d, el("h2", "", t("melden_titel", { was })), el("p", "", t("melden_ok")), mit("div", "ms-knoepfe", zu));
         zu.focus();
         return;
       }
@@ -271,12 +256,11 @@ const Mitschauen = (() => {
       const eigener = antwort && App.t(`mitschauen.melden_fehler.${antwort.fehler}`, { was });
       rueck.className = "ms-klein ms-fehler";
       rueck.textContent = eigener && !eigener.startsWith("mitschauen.") ? eigener : Darstellung.fehlerText(antwort && antwort.fehler);
-    });
+    }, true);
     d.append(titel, mit("p", "ms-zitat", el("span", "", App.t("meldungen.zitat", { text: text(zitat) }))), gruppe, frei,
       el("p", "ms-klein", nurBetreiber ? t("melden_wer_betreiber", { lead: name }) : t("melden_wer", { lead: name })),
       rueck, mit("div", "ms-knoepfe", abbrechen, los));
-    document.body.append(d);
-    d.showModal();
+    Fenster.oeffnen(d);
     d.querySelector('input[name="ms-grund"]').focus();
   }
 
@@ -440,12 +424,12 @@ const Mitschauen = (() => {
   }
 
   function klappKnopf(zu) {
-    const k = knopf("knopf ms-klapp", [el("span", "", zu ? t("aufklappen") : t("zuklappen")), el("span", "ms-winkel", zu ? "▾" : "▴")], async () => {
+    const k = knopf([el("span", "", zu ? t("aufklappen") : t("zuklappen")), el("span", "ms-winkel", zu ? "▾" : "▴")], async () => {
       karte.zu = !karte.zu;
       karteZeichnen();
       karte.kopf.querySelector(".ms-klapp")?.focus();
       if (karte.abend) await App.api("mitschau_zuklappen", karte.abend, karte.zu);
-    });
+    }, { klasse: "knopf ms-klapp" });
     k.setAttribute("aria-expanded", String(!zu));
     k.dataset.fokus = "ms-klapp";
     return k;
@@ -519,7 +503,7 @@ const Mitschauen = (() => {
     const k = mit("div", `karte anim ms-kopf${zustand === "zeigt" || zustand === "selbst" ? "" : " ms-still"}`, links, rechts);
     if (zustand === "selbst") {
       k.append(mit("p", "ms-hinweis ms-neutral", el("span", "", t("selbst_hinweis")),
-        knopf("knopf", t("springen", { lead }), async () => {
+        knopf(t("springen", { lead }), async () => {
           await zuLead(g);
           karteZeichnen();
         })));

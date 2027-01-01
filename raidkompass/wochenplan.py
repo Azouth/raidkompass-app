@@ -9,17 +9,7 @@ from __future__ import annotations
 import re
 from datetime import UTC, datetime, timedelta
 
-from raidkompass.konfig import geteilt
-
-
-def _regeln() -> dict:
-    """`wochenplan.json`, geteilt (`konfig.geteilt`), darum nie veraendern."""
-    return geteilt("wochenplan.json")
-
-
-def _bosse() -> dict:
-    """Bosse aus `bosse.json`, geteilt."""
-    return geteilt("bosse.json")["bosse"]
+from raidkompass.konfig import konfig_datei
 
 
 def _zeitpunkt(jetzt: datetime, uhrzeit: str) -> datetime:
@@ -32,7 +22,7 @@ def reset(jetzt: datetime, regeln: dict | None = None) -> dict:
     """Letzter und naechster Tages- und Wochenreset als Sekunden seit 1970. `jetzt` braucht eine
     Zeitzone; genau im Reset-Moment gilt der Reset als gerade gewesen.
     """
-    r = (regeln or _regeln())["reset"]
+    r = (regeln or konfig_datei("wochenplan.json"))["reset"]
     jetzt = jetzt.astimezone(UTC)
     tag = _zeitpunkt(jetzt, r["tag_utc"])
     if tag > jetzt:
@@ -67,8 +57,8 @@ def raids(
     """
     if erledigt is None:
         return None
-    r = (regeln or _regeln())["raids"]
-    bosse = bosse or _bosse()
+    r = (regeln or konfig_datei("wochenplan.json"))["raids"]
+    bosse = bosse or konfig_datei("bosse.json")["bosse"]
     ohne_aufbau = aufbau is None
     if ohne_aufbau:
         aufbau = _aufbau_aus_konfig(r["begegnungen"], bosse)
@@ -136,7 +126,7 @@ def _fortschritt(daten: dict | None) -> dict | None:
 
 def vault(tag: dict | None, woche: dict | None, regeln: dict | None = None) -> dict:
     """Wizard's Vault: Aufgaben des Tages und der Woche und die festen Grenzen aus der Konfig."""
-    v = (regeln or _regeln())["vault"]
+    v = (regeln or konfig_datei("wochenplan.json"))["vault"]
     return {
         "tag": _fortschritt(tag),
         "woche": _fortschritt(woche),
@@ -169,7 +159,7 @@ def angebote(
     """
     if oeffentlich is None:
         return None
-    gewuenscht = (regeln or _regeln())["vault"]["angebote"]
+    gewuenscht = (regeln or konfig_datei("wochenplan.json"))["vault"]["angebote"]
     preise = {a["id"]: a for a in oeffentlich}
     eigene = {a["id"]: a for a in konto or []}
     namen = {i["id"]: i["name"] for i in items or []}
@@ -206,7 +196,7 @@ def fraktale(
     """
     if heute is None:
         return None
-    f = (regeln or _regeln())["fraktale"]
+    f = (regeln or konfig_datei("wochenplan.json"))["fraktale"]
     empfohlen_muster, rang_muster = re.compile(f["empfohlen_muster"]), re.compile(f["rang_muster"])
     empfohlen, raenge, unbekannt = [], {}, []
     for erfolg in heute:
@@ -243,9 +233,9 @@ def kontostand(brieftasche: list[dict] | None, regeln: dict | None = None) -> di
     """Kontostaende der Waehrungen aus der Konfig; fehlt eine in der Brieftasche, hast du 0."""
     if brieftasche is None:
         return None
-    r = regeln or _regeln()
+    r = regeln or konfig_datei("wochenplan.json")
     werte = {g["id"]: g["value"] for g in brieftasche}
-    ids = geteilt("waehrungen.json")["ids"]
+    ids = konfig_datei("waehrungen.json")["ids"]
     stand = {name: werte.get(ids[name], 0) for name in r["kontostand"]}
     return {**stand, "magnetit_wochenlimit": r["magnetit_wochenlimit"]}
 
@@ -257,7 +247,7 @@ def magnetit_woche(erledigt: list[str] | None, regeln: dict | None = None) -> di
     """
     if erledigt is None:
         return None
-    werte = (regeln or _regeln())["magnetit_je_begegnung"]
+    werte = (regeln or konfig_datei("wochenplan.json"))["magnetit_je_begegnung"]
     fertig = set(erledigt)
     return {
         "grundwert": sum(werte[slug] for slug in fertig if slug in werte),

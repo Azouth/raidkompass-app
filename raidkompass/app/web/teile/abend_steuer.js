@@ -3,6 +3,8 @@
    Zeichnet zuerst den letzten Stand, damit Auffrischen nicht flackert. */
 
 const AbendSteuer = (() => {
+  const { el, knopf } = Dom;
+  const { uhrzeit } = Darstellung;
   const t = (schluessel, werte) => App.t(`abend_steuer.${schluessel}`, werte);
 
   // Letzter Stand ueber Auffrischen hinweg. `kuerzel_leer`: der Abend lief ohne bekanntes Konto an. `frage`: Nummer
@@ -12,33 +14,12 @@ const AbendSteuer = (() => {
     frage: null, platz: null,
   };
 
-  const zahl = (x) => (Number.isInteger(x) && x >= 0 ? x : 0);
-
-  /** Uhrzeit "19:02" in Ortszeit aus einem UTC-Text; ohne gueltigen Text "–". */
-  function uhrzeit(utc) {
-    // Das Format ist fest; Date() las sonst auch Text wie "0" als Datum.
-    const d = new Date(typeof utc === "string" && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(utc) ? utc : "");
-    return Number.isNaN(d.getTime()) ? "–" : App.datum(d, { hour: "2-digit", minute: "2-digit" });
-  }
+  const { anzahl: zahl } = Grafik;
 
   /** Text zu einem Fehlercode: eigener Text, sonst der allgemeine (`fehler.<code>`). */
   function fehlerText(code) {
     const eigener = t(`fehler.${code}`);
     return eigener === `abend_steuer.fehler.${code}` ? Darstellung.fehlerText(code) : eigener;
-  }
-
-  function el(tag, klasse, text) {
-    const e = document.createElement(tag);
-    if (klasse) e.className = klasse;
-    if (text !== undefined) e.textContent = text;
-    return e;
-  }
-
-  function knopf(text, klasse, beiKlick) {
-    const k = el("button", `knopf${klasse ? ` ${klasse}` : ""}`, text);
-    k.type = "button";
-    k.addEventListener("click", beiKlick);
-    return k;
   }
 
   /** Meldungszeile, vom Screenreader gelesen. */
@@ -65,7 +46,7 @@ const AbendSteuer = (() => {
     // Erklaerung gleich wieder.
     const zeile = el("div", "ab-haken-zeile");
     zeile.append(label, App.erklaeren(el("span", "frage", "?"), t("kuerzel"), t("kuerzel_was")));
-    const starten = knopf(t("start"), "akzent", async () => {
+    const starten = knopf(t("start"), async () => {
       starten.disabled = true;
       const antwort = await App.api("abend_starten", haken.checked);
       if (antwort.abend) {
@@ -77,7 +58,7 @@ const AbendSteuer = (() => {
       }
       starten.disabled = false;
       rueck.textContent = fehlerText(antwort.fehler);
-    });
+    }, true);
     const reihe = el("div", "knoepfe");
     reihe.append(starten);
     karte.append(el("p", "", merk.beendet ? t("beendet") : t("leer")), el("p", "klein", t("sicht")), zeile, ortKasten(), reihe, rueck);
@@ -106,9 +87,10 @@ const AbendSteuer = (() => {
     if (zahl(abend.plan_version) > 0) zeile.append(el("span", "pill grau", t("plan", { n: App.zahl(zahl(abend.plan_version)) })));
     if (abend.kuerzel_an === true) zeile.append(el("span", "pill grau", t("kuerzel_an")));
     const aktionen = el("div", "knoepfe");
-    // Die Rueckfrage; gibt "Ja" zurueck, damit nur der Klick auf "Beenden" den Fokus setzt, nicht das Neuzeichnen.
+    // Die Rueckfrage; gibt "Nein" zurueck, damit nur der Klick auf "Beenden" den Fokus setzt, nicht das Neuzeichnen.
+    // Fokus auf "Nein": zweimal Enter soll den Abend nicht beenden.
     const fragen = () => {
-      const ja = knopf(t("beenden_ja"), "akzent", async () => {
+      const ja = knopf(t("beenden_ja"), async () => {
         ja.disabled = true;
         const antwort = await App.api("abend_beenden");
         if (antwort.ok) {
@@ -118,15 +100,15 @@ const AbendSteuer = (() => {
         }
         ja.disabled = false;
         rueck.textContent = fehlerText(antwort.fehler);
-      });
-      const nein = knopf(t("beenden_nein"), "", () => {
+      }, true);
+      const nein = knopf(t("beenden_nein"), () => {
         merk.frage = null;
         zeichnen();
       });
       aktionen.replaceChildren(el("p", "", t("beenden_frage")), ja, nein);
-      return ja;
+      return nein;
     };
-    aktionen.append(knopf(t("beenden"), "", () => {
+    aktionen.append(knopf(t("beenden"), () => {
       merk.frage = abend.id;
       fragen().focus();
     }));

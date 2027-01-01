@@ -11,7 +11,7 @@ from datetime import UTC, datetime, timedelta
 
 from kern.ui.api_basis import fehler_abfangen
 
-from raidkompass import einstellungen, termine
+from raidkompass import eingabe, serverzeit, termine
 from raidkompass.app.betrieb import Betrieb
 from raidkompass.app.leitstand import bewerten, zeit
 from raidkompass.app.server_verbindung import ServerNichtErreichbar
@@ -30,18 +30,6 @@ def gilde_grenzen() -> dict:
     """Laengen fuer Grund und Nachricht in der Gilden-Verwaltung (app.json `gilde`)."""
     cfg = konfig_datei("app.json")["gilde"]
     return {"grund_max": cfg["grund_max"], "nachricht_max": cfg["nachricht_max"]}
-
-
-def ganzzahl(wert: object) -> int | None:
-    """Positive ganze Zahl (keine Wahrheitswerte), sonst None."""
-    if isinstance(wert, int) and not isinstance(wert, bool) and 0 < wert < 2**53:
-        return wert
-    return None
-
-
-def _utc(zeitpunkt: datetime) -> str:
-    """Zeit im Format der Datenbank und des Servers (`YYYY-MM-DDTHH:MM:SSZ`)."""
-    return zeitpunkt.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def aenderung_pruefen(aenderung: object) -> dict | None:
@@ -63,7 +51,7 @@ def aenderung_pruefen(aenderung: object) -> dict | None:
     if bis is not None:
         if zeit(bis) is None:
             return None
-        sauber["gesperrt_bis"] = _utc(zeit(bis))
+        sauber["gesperrt_bis"] = serverzeit.text(zeit(bis))
     grund = aenderung.get("grund")
     if grund is not None:
         if not isinstance(grund, str):
@@ -85,16 +73,6 @@ class AdminApi:
         if self._betrieb.server is None or mitglied.get("rolle") != "admin":
             return None
         return self._betrieb.server
-
-    def _raidbeginn(self, jetzt: datetime) -> tuple[datetime | None, str]:
-        """Raidbeginn heute: von Hand gesetzt, sonst der erste eigene Raid-Kampf heute."""
-        hand = zeit(einstellungen.laden(self._konfig.daten_ordner).get("raidbeginn"))
-        heute = jetzt.astimezone().replace(hour=0, minute=0, second=0, microsecond=0)
-        if hand is not None and hand >= heute:
-            return hand, "hand"
-        kategorien = konfig_datei("app.json")["leitstand"]["raid_kategorien"]
-        erster = zeit(self._db.erster_kampf_seit(_utc(heute), kategorien))
-        return erster, "automatisch" if erster else "keiner"
 
     @fehler_abfangen
     def admin_abo(self, an: bool) -> dict:
@@ -127,15 +105,13 @@ class AdminApi:
             [g for g in gilden if isinstance(g, dict)] if isinstance(gilden, list) else []
         )
         tage = antwort.get("ohne_bot_tage")
-        karten.ohne_bot_tage = (
-            tage if isinstance(tage, int) and not isinstance(tage, bool) else None
-        )
+        karten.ohne_bot_tage = tage if eingabe.ganz(tage) else None
         return {"ok": True}
 
     @fehler_abfangen
     def admin_leitstand(self, stand: str | None = None) -> dict | None:
         """Karten mit Statuswort und Problemen; None, wenn sich seit `stand` nichts geaendert hat.
-        Der Stand enthaelt die Minute: Probleme wie "kein Log seit Raidbeginn" entstehen auch
+        Der Stand enthaelt die Minute: Probleme wie ein Fehler der letzten Stunden enden auch
         ohne neue Nachricht, nur durch die Zeit.
         """
         server = self._admin_server()
@@ -149,18 +125,14 @@ class AdminApi:
             if "fehler" in geladen and alt is None:
                 return geladen
         jetzt = datetime.now(UTC)
-        raidbeginn, quelle = self._raidbeginn(jetzt)
-        neuer_stand = f"{karten.version}|{jetzt:%H%M}|{raidbeginn}"
+        neuer_stand = f"{karten.version}|{jetzt:%H%M}"
         if stand == neuer_stand:
             return None
         return {
             "stand": neuer_stand,
-            "mitglieder": bewerten(karten.liste(), jetzt, raidbeginn, VERSION, grenzen),
-            "raidbeginn": _utc(raidbeginn) if raidbeginn else None,
-            "raidbeginn_quelle": quelle,
+            "mitglieder": bewerten(karten.liste(), jetzt, VERSION, grenzen),
             "live": bool(self._betrieb.live and self._betrieb.live.verbunden()),
             "abfrage_ms": grenzen["abfrage_ms"],
-            "raid_puffer_min": grenzen["raid_puffer_min"],
             "gilden": [
                 {"name": str(g.get("name", "")), "ohne_bot": g.get("ohne_bot") is True}
                 for g in karten.gilden
@@ -168,24 +140,6 @@ class AdminApi:
             ],
             "ohne_bot_tage": karten.ohne_bot_tage,
         }
-
-    @fehler_abfangen
-    def admin_raidbeginn(self, uhrzeit: str | None) -> dict:
-        """Raidbeginn heute von Hand ("20:15"); None oder "" heisst wieder automatisch."""
-        if uhrzeit in (None, ""):
-            einstellungen.setzen(self._konfig.daten_ordner, "raidbeginn", None)
-            return {"ok": True}
-        try:
-            stunde, minute = (int(teil) for teil in str(uhrzeit).split(":"))
-            beginn = (
-                datetime.now()
-                .astimezone()
-                .replace(hour=stunde, minute=minute, second=0, microsecond=0)
-            )
-        except ValueError:
-            return {"fehler": "ungueltig"}
-        einstellungen.setzen(self._konfig.daten_ordner, "raidbeginn", _utc(beginn))
-        return {"ok": True}
 
     def _admin_aufruf(self, aufruf) -> dict:
         """Fuehrt einen Serveraufruf aus, wenn der Zugang Admin ist."""
@@ -208,7 +162,7 @@ class AdminApi:
     @fehler_abfangen
     def admin_gilde_entscheiden(self, gilde_id: int, bestaetigen: bool) -> dict:
         """Zugestimmte Gilde bestaetigen (aktiv) oder ablehnen (geloescht, Bot geht)."""
-        nummer = ganzzahl(gilde_id)
+        nummer = eingabe.nummer(gilde_id)
         if nummer is None or not isinstance(bestaetigen, bool):
             return {"fehler": "ungueltig"}
         return self._admin_aufruf(lambda s: s.admin_gilde_entscheiden(nummer, bestaetigen))
@@ -223,7 +177,7 @@ class AdminApi:
     @fehler_abfangen
     def admin_antrag_loeschen(self, antrag_id: int) -> dict:
         """Offenen Antrag auf eine Gilde loeschen."""
-        nummer = ganzzahl(antrag_id)
+        nummer = eingabe.nummer(antrag_id)
         if nummer is None:
             return {"fehler": "ungueltig"}
         return self._admin_aufruf(lambda s: s.admin_antrag_loeschen(nummer))
@@ -233,7 +187,7 @@ class AdminApi:
         """Termine einer Gilde fuer den Betreiber: Kopf und Zahlen, keine Namen von Angemeldeten.
         Die Antwort wird gegen `termine.AdminTermine` geprueft.
         """
-        nummer = ganzzahl(gilde_id)
+        nummer = eingabe.nummer(gilde_id)
         if nummer is None:
             return {"fehler": "ungueltig"}
         roh = self._admin_aufruf(lambda s: s.admin_termine(nummer))
@@ -246,7 +200,7 @@ class AdminApi:
     def admin_termin(self, termin_id: int, aktion: str, grund: str) -> dict:
         """Betreiber sagt einen Termin ab oder loescht ihn, immer mit Grund (3 bis 200 Zeichen);
         der Ersteller sieht den Grund in seiner Zeitleiste."""
-        nummer = ganzzahl(termin_id)
+        nummer = eingabe.nummer(termin_id)
         if nummer is None or aktion not in ("absagen", "loeschen") or not isinstance(grund, str):
             return {"fehler": "ungueltig"}
         grund = grund.strip()
@@ -257,7 +211,7 @@ class AdminApi:
     @fehler_abfangen
     def admin_mitglied(self, mitglied_id: int) -> dict:
         """Detail eines Mitglieds, genau wie dessen "Mein Konto"."""
-        nummer = ganzzahl(mitglied_id)
+        nummer = eingabe.nummer(mitglied_id)
         if nummer is None:
             return {"fehler": "ungueltig"}
         return self._admin_aufruf(lambda s: s.admin_mitglied(nummer))
@@ -265,7 +219,7 @@ class AdminApi:
     @fehler_abfangen
     def admin_export(self, mitglied_id: int) -> dict:
         """Auskunft fuer ein Mitglied als Datei."""
-        nummer = ganzzahl(mitglied_id)
+        nummer = eingabe.nummer(mitglied_id)
         if nummer is None:
             return {"fehler": "ungueltig"}
         antwort = self._admin_aufruf(lambda s: s.admin_export(nummer))
@@ -276,17 +230,15 @@ class AdminApi:
     @fehler_abfangen
     def admin_ereignisse(self, mitglied_id: int | None = None, seite: int = 0) -> dict:
         """Zeitleiste eines Mitglieds (oder aller), neueste zuerst."""
-        nummer = None if mitglied_id is None else ganzzahl(mitglied_id)
-        if (mitglied_id is not None and nummer is None) or not (
-            isinstance(seite, int) and not isinstance(seite, bool) and 0 <= seite < 10_000
-        ):
+        nummer = None if mitglied_id is None else eingabe.nummer(mitglied_id)
+        if (mitglied_id is not None and nummer is None) or not eingabe.ganz(seite, 0, 9_999):
             return {"fehler": "ungueltig"}
         return self._admin_aufruf(lambda s: s.admin_ereignisse(nummer, seite))
 
     @fehler_abfangen
     def admin_mitglied_aendern(self, mitglied_id: int, aenderung: dict) -> dict:
         """Freigeben, Rolle, Sperre mit Grund und freiwilligem Ende, Entsperren."""
-        nummer = ganzzahl(mitglied_id)
+        nummer = eingabe.nummer(mitglied_id)
         sauber = aenderung_pruefen(aenderung)
         if nummer is None or sauber is None:
             return {"fehler": "ungueltig"}

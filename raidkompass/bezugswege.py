@@ -6,13 +6,14 @@ ganze Kupfer; `sofort` wird nie geraten.
 
 from __future__ import annotations
 
+import copy
 import functools
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from decimal import ROUND_HALF_UP, Decimal
 
 from raidkompass import sprache
-from raidkompass.konfig import geteilt, konfig_datei
+from raidkompass.konfig import konfig_datei
 
 KUPFER_JE_GOLD = 10_000
 
@@ -45,7 +46,7 @@ def daten() -> dict:
 
 @functools.cache
 def _daten(code: str) -> dict:
-    roh = sprache.ueberlagern("wege", "wege", konfig_datei("wege.json"), code)
+    roh = sprache.ueberlagern("wege", "wege", copy.deepcopy(konfig_datei("wege.json")), code)
     for w in roh["wege"]:
         k = w["kosten"]
         gold = k.pop("gold")
@@ -114,7 +115,7 @@ def _vault(w: dict, lage: Lage) -> dict | None:
 def _waehrungen(w: dict, lage: Lage, vault: dict | None) -> list[dict]:
     """Gebundene Waehrungen eines Wegs mit Namen, Menge und Bestand aus der Brieftasche."""
     k = w["kosten"]
-    ids = geteilt("waehrungen.json")["ids"]
+    ids = konfig_datei("waehrungen.json")["ids"]
     teile = [dict(k["waehrung"], waehrung=k["waehrung"]["id"])] if k["waehrung"] else []
     if k["relikte"]:
         teile.append({"waehrung": ids["relikte"], "menge": k["relikte"]})
@@ -193,7 +194,7 @@ def bewerten(w: dict, lage: Lage | None = None) -> dict:
     ]
     reicht = [x["reicht"] for x in waehrungen]
     if lage.brieftasche is not None and kupfer["von"]:
-        gold = geteilt("waehrungen.json")["ids"]["gold"]  # Wert in Kupfer
+        gold = konfig_datei("waehrungen.json")["ids"]["gold"]  # Wert in Kupfer
         reicht.append(lage.brieftasche.get(gold, 0) >= kupfer["von"])
     if False in reicht:
         machbar = False

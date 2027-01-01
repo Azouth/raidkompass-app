@@ -18,6 +18,7 @@ from raidkompass.gw2modelle import ABLAGE, MATERIAL, Inventar
 # Die Pruefung "ein Modell fuer alle Orte" (test_019_review) liest Stapel und Tasche hier.
 from raidkompass.gw2modelle import Stapel as Stapel
 from raidkompass.gw2modelle import Tasche as Tasche
+from raidkompass.konfig import konfig_datei
 
 BESTAND_ORTE = ("bank", "gemeinsam", "material", "inventar")
 
@@ -53,7 +54,7 @@ class FraktaleApi:
         unbekannt = self._charakter_unbekannt(name)
         if unbekannt is not None:
             return unbekannt
-        regeln = qualwiderstand.regeln_laden()
+        regeln = konfig_datei("qualwiderstand.json")
         geladen = gw2.ausruestung_laden(name)
         if geladen.daten is None:
             return seitendaten(geladen)

@@ -14,7 +14,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from kern.ui.api_basis import fehler_abfangen
 
-from raidkompass import guide_ansicht, guide_eigen, guides, symbole
+from raidkompass import eingabe, guide_ansicht, guide_eigen, guides, symbole
 from raidkompass.app.server_verbindung import ServerNichtErreichbar
 from raidkompass.dateien import atomar_schreiben
 from raidkompass.konfig import Konfig, adresse_sicher, konfig_datei
@@ -59,13 +59,6 @@ def _eigen_roh(daten_ordner: Path) -> dict:
     return daten if isinstance(daten, dict) else {}
 
 
-def _ganzzahl(wert: object) -> int | None:
-    """Positive ganze Zahl (keine Wahrheitswerte), sonst None."""
-    if isinstance(wert, int) and not isinstance(wert, bool) and 0 < wert < 2**53:
-        return wert
-    return None
-
-
 def eigen_lesen(daten_ordner: Path) -> dict:
     """Gruppentaktik je Boss aus dem Zwischenspeicher: {slug: {version, zeit, inhalt}}. Ungueltiges
     faellt weg, Beschaedigtes gilt als nicht vorhanden; der naechste Abgleich schreibt die Datei
@@ -77,7 +70,7 @@ def eigen_lesen(daten_ordner: Path) -> dict:
             continue
         zeit = eintrag.get("zeit")
         aus[slug] = {
-            "version": _ganzzahl(eintrag.get("version")),
+            "version": eingabe.nummer(eintrag.get("version")),
             "zeit": zeit if isinstance(zeit, str) and len(zeit) <= 30 else None,
             "inhalt": guide_eigen.pruefen(eintrag.get("inhalt"))[0],
         }
@@ -130,7 +123,7 @@ def video_adresse(video: dict) -> str | None:
     if teile.hostname not in guides.regeln()["video_hosts"] or "@" in teile.netloc:
         return None
     sekunde = video.get("zeitmarke_s")
-    if isinstance(sekunde, int) and not isinstance(sekunde, bool) and sekunde > 0:
+    if eingabe.ganz(sekunde, 1):
         abfrage = [(k, v) for k, v in parse_qsl(teile.query) if k != "t"] + [("t", str(sekunde))]
         teile = teile._replace(query=urlencode(abfrage))
     return urlunsplit(teile)
@@ -153,12 +146,12 @@ class GuideApi:
         """Uebungen und Bosse je Wing. `stand` ist `sicherheit` des Guides (entwurf, geprueft,
         gruppe) oder None ohne Guide-Datei; `schwierigkeit` 1 bis 5 ist geschaetzt oder None.
         """
-        vorhanden = set(guides.liste())
+        staende = guides.sicherheit()
         schwer = guides.schwierigkeit()
         wings: dict[int, list] = {}
         encounter: dict[str, list] = {}
         for b in _bosse():
-            stand = guides.laden(b["slug"])["sicherheit"] if b["slug"] in vorhanden else None
+            stand = staende.get(b["slug"])
             block, wo = (encounter, b["gruppe"]) if b["gruppe"] else (wings, b["wing"])
             block.setdefault(wo, []).append(
                 {
@@ -262,7 +255,7 @@ class GuideApi:
     @fehler_abfangen
     def guide_editor(self, slug: str, version: int | None = None) -> dict:
         """Versionen der Gruppentaktik eines Bosses samt der neuesten, oder eine bestimmte."""
-        nummer = None if version is None else _ganzzahl(version)
+        nummer = None if version is None else eingabe.nummer(version)
         if version is not None and nummer is None:
             return {"fehler": "ungueltig"}
         return self._editor_aufruf(slug, lambda s: s.admin_guide(slug, nummer))
@@ -278,7 +271,7 @@ class GuideApi:
     @fehler_abfangen
     def guide_editor_veroeffentlichen(self, slug: str, version: int) -> dict:
         """Macht eine Version fuer alle sichtbar (auch eine alte) und holt sie gleich selbst."""
-        nummer = _ganzzahl(version)
+        nummer = eingabe.nummer(version)
         if nummer is None:
             return {"fehler": "ungueltig"}
         antwort = self._editor_aufruf(slug, lambda s: s.admin_guide_veroeffentlichen(slug, nummer))

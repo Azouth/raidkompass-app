@@ -4,7 +4,7 @@
    nur per textContent. */
 
 const LeadPlan = (() => {
-  const { el, mit, pill } = Dom;
+  const { el, mit, pill, knopf } = Dom;
   const { istObjekt, eigen, liste } = ArenaGrund.pruefen;
   const t = (schluessel, werte) => App.t(`lead_plan.${schluessel}`, werte);
 
@@ -336,24 +336,17 @@ const LeadPlan = (() => {
 
   /* ---------------------------------------------------------------- Leisten ueber und unter der Karte */
 
-  function knopf(klasse, inhalt, aktion) {
-    const k = mit("button", klasse, ...inhalt);
-    k.type = "button";
-    k.addEventListener("click", aktion);
-    return k;
-  }
-
   /** Lead: "Marker setzen" mit den Zeichen; ein gewaehltes Zeichen setzt mit dem naechsten Klick einen Marker. */
   function stempelLeiste(ansicht, a) {
     const chips = liste(regel("zeichen")).map((art) => {
       const an = art === zeichen;
-      const k = knopf(`chip${an ? " an" : ""}`, [ArenaTeile.markerBild(art)], () => {
+      const k = knopf(ArenaTeile.markerBild(art), () => {
         zeichen = an ? null : art;
         gewaehlt = null;
         stift.werkzeug = null;
         ansicht.zeichneSkizze();
         ansicht.skizze.querySelector(`[data-zeichen="${art}"]`)?.focus({ preventScroll: true });
-      });
+      }, { klasse: `chip${an ? " an" : ""}` });
       k.setAttribute("aria-label", t(`zeichen.${art}`));
       k.setAttribute("aria-pressed", String(an));
       k.title = t(`zeichen.${art}`);
@@ -363,7 +356,7 @@ const LeadPlan = (() => {
     const szene = inSzenen(ansicht);
     const satz = szene ? stiftSatz(ansicht, a) : el("p", `ms-stempel-satz${zeichen ? " ms-scharf" : ""}`,
       zeichen ? t("stempel_an", { zeichen: t(`zeichen.${zeichen}`) }) : t("stempel_aus"));
-    const datei = mit("span", "lp-knoepfe", knopf("text-link", [t("exportieren")], exportieren), knopf("text-link", [t("importieren")], importieren));
+    const datei = mit("span", "lp-knoepfe", knopf(t("exportieren"), exportieren, { klasse: "text-link" }), knopf(t("importieren"), importieren, { klasse: "text-link" }));
     const leiste = mit("div", "ms-stempel", el("span", "label", t("stempel")), ...chips, datei,
       szene && Vereinbarung.s3() ? stiftLeiste(ansicht, a) : null, szene ? sofortHinweis(ansicht, a) : null, satz);
     leiste.setAttribute("role", "group");
@@ -374,10 +367,10 @@ const LeadPlan = (() => {
   /** Mitglied: "Plan von ..." und "Ohne Lead-Plan". */
   function abendKopf(ansicht, a) {
     const name = textVon(a.daten.lead_name) || t("vom_lead");
-    const schalter = knopf(`chip${ausblenden ? " an" : ""}`, [t("ausblenden")], () => {
+    const schalter = knopf(t("ausblenden"), () => {
       ausblenden = !ausblenden;
       ansicht.setzen({});
-    });
+    }, { klasse: `chip${ausblenden ? " an" : ""}` });
     schalter.setAttribute("aria-pressed", String(ausblenden));
     schalter.dataset.fokus = "lp-ausblenden";
     const kopie = a.daten.quelle === "uebernommen";
@@ -405,7 +398,7 @@ const LeadPlan = (() => {
     if (Number.isInteger(kopieVersion) && kopieVersion >= Number(a.daten.version)) return pill(t("uebernehmen.schon"), "grau");
     const text = Number.isInteger(kopieVersion) ? t("uebernehmen.knopf_neu")
       : a.daten.uebernehmen === "entwurf" ? t("uebernehmen.knopf_lead") : t("uebernehmen.knopf");
-    const k = knopf("knopf", [text], async () => {
+    const k = knopf(text, async () => {
       k.disabled = true;
       if (!(await sichern())) {
         k.disabled = false;
@@ -422,14 +415,14 @@ const LeadPlan = (() => {
 
   /** Kopf der uebernommenen Kopie: "Entfernen" (danach kein Rueckgaengig). */
   function entfernenKnopf(ansicht, a) {
-    const k = knopf("text-link", [t("uebernehmen.entfernen")], async () => {
+    const k = knopf(t("uebernehmen.entfernen"), async () => {
       const h = istObjekt(a.daten.herkunft) ? a.daten.herkunft : {};
       // Die Fassung, die die Seite zeigt: Steht inzwischen eine andere in der Datei, bleibt sie.
       const antwort = await App.api("uebernommen_entfernen", a.slug, h.abend, h.version);
       uebernahme = merken(a, istObjekt(antwort) && antwort.ok ? { entfernt: true } : antwort);
       await laden(ansicht);
       ansicht.setzen({});
-    });
+    }, { klasse: "text-link" });
     k.dataset.fokus = "lp-entfernen";
     return k;
   }
@@ -450,12 +443,12 @@ const LeadPlan = (() => {
     if (u.entfernt) zeile.textContent = t("uebernehmen.entfernt");
     else if (u.zurueck) zeile.textContent = t("uebernehmen.zurueck");
     else if (u.ok) {
-      const zurueck = knopf("text-link", [t("uebernehmen.rueckgaengig")], async () => {
+      const zurueck = knopf(t("uebernehmen.rueckgaengig"), async () => {
         const antwort = await App.api("plan_rueckgaengig");
         uebernahme = merken(a, istObjekt(antwort) && antwort.ok ? { zurueck: true } : antwort);
         await laden(ansicht);
         ansicht.setzen({});
-      });
+      }, { klasse: "text-link" });
       zeile.append(u.bosse === 1 ? t("uebernehmen.ok_eins") : t("uebernehmen.ok", { bosse: u.bosse }), " ", zurueck);
     } else if (typeof u.grund === "string") zeile.textContent = t(`uebernehmen.grund.${u.grund}`);
     else zeile.textContent = Darstellung.fehlerText(textVon(u.fehler) || "unbekannt");
@@ -576,7 +569,7 @@ const LeadPlan = (() => {
       const ids = zeichnungenDerSzene(ansicht, a).map((z) => z.id);
       const frage = stift.leeren;
       satz.append(tz(Darstellung.jeZahl("leeren_frage", ids.length), { n: App.zahl(ids.length) }), " ",
-        knopf("knopf akzent", [tz("leeren_ja")], () => {
+        knopf(tz("leeren_ja"), () => {
           stift.leeren = false;
           // Szene, Variante und gezeigte Menge muessen noch die der Frage sein, sonst loescht nichts.
           const jetzt = zeichnungenDerSzene(ansicht, a).map((z) => z.id);
@@ -585,13 +578,13 @@ const LeadPlan = (() => {
             return;
           }
           aendern(ansicht, a, () => Stift.entfernen(a.plan, stift.verlauf, szeneVon(ansicht), ids));
-        }),
-        knopf("knopf", [tz("abbrechen")], () => {
+        }, true),
+        knopf(tz("abbrechen"), () => {
           stift.leeren = false;
           stiftNeu(ansicht, a);
         }));
     } else if (gewaehlteZ) {
-      satz.append(tz("gewaehlt", { name: strichName(gewaehlteZ) }), " ", knopf("knopf", [tz("loeschen")], () => strichLoeschen(ansicht, a)));
+      satz.append(tz("gewaehlt", { name: strichName(gewaehlteZ) }), " ", knopf(tz("loeschen"), () => strichLoeschen(ansicht, a)));
     } else if (zeichen) {
       satz.textContent = t("stempel_an", { zeichen: t(`zeichen.${zeichen}`) });
     } else if (stift.werkzeug) {
@@ -621,7 +614,7 @@ const LeadPlan = (() => {
     const zeile = mit("p", "lp-sofort-hinweis", pill(App.t("lead_plan.stift.live_aus"), "gelb"), " ");
     zeile.setAttribute("role", "status");
     if (grund === "konflikt") {
-      const k = knopf("knopf", [tz("neu_laden")], async () => {
+      const k = knopf(tz("neu_laden"), async () => {
         k.disabled = true;
         const antwort = await App.api("plan_gruppe_laden", a.slug, a.modus, a.daten.abend_id);
         if (!istObjekt(antwort) || !antwort.ok) {
@@ -760,16 +753,16 @@ const LeadPlan = (() => {
       geaendert();
       ansicht.zeichneSkizze();
     });
-    const loeschen = knopf("knopf", [t("loeschen")], () => {
+    const loeschen = knopf(t("loeschen"), () => {
       a.plan.marker = a.plan.marker.filter((x) => x.id !== m.id);
       gewaehlt = null;
       geaendert();
       ansicht.zeichneSkizze();
     });
-    const fertig = knopf("knopf akzent", [t("fertig")], () => {
+    const fertig = knopf(t("fertig"), () => {
       gewaehlt = null;
       ansicht.zeichneSkizze();
-    });
+    }, true);
     const stand = el("span", "ms-stand");
     standMarke(stand, standVon(a, "marker", m.id));
     const pop = mit("div", "ms-popover", mit("div", "ms-notiz-kopf ohne-begriff", el("span", "", t("marker")), stand), feld,
@@ -829,12 +822,12 @@ const LeadPlan = (() => {
   }
 
   function plusKnopf(ansicht, a, anker) {
-    const k = knopf("ms-plus", [t("notiz_plus")], () => {
+    const k = knopf(t("notiz_plus"), () => {
       offen.add(ankerSchluessel(anker));
       const feld = notizFeld(ansicht, a, anker, null);
       k.replaceWith(feld);
       feld.querySelector("textarea").focus();
-    });
+    }, { klasse: "ms-plus" });
     k.setAttribute("aria-label", `${t("notiz_plus")}: ${notizTitel(ansicht, anker)}`);
     k.dataset.fokus = `lp-plus:${ankerSchluessel(anker)}`;
     return k;
@@ -850,11 +843,11 @@ const LeadPlan = (() => {
     feld.setAttribute("aria-label", titel);
     feld.dataset.fokus = `lp-notiz:${schluessel}`;
     const zaehler = el("span", "", t("zaehler", { n: feld.value.length, max }));
-    const x = knopf("ms-x", ["×"], () => {
+    const x = knopf("×", () => {
       notizSetzen(a, anker, "");
       offen.delete(schluessel);
       box.replaceWith(plusKnopf(ansicht, a, anker));
-    });
+    }, { klasse: "ms-x" });
     x.setAttribute("aria-label", t("loeschen_name"));
     x.title = t("loeschen_name");
     const box = mit("div", "ms-notiz", mit("div", "ms-notiz-kopf ohne-begriff", el("span", "", titel), el("span", "ms-stand"), mit("span", "ms-rechts", x)),
@@ -927,14 +920,14 @@ const LeadPlan = (() => {
    * (`melden.kennungen`): Aendert sich beides, waehrend er offen ist, meldet er nicht etwas anderes.
    */
   function meldenKnopf(a, lead, art, eintrag, beschriftung = t("melden")) {
-    const k = knopf("ms-melden", [beschriftung], () => {
+    const k = knopf(beschriftung, () => {
       const abend = a.daten.abend_id;
       const fassung = eigen(eigen(a.daten.melden, "kennungen"), `${art}:${eintrag.id}`);
       Mitschauen.melden({
         art, zitat: eintrag.text, lead, nurBetreiber: eigen(a.daten.melden, "nur_betreiber") === true,
         senden: (grund, frei) => App.api("notiz_melden", a.slug, a.modus, art, eintrag.id, grund, frei, abend ?? null, fassung ?? null),
       });
-    });
+    }, { klasse: "ms-melden" });
     k.dataset.fokus = `lp-melden:${art}:${eintrag.id}`;
     return k;
   }
@@ -963,7 +956,7 @@ const LeadPlan = (() => {
     const punkte = verwaist.map((n) => mit("li", "",
       el("b", "", t(`anker.${n.anker.art}`, { id: n.anker.id })),
       el("p", "gd-mehrzeilig", n.text),
-      eigenerPlan(a) ? knopf("knopf", [t("loeschen")], () => {
+      eigenerPlan(a) ? knopf(t("loeschen"), () => {
         a.plan.notizen = a.plan.notizen.filter((x) => x.id !== n.id);
         geaendert();
         ansicht.setzen({});

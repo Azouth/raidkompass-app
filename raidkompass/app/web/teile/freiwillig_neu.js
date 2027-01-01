@@ -13,7 +13,7 @@ const FreiwilligNeu = (() => {
 
   /** Der ganze Zustimmungstext als Liste, gleich hier und unter "Mein Konto". */
   function zustimmung() {
-    const punkte = ["kaempfe", "logs", "app", "zuletzt", "zuvor", "einrichtung", "groesse", "einfuehrung", "arcdps"];
+    const punkte = ["app", "zuletzt", "zuvor", "einfuehrung", "einrichtung", "arcdps", "groesse", "logs"];
     return [
       el("p", "", App.t("konto.freiwillig_zustimmung")),
       mit("ul", "", ...punkte.map((p) => el("li", "", App.t(`konto.freiwillig_liste.${p}`)))),
@@ -23,9 +23,7 @@ const FreiwilligNeu = (() => {
 
   /** Teile der Overlay-Karte; `fertig(zugang)` bekommt nach der Antwort den neuen Zugang. */
   function teile(fertig) {
-    const meldung = el("p", "zugang-meldung");
-    meldung.hidden = true;
-    meldung.setAttribute("role", "alert");
+    const meldung = Dom.meldung();
     const knoepfe = mit("div", "zugang-knoepfe kurz-wahl");
     const sperren = (zu) => { for (const k of knoepfe.querySelectorAll("button")) k.disabled = zu; };
     async function antworten(ja) {
@@ -33,8 +31,7 @@ const FreiwilligNeu = (() => {
       const antwort = await App.api("entscheidung_setzen", "freiwillig", ja);
       if (!antwort || antwort.fehler) {
         sperren(false);
-        meldung.textContent = Darstellung.fehlerText(antwort ? antwort.fehler : "unerwartet");
-        meldung.hidden = false;
+        Dom.melden(meldung, Darstellung.fehlerText(antwort ? antwort.fehler : "unerwartet"));
         return;
       }
       fertig(await App.api("zustand"));

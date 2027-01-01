@@ -18,7 +18,7 @@ from raidkompass.app.api_abend import AbendApi
 from raidkompass.app.api_abend_wahl import AbendWahlApi
 from raidkompass.app.api_addons import AddonsApi
 from raidkompass.app.api_admin import AdminApi
-from raidkompass.app.api_arcdps import ArcdpsAblauf, ArcdpsApi
+from raidkompass.app.api_arcdps import ArcdpsApi
 from raidkompass.app.api_ausruestung import AusruestungApi
 from raidkompass.app.api_bewertung import BewertungApi
 from raidkompass.app.api_builds import BuildsApi
@@ -36,6 +36,7 @@ from raidkompass.app.api_plan import PlanApi
 from raidkompass.app.api_system import SystemApi, aussehen
 from raidkompass.app.api_termine import TermineApi
 from raidkompass.app.api_woche import WocheApi
+from raidkompass.app.arcdps_ablauf import ArcdpsAblauf
 from raidkompass.app.betrieb import Betrieb
 from raidkompass.app.updater import Updater
 from raidkompass.datenbank import Datenbank

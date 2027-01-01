@@ -12,13 +12,11 @@ const Mitglied = (() => {
     keine_angabe: ["grau", "–"],
   };
 
-  /** Datum und Uhrzeit ("11.12.2026, 20:41", von heute "heute, 20:41") oder "-". */
+  /** Datum und Uhrzeit ("11.12.2026 20:41", von heute "heute, 20:41") oder "-". */
   function zeitText(iso) {
     if (!iso) return "–";
-    const zeit = new Date(iso);
-    const uhr = App.datum(zeit, { hour: "2-digit", minute: "2-digit" });
-    if (zeit.toDateString() === new Date().toDateString()) return App.t("mitglied.heute", { uhr });
-    return `${App.datum(zeit, { day: "2-digit", month: "2-digit", year: "numeric" })}, ${uhr}`;
+    if (new Date(iso).toDateString() === new Date().toDateString()) return App.t("mitglied.heute", { uhr: Darstellung.uhrzeit(iso) });
+    return Darstellung.datum(iso, true);
   }
 
   /** "vor 5 Min." / "vor 3 Std." / "vor 2 Tagen" (fuer "zuletzt aktiv"). */
@@ -75,9 +73,17 @@ const Mitglied = (() => {
     return App.t("mitglied.offline_seit", { vor: vorText(d.zuletzt_online) });
   }
 
-  function letzterKampf(k) {
-    if (!k) return "–";
-    return App.t("mitglied.kampf_text", { boss: k.boss || "–", zeit: zeitText(k.zeit) });
+  /**
+   * Stand der ersten Einfuehrung: fertig, "Schritt 3 von 5 (arcdps einrichten)" oder, ohne Angabe, was das Konto selbst
+   * zeigt: Schritt 2 (Anmeldung) ist geschafft.
+   */
+  function einfuehrung(e) {
+    if (e && e.fertig) return App.t("mitglied.einfuehrung_fertig");
+    if (e && Number.isInteger(e.schritt)) {
+      const name = App.t(`assistent.s${e.schritt}_titel`);
+      return App.t("mitglied.einfuehrung_schritt", { n: e.schritt, gesamt: Assistent.gesamt, name });
+    }
+    return App.t("mitglied.einfuehrung_angemeldet");
   }
 
   function letzterFehler(f) {
@@ -96,11 +102,12 @@ const Mitglied = (() => {
       feld(App.t("mitglied.rolle"), rolle),
       feld(App.t("mitglied.version"), d.version || "–"),
       feld(App.t("mitglied.verbindung"), verbindung(d)),
+      feld(App.t("mitglied.zuletzt_da"), Darstellung.tag(d.zuletzt_da)),
       feld(App.t("mitglied.zuletzt_aktiv"), zuletztAktiv(d)),
+      feld(App.t("mitglied.einfuehrung"), einfuehrung(d.einfuehrung)),
       feld(App.t("mitglied.einrichtung"), mit("div", "wert", ampelPill((d.einrichtung && d.einrichtung.ampel) || "grau"))),
-      feld(App.t("mitglied.letzter_kampf"), letzterKampf(d.letzter_kampf)),
       feld(App.t("mitglied.letzter_fehler"), letzterFehler(d.letzter_fehler)),
-      feld(App.t("mitglied.seit"), zeitText(d.erstellt)),
+      feld(App.t("mitglied.seit"), Darstellung.tag(d.erstellt)),
       feld(App.t("mitglied.anmeldung"), zeitText(d.letzte_anmeldung)),
     );
     if (d.status === "gesperrt") {
@@ -173,6 +180,7 @@ const Mitglied = (() => {
       rolle: d.rolle ? rolleText(d.rolle) : "–",
       grund: d.grund ? tOder(`gruende.${d.grund}`, d.grund) : "–",
       ampel: d.ampel ? App.t(`einrichtung.ampel.${d.ampel}`) : "–",
+      einfuehrung: einfuehrung(d),
       dauer: d.dauer_s !== undefined ? Math.round(d.dauer_s / 60) : "–",
       bis: d.bis ? zeitText(d.bis) : App.t("mitglied.unbefristet"),
       // arcdps_einrichtung: "eingerichtet" oder "nicht begonnen (das Spiel lief)"
@@ -233,7 +241,7 @@ const Mitglied = (() => {
   }
 
   return {
-    steckbrief, einrichtung, zeitleiste, hilfesitzungen, karteOderZu, statusPill, ampelPill, wortPill, rolleText, rolleVon, zeitText, vorText,
-    zuletztAktiv, letzterKampf, tOder, verantwortlich,
+    steckbrief, einrichtung, zeitleiste, hilfesitzungen, karteOderZu, statusPill, ampelPill, wortPill, rolleText, rolleVon, zeitText,
+    zuletztAktiv, einfuehrung, tOder, verantwortlich,
   };
 })();

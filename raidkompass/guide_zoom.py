@@ -330,25 +330,3 @@ def lesbarkeit_grenzen(arena: dict, szene: dict, skizze: dict) -> dict:
     m, _ = Arena(arena).massstab(szene.get("ausschnitt"))
     cfg = skizze["zoom"]
     return {"ueberdeckung_max": cfg["ueberdeckung_max"], "zusammen": cfg["zusammen_welt"] * m}
-
-
-def vorhersage(szene: dict, arena: dict, skizze: dict, px: float) -> dict:
-    """Vorhergesagte Lesbarkeit einer fertigen Szene bei Kartenbreite `px`, zum Vergleich mit der
-    Browser-Messung.
-    """
-    a = Arena(arena)
-    rahmen = szene.get("ausschnitt")
-    _, breite = a.massstab(rahmen)
-    paare = ueberdeckungen(szene["objekte"], a, rahmen, skizze["figuren"])
-    return {
-        "ueberdeckung": [
-            {
-                "unten": p["unten"],
-                "oben": p["oben"],
-                "anteil": p["anteil"],
-                "abstand_px": p["abstand"] * px / breite,
-            }
-            for p in paare
-        ],
-        "flaechen": [list(f) for f in flaechen_px(szene["objekte"], a, rahmen, px)],
-    }

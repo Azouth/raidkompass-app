@@ -28,6 +28,8 @@ PLATZHALTER = re.compile(r"\{(\w+)\}")
 _aktuell = STANDARD
 # Sprache, deren Texte beim letzten `bestimmen` fehlten oder kaputt waren (dann gilt Deutsch).
 _fehlt: str | None = None
+# Zuletzt gemischter Baum: (Baum der Sprache, deutscher Baum, Ergebnis), siehe `texte`.
+_gemischt: tuple[dict, dict, dict] | None = None
 
 
 def _sprachen() -> dict:
@@ -155,11 +157,20 @@ def _mischen(oben: object, unten: object) -> object:
 
 def texte(sprache: str | None = None) -> dict:
     """Ganzer Textbaum der Sprache (Vorgabe: aktuelle), fehlende Texte deutsch; fuer Python vor dem
-    Fenster.
+    Fenster. Geteilt, darum nie veraendern.
     """
+    global _gemischt
     deutsch = baum(STANDARD) or {}
     sprache = sprache or aktuell()
-    return deutsch if sprache == STANDARD else _mischen(baum(sprache) or {}, deutsch)
+    if sprache == STANDARD:
+        return deutsch
+    oben = baum(sprache) or {}
+    # Mischen dauert Millisekunden und `t` braucht den Baum fuer jeden Text: das Ergebnis gilt,
+    # solange `baum` dieselben Objekte liefert (neue Objekte erst nach einer geaenderten Datei).
+    merk = _gemischt
+    if merk is None or merk[0] is not oben or merk[1] is not deutsch:
+        merk = _gemischt = (oben, deutsch, _mischen(oben, deutsch))
+    return merk[2]
 
 
 def t(

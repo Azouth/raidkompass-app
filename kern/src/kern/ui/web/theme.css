@@ -37,6 +37,9 @@
   --schatten-hover: 0 18px 42px rgba(0, 0, 0, 0.42), 0 3px 8px rgba(0, 0, 0, 0.22);
   --schatten-schwebend: 0 10px 30px rgba(0, 0, 0, 0.5);
   --unschaerfe: 20px;
+  /* Schleier hinter Fenstern (<dialog> per showModal, ::backdrop): folgt dem Grundton, also auch dem hellen Thema */
+  --schleier: color-mix(in srgb, var(--bg) 82%, transparent);
+  --schleier-unschaerfe: 6px;
   /* Knoepfe und Chips ohne Akzent: leichtes Glas statt deckender Flaeche */
   --flaeche-leicht: rgba(255, 255, 255, 0.08);
   --flaeche-leicht-hover: rgba(255, 255, 255, 0.14);

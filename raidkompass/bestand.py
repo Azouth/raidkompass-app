@@ -84,13 +84,6 @@ def werte_waehlbar(teil: dict, items: Mapping[int, dict]) -> bool:
     return bool(details.get("stat_choices")) and not teil.get("stats")
 
 
-def aus_orten(
-    orte: Mapping[str, list[Eintrag] | None], gruende: Mapping[str, str] | None = None
-) -> Bestand:
-    """Bestand aus fertigen Eintraegen je Ort (`None` = nicht gelesen) und den Gruenden dafuer."""
-    return Bestand(dict(orte), dict(gruende or {}))
-
-
 def _fuer(teil: dict | None, name: str) -> bool:
     """Darf `name` das Teil benutzen? Seelengebunden nur der Charakter, an den es gebunden ist."""
     return teil is not None and (teil.get("binding") != SEELE or teil.get("bound_to") == name)

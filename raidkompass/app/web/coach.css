@@ -99,8 +99,6 @@
 .leer-text { margin-bottom: 12px; font-size: 15px; line-height: 1.5; color: var(--text); }
 .vergleich { display: grid; grid-template-columns: 1fr 56px; gap: 10px; align-items: center; min-width: 150px; }
 .vergleich .mono { text-align: right; }
-.vergleich-zelle { min-width: 150px; }
-.gross-diagramm { min-height: 200px; }
 
 
 /* Einordnung des Boss-DPS: Pfeil und Wort, ruhig hervorgehoben */
@@ -114,22 +112,32 @@
 .legende svg { display: block; flex: none; }
 .legende .begriff { border-bottom: none; }
 
-/* ---------- Zugang (teile/zugang.js): Overlay ueber dem ganzen Fenster ---------- */
-.zugang-overlay {
-  position: fixed;
+/* ---------- Fenster (teile/fenster.js): natives <dialog> ueber der App, ein Schleier fuer alle ---------- */
+dialog.fenster::backdrop { background: var(--schleier); backdrop-filter: blur(var(--schleier-unschaerfe)); }
+dialog.fenster[hidden] { display: none; }
+/* Flaeche: das Fenster fuellt das Programmfenster, die Karte steht in der Mitte (Zugang, Update, Hilfe-Angebot). */
+dialog.fenster.flaeche {
   inset: 0;
-  z-index: 50;
-  display: grid;
-  /* "safe": ist die Karte hoeher als das Fenster, beginnt sie oben statt oben abgeschnitten zu werden. */
-  place-items: safe center;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  box-sizing: border-box;
   padding: 24px;
-  background: rgba(10, 9, 14, 0.82);
-  backdrop-filter: blur(6px);
+  background: transparent;
+  color: var(--text);
   overflow-y: auto;
   scrollbar-gutter: stable;
   scrollbar-color: var(--border-strong) transparent;
 }
-.zugang-overlay[hidden] { display: none; }
+/* "safe": ist die Karte hoeher als das Fenster, beginnt sie oben statt oben abgeschnitten zu werden. */
+dialog.fenster.flaeche:modal { display: grid; place-items: safe center; }
+/* Meldungen der Hilfe liegen bei offenem Fenster in ihm, oben wie sonst ueber der App. */
+dialog.fenster > .hilfe-meldungen { position: fixed; top: 0; left: 0; right: 0; z-index: 1; }
+
+/* ---------- Zugang (teile/zugang.js): Karte im Fenster ---------- */
 .zugang-karte {
   width: min(600px, 100%);
   padding: 30px 34px;
@@ -192,7 +200,7 @@
 .zugang-lader { width: 28px; height: 28px; margin: 8px 0 4px; }
 /* Kleine Bildschirme (1024x768): die Pruefcode-Karte muss samt Knopf ohne Scrollen hineinpassen. */
 @media (max-height: 720px) {
-  .zugang-overlay { padding: 12px; }
+  dialog.fenster.flaeche { padding: 12px; }
   .zugang-karte { padding: 20px 28px; }
   .zugang-karte h1 { font-size: 23px; margin: 12px 0 8px; }
   .zugang-text { margin-bottom: 10px; }
@@ -211,6 +219,8 @@
 .kurz-wahl { display: grid; grid-template-columns: 1fr 1fr; }
 .kurz-wahl .knopf { width: 100%; white-space: nowrap; text-align: center; justify-content: center; }
 .zugang-fuss .kurz-wahl { margin: 0 0 0 auto; }
+/* Ein "Spaeter" vor der Wahl steht direkt links daneben, nicht mitten in der Zeile. */
+.zugang-fuss .assistent-weiter + .kurz-wahl { margin-left: 12px; }
 .assistent-karte .zugang-fuss .kurz-wahl .knopf { font-size: 16px; padding: 10px 18px; margin: 0; }
 body.ruhig .zugang-warten::before, body.ruhig .zugang-lader { animation: none; }
 @media (prefers-reduced-motion: reduce) {
@@ -398,7 +408,9 @@ body.nav-zu .sidebar-links.offen {
 .mk-name { overflow: hidden; color: var(--text); font-size: 17px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
 .mitglied-karte:hover .mk-name { color: var(--akzent-hell); }
 .mk-zeilen { display: grid; gap: 4px; font-size: 14px; color: var(--text); }
-.mk-zeilen .label { display: inline-block; min-width: 110px; margin-right: 8px; }
+/* Je Zeile Name und Wert nebeneinander; ein langer Wert bricht in seiner Spalte um, nicht unter den Namen. */
+.mk-zeilen > div { display: flex; gap: 8px; align-items: baseline; }
+.mk-zeilen .label { flex: 0 0 auto; min-width: 110px; }
 .mitglied-karte .knoepfe { align-items: center; margin-top: 4px; }
 /* Pfeil unten rechts: die ganze Karte oeffnet die Details */
 .mk-fuss { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 2px; }
@@ -407,8 +419,6 @@ body.nav-zu .sidebar-links.offen {
 .ls-gruppe { display: flex; align-items: baseline; gap: 12px; margin: 22px 0 0; }
 .ls-gruppe h2 { margin: 0; color: var(--text); font-size: 18px; font-weight: 600; }
 .ls-gruppe .klein { color: var(--text-gedaempft); }
-.ls-raidbeginn { display: flex; gap: 10px; align-items: center; }
-.ls-raidbeginn .knopf { height: 46px; }
 .ls-gilden { margin: 0; color: var(--text-gedaempft); max-width: 40ch; overflow-wrap: anywhere; }
 .gl-ueber { margin: 18px 0 8px; font-size: 16px; font-weight: 600; color: var(--text); }
 .gl-zeile { display: flex; align-items: center; gap: 16px; padding: 10px 0; border-top: 1px solid var(--border); }
@@ -475,8 +485,6 @@ body.nav-zu .sidebar-links.offen {
 .assistent-wert-kopf { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; color: var(--text); font-size: 15px; }
 .assistent-wert-kopf strong { color: var(--akzent-hell); font-size: 22px; }
 .assistent-wert .klein { margin: 2px 0 0; }
-.assistent-saetze { margin: 0 0 12px; padding-left: 20px; color: var(--text); font-size: 16px; line-height: 1.6; }
-.assistent-saetze li + li { margin-top: 6px; }
 
 /* ---------- arcdps einrichten (teile/arcdps.js), im Assistenten und in den Einstellungen ---------- */
 .arcdps .zugang-knoepfe { margin-top: 14px; }
@@ -484,14 +492,14 @@ body.nav-zu .sidebar-links.offen {
 /* Wen die App fragt, als eigene Zeile unter der Karte. */
 .arcdps-quelle { margin: 12px 0 0; }
 /* "Es klappt nicht?" eingeklappt unter dem Hauptweg. */
-.arcdps-klappt-nicht { margin-top: 12px; font-size: 15px; }
-.arcdps-klappt-nicht > summary { cursor: pointer; color: var(--text-gedaempft); }
-.arcdps-klappt-nicht[open] > summary { margin-bottom: 6px; }
+/* Aufklapper im Overlay: "Klappt nicht?" bei arcdps, "Was genau?" bei der Frage nach "Mehr Infos". */
+.arcdps-klappt-nicht, .assistent-genauer { margin-top: 12px; font-size: 15px; }
+.arcdps-klappt-nicht > summary, .assistent-genauer > summary { cursor: pointer; color: var(--text-gedaempft); }
+.arcdps-klappt-nicht[open] > summary, .assistent-genauer[open] > summary { margin-bottom: 6px; }
 .arcdps-klappt-nicht .zugang-knoepfe { margin-top: 8px; }
 .arcdps-meldung { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .arcdps-meldung.gut { border-left-color: var(--gruen); background: var(--gruen-bg); }
 .arcdps-code { margin-bottom: 4px; }
-.arcdps-logs { margin: 4px 0 8px; }
 .arcdps-liste { margin: 0 0 10px; padding-left: 22px; color: var(--text); font-size: 15px; line-height: 1.45; }
 .arcdps-liste li + li { margin-top: 2px; }
 /* Hinweise und "Bevor du klickst": gelber Kasten mit "!". */
@@ -500,7 +508,6 @@ body.nav-zu .sidebar-links.offen {
 .arcdps-hinweis-zeichen { color: var(--gelb); font-weight: 700; }
 .arcdps-vorher strong { color: var(--gelb); }
 .arcdps-vorher p { margin: 4px 0 0; }
-.arcdps-auswahl-titel { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .arcdps-schrittliste { margin: 0 0 10px; padding: 0; list-style: none; font-size: 15px; }
 .arcdps-schrittliste li { display: flex; align-items: center; gap: 8px; }
 .arcdps-schrittliste li.fertig { color: var(--gruen); }

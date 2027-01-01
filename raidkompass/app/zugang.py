@@ -12,7 +12,7 @@ from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from raidkompass import einstellungen
+from raidkompass import eingabe, einstellungen
 from raidkompass.app.leitstand import zeit
 from raidkompass.app.server_verbindung import ServerNichtErreichbar, ServerVerbindung
 from raidkompass.konfig import konfig_datei
@@ -28,16 +28,6 @@ LEAD_IN_GILDE = ("raidlead", "verwalter")
 SPERRE_ARTEN = ("konto", "gilde")
 # Einstellung: ein empfangener Stopp des arcdps-Abschalters.
 ARCDPS_STOPP = "arcdps_stopp"
-
-
-def ganz(wert: object, minimum: int = 1) -> bool:
-    """Ganze Zahl ab `minimum`, aber kein Wahrheitswert."""
-    return isinstance(wert, int) and not isinstance(wert, bool) and wert >= minimum
-
-
-def _ganzzahl(wert: object) -> bool:
-    """Positive ganze Zahl, aber kein Wahrheitswert."""
-    return ganz(wert)
 
 
 def pausen_lesen(roh: object) -> dict:
@@ -78,7 +68,7 @@ def gilden_lesen(roh: object, anzahl_max: int, name_max: int) -> list[dict] | No
         return None
     gilden = []
     for g in roh[:anzahl_max]:
-        if not isinstance(g, dict) or not _ganzzahl(g.get("id")):
+        if not isinstance(g, dict) or not eingabe.ganz(g.get("id"), 1):
             continue
         if g.get("rolle") not in GILDEN_ROLLEN or not isinstance(g.get("name"), str):
             continue
@@ -113,7 +103,7 @@ def angebote_lesen(roh: object, anzahl_max: int, name_max: int) -> list[dict]:
         {"id": a["id"], "name": a["name"][:name_max], "status": a["status"]}
         for a in roh[:anzahl_max]
         if isinstance(a, dict)
-        and _ganzzahl(a.get("id"))
+        and eingabe.ganz(a.get("id"), 1)
         and isinstance(a.get("name"), str)
         and a.get("status") in ("offen", "nein")
     ]
@@ -123,7 +113,7 @@ def aktive_gilde(gilden: list[dict], gemerkt: object, standard: object) -> int |
     """Die gemerkte Wahl, wenn es sie noch gibt; sonst die Standardgilde, sonst die erste."""
     nummern = [g["id"] for g in gilden]
     for wunsch in (gemerkt, standard):
-        if wunsch in nummern and _ganzzahl(wunsch):
+        if wunsch in nummern and eingabe.ganz(wunsch, 1):
             return wunsch
     return nummern[0] if nummern else None
 
@@ -255,7 +245,7 @@ class Zugang:
             "ohne_gilde": mitglied.get("ohne_gilde") is True,
             "angebote": angebote_lesen(mitglied.get("angebote"), anzahl, laenge),
             "wartet": mitglied.get("wartet") is True,
-            "glocke": glocke if ganz(glocke := mitglied.get("glocke"), 0) else 0,
+            "glocke": glocke if eingabe.ganz(glocke := mitglied.get("glocke"), 0) else 0,
             "pausen": pausen_lesen(mitglied.get("pausen")),
         }
 
@@ -282,7 +272,7 @@ class Zugang:
         """Waehlt eine der Gilden aus dem letzten hello und merkt sie; False, wenn es sie nicht
         (mehr) gibt."""
         with self._sperre:
-            if self._server is None or not _ganzzahl(gilde_id):
+            if self._server is None or not eingabe.ganz(gilde_id, 1):
                 return False
             if gilde_id not in [g["id"] for g in self._gilden or []]:
                 return False

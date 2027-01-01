@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote, urlencode
 
-from raidkompass import arcdps_quellen, sprache
+from raidkompass import arcdps_quellen, eingabe, sprache
 from raidkompass.abruf_fehler import AbrufFehler
 
 # Modelle stehen in gw2modelle; `X as X` gibt sie fuer die bisherigen Aufrufer weiter.
@@ -126,7 +126,8 @@ class Gw2Api:
         takt_uhr: Callable[[], float] = time.monotonic,
         schlafen: Callable[[float], None] = time.sleep,
     ):
-        self.kfg = kfg or konfig_datei("gw2api.json")
+        # Eigene flache Kopie: Abstaende und Fristen lassen sich je Instanz umstellen (Tests).
+        self.kfg = dict(kfg or konfig_datei("gw2api.json"))
         self.basis = basis(self.kfg["basis"], umgebung) if abruf else None
         self.ordner = Path(cache_ordner) / "gw2api"
         self._speicher = Zwischenspeicher(
@@ -339,7 +340,7 @@ class Gw2Api:
         """Sammelabruf `ids=` in Paketen zu `ids_max`; `daten` ist die Liste der gefundenen.
         Unbekannte IDs fehlen (206 und 404 sind kein Fehler).
         """
-        ids = sorted({i for i in ids if isinstance(i, int) and not isinstance(i, bool) and i >= 0})
+        ids = sorted({i for i in ids if eingabe.ganz(i, 0)})
         if not ids:
             return Antwort("ok", [])
         groesse = self.kfg["ids_max"]

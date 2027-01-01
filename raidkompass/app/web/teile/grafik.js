@@ -15,6 +15,8 @@ const Grafik = (() => {
   const eigen = (objekt, schluessel) => (istObjekt(objekt) && Object.hasOwn(objekt, schluessel) ? objekt[schluessel] : undefined);
   /** Zahl aus fremden Daten, sonst 0 (fuer Summen und Sortieren). */
   const zahl = (v) => (istZahl(v) ? v : 0);
+  /** Anzahl aus fremden Daten: ganze Zahl ab 0, sonst 0. */
+  const anzahl = (v) => (Number.isInteger(v) && v >= 0 ? v : 0);
   /** Prozentwert fuer style="left/width", auf 0 bis 100 begrenzt. */
   const pos = (v) => Math.max(0, Math.min(100, v)).toFixed(2);
   /** Anteil von `wert` an `max` in Prozent fuer style="left/width", auf 0 bis 100 begrenzt. */
@@ -687,7 +689,7 @@ const Grafik = (() => {
   }
 
   return {
-    ZEICHEN, STUFEN, BOONS, VERGLEICH_GRUENDE, istZahl, istObjekt, liste, text, zahl, pos, boonHoechst, ursache, erklaert, frage, phasenName, trendSchluessel, mehrKnopf, mehrSetzen,
+    ZEICHEN, STUFEN, BOONS, VERGLEICH_GRUENDE, istZahl, istObjekt, liste, text, zahl, anzahl, pos, boonHoechst, ursache, erklaert, frage, phasenName, trendSchluessel, mehrKnopf, mehrSetzen,
     kurzname, kurznamen, skillNamen, abzeichen, bullet, inlineBalken, phasenBalken, boonBalken, boonRaster, rotation,
     sparkline, versuchsTabelle, merkzettel, zeitMarkieren, verdrahten,
   };

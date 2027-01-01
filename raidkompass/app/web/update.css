@@ -1,8 +1,6 @@
 /* Update-Fenster (update.js): Notizen, Fortschritt, Rueckfall. Nur Variablen aus theme.css. */
 
-/* Ueber der App, unter den Zugang-Overlays (Anmeldung, Sperre gehen vor). Nur die Notizen scrollen, die
-   Knoepfe bleiben immer im Bild, auch im kleinsten Fenster. */
-.update-overlay { z-index: 45; }
+/* Nur die Notizen scrollen, die Knoepfe bleiben immer im Bild, auch im kleinsten Fenster. */
 .update-karte:focus { outline: none; }
 .zugang-karte.update-karte, .zugang-karte:has(.update-inhalt) { display: flex; flex-direction: column; width: min(640px, 100%); max-height: calc(100vh - 48px); }
 .update-inhalt { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }

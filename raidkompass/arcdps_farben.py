@@ -18,14 +18,9 @@ NICHT_AENDERN = "nicht_aendern"
 FARBE = struct.Struct("<4f")
 
 
-def kfg() -> dict:
-    """`konfig/arcdps_farben.json`."""
-    return konfig_datei("arcdps_farben.json")
-
-
 def vorlagen(k: dict | None = None) -> list[str]:
     """Freigegebene Vorlagen in der Reihenfolge der Seite (ohne "Nicht aendern")."""
-    k = k or kfg()
+    k = k or konfig_datei("arcdps_farben.json")
     return [v for v in k["reihenfolge"] if v in k["freigegeben"] and v in k["vorlagen"]]
 
 
@@ -57,7 +52,7 @@ def css(farbe: tuple[float, float, float, float]) -> str:
 def vorschau(vorlage: str, k: dict | None = None) -> dict:
     """Farben fuer das Mini-Fenster der Seite: {name: css} aus dem Block, den die Vorlage schreibt,
     dazu `berufe` (Balkenfarben, bleiben in jeder Vorlage)."""
-    k = k or kfg()
+    k = k or konfig_datei("arcdps_farben.json")
     block = dekodieren(k["vorlagen"][vorlage][k["vorschau_block"]])
     berufe = dekodieren(k["berufe"]) or []
     farben = {name: css(block[i]) for name, i in k["vorschau_index"].items()}
@@ -68,7 +63,7 @@ def aenderungen(vorlage: str, ini: dict | None, k: dict | None = None) -> tuple[
     """((abschnitt, schluessel, wert), ...) fuer eine Vorlage und die ausgelassenen Schluessel. Ein
     Block kommt nur, wenn die ini ihn hat und er gleich viele Farben hat.
     """
-    k = k or kfg()
+    k = k or konfig_datei("arcdps_farben.json")
     if vorlage == NICHT_AENDERN or ini is None:
         return (), []
     schritte, ausgelassen = [], []
@@ -84,7 +79,7 @@ def aenderungen(vorlage: str, ini: dict | None, k: dict | None = None) -> tuple[
 
 def aktuelle(ini: dict | None, k: dict | None = None) -> str | None:
     """Welche Vorlage die ini gerade hat (jeder Block, den die ini hat, gleich), sonst None."""
-    k = k or kfg()
+    k = k or konfig_datei("arcdps_farben.json")
     if ini is None:
         return None
     for name in vorlagen(k):

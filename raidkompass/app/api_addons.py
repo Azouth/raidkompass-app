@@ -19,7 +19,7 @@ from raidkompass import (
     log_ordner,
     symbole,
 )
-from raidkompass.app.api_arcdps import EINSTELLUNG, LOG_SCHLUESSEL, ArcdpsAblauf, pfad_anzeige
+from raidkompass.app.arcdps_ablauf import EINSTELLUNG, LOG_SCHLUESSEL, ArcdpsAblauf, pfad_anzeige
 from raidkompass.app.betrieb import Betrieb, ohne_ausnahme
 from raidkompass.arcdps_einrichten import schreibprobe
 from raidkompass.gw2_ordner import Spielordner, normiert, ordner_id
@@ -103,7 +103,7 @@ class AddonsApi:
 
     def _aussehen(self, liste: list[Spielordner]) -> dict:
         """Farbvorlagen mit Vorschau, die Vorlage im zuletzt gespielten Ordner, Boon-Table-Wahl."""
-        kfg = arcdps_farben.kfg()
+        kfg = konfig_datei("arcdps_farben.json")
         ziele = [o for o in liste if o.aktiv and o.da]
         ini = None
         if ziele and (pfad := gw2_ordner.ini_von(ziele[0].pfad)):
@@ -281,7 +281,7 @@ class AddonsApi:
         """Schreibt Farbvorlage und Boon-Table-Anzeige in alle angehakten Ordner. `ausgelassen`
         zaehlt Farbbloecke, die fehlen oder eine andere Laenge haben (andere arcdps-Fassung).
         """
-        kfg = arcdps_farben.kfg()
+        kfg = konfig_datei("arcdps_farben.json")
         erlaubt = [*arcdps_farben.vorlagen(kfg), arcdps_farben.NICHT_AENDERN]
         if farbe not in erlaubt or anzeige not in arcdps_plan.ANZEIGEN:
             return UNGUELTIG

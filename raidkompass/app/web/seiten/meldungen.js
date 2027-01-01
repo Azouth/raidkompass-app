@@ -3,29 +3,15 @@
    ohne Namen. Was erlaubt ist, entscheidet der Server. Inhalte sind fremde Eingabe: nur textContent. */
 
 const Meldungen = (() => {
-  const { el, mit, pill } = Dom;
+  const { el, mit, pill, knopf } = Dom;
   const t = (schluessel, werte) => App.t(`meldungen.${schluessel}`, werte);
-  const istObjekt = (x) => x !== null && typeof x === "object" && !Array.isArray(x);
-  const text = (x) => (typeof x === "string" ? x : "");
-  const zahl = (x) => (Number.isInteger(x) && x >= 0 ? x : 0);
+  const { istObjekt, text, anzahl: zahl } = Grafik;
   const ENTFERN_GRUENDE = ["name", "beleidigend", "anderes"];
   const beitrag = (m) => m.art === "frage" || m.art === "antwort";
   const zeichnung = (m) => m.art === "zeichnung";
   /** "Notiz", "Frage", "Antwort" oder "Zeichnungen" fuer die Knopf- und Formulartexte. */
   const was = (m) => (zeichnung(m) ? App.t("lead_plan.stift.was") : App.t(`mitschauen.melden_was.${beitrag(m) ? m.art : "notiz"}`));
   let zurueckZiel = "admin";
-
-  function knopf(inhalt, klasse, aktion) {
-    const k = el("button", klasse, inhalt);
-    k.type = "button";
-    k.addEventListener("click", aktion);
-    return k;
-  }
-
-  function wann(utc) {
-    const d = new Date(typeof utc === "string" ? utc : "");
-    return Number.isNaN(d.getTime()) ? "–" : App.datum(d, { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
-  }
 
   /** "Gorseval, Notiz zum Schritt „Erster Split“". */
   function wo(m) {
@@ -98,24 +84,24 @@ const Meldungen = (() => {
     const frei = textFeld(t("grund_frei"), 200);
     const zeile = el("p", "ms-klein");
     zeile.setAttribute("role", "status");
-    const ja = knopf(t("entfernen_ja"), "knopf akzent", () => {
+    const ja = knopf(t("entfernen_ja"), () => {
       const gewaehlt = karte.querySelector(`input[name="${name}"]:checked`)?.value;
       const grund = frei.value.trim() || (gewaehlt && gewaehlt !== "anderes" ? App.t(`mitschauen.gruende.${gewaehlt}`) : "");
       ausfuehren(zeile, ja, nr, "entscheiden", { entscheidung: "entfernen", grund }, t("status.entfernt"));
-    });
+    }, true);
     formular(karte, el("p", "ms-m-titel", t("entfernen_frage", { was: was(m) })),
       wahl(name, ENTFERN_GRUENDE, ENTFERN_GRUENDE.map((g) => (g === "anderes" ? t("grund_anderes") : App.t(`mitschauen.gruende.${g}`)))),
       frei, el("p", "ms-klein", t(beitrag(m) ? "entfernen_folge_beitrag" : "entfernen_folge", { lead })),
-      mit("div", "ms-zeile", knopf(t("abbrechen"), "knopf", () => karte.querySelector(".ms-m-form")?.remove()), ja), zeile);
+      mit("div", "ms-zeile", knopf(t("abbrechen"), () => karte.querySelector(".ms-m-form")?.remove()), ja), zeile);
   }
 
   function nachrichtForm(karte, lead, nr) {
     const feld = textFeld(t("nachricht_feld", { lead }), 400, true);
     const zeile = el("p", "ms-klein");
     zeile.setAttribute("role", "status");
-    const ja = knopf(t("nachricht_ja"), "knopf akzent", () => ausfuehren(zeile, ja, nr, "nachricht", { text: feld.value }, t("nachricht_ok", { lead })));
+    const ja = knopf(t("nachricht_ja"), () => ausfuehren(zeile, ja, nr, "nachricht", { text: feld.value }, t("nachricht_ok", { lead })), true);
     formular(karte, el("p", "ms-m-titel", t("nachricht_feld", { lead })), feld,
-      mit("div", "ms-zeile", knopf(t("abbrechen"), "knopf", () => karte.querySelector(".ms-m-form")?.remove()), ja), zeile);
+      mit("div", "ms-zeile", knopf(t("abbrechen"), () => karte.querySelector(".ms-m-form")?.remove()), ja), zeile);
   }
 
   /** Pause des Rechts, das zur Meldung passt: Notiz "Notizen senden", Frage "Fragen an die Raid-Leads". */
@@ -131,9 +117,9 @@ const Meldungen = (() => {
     const grund = textFeld(t("pause_grund"), 200);
     const zeile = el("p", "ms-klein");
     zeile.setAttribute("role", "status");
-    const ja = knopf(t("pausieren"), "knopf akzent", () =>
-      ausfuehren(zeile, ja, nr, "pause", { recht, dauer: dauer.value, grund: grund.value }, t("pause_ok")));
-    const frei = knopf(t("freigeben"), "knopf", () =>
+    const ja = knopf(t("pausieren"), () =>
+      ausfuehren(zeile, ja, nr, "pause", { recht, dauer: dauer.value, grund: grund.value }, t("pause_ok")), true);
+    const frei = knopf(t("freigeben"), () =>
       ausfuehren(zeile, frei, nr, "pause", { recht, dauer: "aufheben", grund: "" }, t("frei_ok")));
     formular(karte, el("p", "ms-m-titel", t(frage ? "pause_titel_fragen" : "pause_titel")),
       el("p", "ms-klein", t(frage ? "pause_satz_fragen" : "pause_satz", { lead })),
@@ -157,7 +143,7 @@ const Meldungen = (() => {
     const lead = text(m.lead_name) || "?";
     const anzahl = Array.isArray(m.nummern) ? m.nummern.length : 1;
     const kopf = mit("div", "ms-m-kopf", pill(t(`status.${text(m.status)}`), offen ? "gelb" : m.status === "entfernt" ? "rot" : "grau"),
-      el("b", "", gruende(m)), el("span", "ms-klein", wann(m.zeit)));
+      el("b", "", gruende(m)), el("span", "ms-klein", Darstellung.datum(m.zeit)));
     const meta = mit("dl", "ms-m-meta", el("dt", "", t("verfasst")), el("dd", "", lead),
       el("dt", "", t("gilde")), el("dd", "", text(m.gilde_name)), el("dt", "", t("wo")), el("dd", "", wo(m)),
       el("dt", "", t("gemeldet_von")),
@@ -176,20 +162,20 @@ const Meldungen = (() => {
     if (offen) {
       const zeile = el("p", "ms-klein");
       zeile.setAttribute("role", "status");
-      const ablehnen = knopf(t("ablehnen"), "knopf", () => ausfuehren(zeile, ablehnen, nr, "entscheiden", { entscheidung: "ablehnen", grund: "" }, t("status.bleibt")));
+      const ablehnen = knopf(t("ablehnen"), () => ausfuehren(zeile, ablehnen, nr, "entscheiden", { entscheidung: "ablehnen", grund: "" }, t("status.bleibt")));
       // Pausieren nur mit passendem Recht: Notiz "Notizen senden", Frage "Fragen an die Raid-Leads", Antwort keins.
       const recht = m.art === "frage" ? "fragen_an_lead" : m.art === "antwort" ? null : "notizen_senden";
-      karte.append(mit("div", "ms-zeile", knopf(t("entfernen", { was: was(m) }), "knopf akzent", () => entfernenForm(karte, m, lead, nr)), ablehnen,
-        knopf(t("nachricht", { lead }), "knopf", () => nachrichtForm(karte, lead, nr)),
-        recht ? knopf(t(recht === "fragen_an_lead" ? "pause_knopf_fragen" : "pause_knopf"), "knopf", () => pauseForm(karte, lead, nr, recht)) : null), zeile);
+      karte.append(mit("div", "ms-zeile", knopf(t("entfernen", { was: was(m) }), () => entfernenForm(karte, m, lead, nr), true), ablehnen,
+        knopf(t("nachricht", { lead }), () => nachrichtForm(karte, lead, nr)),
+        recht ? knopf(t(recht === "fragen_an_lead" ? "pause_knopf_fragen" : "pause_knopf"), () => pauseForm(karte, lead, nr, recht)) : null), zeile);
     } else if (betreiber && m.status === "bleibt") {
       // Der Betreiber darf eine abgelehnte Meldung nachtraeglich entfernen.
-      karte.append(mit("div", "ms-zeile", knopf(t("entfernen", { was: was(m) }), "knopf akzent", () => entfernenForm(karte, m, lead, nr))));
+      karte.append(mit("div", "ms-zeile", knopf(t("entfernen", { was: was(m) }), () => entfernenForm(karte, m, lead, nr), true)));
     } else if (betreiber && m.status === "entfernt" && m.art !== "frage" && m.art !== "antwort") {
       // Widerspruch kommt per E-Mail an den Betreiber; stattgeben hebt die Sperre im Abend auf.
       const zeile = el("p", "ms-klein");
       zeile.setAttribute("role", "status");
-      const ja = knopf(t("widerspruch_knopf"), "knopf", () => ausfuehren(zeile, ja, nr, "widerspruch", {}, t("widerspruch_ok")));
+      const ja = knopf(t("widerspruch_knopf"), () => ausfuehren(zeile, ja, nr, "widerspruch", {}, t("widerspruch_ok")));
       karte.append(el("p", "ms-klein", t("widerspruch_hinweis")), mit("div", "ms-zeile", ja), zeile);
     }
     return karte;
@@ -238,7 +224,7 @@ const Meldungen = (() => {
    */
   async function meldungenKnopf(rechts, id) {
     if (!rechts || App.aktiveSeite()?.id === "hilfe_spiegel") return;
-    const k = knopf(t("link"), "knopf", () => App.oeffnen("admin_meldungen"));
+    const k = knopf(t("link"), () => App.oeffnen("admin_meldungen"));
     k.id = id;
     rechts.prepend(k);
     const antwort = await App.api("meldungen");

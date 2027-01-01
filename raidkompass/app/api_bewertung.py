@@ -18,10 +18,12 @@ from raidkompass import (
     bericht,
     dps_vergleich,
     ei,
+    eingabe,
     einstellungen,
     guides,
     katalog,
     rotation,
+    serverzeit,
     snowcrows_links,
     squad,
     zusammenfassung,
@@ -48,10 +50,6 @@ _ZUGANG = threading.Lock()
 WINGMAN_PFAD = "/v1/wingman"
 # So viele Symbole zeigt keine Seite; mehr ist keine Anfrage der Oberflaeche.
 SYMBOLE_MAX = 300
-
-
-def _ganzzahl(wert) -> bool:
-    return isinstance(wert, int) and not isinstance(wert, bool) and 0 < wert < 2**53
 
 
 class BewertungApi:
@@ -106,7 +104,7 @@ class BewertungApi:
         (Startseite) liest das EI-JSON nicht und passt in die Spiegelansicht; "voll" ist die
         Kampfseite. `{"kampf": None}` heisst: noch kein Kampf.
         """
-        if (kampf_id is not None and not _ganzzahl(kampf_id)) or umfang not in UMFAENGE:
+        if (kampf_id is not None and not eingabe.nummer(kampf_id)) or umfang not in UMFAENGE:
             return {"fehler": "ungueltig"}
         ansicht = self._ansichten.kampf(kampf_id)
         if not ansicht:
@@ -207,7 +205,7 @@ class BewertungApi:
         if fenster is None:
             return None
         kaempfe = self._db.kaempfe_zeitraum(
-            abend.utc_text(fenster.von), abend.utc_text(fenster.bis)
+            serverzeit.text(fenster.von), serverzeit.text(fenster.bis)
         )
         return abend.versuch_nr(kaempfe, kampf["id"], cfg, gestartet)
 
@@ -268,7 +266,7 @@ class BewertungApi:
         """Merkt meine Rolle in einem Kampf (dps, quickness, alacrity, heiler); gilt auch als
         Vorschlag fuer weitere Kaempfe mit Konto und Spezialisierung.
         """
-        if not _ganzzahl(kampf_id) or rolle not in ROLLEN:
+        if not eingabe.nummer(kampf_id) or rolle not in ROLLEN:
             return {"fehler": "ungueltig"}
         zeile = self._db.kampf(kampf_id)
         if zeile is None:
@@ -281,7 +279,11 @@ class BewertungApi:
         """Merkt, welche Figur ich in diesem Kampf bin, wenn das Log es nicht eindeutig sagt. Gilt
         nur fuer diesen Kampf; `konto` muss eine Figur des Kampfes sein.
         """
-        if not _ganzzahl(kampf_id) or not isinstance(konto, str) or not 0 < len(konto) <= KONTO_MAX:
+        if (
+            not eingabe.nummer(kampf_id)
+            or not isinstance(konto, str)
+            or not 0 < len(konto) <= KONTO_MAX
+        ):
             return {"fehler": "ungueltig"}
         if self._db.kampf(kampf_id) is None:
             return {"fehler": "kampf_unbekannt"}

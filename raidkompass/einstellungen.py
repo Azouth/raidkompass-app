@@ -46,7 +46,6 @@ STANDARD: dict = {
     "gw2_exe_stand": None,
     "einrichtung_hash": None,
     "erste_abtastung": None,
-    "raidbeginn": None,
     # Abschalter des Servers fuer "Fuer mich einrichten": True, seit hello `false` meldete, bis es
     # ausdruecklich `true` meldet.
     "arcdps_stopp": False,

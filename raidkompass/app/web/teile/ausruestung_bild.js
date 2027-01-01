@@ -329,5 +329,5 @@ const AusruestungBild = (() => {
     return { waehlen, hat: (platz) => Boolean(finden(platz)) };
   }
 
-  return { zeichnen, begriffe, schlechtester, ZUSTAND };
+  return { zeichnen, begriffe, schlechtester };
 })();

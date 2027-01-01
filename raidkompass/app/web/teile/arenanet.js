@@ -2,7 +2,7 @@
    Zeichnen unten in den Inhalt gesetzt, wenn die Seite in SEITEN steht. Der Wortlaut kommt aus Python
    (konfig/gw2api.json), englisch und woertlich, und steht nur als Text im Dokument. */
 
-const ArenaNet = (() => {
+(() => {
   const SEITEN = ["start", "guides", "builds", "charakter", "termine", "abend", "kaempfe", "kampf", "verlauf", "addons", "gilde"];
   let text = "";
   let geladen = null; // erst beim ersten Zeichnen fragen, damit der Start der App nicht wartet
@@ -24,6 +24,4 @@ const ArenaNet = (() => {
     const inhalt = document.getElementById("inhalt");
     if (!inhalt.querySelector(":scope > .arenanet-fuss")) inhalt.append(fuss());
   });
-
-  return { SEITEN, fuss };
 })();

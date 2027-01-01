@@ -19,16 +19,13 @@ const DatenschutzKurz = (() => {
   /** Die eine Frage; `fertig(ja)` erst, wenn Python die Antwort gemerkt hat. */
   function frage(fertig) {
     const knoepfe = mit("div", "zugang-knoepfe kurz-wahl");
-    const meldung = el("p", "zugang-meldung");
-    meldung.hidden = true;
-    meldung.setAttribute("role", "alert");
+    const meldung = Dom.meldung();
     async function antworten(ja) {
       for (const k of knoepfe.querySelectorAll("button")) k.disabled = true;
       const antwort = await App.api("datenschutz_antwort", ja);
       if (!antwort || antwort.fehler) {
         for (const k of knoepfe.querySelectorAll("button")) k.disabled = false;
-        meldung.textContent = t("speichern_fehler");
-        meldung.hidden = false;
+        Dom.melden(meldung, t("speichern_fehler"));
         return;
       }
       fertig(ja);

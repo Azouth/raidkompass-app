@@ -23,7 +23,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import quote
 
-from raidkompass import arcdps_quellen
+from raidkompass import arcdps_quellen, eingabe
 from raidkompass.abruf_fehler import AbrufFehler
 from raidkompass.kampf import MODI
 from raidkompass.konfig import konfig_datei
@@ -122,7 +122,7 @@ def patches_lesen(roh) -> list[dict]:
             continue
         if not (bis == "" or (isinstance(bis, str) and DATUM.match(bis))):
             continue
-        build = int(build) if isinstance(build, int) and not isinstance(build, bool) else 0
+        build = build if eingabe.ganz(build) else 0
         eras.append({"id": era, "von": von, "bis": bis, "build": max(build, 0)})
     if not eras:
         raise AbrufFehler("format")

@@ -6,12 +6,12 @@ bleibt die Datei, wie sie war.
 
 from __future__ import annotations
 
-from datetime import UTC, date, datetime
+from datetime import date
 from pathlib import Path
 
 from kern.ui.api_basis import fehler_abfangen
 
-from raidkompass import lead_plan, sprache
+from raidkompass import eingabe, lead_plan, serverzeit, sprache
 from raidkompass.app import plan_datei, plan_lage
 from raidkompass.app.api_guides import MELDUNGEN_MAX
 from raidkompass.app.api_lead import KEIN_LEAD
@@ -166,7 +166,7 @@ class PlanAustauschApi:
             or "?",
             "abend": kontext[2],
             "version": version,
-            "zeit": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "zeit": serverzeit.jetzt(),
             "konto": kontext[0],
         }
         bosse = {slug: {"herkunft": herkunft, "modi": modi} for slug, modi in plaene.items()}
@@ -199,9 +199,7 @@ class PlanAustauschApi:
         unter der Sperre, bei neuerer Fassung bleibt sie.
         """
         zahlen = (abend, version)
-        if not lead_plan.slug_gueltig(slug) or not all(
-            isinstance(z, int) and not isinstance(z, bool) for z in zahlen
-        ):
+        if not lead_plan.slug_gueltig(slug) or not all(map(eingabe.ganz, zahlen)):
             return {"fehler": "ungueltig"}
         konto = self._konto()
         if not isinstance(konto, int):

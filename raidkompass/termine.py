@@ -14,6 +14,7 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, ValidationError
 
+from raidkompass import eingabe, serverzeit
 from raidkompass.konfig import konfig_datei
 
 Rolle = Literal["dps", "qdps", "adps", "hq", "ha"]
@@ -34,7 +35,6 @@ UHRZEIT = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
 DISCORD_NUMMER = re.compile(r"^[0-9]{15,25}$")
 # Link zum Post: nur https auf discord.com mit drei Nummern (Server, Kanal, Nachricht).
 DISCORD_LINK = re.compile(r"^https://discord\.com/channels/[0-9]{1,25}/[0-9]{1,25}/[0-9]{1,25}$")
-ZEIT_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 
 
 class _Lesen(BaseModel):
@@ -252,10 +252,6 @@ def regeln() -> dict:
     return konfig_datei("app.json")["termine"]
 
 
-def _ganzzahl(wert: object) -> bool:
-    return isinstance(wert, int) and not isinstance(wert, bool)
-
-
 def termin_eingabe(daten: object, aendern: bool = False) -> dict | None:
     """Neuer oder geaenderter Termin aus der Oberflaeche, bereinigt fuer den Server; None, wenn
     etwas nicht passt. Beim Aendern sind `version` Pflicht und `nur_pruefen` erlaubt."""
@@ -270,7 +266,7 @@ def termin_eingabe(daten: object, aendern: bool = False) -> dict | None:
     titel, hinweis = titel.strip(), hinweis.strip()
     if not 1 <= len(titel) <= r["titel_max"] or len(hinweis) > r["hinweis_max"]:
         return None
-    if set(bedarf) != set(r["gruppen"]) or not all(_ganzzahl(bedarf[g]) for g in bedarf):
+    if set(bedarf) != set(r["gruppen"]) or not all(eingabe.ganz(bedarf[g]) for g in bedarf):
         return None
     if min(bedarf.values()) < 0 or not 1 <= sum(bedarf.values()) <= r["plaetze_max"]:
         return None
@@ -288,7 +284,7 @@ def termin_eingabe(daten: object, aendern: bool = False) -> dict | None:
     }
     if aendern:
         version = daten.get("version")
-        if not _ganzzahl(version) or version < 0:
+        if not eingabe.ganz(version) or version < 0:
             return None
         ergebnis["version"] = version
         ergebnis["nur_pruefen"] = daten.get("nur_pruefen") is True
@@ -306,7 +302,7 @@ def anmelde_eingabe(daten: object) -> dict | None:
     kann, art = daten.get("kann", []), daten.get("art", "dabei")
     if not isinstance(klasse, str) or not 1 <= len(klasse) <= 20:
         return None
-    if not _ganzzahl(spez_id) or not 0 <= spez_id <= 100000:
+    if not eingabe.ganz(spez_id) or not 0 <= spez_id <= 100000:
         return None
     if rolle not in r["rolle_gruppe"] or art not in ("dabei", "ersatz"):
         return None
@@ -335,8 +331,12 @@ def vorbelegung(klasse: str, spez_ids: list[int], spezialisierungen: dict | None
     return next((i for i in spez_ids if i in elite), 0)
 
 
-def _epoche(zeit: str) -> float:
-    return datetime.strptime(zeit, ZEIT_FORMAT).replace(tzinfo=UTC).timestamp()
+def _epoche(text: str) -> float:
+    """Sekunden aus einer Serverzeit; eine unmoegliche (13. Monat) ist ein Fehler."""
+    sekunden = serverzeit.sekunden(text)
+    if sekunden is None:
+        raise ValueError(f"keine Serverzeit: {text!r}")
+    return sekunden
 
 
 def naechster(termine: list[dict], jetzt: datetime | None = None) -> dict | None:

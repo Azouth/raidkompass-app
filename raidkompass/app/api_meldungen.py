@@ -8,10 +8,10 @@ from __future__ import annotations
 
 from kern.ui.api_basis import fehler_abfangen
 
-from raidkompass import lead_plan, lead_plan_meldung
+from raidkompass import eingabe, lead_plan, lead_plan_meldung
 from raidkompass.app.api_guides import boss_namen
 from raidkompass.app.api_mitschau import eintrag_name, schritt_lage
-from raidkompass.app.server_verbindung import ServerNichtErreichbar
+from raidkompass.app.server_verbindung import server_aufruf
 
 GRUND_MAX = 200
 NACHRICHT_MAX = 400
@@ -116,10 +116,6 @@ def gruppieren(meldungen: list[dict]) -> list[dict]:
     return list(gruppen.values())
 
 
-def _ganzzahl(wert: object) -> int | None:
-    return wert if isinstance(wert, int) and not isinstance(wert, bool) and wert > 0 else None
-
-
 class MeldungenApi:
     """Mixin; die nutzende Klasse setzt `_betrieb`."""
 
@@ -127,21 +123,11 @@ class MeldungenApi:
         mitglied = self._betrieb.zugang.stand().get("mitglied") or {}
         return mitglied.get("rolle") == "admin"
 
-    def _server_aufruf(self, aufruf) -> dict:
-        """Ruft den Server; ohne Verbindung oder Netz `{fehler}`."""
-        server = self._betrieb.server
-        if server is None or not server.token():
-            return {"fehler": "anmeldung_noetig"}
-        try:
-            return aufruf(server)
-        except ServerNichtErreichbar as fehler:
-            return {"fehler": fehler.code}
-
     @fehler_abfangen
     def meldungen(self) -> dict:
         """Meldungen, die dieses Konto bearbeiten darf: {betreiber, meldungen} oder {fehler}."""
         betreiber = self._ist_betreiber()
-        antwort = self._server_aufruf(lambda s: s.meldungen(betreiber))
+        antwort = server_aufruf(self._betrieb.server, lambda s: s.meldungen(betreiber))
         if "fehler" in antwort:
             return antwort
         roh = antwort.get("meldungen")
@@ -155,19 +141,19 @@ class MeldungenApi:
         """Notiz entfernen oder Meldung ablehnen (`entscheiden`), `nachricht` an den Lead, `pause`
         (Recht des Leads) oder `widerspruch` (nur Betreiber); mit Grund, wo er Pflicht ist.
         """
-        nummer = _ganzzahl(nr)
+        nummer = nr if eingabe.ganz(nr, 1) else None
         sauber = aktion_pruefen(aktion, daten)
         if nummer is None or sauber is None:
             return {"fehler": "ungueltig"}
         betreiber = self._ist_betreiber()
-        return self._server_aufruf(
-            lambda s: s.meldung_bearbeiten(nummer, aktion, sauber, betreiber)
+        return server_aufruf(
+            self._betrieb.server, lambda s: s.meldung_bearbeiten(nummer, aktion, sauber, betreiber)
         )
 
     @fehler_abfangen
     def meine_meldungen(self) -> dict:
         """Eigene Meldungen mit ihrem Ergebnis und dem Namen des Bosses (Mein Konto)."""
-        antwort = self._server_aufruf(lambda s: s.eigene_meldungen())
+        antwort = server_aufruf(self._betrieb.server, lambda s: s.eigene_meldungen())
         roh = antwort.get("meldungen")
         if "fehler" in antwort or not isinstance(roh, list):
             return antwort

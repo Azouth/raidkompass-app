@@ -8,7 +8,7 @@ dynamic = ["version"]
 description = "Raidkompass: Begleiter fuer Guild-Wars-2-Raids (Log-Auswertung, Boss-Guides, arcdps-Einrichtung, Mein Charakter; Windows-App mit Server)"
 requires-python = ">=3.11"
 dependencies = [
-    "werkstatt-kern[ui]>=0.3.3,<0.4",
+    "werkstatt-kern[ui]>=0.3.5,<0.4",
     "httpx",
     "certifi",
     "websockets",

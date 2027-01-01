@@ -143,25 +143,10 @@ class PlanSendenApi:
         return None
 
     @fehler_abfangen
-    def plan_senden(self, slug: str, modus: str, bestaetigt: bool) -> dict:
-        """Sendet den Entwurf eines Bosses an die Gruppe des eigenen Abends. Vor dem ersten Senden
-        eines Abends muss die Seite die Warnung zeigen und mit `bestaetigt` True wiederkommen,
-        sonst `bestaetigung_fehlt`.
-        """
-        if not self._ist_lead():
-            return dict(KEIN_LEAD)
-        if not lead_plan.slug_gueltig(slug) or not lead_plan.modus_gueltig(modus):
-            return {"fehler": "ungueltig"}
-        with self._senden_sperre:
-            fehler = self._senden_erlaubt(bestaetigt)
-            if fehler:
-                return fehler
-            auftrag = self._auftrag((self._eigener_abend() or {}).get("id"))
-            return self._boss_senden(slug, modus, bestaetigt, auftrag)
-
-    @fehler_abfangen
     def plan_alle_senden(self, bestaetigt: bool) -> dict:
-        """Sendet alle Bosse mit Aenderungen; haelt beim ersten Fehler an ({fehler, gesendet})."""
+        """Sendet alle Bosse mit Aenderungen; haelt beim ersten Fehler an ({fehler, gesendet}).
+        Vor dem ersten Senden eines Abends muss die Seite die Warnung zeigen und mit `bestaetigt`
+        True wiederkommen, sonst `bestaetigung_fehlt`."""
         if not self._ist_lead():
             return dict(KEIN_LEAD)
         with self._senden_sperre:

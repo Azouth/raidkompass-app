@@ -10,25 +10,13 @@ from __future__ import annotations
 import threading
 import time
 from collections.abc import Callable
-from datetime import UTC, datetime
 from pathlib import Path
 
-from raidkompass import einstellungen, lead_plan
+from raidkompass import einstellungen, lead_plan, serverzeit
 from raidkompass.app import live_protokoll as protokoll
 from raidkompass.konfig import konfig_datei
 
 UNGESENDET = object()  # noch nichts in dieser Verbindung gesendet
-ZEIT_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
-
-
-def _zeit(text: object) -> float | None:
-    """Sekunden seit 1970 aus einer Serverzeit oder None."""
-    if not isinstance(text, str):
-        return None
-    try:
-        return datetime.strptime(text, ZEIT_FORMAT).replace(tzinfo=UTC).timestamp()
-    except ValueError:
-        return None
 
 
 def ort_pruefen(ort: object) -> dict | None:
@@ -133,7 +121,7 @@ class MitschauStand:
                 return None
             stand = dict(eintrag["stand"])
             jetzt_server = self._wanduhr() + eintrag["versatz"]
-        bis = _zeit(stand.get("bis"))
+        bis = serverzeit.sekunden(stand.get("bis"))
         stand["bis_vor_s"] = max(0, round(jetzt_server - bis)) if bis is not None else None
         stand["nummer"] = eintrag["nummer"]
         stand["aus"] = eintrag["aus"]
@@ -198,7 +186,7 @@ class MitschauStand:
                 self._folgende[abend] = max(0, nachricht["folgende"])
                 return
             stand = _stand_pruefen(nachricht.get("stand"))
-            server = _zeit(nachricht.get("server_zeit"))
+            server = serverzeit.sekunden(nachricht.get("server_zeit"))
             versatz = server - self._wanduhr() if server is not None else 0.0
             alt = self._gezeigt.get(abend)
             aus = stand is None and alt is not None and alt["stand"] is not None
@@ -225,5 +213,8 @@ def _stand_pruefen(stand: object) -> dict | None:
     ort = ort_pruefen({**stand, "offen": True})
     if ort is None or not isinstance(stand.get("offen"), bool):
         return None
-    zeiten = {k: stand.get(k) if _zeit(stand.get(k)) is not None else None for k in ("seit", "bis")}
+    zeiten = {
+        k: stand.get(k) if serverzeit.sekunden(stand.get(k)) is not None else None
+        for k in ("seit", "bis")
+    }
     return {**ort, "offen": stand["offen"], **zeiten}

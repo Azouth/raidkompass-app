@@ -87,6 +87,9 @@ class Betrieb:
         self.stufen = Stand()
         self.ereignisse = Ereignisse(self._ordner, stufen=self.stufen)
         self._start_offen: dict | None = None  # app_start (und update), bis freiwillig an ist
+        # Hoechster Schritt der ersten Einfuehrung und der zuletzt gemeldete (Ereignis `assistent`).
+        self._assistent_schritt: int | None = None
+        self._assistent_gemeldet: int | None = None
         # Karten des Leitstands; nur bei Admins mit offenem Leitstand gefuellt.
         self.karten = Karten()
         self.abend = AbendStand(  # Raid-Abend live (Spur S)
@@ -129,10 +132,7 @@ class Betrieb:
         self._einrichtung_pruefen = einrichtung_pruefen or self._einrichtung_lesen
         self._einrichtung_faellig = True
         self._einrichtung_zeit = 0.0
-        self._alt = {"ok": 0, "abgelehnt": 0, "fehler": 0}
-        self._alt_gemeldet = uhr()
         cfg = konfig_datei("app.json")
-        self._import_melden_s = cfg["ereignisse"]["import_melden_min"] * 60
         self._einrichtung_s = cfg["einrichtung"]["intervall_min"] * 60
         self.latenz = Latenz(self._ordner, cfg["messung"])
         self._symbole: symbole.Symbole | None = None
@@ -189,11 +189,35 @@ class Betrieb:
             stufen = {**stufen, "freiwillig": False}
         if self.stufen.konto is not None and konto != self.stufen.konto:
             self.ereignisse.leeren()
+        # Nur ein Ja desselben Kontos zaehlt, nicht der erste Stand nach dem Start.
+        war_aus = self.stufen.konto is not None and konto == self.stufen.konto
+        war_aus = war_aus and not self.stufen.an("freiwillig")
         self.stufen.setzen(konto, stufen)
         for stufe in STUFEN:
             if not self.stufen.an(stufe):
                 self.ereignisse.stufe_leeren(stufe)
         self._start_melden()
+        self._assistent_melden(ja=war_aus and self.stufen.an("freiwillig"))
+
+    def assistent_schritt(self, schritt: int) -> None:
+        """Merkt den hoechsten erreichten Schritt der ersten Einfuehrung und meldet ihn, wenn
+        `freiwillig` an ist. "Einfuehrung noch einmal ansehen" meldet nichts.
+        """
+        if einstellungen.laden(self._ordner).get("assistent_fertig"):
+            return
+        self._assistent_schritt = max(self._assistent_schritt or 0, schritt)
+        self._assistent_melden()
+
+    def _assistent_melden(self, ja: bool = False) -> None:
+        """Meldet einen neuen Schritt der Einfuehrung; nach einem frischen Ja bei fertiger
+        Einfuehrung einmal `fertig`, damit der Betreiber den aktuellen Stand sieht.
+        """
+        schritt = self._assistent_schritt
+        if schritt is not None and schritt != self._assistent_gemeldet:
+            if self.ereignisse.ereignis("assistent", schritt=schritt) is not None:
+                self._assistent_gemeldet = schritt
+        elif ja and einstellungen.laden(self._ordner).get("assistent_fertig"):
+            self.ereignisse.ereignis("assistent", fertig=True)
 
     def abgemeldet(self) -> None:
         """Abmelden oder Konto geloescht: Warteschlange, Stand der Stufen, Gildenwahl und eine
@@ -296,42 +320,30 @@ class Betrieb:
         log.info("Symbole vorladen: %d fehlen im Cache", anzahl)
 
     def import_melden(self, ergebnisse: list[LogErgebnis]) -> None:
-        """Macht aus den Ergebnissen eines Import-Durchlaufs Ereignisse (siehe Modultext)."""
+        """Wertet einen Import-Durchlauf aus: ein abgelehntes oder fehlerhaftes neues Log meldet
+        nur seinen Grund (`log_problem`). Kaempfe selbst gehen nie an den Server.
+        """
         for e in ergebnisse:
             if e.status == "fehler":
                 self._einrichtung_faellig = True  # ein Importfehler kann an der Einrichtung liegen
             if not e.neu:
-                self._alt["ok" if e.status == "fertig" else e.status] += 1
-            elif e.status == "fertig" and e.kampf_id is not None:
-                self._kampf_melden(e.kampf_id)
+                continue
+            if e.status == "fertig" and e.kampf_id is not None:
+                self._spiel_build_pruefen(e.kampf_id)
             elif e.status in ("abgelehnt", "fehler"):
                 grund = e.grund if e.grund in LOG_GRUENDE else "ei_fehler"
                 self.ereignisse.ereignis("log_problem", grund=grund)
-        jetzt = self._uhr()
-        offen = sum(self._alt.values())
-        nichts_mehr = not ergebnisse
-        if offen and (nichts_mehr or jetzt - self._alt_gemeldet >= self._import_melden_s):
-            self.ereignisse.ereignis("import", **self._alt)
-            self._alt = {"ok": 0, "abgelehnt": 0, "fehler": 0}
-            self._alt_gemeldet = jetzt
 
-    def _kampf_melden(self, kampf_id: int) -> None:
-        """Ereignis `kampf`; ein hoeherer Spielbuild meldet zusaetzlich `spiel_update`."""
+    def _spiel_build_pruefen(self, kampf_id: int) -> None:
+        """Ein hoeherer Spielbuild im neuen Log heisst Spiel-Update: dann die Einrichtung neu
+        pruefen, weil arcdps danach oft veraltet ist. Gemerkt wird das nur auf diesem PC.
+        """
         kampf = self._db.kampf(kampf_id)
-        if not kampf:
-            return
-        self.ereignisse.ereignis(
-            "kampf",
-            boss_id=kampf["boss_id"],
-            boss=str(kampf["boss_name"])[:60],
-            modus=kampf["modus"],
-        )
-        build = kampf.get("gw2_build")
+        build = kampf.get("gw2_build") if kampf else None
         bisher = einstellungen.laden(self._ordner).get("letzter_spiel_build")
         if isinstance(build, int) and (bisher is None or build > bisher):
             einstellungen.setzen(self._ordner, "letzter_spiel_build", build)
             if bisher is not None:
-                self.ereignisse.ereignis("spiel_update", build=build)
                 self._einrichtung_faellig = True
 
     # ------------------------------------------------------------ Einrichtung

@@ -12,6 +12,7 @@ import time
 from collections.abc import Callable, Iterable
 from pathlib import Path
 
+from raidkompass import eingabe
 from raidkompass.dateien import atomar_schreiben, ersetzen
 from raidkompass.import_dienst import LogErgebnis
 
@@ -70,7 +71,7 @@ class Latenz:
             return False
         eintrag: dict = {"t": round(self._jetzt(), 3), "art": art}
         if art != "sichtbar":
-            if not _ganzzahl(kampf_id) or not isinstance(sichtbar, bool):
+            if not eingabe.ganz(kampf_id, 0, KAMPF_ID_MAX - 1) or not isinstance(sichtbar, bool):
                 return False
             eintrag["kampf_id"] = kampf_id
             eintrag["seite"] = (
@@ -117,8 +118,3 @@ class Latenz:
         zeilen = self._pfad.read_text(encoding="utf8").splitlines()[-(self._max // 2) :]
         atomar_schreiben(self._pfad, ("\n".join(zeilen) + "\n").encode("utf8"))
         self._zeilen = len(zeilen)
-
-
-def _ganzzahl(wert: object) -> bool:
-    """Eine Kampfnummer: ganze Zahl (kein Wahrheitswert), nicht negativ, nicht absurd gross."""
-    return isinstance(wert, int) and not isinstance(wert, bool) and 0 <= wert < KAMPF_ID_MAX

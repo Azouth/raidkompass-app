@@ -74,7 +74,7 @@ class NotenVerlauf:
 
     def _alle(self) -> list[dict]:
         """Alle eigenen Kaempfe mit wirksamem Massstab, aelteste zuerst."""
-        with self._db.verbinden() as db:
+        with self._db.lesen() as db:
             zeilen = [dict(z) for z in db.execute(_SQL).fetchall()]
         vorschlaege: dict = {}
         for z in zeilen:

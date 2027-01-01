@@ -1249,7 +1249,7 @@
     },
     "handlungsbedarf": {
       "name": "Braucht Hilfe",
-      "erklaerung": "Das Mitglied bat um Hilfe, wartet auf Freischaltung oder seine Einrichtung hakt. Ebenso bei Fehlern in den letzten 24 Std., alter Version oder ohne Log seit Raidbeginn."
+      "erklaerung": "Das Mitglied bat um Hilfe, wartet auf Freischaltung oder seine Einrichtung hakt. Ebenso bei Fehlern in den letzten 24 Std. oder alter Version."
     },
     "freigabe": {
       "name": "Freigabe",
@@ -1816,11 +1816,11 @@
   "datenschutz_kurz": {
     "neu_titel": "Du bist angemeldet",
     "wartet": "Die Freischaltung kommt noch. Richte solange schon alles ein.",
-    "neu_text": "Raidkompass sieht, ob deine App online ist und welche Version sie hat.",
+    "neu_text": "Raidkompass sieht, ob deine App online ist und welche Version sie hat. Es sieht auch, an welchem Tag du zuletzt da warst.",
     "update_titel": "Neu beim Datenschutz",
-    "update_text": "Raid-Leads zeichnen jetzt im Guide, und die Gruppe sieht es live. Mitglieder können den Plan auf ihren PC übernehmen.",
+    "update_text": "Der Admin sieht jetzt auch, an welchem Tag du zuletzt da warst. Hast du widersprochen oder „Mehr Infos“ abgelehnt, sieht er ihn nicht.",
     "update_online": "Deine Logs bleiben wie bisher auf deinem PC.",
-    "update_ohne_konto": "Raid-Leads zeichnen jetzt im Guide, und die Gruppe sieht es live. Die neuen Nutzungsbedingungen nimmst du bei der Anmeldung an.",
+    "update_ohne_konto": "Mit Konto sieht der Admin jetzt, wann du zuletzt da warst. Ohne Konto ändert sich für dich nichts.",
     "frage": "Darf die App Fehler melden?",
     "frage_text": "Dann kann das Raidkompass-Team Probleme schneller beheben. Gemeldet wird nur: welcher Fehler wo im Raidkompass-Code, wann und wie oft, App-Version, dein Konto. Keine Dateien von dir, keine Namen aus deinen Logs.",
     "frage_wahl": "Deine Wahl ändert nichts an der Freischaltung. Ändern kannst du sie jederzeit unter „Mein Konto“.",
@@ -1920,7 +1920,7 @@
   },
   "freiwillig_neu": {
     "titel": "Mehr Infos: kurze Nachfrage",
-    "text": "Du hast „Mehr Infos für den Admin“ eingeschaltet. Unser Text dazu war zu kurz: Er nannte nicht alles, was die App meldet.",
+    "text": "Du hast „Mehr Infos für den Admin“ eingeschaltet. Wir haben geändert, was die App dafür meldet: keine Kämpfe mehr, dafür den Schritt der Einführung.",
     "frage": "Soll „Mehr Infos“ anbleiben?",
     "wahl": "Deine Wahl ändert nichts an der Freischaltung. Bis zur Antwort meldet die App davon nichts.",
     "ja": "Ja, anlassen",
@@ -1978,11 +1978,14 @@
     "offline_seit": "Offline, zuletzt online {vor}",
     "zuletzt_aktiv": "Zuletzt aktiv",
     "einrichtung": "Einrichtung",
-    "letzter_kampf": "Letzter Kampf",
     "letzter_fehler": "Letzter Fehler",
     "fehler_text": "{code} in {modul} ({anzahl}×), {zeit}",
-    "kampf_text": "{boss}, {zeit}",
-    "seit": "Konto angelegt",
+    "seit": "Angemeldet seit",
+    "zuletzt_da": "Zuletzt da",
+    "einfuehrung": "Einführung",
+    "einfuehrung_fertig": "Fertig",
+    "einfuehrung_schritt": "Schritt {n} von {gesamt} ({name})",
+    "einfuehrung_angemeldet": "Mindestens Schritt 2 (angemeldet)",
     "anmeldung": "Letzte Anmeldung",
     "gesperrt_bis": "Gesperrt bis",
     "unbefristet": "unbefristet",
@@ -2050,26 +2053,25 @@
     "fehler_ein": "Fehlerberichte einschalten",
     "fehler_aus": "Fehlerberichte ausschalten",
     "freiwillig_titel": "Mehr Infos für den Admin",
-    "freiwillig_text": "Kämpfe, Aktivität und Einrichtung für die Seite „Admin“ des Betreibers. Ohne dein Einschalten bleibt das aus.",
+    "freiwillig_text": "Nutzung und Einrichtung für die Seite „Admin“ des Betreibers. Ohne dein Einschalten bleibt das aus.",
     "freiwillig_ja": "Ja, einschalten",
     "betreiber_anzeige_titel": "Anzeige für den Admin",
-    "betreiber_anzeige_text": "Der Admin sieht, ob deine App verbunden ist und welche Version läuft.",
+    "betreiber_anzeige_text": "Der Admin sieht, ob deine App verbunden ist und welche Version läuft. Er sieht auch, an welchem Tag du zuletzt da warst. Ein Nein zu „Mehr Infos“ blendet den Tag aus.",
     "widersprechen": "Widersprechen",
-    "widerspruch_frage": "Wirklich widersprechen? Der Server löscht die gespeicherte Version sofort.",
+    "widerspruch_frage": "Wirklich widersprechen? Dann sieht der Admin nicht mehr, wann du zuletzt da warst. Die gespeicherte Version löscht der Server sofort.",
     "widerspruch_ja": "Ja, widersprechen",
     "widerspruch_zurueck": "Widerspruch zurücknehmen",
     "arcdps_knopf": "Jetzt einrichten",
     "freiwillig_zustimmung": "Dann sieht nur der Betreiber unter „Admin“:",
     "freiwillig_liste": {
-      "kaempfe": "deine Kämpfe: Boss, Modus, Zeit",
-      "logs": "Probleme mit Logs: Anzahl und Grund",
-      "app": "App-Starts und Updates von App und Spiel",
+      "logs": "Probleme mit neuen Logs: der Grund je Log",
+      "app": "App-Starts und Updates der App",
       "zuletzt": "ob die App offen ist, seit wann, und ob du sie benutzt",
       "zuvor": "wann du sie zuletzt offen hattest und benutzt hast",
       "einrichtung": "deine Einrichtung: Prüfergebnis, Versionen und Einstellungen der Addons",
       "groesse": "Zahl und Größe deiner Logs, nie Pfade",
-      "einfuehrung": "ob du die Einführung fertig hast",
-      "arcdps": "das Ergebnis von „Für mich einrichten“"
+      "einfuehrung": "bis zu welchem Schritt du die Einführung gemacht hast",
+      "arcdps": "ob „Jetzt einrichten“ für arcdps geklappt hat, sonst der Grund"
     },
     "freiwillig_ende": "Abschalten geht jederzeit. Dann löscht der Server diese Daten sofort."
   },
@@ -2108,13 +2110,6 @@
       "wartet": "Wartet auf Freischaltung",
       "hilfe": "Hilfe angefragt"
     },
-    "raidbeginn": "Wann fängt der Raid an?",
-    "raidbeginn_auto": "Wieder automatisch",
-    "raidbeginn_beispiel": "z. B. 20:00",
-    "raidbeginn_falsch": "Bitte als Uhrzeit mit 24 Stunden eingeben, z. B. 20:00.",
-    "raidbeginn_automatisch": "Automatisch: dein erster eigener Raid- oder Fraktal-Kampf heute.",
-    "raidbeginn_hand": "Von dir eingestellt.",
-    "raidbeginn_keiner": "Heute noch kein eigener Kampf. Ohne Raidbeginn gibt es keine Meldung „Kein Log seit Raidbeginn“.",
     "gilden": "Gilden",
     "gilde_ohne_bot": "{name} (ohne Bot)",
     "gilde_ohne_bot_tipp": "Kein Bot auf dem Discord-Server. Mitglieder melden sich alle {tage} Tage neu bei Discord an.",
@@ -2132,16 +2127,13 @@
       "einrichtung_rot": "Einrichtung: Fehler",
       "einrichtung_gelb": "Einrichtung: Hinweis",
       "fehler": "Fehler in den letzten 24 Std.",
-      "version_alt": "Alte App-Version",
-      "kein_log": "Kein Log seit Raidbeginn"
+      "version_alt": "Alte App-Version"
     },
     "version": "Version {version}",
     "version_unbekannt": "Version unbekannt",
-    "letzter_kampf": "Letzter Kampf",
     "zuletzt_aktiv": "Zuletzt aktiv",
     "jetzt": "jetzt",
     "freischalten": "Freischalten",
-    "wartet_seit": "Angemeldet am {zeit}",
     "oeffnen": "Details zu {name} öffnen",
     "leer": "Noch keine Mitglieder. Sobald sich jemand mit Discord anmeldet, erscheint er hier.",
     "leer_filter": "Für diesen Filter gibt es gerade niemanden.",
@@ -2161,7 +2153,6 @@
     "sperre_bis": "Gesperrt bis (leer heißt unbefristet)",
     "sperren_ja": "Unbefristet sperren",
     "sperren_bis_ja": "Sperren bis {datum}",
-    "raidbeginn_warnung": "Dann warnt die App, wenn jemand {minuten} Minuten nach Raidbeginn kein Log hat.",
     "gruppe_jetzt": "Braucht dich jetzt",
     "gruppe_jetzt_text": "Hilfe angefragt oder wartet auf Freischaltung",
     "gruppe_rest": "Alle anderen",
@@ -2385,20 +2376,11 @@
     "app_start": {
       "v1": "App gestartet (Version {version})"
     },
-    "kampf": {
-      "v1": "Kampf ausgewertet: {boss}"
-    },
-    "import": {
-      "v1": "Alte Logs eingelesen: {ok} ausgewertet, {abgelehnt} nicht auswertbar, {fehler} mit Fehler"
-    },
     "log_problem": {
       "v1": "Log nicht auswertbar: {grund}"
     },
     "einrichtung": {
       "v1": "Einrichtung geprüft: {ampel}"
-    },
-    "spiel_update": {
-      "v1": "Spiel-Update erkannt (Build {build})"
     },
     "update": {
       "v1": "App aktualisiert von {von} auf {nach}"
@@ -2407,7 +2389,8 @@
       "v1": "Fehler in der App: {code} in {modul}, Zeile {zeile}"
     },
     "assistent": {
-      "v1": "Einrichtungs-Assistent abgeschlossen"
+      "v1": "Einrichtungs-Assistent abgeschlossen",
+      "v2": "Einführung: {einfuehrung}"
     },
     "anmeldung": {
       "v1": "Angemeldet"
@@ -2550,6 +2533,14 @@
     "beispiel_quickness_text": "So lange hatte deine Gruppe Quickness.",
     "s2_titel": "Anmeldung",
     "s2_ohne_server": "Diese Version braucht keine Anmeldung.",
+    "s2_mehr_titel": "Deine Aktivität in Raidkompass",
+    "s2_mehr_frage": "Dürfen wir sehen, wann und wie du Raidkompass nutzt? Dazu gehört auch, ob deine Einrichtung klappt. So erkennen wir, wo es hakt, und können die App verbessern.",
+    "s2_mehr_was": "Was genau?",
+    "s2_mehr_dauer": "Einzelne Meldungen löscht der Server nach 30 Tagen. Vom Rest behält er nur den letzten Stand. Sagst du Nein, sieht der Admin auch deinen letzten Besuchstag nicht.",
+    "s2_mehr_gleich": "Das ist freiwillig. App und Hilfe bekommst du auch bei einem Nein. Ändern kannst du es jederzeit unter „Mein Konto“ bei „Mehr Infos“.",
+    "s2_mehr_ja": "Ja, weiter",
+    "s2_mehr_nein": "Nein, weiter",
+    "s2_mehr_ueberspringen": "Später entscheiden",
     "s3_titel": "arcdps einrichten",
     "s3_bild_spiel": "Du spielst mit arcdps",
     "s3_bild_log": "arcdps speichert ein Log",

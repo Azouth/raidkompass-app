@@ -89,7 +89,6 @@ svg.lp-bearbeiten { cursor: crosshair; }
 .ms-dialog { width: min(520px, calc(100vw - 48px)); padding: 24px 26px; background: var(--panel); color: var(--text);
   border: 1px solid var(--border-strong); border-radius: var(--radius);
   box-shadow: 0 20px 60px color-mix(in srgb, var(--bg) 80%, transparent); }
-.ms-dialog::backdrop { background: color-mix(in srgb, var(--bg) 70%, transparent); }
 .ms-dialog h2 { margin: 0 0 10px; font-size: 19px; }
 .ms-dialog p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.5; color: var(--text-gedaempft); }
 .ms-dialog ul { margin: 0 0 14px; padding: 10px 14px 10px 30px; background: var(--panel-hover); border-radius: var(--radius-klein);

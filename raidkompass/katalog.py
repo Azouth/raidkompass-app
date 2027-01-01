@@ -13,7 +13,7 @@ import re
 import sys
 
 from raidkompass import sprache
-from raidkompass.konfig import geteilt
+from raidkompass.konfig import konfig_datei
 
 KATALOG_DATEI = "mechanik_katalog.json"
 TEXTFELDER = ("ei_voll", "was", "ausweichen", "fuer_lead")
@@ -21,14 +21,16 @@ KEIN_KATALOG = "keiner"
 
 
 def laden() -> dict:
-    """Der ganze Katalog in der Sprache der App, geteilt (`konfig.geteilt`), darum nie
+    """Der ganze Katalog in der Sprache der App, geteilt, darum nie
     veraendern."""
     return _laden(sprache.aktuell())
 
 
 @functools.cache
 def _laden(code: str) -> dict:
-    return sprache.ueberlagern("mechanik_katalog", "mechanik_katalog", geteilt(KATALOG_DATEI), code)
+    return sprache.ueberlagern(
+        "mechanik_katalog", "mechanik_katalog", konfig_datei(KATALOG_DATEI), code
+    )
 
 
 def boss(trigger_id: int) -> dict | None:

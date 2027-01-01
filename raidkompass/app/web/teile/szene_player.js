@@ -6,7 +6,7 @@
    bei reduzierter Bewegung (App.ruhig) starten Standbilder, "Bewegung abspielen" bleibt waehlbar. */
 
 const SzenePlayer = (() => {
-  const { el, mit } = Dom;
+  const { el, mit, knopf } = Dom;
   const t = (schluessel, werte) => App.t(`guide_szenen.${schluessel}`, werte);
   // Ebenen, die die Lupe spiegelt: alles Gezeichnete ohne Texte (Namen waeren dort riesig).
   const LUPE_EBENEN = ["gelaende", "boden", "zonen", "gefahr", "telegraphen", "objekte", "figuren", "koepfe", "pfeile", "du"];
@@ -156,17 +156,6 @@ const SzenePlayer = (() => {
     if (!Array.isArray(ausschnitt) || ausschnitt.length !== 4 || !r) return ausschnitt;
     const deckt = ausschnitt[0] <= r[0] && ausschnitt[1] <= r[1] && ausschnitt[2] >= r[2] && ausschnitt[3] >= r[3];
     return deckt ? undefined : ausschnitt;
-  }
-
-  function knopf(klasse, inhalt, aktion, titel) {
-    const k = mit("button", klasse, ...inhalt);
-    k.type = "button";
-    if (titel) {
-      k.title = titel;
-      k.setAttribute("aria-label", titel);
-    }
-    k.addEventListener("click", aktion);
-    return k;
   }
 
   function einbauen(ziel, { arena, eintrag, variante, optionen = {} }) {
@@ -423,7 +412,7 @@ const SzenePlayer = (() => {
 
     /* ------------------------------------------------------------ Bedienung */
 
-    const play = knopf("sz-play", [], () => (lage.laeuft ? anhalten() : abspielen()));
+    const play = knopf([], () => (lage.laeuft ? anhalten() : abspielen()), { klasse: "sz-play" });
     const schiene = el("div", "sz-schiene");
     const fuellung = el("div", "sz-schiene-fuellung");
     schiene.append(fuellung);
@@ -434,10 +423,10 @@ const SzenePlayer = (() => {
       zeitSetzen(((e.clientX - r.left) / r.width) * dauer);
     });
     const uhr = el("span", "sz-uhr mono");
-    const schleifeKnopf = knopf("chip sz-schleife", [t("schleife")], () => schleife(!lage.schleife));
+    const schleifeKnopf = knopf(t("schleife"), () => schleife(!lage.schleife), { klasse: "chip sz-schleife" });
     // Ein Knopf schaltet die Tempi der Reihe nach durch (wie die Vorlage): die Leiste bleibt einzeilig.
     const tempi = (optionen.tempi || [1]).filter((x) => typeof x === "number" && x > 0);
-    const tempoKnopf = knopf("chip sz-tempo", [], () => tempoSetzen(tempi[(tempi.indexOf(lage.tempo) + 1) % tempi.length]));
+    const tempoKnopf = knopf([], () => tempoSetzen(tempi[(tempi.indexOf(lage.tempo) + 1) % tempi.length]), { klasse: "chip sz-tempo" });
     // Kennzeichen ("10x schneller") neben der Kampfzeit: auf der Karte verdeckte es Beschriftungen.
     const leiste = mit("div", "sz-bedien", play, schiene, mit("div", "sz-zeit", uhr, kennzeichen), schleifeKnopf, tempoKnopf);
     // Die Zeichen bleiben unter der Karte, die Uebersicht hat rechts mehr Platz.
@@ -476,7 +465,7 @@ const SzenePlayer = (() => {
     function schritteZeichnen() {
       const reihe = schritteJetzt();
       schrittListe.replaceChildren(...reihe.map((s, i) => {
-        const k = knopf("sz-schritt", [el("span", "sz-nr", App.zahl(i + 1)), el("span", "", s.ansage || s.id)], () => schrittWaehlen(s.id));
+        const k = knopf([el("span", "sz-nr", App.zahl(i + 1)), el("span", "", s.ansage || s.id)], () => schrittWaehlen(s.id), { klasse: "sz-schritt" });
         const kampfzeit = SzeneZeit.wertBei(szene.uhr, s.t);
         if (mitKampfzeit && typeof kampfzeit === "number") {
           const zeit = el("time", "", uhrText(kampfzeit));
@@ -488,7 +477,7 @@ const SzenePlayer = (() => {
       }));
       for (const m of schiene.querySelectorAll(".sz-marke, .sz-sprung")) m.remove();
       reihe.forEach((s, i) => {
-        const m = knopf("sz-marke", [el("span", "", App.zahl(i + 1))], () => schrittWaehlen(s.id), t("zum_schritt", { nr: App.zahl(i + 1), ansage: s.ansage || s.id }));
+        const m = knopf(el("span", "", App.zahl(i + 1)), () => schrittWaehlen(s.id), { klasse: "sz-marke", titel: t("zum_schritt", { nr: App.zahl(i + 1), ansage: s.ansage || s.id }) });
         m.dataset.schritt = s.id;
         m.style.left = `${(100 * s.t) / dauer}%`;
         schiene.append(m);
@@ -659,9 +648,7 @@ const SzenePlayer = (() => {
       variantenWahl.hidden = varianten.length < 2;
       variantenWahl.replaceChildren(...varianten.map((v) => {
         const an = v.id === lage.variante;
-        const k = knopf(`chip sz-variante art-${["richtig", "falsch", "wahl"].includes(v.art) ? v.art : "wahl"}${an ? " an" : ""}`,
-          [v.art === "falsch" ? el("span", "sz-zeichen", "✕") : v.art === "richtig" ? el("span", "sz-zeichen", "✓") : null, v.name || v.id],
-          () => varianteWaehlen(v.id));
+        const k = knopf([v.art === "falsch" ? el("span", "sz-zeichen", "✕") : v.art === "richtig" ? el("span", "sz-zeichen", "✓") : null, v.name || v.id], () => varianteWaehlen(v.id), { klasse: `chip sz-variante art-${["richtig", "falsch", "wahl"].includes(v.art) ? v.art : "wahl"}${an ? " an" : ""}` });
         k.setAttribute("aria-pressed", String(an));
         k.dataset.variante = v.id;
         return k;
@@ -2110,5 +2097,5 @@ const SzenePlayer = (() => {
     return player;
   }
 
-  return { einbauen, uhrText, kopfPlatz };
+  return { einbauen, kopfPlatz };
 })();

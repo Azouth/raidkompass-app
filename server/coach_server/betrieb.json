@@ -59,8 +59,10 @@
     "browser_andere": "en"
   },
   "texte": {
-    "_freiwillig": "Einwilligung Mehr Infos (Stufe freiwillig): Wer unter dieser Textversion (datenschutz.json textversionen.freiwillig) Ja gesagt hat, wird in der App neu gefragt (hello mitglied.freiwillig_neu). Fassung 3 nennt alles, was die App meldet (1.2.1).",
-    "freiwillig_fragen_unter": 3
+    "_freiwillig": "Einwilligung Mehr Infos (Stufe freiwillig): Wer unter dieser Textversion (datenschutz.json textversionen.freiwillig) Ja gesagt hat, wird in der App neu gefragt (hello mitglied.freiwillig_neu). Fassung 3 nennt alles, was die App meldet (1.2.1). Fassung 4 meldet keine Kaempfe mehr, dafuer den erreichten Schritt der Einfuehrung.",
+    "freiwillig_fragen_unter": 4,
+    "_zuletzt_da": "Der Admin sieht den Tag des letzten Kontakts erst, wenn das Mitglied eine App ab dieser Version benutzt hat: Sie zeigt den Hinweis dazu (Kurzinfo 14). 1.4.0 kennt ihn noch nicht.",
+    "zuletzt_da_ab_version": "1.4.1"
   },
   "gilden": {
     "_zweck": "Mehrere Gilden: an schaltet neue Gildenfunktionen frei; Fristen in Tagen.",

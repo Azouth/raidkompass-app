@@ -10,8 +10,8 @@ from __future__ import annotations
 
 import math
 from collections.abc import Callable, Iterable, Mapping, Sequence
-from datetime import UTC, datetime
 
+from raidkompass import serverzeit
 from raidkompass.konfig import konfig_datei
 
 BOSSE_MAX = 40  # wie das Schema des Servers
@@ -31,13 +31,6 @@ def _zahl(wert: object) -> bool:
 
 def _sekunden(ms: float) -> int:
     return min(ZEIT_MAX_S, max(1, round(ms / 1000)))
-
-
-def _zeit(text: str) -> datetime | None:
-    try:
-        return datetime.strptime(text, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC)
-    except (TypeError, ValueError):
-        return None
 
 
 def _kill_ms(aufzeichnungen: Iterable[Mapping]) -> float | None:
@@ -94,7 +87,7 @@ def zusammenfassung(
             continue
         erster = versuch[0]
         for k in versuch:
-            start = _zeit(k.get("start_utc") or "")
+            start = serverzeit.lesen(k.get("start_utc") or "")
             if start is not None:
                 schluss = start.timestamp() + (k.get("dauer_ms") or 0) / 1000
                 anfang = start.timestamp() if anfang is None else min(anfang, start.timestamp())

@@ -35,6 +35,18 @@ class ServerNichtErreichbar(Exception):
         return "zu_viele_anfragen" if str(self) == "429" else "nicht_erreichbar"
 
 
+def server_aufruf(server, aufruf) -> dict:
+    """Ruft `aufruf(server)` fuer eine Kontoaktion; ohne Server, Anmeldung oder Netz `{fehler}`."""
+    if server is None:
+        return {"fehler": "kein_server"}
+    if not server.token():
+        return {"fehler": "anmeldung_noetig"}
+    try:
+        return aufruf(server)
+    except ServerNichtErreichbar as fehler:
+        return {"fehler": fehler.code}
+
+
 class ServerVerbindung:
     """REST-Aufrufe an den Server; `http` ist in Tests ein FastAPI-TestClient."""
 

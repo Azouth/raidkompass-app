@@ -64,6 +64,17 @@ def stufen(c: Connection, mitglied_id: int) -> dict[str, bool]:
     return wirksam
 
 
+def abgelehnt(c: Connection, mitglied_id: int, art: str) -> bool:
+    """Ob das Mitglied die Stufe ausdruecklich ausgeschaltet hat; nie gewaehlt zaehlt nicht."""
+    return (
+        c.execute(
+            "SELECT 1 FROM entscheidungen WHERE mitglied_id = ? AND art = ? AND wert = 'aus'",
+            (mitglied_id, art),
+        ).fetchone()
+        is not None
+    )
+
+
 def freiwillig_neu(d: Dienste, c: Connection, mitglied_id: int) -> bool:
     """Ob die App "Mehr Infos" neu fragen soll. Der Server speichert weiter, was eine alte App
     schickt; ab App 1.2.1 sendet sie bis zur Antwort nichts.

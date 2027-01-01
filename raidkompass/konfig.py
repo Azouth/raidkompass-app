@@ -7,7 +7,6 @@ auch).
 
 from __future__ import annotations
 
-import functools
 import json
 import os
 from dataclasses import dataclass
@@ -31,6 +30,9 @@ class Konfig:
 
 
 WERKZEUG_KONFIG = PAKET / "werkzeuge" / "konfig"
+# Gelesene Dateien je Pfad mit ihrem Stand (Aenderungszeit, Groesse): Werkzeuge schreiben Konfig
+# zur Laufzeit, darum wird bei geaendertem Stand neu gelesen statt ein alter Inhalt geliefert.
+_GELESEN: dict[Path, tuple[tuple[int, int], dict]] = {}
 
 
 def konfig_pfad(name: str) -> Path:
@@ -38,28 +40,31 @@ def konfig_pfad(name: str) -> Path:
     return PAKET / "konfig" / name
 
 
+def _lesen(pfad: Path) -> dict:
+    """Liest eine JSON-Datei ohne Zwischenspeicher."""
+    return json.loads(pfad.read_text(encoding="utf8"))
+
+
+def _geteilt(pfad: Path) -> dict:
+    datei = pfad.stat()
+    stand = (datei.st_mtime_ns, datei.st_size)
+    treffer = _GELESEN.get(pfad)
+    if treffer is not None and treffer[0] == stand:
+        return treffer[1]
+    daten = _lesen(pfad)
+    _GELESEN[pfad] = (stand, daten)
+    return daten
+
+
 def konfig_datei(name: str) -> dict:
-    """Liest eine mitgelieferte JSON-Konfig-Datei (eigene Kopie, darf veraendert werden)."""
-    return json.loads(konfig_pfad(name).read_text(encoding="utf8"))
+    """Mitgelieferte JSON-Konfig, einmal gelesen und von allen geteilt, darum nie veraendern (wer
+    aendern will, nimmt `copy.deepcopy`). Aendert sich die Datei, kommt der neue Inhalt."""
+    return _geteilt(konfig_pfad(name))
 
 
 def werkzeug_konfig_datei(name: str) -> dict:
-    """Liest eine Konfig-Datei der Werkzeuge (`werkzeuge/konfig/`, nicht in der Exe)."""
-    return json.loads((WERKZEUG_KONFIG / name).read_text(encoding="utf8"))
-
-
-@functools.cache
-def werkzeug_geteilt(name: str) -> dict:
-    """Wie `werkzeug_konfig_datei`, aber einmal gelesen und geteilt, darum nie veraendern."""
-    return werkzeug_konfig_datei(name)
-
-
-@functools.cache
-def geteilt(name: str) -> dict:
-    """Wie `konfig_datei`, aber einmal gelesen und von allen geteilt, darum nie veraendern; wer
-    aendern will, nimmt `konfig_datei` oder eine Kopie.
-    """
-    return konfig_datei(name)
+    """Wie `konfig_datei` fuer die Konfig der Werkzeuge (`werkzeuge/konfig/`, nicht in der Exe)."""
+    return _geteilt(WERKZEUG_KONFIG / name)
 
 
 def daten_ordner(pack_id: str, umgebung: dict | None = None) -> Path:

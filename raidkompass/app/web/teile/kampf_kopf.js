@@ -62,9 +62,6 @@ const KampfKopf = (() => {
     return `${link || App.esc(kurz)}${Grafik.frage(titel, text(m.was[eiName]))}${nurCm}`;
   }
 
-  /** Name eines Spielers ueber seine Nummer im Kampfbericht. */
-  const spielerName = (b, nr) => text((liste(b.spieler).find((s) => s.nr === nr) || {}).name) || "?";
-
   /** "1 Down, 2 Tode" (Einzahl und Mehrzahl, nur was vorkommt). */
   function downsTode(downs, tode) {
     const teil = (art, n) => t(`anzahl.${art}_${n === 1 ? "1" : "n"}`, { n });
@@ -403,5 +400,5 @@ const KampfKopf = (() => {
     return `<section class="karte anim kopf-karte">${inhalt}${vorlaeufig}</section>`;
   }
 
-  return { karte, werteZeigen, satzText, mechanikNamen, mechanik, spielerName, downsTode, rolleName, rolleHtml };
+  return { karte, werteZeigen, satzText, mechanikNamen, mechanik, rolleName, rolleHtml };
 })();

@@ -11,10 +11,9 @@ import json
 import threading
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import UTC, datetime
 from pathlib import Path
 
-from raidkompass import lead_plan
+from raidkompass import eingabe, lead_plan, serverzeit
 from raidkompass.dateien import atomar_schreiben
 from raidkompass.lokale_daten import PLAN_DATEI, beiseitelegen
 
@@ -61,7 +60,7 @@ def _herkunft(wert: object) -> dict | None:
     if not isinstance(wert, dict) or set(wert) != set(HERKUNFT):
         return None
     zahlen = [wert[k] for k in ("abend", "version", "konto")]
-    if not all(isinstance(z, int) and not isinstance(z, bool) and z >= 0 for z in zahlen):
+    if not all(eingabe.ganz(z, 0) for z in zahlen):
         return None
     grenze = lead_plan.regeln()["herkunft_text_max"]
     texte = [wert["lead"], wert["zeit"]]
@@ -260,7 +259,7 @@ def aendern(
         neu, fehler = art.pruefen(aenderung(datei), True)
         if fehler:
             return {"fehler": "ungueltig", "meldungen": fehler}
-        neu["geaendert"] = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+        neu["geaendert"] = serverzeit.jetzt()
         daten = art.text(neu).encode("utf8")
         if len(daten) > _grenze():
             return {"fehler": "datei_voll"}

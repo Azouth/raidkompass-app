@@ -30,8 +30,8 @@
   /** Uhrzeit "19:02" (Ortszeit) des Starts eines gestarteten Abends; Tag-Abende haben keine eigene Startzeit. */
   function startText(abend) {
     if (abend.art !== "gestartet") return "";
-    const d = new Date(text(abend.start_utc));
-    return Number.isNaN(d.getTime()) ? "" : ` ${App.datum(d, { hour: "2-digit", minute: "2-digit" })}`;
+    const uhr = Darstellung.uhrzeit(abend.start_utc, "");
+    return uhr ? ` ${uhr}` : "";
   }
 
   /** Karte mit Anker fuer die Sprungleiste; `rechts` steht neben dem Titel (z. B. die Versuchswahl). */
@@ -274,12 +274,6 @@
 
   const liste_ = (x) => (Array.isArray(x) ? x.filter(istObjekt) : []);
 
-  /** Uhrzeit "19:02" (Ortszeit) aus einem UTC-Text des Servers; ohne gueltigen Text "–". */
-  function uhrzeit(utc) {
-    const d = new Date(typeof utc === "string" && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(utc) ? utc : "");
-    return Number.isNaN(d.getTime()) ? "–" : App.datum(d, { hour: "2-digit", minute: "2-digit" });
-  }
-
   /** Laufende Abende fuer Mitglieder (`abende`); ein Fehler zeigt sich wie "keiner laeuft". */
   async function laufendeLaden() {
     const antwort = await App.api("abende");
@@ -338,7 +332,7 @@
     zeilen.className = "ab-laufend";
     for (const a of d.laufend) {
       const zeile = document.createElement("li");
-      zeile.textContent = t("mitglied.laeuft", { name: text(a.lead_name) || "?", zeit: uhrzeit(a.start) });
+      zeile.textContent = t("mitglied.laeuft", { name: text(a.lead_name) || "?", zeit: Darstellung.uhrzeit(a.start) });
       zeilen.append(zeile);
     }
     // Die Abend-Wahl braucht nur ihren Bereich; nach einer Wahl gibt es hier keinen Plan nachzuladen.

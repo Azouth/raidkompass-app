@@ -11,7 +11,7 @@ import re
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 
-from raidkompass import sprache
+from raidkompass import eingabe, sprache
 from raidkompass.app.api_admin import ROLLEN as VERGEBBARE_ROLLEN
 from raidkompass.app.api_system import ERLAUBT
 from raidkompass.app.spiegel_namen import (
@@ -165,8 +165,7 @@ def _bool(wert: object) -> bool | None:
 
 
 def _zahl(wert: object, hoechst: int = 10**9) -> int | None:
-    ganz = isinstance(wert, int) and not isinstance(wert, bool)
-    return wert if ganz and 0 <= wert <= hoechst else None
+    return wert if eingabe.ganz(wert, 0, hoechst) else None
 
 
 def _aus(wert: object, erlaubt: tuple[str, ...]) -> str | None:

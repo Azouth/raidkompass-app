@@ -12,13 +12,6 @@ const TermineVerwalten = (() => {
   const FARBE = { offen: "gruen", laeuft: "akzent", vorbei: "grau", abgesagt: "rot" };
   let erledigt = null; // Rueckmeldung des Verwalters ueber das Neuzeichnen der Seite hinweg
 
-  function meldungFeld() {
-    const p = el("p", "zugang-meldung");
-    p.setAttribute("role", "alert");
-    p.hidden = true;
-    return p;
-  }
-
   /** Eine Zeile je Termin. `aktion(art, termin, grund)` fuehrt aus und gibt die Antwort; `fertig(text)` danach. */
   function zeile(termin, opt, meldung) {
     const text = mit("div", "gl-text", el("strong", "", termin.titel),
@@ -40,11 +33,12 @@ const TermineVerwalten = (() => {
         label.htmlFor = grund.id;
         teile.push(mit("div", "feld breit", label, grund));
       }
-      const los = knopf(t(`${art}_ja`), async () => {
+      const box = el("div", "gl-ablehnen");
+      block.append(box);
+      Dom.rueckfrage(box, teile, [t(`${art}_ja`), async (los) => {
         const g = grund ? grund.value.trim() : "";
         if (grund && g.length < GRUND_MIN) {
-          meldung.hidden = false;
-          meldung.textContent = t("grund_fehlt");
+          Dom.melden(meldung, t("grund_fehlt"));
           grund.focus();
           return;
         }
@@ -52,16 +46,11 @@ const TermineVerwalten = (() => {
         const r = await opt.aktion(art, termin, g);
         los.disabled = false;
         if (r.fehler) {
-          meldung.hidden = false;
-          meldung.textContent = Darstellung.fehlerText(r.fehler);
+          Dom.melden(meldung, Darstellung.fehlerText(r.fehler));
           return;
         }
         opt.fertig(t(`${art}_fertig`, { titel: termin.titel }));
-      });
-      los.classList.add("gefahr");
-      const box = mit("div", "gl-ablehnen", ...teile, mit("div", "knoepfe", los, knopf(App.t("konto.abbrechen"), () => box.remove())));
-      block.append(box);
-      (grund || los).focus();
+      }], [App.t("konto.abbrechen"), () => box.remove()], { fokus: grund, zeile: true });
     };
     const knoepfe = mit("div", "knoepfe",
       termin.status === "offen" ? knopf(t("absagen"), () => frage("absagen")) : null,
@@ -72,7 +61,7 @@ const TermineVerwalten = (() => {
 
   /** Liste in einen Behaelter; `erledigt`: Rueckmeldung nach der letzten Aktion. */
   function liste(termine, opt, erledigt) {
-    const meldung = meldungFeld();
+    const meldung = Dom.meldung();
     const teile = erledigt ? [el("p", "gl-erledigt", `✓ ${erledigt}`)] : [];
     if (!termine.length) teile.push(el("p", "klein", t("leer")));
     teile.push(...termine.map((x) => zeile(x, opt, meldung)), meldung);
@@ -95,12 +84,11 @@ const TermineVerwalten = (() => {
       Aufklappen und nach jeder Aktion neu. */
   function aufklappen(gilde) {
     const platz = mit("div", "tv-admin");
-    const fehler = meldungFeld();
+    const fehler = Dom.meldung();
     const laden = async (fertig) => {
       const r = await App.api("admin_termine", gilde.id);
       if (r.fehler) {
-        fehler.hidden = false;
-        fehler.textContent = Darstellung.fehlerText(r.fehler);
+        Dom.melden(fehler, Darstellung.fehlerText(r.fehler));
         platz.replaceChildren(fehler);
         return;
       }

@@ -63,12 +63,8 @@
       Erst die Rueckfrage, dann `entfernen`. */
   function entfernenKnopf(knoepfe, normal) {
     function rueckfrage() {
-      const frage = el("p", "ch-frage", App.t("charakter.schluessel.entfernen_frage"));
-      const ja = knopf(App.t("charakter.schluessel.entfernen_ja"), () => { ja.disabled = true; entfernen(); });
-      ja.classList.add("gefahr");
-      const nein = knopf(App.t("charakter.abbrechen"), normal);
-      knoepfe.replaceChildren(frage, ja, nein);
-      nein.focus(); // zweimal Enter soll nicht versehentlich loeschen
+      Dom.rueckfrage(knoepfe, el("p", "ch-frage", App.t("charakter.schluessel.entfernen_frage")),
+        [App.t("charakter.schluessel.entfernen_ja"), (ja) => { ja.disabled = true; entfernen(); }], [App.t("charakter.abbrechen"), normal]);
     }
     return knopf(App.t("charakter.schluessel.entfernen"), rueckfrage);
   }

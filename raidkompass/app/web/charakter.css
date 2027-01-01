@@ -76,7 +76,6 @@
 /* Planer (teile/charakter_fraktale.js) */
 .ch-fr-anleitung[open] > summary { background: var(--karte-dicht); }
 .ch-fr-anleitung > .knoepfe { margin-top: 10px; }
-.ch-fr-vergleich { margin: 10px 0; }
 .ch-fr-fuer { margin: 0 0 8px; }
 
 /* Woche (teile/charakter_woche.js): drei Kontostaende in einer Reihe statt zwei und eine allein. */

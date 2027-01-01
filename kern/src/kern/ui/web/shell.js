@@ -141,8 +141,8 @@ const App = (() => {
   }
 
   /* Die Erklaerung liegt in einer einzigen Ebene an <body>, nie im Element: dort schnitte sie ein Kasten mit
-     overflow ab und verdeckte sie ein Dialog mit z-index. Offen ist hoechstens eine; `fest` heisst per Klick oder
-     Taste geoeffnet. */
+     overflow ab und verdeckte sie ein Dialog mit z-index. Nur in einem offenen <dialog> haengt sie an ihm, sonst
+     laege sie unter dem Fenster. Offen ist hoechstens eine; `fest` heisst per Klick oder Taste geoeffnet. */
   const ERKLAERT = ".begriff, [data-erklaert]";
   // Klickbare Huellen, in denen ein Begriff nur ueber sein "?" aufklappt.
   const IN_STEUERUNG = "button, a, summary, label, .chip, .knopf, [role='button'], th[data-sort], tr.klick";
@@ -151,16 +151,17 @@ const App = (() => {
   let anker = null;
   let fest = false;
 
-  /** Die Ebene fuer Erklaerungen, beim ersten Bedarf an <body> gehaengt. */
-  function erklaerungsEbene() {
+  /** Die Ebene fuer Erklaerungen zu Element `b`: an <body> oder an dem offenen Dialog, in dem `b` steht. */
+  function erklaerungsEbene(b) {
     if (!ebene) {
       ebene = document.createElement("div");
       ebene.id = "erklaerung-ebene";
       ebene.className = "erklaerung-ebene";
       ebene.setAttribute("role", "tooltip");
       ebene.hidden = true;
-      document.body.appendChild(ebene);
     }
+    const ziel = b.closest("dialog[open]") || document.body;
+    if (ebene.parentNode !== ziel) ziel.appendChild(ebene);
     return ebene;
   }
 
@@ -216,7 +217,7 @@ const App = (() => {
   function erklaerungZeigen(b, festhalten) {
     const lief = anker !== null;
     hilfenSchliessen();
-    const e = erklaerungsEbene();
+    const e = erklaerungsEbene(b);
     const { titel, satz } = erklaerungLesen(b);
     e.replaceChildren();
     if (titel) {

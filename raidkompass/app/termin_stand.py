@@ -9,11 +9,7 @@ import threading
 import time
 from collections.abc import Callable
 
-from raidkompass import termine
-
-
-def _ganzzahl(wert: object) -> bool:
-    return isinstance(wert, int) and not isinstance(wert, bool)
+from raidkompass import eingabe, termine
 
 
 class TerminStand:
@@ -39,9 +35,9 @@ class TerminStand:
         if not isinstance(push, dict):
             return False
         gilde, termin, version = push.get("gilde"), push.get("termin"), push.get("version")
-        if not _ganzzahl(gilde) or not _ganzzahl(termin):
+        if not eingabe.ganz(gilde) or not eingabe.ganz(termin):
             return False
-        if version is not None and not _ganzzahl(version):
+        if version is not None and not eingabe.ganz(version):
             return False
         if gilde != self._gilde():
             return False

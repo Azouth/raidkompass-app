@@ -60,12 +60,8 @@ const Arcdps = (() => {
   /** Name eines Spielordners nach seiner Art ("Steam-Version", "Von dir hinzugefügt"). */
   const ordnerName = (z) => Mitglied.tOder(`arcdps.ordner_art.${z.art}`, z.art);
 
-  /** Datum und Uhrzeit eines Laufs ("12.12.2026, 14:03"); die Zeit ist lokal ohne Zone. */
-  function laufZeit(zeit) {
-    if (!zeit) return "–";
-    const d = new Date(zeit);
-    return `${App.datum(d, { day: "2-digit", month: "2-digit", year: "numeric" })}, ${App.datum(d, { hour: "2-digit", minute: "2-digit" })}`;
-  }
+  /** Datum und Uhrzeit eines Laufs ("12.12.2026 14:03"); die Zeit ist lokal ohne Zone. */
+  const laufZeit = (zeit) => Darstellung.datum(zeit, true);
 
   /** "A, B und C" aus einer Liste von Namen ("" fuer keine). */
   function undListe(namen) {

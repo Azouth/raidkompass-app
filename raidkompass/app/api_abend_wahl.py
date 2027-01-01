@@ -11,7 +11,8 @@ import logging
 
 from kern.ui.api_basis import fehler_abfangen
 
-from raidkompass.abend_zuordnung import epoche, vorschlag
+from raidkompass import serverzeit
+from raidkompass.abend_zuordnung import vorschlag
 from raidkompass.app.betrieb import Betrieb
 from raidkompass.bericht import bericht_fuer
 from raidkompass.datenbank import Datenbank
@@ -54,7 +55,7 @@ class AbendWahlApi:
         ids = vorschlag(
             kandidaten,
             self._konten_im_kampf(kampf["id"]),
-            epoche(kampf.get("start_utc")),
+            serverzeit.sekunden(kampf.get("start_utc")),
             stand.versatz_s(),
             konfig_datei("app.json")["abend_live"]["uhr_toleranz_min"],
         )

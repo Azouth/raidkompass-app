@@ -12,6 +12,7 @@ from raidkompass.app.api_charakter import (
     seitendaten,
     vorlage_waehlen,
 )
+from raidkompass.konfig import konfig_datei
 
 
 def _werte_arten(vorlage: dict, items: dict, werte: dict) -> dict[str | None, str]:
@@ -63,7 +64,7 @@ class AusruestungApi:
             for item in relikt_items:
                 liste.append(
                     {
-                        "platz": ausruestung.regeln_laden()["relikt"]["platz"],
+                        "platz": konfig_datei("ausruestung.json")["relikt"]["platz"],
                         "gruppe": "relikt",
                         "id": item["id"],
                         "name": item["name"],
@@ -88,7 +89,7 @@ class AusruestungApi:
         """Item-ID des angelegten Relikts, wenn die Vorlage aktiv und die Ausruestung gelesen."""
         if not vorlage.get("is_active") or angelegt.daten is None:
             return None
-        platz = ausruestung.regeln_laden()["relikt"]["platz"]
+        platz = konfig_datei("ausruestung.json")["relikt"]["platz"]
         return next((t["id"] for t in angelegt.daten["equipment"] if t.get("slot") == platz), None)
 
     @geheim_abfangen
@@ -111,7 +112,7 @@ class AusruestungApi:
             return seitendaten(gesamt, keine_vorlage=True)
         angelegt = gw2.hole("charakter", gw2api.Charakter, pfad={"name": name})
         relikt = None
-        regeln = ausruestung.regeln_laden()
+        regeln = konfig_datei("ausruestung.json")
         if angelegt.daten is not None:
             platz = regeln["relikt"]["platz"]
             relikt = any(t["slot"] == platz for t in angelegt.daten["equipment"])

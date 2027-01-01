@@ -3,7 +3,7 @@
    nicht `ansicht: "rollen"` ist. Texte aus Daten nur per textContent. */
 
 const GuideSzenen = (() => {
-  const { el, mit } = Dom;
+  const { el, mit, knopf } = Dom;
   const { istObjekt, text } = Grafik;
   const { eigen, liste } = ArenaGrund.pruefen;
   const t = (schluessel, werte) => App.t(`guide_szenen.${schluessel}`, werte);
@@ -94,7 +94,7 @@ const GuideSzenen = (() => {
   }
 
   /**
-   * Sprungziel ({mechanik, rolle, schritt}) ueber `rueck`, gleiche Reihenfolge wie `szene.eintrag_fuer` in Python:
+   * Sprungziel ({mechanik, rolle, schritt}) ueber `rueck`, gleiche Reihenfolge wie der Sollwert `eintrag_fuer` der Tests:
    * Karte, sonst Rolle, sonst Abschnitt, sonst null. Ergebnis {eintrag, variante, szenenschritt, schritt}.
    */
   function zielVon(a, ziel) {
@@ -139,7 +139,7 @@ const GuideSzenen = (() => {
     // Die offene Szene fehlt: ihr Kopf steht direkt darunter, der Link wiederholte ihn nur.
     const ids = imAbschnitt(ml, abschnitt.schritt).filter((id) => giltIm(eintragVon(ml, id), ansicht.zustand.modus) && id !== ansicht.zustand.eintrag);
     const links = ids.length ? mit("p", "sz-ablauf-eintraege", el("span", "label", t("im_abschnitt")),
-      ...ids.map((id) => b.knopf("text-link sz-ablauf-link", [text(eintragVon(ml, id).name) || id], () => eintragOeffnen(ansicht, id), `ablauf-eintrag:${id}`))) : null;
+      ...ids.map((id) => knopf(text(eintragVon(ml, id).name) || id, () => eintragOeffnen(ansicht, id), { klasse: "text-link sz-ablauf-link", daten: { fokus: `ablauf-eintrag:${id}` } }))) : null;
     return mit("div", "sz-ablauf-mehr", links,
       schritt && schritt.was ? el("p", "gd-text", schritt.was) : null,
       zeilen.length ? mit("div", "gd-bei-uns", el("span", "label", tg("eigen.bei_uns")), mit("ul", "gd-liste-punkte", ...zeilen)) : null,
@@ -156,9 +156,8 @@ const GuideSzenen = (() => {
     const knoepfe = reihe.map((x, i) => {
       const an = x.schritt === ansicht.zustand.schritt;
       const hp = text(x.hp);
-      const k = b.knopf(`sz-abschnitt${an ? " an" : ""}`, [el("span", "gd-nr", App.zahl(i + 1)),
-        mit("span", "sz-abschnitt-text", el("b", "", text(x.titel)), el("span", "gd-hp", NUR_LEBEN.test(hp) ? t("boss_leben", { hp }) : hp))],
-      () => ansicht.setzen({ schritt: x.schritt }), `abschnitt:${x.schritt}`);
+      const k = knopf([el("span", "gd-nr", App.zahl(i + 1)),
+        mit("span", "sz-abschnitt-text", el("b", "", text(x.titel)), el("span", "gd-hp", NUR_LEBEN.test(hp) ? t("boss_leben", { hp }) : hp))], () => ansicht.setzen({ schritt: x.schritt }), { klasse: `sz-abschnitt${an ? " an" : ""}`, daten: { fokus: `abschnitt:${x.schritt}` } });
       k.setAttribute("aria-pressed", String(an));
       return k;
     });
@@ -196,13 +195,13 @@ const GuideSzenen = (() => {
     const oeffnen = (wahl = {}) => eintragOeffnen(ansicht, e.id, wahl);
     const bild = symbolVon(ansicht, b, e);
     if (bild) bild.setAttribute("aria-hidden", "true");
-    const haupt = b.knopf("sz-zeile-knopf", [mit("span", "sz-zeile-bild", bild), el("b", "sz-zeile-name", text(e.name) || e.id),
-      el("span", "sz-wann", text(e.wann)), el("span", "sz-pfeil", "›")], () => oeffnen(), `eintrag:${e.id}`);
+    const haupt = knopf([mit("span", "sz-zeile-bild", bild), el("b", "sz-zeile-name", text(e.name) || e.id),
+      el("span", "sz-wann", text(e.wann)), el("span", "sz-pfeil", "›")], () => oeffnen(), { klasse: "sz-zeile-knopf", daten: { fokus: `eintrag:${e.id}` } });
     haupt.setAttribute("aria-pressed", String(an));
     const wahl = liste(hatSzene(e) ? e.szene.varianten : []).filter((v) => istObjekt(v) && v.art === "wahl" && typeof v.id === "string");
     const knoepfe = wahl.length ? mit("span", "sz-wahl", ...wahl.map((v) => {
       const gewaehlt = an && ansicht.zustand.variante === v.id;
-      const k = b.knopf(`chip sz-wahl-knopf${gewaehlt ? " an" : ""}`, [text(v.name) || v.id], () => oeffnen({ variante: v.id }), `wahl:${e.id}:${v.id}`);
+      const k = knopf(text(v.name) || v.id, () => oeffnen({ variante: v.id }), { klasse: `chip sz-wahl-knopf${gewaehlt ? " an" : ""}`, daten: { fokus: `wahl:${e.id}:${v.id}` } });
       k.setAttribute("aria-pressed", String(gewaehlt));
       return k;
     })) : null;
@@ -221,8 +220,7 @@ const GuideSzenen = (() => {
     const zeilen = mit("div", "sz-zeilen", ...eintraege(ml).filter((e) => giltIm(e, ansicht.zustand.modus)).map((e) => zeile(ansicht, b, e)));
     zeilen.setAttribute("role", "list");
     const n = liste(eigen(ml, "ohne_szene")).length;
-    const weitere = n ? mit("p", "sz-weitere", b.knopf("text-link", [t("weitere", { n: App.zahl(n) })],
-      () => ansicht.bereich.querySelector('[data-abschnitt="mechaniken"]')?.scrollIntoView({ block: "start" }), "weitere-mechaniken")) : null;
+    const weitere = n ? mit("p", "sz-weitere", knopf(t("weitere", { n: App.zahl(n) }), () => ansicht.bereich.querySelector('[data-abschnitt="mechaniken"]')?.scrollIntoView({ block: "start" }), { klasse: "text-link", daten: { fokus: "weitere-mechaniken" } })) : null;
     return b.karte("mechanik-liste", t("liste_titel"), t("liste_unter"), zeilen, weitere);
   }
 
@@ -250,7 +248,7 @@ const GuideSzenen = (() => {
     rollenHilfe.classList.add("sz-tasten", "sz-rollen-hilfe", "rechts");
     rollenHilfe.setAttribute("aria-label", t("rollen_hilfe"));
     const rollen = ansicht.eingebettet ? null : mit("span", "sz-rollen",
-      b.knopf("text-link sz-rollen-link", [t("rollen_ansicht")], () => ansicht.setzen({ ansicht: "rollen" }), "rollen-ansicht"), rollenHilfe);
+      knopf(t("rollen_ansicht"), () => ansicht.setzen({ ansicht: "rollen" }), { klasse: "text-link sz-rollen-link", daten: { fokus: "rollen-ansicht" } }), rollenHilfe);
     const kopf = mit("div", "karte-titel", mit("span", "sz-titel ohne-begriff", text(e.name) || e.id, hatSzene(e) ? Dom.pill(tg("fan_grafik")) : null),
       mit("span", "sz-kopf-rechts", hatSzene(e) ? nord : null, hatSzene(e) ? tasten : null, rollen));
     const info = text(e.info);

@@ -6,8 +6,7 @@ Aenderung wieder hinaus.
 
 from __future__ import annotations
 
-from raidkompass import lead_plan, lead_plan_meldung
-from raidkompass.abend_zuordnung import epoche
+from raidkompass import lead_plan, lead_plan_meldung, serverzeit
 from raidkompass.lead_plan import ARTEN
 
 
@@ -185,7 +184,7 @@ def senden_pause(mitglied: dict, jetzt: float) -> dict | None:
     if pause is None:
         return None
     bis = pause.get("bis")
-    ende = epoche(bis) if isinstance(bis, str) else None
+    ende = serverzeit.sekunden(bis) if isinstance(bis, str) else None
     if bis is not None and (ende is None or ende <= jetzt):
         return None
     return {"bis": bis}

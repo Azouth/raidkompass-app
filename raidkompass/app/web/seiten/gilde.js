@@ -8,16 +8,7 @@
   let offenesRecht = null; // Mitglied, dessen Rechte aufgeklappt sind (bleibt beim Neuzeichnen offen)
   let grenzen = { grund_max: 200, nachricht_max: 400 }; // aus app.json (`gilde`), kommt mit der Verwaltung
 
-  function meldungFeld() {
-    const p = el("p", "zugang-meldung");
-    p.setAttribute("role", "alert");
-    p.hidden = true;
-    return p;
-  }
-  function melden(p, fehler) {
-    p.hidden = !fehler;
-    p.textContent = fehler ? Darstellung.fehlerText(fehler) : "";
-  }
+  const melden = (p, fehler) => Dom.melden(p, fehler && Darstellung.fehlerText(fehler));
 
   /** Fuehrt eine Aktion aus; bei Erfolg zeichnet die Seite mit den neuen Daten neu. */
   async function ausfuehren(knopfEl, meldung, name, ...werte) {
@@ -34,7 +25,7 @@
   /* ---------- Regeln ---------- */
 
   function regelnKarte(r) {
-    const meldung = meldungFeld();
+    const meldung = Dom.meldung();
     const neu = (r.neu || []).length > 0;
     const text = neu ? "vereinbarung.annehmen" : "gilde.regeln_annehmen";
     const ja = knopf(App.t(text), () => ausfuehren(ja, meldung, "gilde_regeln_annehmen", r.version), true);
@@ -65,7 +56,7 @@
   /* ---------- Wartende ---------- */
 
   function wartendeKarte(liste) {
-    const meldung = meldungFeld();
+    const meldung = Dom.meldung();
     const zeilen = liste.map((m) => {
       const frei = knopf(App.t("gilde.freischalten"), () => ausfuehren(frei, meldung, "gilde_mitglied", m.id, "frei", null), true);
       const nein = knopf(App.t("gilde.ablehnen"), () => ausfuehren(nein, meldung, "gilde_mitglied", m.id, "abgelehnt", null));
@@ -80,12 +71,10 @@
   /** Rueckfrage in der Karte statt eines Dialogfensters: Text, "Ja"-Knopf (Gefahr), Abbrechen. */
   function rueckfrage(platz, text, jaText, ja) {
     platz.querySelector(".gilde-rueckfrage")?.remove();
-    const los = knopf(jaText, () => ja(los), true);
-    los.classList.add("gefahr");
-    const box = mit("div", "gilde-rueckfrage", el("p", "konto-warnung", text),
-      mit("div", "knoepfe", los, knopf(App.t("konto.abbrechen"), () => box.remove())));
+    const box = el("div", "gilde-rueckfrage");
     platz.append(box);
-    los.focus();
+    Dom.rueckfrage(box, el("p", "konto-warnung", text), [jaText, ja], [App.t("konto.abbrechen"), () => box.remove()], { zeile: true })
+      .classList.add("akzent");
   }
 
   function rolleWahl(m, d, meldung) {
@@ -145,7 +134,7 @@
   }
 
   function mitgliederKarte(d) {
-    const meldung = meldungFeld();
+    const meldung = Dom.meldung();
     const liste = d.mitglieder.filter((m) => m.status !== "wartet");
     const verwalter = d.mitglieder.filter((m) => m.rolle === "verwalter" && m.status === "frei").length;
     const kopf = mit("tr", "", ...["name", "rolle", "status", "rechte", "aktion"].map((s) => el("th", "", App.t(`gilde.spalte.${s}`))));
@@ -195,7 +184,7 @@
   }
 
   function zuordnungKarte(g, discord) {
-    const meldung = meldungFeld();
+    const meldung = Dom.meldung();
     const radio = (wert) => {
       const r = el("input");
       r.type = "radio";
@@ -330,7 +319,7 @@
     if (e.fehler || typeof e.zeitzone !== "string") {
       return karte(...kopf, el("p", "klein grau", Darstellung.fehlerText(e.fehler || "unerwartet")));
     }
-    const meldung = meldungFeld();
+    const meldung = Dom.meldung();
     const teile = [];
     let kanal = null;
     let rueckblick = null;
@@ -397,7 +386,7 @@
   /* ---------- Nachricht an alle ---------- */
 
   function nachrichtKarte() {
-    const meldung = meldungFeld();
+    const meldung = Dom.meldung();
     const feld = el("textarea", "hilfe-feld");
     feld.id = "gilde-nachricht";
     feld.rows = 3;
@@ -449,7 +438,7 @@
       else if (d.regeln.offen) teile.push(regelnKarte(d.regeln));
       else if (d.regeln.rolle === "raidlead") {
         const fragen = knopf(App.t("gilde.zu_den_fragen"), () => App.oeffnen("hilfe"), true);
-        const meldung = meldungFeld();
+        const meldung = Dom.meldung();
         teile.push(karte(App.t("gilde.lead_titel"), el("p", "", App.t("gilde.lead_text")),
           mit("div", "knoepfe", fragen, leadAbgeben(meldung)), meldung));
       } else if (d.verwaltung && d.verwaltung.fehler) {

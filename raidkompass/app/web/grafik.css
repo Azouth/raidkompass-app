@@ -31,7 +31,6 @@ body.ruhig .grafik-leer.laedt { animation: none; }
 .grafik-legende { margin-top: 10px; }
 /* Zeichen der Legende etwas groesser als der Text, damit "(✕)" und "?" auf einen Blick lesbar sind. */
 .grafik-legende .zeichen { font-style: normal; font-weight: 700; font-size: 17px; color: var(--text-gedaempft); }
-.unsicher-zeichen { margin-left: 4px; font-weight: 700; color: var(--gelb); }
 .vorlaeufig-zeichen { margin-right: 1px; font-weight: 700; color: var(--gelb); }
 
 /* "Als Tabelle" unter Zeitgrafiken */

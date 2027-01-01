@@ -44,13 +44,8 @@ const Zugang = (() => {
 
   /** Overlay-Karte mit Titel und Teilen; `mitDatenschutz`: Knopf "Datenschutz" in der Fusszeile. */
   function zeigen(titel, teile, mitDatenschutz = true) {
-    if (!overlay) {
-      overlay = el("div", "zugang-overlay");
-      overlay.setAttribute("role", "dialog");
-      overlay.setAttribute("aria-modal", "true");
-      overlay.setAttribute("aria-labelledby", "zugang-titel");
-      document.body.appendChild(overlay);
-    }
+    // Rang 2: Anmeldung, Sperre und Pflicht-Update liegen ueber jedem anderen Fenster; ohne beiEsc bleibt es offen.
+    if (!overlay) overlay = Fenster.anlegen("zugang-overlay flaeche", { rang: 2, titel: "zugang-titel" });
     const karte = el("div", "zugang-karte");
     const marke = el("div", "zugang-marke");
     marke.append(Dom.logo(28), el("span", "", App.t("zugang.marke")));
@@ -61,10 +56,8 @@ const Zugang = (() => {
     karte.append(marke, h, ...teile.filter(Boolean), fuss);
     // Das Update-Angebot ist eine eigene Karte wie das Pflicht-Update, ohne Schrittanzeige des Assistenten.
     if (rahmen && einschub !== "update") rahmen(karte);
-    overlay.replaceChildren(karte);
-    overlay.hidden = false;
-    const huelle = document.querySelector(".huelle");
-    if (huelle) huelle.inert = true;
+    Fenster.inhalt(overlay, karte);
+    Fenster.oeffnen(overlay);
     // Enter fuehrt im Assistenten weiter, nie in den Datenschutz oder eine Installation. Bei einer Wahl ohne Vorgabe
     // (`data-fokus-neutral`) liegt der Fokus auf dem Titel, damit keine Antwort vorgewaehlt ist.
     const neutral = karte.querySelector("[data-fokus-neutral]") !== null;
@@ -78,15 +71,13 @@ const Zugang = (() => {
   }
 
   function schliessen() {
-    if (overlay) overlay.hidden = true;
-    const huelle = document.querySelector(".huelle");
-    if (huelle) huelle.inert = false;
+    if (overlay) Fenster.schliessen(overlay);
     gezeichnet = null;
   }
 
-  function offen() {
-    return overlay !== null && !overlay.hidden;
-  }
+  const offen = () => Fenster.offen(overlay);
+  /** Ruft `fn`, sobald das Zugang-Fenster zu ist. */
+  const nachZu = (fn) => Fenster.nachZu(overlay, fn);
 
   /* ---------- Einschub: Datenschutzhinweis oder Update-Angebot ueber dem aktuellen Zustand ---------- */
 
@@ -592,8 +583,6 @@ const Zugang = (() => {
   async function starten(start, haken = null) {
     huelleStarten = start;
     beiStand = haken;
-    // Tastenkuerzel der Huelle sind gesperrt, solange ein Overlay offen ist (Buttons gehen weiter).
-    document.addEventListener("keydown", (e) => { if (offen()) e.stopImmediatePropagation(); }, true);
     aktualisieren({ zugang: "pruefen" });
     aktualisieren(await App.api("zustand"));
   }
@@ -625,7 +614,7 @@ const Zugang = (() => {
   }
 
   return {
-    starten, einstellen, aktualisieren, datenschutzZeigen, nutzungZeigen, impressumZeigen, zeigen, loginZeigen, rahmenSetzen, weiter, offen,
+    starten, einstellen, aktualisieren, datenschutzZeigen, nutzungZeigen, impressumZeigen, zeigen, loginZeigen, rahmenSetzen, weiter, offen, nachZu,
     updateZeigen, zeigtUpdate, aktiveGilde,
     loginAbbrechen: loginBeenden,
     stand: () => letzterStand,

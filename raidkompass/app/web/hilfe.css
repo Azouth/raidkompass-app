@@ -32,11 +32,7 @@ body.mit-hilfe-leiste .huelle { height: auto; flex: 1 1 auto; min-height: 0; }
 .knopf.hilfe-beenden:hover { background: var(--rot-bg); }
 .knopf.hilfe-beenden .zeichen { color: var(--rot); font-weight: 700; }
 
-/* Angebot des Admins: Dialog in der Mitte */
-.hilfe-dialog {
-  position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px;
-  background: rgba(8, 6, 14, 0.7);
-}
+/* Angebot des Admins: Karte in der Mitte eines Fensters (teile/fenster.js) */
 .hilfe-dialog-karte {
   width: min(520px, 100%); background: var(--panel); border: 1px solid var(--border-strong);
   border-radius: var(--radius); padding: 26px 28px; color: var(--text); font-size: 15px; line-height: 1.55;
@@ -52,8 +48,8 @@ body.mit-hilfe-leiste .huelle { height: auto; flex: 1 1 auto; min-height: 0; }
   border-bottom: 1px solid var(--border); border-left: 4px solid var(--akzent); color: var(--text); font-size: 15px;
 }
 .hilfe-meldung.nachricht { border-left-color: var(--gruen); }
-/* Wichtige Meldung (beschaedigte Daten beim Start): liegt auch ueber Anmeldung und Einfuehrung */
-.hilfe-meldung.dringend { position: relative; z-index: 55; border-left-color: var(--gelb); }
+/* Wichtige Meldung (beschaedigte Daten beim Start); ueber Fenstern liegen alle Meldungen (teile/fenster.js) */
+.hilfe-meldung.dringend { border-left-color: var(--gelb); }
 .hilfe-meldung p { margin: 0; flex: 1 1 auto; overflow-wrap: anywhere; white-space: pre-wrap; }
 .hilfe-meldung .knoepfe { display: flex; gap: 8px; flex-shrink: 0; }
 .hilfe-meldung .knopf { padding: 5px 12px; font-size: 14px; }

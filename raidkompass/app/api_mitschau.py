@@ -11,7 +11,7 @@ from pathlib import Path
 
 from kern.ui.api_basis import fehler_abfangen
 
-from raidkompass import einstellungen, guide_ansicht, guides, sprache
+from raidkompass import eingabe, einstellungen, guide_ansicht, guides, sprache
 from raidkompass.app.api_guides import boss_namen
 from raidkompass.app.api_lead import KEIN_LEAD
 
@@ -126,7 +126,7 @@ class MitschauApi:
     @fehler_abfangen
     def mitschau_zuklappen(self, abend_id: int, zu: bool) -> dict:
         """Merkt, ob die Mitschau-Karte dieses Abends zugeklappt ist (nur laufende Abende)."""
-        if not isinstance(abend_id, int) or isinstance(abend_id, bool) or not isinstance(zu, bool):
+        if not eingabe.ganz(abend_id) or not isinstance(zu, bool):
             return {"fehler": "ungueltig"}
         laufend = {str(a["id"]) for a in self._betrieb.abend.liste()}
         if str(abend_id) not in laufend:
