@@ -59,6 +59,26 @@
 .gd-fakten { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 15px; color: var(--text-gedaempft); }
 .gd-modi { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .gd-modi .chip { font: inherit; font-size: 15px; }
+/* Auswahl "Ganzer Guide" oder "Nur meine Rolle" ueber dem Guide. */
+.gd-wahl { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--abstand-zeilen); margin-bottom: var(--abstand); }
+.gd-wahl-knopf {
+  display: grid; gap: 2px; padding: 12px 18px; border-radius: var(--radius-kachel); border: 1px solid var(--karte-rand); background: var(--karte-stufe);
+  color: var(--text-gedaempft); font: inherit; font-size: 15px; text-align: left; cursor: pointer;
+}
+.gd-wahl-knopf b { font-size: 17px; font-weight: 600; color: var(--text); }
+.gd-wahl-knopf:hover { border-color: color-mix(in srgb, var(--akzent) 45%, transparent); }
+.gd-wahl-knopf.an { background: color-mix(in srgb, var(--akzent) 18%, transparent); border-color: var(--akzent-hell); color: var(--text); }
+.gd-rollen-szenen { margin: 8px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; font-size: 15px; }
+.gd-rollen-szenen .label { margin: 0; }
+/* Klappbare Karten: Pfeil vor dem Titel, die ganze Kopfzeile ist der Schalter. */
+.gd-klapp > summary { cursor: pointer; list-style: none; }
+.gd-klapp > summary::-webkit-details-marker { display: none; }
+.gd-klapp-titel::before { content: "›"; display: inline-block; width: 20px; font-size: 22px; line-height: 1; color: var(--label); transition: transform 0.15s; transform-origin: 30% 55%; }
+.gd-klapp[open] > summary .gd-klapp-titel::before { transform: rotate(90deg); }
+.gd-klapp > summary:hover .gd-klapp-titel { color: var(--akzent-hell); }
+.rumpf .inhalt .gd-klapp:not([open]) > summary { margin-bottom: 0; }
+@media (prefers-reduced-motion: reduce) { .gd-klapp-titel::before { transition: none; } }
+body.ruhig .gd-klapp-titel::before { transition: none; }
 .gd-unter { color: var(--text-gedaempft); font-size: 14px; font-weight: 400; }
 .gd-herkunft { margin: 0 0 10px; font-size: 15px; color: var(--text); }
 .gd-herkunft > p:first-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0; }
@@ -150,6 +170,8 @@
 .gd-rechts { grid-area: rechts; }
 .gd-legende-platz { grid-area: legende; min-width: 0; }
 .gd-skizze .arena-svg { width: 100%; }
+/* Schild des Guides ueber einem Marker des Raid-Plans (lead_plan.js). */
+.gd-skizze .lp-durchlassen { pointer-events: none; }
 .gd-rechts { display: flex; flex-direction: column; gap: 10px; }
 .gd-schritte { display: flex; flex-direction: column; gap: 8px; }
 .gd-schritt {
@@ -391,7 +413,6 @@ body.ruhig .gd-kachel.leuchtet { animation: none; box-shadow: 0 0 0 3px var(--ak
 .sz-titel { display: inline-flex; align-items: center; gap: 8px; }
 .sz-kopf-rechts { display: inline-flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px 20px; }
 .sz-tasten { font-size: 15px; font-weight: 400; color: var(--label); }
-.sz-rollen { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .sz-info { max-width: 75ch; }
 /* Bild links ueber die ganze Hoehe, rechts Info, Legende und Schritte. --sz-seite: kleinste Breite der rechten
    Spalte; guide_szenen.js `breiteVon` zieht sie von der Rasterbreite ab. */

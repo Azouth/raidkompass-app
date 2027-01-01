@@ -11,7 +11,7 @@
   "mitglied": {
     "id": 2,
     "name": "Anna",
-    "rolle": "anfaenger",
+    "rolle": "mitglied",
     "ticket_team": false,
     "gilden": [
       {

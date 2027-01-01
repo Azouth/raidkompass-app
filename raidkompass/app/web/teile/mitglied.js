@@ -35,10 +35,9 @@ const Mitglied = (() => {
   }
 
   const ROLLEN = ["mitglied", "raidlead", "verwalter", "admin", "ohne_gilde"];
-  /** Name einer Rolle; der Server nennt ein Mitglied in Zugang und Leitstand noch `anfaenger` (Name vor Schema 12). */
+  /** Name einer Rolle in der Sprache der App. */
   const rolleText = (rolle) => {
-    const name = rolle === "anfaenger" ? "mitglied" : rolle;
-    return App.t(`rolle.${ROLLEN.includes(name) ? name : "unbekannt"}`);
+    return App.t(`rolle.${ROLLEN.includes(rolle) ? rolle : "unbekannt"}`);
   };
   /** Rolle in der Gilde (Leitstand); wer ohne Gilde arbeitet, hat dort keine. */
   const rolleVon = (d) => rolleText(d.ohne_gilde ? "ohne_gilde" : d.rolle);

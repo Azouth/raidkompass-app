@@ -5,7 +5,7 @@
     "id": 2,
     "name": "Anna",
     "status": "frei",
-    "rolle": "anfaenger",
+    "rolle": "mitglied",
     "konto_status": "aktiv",
     "ohne_gilde": false,
     "gilden": [

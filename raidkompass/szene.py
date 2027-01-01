@@ -872,9 +872,11 @@ def _zielweg_kaesten(f: dict, akteure: list) -> list[list[float]]:
 
 def belege(guide: dict, film: dict, mechaniken: dict) -> list[dict]:
     """Liste hinter dem Knopf "Quellen": {was, quelle, titel, art}; art ist
-    `messung` (Log), `quelle` (Text, Bild, Code), `beispiel` (Empfehlung) oder `geschaetzt`."""
+    `messung` (Log), `quelle` (Text, Bild, Code), `beispiel` (Empfehlung) oder `geschaetzt`.
+    Einzelne Orte und Wege stehen nicht darin: Sie machten die Liste bis zu
+    187 Zeilen lang und sagen einem Spieler nichts. Ihr Beleg bleibt in der Guide-Datei.
+    """
     quellen = _objekt(_feld(guide, "quellen"))
-    orte = _objekt(_feld(_feld(guide, "arena"), "orte"))
     aus: list[dict] = []
 
     def neu(was: str, quelle, art: str | None = None) -> None:
@@ -909,17 +911,7 @@ def belege(guide: dict, film: dict, mechaniken: dict) -> list[dict]:
             neu(text(beleg.get("satz")), beleg.get("quelle"))
     for a in _liste(_feld(film, "akteure")):
         if _feld(a, "beispiel") is True:
-            neu(
-                f"Beispielweg: {text(a.get('text')) or text(a.get('id'))}",
-                a.get("quelle"),
-                "beispiel",
-            )
-        for p in _liste(_feld(a, "weg")):
-            name = text(_feld(p, "ort"))
-            ort = orte.get(name) if isinstance(orte, dict) else None
-            if isinstance(ort, dict):
-                quelle = ort.get("quelle") if ort.get("quelle") != "geschaetzt" else None
-                neu(f"Ort {name}", quelle, "beispiel" if ort.get("beispiel") is True else None)
+            neu(sprache.t("guide_szenen.wege_beispiel"), a.get("quelle"), "beispiel")
     return aus
 
 

@@ -726,6 +726,7 @@
         "id": {"$ref": "#/$defs/id", "description": "Stabil, nie umbenennen (Schnappschuss tests/daten/szene_ids.json)."},
         "name": {"$ref": "#/$defs/text", "description": "Aufgabe in Spielerworten (Listenzeile), Laenge textlaengen.eintrag_name."},
         "karten": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}, "description": "ei_name oder id aus mechaniken."},
+        "teil_von": {"$ref": "#/$defs/id", "description": "Dieselbe Aufgabe noch einmal in einem anderen Abschnitt (Qadims drei Lampen): id des ersten Eintrags, dessen Karten dieser mitbenutzt. Spruenge zu einer Karte fuehren zum ersten."},
         "symbol": {"$ref": "#/$defs/objekt/properties/symbol"},
         "modi": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/modus_name"}},
         "zuordnung": {

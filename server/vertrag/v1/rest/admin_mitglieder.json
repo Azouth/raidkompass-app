@@ -4,7 +4,7 @@
       "id": 2,
       "name": "Anna",
       "status": "frei",
-      "rolle": "anfaenger",
+      "rolle": "mitglied",
       "konto_status": "aktiv",
       "ohne_gilde": false,
       "gilden": [
@@ -91,7 +91,7 @@
       "id": 4,
       "name": "Neu",
       "status": "wartet",
-      "rolle": "anfaenger",
+      "rolle": "mitglied",
       "konto_status": "aktiv",
       "ohne_gilde": false,
       "gilden": [

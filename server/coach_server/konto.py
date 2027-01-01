@@ -104,7 +104,7 @@ def zusammenfassung(d: Dienste, c: Connection, zeile: Row) -> dict:
         # `status` und `rolle` wie vor Schema 12 (Heimatgilde), damit alte Apps sie lesen;
         # `konto_status` und `gilden` sind der neue Stand.
         "status": _status_alt(d, c, konto),
-        "rolle": gilden.rolle_alt(d, c, konto),
+        "rolle": gilden.rolle_konto(d, c, konto),
         "konto_status": geltender_status(zeile, jetzt),
         "ohne_gilde": _ohne_gilde(d, c, konto),
         "gilden": [

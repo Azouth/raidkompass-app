@@ -165,7 +165,7 @@ const GuideSzenen = (() => {
     gruppe.setAttribute("role", "group");
     gruppe.setAttribute("aria-label", t("ablauf"));
     const gewaehlt = reihe.find((x) => x.schritt === ansicht.zustand.schritt);
-    return b.karte("ablauf", t("ablauf"), t("ablauf_unter"), gruppe, gewaehlt ? abschnittMehr(ansicht, b, ml, gewaehlt) : null);
+    return b.klappKarte("ablauf", t("ablauf"), t("ablauf_unter"), Boolean(ansicht.eingebettet), gruppe, gewaehlt ? abschnittMehr(ansicht, b, ml, gewaehlt) : null);
   }
 
   /* ---------------------------------------------------------------- Mechanik-Liste */
@@ -187,6 +187,21 @@ const GuideSzenen = (() => {
   function eintragOeffnen(ansicht, id, wahl = {}) {
     ansicht.setzen({ eintrag: id, ...wahl });
     ansicht.skizze?.closest(".sz-karte")?.scrollIntoView({ block: "start" });
+  }
+
+  /**
+   * Rollen-Ansicht: Links zu den Szenen, die der gewaehlten Rolle in diesem Abschnitt gehoeren (Lampengeher bei der Hydra:
+   * Lampe 1); null ohne solche. Der Klick oeffnet die Szene, die gemerkte Ansicht bleibt "Nur meine Rolle".
+   */
+  function rollenLinks(ansicht) {
+    const ml = listeVon(ansicht.a);
+    const { rolle, schritt, modus } = ansicht.zustand;
+    if (!ml || ansicht.alles || ansicht.eingebettet) return null;
+    const eigene = new Set(liste(eigen(eigen(rueck(ml), "rollen"), rolle)).map((x) => eigen(x, "eintrag")));
+    const passend = imAbschnitt(ml, schritt).filter((id) => eigene.has(id)).map((id) => eintragVon(ml, id)).filter((e) => hatSzene(e) && giltIm(e, modus));
+    if (!passend.length) return null;
+    return mit("p", "gd-rollen-szenen", el("span", "label", t("als_szene")),
+      ...passend.map((e) => knopf(text(e.name) || e.id, () => eintragOeffnen(ansicht, e.id, { ansicht: "szenen" }), { klasse: "text-link", daten: { fokus: `rollen-szene:${e.id}` } })));
   }
 
   /** Eine Zeile: Symbol, Name, `wann`, Pfeil; bei Wahl-Varianten deren Knoepfe direkt in der Zeile. */
@@ -220,8 +235,8 @@ const GuideSzenen = (() => {
     const zeilen = mit("div", "sz-zeilen", ...eintraege(ml).filter((e) => giltIm(e, ansicht.zustand.modus)).map((e) => zeile(ansicht, b, e)));
     zeilen.setAttribute("role", "list");
     const n = liste(eigen(ml, "ohne_szene")).length;
-    const weitere = n ? mit("p", "sz-weitere", knopf(t("weitere", { n: App.zahl(n) }), () => ansicht.bereich.querySelector('[data-abschnitt="mechaniken"]')?.scrollIntoView({ block: "start" }), { klasse: "text-link", daten: { fokus: "weitere-mechaniken" } })) : null;
-    return b.karte("mechanik-liste", t("liste_titel"), t("liste_unter"), zeilen, weitere);
+    const weitere = n ? mit("p", "sz-weitere", knopf(t("weitere", { n: App.zahl(n) }), () => b.aufklappen(ansicht.bereich.querySelector('[data-abschnitt="mechaniken"]'))?.scrollIntoView({ block: "start" }), { klasse: "text-link", daten: { fokus: "weitere-mechaniken" } })) : null;
+    return b.klappKarte("mechanik-liste", t("liste_titel"), t("liste_unter"), true, zeilen, weitere);
   }
 
   /* ---------------------------------------------------------------- Szene */
@@ -240,17 +255,11 @@ const GuideSzenen = (() => {
     // Tasten erklaert ein "?" oben in der Karte: als Satz unter der Szene stand er unter dem Fensterrand.
     const tasten = Dom.begriffMitText(t("tasten_wort"), t("tasten"));
     tasten.classList.add("sz-tasten", "rechts");
-    // Nordpfeil und Rollen-Ansicht sind fuer Neulinge unerklaert; dasselbe "?" wie bei den Tasten.
+    // Der Nordpfeil ist fuer Neulinge unerklaert; dasselbe "?" wie bei den Tasten.
     const nord = Dom.begriffMitText(t("nord_wort"), t("nord"));
     nord.classList.add("sz-tasten", "sz-nord-hilfe", "rechts");
-    // Das "?" der Rollen-Ansicht steht neben dem Link, nicht darin: ein Klick auf den Link wechselt die Ansicht.
-    const rollenHilfe = Dom.begriffMitText("", t("rollen_erklaerung"));
-    rollenHilfe.classList.add("sz-tasten", "sz-rollen-hilfe", "rechts");
-    rollenHilfe.setAttribute("aria-label", t("rollen_hilfe"));
-    const rollen = ansicht.eingebettet ? null : mit("span", "sz-rollen",
-      knopf(t("rollen_ansicht"), () => ansicht.setzen({ ansicht: "rollen" }), { klasse: "text-link sz-rollen-link", daten: { fokus: "rollen-ansicht" } }), rollenHilfe);
     const kopf = mit("div", "karte-titel", mit("span", "sz-titel ohne-begriff", text(e.name) || e.id, hatSzene(e) ? Dom.pill(tg("fan_grafik")) : null),
-      mit("span", "sz-kopf-rechts", hatSzene(e) ? nord : null, hatSzene(e) ? tasten : null, rollen));
+      mit("span", "sz-kopf-rechts", hatSzene(e) ? nord : null, hatSzene(e) ? tasten : null));
     const info = text(e.info);
     const tun = text(e.tun);
     // Mit `befehl` je Schritt zeigt die fette Zeile den Befehl des laufenden Schritts (Player, Abnahme E-E).
@@ -438,7 +447,7 @@ const GuideSzenen = (() => {
   /** Teile der neuen Ansicht in Reihenfolge (guide.js haengt sie ein und zeichnet danach die Szene). */
   function teile(ansicht, b) {
     const ml = listeVon(ansicht.a);
-    return [ansicht.eingebettet ? null : LeadPlan.leiste(ansicht), b.kopfZeichnen(ansicht), listeKarte(ansicht, b, ml), ablaufKarte(ansicht, b, ml),
+    return [ansicht.eingebettet ? null : LeadPlan.leiste(ansicht), b.kopfZeichnen(ansicht), b.ansichtWahl(ansicht), listeKarte(ansicht, b, ml), ablaufKarte(ansicht, b, ml),
       szeneKarte(ansicht, b, ml), b.cmKarte(ansicht), b.mechanikKarte(ansicht, t("alle_mechaniken")), b.geplantKarte(ansicht), b.cheeseKarte(ansicht),
       b.videoKarte(ansicht), b.verwaistKarte(ansicht), LeadPlan.ohnePlatz(ansicht), b.mehrZeile(ansicht)].filter(Boolean);
   }
@@ -454,5 +463,5 @@ const GuideSzenen = (() => {
     return new Set(Object.keys(istObjekt(r) ? r : {}).filter((s) => imAbschnitt(ml, s).includes(ansicht.zustand.eintrag)));
   }
 
-  return { listeVon, zustandPruefen, vorbereiten, rolleAusAlt, zielVon, teile, szeneZeichnen, markerSchritte };
+  return { listeVon, zustandPruefen, vorbereiten, rolleAusAlt, zielVon, rollenLinks, teile, szeneZeichnen, markerSchritte };
 })();

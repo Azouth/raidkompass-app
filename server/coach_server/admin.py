@@ -28,19 +28,6 @@ from coach_server.zugriff import (
 )
 
 router = APIRouter(prefix="/v1/admin", dependencies=[betreiber_noetig()])
-# Rollennamen und -nummern vor Schema 12 und ihre Rolle in der Gilde; None: nur ueber die .env.
-ROLLEN_ALT = {
-    "anfaenger": "mitglied",
-    "fortgeschritten": "mitglied",
-    "mitglied": "mitglied",
-    "raidlead": "raidlead",
-    "verwalter": "verwalter",
-    "admin": None,
-    1: "mitglied",
-    2: "mitglied",
-    3: "raidlead",
-    4: None,
-}
 
 
 class MitgliedAenderung(BaseModel):
@@ -48,21 +35,20 @@ class MitgliedAenderung(BaseModel):
 
     # `abgelehnt`: eine wartende Anmeldung in der Gilde ablehnen (sperrt nur die Mitgliedschaft).
     status: Literal["frei", "gesperrt", "abgelehnt"] | None = None
-    rolle: StrictStr | StrictInt | None = None
+    rolle: StrictStr | None = None
     gesperrt_bis: str | None = None
     grund: str | None = None
     gilde_id: StrictInt | None = Field(default=None, ge=1, le=2**53)
 
 
-def _gilden_rolle(wert: str | int) -> str:
-    """Rolle in der Gilde aus altem oder neuem Namen (oder Nummer 1 bis 4); sonst 422 oder 409."""
-    if isinstance(wert, bool) or wert not in ROLLEN_ALT:
-        raise ApiFehler(422, "ungueltig")
-    rolle = ROLLEN_ALT[wert]
-    if rolle is None:
+def _gilden_rolle(wert: str) -> str:
+    """Prueft die Rolle in der Gilde (mitglied, raidlead, verwalter); sonst 422 oder 409."""
+    if wert == "admin":
         # Betreiber wird man nur ueber ADMIN_DISCORD_IDS in der .env
         raise ApiFehler(409, "admin_nur_konfig")
-    return rolle
+    if wert not in gilden.RANG:
+        raise ApiFehler(422, "ungueltig")
+    return wert
 
 
 @router.get("/mitglieder")

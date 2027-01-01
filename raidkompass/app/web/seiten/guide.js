@@ -55,6 +55,32 @@
     return k;
   }
 
+  // Auf- und zugeklappte Karten dieser Sitzung (id -> offen), ueber alle Bosse gleich.
+  const geklappt = new Map();
+
+  /**
+   * Karte zum Auf- und Zuklappen. Anfangs gilt `offen`, danach die Wahl des Spielers. Eine Notiz des Leads oder der
+   * Gruppe darin haelt sie beim ersten Mal offen, sonst saehe sie niemand.
+   */
+  function klappKarte(id, titel, unter, offen, ...inhalt) {
+    const kopf = mit("summary", "karte-titel", el("span", "gd-klapp-titel", titel), unter ? el("span", "gd-unter", unter) : null);
+    const k = mit("details", "karte anim gd-klapp", kopf, ...inhalt);
+    k.dataset.abschnitt = id;
+    k.open = geklappt.get(id) ?? (offen || Boolean(k.querySelector(".gd-bei-uns, .gd-unser, .gd-spalte-uns, .ms-notiz")));
+    kopf.dataset.fokus = `klappe:${id}`;
+    kopf.addEventListener("click", () => geklappt.set(id, !k.open));
+    // Die Breite einer Tabelle ist erst im offenen Zustand messbar.
+    k.addEventListener("toggle", () => { if (k.open) Darstellung.querHinweise(k); });
+    return k;
+  }
+
+  /** Klappt die Karte um `ziel` auf (Sprung zu einer Stelle darin) und gibt `ziel` zurueck. */
+  function aufklappen(ziel) {
+    const k = ziel?.closest("details.gd-klapp");
+    if (k) k.open = true;
+    return ziel;
+  }
+
   /** "2026-04-12" als Datum; anderes bleibt leer. */
   function datum(wert) {
     return /^\d{4}-\d{2}-\d{2}$/.test(text(wert)) ? Darstellung.tag(wert) : "";
@@ -302,6 +328,33 @@
       wahl);
   }
 
+  /**
+   * Auswahl ganz oben: der ganze Guide (Mechanik-Ansicht) oder nur die eigene Rolle (Rollen-Ansicht). Die Wahl gilt auch
+   * fuer den naechsten Boss (`wahlMerken`).
+   */
+  function ansichtWahl(ansicht) {
+    if (ansicht.eingebettet || !GuideSzenen.listeVon(ansicht.a)) return null;
+    const teil = (art, name) => {
+      const an = ansicht.zustand.ansicht === art;
+      const k = knopf([el("b", "", t(`wahl.${name}`)), el("span", "", t(`wahl.${name}_unter`))], () => {
+        ansicht.setzen({ ansicht: art });
+        wahlMerken("guide_ansicht", art);
+      }, { klasse: `gd-wahl-knopf${an ? " an" : ""}`, daten: { fokus: `${art}-ansicht` } });
+      k.setAttribute("aria-pressed", String(an));
+      return k;
+    };
+    const gruppe = mit("div", "gd-wahl", teil("szenen", "ganz"), teil("rollen", "rolle"));
+    gruppe.setAttribute("role", "group");
+    gruppe.setAttribute("aria-label", t("wahl.titel"));
+    return gruppe;
+  }
+
+  /** Gemerkte Wahl (`guide_ansicht`, `guide_rolle`) hier und in den Einstellungen festhalten. */
+  function wahlMerken(schluessel, wert) {
+    if (cache.liste) cache.liste.wahl = { ...eigen(cache.liste, "wahl"), [schluessel]: wert };
+    App.api("einstellung_setzen", schluessel, wert);
+  }
+
   /** Chibi-Zeichnung des Bosses neben dem Titel; ohne mitgeliefertes Bild nichts. */
   function bossbildZeichnen(daten, name) {
     const adresse = ArenaTeile.bildAdresse(eigen(eigen(daten, "bossbild"), "gross"));
@@ -392,7 +445,10 @@
     for (const r of ansicht.a.rollen) {
       const { id } = r;
       const an = !ansicht.alles && id === zustand.rolle;
-      const k = knopf([el("b", "", text(r.name) || id), el("span", "", text(r.kurz))], () => ansicht.setzen({ rolle: id }, { alles: false }), { klasse: `gd-rolle${r.unter ? " gd-unterrolle" : ""}${an ? " an" : ""}`, daten: { fokus: `rolle:${id}` } });
+      const k = knopf([el("b", "", text(r.name) || id), el("span", "", text(r.kurz))], () => {
+        ansicht.setzen({ rolle: id }, { alles: false });
+        if (!ansicht.eingebettet) wahlMerken("guide_rolle", id);
+      }, { klasse: `gd-rolle${r.unter ? " gd-unterrolle" : ""}${an ? " an" : ""}`, daten: { fokus: `rolle:${id}` } });
       k.setAttribute("aria-pressed", String(an));
       // Plaetze einer Rotation in einen gemeinsamen Rahmen mit dem Namen der Gruppe.
       const rot = r.rotation;
@@ -468,7 +524,7 @@
     const rotation = ansicht.alles || !schritte[index].mit_rotation ? null : rolle?.rotation || null;
     const platzFrage = gruppeOhnePlatz(ansicht) ? el("p", "gd-rotation-satz", t("rotation_platz_waehlen")) : null;
     const satzKasten = mit("div", "gd-satz", rotationZeile(ansicht, rolle, rotation),
-      unserSatz ? Dom.pill(t("eigen.bei_uns"), "akzent") : null, unserSatz || satz || t("ohne_satz"), platzFrage,
+      unserSatz ? Dom.pill(t("eigen.bei_uns"), "akzent") : null, unserSatz || satz || t("ohne_satz"), platzFrage, GuideSzenen.rollenLinks(ansicht),
       bei && bei.satz ? knopf(ansicht.standardZeigen ? t("eigen.unser_satz") : t("eigen.standard_zeigen"), () => {
         ansicht.standardZeigen = !ansicht.standardZeigen;
         ansicht.setzen({});
@@ -478,9 +534,7 @@
     satzKasten.setAttribute("aria-live", "polite");
     // Nur der Satz bleibt beim Rollen oben stehen; Rollen und Kopf rollen mit.
     const steuer = mit("div", "gd-steuer",
-      mit("div", "gd-arena-kopf", mit("span", "gd-arena-titel", t("arena"), Dom.pill(t("fan_grafik"))), bedien,
-        GuideSzenen.listeVon(ansicht.a) && !ansicht.eingebettet
-          ? knopf(App.t("guide_szenen.szenen_ansicht"), () => ansicht.setzen({ ansicht: "szenen" }), { klasse: "text-link sz-szenen-link", daten: { fokus: "szenen-ansicht" } }) : null),
+      mit("div", "gd-arena-kopf", mit("span", "gd-arena-titel", t("arena"), Dom.pill(t("fan_grafik"))), bedien),
       ansicht.herkunft ? mit("div", "gd-herkunft", mit("p", "", el("span", "label", t("aus_kampf")), el("b", "", ansicht.herkunft.name),
         ansicht.herkunft.log ? el("span", "gd-logname", t("im_log", { name: ansicht.herkunft.log })) : null),
         el("p", "gd-herkunft-satz", t("aus_kampf_satz"))) : null,
@@ -521,7 +575,7 @@
     const unterschiede = liste(eigen(modus, "unterschiede")).map(text).filter(Boolean);
     const entfaellt = liste(eigen(modus, "entfaellt")).map(text).filter(Boolean);
     if (!unterschiede.length && !entfaellt.length) return null;
-    return karte("cm", t("cm_titel", { modus: modusName(zustand.modus) }), "",
+    return klappKarte("cm", t("cm_titel", { modus: modusName(zustand.modus) }), "", true,
       unterschiede.length ? mit("ul", "gd-liste-punkte", ...unterschiede.map((u) => el("li", "", u))) : null,
       entfaellt.length ? el("p", "gd-entfaellt", t("entfaellt", { modus: modusName(zustand.modus), was: entfaellt.join(", ") })) : null);
   }
@@ -546,7 +600,7 @@
       zeilen.push(mit("tr", "", el("td", "gd-abschnitt", t("sonderaufgaben")), zelle));
     }
     const tabelle = mit("table", "tabelle dicht gd-ablauf", mit("thead", "", kopf), mit("tbody", "", ...zeilen));
-    return karte("ablauf", t("ablauf_titel"), t("ablauf_unter"), mit("div", "quer", tabelle));
+    return klappKarte("ablauf", t("ablauf_titel"), t("ablauf_unter"), false, mit("div", "quer", tabelle));
   }
 
   /** Knoepfe zu den Schritten (im Modus), in denen die Mechanik vorkommt: die Kachel sagt, wann sie kommt. */
@@ -637,7 +691,7 @@
     huelle.setAttribute("role", "list");
     // "Name wie in der Auswertung" gilt nur fuer alte Kacheln; Karten mit Art tragen den Namen im "?".
     const mitLogname = kacheln.some((k) => !k.classList.contains("gd-karte"));
-    return karte("mechaniken", titel, mitLogname ? t("mechaniken_unter") : "", huelle);
+    return klappKarte("mechaniken", `${titel} (${App.zahl(kacheln.length)})`, mitLogname ? t("mechaniken_unter") : "", false, huelle);
   }
 
   /**
@@ -681,7 +735,7 @@
       istObjekt(gg) ? mit("div", "", el("h3", "", t("gedacht")), el("p", "", text(eigen(gg, "geplant")) || "–"), el("span", "gd-quelle", quelleText(g, eigen(gg, "quelle")))) : null,
       istObjekt(gg) ? mit("div", "", el("h3", "", t("heute")), punkte.length ? mit("ul", "gd-punkte", ...punkte) : el("p", "", "–")) : null,
       unsere);
-    return karte("geplant", t("geplant_titel"), t("geplant_unter"), spalten);
+    return klappKarte("geplant", t("geplant_titel"), t("geplant_unter"), false, spalten);
   }
 
   function cheeseKarte(ansicht) {
@@ -701,7 +755,7 @@
       feld("risiko", text(eigen(c, "risiko"))),
       feld("rueckfall_feld", text(eigen(c, "rueckfall"))),
       el("span", "gd-quelle", unser ? eigenStand(ansicht) : quelleText(g, eigen(c, "quelle"))));
-    return karte("cheese", t("cheese_titel"), t("cheese_unter"), ...unsere.map((c) => trick(c, true)), ...tricks.map((c) => trick(c, false)));
+    return klappKarte("cheese", t("cheese_titel"), t("cheese_unter"), false, ...unsere.map((c) => trick(c, true)), ...tricks.map((c) => trick(c, false)));
   }
 
   function videoKarte(ansicht) {
@@ -731,7 +785,7 @@
       }, { klasse: "gd-video" });
     };
     const zeilen = [...unsere.map(zeile("eigen")), ...videos.map(zeile("standard"))].filter(Boolean);
-    return karte("videos", t("videos_titel"), t("videos_unter"), mit("div", "gd-videos", ...zeilen), meldung);
+    return klappKarte("videos", t("videos_titel"), t("videos_unter"), false, mit("div", "gd-videos", ...zeilen), meldung);
   }
 
   /** Kleine Zeile am Ende: Links zu Wiki, Hardstuck und Snow Crows; Python oeffnet die Adresse aus der Guide-Datei. */
@@ -761,7 +815,7 @@
 
   /** Bausteine dieser Seite fuer die Szenen-Ansicht (seiten/guide_szenen.js), damit Kopf und Karten gleich bleiben. */
   const BAUSTEINE = {
-    karte, beiUns, kopfZeichnen, cmKarte, mechanikKarte, geplantKarte, cheeseKarte, videoKarte, mehrZeile, verwaistKarte,
+    klappKarte, aufklappen, beiUns, kopfZeichnen, ansichtWahl, cmKarte, mechanikKarte, geplantKarte, cheeseKarte, videoKarte, mehrZeile, verwaistKarte,
     kartenArt: (art) => KARTEN_ARTEN[art] ?? null,
   };
 
@@ -770,7 +824,7 @@
     const fokus = document.activeElement && ansicht.bereich.contains(document.activeElement) ? document.activeElement.dataset.fokus : null;
     ansicht.schritte = schritteIm(ansicht.a, ansicht.zustand.modus);
     const szenen = ansicht.zustand.ansicht === "szenen";
-    const teile = szenen ? GuideSzenen.teile(ansicht, BAUSTEINE) : [ansicht.eingebettet ? null : LeadPlan.leiste(ansicht), kopfZeichnen(ansicht), arenaKarte(ansicht), cmKarte(ansicht), ablaufKarte(ansicht), mechanikKarte(ansicht),
+    const teile = szenen ? GuideSzenen.teile(ansicht, BAUSTEINE) : [ansicht.eingebettet ? null : LeadPlan.leiste(ansicht), kopfZeichnen(ansicht), ansichtWahl(ansicht), arenaKarte(ansicht), cmKarte(ansicht), ablaufKarte(ansicht), mechanikKarte(ansicht),
       geplantKarte(ansicht), cheeseKarte(ansicht), videoKarte(ansicht), verwaistKarte(ansicht), LeadPlan.ohnePlatz(ansicht), mehrZeile(ansicht)].filter(Boolean);
     if (!szenen && ansicht.player) {
       ansicht.player.anhalten();
@@ -886,7 +940,7 @@
     const ziel = abschnitt === "mechaniken" && ansicht.mechanik
       ? [...ansicht.bereich.querySelectorAll("[data-kachel]")].find((k) => k.dataset.kachel === ansicht.mechanik)
       : abschnitt === "schritte" ? ansicht.bereich.querySelector(".gd-arena") : null;
-    if (ziel) ziel.scrollIntoView({ block: abschnitt === "mechaniken" ? "center" : "start" });
+    if (ziel) aufklappen(ziel).scrollIntoView({ block: abschnitt === "mechaniken" ? "center" : "start" });
   }
 
   /**
@@ -1176,6 +1230,11 @@
       } else if (!gueltig) {
         raster.append(inArbeitZeichnen(eigen(guideDaten, "boss")));
       } else {
+        // Ohne Sprungziel gilt die gemerkte Ansicht und Rolle; ein Ziel (aus einem Kampf, der Suche) geht vor.
+        const wahl = eigen(listeDaten, "wahl");
+        if (!["ansicht", "rolle", "schritt", "mechanik", "abschnitt"].some((feld) => eigen(parameter, feld)) && text(eigen(wahl, "guide_ansicht")) === "rollen") {
+          Object.assign(zustand, { ansicht: "rollen", rolle: text(eigen(wahl, "guide_rolle")) || zustand.rolle });
+        }
         aktiv = detailAnlegen(raster, guideDaten, zustand, parameter);
         // Die Huelle rollt nach dem Zeichnen nach oben; der Sprung kommt danach.
         const ansicht = aktiv;

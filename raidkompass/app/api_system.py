@@ -13,6 +13,7 @@ from kern.ui.api_basis import fehler_abfangen
 
 from raidkompass import eingabe, einstellungen, gw2_ordner, lokale_daten, sprache
 from raidkompass.app import diagnose
+from raidkompass.app.api_guides import GUIDE_ANSICHTEN, guide_rolle_gueltig
 from raidkompass.app.api_lead import abend_offen_gueltig
 from raidkompass.app.betrieb import Betrieb
 from raidkompass.app.speichern import datei_speichern
@@ -31,6 +32,9 @@ ERLAUBT: dict[str, Callable[[object], bool]] = {
     "abend_offen": abend_offen_gueltig,
     "navigation_eingeklappt": lambda w: isinstance(w, bool),
     "aussehen": lambda w: w in AUSSEHEN,
+    # Boss-Guides: ganzer Guide oder nur die eigene Rolle, fuer alle Bosse.
+    "guide_ansicht": lambda w: w in GUIDE_ANSICHTEN,
+    "guide_rolle": guide_rolle_gueltig,
     # None = wie Windows; nur angebotene Sprachen (`app.json` sprachen).
     "sprache": lambda w: w is None or w in sprache.angeboten(),
     # Hinweis "jetzt auch auf Englisch" gezeigt (`sprache.bisherige_behalten`); nur abschalten.

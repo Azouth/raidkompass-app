@@ -86,7 +86,7 @@ async def hello(request: Request) -> dict:
                 zugang, solo = "ok", True
             if zugang == "gesperrt":
                 sperre = gilden.sperre(d, c, mitglied)
-            rolle = gilden.rolle_alt(d, c, mitglied)
+            rolle = gilden.rolle_konto(d, c, mitglied)
             meine = gilden.fuer_app(d, c, mitglied)
             standard = gilden.standard_gilde(d, c, mitglied)
             solo_daten = ohne_gilde.fuer_app(c, mitglied.id)

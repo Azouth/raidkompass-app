@@ -125,7 +125,7 @@ def rolle_in_app(rolle_server: object, gilden: list[dict] | None, aktiv: int | N
     if rolle_server == "admin" or not gilden:
         return rolle_server
     rolle = next((g["rolle"] for g in gilden if g["id"] == aktiv), None)
-    return "raidlead" if rolle in LEAD_IN_GILDE else "anfaenger"
+    return "raidlead" if rolle in LEAD_IN_GILDE else "mitglied"
 
 
 def entscheiden(

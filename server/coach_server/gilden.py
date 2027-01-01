@@ -279,15 +279,15 @@ def sperre(d: Dienste, c: Connection, mitglied: Mitglied) -> dict:
     return {"art": "gilde", "grund": None, "bis": zeit_text(ende)}
 
 
-def rolle_alt(d: Dienste, c: Connection, mitglied: Mitglied) -> str:
-    """Rollenname wie vor Schema 12: admin (Betreiber), raidlead (Lead oder Verwalter der
-    Standardgilde), sonst anfaenger. So bleiben Leitstand und Raid-Abend in alten Apps richtig."""
+def rolle_konto(d: Dienste, c: Connection, mitglied: Mitglied) -> str:
+    """Rolle des Kontos fuer Leitstand und Raid-Abend: admin (Betreiber), raidlead (Lead oder
+    Verwalter der Standardgilde), sonst mitglied."""
     if mitglied.betreiber:
         return "admin"
     if bedingungen_offen(d, c, mitglied):
-        return "anfaenger"  # ohne angenommene Nutzungsbedingungen keine Lead-Funktionen
+        return "mitglied"  # ohne angenommene Nutzungsbedingungen keine Lead-Funktionen
     rolle = {z["gilde_id"]: z["rolle"] for z in freie(d, c, mitglied.id)}
-    return "raidlead" if rolle.get(standard_gilde(d, c, mitglied)) in LEAD_ROLLEN else "anfaenger"
+    return "raidlead" if rolle.get(standard_gilde(d, c, mitglied)) in LEAD_ROLLEN else "mitglied"
 
 
 def fuer_app(d: Dienste, c: Connection, mitglied: Mitglied) -> list[dict]:

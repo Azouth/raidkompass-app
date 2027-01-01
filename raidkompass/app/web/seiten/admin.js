@@ -6,8 +6,8 @@
 (() => {
   const { el, mit, knopf, karte, pill } = Dom;
   const FILTER = ["alle", "online", "probleme", "wartet", "hilfe"];
-  // Rollen, die die App vergeben darf (`anfaenger` steht als "Mitglied" da); Admin wird man nur ueber die Server-Einstellungen.
-  const ROLLEN = ["anfaenger", "raidlead"];
+  // Rollen, die die App vergeben darf; Admin wird man nur ueber die Server-Einstellungen.
+  const ROLLEN = ["mitglied", "raidlead"];
   let filter = "alle";
   let stand = null;
   let daten = null;

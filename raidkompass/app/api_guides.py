@@ -7,6 +7,7 @@ fuer Admins (Server entscheidet). Bosse mit Guide stehen nur in `guide_liste.jso
 from __future__ import annotations
 
 import json
+import re
 import time
 from collections.abc import Callable
 from pathlib import Path
@@ -14,7 +15,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from kern.ui.api_basis import fehler_abfangen
 
-from raidkompass import eingabe, guide_ansicht, guide_eigen, guides, symbole
+from raidkompass import eingabe, einstellungen, guide_ansicht, guide_eigen, guides, symbole
 from raidkompass.app.server_verbindung import ServerNichtErreichbar
 from raidkompass.dateien import atomar_schreiben
 from raidkompass.konfig import Konfig, adresse_sicher, konfig_datei
@@ -38,6 +39,24 @@ OHNE_ZUGANG = ("anmeldung_noetig", "gesperrt", "nicht_freigegeben")
 # Hoechstzahl Meldungen, die der Editor anzeigt (wie der Server).
 MELDUNGEN_MAX = 20
 HERKUENFTE = ("standard", "eigen")
+# Was ein Guide zeigt: alle Mechaniken oder nur die eigene Rolle (Einstellung `guide_ansicht`).
+GUIDE_ANSICHTEN = ("szenen", "rollen")
+ROLLE_MUSTER = re.compile(r"[a-z][a-z0-9_]{0,39}")
+
+
+def guide_rolle_gueltig(wert: object) -> bool:
+    """Ob `wert` die Kennung einer Guide-Rolle sein kann (Einstellung `guide_rolle`). Ob ein Boss
+    die Rolle hat, prueft die Seite; fehlt sie dort, gilt DPS."""
+    return isinstance(wert, str) and ROLLE_MUSTER.fullmatch(wert) is not None
+
+
+def _guide_wahl(eingestellt: dict) -> dict:
+    """Gemerkte Ansicht und Rolle fuer alle Guides; Unbekanntes gilt als nicht gewaehlt."""
+    ansicht, rolle = eingestellt.get("guide_ansicht"), eingestellt.get("guide_rolle")
+    return {
+        "guide_ansicht": ansicht if ansicht in GUIDE_ANSICHTEN else None,
+        "guide_rolle": rolle if guide_rolle_gueltig(rolle) else None,
+    }
 
 
 def eigen_pfad(daten_ordner: Path) -> Path:
@@ -144,7 +163,8 @@ class GuideApi:
     @fehler_abfangen
     def guide_liste(self) -> dict:
         """Uebungen und Bosse je Wing. `stand` ist `sicherheit` des Guides (entwurf, geprueft,
-        gruppe) oder None ohne Guide-Datei; `schwierigkeit` 1 bis 5 ist geschaetzt oder None.
+        gruppe) oder None ohne Guide-Datei; `schwierigkeit` 1 bis 5 ist geschaetzt oder None;
+        `wahl` ist die gemerkte Ansicht und Rolle (`_guide_wahl`).
         """
         staende = guides.sicherheit()
         schwer = guides.schwierigkeit()
@@ -163,6 +183,7 @@ class GuideApi:
             )
         uebungen = [{"slug": s, "name": guides.uebung_laden(s)["titel"]} for s in guides.uebungen()]
         return {
+            "wahl": _guide_wahl(einstellungen.laden(self._konfig.daten_ordner)),
             "uebungen": uebungen,
             "wings": [{"wing": w, "bosse": wings[w]} for w in sorted(wings)],
             "encounter": [{"gruppe": g, "bosse": b} for g, b in encounter.items()],

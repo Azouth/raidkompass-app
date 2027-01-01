@@ -2949,198 +2949,6 @@
     "quelle": "L4",
     "messung": "koerper/orte/ko_tank_2"
    },
-   "lps_00": {
-    "x": -9603,
-    "y": 14215,
-    "quelle": "L4",
-    "messung": "lampe/orte/lps_00"
-   },
-   "lps_01": {
-    "x": -9591,
-    "y": 14226,
-    "quelle": "L4",
-    "messung": "lampe/orte/lps_01"
-   },
-   "lps_02": {
-    "x": -8259,
-    "y": 14160,
-    "quelle": "L4",
-    "messung": "lampe/orte/lps_02"
-   },
-   "lps_03": {
-    "x": -7344,
-    "y": 14315,
-    "quelle": "L4",
-    "messung": "lampe/orte/lps_03"
-   },
-   "lps_04": {
-    "x": -6933,
-    "y": 14285,
-    "quelle": "L4",
-    "messung": "lampe/orte/lps_04"
-   },
-   "lps_05": {
-    "x": -6794,
-    "y": 14067,
-    "quelle": "L4",
-    "messung": "lampe/orte/lps_05"
-   },
-   "lps_06": {
-    "x": -6795,
-    "y": 13743,
-    "quelle": "L4",
-    "messung": "lampe/orte/lps_06"
-   },
-   "lps_07": {
-    "x": -6775,
-    "y": 13487,
-    "quelle": "L4",
-    "messung": "lampe/orte/lps_07"
-   },
-   "lps_08": {
-    "x": -6755,
-    "y": 13477,
-    "quelle": "L4",
-    "messung": "lampe/orte/lps_08"
-   },
-   "lps_09": {
-    "x": -6735,
-    "y": 12839,
-    "quelle": "L4",
-    "messung": "lampe/orte/lps_09"
-   },
-   "lps_10": {
-    "x": -6763,
-    "y": 12847,
-    "quelle": "L4",
-    "messung": "lampe/orte/lps_10"
-   },
-   "lps_11": {
-    "x": -6803,
-    "y": 12730,
-    "quelle": "L4",
-    "messung": "lampe/orte/lps_11"
-   },
-   "lps_12": {
-    "x": -6719,
-    "y": 12729,
-    "quelle": "L4",
-    "messung": "lampe/orte/lps_12"
-   },
-   "lps_13": {
-    "x": -6388,
-    "y": 12781,
-    "quelle": "L4",
-    "messung": "lampe/orte/lps_13"
-   },
-   "lps_14": {
-    "x": -6048,
-    "y": 12837,
-    "quelle": "L4",
-    "messung": "lampe/orte/lps_14"
-   },
-   "lps_15": {
-    "x": -6029,
-    "y": 12879,
-    "quelle": "L4",
-    "messung": "lampe/orte/lps_15"
-   },
-   "lps_16": {
-    "x": -5662,
-    "y": 12900,
-    "quelle": "L4",
-    "messung": "lampe/orte/lps_16"
-   },
-   "lps_17": {
-    "x": -5465,
-    "y": 12895,
-    "quelle": "L4",
-    "messung": "lampe/orte/lps_17"
-   },
-   "lps_18": {
-    "x": -5505,
-    "y": 12886,
-    "quelle": "L4",
-    "messung": "lampe/orte/lps_18"
-   },
-   "lps_19": {
-    "x": -5420,
-    "y": 12543,
-    "quelle": "L4",
-    "messung": "lampe/orte/lps_19"
-   },
-   "lps_20": {
-    "x": -5329,
-    "y": 12102,
-    "quelle": "L4",
-    "messung": "lampe/orte/lps_20"
-   },
-   "lps_21": {
-    "x": -5300,
-    "y": 11798,
-    "quelle": "L4",
-    "messung": "lampe/orte/lps_21"
-   },
-   "lps_22": {
-    "x": -5402,
-    "y": 11704,
-    "quelle": "L4",
-    "messung": "lampe/orte/lps_22"
-   },
-   "lps_23": {
-    "x": -5558,
-    "y": 11338,
-    "quelle": "L4",
-    "messung": "lampe/orte/lps_23"
-   },
-   "lps_24": {
-    "x": -5481,
-    "y": 11242,
-    "quelle": "L4",
-    "messung": "lampe/orte/lps_24"
-   },
-   "lps_25": {
-    "x": -5719,
-    "y": 11140,
-    "quelle": "L4",
-    "messung": "lampe/orte/lps_25"
-   },
-   "lps_26": {
-    "x": -5681,
-    "y": 11142,
-    "quelle": "L4",
-    "messung": "lampe/orte/lps_26"
-   },
-   "lps_27": {
-    "x": -5546,
-    "y": 10726,
-    "quelle": "L4",
-    "messung": "lampe/orte/lps_27"
-   },
-   "lps_28": {
-    "x": -5491,
-    "y": 10720,
-    "quelle": "L4",
-    "messung": "lampe/orte/lps_28"
-   },
-   "lps_29": {
-    "x": -5450,
-    "y": 10481,
-    "quelle": "L4",
-    "messung": "lampe/orte/lps_29"
-   },
-   "lps_30": {
-    "x": -5345,
-    "y": 10351,
-    "quelle": "L4",
-    "messung": "lampe/orte/lps_30"
-   },
-   "lps_31": {
-    "x": -5335,
-    "y": 10265,
-    "quelle": "L4",
-    "messung": "lampe/orte/lps_31"
-   },
    "lp_e01": {
     "x": -8808,
     "y": 14858,
@@ -3833,6 +3641,392 @@
     "quelle": "L5",
     "messung": "fluegelschlag/eigen/orte/w3300",
     "beispiel": true
+   },
+   "lpg2_10": {
+    "x": -9903,
+    "y": 12773,
+    "quelle": "Q3"
+   },
+   "lpg2_20": {
+    "x": -9843,
+    "y": 11043,
+    "quelle": "Q3"
+   },
+   "lpg2_21": {
+    "x": -8113,
+    "y": 11783,
+    "quelle": "Q3"
+   },
+   "lpg2_22": {
+    "x": -6323,
+    "y": 11383,
+    "quelle": "Q3"
+   },
+   "lpg2_32": {
+    "x": -7063,
+    "y": 9653,
+    "quelle": "Q3"
+   },
+   "lpg3_01": {
+    "x": -7773,
+    "y": 14503,
+    "quelle": "Q3"
+   },
+   "lpg3_11": {
+    "x": -7713,
+    "y": 12773,
+    "quelle": "Q3"
+   },
+   "lpg3_21": {
+    "x": -8513,
+    "y": 11383,
+    "quelle": "Q3"
+   },
+   "lpg3_31": {
+    "x": -8453,
+    "y": 9653,
+    "quelle": "Q3"
+   },
+   "lpg3_32": {
+    "x": -7063,
+    "y": 9653,
+    "quelle": "Q3"
+   },
+   "lps_00": {
+    "x": -9603,
+    "y": 14215,
+    "quelle": "L4",
+    "messung": "lampe/orte/lps_00"
+   },
+   "lps_01": {
+    "x": -8259,
+    "y": 14160,
+    "quelle": "L4",
+    "messung": "lampe/orte/lps_01"
+   },
+   "lps_02": {
+    "x": -7344,
+    "y": 14315,
+    "quelle": "L4",
+    "messung": "lampe/orte/lps_02"
+   },
+   "lps_03": {
+    "x": -6933,
+    "y": 14285,
+    "quelle": "L4",
+    "messung": "lampe/orte/lps_03"
+   },
+   "lps_04": {
+    "x": -6794,
+    "y": 14067,
+    "quelle": "L4",
+    "messung": "lampe/orte/lps_04"
+   },
+   "lps_05": {
+    "x": -6775,
+    "y": 13487,
+    "quelle": "L4",
+    "messung": "lampe/orte/lps_05"
+   },
+   "lps_06": {
+    "x": -6755,
+    "y": 13477,
+    "quelle": "L4",
+    "messung": "lampe/orte/lps_06"
+   },
+   "lps_07": {
+    "x": -6735,
+    "y": 12839,
+    "quelle": "L4",
+    "messung": "lampe/orte/lps_07"
+   },
+   "lps_08": {
+    "x": -6763,
+    "y": 12847,
+    "quelle": "L4",
+    "messung": "lampe/orte/lps_08"
+   },
+   "lps_09": {
+    "x": -6803,
+    "y": 12730,
+    "quelle": "L4",
+    "messung": "lampe/orte/lps_09"
+   },
+   "lps_10": {
+    "x": -6719,
+    "y": 12729,
+    "quelle": "L4",
+    "messung": "lampe/orte/lps_10"
+   },
+   "lps_11": {
+    "x": -6048,
+    "y": 12837,
+    "quelle": "L4",
+    "messung": "lampe/orte/lps_11"
+   },
+   "lps_12": {
+    "x": -6029,
+    "y": 12879,
+    "quelle": "L4",
+    "messung": "lampe/orte/lps_12"
+   },
+   "lps_13": {
+    "x": -5662,
+    "y": 12900,
+    "quelle": "L4",
+    "messung": "lampe/orte/lps_13"
+   },
+   "lps_14": {
+    "x": -5465,
+    "y": 12895,
+    "quelle": "L4",
+    "messung": "lampe/orte/lps_14"
+   },
+   "lps_15": {
+    "x": -5505,
+    "y": 12886,
+    "quelle": "L4",
+    "messung": "lampe/orte/lps_15"
+   },
+   "lps_16": {
+    "x": -5420,
+    "y": 12543,
+    "quelle": "L4",
+    "messung": "lampe/orte/lps_16"
+   },
+   "lps_17": {
+    "x": -5300,
+    "y": 11798,
+    "quelle": "L4",
+    "messung": "lampe/orte/lps_17"
+   },
+   "lps_18": {
+    "x": -5417,
+    "y": 11745,
+    "quelle": "L4",
+    "messung": "lampe/orte/lps_18"
+   },
+   "lps_19": {
+    "x": -5558,
+    "y": 11338,
+    "quelle": "L4",
+    "messung": "lampe/orte/lps_19"
+   },
+   "lps_20": {
+    "x": -5481,
+    "y": 11242,
+    "quelle": "L4",
+    "messung": "lampe/orte/lps_20"
+   },
+   "lps_21": {
+    "x": -5712,
+    "y": 11145,
+    "quelle": "L4",
+    "messung": "lampe/orte/lps_21"
+   },
+   "lps_22": {
+    "x": -5677,
+    "y": 11107,
+    "quelle": "L4",
+    "messung": "lampe/orte/lps_22"
+   },
+   "lps_23": {
+    "x": -5546,
+    "y": 10726,
+    "quelle": "L4",
+    "messung": "lampe/orte/lps_23"
+   },
+   "lps_24": {
+    "x": -5491,
+    "y": 10720,
+    "quelle": "L4",
+    "messung": "lampe/orte/lps_24"
+   },
+   "lps_25": {
+    "x": -5399,
+    "y": 10421,
+    "quelle": "L4",
+    "messung": "lampe/orte/lps_25"
+   },
+   "lpz_00": {
+    "x": -9592,
+    "y": 14204,
+    "quelle": "L4",
+    "messung": "lampe/orte/lpz_00"
+   },
+   "lpz_01": {
+    "x": -9434,
+    "y": 13502,
+    "quelle": "L4",
+    "messung": "lampe/orte/lpz_01"
+   },
+   "lpz_02": {
+    "x": -9325,
+    "y": 11313,
+    "quelle": "L4",
+    "messung": "lampe/orte/lpz_02"
+   },
+   "lpz_03": {
+    "x": -8419,
+    "y": 11387,
+    "quelle": "L4",
+    "messung": "lampe/orte/lpz_03"
+   },
+   "lpz_04": {
+    "x": -7898,
+    "y": 11298,
+    "quelle": "L4",
+    "messung": "lampe/orte/lpz_04"
+   },
+   "lpz_05": {
+    "x": -7139,
+    "y": 11424,
+    "quelle": "L4",
+    "messung": "lampe/orte/lpz_05"
+   },
+   "lpz_06": {
+    "x": -6866,
+    "y": 11478,
+    "quelle": "L4",
+    "messung": "lampe/orte/lpz_06"
+   },
+   "lpz_07": {
+    "x": -6856,
+    "y": 11519,
+    "quelle": "L4",
+    "messung": "lampe/orte/lpz_07"
+   },
+   "lpz_08": {
+    "x": -6800,
+    "y": 10509,
+    "quelle": "L4",
+    "messung": "lampe/orte/lpz_08"
+   },
+   "lpz_09": {
+    "x": -6800,
+    "y": 10510,
+    "quelle": "L4",
+    "messung": "lampe/orte/lpz_09"
+   },
+   "lpz_10": {
+    "x": -6777,
+    "y": 10218,
+    "quelle": "L4",
+    "messung": "lampe/orte/lpz_10"
+   },
+   "lpz_11": {
+    "x": -6764,
+    "y": 10265,
+    "quelle": "L4",
+    "messung": "lampe/orte/lpz_11"
+   },
+   "lpz_12": {
+    "x": -6269,
+    "y": 10031,
+    "quelle": "L4",
+    "messung": "lampe/orte/lpz_12"
+   },
+   "lpz_13": {
+    "x": -6028,
+    "y": 10015,
+    "quelle": "L4",
+    "messung": "lampe/orte/lpz_13"
+   },
+   "lpz_14": {
+    "x": -6023,
+    "y": 10005,
+    "quelle": "L4",
+    "messung": "lampe/orte/lpz_14"
+   },
+   "lpd_00": {
+    "x": -9596,
+    "y": 14219,
+    "quelle": "L4",
+    "messung": "lampe/orte/lpd_00"
+   },
+   "lpd_01": {
+    "x": -9559,
+    "y": 14199,
+    "quelle": "L4",
+    "messung": "lampe/orte/lpd_01"
+   },
+   "lpd_02": {
+    "x": -8406,
+    "y": 14245,
+    "quelle": "L4",
+    "messung": "lampe/orte/lpd_02"
+   },
+   "lpd_03": {
+    "x": -8220,
+    "y": 13217,
+    "quelle": "L4",
+    "messung": "lampe/orte/lpd_03"
+   },
+   "lpd_04": {
+    "x": -8117,
+    "y": 11839,
+    "quelle": "L4",
+    "messung": "lampe/orte/lpd_04"
+   },
+   "lpd_05": {
+    "x": -8097,
+    "y": 11597,
+    "quelle": "L4",
+    "messung": "lampe/orte/lpd_05"
+   },
+   "lpd_06": {
+    "x": -8096,
+    "y": 11578,
+    "quelle": "L4",
+    "messung": "lampe/orte/lpd_06"
+   },
+   "lpd_07": {
+    "x": -8091,
+    "y": 11459,
+    "quelle": "L4",
+    "messung": "lampe/orte/lpd_07"
+   },
+   "lpd_08": {
+    "x": -8125,
+    "y": 10089,
+    "quelle": "L4",
+    "messung": "lampe/orte/lpd_08"
+   },
+   "lpd_09": {
+    "x": -8070,
+    "y": 10060,
+    "quelle": "L4",
+    "messung": "lampe/orte/lpd_09"
+   },
+   "lpd_10": {
+    "x": -6659,
+    "y": 10139,
+    "quelle": "L4",
+    "messung": "lampe/orte/lpd_10"
+   },
+   "lpd_11": {
+    "x": -6731,
+    "y": 10132,
+    "quelle": "L4",
+    "messung": "lampe/orte/lpd_11"
+   },
+   "lpd_12": {
+    "x": -6656,
+    "y": 10087,
+    "quelle": "L4",
+    "messung": "lampe/orte/lpd_12"
+   },
+   "lpd_13": {
+    "x": -6160,
+    "y": 9780,
+    "quelle": "L4",
+    "messung": "lampe/orte/lpd_13"
+   },
+   "lpd_14": {
+    "x": -5825,
+    "y": 9941,
+    "quelle": "L4",
+    "messung": "lampe/orte/lpd_14"
    }
   },
   "teilkarten": {
@@ -3863,6 +4057,213 @@
       "rand": "wand",
       "muster": "platten",
       "quelle": "L4"
+     },
+     {
+      "art": "vieleck",
+      "id": "route",
+      "punkte": [
+       {
+        "x": -10198,
+        "y": 13468
+       },
+       {
+        "x": -10198,
+        "y": 14858
+       },
+       {
+        "x": -6028,
+        "y": 14858
+       },
+       {
+        "x": -6028,
+        "y": 13468
+       },
+       {
+        "x": -4638,
+        "y": 13468
+       },
+       {
+        "x": -4638,
+        "y": 9298
+       },
+       {
+        "x": -6028,
+        "y": 9298
+       },
+       {
+        "x": -6028,
+        "y": 12078
+       },
+       {
+        "x": -7418,
+        "y": 12078
+       },
+       {
+        "x": -7418,
+        "y": 13468
+       }
+      ],
+      "ebene": "zonen",
+      "farbe": "gruen",
+      "muster": "keins",
+      "legende": "Richtige Route",
+      "quelle": "Q4"
+     }
+    ],
+    "quelle": "L4"
+   },
+   "lampe_2": {
+    "titel": "Lampen-Raum: 4 x 4 Kammern, oben links bis unten rechts",
+    "uebersicht": "Übersicht des Lampen-Raums",
+    "rechteck": [
+     -10438,
+     9058,
+     -4398,
+     15098
+    ],
+    "gelaende": {
+     "art": "prozedural",
+     "stil": "halle"
+    },
+    "formen": [
+     {
+      "art": "rechteck",
+      "id": "lampe_boden",
+      "mitte": {
+       "x": -7418,
+       "y": 12078
+      },
+      "breite": 5560,
+      "hoehe": 5560,
+      "ebene": "boden",
+      "rand": "wand",
+      "muster": "platten",
+      "quelle": "L4"
+     },
+     {
+      "art": "vieleck",
+      "id": "route",
+      "punkte": [
+       {
+        "x": -10198,
+        "y": 10688
+       },
+       {
+        "x": -10198,
+        "y": 14858
+       },
+       {
+        "x": -8808,
+        "y": 14858
+       },
+       {
+        "x": -8808,
+        "y": 12078
+       },
+       {
+        "x": -6028,
+        "y": 12078
+       },
+       {
+        "x": -6028,
+        "y": 10688
+       },
+       {
+        "x": -4638,
+        "y": 10688
+       },
+       {
+        "x": -4638,
+        "y": 9298
+       },
+       {
+        "x": -7418,
+        "y": 9298
+       },
+       {
+        "x": -7418,
+        "y": 10688
+       }
+      ],
+      "ebene": "zonen",
+      "farbe": "gruen",
+      "muster": "keins",
+      "legende": "Richtige Route",
+      "quelle": "Q4"
+     }
+    ],
+    "quelle": "L4"
+   },
+   "lampe_3": {
+    "titel": "Lampen-Raum: 4 x 4 Kammern, oben links bis unten rechts",
+    "uebersicht": "Übersicht des Lampen-Raums",
+    "rechteck": [
+     -10438,
+     9058,
+     -4398,
+     15098
+    ],
+    "gelaende": {
+     "art": "prozedural",
+     "stil": "halle"
+    },
+    "formen": [
+     {
+      "art": "rechteck",
+      "id": "lampe_boden",
+      "mitte": {
+       "x": -7418,
+       "y": 12078
+      },
+      "breite": 5560,
+      "hoehe": 5560,
+      "ebene": "boden",
+      "rand": "wand",
+      "muster": "platten",
+      "quelle": "L4"
+     },
+     {
+      "art": "vieleck",
+      "id": "route",
+      "punkte": [
+       {
+        "x": -10198,
+        "y": 13468
+       },
+       {
+        "x": -10198,
+        "y": 14858
+       },
+       {
+        "x": -7418,
+        "y": 14858
+       },
+       {
+        "x": -7418,
+        "y": 10688
+       },
+       {
+        "x": -4638,
+        "y": 10688
+       },
+       {
+        "x": -4638,
+        "y": 9298
+       },
+       {
+        "x": -8808,
+        "y": 9298
+       },
+       {
+        "x": -8808,
+        "y": 13468
+       }
+      ],
+      "ebene": "zonen",
+      "farbe": "gruen",
+      "muster": "keins",
+      "legende": "Richtige Route",
+      "quelle": "Q4"
      }
     ],
     "quelle": "L4"
@@ -4540,7 +4941,11 @@
    "id": "wyvern-gruppe",
    "thema": "Gruppe an Patriarch oder Matriarch",
    "text": "Im Top-Log stand die Gruppe nahe der Matriarch. Hardstuck und MetaBattle stellen sie an den Patriarch. Der Guide folgt ihnen, die Plätze sind geschätzt.",
-   "quellen": ["Q4", "Q6", "Q8"],
+   "quellen": [
+    "Q4",
+    "Q6",
+    "Q8"
+   ],
    "bezug": [
     "schritt:wyvern"
    ]
@@ -7829,7 +8234,7 @@
   },
   {
    "id": "lampe",
-   "name": "Durch die Lampe",
+   "name": "Lampe 1 bei 100 %",
    "karten": [
     "Lamp",
     "feuerwand"
@@ -7840,9 +8245,7 @@
      "lampenbrecher": null
     },
     "schritte": [
-     "hydra",
-     "zerstoerer",
-     "wyvern"
+     "hydra"
     ]
    },
    "szene": {
@@ -7857,7 +8260,7 @@
      ]
     },
     "karte": "lampe",
-    "dauer": 16400,
+    "dauer": 16700,
     "akteure": [
      {
       "id": "du",
@@ -7872,118 +8275,110 @@
         "ort": "lps_00"
        },
        {
-        "t": 300,
+        "t": 3900,
         "ort": "lps_01"
        },
        {
-        "t": 3900,
+        "t": 5000,
         "ort": "lps_02"
        },
        {
-        "t": 5000,
+        "t": 5500,
         "ort": "lps_03"
        },
        {
-        "t": 5500,
+        "t": 5800,
         "ort": "lps_04"
        },
        {
-        "t": 5800,
-        "ort": "lps_05"
-       },
-       {
-        "t": 6200,
-        "ort": "lps_06"
-       },
-       {
         "t": 6400,
-        "ort": "lps_07",
+        "ort": "lps_05",
         "art": "flug"
        },
        {
         "t": 6600,
-        "ort": "lps_08"
+        "ort": "lps_06"
        },
        {
         "t": 6700,
-        "ort": "lps_09",
+        "ort": "lps_07",
         "art": "flug"
        },
        {
         "t": 7100,
-        "ort": "lps_10"
+        "ort": "lps_08"
        },
        {
         "t": 7400,
-        "ort": "lps_11"
+        "ort": "lps_09"
        },
        {
         "t": 7800,
-        "ort": "lps_12"
-       },
-       {
-        "t": 8100,
-        "ort": "lps_13"
+        "ort": "lps_10"
        },
        {
         "t": 8300,
-        "ort": "lps_14",
+        "ort": "lps_11",
         "art": "flug"
        },
        {
         "t": 8500,
-        "ort": "lps_15"
+        "ort": "lps_12"
        },
        {
         "t": 8600,
-        "ort": "lps_16",
+        "ort": "lps_13",
         "art": "flug"
        },
        {
         "t": 9000,
-        "ort": "lps_17"
+        "ort": "lps_14"
        },
        {
         "t": 9300,
-        "ort": "lps_18"
+        "ort": "lps_15"
        },
        {
         "t": 9700,
-        "ort": "lps_19"
-       },
-       {
-        "t": 10000,
-        "ort": "lps_20",
-        "art": "flug"
+        "ort": "lps_16"
        },
        {
         "t": 10100,
-        "ort": "lps_21",
+        "ort": "lps_17",
         "art": "flug"
        },
        {
-        "t": 10500,
-        "ort": "lps_22"
+        "t": 10400,
+        "ort": "lps_18"
        },
        {
         "t": 11000,
-        "ort": "lps_23"
+        "ort": "lps_19"
        },
        {
         "t": 11900,
-        "ort": "lps_24"
+        "ort": "lps_20"
        },
        {
-        "t": 12300,
-        "ort": "lps_25"
+        "t": 12400,
+        "ort": "lps_21"
        },
        {
-        "t": 12500,
-        "ort": "lps_26"
+        "t": 12600,
+        "ort": "lps_22"
        },
        {
         "t": 13100,
-        "ort": "lps_27"
+        "ort": "lps_23"
+       },
+       {
+        "t": 13300,
+        "ort": "lps_24"
+       },
+       {
+        "t": 13700,
+        "ort": "lps_25",
+        "art": "flug"
        }
       ]
      },
@@ -7996,7 +8391,7 @@
       "quelle": "L4",
       "weg": [
        {
-        "t": 9233,
+        "t": 10100,
         "ort": "lp_legendaer"
        }
       ]
@@ -8011,11 +8406,11 @@
       "nach": "lp_e11",
       "von": 0,
       "legende": "Feuerwand",
-      "bis": 2300,
+      "bis": 2200,
       "beispiel": true,
       "beleg": {
        "quelle": "L4",
-       "satz": "Der Fall steht nicht im Log. Spätestens beim Austritt ist die Wand weg."
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
       }
      },
      {
@@ -8030,7 +8425,7 @@
       "beispiel": true,
       "beleg": {
        "quelle": "L4",
-       "satz": "Der Fall steht nicht im Log. Spätestens beim Austritt ist die Wand weg."
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
       }
      },
      {
@@ -8041,11 +8436,11 @@
       "nach": "lp_e13",
       "von": 0,
       "legende": "Feuerwand",
-      "bis": 6200,
+      "bis": 6233,
       "beispiel": true,
       "beleg": {
        "quelle": "L4",
-       "satz": "Der Fall steht nicht im Log. Spätestens beim Austritt ist die Wand weg."
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
       }
      },
      {
@@ -8058,7 +8453,7 @@
       "legende": "Feuerwand",
       "beleg": {
        "quelle": "L4",
-       "satz": "Hier geht kein Träger durch, darum bleibt die Wand stehen."
+       "satz": "Hier geht im Log niemand durch, darum bleibt die Wand stehen."
       }
      },
      {
@@ -8069,11 +8464,11 @@
       "nach": "lp_e22",
       "von": 0,
       "legende": "Feuerwand",
-      "bis": 8133,
+      "bis": 8233,
       "beispiel": true,
       "beleg": {
        "quelle": "L4",
-       "satz": "Der Fall steht nicht im Log. Spätestens beim Austritt ist die Wand weg."
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
       }
      },
      {
@@ -8084,11 +8479,11 @@
       "nach": "lp_e23",
       "von": 0,
       "legende": "Feuerwand",
-      "bis": 8133,
+      "bis": 8233,
       "beispiel": true,
       "beleg": {
        "quelle": "L4",
-       "satz": "Der Fall steht nicht im Log. Spätestens beim Austritt ist die Wand weg."
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
       }
      },
      {
@@ -8101,7 +8496,7 @@
       "legende": "Feuerwand",
       "beleg": {
        "quelle": "L4",
-       "satz": "Hier geht kein Träger durch, darum bleibt die Wand stehen."
+       "satz": "Hier geht im Log niemand durch, darum bleibt die Wand stehen."
       }
      },
      {
@@ -8114,7 +8509,7 @@
       "legende": "Feuerwand",
       "beleg": {
        "quelle": "L4",
-       "satz": "Hier geht kein Träger durch, darum bleibt die Wand stehen."
+       "satz": "Hier geht im Log niemand durch, darum bleibt die Wand stehen."
       }
      },
      {
@@ -8125,11 +8520,11 @@
       "nach": "lp_e33",
       "von": 0,
       "legende": "Feuerwand",
-      "bis": 12800,
+      "bis": 12833,
       "beispiel": true,
       "beleg": {
        "quelle": "L4",
-       "satz": "Der Fall steht nicht im Log. Spätestens beim Austritt ist die Wand weg."
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
       }
      },
      {
@@ -8142,7 +8537,7 @@
       "legende": "Feuerwand",
       "beleg": {
        "quelle": "L4",
-       "satz": "Hier geht kein Träger durch, darum bleibt die Wand stehen."
+       "satz": "Hier geht im Log niemand durch, darum bleibt die Wand stehen."
       }
      },
      {
@@ -8155,7 +8550,7 @@
       "legende": "Feuerwand",
       "beleg": {
        "quelle": "L4",
-       "satz": "Hier geht kein Träger durch, darum bleibt die Wand stehen."
+       "satz": "Hier geht im Log niemand durch, darum bleibt die Wand stehen."
       }
      },
      {
@@ -8168,7 +8563,7 @@
       "legende": "Feuerwand",
       "beleg": {
        "quelle": "L4",
-       "satz": "Hier geht kein Träger durch, darum bleibt die Wand stehen."
+       "satz": "Hier geht im Log niemand durch, darum bleibt die Wand stehen."
       }
      },
      {
@@ -8179,11 +8574,11 @@
       "nach": "lp_e11",
       "von": 0,
       "legende": "Feuerwand",
-      "bis": 2300,
+      "bis": 2200,
       "beispiel": true,
       "beleg": {
        "quelle": "L4",
-       "satz": "Der Fall steht nicht im Log. Spätestens beim Austritt ist die Wand weg."
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
       }
      },
      {
@@ -8198,7 +8593,7 @@
       "beispiel": true,
       "beleg": {
        "quelle": "L4",
-       "satz": "Der Fall steht nicht im Log. Spätestens beim Austritt ist die Wand weg."
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
       }
      },
      {
@@ -8209,11 +8604,11 @@
       "nach": "lp_e13",
       "von": 0,
       "legende": "Feuerwand",
-      "bis": 6200,
+      "bis": 6233,
       "beispiel": true,
       "beleg": {
        "quelle": "L4",
-       "satz": "Der Fall steht nicht im Log. Spätestens beim Austritt ist die Wand weg."
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
       }
      },
      {
@@ -8228,7 +8623,7 @@
       "beispiel": true,
       "beleg": {
        "quelle": "L4",
-       "satz": "Der Fall steht nicht im Log. Spätestens beim Austritt ist die Wand weg."
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
       }
      },
      {
@@ -8241,7 +8636,7 @@
       "legende": "Feuerwand",
       "beleg": {
        "quelle": "L4",
-       "satz": "Hier geht kein Träger durch, darum bleibt die Wand stehen."
+       "satz": "Hier geht im Log niemand durch, darum bleibt die Wand stehen."
       }
      },
      {
@@ -8254,7 +8649,7 @@
       "legende": "Feuerwand",
       "beleg": {
        "quelle": "L4",
-       "satz": "Hier geht kein Träger durch, darum bleibt die Wand stehen."
+       "satz": "Hier geht im Log niemand durch, darum bleibt die Wand stehen."
       }
      },
      {
@@ -8265,11 +8660,11 @@
       "nach": "lp_e23",
       "von": 0,
       "legende": "Feuerwand",
-      "bis": 8133,
+      "bis": 8233,
       "beispiel": true,
       "beleg": {
        "quelle": "L4",
-       "satz": "Der Fall steht nicht im Log. Spätestens beim Austritt ist die Wand weg."
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
       }
      },
      {
@@ -8284,7 +8679,7 @@
       "beispiel": true,
       "beleg": {
        "quelle": "L4",
-       "satz": "Der Fall steht nicht im Log. Spätestens beim Austritt ist die Wand weg."
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
       }
      },
      {
@@ -8297,7 +8692,7 @@
       "legende": "Feuerwand",
       "beleg": {
        "quelle": "L4",
-       "satz": "Hier geht kein Träger durch, darum bleibt die Wand stehen."
+       "satz": "Hier geht im Log niemand durch, darum bleibt die Wand stehen."
       }
      },
      {
@@ -8310,7 +8705,7 @@
       "legende": "Feuerwand",
       "beleg": {
        "quelle": "L4",
-       "satz": "Hier geht kein Träger durch, darum bleibt die Wand stehen."
+       "satz": "Hier geht im Log niemand durch, darum bleibt die Wand stehen."
       }
      },
      {
@@ -8323,7 +8718,7 @@
       "legende": "Feuerwand",
       "beleg": {
        "quelle": "L4",
-       "satz": "Hier geht kein Träger durch, darum bleibt die Wand stehen."
+       "satz": "Hier geht im Log niemand durch, darum bleibt die Wand stehen."
       }
      },
      {
@@ -8334,11 +8729,11 @@
       "nach": "lp_e34",
       "von": 0,
       "legende": "Feuerwand",
-      "bis": 12800,
+      "bis": 12833,
       "beispiel": true,
       "beleg": {
        "quelle": "L4",
-       "satz": "Der Fall steht nicht im Log. Spätestens beim Austritt ist die Wand weg."
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
       }
      },
      {
@@ -8347,12 +8742,12 @@
       "symbol": "warg",
       "farbe": "rot",
       "ort": "lpg_01",
-      "von": 3120,
+      "von": 3300,
       "bis": 4633,
       "legende": "Gegner (Platz ungefähr)",
       "beleg": {
        "quelle": "Q3",
-       "satz": "GuildJen nennt hier Grawl (engl.), nicht den Platz."
+       "satz": "GuildJen nennt die Gegner je Kammer, nicht ihren Platz."
       }
      },
      {
@@ -8361,12 +8756,12 @@
       "symbol": "warg",
       "farbe": "rot",
       "ort": "lpg_02",
-      "von": 4903,
-      "bis": 6200,
+      "von": 5000,
+      "bis": 6233,
       "legende": "Gegner (Platz ungefähr)",
       "beleg": {
        "quelle": "Q3",
-       "satz": "GuildJen nennt hier Guild Initiate (engl.), nicht den Platz."
+       "satz": "GuildJen nennt die Gegner je Kammer, nicht ihren Platz."
       }
      },
      {
@@ -8375,12 +8770,12 @@
       "symbol": "warg",
       "farbe": "rot",
       "ort": "lpg_12",
-      "von": 6600,
-      "bis": 8133,
+      "von": 6700,
+      "bis": 8233,
       "legende": "Gegner (Platz ungefähr)",
       "beleg": {
        "quelle": "Q3",
-       "satz": "GuildJen nennt hier Jotun (engl.), nicht den Platz."
+       "satz": "GuildJen nennt die Gegner je Kammer, nicht ihren Platz."
       }
      },
      {
@@ -8389,12 +8784,12 @@
       "symbol": "warg",
       "farbe": "rot",
       "ort": "lpg_13",
-      "von": 8500,
+      "von": 8600,
       "bis": 9833,
       "legende": "Gegner (Platz ungefähr)",
       "beleg": {
        "quelle": "Q3",
-       "satz": "GuildJen nennt hier Pirate Skritt (engl.), nicht den Platz."
+       "satz": "GuildJen nennt die Gegner je Kammer, nicht ihren Platz."
       }
      },
      {
@@ -8403,19 +8798,19 @@
       "symbol": "warg",
       "farbe": "rot",
       "ort": "lpg_23",
-      "von": 10007,
-      "bis": 12800,
+      "von": 10100,
+      "bis": 12833,
       "legende": "Gegner (Platz ungefähr)",
       "beleg": {
        "quelle": "Q3",
-       "satz": "GuildJen nennt hier Branded Devourer (engl.), nicht den Platz."
+       "satz": "GuildJen nennt die Gegner je Kammer, nicht ihren Platz."
       }
      },
      {
       "art": "ziel",
       "id": "ziel_verbuendeter",
-      "ort": "lps_27",
-      "von": 6700
+      "ort": "lps_25",
+      "von": 0
      }
     ],
     "schritte": [
@@ -8428,47 +8823,1250 @@
      },
      {
       "id": "kammern",
-      "t": 2300,
-      "ansage": "Gegner besiegen",
-      "text": "Besieg die Gegner jeder Kammer, dann fallen ihre Feuerwände.",
-      "befehl": "Besieg die Gegner der Kammer.",
-      "bild": 3800
+      "t": 2200,
+      "bild": 3966,
+      "ansage": "Nach rechts",
+      "text": "Besieg die Gegner, dann fallen die Feuerwände dieser Kammer.",
+      "befehl": "Besieg die Gegner der Kammer."
      },
      {
       "id": "weiter",
-      "t": 4700,
-      "bild": 5500,
-      "ansage": "Nächste Kammer",
-      "text": "Besieg auch hier den Gegner, dann fällt die nächste Wand.",
-      "befehl": "Besieg den Gegner der Kammer."
+      "t": 4633,
+      "bild": 5616,
+      "ansage": "Weiter nach rechts",
+      "text": "Besieg auch hier die Gegner, dann geht es nach unten.",
+      "befehl": "Besieg die Gegner der Kammer."
      },
      {
       "id": "route",
-      "t": 6600,
-      "ansage": "Route nach unten rechts",
-      "text": "Folg der Route nach unten rechts, jede Wand fällt nach ihrer Kammer.",
-      "befehl": "Lauf nach unten rechts.",
-      "bild": 7400
+      "t": 6233,
+      "bild": 7466,
+      "ansage": "Nach unten",
+      "text": "Besieg die Gegner, danach gehst du nach rechts.",
+      "befehl": "Besieg die Gegner der Kammer."
      },
      {
       "id": "unten",
-      "t": 8400,
-      "bild": 9200,
-      "ansage": "Weiter nach unten",
-      "text": "Besieg den nächsten Gegner, danach fällt die Wand dahinter.",
-      "befehl": "Besieg den Gegner der Kammer."
+      "t": 8233,
+      "bild": 9216,
+      "ansage": "Nach rechts an den Rand",
+      "text": "Besieg die Gegner, ab hier geht es nur noch nach unten.",
+      "befehl": "Besieg die Gegner der Kammer."
      },
      {
       "id": "letzte",
-      "t": 10000,
-      "bild": 11000,
-      "ansage": "Letzte Kammer",
-      "text": "Besieg den letzten Gegner, dann ist der Weg frei.",
-      "befehl": "Besieg den letzten Gegner."
+      "t": 9833,
+      "bild": 11466,
+      "ansage": "Nach unten",
+      "text": "Besieg die letzten Gegner, dann ist der Weg zum Ziel frei.",
+      "befehl": "Besieg die Gegner der Kammer."
      },
      {
       "id": "ziel",
-      "t": 13400,
+      "t": 12833,
+      "bild": 14100,
+      "ansage": "Verbündeter im Ziel",
+      "text": "Stell dich zum Verbündeten und gib der Gruppe Bescheid.",
+      "befehl": "Gib der Gruppe Bescheid."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lampe_2",
+   "name": "Lampe 2 bei 66 %",
+   "karten": [
+    "Lamp",
+    "feuerwand"
+   ],
+   "teil_von": "lampe",
+   "zuordnung": {
+    "rollen": {
+     "lampe": null,
+     "lampenbrecher": null
+    },
+    "schritte": [
+     "zerstoerer"
+    ]
+   },
+   "szene": {
+    "zeitachse": {
+     "start": 107400,
+     "raffung": [
+      {
+       "von": 3300,
+       "bis": 14100,
+       "faktor": 2
+      }
+     ]
+    },
+    "karte": "lampe_2",
+    "dauer": 17700,
+    "akteure": [
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L4",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "lpz_00"
+       },
+       {
+        "t": 2100,
+        "ort": "lpz_01",
+        "art": "flug"
+       },
+       {
+        "t": 5800,
+        "ort": "lpz_02",
+        "art": "flug"
+       },
+       {
+        "t": 7200,
+        "ort": "lpz_03",
+        "art": "flug"
+       },
+       {
+        "t": 8100,
+        "ort": "lpz_04"
+       },
+       {
+        "t": 8700,
+        "ort": "lpz_05",
+        "art": "flug"
+       },
+       {
+        "t": 9200,
+        "ort": "lpz_06",
+        "art": "flug"
+       },
+       {
+        "t": 9400,
+        "ort": "lpz_07"
+       },
+       {
+        "t": 11000,
+        "ort": "lpz_08",
+        "art": "flug"
+       },
+       {
+        "t": 11400,
+        "ort": "lpz_09"
+       },
+       {
+        "t": 11800,
+        "ort": "lpz_10",
+        "art": "flug"
+       },
+       {
+        "t": 12900,
+        "ort": "lpz_11"
+       },
+       {
+        "t": 13800,
+        "ort": "lpz_12",
+        "art": "flug"
+       },
+       {
+        "t": 14100,
+        "ort": "lpz_13",
+        "art": "flug"
+       },
+       {
+        "t": 14700,
+        "ort": "lpz_14"
+       }
+      ]
+     },
+     {
+      "id": "hydra",
+      "art": "verbuendet",
+      "text": "Befreite Kreatur",
+      "silhouette": "geist",
+      "groesse": "klein",
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 10800,
+        "ort": "lp_legendaer"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "wand_00_01",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e01",
+      "nach": "lp_e11",
+      "von": 0,
+      "legende": "Feuerwand",
+      "bis": 1600,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
+      }
+     },
+     {
+      "id": "wand_01_02",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e02",
+      "nach": "lp_e12",
+      "von": 0,
+      "legende": "Feuerwand",
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Hier geht im Log niemand durch, darum bleibt die Wand stehen."
+      }
+     },
+     {
+      "id": "wand_02_03",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e03",
+      "nach": "lp_e13",
+      "von": 0,
+      "legende": "Feuerwand",
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Hier geht im Log niemand durch, darum bleibt die Wand stehen."
+      }
+     },
+     {
+      "id": "wand_10_11",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e11",
+      "nach": "lp_e21",
+      "von": 0,
+      "legende": "Feuerwand",
+      "bis": 4400,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
+      }
+     },
+     {
+      "id": "wand_11_12",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e12",
+      "nach": "lp_e22",
+      "von": 0,
+      "legende": "Feuerwand",
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Hier geht im Log niemand durch, darum bleibt die Wand stehen."
+      }
+     },
+     {
+      "id": "wand_12_13",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e13",
+      "nach": "lp_e23",
+      "von": 0,
+      "legende": "Feuerwand",
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Hier geht im Log niemand durch, darum bleibt die Wand stehen."
+      }
+     },
+     {
+      "id": "wand_20_21",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e21",
+      "nach": "lp_e31",
+      "von": 0,
+      "legende": "Feuerwand",
+      "bis": 6350,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
+      }
+     },
+     {
+      "id": "wand_21_22",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e22",
+      "nach": "lp_e32",
+      "von": 0,
+      "legende": "Feuerwand",
+      "bis": 8300,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
+      }
+     },
+     {
+      "id": "wand_22_23",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e23",
+      "nach": "lp_e33",
+      "von": 0,
+      "legende": "Feuerwand",
+      "bis": 10400,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
+      }
+     },
+     {
+      "id": "wand_30_31",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e31",
+      "nach": "lp_e41",
+      "von": 0,
+      "legende": "Feuerwand",
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Hier geht im Log niemand durch, darum bleibt die Wand stehen."
+      }
+     },
+     {
+      "id": "wand_31_32",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e32",
+      "nach": "lp_e42",
+      "von": 0,
+      "legende": "Feuerwand",
+      "bis": 13850,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
+      }
+     },
+     {
+      "id": "wand_32_33",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e33",
+      "nach": "lp_e43",
+      "von": 0,
+      "legende": "Feuerwand",
+      "bis": 13850,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
+      }
+     },
+     {
+      "id": "wand_00_10",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e10",
+      "nach": "lp_e11",
+      "von": 0,
+      "legende": "Feuerwand",
+      "bis": 1600,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
+      }
+     },
+     {
+      "id": "wand_01_11",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e11",
+      "nach": "lp_e12",
+      "von": 0,
+      "legende": "Feuerwand",
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Hier geht im Log niemand durch, darum bleibt die Wand stehen."
+      }
+     },
+     {
+      "id": "wand_02_12",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e12",
+      "nach": "lp_e13",
+      "von": 0,
+      "legende": "Feuerwand",
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Hier geht im Log niemand durch, darum bleibt die Wand stehen."
+      }
+     },
+     {
+      "id": "wand_03_13",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e13",
+      "nach": "lp_e14",
+      "von": 0,
+      "legende": "Feuerwand",
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Hier geht im Log niemand durch, darum bleibt die Wand stehen."
+      }
+     },
+     {
+      "id": "wand_10_20",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e20",
+      "nach": "lp_e21",
+      "von": 0,
+      "legende": "Feuerwand",
+      "bis": 4400,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
+      }
+     },
+     {
+      "id": "wand_11_21",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e21",
+      "nach": "lp_e22",
+      "von": 0,
+      "legende": "Feuerwand",
+      "bis": 8300,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
+      }
+     },
+     {
+      "id": "wand_12_22",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e22",
+      "nach": "lp_e23",
+      "von": 0,
+      "legende": "Feuerwand",
+      "bis": 10400,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
+      }
+     },
+     {
+      "id": "wand_13_23",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e23",
+      "nach": "lp_e24",
+      "von": 0,
+      "legende": "Feuerwand",
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Hier geht im Log niemand durch, darum bleibt die Wand stehen."
+      }
+     },
+     {
+      "id": "wand_20_30",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e30",
+      "nach": "lp_e31",
+      "von": 0,
+      "legende": "Feuerwand",
+      "bis": 6350,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
+      }
+     },
+     {
+      "id": "wand_21_31",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e31",
+      "nach": "lp_e32",
+      "von": 0,
+      "legende": "Feuerwand",
+      "bis": 8300,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
+      }
+     },
+     {
+      "id": "wand_22_32",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e32",
+      "nach": "lp_e33",
+      "von": 0,
+      "legende": "Feuerwand",
+      "bis": 10400,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
+      }
+     },
+     {
+      "id": "wand_23_33",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e33",
+      "nach": "lp_e34",
+      "von": 0,
+      "legende": "Feuerwand",
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Hier geht im Log niemand durch, darum bleibt die Wand stehen."
+      }
+     },
+     {
+      "id": "gegner_10",
+      "art": "marke",
+      "symbol": "warg",
+      "farbe": "rot",
+      "ort": "lpg2_10",
+      "von": 2400,
+      "bis": 4400,
+      "legende": "Gegner (Platz ungefähr)",
+      "beleg": {
+       "quelle": "Q3",
+       "satz": "GuildJen nennt die Gegner je Kammer, nicht ihren Platz."
+      }
+     },
+     {
+      "id": "gegner_20",
+      "art": "marke",
+      "symbol": "warg",
+      "farbe": "rot",
+      "ort": "lpg2_20",
+      "von": 4800,
+      "bis": 6350,
+      "legende": "Gegner (Platz ungefähr)",
+      "beleg": {
+       "quelle": "Q3",
+       "satz": "GuildJen nennt die Gegner je Kammer, nicht ihren Platz."
+      }
+     },
+     {
+      "id": "gegner_21",
+      "art": "marke",
+      "symbol": "warg",
+      "farbe": "rot",
+      "ort": "lpg2_21",
+      "von": 6750,
+      "bis": 8300,
+      "legende": "Gegner (Platz ungefähr)",
+      "beleg": {
+       "quelle": "Q3",
+       "satz": "GuildJen nennt die Gegner je Kammer, nicht ihren Platz."
+      }
+     },
+     {
+      "id": "gegner_22",
+      "art": "marke",
+      "symbol": "warg",
+      "farbe": "rot",
+      "ort": "lpg2_22",
+      "von": 8550,
+      "bis": 10400,
+      "legende": "Gegner (Platz ungefähr)",
+      "beleg": {
+       "quelle": "Q3",
+       "satz": "GuildJen nennt die Gegner je Kammer, nicht ihren Platz."
+      }
+     },
+     {
+      "id": "gegner_32",
+      "art": "marke",
+      "symbol": "warg",
+      "farbe": "rot",
+      "ort": "lpg2_32",
+      "von": 10800,
+      "bis": 13850,
+      "legende": "Gegner (Platz ungefähr)",
+      "beleg": {
+       "quelle": "Q3",
+       "satz": "GuildJen nennt die Gegner je Kammer, nicht ihren Platz."
+      }
+     },
+     {
+      "art": "ziel",
+      "id": "ziel_verbuendeter",
+      "ort": "lpz_14",
+      "von": 0
+     }
+    ],
+    "schritte": [
+     {
+      "id": "start",
+      "t": 0,
+      "ansage": "Start oben links",
+      "text": "Warte, bis die Feuerwand unter dir fällt.",
+      "befehl": "Warte oben links."
+     },
+     {
+      "id": "k10",
+      "t": 1600,
+      "bild": 3400,
+      "ansage": "Nach unten",
+      "text": "Besieg die Gegner, dann fallen die Feuerwände dieser Kammer.",
+      "befehl": "Besieg die Gegner der Kammer."
+     },
+     {
+      "id": "k20",
+      "t": 4400,
+      "bild": 5575,
+      "ansage": "Weiter nach unten",
+      "text": "Besieg auch hier die Gegner, dann geht es nach rechts.",
+      "befehl": "Besieg die Gegner der Kammer."
+     },
+     {
+      "id": "k21",
+      "t": 6350,
+      "bild": 7525,
+      "ansage": "Nach rechts",
+      "text": "Besieg die Gegner und geh weiter nach rechts.",
+      "befehl": "Besieg die Gegner der Kammer."
+     },
+     {
+      "id": "k22",
+      "t": 8300,
+      "bild": 9475,
+      "ansage": "Weiter nach rechts",
+      "text": "Besieg die Gegner, danach gehst du nach unten.",
+      "befehl": "Besieg die Gegner der Kammer."
+     },
+     {
+      "id": "k32",
+      "t": 10400,
+      "bild": 12325,
+      "ansage": "Nach unten",
+      "text": "Besieg die letzten Gegner, dann ist der Weg zum Ziel frei.",
+      "befehl": "Besieg die Gegner der Kammer."
+     },
+     {
+      "id": "ziel",
+      "t": 13850,
+      "bild": 15100,
+      "ansage": "Verbündeter im Ziel",
+      "text": "Stell dich zum Verbündeten und gib der Gruppe Bescheid.",
+      "befehl": "Gib der Gruppe Bescheid."
+     }
+    ]
+   }
+  },
+  {
+   "id": "lampe_3",
+   "name": "Lampe 3 bei 33 %",
+   "karten": [
+    "Lamp",
+    "feuerwand"
+   ],
+   "teil_von": "lampe",
+   "zuordnung": {
+    "rollen": {
+     "lampe": null,
+     "lampenbrecher": null
+    },
+    "schritte": [
+     "wyvern"
+    ]
+   },
+   "szene": {
+    "zeitachse": {
+     "start": 198300,
+     "raffung": [
+      {
+       "von": 3300,
+       "bis": 17400,
+       "faktor": 2
+      }
+     ]
+    },
+    "karte": "lampe_3",
+    "dauer": 20700,
+    "akteure": [
+     {
+      "id": "du",
+      "art": "du",
+      "text": "Du",
+      "beispiel": true,
+      "quelle": "L4",
+      "zeige_weg": true,
+      "weg": [
+       {
+        "t": 0,
+        "ort": "lpd_00"
+       },
+       {
+        "t": 600,
+        "ort": "lpd_01"
+       },
+       {
+        "t": 3600,
+        "ort": "lpd_02",
+        "art": "flug"
+       },
+       {
+        "t": 5100,
+        "ort": "lpd_03",
+        "art": "flug"
+       },
+       {
+        "t": 7000,
+        "ort": "lpd_04",
+        "art": "flug"
+       },
+       {
+        "t": 7500,
+        "ort": "lpd_05"
+       },
+       {
+        "t": 8000,
+        "ort": "lpd_06"
+       },
+       {
+        "t": 8200,
+        "ort": "lpd_07"
+       },
+       {
+        "t": 10200,
+        "ort": "lpd_08",
+        "art": "flug"
+       },
+       {
+        "t": 12000,
+        "ort": "lpd_09"
+       },
+       {
+        "t": 14100,
+        "ort": "lpd_10",
+        "art": "flug"
+       },
+       {
+        "t": 16400,
+        "ort": "lpd_11"
+       },
+       {
+        "t": 16600,
+        "ort": "lpd_12"
+       },
+       {
+        "t": 17000,
+        "ort": "lpd_13",
+        "art": "flug"
+       },
+       {
+        "t": 17700,
+        "ort": "lpd_14",
+        "art": "flug"
+       }
+      ]
+     },
+     {
+      "id": "hydra",
+      "art": "verbuendet",
+      "text": "Befreite Kreatur",
+      "silhouette": "geist",
+      "groesse": "klein",
+      "quelle": "L4",
+      "weg": [
+       {
+        "t": 13050,
+        "ort": "lp_legendaer"
+       }
+      ]
+     }
+    ],
+    "flaechen": [
+     {
+      "id": "wand_00_01",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e01",
+      "nach": "lp_e11",
+      "von": 0,
+      "legende": "Feuerwand",
+      "bis": 2200,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
+      }
+     },
+     {
+      "id": "wand_01_02",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e02",
+      "nach": "lp_e12",
+      "von": 0,
+      "legende": "Feuerwand",
+      "bis": 4400,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
+      }
+     },
+     {
+      "id": "wand_02_03",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e03",
+      "nach": "lp_e13",
+      "von": 0,
+      "legende": "Feuerwand",
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Hier geht im Log niemand durch, darum bleibt die Wand stehen."
+      }
+     },
+     {
+      "id": "wand_10_11",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e11",
+      "nach": "lp_e21",
+      "von": 0,
+      "legende": "Feuerwand",
+      "bis": 6350,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
+      }
+     },
+     {
+      "id": "wand_11_12",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e12",
+      "nach": "lp_e22",
+      "von": 0,
+      "legende": "Feuerwand",
+      "bis": 6350,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
+      }
+     },
+     {
+      "id": "wand_12_13",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e13",
+      "nach": "lp_e23",
+      "von": 0,
+      "legende": "Feuerwand",
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Hier geht im Log niemand durch, darum bleibt die Wand stehen."
+      }
+     },
+     {
+      "id": "wand_20_21",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e21",
+      "nach": "lp_e31",
+      "von": 0,
+      "legende": "Feuerwand",
+      "bis": 9050,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
+      }
+     },
+     {
+      "id": "wand_21_22",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e22",
+      "nach": "lp_e32",
+      "von": 0,
+      "legende": "Feuerwand",
+      "bis": 9050,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
+      }
+     },
+     {
+      "id": "wand_22_23",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e23",
+      "nach": "lp_e33",
+      "von": 0,
+      "legende": "Feuerwand",
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Hier geht im Log niemand durch, darum bleibt die Wand stehen."
+      }
+     },
+     {
+      "id": "wand_30_31",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e31",
+      "nach": "lp_e41",
+      "von": 0,
+      "legende": "Feuerwand",
+      "bis": 12650,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
+      }
+     },
+     {
+      "id": "wand_31_32",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e32",
+      "nach": "lp_e42",
+      "von": 0,
+      "legende": "Feuerwand",
+      "bis": 12650,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
+      }
+     },
+     {
+      "id": "wand_32_33",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e33",
+      "nach": "lp_e43",
+      "von": 0,
+      "legende": "Feuerwand",
+      "bis": 16850,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
+      }
+     },
+     {
+      "id": "wand_00_10",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e10",
+      "nach": "lp_e11",
+      "von": 0,
+      "legende": "Feuerwand",
+      "bis": 2200,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
+      }
+     },
+     {
+      "id": "wand_01_11",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e11",
+      "nach": "lp_e12",
+      "von": 0,
+      "legende": "Feuerwand",
+      "bis": 4400,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
+      }
+     },
+     {
+      "id": "wand_02_12",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e12",
+      "nach": "lp_e13",
+      "von": 0,
+      "legende": "Feuerwand",
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Hier geht im Log niemand durch, darum bleibt die Wand stehen."
+      }
+     },
+     {
+      "id": "wand_03_13",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e13",
+      "nach": "lp_e14",
+      "von": 0,
+      "legende": "Feuerwand",
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Hier geht im Log niemand durch, darum bleibt die Wand stehen."
+      }
+     },
+     {
+      "id": "wand_10_20",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e20",
+      "nach": "lp_e21",
+      "von": 0,
+      "legende": "Feuerwand",
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Hier geht im Log niemand durch, darum bleibt die Wand stehen."
+      }
+     },
+     {
+      "id": "wand_11_21",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e21",
+      "nach": "lp_e22",
+      "von": 0,
+      "legende": "Feuerwand",
+      "bis": 6350,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
+      }
+     },
+     {
+      "id": "wand_12_22",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e22",
+      "nach": "lp_e23",
+      "von": 0,
+      "legende": "Feuerwand",
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Hier geht im Log niemand durch, darum bleibt die Wand stehen."
+      }
+     },
+     {
+      "id": "wand_13_23",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e23",
+      "nach": "lp_e24",
+      "von": 0,
+      "legende": "Feuerwand",
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Hier geht im Log niemand durch, darum bleibt die Wand stehen."
+      }
+     },
+     {
+      "id": "wand_20_30",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e30",
+      "nach": "lp_e31",
+      "von": 0,
+      "legende": "Feuerwand",
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Hier geht im Log niemand durch, darum bleibt die Wand stehen."
+      }
+     },
+     {
+      "id": "wand_21_31",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e31",
+      "nach": "lp_e32",
+      "von": 0,
+      "legende": "Feuerwand",
+      "bis": 9050,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
+      }
+     },
+     {
+      "id": "wand_22_32",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e32",
+      "nach": "lp_e33",
+      "von": 0,
+      "legende": "Feuerwand",
+      "bis": 16850,
+      "beispiel": true,
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Wann eine Wand genau fällt, steht nicht im Log. Spätestens beim Durchgehen ist sie weg."
+      }
+     },
+     {
+      "id": "wand_23_33",
+      "art": "strahl",
+      "mechanik": "feuerwand",
+      "ort": "lp_e33",
+      "nach": "lp_e34",
+      "von": 0,
+      "legende": "Feuerwand",
+      "beleg": {
+       "quelle": "L4",
+       "satz": "Hier geht im Log niemand durch, darum bleibt die Wand stehen."
+      }
+     },
+     {
+      "id": "gegner_01",
+      "art": "marke",
+      "symbol": "warg",
+      "farbe": "rot",
+      "ort": "lpg3_01",
+      "von": 3000,
+      "bis": 4400,
+      "legende": "Gegner (Platz ungefähr)",
+      "beleg": {
+       "quelle": "Q3",
+       "satz": "GuildJen nennt die Gegner je Kammer, nicht ihren Platz."
+      }
+     },
+     {
+      "id": "gegner_11",
+      "art": "marke",
+      "symbol": "warg",
+      "farbe": "rot",
+      "ort": "lpg3_11",
+      "von": 4800,
+      "bis": 6350,
+      "legende": "Gegner (Platz ungefähr)",
+      "beleg": {
+       "quelle": "Q3",
+       "satz": "GuildJen nennt die Gegner je Kammer, nicht ihren Platz."
+      }
+     },
+     {
+      "id": "gegner_21",
+      "art": "marke",
+      "symbol": "warg",
+      "farbe": "rot",
+      "ort": "lpg3_21",
+      "von": 6750,
+      "bis": 9050,
+      "legende": "Gegner (Platz ungefähr)",
+      "beleg": {
+       "quelle": "Q3",
+       "satz": "GuildJen nennt die Gegner je Kammer, nicht ihren Platz."
+      }
+     },
+     {
+      "id": "gegner_31",
+      "art": "marke",
+      "symbol": "warg",
+      "farbe": "rot",
+      "ort": "lpg3_31",
+      "von": 9450,
+      "bis": 12650,
+      "legende": "Gegner (Platz ungefähr)",
+      "beleg": {
+       "quelle": "Q3",
+       "satz": "GuildJen nennt die Gegner je Kammer, nicht ihren Platz."
+      }
+     },
+     {
+      "id": "gegner_32",
+      "art": "marke",
+      "symbol": "warg",
+      "farbe": "rot",
+      "ort": "lpg3_32",
+      "von": 13050,
+      "bis": 16850,
+      "legende": "Gegner (Platz ungefähr)",
+      "beleg": {
+       "quelle": "Q3",
+       "satz": "GuildJen nennt die Gegner je Kammer, nicht ihren Platz."
+      }
+     },
+     {
+      "art": "ziel",
+      "id": "ziel_verbuendeter",
+      "ort": "lpd_14",
+      "von": 0
+     }
+    ],
+    "schritte": [
+     {
+      "id": "start",
+      "t": 0,
+      "ansage": "Start oben links",
+      "text": "Bleib bei deinen Mitspielern und warte, bis die Feuerwand rechts fällt.",
+      "befehl": "Warte oben links."
+     },
+     {
+      "id": "k01",
+      "t": 2200,
+      "bild": 3700,
+      "ansage": "Nach rechts",
+      "text": "Besieg die Gegner, dann fallen die Feuerwände dieser Kammer.",
+      "befehl": "Besieg die Gegner der Kammer."
+     },
+     {
+      "id": "k11",
+      "t": 4400,
+      "bild": 5575,
+      "ansage": "Nach unten",
+      "text": "Besieg die Gegner und geh weiter nach unten.",
+      "befehl": "Besieg die Gegner der Kammer."
+     },
+     {
+      "id": "k21",
+      "t": 6350,
+      "bild": 7900,
+      "ansage": "Weiter nach unten",
+      "text": "Besieg auch hier die Gegner und geh weiter nach unten.",
+      "befehl": "Besieg die Gegner der Kammer."
+     },
+     {
+      "id": "k31",
+      "t": 9050,
+      "bild": 11050,
+      "ansage": "Noch einmal nach unten",
+      "text": "Besieg die Gegner, danach gehst du nach rechts.",
+      "befehl": "Besieg die Gegner der Kammer."
+     },
+     {
+      "id": "k32",
+      "t": 12650,
+      "bild": 14950,
+      "ansage": "Vorsicht, Riese",
+      "text": "Nutz Blind und Stability, denn der Riese stampft stark auf.",
+      "befehl": "Nutz Stability gegen das Stampfen."
+     },
+     {
+      "id": "ziel",
+      "t": 16850,
+      "bild": 18100,
       "ansage": "Verbündeter im Ziel",
       "text": "Stell dich zum Verbündeten und gib der Gruppe Bescheid.",
       "befehl": "Gib der Gruppe Bescheid."

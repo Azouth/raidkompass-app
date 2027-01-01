@@ -20,9 +20,9 @@ from raidkompass.datenbank import Datenbank
 from raidkompass.konfig import Konfig, konfig_datei
 from raidkompass.version import VERSION
 
-# Rollen, die die App vergeben darf; `anfaenger` heisst in der Anzeige und auf dem Server Mitglied.
+# Rollen, die der Leitstand vergeben darf.
 # Admin wird man nur ueber ADMIN_DISCORD_IDS des Servers.
-ROLLEN = ("anfaenger", "raidlead")
+ROLLEN = ("mitglied", "raidlead")
 GRUND_MAX = 200
 
 

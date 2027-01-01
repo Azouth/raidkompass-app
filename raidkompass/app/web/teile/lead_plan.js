@@ -163,7 +163,11 @@ const LeadPlan = (() => {
     ansicht.zeichneSkizze();
     for (const platz of ansicht.bereich.querySelectorAll(".lp-platz")) {
       const n = aktiv.plan.notizen.find((x) => ankerSchluessel(x.anker) === platz.dataset.anker);
+      const leer = !platz.firstChild;
       platz.replaceChildren(...(n && !ausgeblendet(aktiv) ? [mitgliedNotiz(ansicht, aktiv, n)] : []));
+      // Eine neue Notiz in einer zugeklappten Karte saehe sonst niemand.
+      const klappe = leer && platz.firstChild ? platz.closest("details") : null;
+      if (klappe) klappe.open = true;
     }
     ohnePlatzErsetzen(ansicht);
     setTimeout(() => {
@@ -223,6 +227,16 @@ const LeadPlan = (() => {
     };
   }
 
+  /** Ein Schild des Guides ueber einem Marker laesst Klicks durch, sonst liesse sich der Marker nicht waehlen. */
+  function schilderDurchlassen(svg) {
+    const kaesten = [...svg.querySelectorAll(".teil-plan[data-kasten]")].map((g) => g.dataset.kasten.split(" ").map(Number));
+    for (const rect of svg.querySelectorAll('[data-ebene="texte"] .namensschild')) {
+      const [x, y, breit, hoch] = ["x", "y", "width", "height"].map((n) => Number(rect.getAttribute(n)));
+      const darueber = kaesten.some(([x1, y1, x2, y2]) => x < x2 && x + breit > x1 && y < y2 && y + hoch > y1);
+      rect.parentElement.classList.toggle("lp-durchlassen", darueber);
+    }
+  }
+
   function nachZeichnen(ansicht, a, marker, svg, proj) {
     // Ein gewaehlter Marker, den dieser Schritt nicht zeigt, ist nicht mehr gewaehlt.
     if (gewaehlt && !marker.some((m) => m.id === gewaehlt)) gewaehlt = null;
@@ -246,6 +260,7 @@ const LeadPlan = (() => {
     if (eigenerPlan(a)) {
       if (inSzenen(ansicht)) stiftAnbinden(ansicht, a, svg, proj);
       klicksAnnehmen(ansicht, a, svg, proj);
+      schilderDurchlassen(svg);
       ansicht.skizze.classList.add("ms-kartenplatz");
       ansicht.skizze.prepend(stempelLeiste(ansicht, a));
       const m = a.plan.marker.find((x) => x.id === gewaehlt);

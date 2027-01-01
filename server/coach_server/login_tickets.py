@@ -284,7 +284,7 @@ class LoginTickets:
             mitglied = c.execute(
                 "SELECT * FROM mitglieder WHERE id = ?", (ticket["mitglied_id"],)
             ).fetchone()
-            rolle = gilden.rolle_alt(d, c, mitglied_aus(d, mitglied, jetzt))
+            rolle = gilden.rolle_konto(d, c, mitglied_aus(d, mitglied, jetzt))
             token = secrets.token_urlsafe(32)
             ende = d.uhr.jetzt() + timedelta(days=d.betrieb["sitzung_tage"])
             c.execute(
